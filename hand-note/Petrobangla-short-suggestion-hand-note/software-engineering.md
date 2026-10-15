@@ -237,13 +237,9 @@ GfG: a **risk-driven** model, also called a **meta-model** because it combines W
                   (4)   |   (3) develop+test angle = progress
 ```
 
-```mermaid
-flowchart LR
-    P[1 Objective setting] --> R[2 Risk analysis and prototype]
-    R --> E[3 Develop and test]
-    E --> V[4 Customer review and plan next loop]
-    V --> P
-```
+![Spiral model diagram: a spiral crossing four quadrants labelled 1. Objectives determination and identify alternative solutions, 2. Identify and resolve Risks, 3. Develop next version of the Product, and 4. Review and plan for the next Phase](../images/spiral-model.webp)
+
+*The spiral is the point of the picture: **each loop is one complete pass through all four quadrants, and the loop gets bigger every time** as the product grows. Going clockwise from the top left: **set objectives**, **identify and resolve risks** (usually by building a prototype), **develop and test this version**, then **review with the customer and plan the next loop**. What makes the spiral model distinctive is **quadrant 2 — it is the only classical model with risk analysis built into every cycle**, which is why it suits large, expensive, high-risk projects. The cost of that is heavy effort in planning and the need for genuine risk-assessment expertise, so it is overkill for small projects. (Diagram: GeeksforGeeks, "Software Engineering - Spiral Model".)*
 
 - **Advantages (GfG):** best risk handling; good for large projects; flexible requirements; early customer feedback; high quality.
 - **Disadvantages (GfG):** complex; costly — not for small projects; depends heavily on expert risk analysis; hard to estimate time.
@@ -312,14 +308,9 @@ Preventive        : restructuring code now to prevent future problems
 
 **Software evolution (Lehman's laws, not from GfG):** software that is used in the real world **must keep changing** or it becomes less useful (continuing change); as it changes, its **complexity grows** unless work is done to reduce it (increasing complexity). Evolution process from a diagram: change request → impact analysis → release planning (fault repair / platform adaptation / system enhancement) → change implementation → system release → new change requests.
 
-```mermaid
-flowchart LR
-    R[Requirements] --> D[Design]
-    D --> I[Implementation]
-    I --> T[Testing]
-    T --> Dep[Deployment]
-    Dep --> M[Maintenance]
-```
+![Software Development Life Cycle diagram showing the phases in order: planning and requirement analysis, defining requirements, design, development or coding, testing, and deployment and maintenance](../images/sdlc-phases.webp)
+
+*The **SDLC** is the backbone every process model rearranges. The phases run **requirements -> design -> implementation (coding) -> testing -> deployment -> maintenance**. What separates the models is *how* they traverse these phases: the **Waterfall** model goes through them once, strictly in order, with no going back — simple and easy to manage, but a requirement discovered late is very expensive. **Iterative and Incremental** models repeat the cycle, delivering a working slice each time. The **Spiral** adds risk analysis to every loop. **Agile** runs very short cycles with constant customer feedback. One figure worth remembering: **maintenance typically consumes the largest share of a system's total lifetime cost**, which is why design quality matters far more than coding speed. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
 Waterfall walks this exact chain once, start to finish; Agile repeats a small version of this same chain over and over, one sprint at a time.
 
 ### Common exam traps & quick MCQ facts
@@ -867,12 +858,9 @@ Validation      : "Are we building the RIGHT product?" — checking the
 - **Formative evaluation (ফরম্যাটিভ মূল্যায়ন):** evaluation done **during** development (or during learning) to give feedback and improve the product while it is still being made — e.g. usability tests on prototypes (not from GfG).
 - **Summative evaluation:** done **at the end** to judge the final result — e.g. acceptance test, final exam.
 
-```mermaid
-flowchart LR
-    U[Unit Testing] --> I[Integration Testing]
-    I --> S[System Testing]
-    S --> A["Acceptance Testing (Alpha then Beta)"]
-```
+![The four levels of software testing stacked bottom to top with arrows pointing upward: Unit Testing at the bottom, then Integration Testing, then System Testing, then Acceptance Testing at the top](../images/testing-levels.webp)
+
+*Read it bottom to top — that is the order in which testing actually happens, and each level tests something bigger than the one below. **Unit testing**: one function, method or class in isolation, normally written by the **developer**, often with stubs and drivers standing in for missing neighbours. **Integration testing**: whether modules talk to each other correctly (approaches: **big bang, top-down using stubs, bottom-up using drivers, sandwich**). **System testing**: the complete integrated product against the requirements, including non-functional checks like performance and security. **Acceptance testing**: the **customer or end user** confirms it meets the business need — this is where **alpha** (at the developer's site) and **beta** (at the user's site) testing sit. Do not confuse these **levels** (when you test) with testing **types** such as regression, smoke or security testing (what you test for). (Diagram: GeeksforGeeks, "Levels of Software Testing".)*
 Testing climbs a ladder from the smallest isolated piece up to the whole system being judged by real users — each level only makes sense once the level below it has already passed.
 
 ### Common exam traps & quick MCQ facts
@@ -1117,136 +1105,159 @@ Exact answer: **aggregation** (hollow diamond on CarFleet) with multiplicity **1
 
 #### (b) E-commerce: Customer, Order, Payment (Credit Card, Mobile Banking / card or cash)
 
-```mermaid
-classDiagram
-    class Customer {
-        -int customerId
-        -String name
-        -String email
-        +browseProducts()
-        +placeOrder() Order
-    }
-    class Product {
-        -int productId
-        -String name
-        -double price
-        +getDetails()
-    }
-    class Order {
-        -int orderId
-        -Date date
-        -double total
-        +addItem(Product p)
-        +calculateTotal() double
-    }
-    class Payment {
-        <<abstract>>
-        -double amount
-        +pay()* boolean
-    }
-    class CreditCardPayment {
-        -String cardNo
-        -String expiry
-        +pay() boolean
-    }
-    class MobileBankingPayment {
-        -String walletNo
-        -String provider
-        +pay() boolean
-    }
-    class CashPayment {
-        +pay() boolean
-    }
-    Customer "1" --> "0..*" Order : places
-    Order "1" --> "1..*" Product : contains
-    Order "1" --> "1" Payment : paid by
-    Payment <|-- CreditCardPayment
-    Payment <|-- MobileBankingPayment
-    Payment <|-- CashPayment
 ```
+  +------------------------+        +-------------------------+
+  |       Customer         |        |         Order           |
+  +------------------------+   1    +-------------------------+
+  | - customerId : int     |------->| - orderId : int         |
+  | - name       : String  | places | - date    : Date        |
+  | - email      : String  |  0..*  | - total   : double      |
+  +------------------------+        +-------------------------+
+  | + browseProducts()     |        | + addItem(Product p)    |
+  | + placeOrder() : Order |        | + calculateTotal():double|
+  +------------------------+        +------------+------------+
+                                       1 contains |  1..*
+                                                  v
+                                    +--------------------------+
+                                    |        Product           |
+                                    | - productId : int        |
+                                    | - name      : String     |
+                                    | - price     : double     |
+                                    | + getDetails()           |
+                                    +--------------------------+
+
+          Order 1 ---- paid by ---- 1 Payment
+                                        |
+                          +-------------+--------------+
+                          |  <<abstract>>  Payment     |
+                          |  - amount : double         |
+                          |  + pay() : boolean   *abstract*
+                          +-------------+--------------+
+                                        /_\   generalization
+                   +--------------------+-+------------------+
+                   |                      |                  |
+      +------------------------+  +-----------------+  +--------------+
+      | CreditCardPayment      |  | MobileBanking   |  | CashPayment  |
+      | - cardNo  : String     |  | - walletNo      |  | + pay()      |
+      | - expiry  : String     |  | - provider      |  +--------------+
+      | + pay() : boolean      |  | + pay()         |
+      +------------------------+  +-----------------+
+```
+
+**Reading the notation:** each box has three compartments — **name, attributes,
+methods**. **`-` is private, `+` is public**; the hollow triangle **/_\** means
+**generalization (inheritance)**; and the numbers at the line ends are **multiplicity**
+— one Customer places **0..\*** Orders, each Order contains **1..\*** Products.
+
+**The design idea being examined is the abstract Payment class.** `Payment` declares
+`pay()` but does not implement it, and the three concrete subclasses each implement it
+their own way. So `Order` holds a reference to **Payment**, not to any specific kind —
+and a new payment method (say bKash) can be added **without changing Order at all**.
+That is **polymorphism** in design form, and it satisfies the **Open/Closed principle**.
 
 - **Association:** Customer places Orders (1 to many); Order contains Products.
 - **Inheritance:** CreditCardPayment, MobileBankingPayment and CashPayment are kinds of Payment.
 
 #### (c) Library management class diagram
 
-```mermaid
-classDiagram
-    class Library {
-        -String name
-        +addBook()
-        +searchBook()
-    }
-    class Book {
-        -String isbn
-        -String title
-        -String author
-        -bool available
-    }
-    class Member {
-        -int memberId
-        -String name
-        +borrow()
-        +returnBook()
-    }
-    class Student
-    class Teacher
-    class Librarian {
-        -int staffId
-        +issueBook()
-        +collectFine()
-    }
-    class Loan {
-        -Date issueDate
-        -Date dueDate
-        -double fine
-        +calcFine()
-    }
-    Library "1" o-- "*" Book
-    Library "1" o-- "*" Member
-    Member <|-- Student
-    Member <|-- Teacher
-    Member "1" -- "0..*" Loan
-    Loan "*" --> "1" Book
-    Librarian "1" -- "*" Loan : manages
 ```
+                     +---------------------------+
+                     |          Library          |
+                     | - name : String           |
+                     | + addBook()               |
+                     | + searchBook()            |
+                     +-------+-----------+-------+
+                       1 <>--+           +--<> 1        <> = aggregation
+                             |  *             |  *
+                 +-----------+--+       +-----+------------+
+                 |     Book     |       |      Member      |
+                 | - isbn       |       | - memberId : int |
+                 | - title      |       | - name : String  |
+                 | - author     |       | + borrow()       |
+                 | - available  |       | + returnBook()   |
+                 +------+-------+       +--------+---------+
+                        ^ 1                      |  /_\
+                        |                        |   |
+                        | *               +------+---+------+
+                 +------+-------+         |                 |
+                 |     Loan     |     +--------+       +---------+
+                 | - issueDate  |0..* | Student|       | Teacher |
+                 | - dueDate    |-----+--------+       +---------+
+                 | - fine       | 1   (Member 1 -- 0..* Loan)
+                 | + calcFine() |
+                 +------+-------+
+                        | *  managed by
+                        v 1
+                 +--------------+
+                 |  Librarian   |
+                 | - staffId    |
+                 | + issueBook()|
+                 | + collectFine()|
+                 +--------------+
+```
+
+**Two relationship types appear here and the difference is the examinable part.**
+The **hollow diamond `<>` between Library and Book/Member is aggregation** — a **has-a**
+where **the part can outlive the whole**: close the library and the books still exist.
+A **filled** diamond would mean **composition**, where the part dies with the whole.
+
+The **hollow triangle under Member is generalization**: `Student` and `Teacher` **are
+Members**, inheriting `borrow()` and `returnBook()` while differing in, say, loan limits
+and fine rates.
+
+**`Loan` is an association class** — it exists because the borrowing relationship itself
+has attributes (`issueDate`, `dueDate`, `fine`) that belong to neither Member nor Book
+alone. Any many-to-many relationship carrying its own data becomes a class like this,
+exactly as it becomes a junction table in the database design.
 
 #### (d) Token-ring LAN (Bangladesh Bank 2023)
 
 Nouns → Node (name, next), Workstation, Server, Printer, Packet (originator, destination, content), LAN. "Workstations originate; servers and printers receive" → generalization from Node. "Refers to its next node" → self-association on Node. "LAN is a circular configuration of nodes" → LAN aggregates Nodes.
 
-```mermaid
-classDiagram
-    class LAN {
-        +sendPacket(Packet p)
-    }
-    class Node {
-        -String name
-        +accept(Packet p)
-        +send(Packet p)
-    }
-    class Workstation {
-        +originate(Packet p)
-    }
-    class Server {
-        +receive(Packet p)
-    }
-    class Printer {
-        +print(Packet p)
-    }
-    class Packet {
-        -Workstation originator
-        -Node destination
-        -String content
-    }
-    LAN "1" o-- "2..*" Node : circular
-    Node "1" --> "1" Node : nextNode
-    Node <|-- Workstation
-    Node <|-- Server
-    Node <|-- Printer
-    Workstation "1" --> "*" Packet : originates
-    Packet "*" --> "1" Node : destination
 ```
+          +--------------------------+
+          |           LAN            |
+          | + sendPacket(Packet p)   |
+          +------------+-------------+
+                    1  <>  circular
+                       |  2..*
+          +------------+-------------+
+          |           Node           |<-----+
+          | - name : String          |      | nextNode
+          | + accept(Packet p)       |------+  1 --> 1
+          | + send(Packet p)         |   (each node points to the next,
+          +------------+-------------+    forming the RING)
+                      /_\
+         +-------------+-------------+
+         |             |             |
+  +-------------+ +----------+ +-----------+
+  | Workstation | |  Server  | |  Printer  |
+  | +originate()| | +receive()| | +print()  |
+  +------+------+ +----------+ +-----------+
+         | 1 originates
+         v *
+  +--------------------------------+
+  |            Packet              |
+  | - originator  : Workstation    |
+  | - destination : Node           |---- * --> 1 Node
+  | - content     : String         |
+  +--------------------------------+
+```
+
+**This is the classic token-ring LAN modelling question**, and two features carry the
+marks.
+
+**The self-association on Node** — `Node → Node : nextNode`, one to one — is what makes
+the network **circular**: every node knows only its successor, and following `nextNode`
+repeatedly walks the whole ring back to the start. A node needs no knowledge of the ring
+as a whole.
+
+**Workstation, Server and Printer all generalize Node**, so `LAN.sendPacket()` can treat
+them uniformly — it calls `accept()` on a **Node** without caring which kind it is. Only
+a **Workstation** can `originate()` a packet, which is why `Packet.originator` is typed
+as Workstation while `Packet.destination` is the more general **Node** (any device can
+receive). The aggregation `LAN 1 <> 2..* Node` records that a LAN needs **at least two**
+nodes to be meaningful.
 
 ### Use case diagram
 
@@ -1380,30 +1391,51 @@ LoginPage --> Customer : show result
 
 #### (j) Typical web-based login sequence diagram
 
-```mermaid
-sequenceDiagram
-    actor U as User
-    participant B as Browser (LoginPage)
-    participant S as Web Server / Controller
-    participant A as AuthService
-    participant D as Database
-    U->>B: enter username + password, click Login
-    B->>S: POST /login (username, password)
-    S->>A: authenticate(username, password)
-    A->>D: SELECT password_hash WHERE username = ?
-    D-->>A: hash (or no row)
-    A->>A: compare hash
-    alt credentials valid
-        A-->>S: success
-        S->>S: create session / token
-        S-->>B: 302 redirect to /dashboard + session cookie
-        B-->>U: show dashboard
-    else invalid
-        A-->>S: failure
-        S-->>B: 401 "Invalid username or password"
-        B-->>U: show error
-    end
 ```
+  User        Browser         WebServer        AuthService         Database
+   |          (LoginPage)     (Controller)                            |
+   |              |                |                |                |
+   |--username+-->|                |                |                |
+   |  password    |--POST /login-->|                |                |
+   |  click Login |                |--authenticate->|                |
+   |              |                |                |--SELECT hash-->|
+   |              |                |                |   WHERE user=? |
+   |              |                |                |<---hash or-----|
+   |              |                |                |    no row      |
+   |              |                |                |
+   |              |                |      [compare hash]  (self-call)
+   |              |                |                |
+   |   == alt: credentials VALID ==================================== |
+   |              |                |<---success-----|                |
+   |              |        [create session / token]  (self-call)      |
+   |              |<--302 redirect |                |                |
+   |              |  /dashboard +  |                |                |
+   |              |  session cookie|                |                |
+   |<--dashboard--|                |                |                |
+   |              |                |                |                |
+   |   == alt: credentials INVALID ================================== |
+   |              |                |<---failure-----|                |
+   |              |<--401 Invalid  |                |                |
+   |              |  username or   |                |                |
+   |              |  password      |                |                |
+   |<---error-----|                |                |                |
+```
+
+**Reading a sequence diagram:** each column is a **participant** with a vertical
+**lifeline**; time runs **downward**; arrows are **messages**, and a **dashed arrow is a
+return**. The **`alt` block** shows two mutually exclusive outcomes — only one branch
+runs.
+
+**Three security points this particular design is making**, and they are what the
+question is really about. The database returns a **stored hash, never a password** — the
+plaintext is never stored, so a database breach does not surrender passwords. The
+comparison is a **self-call inside AuthService**, keeping the credential check in one
+place rather than scattered through the controller. And the failure message is the
+deliberately vague **“Invalid username or password”** — saying “no such user” would let
+an attacker **enumerate valid usernames**.
+
+Note also that success creates a **session or token** and sets it as a cookie, because
+**HTTP is stateless** and the next request would otherwise arrive unauthenticated.
 
 ### Activity and state diagrams (short — often asked as "other UML diagrams")
 
@@ -1423,33 +1455,15 @@ sequenceDiagram
 
 ### UML of the composite design pattern
 
-```mermaid
-classDiagram
-    class Component {
-        <<interface>>
-        +operation()
-    }
-    class Leaf {
-        +operation()
-    }
-    class Composite {
-        -List~Component~ children
-        +add(Component c)
-        +remove(Component c)
-        +operation()
-    }
-    Component <|.. Leaf
-    Component <|.. Composite
-    Composite o-- "0..*" Component : children
-```
+![UML class diagram relationships chart showing the notation for association, aggregation, composition, inheritance or generalisation, realisation and dependency, each drawn with its distinctive line and arrowhead](../images/uml-class-relationships.webp)
+
+*The lines between classes carry as much meaning as the boxes, and exams test the arrowheads. **Association** — a plain line, meaning the two classes simply know each other. **Aggregation** — a **hollow diamond**, a "has-a" where the part can outlive the whole (a Department has Employees; delete the department and the employees still exist). **Composition** — a **filled diamond**, a stronger "owns-a" where the part dies with the whole (a House has Rooms). **Inheritance / Generalisation** — a **hollow triangle arrow** pointing at the parent, an "is-a". **Realisation** — a dashed line with a hollow triangle, a class implementing an interface. **Dependency** — a dashed arrow, a temporary "uses" relationship. The one to get right is **hollow diamond = aggregation, filled diamond = composition**. (Diagram: GeeksforGeeks, "UML Class Diagrams".)*
 
 The Composite holds a list of Components (aggregation) and is itself a Component, so trees of any depth can be built (e.g. Folder contains Files and Folders).
 
-```mermaid
-flowchart LR
-    A[Class Diagram - structure] --> B[Use Case Diagram - scope]
-    B --> C[Sequence Diagram - detailed behaviour]
-```
+![UML diagram classification tree: UML Diagrams split into Behavioral and Structural; Behavioral branches to Use Case, Activity, State and Interaction, where Interaction further branches to Sequence, Communication, Interaction and Timing; Structural branches to Implementation (Component, Deployment) and to Package, Class, Object and Composite](../images/uml-diagram-types.webp)
+
+*Learn this split first, because the usual exam question is simply "which category does X belong to?". **Structural diagrams show what the system IS** — the static parts and how they are arranged: **Class, Object, Component, Deployment, Package, Composite Structure**. **Behavioural diagrams show what the system DOES** — how it behaves over time: **Use Case, Activity, State Machine**, plus the **Interaction** family (**Sequence, Communication, Timing, Interaction Overview**). Note that **Sequence and Communication are both interaction diagrams showing the same information differently** — sequence emphasises time order down the page, communication emphasises the links between objects. (Diagram: GeeksforGeeks, "Unified Modeling Language (UML) - Introduction".)*
 A typical design flow moves from the big picture (what the system must do) down to the fine detail (exactly how objects talk to each other to do it).
 
 ### Advantages of UML
@@ -1824,26 +1838,44 @@ Roll No:15UCS157
 
 #### Login system communication in MVC
 
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant V as LoginView
-    participant C as LoginController
-    participant M as UserModel
-    participant DB as Database
-    U->>V: enter username + password, click Login
-    V->>C: submit(username, password)
-    C->>C: validate input (not empty, format)
-    C->>M: authenticate(username, password)
-    M->>DB: SELECT hash FROM users WHERE username=?
-    DB-->>M: stored hash
-    M-->>C: true / false
-    alt valid
-        C->>V: redirect to DashboardView
-    else invalid
-        C->>V: show "Invalid credentials"
-    end
 ```
+   User         LoginView      LoginController     UserModel        Database
+    |            (VIEW)         (CONTROLLER)        (MODEL)             |
+    |              |                 |                |                |
+    |--username+-->|                 |                |                |
+    |  password    |--submit(u,p)--->|                |                |
+    |              |                 |                |                |
+    |              |     [validate input: not empty, format]  (self)    |
+    |              |                 |                |                |
+    |              |                 |--authenticate->|                |
+    |              |                 |                |--SELECT hash-->|
+    |              |                 |                |<--stored hash--|
+    |              |                 |<--true/false---|                |
+    |              |                 |                |                |
+    |   == alt: VALID ============================================     |
+    |              |<--redirect to   |                |                |
+    |              |   DashboardView |                |                |
+    |   == alt: INVALID ==========================================     |
+    |              |<--show "Invalid |                |                |
+    |              |   credentials"  |                |                |
+```
+
+**This is the same login, drawn to show the MVC separation** — which is the point of the
+question.
+
+| Component | Responsibility | What it must NOT do |
+|---|---|---|
+| **View** (LoginView) | **display** the form and the result; collect input | **no business logic**, no database access |
+| **Controller** (LoginController) | **receive input, validate format, decide what happens next**, choose the view | hold the data or the persistence rules |
+| **Model** (UserModel) | **data and business rules** — authenticate against the store | know anything about the UI |
+
+**Notice the View never speaks to the Model or the Database directly** — every arrow from
+the View goes to the Controller first. That is the whole discipline MVC enforces, and it
+is why the same Model can serve a web page, a mobile app and an API without change.
+
+The **input validation sits in the Controller** (is the field empty, is the format
+sensible), while the **credential check sits in the Model** (is this actually the right
+password) — a split examiners like to probe.
 
 ### A worked example — the Facade pattern
 
@@ -1906,13 +1938,9 @@ A design tool showing a program broken down into a **hierarchy** of modules — 
         +--------+ +---------+    +----------+ +---------+
 ```
 
-```mermaid
-flowchart TD
-    U["User"] --> C["Controller"]
-    C --> M["Model - data & logic"]
-    M --> C
-    C --> V["View - UI"]
-```
+![MVC architecture diagram: the End User sends a Request to the Controller and gets a Response back; the Controller fetches data from the Model and fetches presentation from the View; the Model handles data logic and interacts with the Database, the View handles data presentation and is dynamically rendered, and the Controller handles request flow but never handles data logic](../images/mvc-architecture.webp)
+
+*Read the labels inside each box — they are the exam answer. **Model: handles the data logic and talks to the database.** **View: handles presentation only, and is rendered dynamically.** **Controller: handles the request flow and never handles data logic.** Follow one request: the user hits the **Controller**, which asks the **Model** for data and the **View** for presentation, then returns the response. The payoff is **separation of concerns** — you can redesign the whole user interface without touching the business logic, and swap the database without touching the screens. Note the user never reaches the Model directly; everything goes through the Controller. (Diagram: GeeksforGeeks, "MVC Architecture - System Design".)*
 The Controller is the only part that talks to both the Model and the View directly, keeping the data logic and the display logic from ever depending on each other.
 
 ### Related design principles (GfG "advanced" list)

@@ -30,13 +30,9 @@
 - GfG lists four jobs of keys: **uniqueness**, **data integrity** (no duplicates), **efficient retrieval** (fast lookups and joins), **manageability** of large data.
 - **Real-life analogy:** in a class, many students may share the name "Rahim", but every student has a different **roll number**. The roll number is the key.
 
-```mermaid
-flowchart TD
-    A["Super Key: any unique combo"] --> B["Candidate Key: minimal super key"]
-    B --> C["Primary Key: the chosen candidate key"]
-    B --> D["Alternate Key: unused candidate keys"]
-    E["Foreign Key: points to another table's primary key"]
-```
+![Three nested ellipses showing the relationship between key types: the outermost is Super Key, inside it is Candidate Key, and innermost is Primary Key](../images/dbms-keys-relation.jpg)
+
+*The nesting *is* the definition, so read it outward-in. A **super key** is **any** set of attributes that uniquely identifies a row — it may contain extra, useless attributes. A **candidate key** is a **minimal** super key: remove any attribute and it stops being unique. The **primary key** is simply **the one candidate key the designer chose**; the candidate keys not chosen are called **alternate keys**. Hence every primary key is a candidate key, and every candidate key is a super key, but not the reverse. Two more to keep separate: a **foreign key** is an attribute in one table that refers to the primary key of another (this is what enforces **referential integrity**), and a **composite key** is simply a key made of more than one attribute. (Diagram: GeeksforGeeks, "Types of Keys in Relational Model".)*
 Every primary key is a candidate key, and every candidate key is a super key — but not the other way round.
 
 ### Types of keys
@@ -306,13 +302,9 @@ Department(10 'IT'), Employee(1, 'Rafi', dept_id 10).
 - **Why use an ER diagram?** It is a picture of the data that both users and developers can understand; it finds entities, keys and relationships early; it converts almost mechanically into tables; it reduces design mistakes and redundancy.
 - **Real-life analogy:** an ER diagram is the **architect's drawing** of a building; the tables are the building itself.
 
-```mermaid
-flowchart LR
-    A[("Student")] -- Enrolls --> B{{"Relationship"}}
-    B --> C[("Course")]
-    A --> D(("StudentID"))
-    A --> E(("Name"))
-```
+![Table of ER diagram symbols: Rectangle represents entities, Ellipse represents attributes, Diamond represents relationships among entities, Line connects attributes to entities and entity sets to relationship types, Double Ellipse represents multi-valued attributes, and Double Rectangle represents a weak entity](../images/er-symbols.webp)
+
+*Six shapes, and questions are usually just "which shape means what". **Rectangle = entity**, **ellipse = attribute**, **diamond = relationship**, **line = the connection between them**. The doubled shapes are the ones students lose marks on: a **double ellipse is a multi-valued attribute** (a student with several phone numbers) and a **double rectangle is a weak entity** — one that cannot be identified by its own attributes alone and depends on an owner entity, joined through a **double diamond** identifying relationship. Two more worth adding: a **dashed ellipse is a derived attribute** (age, computed from date of birth) and an **underlined attribute is the key attribute**. (Diagram: GeeksforGeeks, "Introduction of ER Model".)*
 An entity (Student) links to another entity (Course) through a relationship (Enrolls), and each entity carries its own attributes.
 
 ### Core building blocks
@@ -447,11 +439,7 @@ One M:N relationship becomes **two** 1:M relationships once the junction table e
 
 - This is exactly why the minimum number of tables needed for an ER diagram with just 2 entities and 1 M:N relationship between them is **3** (the two entity tables plus the junction table) — while a 1:M relationship between the same two entities would need only **2** tables.
 
-```mermaid
-flowchart LR
-    S["Student (M side)"] -->|1| E["Enrollment (junction table)\nstudent_id FK, course_id FK"]
-    C["Course (M side)"] -->|1| E
-```
+![ER model components: Entity splits into strong entity and weak entity; Attribute splits into key, composite, multivalued and derived attributes; Relationship splits into one-to-one, one-to-many, many-to-one and many-to-many](../images/er-model-gfg.webp)
 A junction table sits in the middle and is on the "many" (foreign-key) side of two separate 1:M relationships — one to each original entity — which together recreate the original M:N relationship.
 
 #### Minimum tables — GfG cases
@@ -472,58 +460,71 @@ E1 and E2 with R1 (1:M) and R2 (M:N), no attributes on relationships:
 
 ### Worked ER designs (exam style)
 #### (a) BSCPL job portal — Applicant applies for one Job; a Job gets many applicants
-```mermaid
-erDiagram
-    JOB ||--o{ APPLICANT : "receives application"
-    JOB {
-        int job_id PK
-        string job_title
-        decimal starting_salary
-        string job_description
-    }
-    APPLICANT {
-        int applicant_id PK
-        string name
-        date dob
-        date joining_date
-        string contact
-        int job_id FK
-    }
 ```
+   +----------------------------+              +------------------------------+
+   |            JOB             |              |          APPLICANT           |
+   +----------------------------+              +------------------------------+
+   | PK  job_id          int    |1            *| PK  applicant_id      int    |
+   |     job_title       string |--------------|     name              string |
+   |     starting_salary decimal|  receives    |     dob               date   |
+   |     job_description string |  application |     joining_date      date   |
+   +----------------------------+              |     contact           string |
+                                               | FK  job_id            int    |
+                                               +------------------------------+
+
+   Cardinality:  one JOB  ---- receives application ----  ZERO OR MORE APPLICANTs
+                 (1 : M)    so the FK goes on the MANY side, i.e. in APPLICANT
+```
+
+**The rule this diagram demonstrates, and the one marks are given for: in a one-to-many
+relationship the foreign key always goes on the “many” side.** `APPLICANT` carries
+`job_id` as an **FK** pointing at `JOB.job_id`. Putting it the other way round would
+force one JOB row to hold many applicant ids, which a relational column cannot do.
+
+The **`o{` notation** in the original means **zero or more** — a job may be advertised
+before anyone applies — whereas `|{` would mean **one or more**. **PK** marks the primary
+key (unique, not null, one per table) and **FK** the foreign key, which enforces
+**referential integrity**: no applicant may reference a job_id that does not exist.
 - Cardinality **1:N** (Job : Applicant). Participation: Applicant **total** (must apply to one job), Job **partial** (a job may get no applicant yet).
 - Tables: `Job(job_id PK, …)`, `Applicant(applicant_id PK, …, job_id FK)` → 2 tables.
 
 #### (b) Library — library has many books; each book has many copies
-```mermaid
-erDiagram
-    LIBRARY ||--|{ BOOK : has
-    BOOK ||--|{ BOOK_COPY : "has copies"
-    MEMBER ||--o{ LOAN : makes
-    BOOK_COPY ||--o{ LOAN : "is borrowed in"
-    LIBRARY {
-        int library_id PK
-        string name
-    }
-    BOOK {
-        string isbn PK
-        string title
-        string author
-    }
-    BOOK_COPY {
-        string isbn PK
-        int copy_no PK
-        string status
-    }
-    MEMBER {
-        int member_id PK
-        string name
-    }
-    LOAN {
-        int loan_id PK
-        date issue_date
-        date due_date
-    }
 ```
+   +--------------------+
+   |      LIBRARY       |
+   | PK library_id  int |
+   |    name     string |
+   +---------+----------+
+             |1
+             | has
+             |1..*
+   +---------+----------+         +---------------------------+
+   |        BOOK        |1    1..*|        BOOK_COPY          |
+   | PK isbn     string |---------| PK isbn      string  (FK) |
+   |    title    string | has     | PK copy_no   int          |
+   |    author   string | copies  |    status    string       |
+   +--------------------+         +-------------+-------------+
+                                                |1
+                                                | is borrowed in
+   +--------------------+                       |0..*
+   |       MEMBER       |1          0..*  +-----+-------------+
+   | PK member_id   int |-----------------|        LOAN       |
+   |    name     string |     makes       | PK loan_id    int |
+   +--------------------+                 |    issue_date date|
+                                          |    due_date   date|
+                                          +-------------------+
+```
+
+**The design point is the split between BOOK and BOOK_COPY**, and it is what the question
+is really testing. `BOOK` describes the *title* — one row per ISBN, holding the title and
+author. `BOOK_COPY` describes the *physical objects* — a library owning five copies of
+one book has **one BOOK row and five BOOK_COPY rows**. Without this split you could not
+record that copy 3 is on loan while copy 4 is on the shelf.
+
+Note the **composite primary key** on `BOOK_COPY`: **(isbn, copy_no)** — copy number 1
+is only meaningful alongside its ISBN, and `isbn` is simultaneously a **foreign key** to
+`BOOK`. A **LOAN** then references a **BOOK_COPY**, never a BOOK, because you borrow a
+physical object, not a title.
 - `BOOK_COPY` is a **weak entity**: PK = (isbn, copy_no). Member–Copy is effectively M:N over time, so `LOAN` is the junction.
 
 #### (c) Gas company (BGDCL) — generalization + derived attribute
@@ -647,15 +648,9 @@ LIMIT 1;           -- employee who borrowed the maximum equipment
 - It is based on **functional dependency**: `X → Y` means knowing the value of `X` tells you the value of `Y`.
 - **Real-life analogy:** a messy notebook where you write a friend's phone number on every page you mention them. If the number changes, you must fix every page — miss one and the notebook "lies". Normalization keeps the number in **one** place (a contacts page) and only refers to it elsewhere.
 
-```mermaid
-flowchart TD
-    U["Unnormalized table (repeating groups)"] --> A["1NF: atomic values"]
-    A --> B["2NF: no partial dependency"]
-    B --> C["3NF: no transitive dependency"]
-    C --> D["BCNF: every determinant is a super key"]
-    D --> E4["4NF: no multivalued dependency"]
-    E4 --> F5["5NF: no join dependency"]
-```
+![Hierarchy of database normal forms drawn as nested circles: 1NF is the outermost, with 2NF inside it, then 3NF, then BCNF, then 4NF and 5NF innermost, showing that each form satisfies all the ones outside it](../images/normalization-hierarchy.webp)
+
+*The nesting means **each normal form includes the ones outside it** — a table in 3NF is automatically in 2NF and 1NF. Working inward, each step removes a specific kind of redundancy. **1NF:** every value is **atomic**, no repeating groups or multi-valued cells. **2NF:** 1NF plus **no partial dependency** — no non-key attribute depends on only *part* of a composite primary key (so a table with a single-attribute key is already in 2NF). **3NF:** 2NF plus **no transitive dependency** — a non-key attribute must not depend on another non-key attribute. **BCNF:** a stricter 3NF where **every determinant must be a candidate key**. **4NF:** removes **multivalued dependencies**; **5NF** removes join dependencies. Moving inward **reduces redundancy and update anomalies but increases the number of joins** needed at query time, which is exactly why data warehouses deliberately **denormalise**. (Diagram: GeeksforGeeks, "Normal Forms in DBMS".)*
 Each normal form is **stricter** than the one before it — a table in 3NF is automatically in 2NF and 1NF too.
 
 ### The three anomalies (the "why" behind normalization)
@@ -896,16 +891,9 @@ T1:
 - If power fails after step 3, A has lost 100 but B never got it → atomicity says **roll back** step 3.
 
 ### Transaction states
-```mermaid
-flowchart LR
-    A["Active"] --> B["Partially Committed"]
-    B --> C["Committed"]
-    A --> D["Failed"]
-    B --> D
-    D --> E["Aborted"]
-    C --> F["Terminated"]
-    E --> F
-```
+![ACID properties diagram showing the four guarantees of a database transaction: Atomicity, Consistency, Isolation and Durability](../images/acid-properties.webp)
+
+*The four guarantees every transaction must give, and you should be able to state each in one line. **Atomicity — all or nothing**: the transaction either completes fully or leaves no trace; a half-done money transfer is impossible. **Consistency**: the database moves from one valid state to another, with every constraint still satisfied. **Isolation**: concurrent transactions do not see each other's partial work, so the result equals some serial order. **Durability**: once committed, the change survives a crash or power failure, which is what the write-ahead log and checkpoints are for. A transaction passes through the states **Active -> Partially Committed -> Committed**, or **Active -> Failed -> Aborted** if something goes wrong. (Diagram: GeeksforGeeks, "ACID Properties in DBMS".)*
 
 | State | Meaning |
 |---|---|
@@ -1083,12 +1071,9 @@ COMMIT;                          -- make the remaining work permanent
 - It is based on **set theory** and **predicate logic** — a relation is a *set* of tuples, so (in theory) there are no duplicate rows and row order does not matter.
 - **Analogy:** an Excel sheet with strict rules — every column has a fixed type, every cell has one value, and one column (the key) never repeats.
 
-```mermaid
-flowchart LR
-    A["Relation Schema: structure"] --> B["Relation Instance: actual rows now"]
-    B --> C["Tuple: one row"]
-    B --> D["Attribute: one column"]
-```
+![Relational model illustration showing a STUDENT relation laid out as a table with the attributes ROLL_NO, NAME, ADDRESS, PHONE and AGE as columns and student records as rows](../images/relational-model.webp)
+
+*The relational model stores everything in **tables (relations)**, and the vocabulary is examined precisely. A **relation** is the table; a **tuple** is one row; an **attribute** is one column; the **degree** is the number of attributes and the **cardinality** is the number of tuples. The **domain** is the set of permitted values for an attribute. Keep two terms apart: the **relation schema** is the *structure* — the table name plus its attribute names and types, for example STUDENT(ROLL_NO, NAME, ADDRESS, PHONE, AGE) — and it rarely changes; the **relation instance** is the *actual set of rows present right now*, and it changes with every insert or delete. The model's rules are the **integrity constraints**: **domain** (values must come from the right domain), **entity integrity** (the primary key can never be NULL) and **referential integrity** (a foreign key must match some existing primary key, or be NULL). (Diagram: GeeksforGeeks, "Relational Model in DBMS".)*
 
 ### Key terminology
 | Term | Meaning |
@@ -1266,14 +1251,9 @@ Relational algebra is a **procedural** query language: a set of operations that 
 - SELECT is a **DML** command (some books call it **DQL – Data Query Language**). It only **reads** data; it never changes the table.
 - **Real-life analogy:** a table is a big register book. `SELECT` is you asking a clerk: "From the *Employee* register (FROM), only look at Dhaka people (WHERE), make piles by department (GROUP BY), keep only piles bigger than 5 (HAVING), read out name and salary (SELECT), sorted by salary (ORDER BY)."
 
-```mermaid
-flowchart TD
-    A["FROM: pick table"] --> B["WHERE: filter rows"]
-    B --> C["GROUP BY: make groups"]
-    C --> D["HAVING: filter groups"]
-    D --> E["SELECT: pick columns"]
-    E --> F["ORDER BY: sort"]
-```
+![Query processing block diagram: SQL QUERY feeds into PARSER/TRANSLATOR, which feeds the OPTIMIZER; the OPTIMIZER also reads the DATABASE CATALOG; its output goes to the EXECUTION ENGINE, which reads DATA](../images/query-processing.webp)
+
+*Three stages, and the two side boxes explain how the middle one works. **Parser/Translator** checks the SQL is syntactically valid and that the tables and columns actually exist, then converts it into **relational algebra**. The **Optimizer** generates several equivalent execution plans and picks the cheapest — and it can only do that because it consults the **database catalog**, which holds the statistics (table sizes, index availability, value distributions). That is why **stale statistics cause bad query plans**. The **Execution Engine** then runs the chosen plan against the **data** and returns the result. The practical lesson: **SQL is declarative — you state what you want, the optimizer decides how**, which is why the same query can be fast on one day and slow on another. (Diagram: GeeksforGeeks, "SQL Query Processing".)*
 This is the **logical order** a SELECT query is worked out in — not the order it is typed in.
 
 #### Written order vs execution order
@@ -1543,13 +1523,9 @@ SET salary = CASE WHEN dept='IT' THEN salary*1.10
 - Advantage of `CASE` in update: **different rows get different new values in a single statement / single table scan**, instead of writing many separate UPDATE statements.
 
 ### SQL query processing steps
-```mermaid
-flowchart LR
-    Q["SQL query"] --> P["Parsing & translation"]
-    P --> O["Optimization"]
-    O --> E["Evaluation / Execution"]
-    E --> R["Result"]
-```
+![Query processing block diagram: SQL QUERY feeds into PARSER/TRANSLATOR, which feeds the OPTIMIZER; the OPTIMIZER also reads the DATABASE CATALOG; its output goes to the EXECUTION ENGINE, which reads DATA](../images/query-processing.webp)
+
+*Three stages, and the two side boxes explain how the middle one works. **Parser/Translator** checks the SQL is syntactically valid and that the tables and columns actually exist, then converts it into **relational algebra**. The **Optimizer** generates several equivalent execution plans and picks the cheapest — and it can only do that because it consults the **database catalog**, which holds the statistics (table sizes, index availability, value distributions). That is why **stale statistics cause bad query plans**. The **Execution Engine** then runs the chosen plan against the **data** and returns the result. The practical lesson: **SQL is declarative — you state what you want, the optimizer decides how**, which is why the same query can be fast on one day and slow on another. (Diagram: GeeksforGeeks, "SQL Query Processing".)*
 - Steps: **parsing & translation → optimization → evaluation (execution plan run)**. Things like "compilation to machine code" or "normalization" are **not** steps of query processing.
 
 ### Common exam traps & quick MCQ facts
@@ -1731,14 +1707,9 @@ flowchart LR
 | **DCL** | Data Control Language | Manage **permissions** | `GRANT`, `REVOKE` |
 | **TCL** | Transaction Control Language | Manage **transactions** | `COMMIT`, `ROLLBACK`, `SAVEPOINT` |
 
-```mermaid
-flowchart LR
-    A["SQL Commands"] --> B["DDL: structure"]
-    A --> C["DML: data"]
-    A --> D["DCL: permissions"]
-    A --> E["TCL: transactions"]
-    A --> F["DQL: SELECT"]
-```
+![SQL commands classification diagram showing the categories DDL, DML, DCL, TCL and DQL with the statements that belong to each](../images/sql-command-types.webp)
+
+*Five families, and the trick is matching each command to the right one. **DDL (Data Definition Language)** defines **structure**: CREATE, ALTER, DROP, TRUNCATE, RENAME — these are **auto-committed**, so you cannot roll them back. **DML (Data Manipulation Language)** changes **data**: INSERT, UPDATE, DELETE. **DQL (Data Query Language)** is just SELECT. **DCL (Data Control Language)** handles **permissions**: GRANT, REVOKE. **TCL (Transaction Control Language)** handles **transactions**: COMMIT, ROLLBACK, SAVEPOINT. Two exam favourites live here: **DELETE is DML and can be rolled back, while TRUNCATE is DDL and cannot**; and **DROP removes the table itself, TRUNCATE empties it but keeps the structure**. (Diagram: GeeksforGeeks, "SQL DDL, DML, DCL and TCL Commands".)*
 - GfG also lists `COMMENT` as DDL, `MERGE` as DML, and `BEGIN TRANSACTION` as TCL.
 - Many textbooks put `SELECT` under **DML** (no separate DQL). If an MCQ has no DQL option, choose DML for SELECT.
 
@@ -2038,12 +2009,15 @@ ALTER TABLE Student ADD CONSTRAINT chk_cgpa CHECK (cgpa BETWEEN 0 AND 4);
 - **Analogy:** two class lists — one with roll and name, one with roll and subject. To know "which name takes which subject", you match the roll numbers on both lists. That matching is a join.
 - "A data manipulation command that combines the records from one or more tables" = **JOIN**.
 
-```mermaid
-flowchart LR
-    A["Employee table"] --> C{"JOIN on dept_id"}
-    B["Department table"] --> C
-    C --> D["Combined result"]
-```
+![Venn diagram for INNER JOIN with only the overlapping middle region shaded](../images/sql-join-inner.webp)
+
+![Venn diagram for LEFT JOIN with the whole left circle and the overlap shaded](../images/sql-join-left.webp)
+
+![Venn diagram for RIGHT JOIN with the whole right circle and the overlap shaded](../images/sql-join-right.webp)
+
+![Venn diagram for FULL JOIN with both circles entirely shaded](../images/sql-join-full.webp)
+
+*The shaded area is exactly the rows you get back. **INNER JOIN** — only rows that match in **both** tables; an employee with no department disappears. **LEFT JOIN** — every row of the **left** table, plus matches from the right, with **NULLs** where there is no match; this is how you find "employees with no department". **RIGHT JOIN** — the mirror image. **FULL OUTER JOIN** — everything from both sides, NULL-padded wherever a match is missing. Two more to know: a **CROSS JOIN** has no condition at all and returns the **Cartesian product** (m x n rows), and a **SELF JOIN** joins a table to itself, which is how you link an employee to their manager in the same table. (Diagrams: GeeksforGeeks, "SQL JOIN - Inner, Left, Right and Full Joins".)*
 
 ### Sample tables used below
 **Student**
@@ -2405,15 +2379,7 @@ There is no single best; it depends on the need:
 
 RAID is used in database and server storage mainly to **improve performance** (parallel disk access) and to **protect data** (mirroring or parity let a failed disk be replaced without losing anything) — not as a substitute for backups, since it does not protect against accidental deletion or a whole-array disaster.
 
-```mermaid
-flowchart LR
-    D1[Disk 1] --- R[RAID Controller]
-    D2[Disk 2] --- R
-    D3[Disk 3] --- R
-    R --> S[Striping - speed]
-    R --> M[Mirroring - redundancy]
-    R --> P[Parity - recoverable redundancy]
-```
+![RAID striping: strips 1, 2 and 3 are read in parallel from three separate RAID disks through a RAID controller and presented to the I/O subsystem as a single large-capacity disk](../images/raid-parallel-gfg.png)
 The controller decides, level by level, whether to chase speed, safety, or a balance of both.
 
 ### Common exam traps & quick MCQ facts
