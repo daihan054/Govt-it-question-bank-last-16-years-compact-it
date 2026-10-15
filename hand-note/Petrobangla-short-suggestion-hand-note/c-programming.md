@@ -338,14 +338,328 @@ r = a + b * c - 10 / 5 % 3;
 - Most mistakes come from **assuming** how C behaves instead of **checking the rule**. The sub-sections below cover the rules that trip students up most often in this exam bank.
 - Analogy: you are a "human CPU". You keep a small notebook (a **trace table**) with one column per variable and update it after every statement.
 
-```mermaid
-flowchart TD
-    A["Read the code line by line"] --> B["Substitute the current value of every variable"]
-    B --> C["Apply operator precedence & associativity"]
-    C --> D["Apply type conversion rules (char/int/float mixing)"]
-    D --> E["Update variables in the exact order the operators run"]
-    E --> F["Write down what printf/cout actually prints"]
+| # | Step | What to watch for |
+|---|---|---|
+| 1 | **Read line by line** and keep a **variable table** on paper | never trace in your head — write every variable's current value down |
+| 2 | **Substitute the current value** of every variable into the expression | the value *at that moment*, not its final value |
+| 3 | Apply **precedence and associativity** | `*` `/` `%` before `+` `-`; **assignment is right-associative**; `++`/`--` bind tighter than arithmetic |
+| 4 | Apply **type conversion** | mixing `int` with `float` promotes to `float`; **`5/2` is `2` but `5.0/2` is `2.5`**; `char` is promoted to `int` |
+| 5 | **Update variables in the order the operators actually run** | **`i++` uses the old value then increments; `++i` increments first** |
+| 6 | Write down **exactly what `printf` prints** | the format specifier decides: `%d` on a float, or a missing argument, prints garbage |
+
+**The traps that account for most output-tracing marks.** `i++` vs `++i` — `x = i++` gives x
+the **old** i. **Integer division truncates**, so `7/2` is `3`, never `3.5`. **`%` works only
+on integers.** A **`char` promoted to `int`** prints its ASCII code with `%d` (`'A'` → 65).
+A **missing `break` in a `switch` falls through** into the next case and keeps executing.
+`=` (assign) is not `==` (compare), and `if (x = 5)` is always true. **`&&` and `||`
+short-circuit**, so the right-hand side may never run — `if (p != NULL && p->x)` is safe for
+exactly that reason. And in a `for` loop, **`continue` still runs the update expression**
+while in a `while` loop it does not, which is how accidental infinite loops are written.
+
+### Step-by-step method for any "find the output" question
+1. **Check for errors first.** Missing `;`, undeclared variable, `case` with a variable, `float` in switch, `const` changed → the answer is "compile error", not an output.
+2. **Write a trace table**: one column per variable, one row per step / loop round.
+3. **Expand each expression** with precedence, then evaluate left to right where the rule says so.
+4. **Watch the format specifier**: `%d` prints int, `%c` prints a character, `%f` prints 6 decimals (`2.500000`), `%x` prints hex, `%o` octal, `%u` unsigned.
+5. **Write the exact printed text**, including spaces and `\n`. If the code has a `printf` with no `\n`, numbers join together (`123`).
+6. In a written exam, **show each step** (the examiner asks "show each steps").
+
+**Worked trace example (digit loop, input 1221):**
+```c
+int n = 1221, r = 0, t = n;
+while (n > 0) {
+    r = r * 10 + n % 10;
+    n = n / 10;
+}
+if (r == t) printf("Palindrome"); else printf("Not palindrome");
 ```
+| Round | n % 10 | r | n after `/10` |
+|---|---|---|---|
+| 1 | 1 | 1 | 122 |
+| 2 | 2 | 12 | 12 |
+| 3 | 2 | 122 | 1 |
+| 4 | 1 | 1221 | 0 (stop) |
+
+Output: `Palindrome`. For input 3456 → r = 6543 ≠ 3456 → `Not palindrome`.
+
+### Operator precedence and associativity
+- **Precedence** decides which operator runs first when different operators are mixed in one expression. **Associativity** decides the direction (left-to-right or right-to-left) when two operators in the expression have the *same* precedence.
+- From highest to lowest precedence: `() [] . ->` and postfix `++ --` → unary `++ -- + - ! ~ (type) * & sizeof` → `* / %` → `+ -` → `<< >>` → `< <= > >=` → `== !=` → `&` → `^` → `|` → `&&` → `||` → `?:` → assignment (`= += -=` ...) → `,` (comma, lowest of all).
+- Multiplicative and additive groups, and most comparison/logical groups, run **left-to-right**. Unary operators, the ternary `?:`, and assignment run **right-to-left**.
+
+```c
+printf("%d", 10 + 20 * 30);     // 610, NOT 900 — * runs before +
+printf("%d", 100 / 5 % 2);      // 0   — / and % share precedence, left to right: (100/5)%2 = 20%2 = 0
+int exp = 100 + 200/10 - 3*10;  // 90  — (200/10)=20 and (3*10)=30 happen first, then 100+20-30
+```
+
+- **C never chains comparisons** the way some other languages do. `c > b > a` is read as `(c > b) > a`, not "is b between a and c".
+  ```c
+  int a = 10, b = 20, c = 30;
+  if (c > b > a)  // ((30 > 20) > 10) = (1 > 10) = 0 (false) — surprising!
+  ```
+- The **comma operator** has the lowest precedence of all and evaluates left to right, but the value of the *whole* expression is only the last part:
+  ```c
+  int a;
+  a = 1, 2, 3;   // a = 1  (the assignment binds tighter than the comma here)
+  a = (1, 2, 3); // a = 3  (brackets force the comma first; last value wins)
+  ```
+- Associativity only fixes the *order operators combine*, **not** the order function calls or operands are evaluated. `f1() + f2()` does not guarantee `f1()` runs before `f2()` — that order is compiler-dependent and is a classic trick question.
+
+### Sequence points and undefined behaviour
+- A **sequence point** is a point where all side effects of earlier code are finished and no side effect of later code has started.
+- Sequence points exist: at the end of a full expression (`;`), after the first operand of `&&`, `||`, `?:` and the comma operator, at `return`, and in the controlling expression of `if`, `switch`, `while`, `do-while` and each part of `for`.
+- Changing the same variable twice between two sequence points is **undefined behaviour (UB)**. Example from GfG: `int i = 8; int p = i++ * i++;` may give 64, 72 or something else.
+- `f1() + f2()` where both print → output may be "GeeksforGeeks" or "forGeeksGeeks". But `f1() && f2()`, `(f1(), f2())` and `f1() ? f2() : 3` **guarantee** f1 runs first.
+- In an MCQ, if one option says "compiler dependent / undefined", it is usually the correct one for `i++ + ++i` style code.
+
+### Short-circuit evaluation (very common trap)
+- `&&` stops as soon as the left side is **false** (0); `||` stops as soon as the left side is **true** (non-zero).
+```c
+int i = 0, j = 5;
+if (i && j++) { }       /* i is 0, so j++ never runs   */
+printf("%d", j);        /* prints 5                    */
+int k = (j > 1) || (i++);
+printf("%d %d", k, i);  /* prints 1 0 — i++ skipped    */
+```
+
+### Pre-increment vs post-increment (and decrement)
+- `++x` (**pre/prefix**) increments **first**, then the new value is used in the expression.
+- `x++` (**post/postfix**) uses the **current** value in the expression first, then increments **afterward**.
+- The same rule mirrors for `--x` and `x--`.
+
+| Form | What happens | Example (`x = 5`) |
+|---|---|---|
+| `++x` (pre-increment) | `x = x + 1;` then use `x` | `printf("%d", ++x);` → prints `6` |
+| `x++` (post-increment) | use `x`, then `x = x + 1;` | `printf("%d", x++);` → prints `5` (x becomes 6 after) |
+| `--x` (pre-decrement) | `x = x - 1;` then use `x` | `printf("%d", --x);` → prints `4` |
+| `x--` (post-decrement) | use `x`, then `x = x - 1;` | `printf("%d", x--);` → prints `5` (x becomes 4 after) |
+
+- Postfix `++`/`--` (as a postfix operator) sits at a **higher** precedence level than prefix `++`/`--` (which is grouped with the other unary operators), and the two directions of associativity differ — this is why mixing them in one expression (`i++ + ++i`) is undefined behaviour and should never appear as "correct" output in a real compiler, even though some textbooks still ask it.
+- Safe worked example (each statement has only one change):
+```c
+int a = 5, b;
+b = a++;      /* b = 5, a = 6 */
+b = ++a;      /* a = 7, b = 7 */
+b = a-- + 2;  /* b = 9, a = 6 */
+printf("%d %d", a, b);   /* 6 9 */
+```
+
+### Implicit type conversion (type promotion)
+- When an expression mixes different data types, the compiler **automatically converts** the lower-ranked type to the higher-ranked type before doing the operation, so no information is lost mid-calculation. This is called **implicit conversion** or **type promotion**.
+- Rank, low to high: `char` → `short` → `int` → `long` → `long long` → `float` → `double` → `long double`.
+- **Promotion** (low rank → high rank, e.g. `int` to `float`) is safe. **Demotion** (high rank → low rank, e.g. `float` to `int`, or `int` to `char`) can silently lose data.
+
+```c
+char  c = 'A';
+printf("%d", c);          // 65   — the ASCII code is printed
+printf("%c", 66);         // B    — 66 read back as a character
+
+float f = 3.7;
+printf("%d", (int) f);    // 3    — the fractional part is simply discarded, not rounded
+
+int a[10];
+printf("%lu", sizeof(a)); // 40   — sizeof(int)=4, 10 elements => 40 bytes
+```
+- **Demotion gotchas**: assigning a value bigger than a `short`/`char` can hold gives an **unpredictable** result (only the low-order bits survive); converting `float`/`double` to `int` always **truncates towards zero**, it never rounds.
+- `5 / 2` = `2` (both int), but `5 / 2.0` = `2.5` and `(float)5 / 2` = `2.5`. `float x = 5 / 2;` stores `2.0` because the division is done in int first.
+- Comparing `float` with a double literal: `float f = 0.1; if (f == 0.1)` is **false**, because `0.1` is a double and the float copy lost precision.
+
+### printf / scanf return values
+- `printf` **returns the number of characters printed** (negative on error). `printf("%d", printf("CODING"));` prints `CODING6`.
+- Nested: `printf("%d", printf("%d", 1234));` → inner prints `1234` and returns 4 → final output `12344`.
+- `scanf` **returns the number of inputs read successfully** (or `EOF` on failure before the first one).
+
+### Errors you may be asked to name
+| Error type | When found | Example |
+|---|---|---|
+| **Syntax error** (compile-time) | Compiler, while translating | Missing `;`, missing brace, undeclared variable, `while(.)` |
+| **Semantic error** | Compiler | `a + b = c;` → "lvalue required" |
+| **Linker error** | Linking stage | Writing `Main()` instead of `main()` → "undefined reference to main" |
+| **Run-time error** | While the program executes | Division by zero, accessing invalid memory, infinite recursion (stack overflow) |
+| **Logical error** | Program runs but gives wrong output | `for(i=0;i<3;i++);` — semicolon makes the loop body empty |
+
+- "Error due to violation of a programming (grammar) rule" → **syntax error**.
+- "Error generated when the program is being executed" → **run-time error**.
+- Pseudocode example of a run-time error: `read a, b; c = a / b; print c` — runs fine until the user enters `b = 0`, then it crashes.
+
+### Recursive function tracing
+- Expand the calls like a tree, then add the results while coming back.
+```c
+int fun(int x, int y) {
+    if (y == 0) return 0;
+    return x + fun(x, y - 1);
+}
+/* fun(4,3) = 4 + fun(4,2) = 4 + 4 + fun(4,1) = 4+4+4+fun(4,0) = 12 */
+```
+- So this `fun` does **multiplication by repeated addition** (x*y). A version with `x * fun(x, y-1)` and base `return 1` computes **x to the power y** (4³ = 64). Always check the base case and the operator to say "what does the function do?".
+
+### Other classic control-flow traps in this bank
+- **`=` vs `==`**: `if (x = 0)` *assigns* 0 to `x` (which is false, so the block never runs) instead of *comparing*. This compiles without error in C, which is what makes it dangerous.
+- **Missing `break` in `switch`**: execution **falls through** to every case below the matching one until it hits a `break` or the end of the switch.
+  ```c
+  int x = 2;
+  switch (x) {
+      case 1: printf("1");
+      case 2: printf("2");   // matches, no break
+      case 3: printf("3");   // falls through
+      default: printf("D");  // falls through too
+  }
+  // Output: 23D
+  ```
+- **A stray semicolon after a loop header** ends the loop immediately, and everything after it runs only once:
+  ```c
+  for (i = 0; i < 5; i++);   // the ; ends the loop body here — it does nothing 5 times, i just becomes 5
+      printf("%d", i);       // runs ONCE, prints 5
+  ```
+- **Integer division truncates towards zero**, and `%` takes the sign of the left operand: `5/2` is `2`, `-5/2` is `-2` (not `-3`), `-5%2` is `-1`.
+- **Double decrement skips zero** (GfG set 1): `for(n=7; n!=0; n--) printf("n = %d", n--);` → n goes 7, 5, 3, 1, −1 ... never 0 → **infinite loop**.
+- **continue in do-while** jumps to the condition: with `while(false)` the body runs only once.
+- **Macro replacement happens before compiling**: `#define SQ(x) x*x` then `SQ(2+3)` → `2+3*2+3` = 11, not 25.
+- **Static variables keep their value** between calls; local `auto` variables are re-created each call.
+- **Uninitialised local variables** hold garbage; global and static ones start at 0.
+- **sizeof on a type is fixed**: with 4-byte int, `sizeof(int)` = 4, `sizeof(char)` = 1, `sizeof(double)` = 8, `sizeof(arr)/sizeof(arr[0])` = number of elements.
+- **Character arithmetic**: `'A' + 1` = 66, `printf("%c", 'a' - 32)` = `A`.
+- **Shift tricks**: `x << 1` = x × 2, `x >> 1` = x / 2 (for positive x). `printf("%x", -1 << 1)` → `fffffffe` on 32-bit int.
+
+### Comparison: compile-time vs run-time vs logical error
+| Point | Compile-time | Run-time | Logical |
+|---|---|---|---|
+| Program compiles? | No | Yes | Yes |
+| Program runs? | No | Starts, then crashes/aborts | Yes, fully |
+| Output | None | Partial / error message | Wrong answer |
+| Found by | Compiler | OS / runtime | Programmer testing |
+
+### Common exam traps & quick MCQ facts
+- `10 + 20 * 30` = 610; `100 / 5 % 2` = 0.
+- `c > b > a` with 10, 20, 30 is **false** (0).
+- `a = 1, 2, 3;` gives a = 1; `a = (1, 2, 3);` gives a = 3.
+- `printf` returns the **count of characters** printed; `scanf` returns the **count of items** read.
+- `i++ * i++` and `i++ + ++i` → **undefined / compiler dependent**.
+- `&&` and `||` are **short-circuit** — the right side may never run.
+- `float` → `int` cast **truncates** (3.7 → 3, −3.7 → −3).
+- `5/2` = 2; `-5/2` = −2; `-5 % 2` = −1; `5 % -2` = 1.
+- `%f` prints 6 digits after the point by default (`2.500000`).
+- A `;` after `for(...)` or `if(...)` makes an empty body.
+- `if(x = 5)` is always true (assigns 5); `if(x = 0)` is always false.
+- Error from breaking a language rule = **syntax error**; error during execution = **run-time error**.
+- `Main()` instead of `main()` gives a **linker** error.
+- Division by zero (integer) = **run-time** error.
+
+### How to answer the previous questions
+- **"Find output / what will be the output / determine output"** (MCQ and written) — follow the 6-step method; make a trace table; check errors, precedence, ++/--, integer division, format specifiers and missing `\n`.
+- **"Assume int is 4 bytes, predict the output"** — it is a `sizeof` or pointer-arithmetic question; multiply element count × 4 (or move the pointer by 4 bytes per step).
+- **"How many times will the loop iterate?" / "Which for loop is invalid?"** — see the Loops topic (b − a rule, two semicolons rule, double-decrement trap).
+- **"Consider fun(x, y) ... value of fun(4,3)?" / "What does the function do?"** — expand the recursion tree and name the operation (multiply, power, sum of digits, GCD, etc.).
+- **"Which type of error is generated when the program is executed?"** → run-time error. **"Error due to violation of programming rule"** → syntax (compile-time) error.
+- **"What will happen if this program is compiled and executed?"** — check first for compile errors (e.g. changing a `const`, using `continue` in switch, float in switch) before tracing.
+- **"Using pseudocode give an example of a run-time error"** — division by a user-entered zero, array index out of range, or opening a missing file then reading it.
+- **"Find the error / find the mistake and correct it / correct the errors and write the output"** — scan for missing `;`, wrong `&` in scanf, `=` vs `==`, wrong format specifier, missing `break`, undeclared variable, wrong `main` signature; rewrite the fixed lines, then trace.
+- **"Fill in the gap and find output"** — decide what statement makes the program logically correct (often the update `i++` or `n = n/10`), then trace.
+- **"Explain the while part step by step for input 1221 and 3456"** — use the digit trace table above (palindrome / reverse logic).
+- **"f(arr, 2), f(arr, 3), ... with arr[] = {0,1,1,0,1,1,0,1}"** — trace the function separately for each n; usually it counts or sums the first n elements (e.g. count of 1s in the first n items: 1, 2, 3, 5).
+- **"Write the function for which the output is 1 for that input"** — design a small function with an `if` that returns 1 for the given condition (e.g. palindrome check returning 1/0).
+- **"Output in C and Java"** — same rules for arithmetic, but Java has fixed sizes, no pointers, and `i = i++` behaves in a defined way in Java (value stays the same).
+- **Python output question** — same tracing method; remember `//` is integer division, `/` gives float, and `print` adds a newline.
+
+*Source (GfG): Operator Precedence and Associativity in C, Increment and Decrement Operators in C, Implicit Type Conversion in C with Examples, Errors in C/C++, Sequence Points in C, Return values of printf() and scanf(), Output of C Programs Set 1 — https://www.geeksforgeeks.org/c/operator-precedence-and-associativity-in-c/ , https://www.geeksforgeeks.org/c/increment-and-decrement-operators-in-c/ , https://www.geeksforgeeks.org/c/implicit-type-conversion-in-c-with-examples/ , https://www.geeksforgeeks.org/c/errors-in-cc/ , https://www.geeksforgeeks.org/c/sequence-points-in-c-set-1/ , https://www.geeksforgeeks.org/c/return-values-of-printf-and-scanf-in-c-cpp/ , https://www.geeksforgeeks.org/c/output-of-a-program-set-1/*
+
+**Previous MCQ questions:**
+- **Find Output:** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xviii (ET: DU)]*
+- **Find Output:** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xviii (ET: DU)]*
+- **What will be the output of the following C code?** *[Combined Bank Officer (IT) 04.10.2024 compact it 16 (ET: BIBM)]*
+- **What will be the output of the following C code?** *[Combined Bank Officer (IT) 04.10.2024 compact it 16 (ET: BIBM)]*
+- **What will be the output of the following C code?** *[Combined Bank Officer (IT) 04.10.2024 compact it 16 (ET: BIBM)]*
+- **What will be the output of the following C code?** *[Combined Bank Officer (IT) 04.10.2024 compact it 17 (ET: BIBM)]*
+- **What will be the output of the following C code?** *[Combined Bank Officer (IT) 04.10.2024 compact it 17 (ET: BIBM)]*
+- **What will be the output of the following C code?** *[Combined Bank Officer (IT) 04.10.2024 compact it 17 (ET: BIBM)]*
+- **What will be the output of this C program?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 19 (ET: BIBM)]*
+- **Which of the following Output of this program?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 21 (ET: BIBM)]*
+- **Given Output:** *[Combined Bank Assistant Programmer 09.02.2024 compact it 21 (ET: BIBM)]*
+- **How many times will loop iterate?** *[NPCBL Executive Trainee (Software) 2023 compact it 38 (ET: N/A)]*
+- **What will be the output of the following “C” code fragment?** *[NPCBL Executive Trainee (Software) 2023 compact it 40 (ET: N/A)]*
+- **Determine Output:** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 26 (ET: BIBM)]*
+- **Determine Output:** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 27 (ET: BIBM)]*
+- **Assume that the size of an integer is 4 bytes, predict the output of following program.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 28 (ET: BIBM)]*
+- **Which is the correct output?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)]*
+- **Which is correct output?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 130 (ET: N/A)]*
+- **Find the correct output:** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 130 (ET: N/A)], [Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 166 (ET: N/A)]*
+- **What is the correct output of the following C program statements?** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 81 (ET: N/A)], [6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 88 (ET: N/A)], [Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 186 (ET: N/A)]*
+- **What is the output for the following C code segment?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 84 (ET: N/A)]*
+- **Consider the function fun (x, y) below. That is the value of fun (4, 3)?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 87 (ET: N/A)]*
+- **What does the following function do?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 87 (ET: N/A)]*
+- **Find Output:** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 90 (ET: N/A)]*
+- **Find the output:** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 163 (ET: N/A)]*
+- **What will be the output of following code?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 164 (ET: N/A)]*
+- **What will be the output of the given line?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 165 (ET: N/A)]*
+- **Which for loop statement is invalid?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 167 (ET: N/A)]*
+- **Which type of following errors is generated when the program is being execute?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 159 (ET: N/A)]*
+- **Which is the correct output?** *[Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 180 (ET: N/A)]*
+- **What will happen if this C program is compiled and executed?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 152 (ET: DU)]*
+- **What will be the output of this C program?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 153 (ET: DU)]*
+- **What will be the output of this C program?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 153 (ET: DU)]*
+- **If any error occurs due to violation of programming rule is ________.** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 173 (ET: N/A)]*
+- **Find output in C- Program:** *[BPSC Assistant Network Engineer 2019 compact it 198 (ET: N/A)]*
+- **What will be output if you compile & and execute following C code?** *[Bangladesh Bank Assistant Programmer 2011 compact it 272 (ET: N/A)]*
+
+**Previous Written questions:**
+- **C output problem.** *[DPDC Assistant Engineer (CSE) 17.10.2025 compact it 1453 (ET: N/A)]*
+- **What will be the output of following program?**
+- **(b) Find out the output of this program.**
+- **Find the output of the following program:** *[BREB Assistant Programmer (AP) 21.02.2025 compact it 1334 (ET: N/A)]*
+- **Output problem:** *[BREB Assistant Programmer 18.02.2023 compact it 470 (ET: N/A)]*
+- **Output problem:** *[BREB Assistant Programmer 18.02.2023 (ET: N/A)]*
+- **Explain following program while part in step for the input 1221 and 3456 and also write the output of the program. (সম্পূর্ণ প্রশ্ন সংগ্রহ করা সম্ভব হয় নি!!)** *[BAPEX Assistant General Manager (ICT) 20.01.2023 compact it 463 (ET: BUET)]*
+- **Write the function for which the output is 1 for that input.** *[BAPEX Assistant General Manager (ICT) 20.01.2023 compact it 463 (ET: BUET)]*
+- **In the below C code. Write the Output on below table based on code and left side. And also explain the line 7-11 in below code.**
+- **C programming output problem.** *[Teletalk Assistant Manager (IT) 2023 compact it 468 (ET: N/A)]*
+- **What is the output of code snippet?** *[BICIC Assistant Programmer 2022 compact it 631 (ET: BUET)]*
+- **নিচের পাইথন program এর Output বের কর:** *[BTCL Junior Assistant Manager 2022 compact it 641 (ET: BUET)]*
+- **Output Tracing:** *[NSDA Assistant Programmer Date: 04-03-2022 compact it 657 (ET: N/A)]*
+- **Find the output of the following program:** *[DESCO Assistant Engineer (CSE) 10.09.2022 compact it 699 (ET: BUET)]*
+- **Find the output of the following program:** *[DESCO Assistant Engineer (CSE) 10.09.2022 compact it 699 (ET: BUET)]*
+- **What will be the output of the program?** *[Telephone Shilpa Sangstha Ltd. (TSS) Assistant Programmer 2022 compact it 717 (ET: N/A)]*
+- **What is the output of the following code?** *[NWPGCL Junior Assistant Manager (IT) 2022 compact it 731 (ET: N/A)]*
+- **Output programs:** *[BOF Assistant Programmer 2022 compact it 733 (ET: MIST)], [Water Supply and Sewerage Authority (WASA); Assistant Programmer 25.11.2022 compact it 763 (ET: N/A)]*
+- **Write down the output from following statement:** *[Pubali Bank Limited; Assistant Engineer (SD) 2022 compact it 758 (ET: N/A)]*
+- **(ii) নিচের C প্রোগ্রামটির ভুলগুলো সঠিক করুন এবং প্রোগ্রামটির আউটপুট লিখুন।** *[BPSC Assistant Programmer (Ministry of Commerce) 2021 compact it 783 (ET: N/A)]*
+- **Find the Output of following C Program:** *[BCC Assistant Programmer 12.02.2021 compact it 812 (ET: BUET)]*
+- **Write Output from below code:** *[BITAC Assistant Maintenance Engineer (ICT) 2021 compact it 819 (ET: BUET)]*
+- **Fill in the gape and find output of the following program:** *[Titas Gas Assistant Engineer (CSE) 2021 compact it 823 (ET: BUET)]*
+- **Find out program output of f(\text{arr}, 2), f(\text{arr}, 3), f(\text{arr}, 5), f(\text{arr}, 8). \text{arr}[] = [0, 1, 1, 0, 1, 1, 0, 1]** *[JGTDSL Assistant Engineer (CSE) 08.10.2021 compact it 861-862 (ET: N/A)]*
+- **Output of the following program:** *[APSCL Assistant Engineer (ICT/MIS) 12.11.2021 compact it 868 (ET: BUET)]*
+- **Find the output of following program:** *[BGDCL (Bakhrabad Gas) Assistant Engineer (CSE) 19.11.2021 compact it 875 (ET: BUET)]*
+- **Output of the following program:** *[NWPGCL Assistant Engineer (IT) 03.12.2021 compact it 878-879 (ET: BUET)]*
+- **Find Output:** *[NESCO Junior Assistant Manager (ICT) 2021 compact it 911-912 (ET: BUET)]*
+- **Find the output of the following program. You must show each staps.** *[NRCC Assistant Programmer 2021 compact it 931 (ET: N/A)]*
+- **Find out the output of the following program.** *[SGFL Assistant General Engineer 2021 compact it 935 (ET: BUET)]*
+- **After compilation and execution, what will be output in the following code:** *[DPDC ( Technical part) JAM (ICT) 2020 compact it 972 (ET: BUET)]*
+- **Write down the output of following program:** *[NACTAR Assistant Instructor (ICT) 2020 compact it 991 (ET: N/A)]*
+- **What will be the output in C and java code? (i) C program:** *[Combined 4 Banks Assistant Programmer 2020 compact it 1003 (ET: DU)]*
+- **a) Using Pseudocode give an example of run time error.** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1035-1036 (ET: BUET)]*
+- **Find the Output:** *[Sundharban Gas Assistant Programmer 2020 compact it 1047 (ET: N/A)]*
+- **Find the error of given code** *[Combined 5 Banks Assistant Maintenance Engineer 2019 compact it 1055 (ET: AUST)]*
+- **What is the output of following code?** *[Bangladesh Competition Commission Programmer 2019 compact it 1062 (ET: DU)]*
+- **Find the output of a program:** *[DESCO Assistant Engineer (CSE) 2019 compact it 1117 (ET: BUET)]*
+- **Find the output of the code:** *[DESCO Sub-Assistant Engineer (CSE) 2019 compact it 1120 (ET: BUET)]*
+- **What is the output of the following program?** *[NPCBL Junior Technical Engineer 2019 compact it 1148 (ET: BUET)]*
+- **Find the output of the following code:** *[Dutch Bangla Bank Assistant Network/Hardware Engineer 2019 compact it 1160 (ET: BUET)]*
+- **Find the output of the following code:** *[Dutch Bangla Bank Assistant Network/Hardware Engineer 2019 compact it 1160-1161 (ET: BUET)]*
+- **What is the output of following program?** *[Sonali & Janata Bank Senior Officer (IT/ICT) 2018 compact it 1166 (ET: N/A)]*
+- **Find the output of following program.** *[Palli Sanchay Bank Assistant Programmer 2018 compact it 1169 (ET: N/A)]*
+- **Find the output following program:** *[Palli Sanchay Bank Assistant Database Administrator 2018 compact it 1170 (ET: N/A)]*
+- **Find the output of following program.** *[Palli Sanchay Bank Programmer 2018 compact it 1171 (ET: N/A)]*
+- **What will be the output of following program?** *[Bangladesh Water Development Board Assistant Programmer 2018 compact it 1190 (ET: N/A)]*
+- **Write output:** *[Jiban Bima Corporation Assistant Programmer 2018 compact it 1212 (ET: N/A)]*
+- **Write output:** *[Jiban Bima Corporation Assistant Programmer 2018 compact it 1212 (ET: N/A)]*
+- **Find output:** *[NWPGCL Assistant Engineer (CSE) 2018 compact it 1213 (ET: N/A)]*
+- **Find the mistake in the following program and write it correct form.** *[Investment Corporation Bangladesh Assistant Programmer 2017 compact it 1216 (ET: N/A)]*
+- **Find the output of a program.** *[BTCL Assistant Manager (Technical) 2017 compact it 1255 (ET: N/A)]*
+- **Write output:** *[BCC Assistant Programmer 2017 compact it 1257 (ET: N/A)]*
+- **Write output:** *[BCC Assistant Programmer 2017 compact it 1257-1258 (ET: N/A)]*
+- **Write output:** *[BCC Assistant Programmer 2017 compact it 1258 (ET: N/A)]*
+- **Write output:** *[DESCO Assistant Engineer (CSE) 2016 compact it 1268 (ET: N/A)]*
+- **Write output:** *[DESCO Assistant Engineer (CSE) 2016 compact it 1268 (ET: N/A)]*
 
 ### Step-by-step method for any "find the output" question
 1. **Check for errors first.** Missing `;`, undeclared variable, `case` with a variable, `float` in switch, `const` changed → the answer is "compile error", not an output.
@@ -947,14 +1261,30 @@ for (int i = 0; i < 5; i++) printf("%d ", ptr[i]);   // 0 0 0 0 0
   - **Base case** — the simplest input, answered directly, with **no further recursive call**.
   - **Recursive case** — calls the function again with a **smaller/simpler** input, moving it closer to the base case.
 
-```mermaid
-flowchart TD
-    A["fact(3)"] --> B["fact(2)"]
-    B --> C["fact(1)"]
-    C --> D["base case: return 1"]
-    D --> E["fact(2) returns 2*1=2"]
-    E --> F["fact(3) returns 3*2=6"]
 ```
+  winding down (calls pile up on the stack)      unwinding (values return)
+
+  fact(3)  -> 3 * fact(2)
+               |                                 fact(3) returns 3 * 2 = 6   <-- answer
+               v                                        ^
+            fact(2)  -> 2 * fact(1)                      |
+                          |                       fact(2) returns 2 * 1 = 2
+                          v                              ^
+                       fact(1)  -> BASE CASE ----------> returns 1
+```
+
+*Read the left column downwards, then the right column upwards. **Nothing is computed on
+the way down** — each call just suspends itself and calls a smaller version, piling a new
+**stack frame** on top. Only the **base case** returns an actual value, and the
+multiplication happens on the way back **up**.*
+
+*Every recursive function needs two things: a **base case** that returns without
+recursing, and a **recursive case that moves towards it**. Omit or never reach the base
+case and the frames pile up until the process dies — a **stack overflow**. Note the cost
+the diagram makes visible: recursion uses **O(n) stack space** for n calls where the
+equivalent loop uses O(1), and it is slower because of the call overhead — but it is far
+clearer for naturally recursive problems (factorial, Fibonacci, Tower of Hanoi, tree
+traversal, DFS). **Tower of Hanoi with n discs takes 2ⁿ − 1 moves.***
 Calls go **down** to the base case, then answers come back **up**, combining on the way.
 
 **Simple GfG example (print levels):**

@@ -772,14 +772,77 @@ Final: AX = 3, BX = 5, CX = 3. The trick: always track each register and each fl
 
 Choosing the right addressing mode matters for speed: immediate and register modes need no memory access and are fastest, while modes that touch memory are slower but essential for working with arrays, records and pointers.
 
-```mermaid
-flowchart LR
-    I["Instruction"] --> M{"Addressing mode"}
-    M --> R["Register - fastest"]
-    M --> Im["Immediate - constant in instruction"]
-    M --> D["Direct or Indirect - one memory access"]
-    M --> C["Based or Indexed - arrays and records"]
-```
+| Mode | Where the operand is | 8086 example | Speed |
+|---|---|---|---|
+| **Register** | **in a CPU register** | `MOV AX, BX` | **fastest** — no memory access at all |
+| **Immediate** | **inside the instruction itself** | `MOV AX, 5000H` | very fast, but the value is fixed at assembly time |
+| **Direct** | at an **address given in the instruction** | `MOV AX, [2000H]` | one memory access |
+| **Register indirect** | at the address **held in a register** | `MOV AX, [BX]` | one memory access; the address can change at run time |
+| **Based** | **base register + displacement** | `MOV AX, [BX+4]` | for **records/structs** — base points at the record, displacement picks the field |
+| **Indexed** | **index register + displacement** | `MOV AX, [SI+2]` | for **arrays** — displacement is the array start, index walks the elements |
+| **Based-indexed** | **base + index (+ displacement)** | `MOV AX, [BX+SI+4]` | for **2-D arrays and arrays of records** |
+
+**Why so many modes exist** is the real question: they let one instruction reach data whose
+location is **not known until the program runs**. Immediate and direct are fixed at assembly
+time; everything from register-indirect downwards computes the address **during execution**,
+which is what makes loops over arrays possible at all — increment the index register and the
+same instruction now reaches the next element.
+
+**The ordering by speed** is also examined: **register > immediate > direct > indirect >
+based/indexed**, because each step adds either a memory access or an address calculation.
+In the 8086, **BX, BP are the base registers and SI, DI the index registers**; the address
+the instruction computes is the **effective address (EA)**, which the BIU then turns into a
+**physical address** with `segment × 10H + EA`.
+Each mode is suited to a different kind of data: constants, registers, single variables, or structured data like arrays.
+
+### Common exam traps & quick MCQ facts
+
+- In `START: MOV AX, BX`, **MOV is the mnemonic (opcode)**; START is a label; AX, BX are operands.
+- "EA = constant + contents of a register" → **indexed / based (displacement) addressing mode**.
+- `MOV AX, 1234H` = **immediate**; `MOV AX, [1234H]` = **direct**; `MOV AX, BX` = **register**.
+- Destination can never be immediate; memory-to-memory MOV is not allowed.
+- **CMP** = SUB without storing; **TEST** = AND without storing.
+- **JBE** jumps if CF = 1 or ZF = 1 (unsigned).
+- **ADC** adds the carry flag too; **SBB** subtracts the borrow.
+- **CLD** makes DF = 0 → SI/DI increment in string instructions; **STD** makes them decrement.
+- **LDS** loads a register and **DS**; **LES** loads a register and **ES**; **LEA** loads only the offset.
+- **PUSHF** pushes the flag register; PUSH decreases SP by 2.
+- Base registers: BX, BP. Index registers: SI, DI.
+- Physical address = segment × 16 + offset (20-bit address, 1 MB space).
+- The assembler converts mnemonics to machine code.
+
+### How to answer the previous questions
+
+- **"In START: MOV AX, BX, MOV is…"** → the mnemonic / opcode (operation code).
+- **"EA = constant + contents of register" mode** → indexed (displacement) addressing; give `MOV AX, [SI+2000]`.
+- **"Which is immediate mode in 8086?"** → the option with a constant and no brackets, e.g. `MOV AX, 1234H`.
+- **"Consider the following program fragment…"** → trace register and flag values line by line like the traced example above.
+- **Mnemonic vs machine code** → use the comparison table; mention the assembler.
+- **Direct vs immediate vs register addressing** → definitions + the AX-after table + speed order.
+- **Difference between two instructions** (e.g. `MOV AX,1234H` vs `MOV AX,[1234H]`, or `LEA` vs `MOV`, `CMP` vs `SUB`) → state what each stores and where.
+- **ADC, CMP, JBE / ADC, XCHG, POP, JNZ / LDS, PUSHF, TEST, CLD** → one row each from the "asked by name" table, plus a one-line example.
+- **Four common rules of assembly language** → pick four from the rules list (destination first, no mem-to-mem, no immediate destination, same size). For "types of hazard" → structural, data and control hazards (see the Instruction Pipelining topic).
+- **Describe addressing modes of 8086** → list all modes with EA formula and example from the big table, plus the physical address worked example.
+- **Propagation vs transmission delay** (appears in this list) → propagation delay = distance / signal speed; transmission delay = packet size / bandwidth (not from GfG; see Computer Networks note).
+
+*Source (GfG): Addressing modes in 8086 microprocessor, 8086 Instruction Set, Program execution transfer instructions in 8086, Data transfer instructions in 8086 — https://www.geeksforgeeks.org/computer-organization-architecture/addressing-modes-8086-microprocessor/, https://www.geeksforgeeks.org/electronics-engineering/8086-instruction-set/, https://www.geeksforgeeks.org/program-execution-transfer-instructions-8086-microprocessor/, https://www.geeksforgeeks.org/data-transfer-instructions-8086-microprocessor/*
+
+**Previous MCQ questions:**
+- **START:MOV AX, BX একটি assembly language instruction এখানে MOV হলো-** *[BPSC Assistant Network Engineer 2019 compact it 195 (ET: N/A)]*
+- **In which addressing mode, the effective address of the operand is generated by adding a constant value to the contents of the register?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 131 (ET: N/A)]*
+- **Consider the following program fragment in assembly language:** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 107 (ET: N/A)]*
+- **Which is the immediate addressing mode in an 8086 microprocessor?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 164 (ET: N/A)]*
+- **What is the difference between mnemonic codes & machine codes?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+
+**Previous Written questions:**
+- **(a) চয়ন করুন: (i) Propagation delay; (ii) Transmission delay;**
+- **Explain the difference between direct, immediate, and register addressing modes in the 8086 microprocessor.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1424 (ET: E-Zone)]*
+- **(খ) নিচের instruction দুটির মাঝে পার্থক্য লিখুন:** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
+- **(b) Explain the operations of the following instructions: (i) ADC (ii) CMP (iii) JBE** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (CSE) 13.09.2022 compact it 691 (ET: N/A)]*
+- **Assembly Language Instructions এর ক্ষেত্রে নিম্মোক্ত Instructions গুলোর কাজ লিখুন। ADC, XCHG, POP ও JNZ.** *[NWPGCL Assistant Manager(ICT) 2020 compact it 1041 (ET: DPI)]*
+- **Write down four common rules of Assembly language. Write different type of hazard.** *[Sonali & Janata Bank Officer (IT/ICT) 2019 compact it 1104 (ET: AUST)]*
+- **Describe addressing mode of 8086 microprocessors.** *[Bangladesh Bank Assistant Maintenance Engineer 2017 compact it 1225-1226 (ET: N/A)]*
+- **Explain the instructions LDS, PUSHF, TEST and CLD.** *[Multiple Ministry Assistant Programmer 2017 compact it 1235 (ET: N/A)]*
 Each mode is suited to a different kind of data: constants, registers, single variables, or structured data like arrays.
 
 ### Common exam traps & quick MCQ facts
@@ -1591,15 +1654,90 @@ A shorter laser wavelength focuses to a smaller spot, so more pits fit in the sa
 | Removable | Usually fixed | Removable |
 | Capacity | TB | MB–GB |
 
-```mermaid
-flowchart TD
-    A["Secondary Storage"] --> B["HDD - magnetic platters"]
-    A --> C["SSD - NAND flash"]
-    A --> D["Optical - CD/DVD/Blu-ray"]
-    B --> E["Cheap, large, slower"]
-    C --> F["Fast, durable, costlier"]
-    D --> G["Removable, low capacity"]
-```
+| | **HDD** | **SSD** | **Optical (CD/DVD/Blu-ray)** |
+|---|---|---|---|
+| Stores data on | **spinning magnetic platters** read by a moving head | **NAND flash** cells, no moving parts | a **laser** burning/reading pits on a disc |
+| Access time | **milliseconds** (seek + rotational latency) | **microseconds** | slowest |
+| Moving parts | **yes** — fragile, noisy, uses more power | **none** — shock-proof and silent | the disc spins |
+| Cost per GB | **cheapest** | costlier | cheap per disc, tiny capacity |
+| Capacity | very large (TBs) | large | **CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB** per layer |
+| Weakness | mechanical failure, slow seeks | **limited write cycles** (wear levelling spreads them) | removable, slow, easily scratched |
+
+**The numbers worth memorising** are the optical capacities above — they are asked directly.
+**HDD timing** is the other calculation: **access time = seek time + rotational latency +
+transfer time**, and **average rotational latency is half a revolution**, so a **7200 rpm**
+drive gives 60/7200 s per revolution ≈ 8.33 ms, hence **≈4.17 ms** average latency.
+
+**Why SSDs are faster is structural, not incremental**: an HDD must physically move a head
+to the right track and wait for the platter to bring the sector round, so **random access is
+far slower than sequential**; an SSD addresses any cell electronically, so **random and
+sequential speeds are close**. The HDD's geometry terms — **platter, track, sector, cylinder,
+head** — and the fact that a **sector is traditionally 512 bytes** (4 KB on modern drives)
+round out the topic. All three are **non-volatile**, which is what makes them secondary
+storage rather than memory.
+Each branch trades speed and durability against cost and capacity differently.
+
+### Common exam traps & quick MCQ facts
+
+- Tracks are subdivided into **sectors**; same-radius tracks across platters = **cylinder**.
+- Largest part of disk access time = **seek time**.
+- Average rotational latency = **half a revolution** (7200 RPM → 4.17 ms).
+- Disk must be **formatted** before use.
+- Hard disk capacity unit: **Gigabyte / Terabyte** (Hz is a frequency unit, not storage).
+- CD uses **optical / laser** technology; Blu-ray uses a **405 nm blue-violet** laser.
+- Blu-ray > DVD > CD in capacity.
+- SSD stores data in **NAND flash** chips made of **floating-gate transistors**.
+- SSD has **no moving parts** → shock resistant, silent, fast.
+- Magnetic tape is sequential access — good for backup only.
+- Storage outside CPU for large data = **secondary / auxiliary storage**.
+- Removable media: CD, DVD, pen drive, memory card, floppy (not internal RAM).
+- Formatted capacity is always **less** than raw capacity.
+- 1 KB = 2^10 B, 1 MB = 2^20 B, 1 GB = 2^30 B — use powers of 2 to speed up capacity sums.
+
+### How to answer the previous questions
+
+- **Tracks are divided into ___:** sectors.
+- **Disk capacity numericals (MCQ/BPSC/Rupali):** capacity = surfaces × tracks × sectors × bytes; formatted = subtract overhead per sector; transfer rate = bytes/track × rev/s (see examples 1–3).
+- **More data than DVD:** Blu-ray.
+- **Major part of disk access time:** seek time.
+- **Large data outside CPU:** secondary storage.
+- **Not performance characteristics of HDD:** anything other than seek time, latency, access time, transfer rate.
+- **Disk must be ___ before use:** formatted.
+- **Technology in CD:** optical / laser.
+- **Storage device / removable media / what disk drive does:** use classification table; drive reads and writes data.
+- **HDD vs SSD for core banking vs archive:** comparison table + bank scenario paragraph.
+- **Define SSD, working principle, characteristics, uses:** definition + 5 working steps + characteristics list.
+- **Floating gate 0/1:** trapped electrons = 0, no electrons = 1, held by oxide without power.
+- **Unit of HDD:** Gigabyte.
+- **Optical disk read/write:** pits/lands, laser reflection steps, burning dye / phase-change for writing.
+
+*Source (GfG): Hard Disk Drive (HDD) vs Solid State Drive (SSD), Introduction to Solid-State Drive (SSD), Disk Access Time in OS, Optical Storage Systems — https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-hard-disk-drive-hdd-and-solid-state-drive-ssd/, https://www.geeksforgeeks.org/computer-organization-architecture/introduction-to-solid-state-drive-ssd/, https://www.geeksforgeeks.org/operating-systems/disk-access-time-in-os/, https://www.geeksforgeeks.org/computer-organization-architecture/optical-storage-systems/ (floating-gate threshold-voltage detail and CD-R/RW writing method: not from GfG)*
+
+**Previous MCQ questions:**
+- **A hard disk is divided into tracks which are further subdivided into ______** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*
+- **Consider a magnetic disk packed with 32 surfaces. Each surface is divided into 128 tracks while 256 sectors per track. If the size of a sector is 1024 bytes, then what is the total capacity of the disk?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*
+- **DVD এর চেয়ে বেশী Data store করা যায় কোনটিতে?** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*
+- **Which of the following is major part of time taken when accessing data on the disk?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*
+- **Place where large amount of data is stored outside central processing unit is called** *[Probashi Kallyan Bank Assistant Programmer: 2019 compact it 215 (ET: AUST)]*
+- **Which are not performance characteristics of hard disk?** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 239 (ET: N/A)]*
+- **Before a disk can be used to store data, it must be-** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*
+- **Which technology is used in Compact disks?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*
+- **Which of the following is a storage device?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*
+- **What does the disk drive of computer do?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 242 (ET: N/A)]*
+- **Which of the items below are considered removable storage media?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 242 (ET: N/A)]*
+- **A hard disk is divided into tracks which are further subdivided into ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Storage technology selection directly impacts banking operations. Server A will host the Core Banking Database. Server B will host 10 years of immutable archive data. Compare Hard Disk Drives (HDD) and Solid State Drives (SSD).** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
+- **a) Define the term "SSD". Briefly describe the working principle of "SSD".** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1342 (ET: N/A)]*
+- **Write two SSD characteristics?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1462 (ET: N/A)]*
+- **How can you define SSD?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 676 (ET: N/A)]*
+- **(খ) Solid State Drives (SSD) এর কার্যপ্রণালী ও ব্যবহার লিখুন।** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 704 (ET: N/A)]*
+- **In a solid state drive data is sarved to a pool of NAND flash. NAND itself is made up of what are called floating gate transmission. How does floating gate transmission store 0 and 1?** *[BTRC Assistant Director (Technical) 2021 compact it 808-809 (ET: IBA)]*
+- **Which of the following is the unit of Hard Disk Drive? (a) Megaharz (b) Kiloharz (c) Gigabyte (d) None** *[BCC Assistant Programmer 12.02.2021 compact it 812 (ET: BUET)]*
+- **Consider a magnetic disk consisting of 16 heads and 400 cylinders. This disk has four 100-cylinder zones with the cylinders in different zones containing 160, 200, 240. and 280 sectors, respectively. Assume that each sector contains 512 bytes, average seek time between adjacent cylinders is 1 msec, and the disk rotates at 7200 RPM. Calculate the (a) disk capacity (b) maximum data transfer rate.** *[BPSC Assistant Programmer (Ministry of Health) 2021 compact it 915 (ET: N/A)]*
+- **Consider a disk pack with the following specifications- 16 surfaces, 128 tracks per surface, 256 sectors per track and 512 bytes per sector. Answer the following questions: (a) What is the capacity of disk pack? (b) If the format overhead is 32 bytes per sector, what is the formatted disk space? (c) If the disk is rotating at 3600 rpm, what is the data transfer rate?** *[Rupali Bank Limited Assistant Network Engineer (ANE) 2021 compact it 924-925 (ET: CTI)]*
+- **(i) Optical disk কীভাবে data Read/Write করে বর্ণনা করুন।** *[BPSC Assistant Network Engineer 2020 compact it 951 (ET: N/A)], [BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1019 (ET: N/A)]*
 Each branch trades speed and durability against cost and capacity differently.
 
 ### Common exam traps & quick MCQ facts

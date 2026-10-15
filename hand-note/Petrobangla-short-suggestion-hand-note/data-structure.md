@@ -840,15 +840,19 @@ Algorithm (GfG): the first element of preorder (or last of postorder) is the roo
 - Left preorder 5,7,6: root 5, left 7, right 6.
 - Right preorder 3,4,2: root 3, left 4, right 2.
 
-```mermaid
-flowchart TD
-    n1["1"] --> n5["5"]
-    n1 --> n3["3"]
-    n5 --> n7["7"]
-    n5 --> n6["6"]
-    n3 --> n4["4"]
-    n3 --> n2["2"]
 ```
+            1
+          /   \
+         5     3
+        / \   / \
+       7   6 4   2
+```
+
+*The answer tree for that question. No textbook picture can show it, because it is the
+reconstruction of **this** exam's traversals — so check it yourself: read it in-order
+(left, root, right) and you get 7, 5, 6, 1, 4, 3, 2, which is exactly the inorder given in
+the question; read it pre-order (root, left, right) and you get 1, 5, 7, 6, 3, 4, 2, the
+preorder given. Both match, so the reconstruction is correct.*
 
 **Example (postorder + inorder):** postorder 8,9,6,7,4,5,2,3,1 and inorder 8,6,9,4,7,2,5,1,3. Root = 1 (last of postorder). Right subtree = {3}. Left subtree root = 2; its left = {8,6,9,4,7} with root 4, whose left is {8,6,9} with root 6 (children 8 and 9) and right child 7; 2's right child is 5. Longest path 1-2-4-6-8, so height = 4 edges (5 levels).
 

@@ -80,13 +80,87 @@
 - **Emptiness:** remove unreachable states; if no final state is left → empty.
 - **Finiteness:** remove unreachable and dead states; a loop means infinite.
 
-```mermaid
-flowchart LR
-  RE["Regular Expression"] --> N["NFA"]
-  N --> D["DFA"]
-  D --> M["Minimal DFA"]
-  D --> L["Regular Language"]
-```
+| Operator | Meaning | Example |
+|---|---|---|
+| **`*`** (Kleene star) | **zero or more** | `a*` = ε, a, aa, aaa… |
+| **`+`** | **one or more** | `a+` = a, aa, aaa… |
+| **`\|`** | **or** | `a\|b` = a or b |
+| **concatenation** | one after another | `ab` |
+| **`?`** | optional | `a?` |
+
+**Closure properties** (a standard question): regular languages are **closed under union,
+concatenation, Kleene star, intersection and complement** — combine two regular languages
+any of those ways and the result is still regular.
+
+**Where regular expressions are used in a compiler:** the **lexical analyser**. Every token
+class is defined by one — an identifier as `letter(letter\|digit)*`, a number as `digit+`.
+That is why the scanner can be generated automatically while the parser needs a grammar: a
+**regular expression cannot count**, so it can describe tokens but **cannot match balanced
+brackets** — which is precisely the job of the context-free grammar one level up.
+A regular expression, an NFA and a DFA all describe the same class of languages.
+
+
+### Regular expression operators in order (precedence)
+- From highest to lowest: **Kleene star `*`** → **concatenation** → **union `+` or `|`**.
+- So `ab*` means `a(b*)`, not `(ab)*`; and `a+bc` means `a + (bc)`.
+- Use brackets to change the order: `(ab)*` = ab repeated.
+
+### More worked examples (build the RE step by step)
+1. **Strings over {a, b} that start with a:** first symbol `a`, then anything → `a(a+b)*`.
+2. **Strings that end with b:** `(a+b)*b`.
+3. **Strings of length exactly 2:** `(a+b)(a+b)`. **Length at most 2:** `(ε+a+b)(ε+a+b)`.
+4. **Even length strings:** `((a+b)(a+b))*`.
+5. **At least two 0s:** `(0+1)*0(0+1)*0(0+1)*` (this is the GfG example `(0+1)0(0+1)0(0+1)` idea with stars so extra symbols are allowed).
+6. **No two consecutive a's** (GfG example): `(b + ab)*(a + ε)`. Every `a` is followed by `b` or is the last symbol.
+7. **Strings with exactly one 1:** `0*10*`.
+8. **GfG equivalence:** `0*(10*)*` = all strings over {0,1} (any string can be cut into 0's and "1 followed by zeros" blocks).
+
+### Regular expression → NFA (Thompson idea, simple view)
+| RE | Machine |
+|---|---|
+| `a` | start --a--> final |
+| `R1 + R2` | new start with ε-moves to both machines; both finish with ε to a new final |
+| `R1 R2` | final of R1 joined by ε to start of R2 |
+| `R*` | ε loop back from final to start, and an ε bypass from start to final |
+
+### Grammar view and language view together
+- A **regular language** can be given by: a **regular expression**, a **DFA/NFA**, or a **regular grammar**. All three are equal in power.
+- Regular grammar example `S → aS | bS | ε` generates **{a, b}\*** (all strings).
+- **Languages that are NOT regular:** `aⁿbⁿ`, balanced brackets, palindromes. A finite automaton cannot count without limit.
+
+### Where regular expressions are used
+- Text search (grep), form validation (email, phone), lexical analysis (token patterns), find-and-replace in editors.
+
+### Common exam traps & quick MCQ facts
+- Precedence: star > concatenation > union.
+- `a+` in theory books means **union** (`a + b`); `a⁺` (superscript) means one-or-more.
+- `ε` is the empty **string**; `∅` is the empty **language**. `∅*` = {ε}.
+- Complement, union, intersection, difference, reversal: **all closed** for regular languages.
+- **Not closed:** arbitrary subset, infinite union.
+- Odd number of 1's: `0*10*(10*10*)*`-style forms; a safe test string is `1101` (3 ones, must be accepted) and `0100` (1 one).
+- Even number of a's needs a RE with **two a's per block** (pairing idea).
+- RE for binary divisible by 3: `(0|1(01*0)*1)*`.
+- Right-linear grammar `A → aB | a`; left-linear `A → Ba | a`.
+- Complement of a DFA: **swap final and non-final states** (DFA must be complete).
+- Emptiness, finiteness, membership, equivalence are **decidable** for regular languages.
+- RE is converted to NFA easily; DFA gives the fastest membership test.
+
+### How to answer the previous questions
+- **"Complement of a regular set is-":** answer **regular** (closure under complement; swap final/non-final states in a complete DFA).
+- **"RE for odd number of 1's" (3 MCQs):** pick the option equal to `(0*10*1)*0*10*` or `(0+10*1)*10*` or GfG's `10*(0*10*10*)*`. Test each option on `1`, `10`, `1101`, `10101`, `0100`: it must accept all of them and reject `11`. Options that force ending in 1 or lose zeros between blocks are wrong.
+- **"RE for two consecutive 0s and two consecutive 1s":** write two union terms (00 before 11, and 11 before 00): `(0+1)*00(0+1)*11(0+1)* + (0+1)*11(0+1)*00(0+1)*`. Explain why one term fails on `1100`, and why `0011` glued together is wrong.
+
+*Source (GfG): Regular Expressions, Regular Grammar and Regular Languages; Designing Finite Automata from Regular Expression; GATE CS 2020 Q17; Closure properties of Regular languages — https://www.geeksforgeeks.org/theory-of-computation/regular-expressions-regular-grammar-and-regular-languages/ ; https://www.geeksforgeeks.org/theory-of-computation/designing-finite-automata-from-regular-expression-set-1/ ; https://www.geeksforgeeks.org/questions/which-one-of-the-following-regular-expressions-represents-the-1/ ; https://www.geeksforgeeks.org/closure-properties-of-regular-languages/. The number-of-0s RE and the bank-answer notes are not from GfG. Extra: https://www.geeksforgeeks.org/closure-properties-of-regular-languages/ (re-read for closure/decision properties). The precedence list, extra RE examples and Thompson table are standard theory, not from GfG.*
+
+**Previous MCQ questions:**
+- **Complement of a regular set is-** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*
+- **Which of the following regular expressions represents the set of all the binary strings with an odd number of 1's?** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 77 (ET: N/A)]*
+- **Which of the following is the regular expression to represent all the binary strings with odd number of 1's?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 88 (ET: N/A)]*
+- **Which one of the following regular expressions represents the set of all binary strings with an odd number of 1's?** *[Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 185 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Which one of the following regular expressions represents the language: the set of all binary strings having two consecutive 0s and two consecutive 1s?** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 448 (ET: BUET)]*
+- **Which one of the following regular expressions represents the language: The set of all binary strings having two consecutive 0's and two consecutive 1's? Explain why?** *[BITAC Assistant Programmer 27.10.2023 compact it 561 (ET: BUTEX)]*
 A regular expression, an NFA and a DFA all describe the same class of languages.
 
 
@@ -241,16 +315,115 @@ A regular expression, an NFA and a DFA all describe the same class of languages.
 - **Even number of a's:** 2 states. **Strings ending in a:** 2 states. **Divisible-by-k count (aᵏⁿ):** k states.
 - **Regular expression for even a's:** `(b|ab*ab*)*`.
 
-```mermaid
-stateDiagram-v2
-  [*] --> A
-  A --> B: 0
-  B --> C: 0
-  C --> A: 0
-  A --> A: 1
-  B --> B: 1
-  C --> C: 1
-```
+| Current state | on **0** | on **1** | Meaning |
+|---|---|---|---|
+| **A** (start, accepting) | **B** | A | number of 0s ≡ **0** mod 3 |
+| **B** | **C** | B | number of 0s ≡ **1** mod 3 |
+| **C** | **A** | C | number of 0s ≡ **2** mod 3 |
+
+**What this DFA accepts: strings in which the number of 0s is divisible by 3** — the 1s are
+ignored, which is why each state simply loops back to itself on a 1. The **three states are
+the three possible remainders**, and that is the standard design trick for every "divisible
+by n" automaton: **use n states, one per remainder**.
+
+| | **DFA** | **NFA** |
+|---|---|---|
+| Moves per (state, symbol) | **exactly one** | **zero, one or many** |
+| ε (empty) moves | **not allowed** | **allowed** |
+| Backtracking when running | none — **deterministic** | may explore several paths |
+| Easier to **design** | no | **yes** |
+| Easier to **implement** | **yes** | no |
+| Number of states | often **more** (up to **2ⁿ**) | usually fewer |
+
+**The key theorem: DFAs and NFAs are equally powerful** — both recognise exactly the
+regular languages — so an NFA is never *able* to do more, it is only more convenient to
+write. Every NFA can be converted to a DFA by **subset construction**, at a worst-case cost
+of **2ⁿ** states.
+
+A DFA is formally the 5-tuple **(Q, Σ, δ, q₀, F)** — states, alphabet, transition function,
+start state, accepting states.
+This DFA counts zeros modulo 3. State A (start and final) means the number of zeros is a multiple of 3.
+
+
+### Key features of any finite automaton (GfG)
+- **Input** (string of symbols), **output** (accept or reject), **states**, **state relation** (transitions) and **output relation** (final state decides the answer).
+- A string is **accepted** if after reading all symbols the machine is in a final state; otherwise **rejected**.
+
+### Worked example: DFA and NFA for "strings ending in a" (GfG)
+Alphabet {a, b}, states {q0, q1}, final state q1.
+| State | DFA on a | DFA on b | NFA on a | NFA on b |
+|---|---|---|---|---|
+| q0 | q1 | q0 | {q0, q1} | q0 |
+| q1 | q1 | q0 | none | none |
+- DFA trace for `bba`: q0 -b-> q0 -b-> q0 -a-> q1 (final) → **accepted**. For `ab`: q0 -a-> q1 -b-> q0 → **rejected**.
+- NFA trace for `ba`: q0 -b-> q0, then on `a` it guesses {q0, q1}; q1 is final → **accepted**.
+- The NFA is smaller in behaviour (no rule needed from q1), the DFA is fully defined.
+
+### More DFA / NFA differences (GfG list, extra)
+- DFA is a **single machine**; an NFA behaves like **many machines in parallel**.
+- NFA **rejects** only when **all** branches fail; DFA rejects when it ends in a non-final state.
+- Every DFA is an NFA, but **not** every NFA is a DFA.
+- Regular expression → NFA is easy; DFA is harder to build directly.
+- GfG's table says "dead states: allowed in NFA, not allowed in DFA". Many textbooks say a DFA uses an explicit dead (trap) state to make the transition function total. Mention the **trap state idea** when drawing a complete DFA; both views appear in exams.
+
+### NFA → DFA in one line
+- Subset construction: each DFA state = a **set** of NFA states. With n NFA states the DFA can have up to **2ⁿ** states. (See the NFA-to-DFA topic.)
+
+### More DFA design patterns (state counts)
+| Language | States |
+|---|---|
+| Strings ending in `a` | 2 |
+| Even number of a's | 2 |
+| Contains substring `ab` | 3 (plus none needed to trap) |
+| Starts with `a` | 3 (including a dead state) |
+| Length divisible by k | k |
+| Binary divisible by k | k (remainders 0..k-1) |
+| Exactly n a's | n + 2 (including dead state) |
+
+### Divisible by 3: worked trace
+Input `110` (decimal 6). Start at remainder 0. Read 1 → (2·0+1) mod 3 = 1. Read 1 → (2·1+1) mod 3 = 0. Read 0 → (2·0+0) mod 3 = 0. End in remainder 0 (final) → accepted. Input `101` (5): 0 → 1 → (2+0)=2 → (4+1)=5 mod 3 = 2 → rejected.
+
+### Divisible by 4 trace
+Input `1100` (12): q0 -1-> q1 -1-> q3 -0-> q2 -0-> q0 (final) → accepted. Input `110` (6): ends in q2 → rejected.
+
+### Mealy vs Moore machines (for the elevator question)
+| Point | Moore | Mealy |
+|---|---|---|
+| Output depends on | State only | State and input |
+| Output is placed on | States | Transitions |
+| Number of states | Usually more | Usually fewer |
+| Output length for input length n | n + 1 | n |
+- The elevator question (two lights, one per floor) is naturally a **Moore machine**: Red on Ground, Green on First. (Not from GfG.)
+
+### Common exam traps & quick MCQ facts
+- FA tuple: **(Q, Σ, δ, q₀, F)** — five items.
+- DFA: exactly **one** move per (state, symbol); NFA: **zero, one or many**; NFA may have **ε**.
+- DFA and NFA recognise the **same** class: regular languages.
+- δ for NFA gives a **set** (power set 2^Q).
+- DFA for "divisible by k" needs **k states**.
+- Binary divisible by 4: last two bits **00**.
+- Multiple-of-3 zeros: **3 states**; 1s are self-loops.
+- FA has **no memory** except the state; so it cannot recognise aⁿbⁿ.
+- A DFA with n states can be built from an NFA with n states in worst case **2ⁿ**.
+- Complement a DFA by flipping final states.
+- Start state is shown with an arrow in; final state with a double circle.
+- Floating-point DFA: `5.` and `.5` are rejected because n and m must be non-empty.
+
+### How to answer the previous questions
+- **"Components of FA model + difference DFA/NFA":** list Q, Σ, δ, q₀, F with one line each, then give the 8-10 row DFA vs NFA table.
+- **"DFA divisible by 4":** draw the 4-state table (q0..q3 tracking last two bits), accepting state q0; show a trace like `1100`.
+- **"DFA for number of 0s multiple of 3, with regular expression":** 3 states A, B, C; RE `1*(01*01*01*)*`.
+- **"DFA for ±n or ±n.m":** draw S, Sg, I, D, F, dead; digits loop on I and F; explain `5.`/`.5` rejected.
+- **"Elevator FA":** two states Ground/First, inputs Up/Down, output Red/Green per state (Moore).
+
+*Source (GfG): Introduction of Finite Automata; Difference between DFA and NFA; Constructing a DFA for Binary Numbers Divisible by 2, 3 and 4; DFA that recognizes number of 0 is multiple of 3 — https://www.geeksforgeeks.org/theory-of-computation/introduction-of-finite-automata/ ; https://www.geeksforgeeks.org/theory-of-computation/difference-between-dfa-and-nfa/ ; https://www.geeksforgeeks.org/theory-of-computation/construct-dfa-which-interpreted-as-binary-number-is-divisible-by-2-3-4/ ; https://www.geeksforgeeks.org/theory-of-computation/dfa-that-recognizes-number-of-0-is-multiple-of-3-on-input-01/. The floating-point DFA, elevator machine and the regex for multiples of 3 zeros are not from GfG. Also fetched: https://www.geeksforgeeks.org/theory-of-computation/introduction-of-finite-automata/ . The Mealy/Moore table, state-count table and traces are standard theory (not from GfG).*
+
+**Previous Written questions:**
+- **Design a DFA to accept floating-point numbers of the form +/- n or +/- n.m, where n and m are decimal integers (non-empty strings over the digits \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}).** *[EGCB Assistant Engineer (CSE) 2022 compact it 717 (ET: BUET)]*
+- **State diagram of DFA using binary strings having 0 with multiple of 3 on input \{0,1\}. Also showing regular expression.** *[6 Banks & Financial Institutions Assistant Programmer 2021 compact it 836-837 (ET: N/A)], [Janata Bank Assistant System Administrator 2021 compact it 938 (ET: N/A)]*
+- **Draw the state diagram of deterministic Finite Automata (DFA), which accepts set of all strings over \{0, 1\} which interpreted as binary number is divisible by 4.** *[RAKUB Programmer (PO) 12.10.2021 compact it 851 (ET: N/A)]*
+- **Design a finite automaton for an elevator. The elevator can be at one of two floors: Ground or First. There is one button that controls the elevator, and it has two values: Up or Down. Also, there are two lights in the elevator that indicate the current floor: Red for Ground and Green for First.** *[SGFL Assistant General Engineer 2021 compact it 937 (ET: BUET)]*
+- **What are the components of finite automation model? Difference between DFA and NFA.** *[Sonali & Janata Bank Officer (IT/ICT) 2019 compact it 1103-1104 (ET: AUST)]*
 This DFA counts zeros modulo 3. State A (start and final) means the number of zeros is a multiple of 3.
 
 
@@ -371,13 +544,115 @@ Input `1100` (12): q0 -1-> q1 -1-> q3 -0-> q2 -0-> q0 (final) → accepted. Inpu
 | Advantages | Less memory, faster, same language |
 | Disadvantages | Costly to compute; merged states are harder to read; only for DFAs |
 
-```mermaid
-flowchart LR
-  N["NFA"] --> S["Subset construction"]
-  S --> D["DFA"]
-  D --> M["Partition and merge"]
-  M --> MD["Minimal DFA"]
-```
+**Step 1 — NFA to DFA, by subset construction.** The idea: **one DFA state represents the
+SET of NFA states the machine could currently be in.**
+
+| Step | What you do |
+|---|---|
+| 1 | the DFA's start state = **ε-closure(NFA start state)** |
+| 2 | for each new set and each input symbol, compute where the NFA could go, then take the **ε-closure** of that |
+| 3 | repeat until **no new sets appear** |
+| 4 | a DFA state is **accepting if the set contains any NFA accepting state** |
+
+**ε-closure(S)** = S itself plus every state reachable from it by ε-moves alone.
+
+**The cost:** an NFA with **n** states can need up to **2ⁿ** DFA states, since every subset
+is possible — the standard theoretical answer, even though real cases are usually far
+smaller.
+
+**Step 2 — DFA minimisation, by partitioning.** The idea: **merge states that no input can
+ever tell apart.**
+
+| Step | What you do |
+|---|---|
+| 1 | **remove unreachable states** |
+| 2 | split into two groups: **accepting** and **non-accepting** |
+| 3 | **split any group** whose members go to *different* groups on the same symbol |
+| 4 | repeat until no group splits — each remaining group becomes **one state** |
+
+Two states are **equivalent (indistinguishable)** if, for **every** input string, both either
+accept or both reject. The result is the **unique minimal DFA** for that language —
+uniqueness being the fact exams ask for.
+First make the automaton deterministic. Then merge states that behave the same.
+
+
+### ε-closure (needed when the NFA has ε-moves)
+- **ε-closure(q)** = q itself plus every state reachable from q using only ε-moves.
+- Example: if q0 -ε-> q1 and q1 -ε-> q2, then ε-closure(q0) = {q0, q1, q2}.
+- The DFA start state = ε-closure of the NFA start state.
+
+### Full worked conversion (GfG example, three iterations)
+NFA: Q = {q0, q1, q2}, Σ = {a, b}, F = {q2}.
+1. Start: `{q0}`. δ'({q0}, a) = {q0, q1} (new). δ'({q0}, b) = {q0}.
+2. Add `{q0, q1}`: on a = δ(q0,a) ∪ δ(q1,a) = {q0,q1} ∪ ∅ = {q0, q1}. On b = {q0} ∪ {q2} = {q0, q2} (new).
+3. Add `{q0, q2}`: on a = {q0,q1} ∪ ∅ = {q0, q1}. On b = {q0} ∪ ∅ = {q0}.
+- Final DFA table:
+| DFA state | a | b |
+|---|---|---|
+| **q0 (start)** | {q0, q1} | q0 |
+| {q0, q1} | {q0, q1} | {q0, q2} |
+| **{q0, q2} (final)** | {q0, q1} | q0 |
+- Final state is {q0, q2} because it contains the NFA final state q2.
+- This DFA accepts strings ending in `ab`. Test `aab`: q0 -a-> {q0,q1} -a-> {q0,q1} -b-> {q0,q2} (final) → accepted.
+
+### Second example (small, to practise)
+NFA for "ends in 1": states p, q; p on 0 → {p}; p on 1 → {p, q}; q has no moves; q is final.
+- Start `{p}`. On 0: {p}. On 1: {p, q} (new).
+- `{p, q}`: on 0 = {p}; on 1 = {p, q}.
+- Final DFA: 2 states, `{p,q}` final. No blow-up here.
+
+### Simplifying the DFA (GfG steps)
+- Remove **unreachable** states (cannot be reached from the start).
+- Remove **dead** states (cannot reach any final state).
+- Merge **equivalent** states, then repeat until no change.
+- GfG note: if a regular expression is hard to turn into a DFA, convert it to an **NFA first**, then to a DFA.
+
+### DFA minimization, full algorithm (GfG)
+1. **P0** = {final states}, {non-final states}.
+2. k = 1. Build Pk from Pk-1: two states stay together only if, for **every** input symbol, they move into the **same group** of Pk-1.
+3. Stop when Pk = Pk-1.
+4. Merge every group into a single state. **Minimal DFA states = number of groups.**
+- Distinguishable states: states in different groups; equivalent states: same group at the end.
+
+### GfG worked minimization
+DFA states q0..q5, finals q1, q2, q4. P0 = {q1,q2,q4}, {q0,q3,q5}.
+| State | on 0 | on 1 |
+|---|---|---|
+| q1 | q2 | q5 |
+| q2 | q2 | q5 |
+| q4 | q2 | q5 |
+| q0 | q3 | q1 |
+| q3 | q0 | q4 |
+| q5 | q5 | q5 |
+- {q1,q2,q4} all go to the same groups → stay together.
+- In {q0,q3,q5}: on input 1, q0 → q1 and q3 → q4 are both in the first group, but q5 → q5 is in the second group. So q5 splits off.
+- P1 = {q1,q2,q4}, {q0,q3}, {q5}. Another round changes nothing → **3 states** in the minimal DFA.
+
+### Comparison table
+| Point | NFA → DFA | DFA minimization |
+|---|---|---|
+| Purpose | Remove non-determinism | Remove redundant states |
+| Method | Subset construction | Partition refinement |
+| Size effect | Up to 2ⁿ states | Fewer or equal states |
+| Language | Unchanged | Unchanged |
+
+### Common exam traps & quick MCQ facts
+- DFA start state = **ε-closure of NFA start**.
+- DFA final state = a set containing **at least one NFA final state**.
+- NFA with n states → DFA with **at most 2ⁿ** states.
+- Minimization starts with the **final / non-final** split (P0).
+- Minimal DFA state count = **number of final groups** in the stable partition.
+- Remove unreachable states **before** minimizing.
+- The minimal DFA of a regular language is **unique** (up to renaming).
+- Minimization works only on a **DFA**, not on an NFA.
+- Dead (trap) state is not final and loops to itself.
+
+### How to answer questions on this topic
+- **"Convert this NFA to DFA":** build the table iteration by iteration as shown; mark final sets.
+- **"Minimize this DFA":** write P0, refine to P1, P2..., then draw the merged DFA.
+- **MCQ "number of states in the minimal DFA":** count the groups after refinement.
+
+*Source (GfG): Conversion from NFA to DFA; Minimization of DFA — https://www.geeksforgeeks.org/theory-of-computation/conversion-from-nfa-to-dfa/ ; https://www.geeksforgeeks.org/theory-of-computation/minimization-of-dfa/. The 2ⁿ state bound is not from GfG. Re-fetched: https://www.geeksforgeeks.org/theory-of-computation/conversion-from-nfa-to-dfa/ , https://www.geeksforgeeks.org/theory-of-computation/minimization-of-dfa/ . The "ends in 1" example and the NFA with ε-closure example are the writer's own (not from GfG).*
 First make the automaton deterministic. Then merge states that behave the same.
 
 

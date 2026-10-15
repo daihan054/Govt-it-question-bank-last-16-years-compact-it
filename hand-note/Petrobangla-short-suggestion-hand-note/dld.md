@@ -424,18 +424,251 @@ Y  = (G2·G3)'  = A'B + AB' = A XOR B
 ```
 Proof: G2·G3 = (A·G1)'·(B·G1)'; so Y = A·G1 + B·G1 = G1(A + B) = (A' + B')(A + B) = A'B + AB'. ✓
 
-```mermaid
-flowchart LR
-    A["A"] --> G1["G1 NAND"]
-    B["B"] --> G1
-    A --> G2["G2 NAND"]
-    G1 --> G2
-    B --> G3["G3 NAND"]
-    G1 --> G3
-    G2 --> G4["G4 NAND"]
-    G3 --> G4
-    G4 --> Y["Y = A XOR B"]
+| Gate | Using NAND only | Using NOR only |
+|---|---|---|
+| NOT | (A·A)' = A' | (A+A)' = A' |
+| AND | ((A·B)')' = A·B → NAND then NAND-as-NOT | (A' + B')' = A·B → invert each input, then NOR |
+| OR | (A'·B')' = A + B → invert each input, then NAND | ((A+B)')' = A+B → NOR then NOR-as-NOT |
+
+#### Building XOR with 4 NAND gates (classic written question)
 ```
+G1 = (A·B)'
+G2 = (A·G1)'
+G3 = (B·G1)'
+Y  = (G2·G3)'  = A'B + AB' = A XOR B
+```
+Proof: G2·G3 = (A·G1)'·(B·G1)'; so Y = A·G1 + B·G1 = G1(A + B) = (A' + B')(A + B) = A'B + AB'. ✓
+
+```
+   A ----+----------------+
+         |                |
+         |   +--------+   +--->|\
+         +-->|        |        | G2 )---+
+             |  G1    |    +-->|/       |      +--->|\
+             | NAND   |----+            +----->|     | G4 )---- Y = A XOR B
+         +-->|        |    |            +----->|    /
+         |   +--------+    |   +--->|\   |     |/
+   B ----+----------------+--->| G3 )---+
+                              +--->|/
+
+   G1 = (AB)'          G2 = (A . G1)'      G3 = (B . G1)'
+   G4 = (G2 . G3)' = A XOR B          <-- FOUR NAND gates, nothing else
+```
+
+**XOR built from NAND gates only** — the standard demonstration that **NAND is a universal
+gate**. Work it through: G1 gives **(AB)′**; G2 gives **(A·(AB)′)′ = A′ + AB**; G3 gives
+**(B·(AB)′)′ = B′ + AB**; and G4 NANDs those two together, which simplifies to
+**AB′ + A′B = A ⊕ B**.
+
+| Gate built | NAND gates needed | NOR gates needed |
+|---|---|---|
+| **NOT** | **1** (tie both inputs together) | **1** |
+| **AND** | **2** | 3 |
+| **OR** | 3 | **2** |
+| **XOR** | **4** | **5** |
+| **XNOR** | **5** | **4** |
+
+**Why universality matters in practice:** since AND, OR and NOT are enough to express any
+Boolean function, and all three can be built from NAND alone, **a whole chip can be
+fabricated from one repeated gate type**. That is cheaper to manufacture and easier to
+verify — and in CMOS, **NAND is actually faster and smaller than AND**, because AND is
+physically built as NAND followed by an inverter. **NOR is universal for the same reason**,
+by the mirror-image argument through De Morgan's theorems.
+
+#### Other "build X from Y" circuits
+- **3-input NAND from 2-input NANDs:** G1 = (AB)', G2 = (G1·G1)' = AB, Y = (G2·C)' = (ABC)' → **3 gates**.
+- **NAND from NOR:** A' = NOR(A,A), B' = NOR(B,B), NOR(A',B') = AB, invert with one more NOR → (AB)' → **4 NOR gates**.
+- **NOR from NAND:** OR (3 NAND) + NAND-as-NOT → **4 NAND gates**.
+- **AND/OR using CMOS NAND and NOR:** AND = CMOS NAND followed by an inverter; OR = CMOS NOR followed by an inverter (a CMOS inverter is one PMOS + one NMOS). (not from GfG)
+
+### Implementing gates with NAND only (exam favourite)
+| Target gate | NAND gates needed |
+|---|---|
+| NOT | 1 (inputs tied together) |
+| AND | 2 (NAND + NAND-as-NOT) |
+| OR | 3 (invert each input, then NAND) |
+| NOR | 4 |
+| XOR | 4 |
+| XNOR | 5 |
+- The same idea works with **NOR only**, but the gate counts differ (e.g. AND needs 3 NOR gates, XOR needs 5 NOR gates).
+
+| Target gate | NOR gates needed |
+|---|---|
+| NOT | 1 |
+| OR | 2 (NOR + NOR-as-NOT) |
+| AND | 3 |
+| NAND | 4 |
+| XNOR | 4 (minimum; GfG builds it with 6 as XOR + inverter) |
+| XOR | 5 |
+
+Note: GfG's universal-gates page draws AND from NAND with 3 gates and NAND from NOR with 3; the **minimum** counts above (2 and 4) are what exams expect.
+
+### Implementing any Boolean function with only NAND or NOR
+**NAND-only (from SOP):**
+1. Simplify F into **sum of products** (SOP).
+2. Draw it as AND gates feeding one OR gate (AND–OR).
+3. Replace every AND and the OR with NAND gates (**NAND–NAND**) — double inversion cancels by De Morgan.
+4. A single literal going straight into the OR gate must be **inverted** first.
+
+**NOR-only (from POS):** write F as **product of sums**, draw OR–AND, replace all with NOR (**NOR–NOR**).
+
+#### Worked example 1 — X = A'BC + AB'C + ABC' + ABC
+- Simplify: X = **AB + BC + CA** (majority function; each pair combines with ABC).
+- NAND form: X = ((AB)' · (BC)' · (CA)')' → three 2-input NANDs + one 3-input NAND.
+- NOR form: POS = (A+B)(B+C)(C+A) → X = ((A+B)' + (B+C)' + (C+A)')' → three 2-input NORs + one 3-input NOR.
+
+#### Worked example 2 — F = ABC' + ABC + A'BC
+- F = AB(C' + C) + A'BC = AB + A'BC = B(A + A'C) = B(A + C) = **AB + BC**.
+- NAND-only: F = ((AB)' · (BC)')' → **3 NAND gates**.
+
+#### Worked example 3 — F = A + (B' + C)(D' + BE')
+- Expand: (B'+C)(D'+BE') = B'D' + B'BE' + CD' + BCE' = B'D' + CD' + BCE' (B'B = 0).
+- F = A + B'D' + CD' + BCE'.
+- NAND–NAND: F = ( A' · (B'D')' · (CD')' · (BCE')' )' → the lone term A enters the final NAND as **A'**.
+
+#### Worked example 4 — F = ((A + B) + CD)E
+- F = AE + BE + CDE → NAND–NAND: F = ((AE)' · (BE)' · (CDE)')'.
+
+#### Worked example 5 — AND-OR-NOT realisation of F = A'BC + AB'C + ABC'
+- 3 NOT gates (A', B', C'), 3 three-input AND gates (one per term), 1 three-input OR gate.
+
+### Evaluating gate expressions (MCQ/written styles)
+| Expression | Working | Result |
+|---|---|---|
+| A'B'C'(A' + B' + C') | Absorption: XY·(X + …) = XY…; each product term repeats a literal | **A'B'C'** |
+| A'B' · (A+B)' · C | (A+B)' = A'B' (De Morgan), A'B'·A'B' = A'B' | **A'B'C** → 1 only at A=0,B=0,C=1 |
+| Y = AB + (AB)' | X + X' = 1 | **Y = 1** always |
+| Q = C' + A'B + (BC(B+C))' at (A,B,C) = (0,0,1) | C'=0, A'B=0, BC=0 → (0)'=1 | **Q = 1** |
+| Q = A'B' + BC(B+C)' at (1,0,1) | A'B' = 0; BC·B'C' = 0 always | **Q = 0** (Q simplifies to A'B') |
+| NOR with inputs a, b | — | **x = (a + b)'** |
+
+Truth table for A'B'·(A+B)'·C:
+| A | B | C | Output |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 |
+| 0 | 1 | x | 0 |
+| 1 | x | x | 0 |
+
+#### Bitwise gate puzzle
+A = 10110110, B = 11100000, C = 10100000 → A AND B = **10100000 = C**. (A OR B = 11110110; A XOR B = 01010110.) So the correct option is "C = A AND B".
+
+### Gates inside the CPU and troubleshooting
+- AND, OR, XOR operations are done by the **ALU (Arithmetic Logic Unit)** of the CPU.
+- **Inverter output stuck LOW while input pulses** → the output is shorted to ground (or the gate is internally damaged / supply missing). (not from GfG)
+- **Why NAND gates are preferred:** universal (one IC type builds everything), cheaper to make, and in TTL/CMOS a NAND is faster and smaller than AND/OR (an AND is literally NAND + inverter).
+
+### Advantages and disadvantages of universal-gate design
+| Advantages | Disadvantages |
+|---|---|
+| Only **one** type of gate to manufacture/stock, simplifying design and maintenance | Complex functions may need **more** gates than a mixed design |
+| Uniform, easy to mass-produce ICs | Extra gates add **power use** and **propagation delay** |
+| Building block for microprocessors, adders, flip-flops, memory (GfG) | XOR/XNOR need 4–6 gates instead of 1 (GfG) |
+
+### Common exam IC numbers (not from GfG)
+| IC | Function |
+|---|---|
+| 7400 | Quad 2-input NAND |
+| 7402 | Quad 2-input NOR |
+| 7404 | Hex inverter (NOT) |
+| 7408 | Quad 2-input AND |
+| 7432 | Quad 2-input OR |
+| 7486 | Quad 2-input XOR |
+
+### Exam gotchas
+- A single NOT/inverter using NAND needs the **minimum 1** NAND gate (both inputs tied to the same signal).
+- XOR from NAND gates only needs **4** NAND gates (a classic circuit-design question).
+
+### Common exam traps & quick MCQ facts
+- Universal gates = **NAND and NOR** only.
+- Basic gates = AND, OR, NOT.
+- Equivalence gate = **XNOR**; "odd number of 1s" detector = XOR.
+- NAND output is 0 **only** when all inputs are 1.
+- NOR output is 1 **only** when all inputs are 0.
+- Any input 0 → NAND output 1; any input 1 → NOR output 0.
+- Minimum NAND for NOT = 1, AND = 2, OR = 3, XOR = 4, XNOR = 5.
+- Minimum NOR for NOT = 1, OR = 2, AND = 3, XOR = 5.
+- X + X' = 1 → AB + (AB)' = 1.
+- XOR with 1 inverts a bit; XOR with 0 keeps it.
+- NAND–NAND realises SOP; NOR–NOR realises POS.
+- Logical operations are executed by the ALU.
+
+### How to answer the previous questions
+- **"Which is a universal gate? / Why NAND (NOR) is universal / prove universality"** → definition + Boolean-algebra proof table (NOT, AND, OR from one gate type).
+- **"Lowest NAND gates for an inverter"** → 1.
+- **"3-input NAND with one input 0"** → 1 (dominating-input table).
+- **"Low output when any input is High" / "output 1 when all inputs 0"** → NOR.
+- **"Equivalence gate"** → XNOR. **"Binary circuit elements have"** → two stable states.
+- **"OR, XOR, AND are performed by…"** → ALU.
+- **"Inverter stuck LOW"** → output shorted to ground / faulty gate.
+- **"Simplify A'B'C'(A'+B'+C')"** → A'B'C'.
+- **"A, B, C bit strings"** → C = A AND B.
+- **"NAND preferred because"** → universal, cheap, fast.
+- **"Draw XOR with only NAND (max 4)"** → 4-NAND circuit + proof.
+- **"OR and AND with minimum NAND and NOR"** → proof table and minimum-count tables.
+- **"Implement F with NAND only"** (AB'C… , A + (B'+C)(D'+BE'), ((A+B)+CD)E) → SOP → NAND–NAND steps, Worked examples 2–4.
+- **"Simplify X = A'BC + AB'C + ABC' + ABC and implement with NAND and NOR"** → Worked example 1.
+- **"3-input universal gate symbol and truth table"** → 3-input NAND table.
+- **"Make NAND using NOR" / "3-input NAND from 2-input NAND"** → other "build X from Y" circuits.
+- **"AND/OR using CMOS NAND/NOR"** → add an inverter after NAND/NOR.
+- **"Truth tables of XOR/XNOR / seven gates / basic gates"** → master truth table + seven-gate table.
+- **"Evaluate Q for given inputs / write truth table / Y = AB + (AB)'"** → evaluation table.
+- **"Why binary logic in digital systems"** → two-state reliability section.
+
+*Source (GfG): Logic Gates, Universal Logic Gates — https://www.geeksforgeeks.org/digital-logic/logic-gates/ , https://www.geeksforgeeks.org/digital-logic/universal-logic-gates/*
+
+**Previous MCQ questions:**
+- **Which one is a Universal logic gate?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xviii (ET: DU)], [Probashi Kallyan Bank Assistant Programmer 2018 compact it 237 (ET: N/A)], [Combined Bank Maintenance Engineer 2018 compact it 228 (ET: N/A)], [Sonali Bank Limited Assistant Programmer 2016 compact it 252 (ET: N/A)]*
+- **3 ইনপুট বিশিষ্ট NAND গেট এর একটি ইনপুট 0 হলে আউটপুট কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
+- **What is the lowest number of NAND gates required to make in inverter?** *[Combined Bank Officer (IT) 04.10.2024 compact it 15 (ET: BIBM)]*
+- **Universal logic gate is:** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*
+- **The logic gate that will have a Low output then any one of its inputs is High is ______.** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 53 (ET: N/A)]*
+- **In which logic gate output is 1 when all inputs are zero?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*
+- **A technician testing a logic circuit sees that the output of a particular INVERTER is stuck LOW while its input is pulsing. Which one of the following is the possible reason for this faulty operation?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 174 (ET: N/A)]*
+- **\overline{A}\overline{B}\overline{C}(\overline{A} + \overline{B} + \overline{C}) Which is the simplified form of this?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 177 (ET: N/A)]*
+- **Write the name of the Gate:** *[BREB Assistant Junior Engineer (IT) 2019 compact it 217 (ET: N/A)]*
+- **The OR, XOR & AND functions can be performed by ____ of the computer in a CPU.** *[BREB Assistant Junior Engineer (IT) 2019 compact it 219 (ET: N/A)]*
+- **Which of the following options is suitable, if A is “10110110”, B is “11100000” and C is “10100000”?** *[Combined Bank Senior Officer (IT) 2018 compact it 221 (ET: DU)]*
+- **When two variables are logically compared, the logic gate that tests the equivalence is–** *[Combined Bank Senior Officer (IT) 2018 compact it 222 (ET: DU)]*
+- **Binary circuit elements have** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 240 (ET: N/A)]*
+- **Which is the universal gate?** *[BREB Assistant General Manager (IT) 2016 compact it 255 (ET: N/A)]*
+- **NAND gates are preferred over other because these ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 271 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Draw the circuit schematic diagrams to build an Exclusive-OR (XOR) logic function using only universal NAND gates.** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
+- **Explain how any Boolean function can be implemented using only universal gates.** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
+- **Why NAND is universal gate?** *[BCC Assistant Programmer 18.10.2025 compact it 1442 (ET: BCC)]*
+- **Implement OR gate and AND gate using minimum number of NAND and NOR gate.** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 399 (ET: BUET)]*
+- **What is Universal gate and how is constructed it?** *[BRiCM Assistant Maintenance Engineer 24.02.2024 compact it 405 (ET: N/A)]*
+- **মৌলিক গেইট কী? NAND এবং NOR গেইটকে কেন সার্বজনীন গেইট বলা হয় ব্যাখ্যা করুন।** *[18th NTRCA Assistant Teacher (ICT) 12.07.2024 compact it 406 (ET: N/A)]*
+- **X = \bar{A}BC + A\bar{B}C + AB\bar{C} + ABC সমীকরণটির সরলীকৃত মান NAND এবং NOR গেইট দ্বারা বাস্তবায়ন করুন।** *[18th NTRCA Assistant Teacher (ICT) 12.07.2024 compact it 407 (ET: N/A)]*
+- **Explain: NOR and NAND is a Universal gate.** *[NPCBL Junior Assistant Manager (ICT) 2022 compact it 643 (ET: BUET)]*
+- **(a) Implement the following expression using NAND gates only: F = AB\bar{C} + ABC + \bar{A}BC** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (CSE) 13.09.2022 compact it 687 (ET: N/A)]*
+- **NAND gate ব্যবহার করে OR gate তৈরি করার logic diagram অঙ্কন করুন?** *[DESCO Sub-Assistant Engineer (CSE) 16.09.2022 compact it 697 (ET: DPI)]*
+- **What is Logic gate? Prove that NAND and NOR gate is Universal gate.** *[CAAB Assistant Maintenance Engineer (AME) 2022 compact it 724 (ET: N/A)]*
+- **Implementation the following two Boolean functions using NAND gate only: (a) F = A + (B' + C)(D' + BE') (b) F = ((A + B) + CD)E** *[NWPGCL Junior Assistant Manager (IT) 2022 compact it 731 (ET: N/A)]*
+- **(গ) Universal logic gate কি? 3-input এর একটি Universal logic gate এর Logic symbol এবং Truth Table দেখান।** *[BPSC Assistant Programmer (ICT Ministry) 2021 compact it 770 (ET: N/A)]*
+- **What is Universal gate? NAND and NOR gate কে Universal gate বলা হয় কেন?** *[DMLC Assistant Teacher (ICT) 2021 compact it 827-828 (ET: N/A)]*
+- **Implement X-OR gate using NAND gate. Maximum 4 NAND gate are using.** *[PGCB Assistant Engineer (CSE) 30.09.2021 compact it 862 (ET: BUET)]*
+- **What is basic Logic gate? Which gate are called Universal gate and write down advantages of Universal gate?** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 873-874 (ET: N/A)]*
+- **How can you Implement AND, OR and NOT gates using only NAND and NOR gates? What is the main difference between Latch and Flip-flop?** *[BPSC Assistant Programmer (Ministry of Health) 2021 compact it 915 (ET: N/A)]*
+- **Make NAND gate using NOR gate.** *[BMA Signal Assistant Engineer (Computer) 2021 compact it 933 (ET: BUET)]*
+- **Design 3 input NAND gate and 2 input XOR gate using 2 input NAND gate.** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1034 (ET: BUET)]*
+- **How will realize a AND gate and OR gate using CMOS NAND and NOR gate?** *[Bangladesh Bank Assistant Maintenance Engineer 2019 compact it 1051-1052 (ET: BUET)]*
+- **(খ) Universal Gate কাকে বলে? Universal Gate-এর সার্বজনীনতা প্রমাণ করুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1074 (ET: N/A)]*
+- **What do you understand by universality of logic gate? Prove universality of NOR logic gate.** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 1280 (ET: N/A)]*
+- **(b) Draw the X-OR and X-NOR gate truth table diagram.** *[Cadet College (Combined) Lecturer ICT 11.05.2025 compact it 1445 (ET: N/A)]*
+- **NOR গেইট এর দুটি ইনপুট a, b হলে আউটপুট x কত?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+- **\bar{A}\bar{B}.(\overline{A+B}).C ; Write Truth Table.** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1320 (ET: DU)]*
+- **Logic Circuit of Boolean algebra: Q = \bar{C} + \bar{A}B + \overline{BC(B + C)}; Where output Q and input Q(A, B, C)=(0,0,1)?** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 315 (ET: N/A)]*
+- **Draw the logic circuit of the Boolean Expression, Q = \bar{A}\bar{B} + BC\overline{(B+C)}; find Q as output where input (A, B, C) = (1, 0, 1).** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 307 (ET: BIBM)]*
+- **$Y = A \cdot B + \overline{(A \cdot B)}$** *[EGCB Sub-Divisional Engineer (ICT) 28.01.2023 compact it 563 (ET: BUET)]*
+- **Define basic logical operations with examples. (AND, OR, NOT)** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 667 (ET: N/A)]*
+- **(i) Logic gate কী? মৌলিক Logic gate কয়টি ও কী কী? সত্যক সারণিসহ আলোচনা করুন।** *[BPSC Assistant Network Engineer 2020 compact it 958-959 (ET: N/A)]*
+- **Draw a circuit to relaise the following expression using AND, OR gates and inverter: $F = \bar{A}BC + A\bar{B}C + AB\bar{C}$** *[Sonali & Janata Bank Officer (IT/ICT) 2019 compact it 1104 (ET: AUST)]*
+- **Describe the seven basic logic gates and show their truth table.** *[Combined Bank Senior Officer (IT/ICT) 2019 compact it 1113 (ET: DU)]*
+- **Why binary logic is used for digital system?** *[Bangladesh Water Development Board Assistant Programmer 2018 compact it 1188 (ET: N/A)]*
+- **(a) Consider the following logic circuit.** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 75-76]]*
 
 #### Other "build X from Y" circuits
 - **3-input NAND from 2-input NANDs:** G1 = (AB)', G2 = (G1·G1)' = AB, Y = (G2·C)' = (ABC)' → **3 gates**.
@@ -641,11 +874,32 @@ A = 10110110, B = 11100000, C = 10100000 → A AND B = **10100000 = C**. (A OR B
 - Built only from logic gates; no clock, no feedback.
 - Analogy: a calculator key-press → answer appears at once and depends only on the keys pressed now. A sequential circuit is like a lift that also remembers which floor it is on.
 
-```mermaid
-flowchart LR
-    A["Inputs"] --> B["Combinational Circuit: gates only, no memory"]
-    B --> C["Output depends only on CURRENT inputs"]
-```
+| | **Combinational** | **Sequential** |
+|---|---|---|
+| Output depends on | **present inputs only** | present inputs **+ past state** |
+| Memory | **none** | **yes** — flip-flops / latches |
+| Clock | **not needed** | usually required |
+| Feedback | **none** | **yes** |
+| Examples | **adder, multiplexer, decoder, encoder, comparator, code converter** | **flip-flop, register, counter, shift register, RAM** |
+
+**The defining test:** give a combinational circuit the same inputs twice and it gives the
+same output both times — it has **no way to remember** that it has seen them before. That is
+why it needs **no clock and no feedback**, and why its behaviour is fully captured by a
+**truth table**.
+
+**The four building blocks and their sizes**, which is what most questions turn on:
+
+| Block | Function | Inputs → outputs |
+|---|---|---|
+| **Multiplexer (MUX)** | **many to one** — select one of several inputs | **2ⁿ data + n select → 1** |
+| **Demultiplexer (DEMUX)** | **one to many** — route one input to a chosen output | 1 + n select → 2ⁿ |
+| **Decoder** | activate **one** output line per input code | **n → 2ⁿ** |
+| **Encoder** | produce the binary code of the active input | **2ⁿ → n** |
+
+Two facts frequently examined: **a MUX is a universal logic element** — a 2ⁿ-to-1 MUX can
+implement **any** n-variable Boolean function by wiring the truth-table outputs to its data
+inputs; and **a decoder plus an OR gate** implements any SOP expression, since the decoder
+generates every minterm.
 
 | Point | Combinational | Sequential |
 |---|---|---|
@@ -675,15 +929,310 @@ flowchart LR
 - **Limitation**: cannot accept a carry-in from a previous stage, so it can only add the very first (least significant) bit pair.
 - Derivation: Sum = A'B + AB' = A ⊕ B; Carry = AB.
 
-```mermaid
-flowchart LR
-    A["A"] --> X["XOR"]
-    B["B"] --> X
-    A --> N["AND"]
-    B --> N
-    X --> S["Sum = A XOR B"]
-    N --> C["Carry = AB"]
 ```
+   A ---+------>|\
+        |       | XOR )------  Sum   = A XOR B
+   B --+|------>|/
+       ||
+       |+------>|\
+       |        | AND )------  Carry = A . B
+       +------->|/
+
+        A  B  |  Sum  Carry
+        ------+-------------
+        0  0  |   0     0
+        0  1  |   1     0
+        1  0  |   1     0
+        1  1  |   0     1      <-- 1+1 = 10 binary: sum 0, carry 1
+```
+
+**The half adder adds two single bits** and needs exactly **one XOR and one AND**:
+**Sum = A ⊕ B** and **Carry = A·B**. Read the last row of the truth table and the names
+explain themselves — 1 + 1 = **10** in binary, so the sum bit is 0 and the carry is 1.
+
+**Why XOR is the sum:** the sum bit is 1 exactly when the inputs **differ**, which is XOR's
+definition. **Why AND is the carry:** a carry is generated only when **both** bits are 1.
+
+**Why it is only "half" an adder** is the examined point: it has **two inputs and no way to
+accept a carry coming in from the previous column**, so it can serve only the **least
+significant bit** of a multi-bit addition. Adding a third input, C_in, gives the **full
+adder** — and a full adder is literally **two half adders plus an OR gate**, with the first
+half adder combining A and B and the second combining that result with C_in.
+
+The same circuit appears elsewhere under different names: **XOR alone is a 1-bit comparator
+for inequality** and a **parity generator**, and **AND alone is a 1-bit multiplier** — which
+is why a half adder is also the basic cell of an array multiplier.
+
+#### Half adder with a 2:4 decoder + OR gate (BTCL)
+- A 2:4 decoder with inputs A, B gives the four minterms D0 = A'B', D1 = A'B, D2 = AB', D3 = AB.
+- **Sum = D1 + D2** (one OR gate); **Carry = D3** (taken directly).
+
+### Full Adder
+- Adds **three** 1-bit inputs (A, B, and a **carry-in**), giving Sum and **carry-out**. Needed to chain many bits together for real multi-bit addition.
+- **Sum = A ⊕ B ⊕ Cin**. **Carry-out = AB + Cin(A⊕B)** (carry-out is high when 2 or more of the 3 inputs are 1 — a "majority" detector).
+- **Built from 2 half adders + 1 OR gate**: the first half adder adds A and B; the second half adder adds that sum to Cin; the OR gate combines the two carry outputs.
+- Can also be built from **9 NAND gates only**, or 9 NOR gates only.
+- **Chaining full adders** (ripple-carry style: carry-out of one feeds carry-in of the next) builds a multi-bit adder.
+
+#### Truth table (GfG)
+| A | B | Cin | Sum | Cout |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 1 |
+
+#### Deriving the expressions
+- Sum = Σm(1,2,4,7) = A'B'C + A'BC' + AB'C' + ABC = **A ⊕ B ⊕ C** (1 when an odd number of inputs are 1; no K-map grouping possible — checkerboard).
+- Cout = Σm(3,5,6,7). K-map pairs: AB (m6,m7), BC (m3,m7), AC (m5,m7) → **Cout = AB + BC + AC** (= AB + Cin(A ⊕ B)).
+
+#### With basic gates (AND, OR, NOT) — Combined Bank 2025
+- Sum: 3 NOT gates, 4 three-input AND gates (one per minterm), 1 four-input OR.
+- Cout: 3 two-input AND gates (AB, BC, AC) + 1 three-input OR.
+
+#### With 2 half adders + OR
+```
+HA1: S1 = A XOR B,     C1 = A·B
+HA2: Sum = S1 XOR Cin, C2 = S1·Cin
+Cout = C1 + C2 = AB + Cin(A XOR B)
+```
+
+![Full adder gate-level circuit: inputs A and B enter an XOR gate whose output is XORed with C-IN to produce Sum, while two AND gates feed an OR gate to produce C-Out](../images/full-adder-gfg.webp)
+
+*The **full adder** at gate level — and you can see the **two half adders** inside it. The first **XOR** computes A⊕B (half adder 1's sum); the second XORs that with **C-IN** to give the final **Sum = A ⊕ B ⊕ C_in**. The two **AND** gates produce the two carries, and the **OR** merges them: **C_out = AB + C_in(A ⊕ B)**.
+
+**Why a full adder is needed at all:** a **half adder has only two inputs** and cannot accept a carry from the previous column, so it can add only the **least significant bit**. The full adder's third input, C_in, is what lets adders be chained.
+
+| | Inputs | Outputs | Gates |
+|---|---|---|---|
+| **Half adder** | A, B | Sum = A⊕B, Carry = AB | 1 XOR + 1 AND |
+| **Full adder** | A, B, C_in | Sum = A⊕B⊕C_in, C_out = AB + C_in(A⊕B) | **2 XOR, 2 AND, 1 OR** |
+
+Chain **n full adders**, each one's C_out feeding the next one's C_in, and you have an **n-bit ripple-carry adder** — simple, but slow, because the carry must **ripple through every stage** before the top bit is valid, giving a delay proportional to **n**. A **carry look-ahead adder** computes the carries in parallel from **generate (G = AB)** and **propagate (P = A⊕B)** terms, cutting the delay to roughly **O(log n)** at the cost of more gates. Note also that **a full adder can be built from two half adders plus one OR gate**, and that **Sum has an odd number of 1s**, which is why it doubles as a 3-input parity generator. (Diagram: GeeksforGeeks, "Full Adder in Digital Logic".)*
+
+#### NAND-only full adder (9 gates)
+```
+G1 = NAND(A, B)
+G2 = NAND(A, G1)        G3 = NAND(B, G1)
+G4 = NAND(G2, G3)       -> A XOR B
+G5 = NAND(G4, Cin)
+G6 = NAND(G4, G5)       G7 = NAND(Cin, G5)
+Sum  = NAND(G6, G7)     -> A XOR B XOR Cin
+Cout = NAND(G1, G5)     -> AB + Cin(A XOR B)
+```
+Explanation: G1–G4 is the 4-NAND XOR of A, B; G4–G7 plus the Sum gate is a second 4-NAND XOR (sharing G5); Cout = (G1·G5)' = AB + (A⊕B)Cin by De Morgan.
+
+#### 2-bit adder from two 1-bit full adders (NPCBL)
+- FA0 adds A0, B0, Cin = 0 → S0, C1. FA1 adds A1, B1, C1 → S1, C2 (final carry).
+- Example: 11 + 01: FA0: 1+1+0 = 0 carry 1; FA1: 1+0+1 = 0 carry 1 → result **100**.
+- This is a **ripple-carry adder**; n bits need n full adders, delay grows with n.
+
+#### Counting the 1s in 3 inputs (BPSC 2022)
+- Output is a 2-bit number (MSB, LSB) = count of 1s among A, B, C.
+- LSB = 1 when the count is odd → **A ⊕ B ⊕ C**; MSB = 1 when the count ≥ 2 → **AB + BC + AC**.
+- So the circuit is exactly a **full adder** (Sum = LSB, Cout = MSB).
+
+#### Majority circuit (EGCB 2022)
+| A | B | C | F |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 |
+- Canonical SOP: F = Σm(3,5,6,7) = A'BC + AB'C + ABC' + ABC → minimal **AB + BC + AC**.
+- Canonical POS: F = ΠM(0,1,2,4) = (A+B+C)(A+B+C')(A+B'+C)(A'+B+C) → minimal **(A+B)(B+C)(A+C)**.
+
+### Multiplexer (MUX)
+- A MUX is a **many-to-one selector**: it picks **one** of several data inputs to send to a single output, chosen by **select lines**.
+- For **N** data inputs, exactly **log₂(N)** select lines are needed.
+
+| MUX size | Select lines |
+|---|---|
+| 2×1 | 1 |
+| 4×1 | 2 |
+| 8×1 | 3 |
+| 16×1 | 4 |
+
+- `Y = S0'·I0 + S0·I1` for a 2×1 MUX.
+- **4:1 MUX:** Y = S1'S0'·I0 + S1'S0·I1 + S1S0'·I2 + S1S0·I3. The two **select lines** form a 2-bit address: 00 → I0, 01 → I1, 10 → I2, 11 → I3. Circuit: 2 NOT gates, 4 three-input AND gates, 1 four-input OR.
+- **8:1 MUX:** 3 select lines S2S1S0; Y = Σ (minterm of S2S1S0 · Ii); 8 four-input ANDs + 1 eight-input OR. Working: the select code turns on exactly one AND gate; that gate passes its data input to the OR and out.
+- **Building a bigger MUX from smaller ones**: a `2ⁿ:1` MUX needs `2ⁿ − 1` many `2:1` MUX units (e.g. an 8:1 MUX needs 7 units of 2:1 MUX). To build size B from size-A MUXes: keep dividing B by A (B÷A=K1, K1÷A=K2, ...) until you reach 1, then **sum** all the K values.
+  - GfG example: 64:1 from 4:1 → 16 + 4 + 1 = **21** MUXes.
+- **MUX as a universal logic block**: any basic gate (NOT, AND, OR, and with two MUXes even NAND/NOR/XOR/XNOR) can be built from 2:1 MUXes by wiring the right constants/inputs to its data lines and select line.
+
+#### 6×1 MUX from 2×1 MUXes (BIWTA)
+- Needs 3 select lines (S2 S1 S0), because 2² = 4 < 6 ≤ 8.
+- Level 1 (select S0): M1 picks I0/I1, M2 picks I2/I3, M3 picks I4/I5.
+- Level 2 (select S1): M4 picks M1/M2.
+- Level 3 (select S2): M5 picks M4 (S2 = 0) or M3 (S2 = 1).
+- Total = **5** 2:1 MUXes (N − 1 for N inputs). Codes 110 and 111 are unused (don't care).
+
+#### Implementing a function with a MUX — method
+1. Choose some variables as select lines.
+2. For each select combination, look at which minterms are 1 and write the remaining variable(s) as the data input (0, 1, X or X').
+3. GfG example: f(A,B,C) = Σ(1,2,3,5,6) with don't care 7, A and B as select lines → data inputs are C, C', 1, C' or 1 (from the rows AB = 00, 01, 10, 11).
+
+#### Worked example — BTCL 2017: F(A,B,C,D) = Σ(0,3,4,5,6,7), C D as select lines
+| CD (select) | Minterms with this CD | Present in F? | Data input |
+|---|---|---|---|
+| 00 | 0, 4, 8, 12 | 0 (AB=00), 4 (AB=01) | **A'** |
+| 01 | 1, 5, 9, 13 | 5 (AB=01) | **A'B** |
+| 10 | 2, 6, 10, 14 | 6 (AB=01) | **A'B** |
+| 11 | 3, 7, 11, 15 | 3 (AB=00), 7 (AB=01) | **A'** |
+So I0 = A', I1 = A'B, I2 = A'B, I3 = A' with S1 = C, S0 = D. (If the exam means a 3-variable F(A,B,C), use the same table method.)
+
+- **"Find f from a 4:1 MUX circuit"** questions: write Y = S1'S0'·I0 + S1'S0·I1 + S1S0'·I2 + S1S0·I3, put in what is wired to each Ii, then simplify.
+
+### Demultiplexer (DEMUX)
+- The **reverse** of a MUX: **one** input, **n** select lines, up to **2ⁿ** outputs — routes the single input to exactly one chosen output line.
+- 1:4 DEMUX: Y0 = S1'S0'·D, Y1 = S1'S0·D, Y2 = S1S0'·D, Y3 = S1S0·D.
+- A decoder with an enable input works as a DEMUX (enable = data line) — so "2-to-4 line decoder/demultiplexer" is one chip (e.g. 74139, not from GfG).
+
+| Point | Multiplexer | Demultiplexer |
+|---|---|---|
+| Lines | Many inputs → 1 output | 1 input → many outputs |
+| Select lines | log₂(inputs) | log₂(outputs) |
+| Called | Data selector | Data distributor |
+| Use | Parallel → serial, sharing one channel | Serial → parallel, distributing data |
+| Practical example | Telephone/TDM line sharing, ADC channel select | Routing to memory banks, serial-to-parallel, TDM receiver |
+
+**Multiplexing** (as a concept) = sending several signals over one shared channel; e.g. TDM, FDM in communication.
+
+### Encoders and Decoders
+| | Encoder | Decoder |
+|---|---|---|
+| Direction | **2ⁿ inputs → n outputs** | **n inputs → 2ⁿ outputs** |
+| Active lines | Exactly **one input** active at a time | Exactly **one output** active at a time |
+| Job | Compress many lines into a short code | Expand a short code into many lines |
+
+- **Octal-to-binary encoder** (8 inputs → 3 outputs): `X=D4+D5+D6+D7`, `Y=D2+D3+D6+D7`, `Z=D1+D3+D5+D7`.
+- **Encoder problem**: if **no** input is active, the output is `000` — the same as if `D0` were active — this **ambiguity** is fixed by adding a separate "valid" bit.
+- **3-to-8 decoder**: each of the 8 outputs is a unique **minterm** of the 3 inputs, e.g. `D0=X'Y'Z'`, `D7=XYZ`, using AND gates with inverters for the complemented inputs.
+- A decoder with **4 inputs** has 2⁴ = **16** outputs (4-to-16 decoder).
+- **2-to-4 decoder:** D0 = A'B', D1 = A'B, D2 = AB', D3 = AB → 2 NOT + 4 AND gates.
+- Decoder + OR gates can build **any** function (one OR per output, fed by the minterm lines).
+
+### 7-segment display (common combinational application)
+- Drives 7 LED segments (a–g) to show a decimal digit; a **BCD-to-7-segment decoder** converts a 4-bit BCD code into the right combination of high/low segment signals.
+
+```
+  _a_
+ f   b
+  _g_
+ e   c
+  _d_
+```
+
+| Digit | Segments HIGH | Digit | Segments HIGH |
+|---|---|---|---|
+| 0 | a b c d e f | 5 | a c d f g |
+| 1 | b c | 6 | a c d e f g |
+| 2 | **a b d e g** | **7** | **a b c** |
+| 3 | a b c d g | 8 | all a–g |
+| 4 | b c f g | 9 | a b c d f g |
+(Common-cathode display: segment ON = HIGH. Common anode is the opposite.)
+
+### Comparator (bonus)
+- 1-bit comparator: A > B → AB'; A < B → A'B; A = B → (A ⊕ B)' (XNOR).
+
+### Common exam traps & quick MCQ facts
+- 8-input MUX → **3** select lines; 16-input → 4.
+- Decoder with 4 inputs → **16** outputs.
+- Half adder = 1 XOR + 1 AND; full adder = 2 HA + 1 OR.
+- Full adder from NAND only = **9** gates; from NOR only = **9** gates (GfG).
+- Sum = A ⊕ B ⊕ Cin; Cout = AB + BC + CA.
+- 2ⁿ:1 MUX from 2:1 MUXes needs 2ⁿ − 1 units; 8:1 → 7; 4:1 → 3.
+- MUX = data selector (many-to-one); DEMUX = data distributor (one-to-many).
+- Encoder: 2ⁿ → n; decoder: n → 2ⁿ.
+- Combinational circuits have **no memory**.
+- Digit 7 on a 7-segment = a, b, c; digit 8 = all seven.
+
+### How to answer the previous questions
+- **"Select lines for an 8-input MUX"** → log₂8 = 3. **"Decoder with 4 inputs, outputs?"** → 16.
+- **"What is a half adder? (block + logic diagram)"** → half-adder table, expressions and diagram.
+- **"Design a full adder with basic gates / truth table / Sum and Cout"** → truth table + derivation + basic-gate list.
+- **"Full adder using two half adders and an OR gate"** → HA1/HA2 box + diagram.
+- **"Full adder using NAND only"** → 9-NAND listing.
+- **"Truth table of a given full-adder circuit"** → GfG truth table.
+- **"Count the number of 1s in 3 inputs"** → full adder (LSB = XOR, MSB = majority).
+- **"Majority circuit, SOP and POS"** → majority truth table + canonical/minimal forms.
+- **"2-bit adder from two full adders"** → ripple-carry section.
+- **"MUX vs DEMUX with applications" / "Multiplexing"** → comparison table.
+- **"Half adder with 2:4 decoder + OR"** → Sum = D1 + D2, Carry = D3.
+- **"6×1 MUX from 2×1"** → 5-MUX tree.
+- **"Draw 4:1 / 8:1 MUX, role of select lines"** → expressions, gate counts, working.
+- **"Implement F = Σ(…) with 4:1 MUX, CD as select"** → table method worked example.
+- **"Output f of a 4:1 MUX circuit"** → plug wired inputs into the 4:1 expression.
+- **"2-to-4 decoder/DEMUX; which segments for 7 and 2"** → decoder expressions + 7-segment table (7 → a b c; 2 → a b d e g).
+
+*Source (GfG): Half Adder, Full Adder, Multiplexers in Digital Logic, Encoders and Decoders in Digital Logic — https://www.geeksforgeeks.org/digital-logic/half-adder-in-digital-logic/ , https://www.geeksforgeeks.org/digital-logic/full-adder-in-digital-logic/ , https://www.geeksforgeeks.org/digital-logic/multiplexers-in-digital-logic/ , https://www.geeksforgeeks.org/digital-logic/encoders-and-decoders-in-digital-logic/*
+
+**Previous MCQ questions:**
+- **How many select line would be there if the inputs of a MUX are 8?** *[Combined Bank Officer (IT) 04.10.2024 compact it 15 (ET: BIBM)]*
+- **A decoder has four input lines. How many output lines will be there?** *[Combined Bank Officer (IT) 04.10.2024 compact it 15 (ET: BIBM)]*
+
+**Previous Written questions:**
+- **Design a Full Adder circuit using basic logic gates (AND, OR, NOT). Draw the truth table, derive the Boolean expressions for the Sum (S) and Carry (C_{out}), and draw the complete circuit diagram.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1423 (ET: E-Zone)]*
+- **What is half adder?** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1450 (ET: N/A)]*
+- **Design a full adder using NAND gates only.** *[Dhaka WASA Assistant Maintenance Engineer (Network) 04.07.2025 compact it 1439 (ET: BUET)]*
+- **Design a full adder using two half adders and an OR gate?** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1339 (ET: N/A)]*
+- **Truth Table from the following circuit (2-bit input A, B full adder with carry bit C_{in}).** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 314 (ET: N/A)]*
+- **What is Half Adder circuit? Expalin with block diagram with logic circuit.** *[Bangladesh Livestock Research Institute Assistant Maintenance Engineer 20.05.2023 compact it 497 (ET: N/A)]*
+- **Desugn a logic circuit that counts the number of 1s in 3 inputs (A, B, C) and outputs a two-bit binary number representing that count of 1s?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 683 (ET: N/A)]*
+- **How do you design a logic circuit that has three inputs A, B, C and whose output will be high only when majority of the inputs are high. (a) Find truth table and (b) Show SOP and POS equation.** *[EGCB Assistant Engineer (CSE) 2022 compact it 715 (ET: BUET)]*
+- **(a) Draw the logic diagram of Half-Adder the truth table of Full-Adder and use half Adder (S) and basic gates to build a Full-Adder.** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 797 (ET: N/A)]*
+- **Half adder এর সাহায্যে Full adder বাস্তবায়ন করুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1080 (ET: N/A)]*
+- **দুটি 1-bit full adder এর মাধ্যমে 2-bit full adder তৈরি করুন।** *[NPCBL Junior Technical Engineer 2019 compact it 1149 (ET: BUET)]*
+- **What is the difference between a Multiplexer and a Demultiplexer? Explain one practical application of each in digital systems.** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
+- **Multiplexing:** *[Titas Gas Assistant Engineer (CSE) 24.05.2024 compact it 418 (ET: BUET)]*
+- **একটি 2:4 ডিকোডার ও একটি OR গেট ব্যবহার করে একটি হাফ এডার ডিজাইন কর।** *[BTCL - JAM ( Technical) 05.04.2024 compact it 382 (ET: BUET)]*
+- **Design 6 \times 1 MUX by using 2 \times 1 MUX** *[BIWTA Assistant Engineer (CSE) 24.02.2023 compact it 460 (ET: BUET)]*
+- **একটি 4:1 Multiplexer এর Logic Diagram অঙ্কন করে দেখান?** *[DESCO Sub-Assistant Engineer (CSE) 16.09.2022 compact it 697 (ET: DPI)]*
+- **Design a 8\times 1 MUX and explain working procedure.** *[Microcredit Regulatory Authority (MRA) Assistant Maintenance Engineer 2022 compact it 720 (ET: N/A)]*
+- **Circuit of the following figure uses 4:1 Multiplexer, what is output of the function f?** *[RAKUB Maintenance Engineer (PO) 05.10.2021 compact it 857 (ET: N/A)]*
+- **For 7 segments display the input is abcdefg. When a decimal digit or value is display then its equivalent segment is high. (i) Draw logic circuit for 2-to-4 Line Decoder/De-Multiplexer** *[Rupali Bank Limited Assistant Network Engineer (ANE) 2021 compact it 927-928 (ET: CTI)]*
+- **4:1 MUX এর লজিক ডায়াগ্রাম ডিজাইন করুন এবং Selection Line দুটির কাজ লিখুন।** *[NWPGCL Assistant Manager(ICT) 2020 compact it 1041 (ET: DPI)]*
+- **(খ) Multiplexer কি? চিত্রসহ একটি Multiplexer এর গঠন ও কাজ বর্ণনা করুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1098 (ET: N/A)]*
+- **চিত্রে প্রদর্শিত 7 segment display দেওয়া আছে এখন 7 ও 2 display এর জন্য কোন LED High হবে?** *[NPCBL Junior Technical Engineer 2019 compact it 1149 (ET: BUET)]*
+- **Design $4\times1$ MUX with two selection line & 4 input (A,B,C,D) of the following sum of product (0,3,4,5,6,7) and CD as a selection line.** *[BTCL Assistant Manager (Technical) 2017 compact it 1253-1254 (ET: N/A)]*
+
+| Point | Combinational | Sequential |
+|---|---|---|
+| Output depends on | Present inputs only | Present inputs + past state |
+| Memory | None | Yes (flip-flops/latches) |
+| Clock | Not needed | Usually needed |
+| Feedback | No | Yes |
+| Examples | Adder, MUX, DEMUX, encoder, decoder, comparator | Flip-flop, counter, register |
+
+### Design procedure (any combinational circuit)
+1. Read the problem; decide the number of inputs and outputs.
+2. Write the **truth table**.
+3. Write SOP (from 1-rows) or POS (from 0-rows) for each output.
+4. Simplify with Boolean algebra or a **K-map**.
+5. Draw the logic diagram (AND–OR, or NAND–NAND for NAND-only).
+
+### Half Adder
+- Adds **two** 1-bit numbers (A, B), giving **Sum** and **Carry**. Built from just **one XOR gate** (Sum = A⊕B) and **one AND gate** (Carry = A·B).
+
+| A | B | Sum | Carry |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+- **Limitation**: cannot accept a carry-in from a previous stage, so it can only add the very first (least significant) bit pair.
+- Derivation: Sum = A'B + AB' = A ⊕ B; Carry = AB.
+
+![Full adder gate-level circuit: inputs A and B enter an XOR gate whose output is XORed with C-IN to produce Sum, while two AND gates feed an OR gate to produce C-Out](../images/full-adder-gfg.webp)
 
 #### Half adder with a 2:4 decoder + OR gate (BTCL)
 - A 2:4 decoder with inputs A, B gives the four minterms D0 = A'B', D1 = A'B, D2 = AB', D3 = AB.
@@ -1125,11 +1674,7 @@ Example (BPSC 2022): `F = ACD + AB + D' + ACD'`
 - Think of a keypad with 8 buttons. Pressing one button must tell the computer "button number k was pressed" using only a few wires. An **encoder** does this: it **compresses** many input lines into a short **binary code**.
 - Technical: an **encoder** is a combinational circuit with **2^n inputs** (normally only **one active** at a time) and **n outputs**. It is the **reverse of a decoder**.
 
-```mermaid
-flowchart LR
-    A["8 input lines (1 active)"] --> B["Encoder"]
-    B --> C["3-bit binary code"]
-```
+![PLA structure: n inputs pass through buffers and inverters into an array of n by k fuses feeding k product terms built from AND gates, whose k by m fuses feed m sum terms built from OR gates, producing m outputs](../images/pla-gfg.webp)
 
 | Circuit | Inputs | Outputs |
 |---|---|---|
@@ -1321,14 +1866,142 @@ PLA program table:
 - A memory device is like a **cupboard with numbered drawers**. Each drawer (a **location** or **word**) holds a fixed number of bits, and the **address** is the drawer number.
 - Two big families: **RAM** (you can read and write quickly, but it forgets when the power goes off) and **ROM** (it keeps its data without power and is mostly read only).
 
-```mermaid
-flowchart LR
-    A["Memory"] --> B["RAM: volatile, read/write"]
-    A --> C["ROM: non-volatile, mostly read-only"]
-    B --> D["SRAM"]
-    B --> E["DRAM"]
-    C --> F["MROM, PROM, EPROM, EEPROM, Flash"]
-```
+| Unit | Size | Note |
+|---|---|---|
+| **Bit** | a single **0 or 1** | the smallest unit of data; the word is short for **bi**nary dig**it** |
+| **Nibble** | **4 bits** | exactly **one hexadecimal digit** |
+| **Byte** | **8 bits** | the smallest **addressable** unit — one character in ASCII |
+| **KB** | 1024 bytes = 2¹⁰ | |
+| **MB** | 1024 KB = 2²⁰ | |
+| **GB** | 1024 MB = 2³⁰ | |
+| **TB** | 1024 GB = 2⁴⁰ | |
+| **PB** | 1024 TB = 2⁵⁰ | then EB, ZB, YB |
+
+**Why a 1 TB disk shows as about 931 GB:** manufacturers count in **powers of 10**
+(1 TB = 10¹² bytes) while the operating system counts in **powers of 2** (1 TiB = 2⁴⁰ bytes).
+Both are "right"; the strictly correct names for the binary ones are **KiB, MiB, GiB**.
+
+**Character codes**, which are examined alongside this: **ASCII** is **7 bits = 128
+characters** (extended ASCII uses 8 bits for 256) and covers English only; **Unicode** uses
+**16 bits or more** and covers **every script including Bangla**, which is why Bangla text
+needs Unicode, not ASCII; **UTF-8** is the variable-length encoding of Unicode that the web
+uses, and it is **backward-compatible with ASCII**; **EBCDIC** is IBM's older 8-bit code;
+**BCD** stores each decimal digit in 4 bits. Finally, keep **data** (raw, unprocessed facts)
+apart from **information** (data that has been processed into something meaningful).
+Each step from byte upward is 1024 times bigger in the binary system.
+
+### Character codes: how letters become numbers
+- A computer cannot store the letter `A`; it stores a **number** for it. A **character code** is the agreed table that maps characters ↔ numbers.
+
+#### ASCII (GfG)
+- **American Standard Code for Information Interchange**, first launched **1963**.
+- **7-bit** code → **2⁷ = 128 characters**, numbered **0–127**: English letters, digits, punctuation and control codes. Usually stored in 8 bits (1 byte); the 8-bit **extended ASCII** gives 256 characters (not from GfG).
+- GfG examples: **space = 32 (hex 20)**, `!` = 33, `+` = 43, `,` = 44, `-` = 45, **`A` = 65, `B` = 66**. Also `a` = 97, `0` = 48 (not from GfG).
+- Used widely in computers and telecom for data transfer → MCQ: "computer code for **interchange of information between terminals**" = **ASCII**.
+- Tip: lowercase = uppercase + 32 (`a` 97 = `A` 65 + 32).
+
+#### EBCDIC
+- **Extended Binary Coded Decimal Interchange Code** — an **8-bit** (256-character) code made by **IBM** for mainframes. Not compatible with ASCII (not from GfG; GfG search had no page).
+
+#### Unicode (GfG)
+- A **universal** standard that gives **every character of every language a unique number** (code point), maintained by the **Unicode Consortium**. Written as **U+** followed by 4–6 hex digits, e.g. `A` = **U+0041**, Bangla `অ` = U+0985 (Bangla value not from GfG).
+- Covers **more than 149,000 characters** from **150+ modern and historic scripts**, plus math symbols and **emoji** (GfG).
+- **Encodings (ways to store a code point in bytes):**
+| Encoding | Bytes per character | Where used (GfG) |
+|---|---|---|
+| **UTF-8** | **1 to 4** (variable); ASCII chars use 1 byte | Internet, UNIX/Linux; **over 90% of websites** → **most common** (MCQ) |
+| **UTF-16** | **2 to 4** (variable) | Microsoft Windows, **Java** |
+| **UTF-32** | **4** (fixed) | Simple but wastes space; rarely used |
+- **ASCII is a subset of Unicode** — the first 128 Unicode code points are exactly ASCII, and UTF-8 stores them in 1 byte, so old ASCII files are valid UTF-8 (backward compatible).
+
+#### How many bits in Unicode / how many symbols?
+- Original Unicode design (and the usual exam answer) = **16 bits** → **2¹⁶ = 65,536** possible characters. MCQ "(a) 8 (b) 16 (c) 20 (d) 24" → **16**.
+- Modern Unicode: **17 planes × 65,536 = 1,114,112 code points** (U+0000 to U+10FFFF; that needs 21 bits), of which 149,000+ are assigned (not from GfG).
+- Written "how many symbols can Unicode specify?" → say **65,536 with 16 bits**; mention modern limit 1,114,112.
+
+#### ASCII vs Unicode (GfG)
+| Point | ASCII | Unicode |
+|---|---|---|
+| Full form / body | American Standard Code for Information Interchange (1963) | Universal standard, Unicode Consortium |
+| Bits | **7-bit** (128 chars) | 16-bit original; up to 21-bit code points |
+| Characters | 128 | 149,000+ (1,114,112 possible) |
+| Languages | English only | All languages incl. Bangla, emoji |
+| Encodings | One | UTF-8, UTF-16, UTF-32 |
+| Storage | Less | More |
+| Relation | **Subset** of Unicode | Superset |
+
+### Number codes (GfG — binary representations)
+| Code | Idea | Example |
+|---|---|---|
+| **BCD (8421)** | Each decimal digit → its own 4-bit binary | 259 = **0010 0101 1001** |
+| **Excess-3** | BCD + 3 (0011) for each digit; **self-complementing**, unweighted | 4 → 0100 + 0011 = **0111** |
+| **Gray code** | Next number differs by **only one bit**; Gray = n XOR (n >> 1) | 2 = 0011 (binary 0010) |
+| **Unsigned binary** | Only positive; n bits → 0 to 2ⁿ − 1 | 8-bit: 0–255 |
+| **2's complement** | Invert bits + 1; most used for negatives | 8-bit range **−128 to +127** |
+| **IEEE 754** | Floating point | 32-bit: 1 sign, 8 exponent, 23 mantissa |
+
+### Data vs information (GfG)
+- **Data** = "raw and unorganized facts that require processing to become meaningful." Can be numbers, characters, statements, images, sounds.
+- **Information** = "structured, organized and processed data, presented within a context that makes it relevant and useful."
+- **Processing:** Data → (collect, sort, calculate, summarise) → Information → Knowledge → Decision.
+
+| Aspect | Data | Information |
+|---|---|---|
+| Meaning | Raw, unorganised facts | Processed, organised, meaningful |
+| Example (GfG) | 72°F, 68°F, 75°F; marks 85, 92, 78 | Weather report; class average = 85 |
+| Dependence | Independent | Depends on data |
+| Measured in | Bits and bytes | Meaningful units (time, quantity) |
+| Purpose | No specific purpose by itself | Carries meaning |
+| Decision making | Indirect | Directly helps decisions |
+| Level | Low-level | Second level (after data) |
+
+- **Types of data (GfG):** **quantitative** (numbers: height, weight) and **qualitative** (non-numeric: opinions).
+- **Forms of data:** text, numbers, images, audio, video. "Which is not a form of data?" → choose the option that is **not raw facts** (e.g. a *process/procedure*, *knowledge* or a *device*) — data forms are text/number/image/sound.
+
+### Common exam traps & quick MCQ facts
+- Smallest unit of data = **bit**; 1 byte = **8 bits**; nibble = **4 bits**.
+- **1 TB = 2⁴⁰ bytes = 1,099,511,627,776 B** (binary) or **10¹² B** (decimal).
+- 1 TB = **1000 GB** decimal / **1024 GB** binary.
+- 1 GB = **1024 MB** = 2³⁰ B = 1,073,741,824 B (decimal 10⁹ B).
+- **B = byte, b = bit**; 1 Bps = 8 bps.
+- ASCII = **7-bit, 128 chars**, 1963; `A` = 65, space = 32.
+- Extended ASCII / EBCDIC = **8-bit**, 256 chars; EBCDIC = IBM.
+- Unicode exam bit answer = **16**; most common encoding = **UTF-8**.
+- UTF-8: 1–4 bytes; UTF-16: 2–4; UTF-32: fixed 4.
+- **ASCII is a subset of Unicode.**
+- Data = raw facts; information = processed data.
+- BCD of 259 = 0010 0101 1001; excess-3 = BCD + 3.
+
+### How to answer the previous questions
+- **Most common Unicode encoding:** UTF-8 (1–4 bytes, ASCII-compatible, 90%+ of websites).
+- **How many bits in Unicode / 8, 16, 20, 24:** 16 bits.
+- **Unicode can specify how many symbols:** 2¹⁶ = 65,536 (modern: 1,114,112 code points; 149,000+ used).
+- **1 TB = ? GB decimal:** 1000. **1 TB = ? bytes:** show 2⁴⁰ = 1,099,511,627,776 (and 10¹² decimal).
+- **Smallest size in a list / smallest unit:** use the order table; bit is smallest overall.
+- **Not a form of data:** data forms are text, number, image, audio, video — pick the odd one.
+- **Equivalent of 1 GB:** 1024 MB / 2³⁰ bytes.
+- **Code for interchange between terminals:** ASCII.
+- **Data vs information:** GfG table + temperature example.
+- **1 million characters in ASCII → MB:** 1 byte/char → 1,000,000 B ÷ 1,048,576 ≈ 0.95 MB (≈ 1 MB decimal).
+
+*Source (GfG): Understanding file sizes (Bytes, KB, MB, GB, TB…); ASCII vs Unicode; Unicode – UTF-8, UTF-16 and UTF-32; Difference between Information and Data; Binary Representations in Digital Logic — https://www.geeksforgeeks.org/computer-science-fundamentals/understanding-file-sizes-bytes-kb-mb-gb-tb-pb-eb-zb-yb/ ; https://www.geeksforgeeks.org/operating-systems/ascii-vs-unicode/ ; https://www.geeksforgeeks.org/computer-organization-architecture/what-is-unicode/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-information-and-data/ ; https://www.geeksforgeeks.org/digital-logic/binary-representations-in-digital-logic/. The 16-bit exam answer, 1,114,112 code points, EBCDIC, extended ASCII, `a`/`0` codes, Bangla code point and the 64-bit word length are not from GfG.*
+
+**Previous MCQ questions:**
+- **Which of the following is the most commonly used encoding standard of Unicode?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 46 (ET: N/A)]*
+- **How many bits are there in Unicode?** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
+- **1 Terabyte ________ gigabyte in the decimal system?** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
+- **Which of the following is the smallest size in the list?** *[Combined Bank Senior Officer (IT) 2018 compact it 223 (ET: DU)]*
+- **Which of the following is not a form of data?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 243 (ET: N/A)]*
+- **Which is equivalent is 1GB?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 261 (ET: N/A)]*
+- **This is the smallest unit of data in a computer ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+- **The computer code of the interchange of information between terminals is—** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 243 (ET: N/A)]*
+
+**Previous Written questions:**
+- **1TB = কত বাইট?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 944 (ET: N/A)], [BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+- **Difference between Data and Information.** *[SPCB Sub-Assistant Programmer 2022 compact it 739 (ET: N/A)]*
+- **Unicode এর মাধ্যমে সম্ভাব্য কতগুলো চিহ্নকে নির্দিষ্ট করা যায়?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
+- **How many bit is use of Unicode digit? (a) 8 (b) 16 (c) 20 (d) 24** *[BCC Assistant Programmer 12.02.2021 compact it 811 (ET: BUET)]*
+- **You have created a file containing 1 million characters. Suppose you want to save the file in ASCII format. How much memory space in MB in needed to store the file?** *[Bangladesh Bank Assistant Maintenance Engineer 2016 compact it 1264 (ET: N/A)]*
 
 ### Memory size and addressing (formulas)
 - A memory chip with **k address lines** and **n data lines** has **2^k words**, each **n bits**, written **2^k x n**.

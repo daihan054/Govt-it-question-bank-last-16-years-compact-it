@@ -118,17 +118,173 @@ for (Animal a : list) a.speak();   // Dog barks / Cat meows
 | Association | Relationship between classes — **aggregation** (weak has-a, parts live independently) and **composition** (strong, part dies with whole) |
 | Reusability | Through inheritance and composition |
 
-```mermaid
-flowchart TD
-    OOP["Object-Oriented Programming"] --> E["Encapsulation"]
-    OOP --> A["Abstraction"]
-    OOP --> I["Inheritance"]
-    OOP --> P["Polymorphism"]
-    E --> E1["Data hiding: private + getters/setters"]
-    A --> A1["Abstract class, interface"]
-    I --> I1["extends, is-a, reuse"]
-    P --> P1["Overloading, overriding"]
+| Pillar | What it means | How it is done | What it buys you |
+|---|---|---|---|
+| **Encapsulation** | **bundle data and the methods on it into one class, and control access to the data** | `private` fields + `public` getters/setters | the object can **protect its own validity**; internals can change without breaking callers |
+| **Abstraction** | **show only the essential interface, hide the complexity** | `abstract` classes, interfaces | you can drive a car without knowing how the engine works |
+| **Inheritance** | a class **acquires the fields and methods of another** | `extends`, `implements` | **code reuse**, and the **is-a** hierarchy |
+| **Polymorphism** | **one name, many behaviours** | overloading (compile-time), overriding (runtime) | one piece of code works with many types |
+
+**Encapsulation vs abstraction** is the comparison examiners press on, because both are
+described as "hiding". Keep them apart like this: **abstraction hides complexity and is a
+design-level decision about *what* to expose; encapsulation hides data and is an
+implementation-level mechanism controlling *how* it is reached.** Abstraction is achieved
+with abstract classes and interfaces, encapsulation with access modifiers.
+
+**Why OOP at all**, versus procedural programming: procedural code organises around
+**functions operating on shared data**, which scales badly because any function can corrupt
+any data. OOP organises around **objects that own their data**, giving modularity, reuse,
+easier maintenance and a structure that mirrors the real-world problem. The cost is more
+up-front design and some runtime overhead. Some lists add a fifth item, **message passing**
+(objects communicating by calling each other's methods).
+These four pillars work together: encapsulation protects an object's data, abstraction simplifies what the user needs to know, inheritance shares behaviour, and polymorphism lets one interface serve many implementations.
+
+### Encapsulation vs Abstraction (frequently confused)
+
+| Point | Encapsulation | Abstraction |
+|---|---|---|
+| Focus | **How** data is protected | **What** is shown to the user |
+| Hides | Data (state) | Implementation complexity |
+| Achieved by | `private` fields + getters/setters, access modifiers | Abstract classes, interfaces |
+| Level | Implementation level | Design level |
+| Analogy | Medicine inside a capsule | Driving a car without knowing the engine |
+
+### Why OOP over structured (procedural) programming
+
+| Point | Structured programming | OOP |
+|---|---|---|
+| Organised around | Functions | Objects |
+| Data access | Global, open to all functions | Private, controlled by methods |
+| Reuse | Copy or call functions | Inheritance and composition |
+| Extending | Often edits existing code | Add a new class |
+| Real-world mapping | Weak | Strong |
+| Suited to | Small/medium programs | Large, evolving systems |
+| Examples | C, Pascal, FORTRAN | Java, C++, C#, Python |
+
+**Extra rows from GfG's Procedural vs OOP table:**
+
+| Aspect | Procedural | Object-Oriented |
+|---|---|---|
+| Approach | **Top-down** | **Bottom-up** |
+| Access specifiers | None | `private`, `public`, `protected` |
+| Security | Less (no data hiding) | More (data hiding) |
+| Overloading | Not possible | Possible |
+| Inheritance | No | Yes |
+| Priority | Functions more important | Data more important |
+| Abstraction type | Procedure abstraction | Data abstraction |
+| Languages | FORTRAN, ALGOL, COBOL, BASIC, Pascal, C | Java, C++, C#, Python, PHP, Ruby, Swift, Scala |
+
+- `Data security` — data is private, reachable only through validating methods, unlike open global variables.
+- `Extensibility (open-closed principle)` — a new subclass can be added without touching existing code, unlike a `switch` statement that must be edited for every new case.
+- `Polymorphism removes long conditional chains` — `shape.area()` replaces `if (type==circle) ... else if (type==rect) ...`.
+- Structured programming is still better for small scripts, tight-memory embedded code, and pure numeric/signal-processing loops, where the overhead of objects is not worth paying.
+
+### Advantages and limitations of OOP (GfG)
+
+| Advantages | Limitations |
+|---|---|
+| **Modularity** — program split into independent classes | Learning curve (inheritance, polymorphism are hard at first) |
+| **Easy maintenance** — change in one class affects little else | Overhead for very simple programs |
+| **Reusability** — inheritance, composition | Class hierarchy design needs careful planning |
+| **Data security** — encapsulation | More memory used by many objects |
+| **Scalability** and faster development | Programs can be slower than tight procedural code |
+| **Easy testing** — test each class alone | |
+| **Real-world modelling** | |
+
+**How encapsulation and inheritance help (written-question angle):**
+- Encapsulation: protects data from invalid changes, lets you change the internal code without breaking users, makes classes easy to test, increases security.
+- Inheritance: code reuse (write once in parent), less duplication, easy extension (add a subclass), supports polymorphism, gives a natural hierarchy (`Vehicle → Car → SportsCar`).
+
+### OOP languages
+
 ```
+Java    : purely object-oriented (except its primitive types); platform
+          independent through the JVM
+C++     : multi-paradigm - both procedural and object-oriented, with
+          operator overloading and multiple inheritance
+Python  : object-oriented and dynamically typed; everything is an object
+Others  : C#, Ruby, Kotlin, Swift, PHP, Smalltalk (coined the term
+          "object-oriented")
+```
+- **Pure object-oriented languages** (everything is an object, no primitives): **Smalltalk**, Ruby, Eiffel (not from GfG). Java is *not 100% pure* because of primitive types (`int`, `char`) and static members.
+
+### What is NOT a feature of OOP — a common exam trap
+
+```
+Recursion            : a general programming TECHNIQUE, not an OOP pillar
+Exception handling    : a separate LANGUAGE FEATURE, not one of the 4 pillars
+Loops                 : basic control flow, present in every paradigm
+```
+- Other usual "not an OOP feature" options: **top-down approach**, **procedures/functions as main unit**, **goto**, **pointers**, **structured programming**, **global data**.
+- **Composition** ("has-a", one class holding an object of another as a member) is a related but distinct idea from inheritance ("is-a"), and is what lets a programmer use one class's object inside another.
+- C++ method modifiers that exist: `virtual`, `static`, `const`, `inline`, `friend` (for non-members). Java-only words like **`abstract`**, `final` (as a method modifier before C++11), `synchronized` cannot be applied to a C++ method (not from GfG; verify option list).
+
+### Common exam traps & quick MCQ facts
+
+- 4 pillars: **Encapsulation, Abstraction, Inheritance, Polymorphism** (A-PIE).
+- Encapsulation → ensures **data hiding / security**.
+- Using an object of one class inside another class → **composition** (has-a / containership).
+- A class is a **logical** entity (no memory for data); an object is a **physical** entity (occupies memory).
+- OOP is **bottom-up**; procedural is **top-down**.
+- Smalltalk is the classic **pure** OOP language; Alan Kay coined "object-oriented"; Simula 67 was the first OOP language (not from GfG).
+- C++ is **not** pure OOP (you can write a program without any class); Java is "almost pure".
+- Recursion, loops, goto, exception handling are **not** OOP pillars.
+- Abstraction via abstract class (partial) and interface (full).
+- Access modifiers (`private`, `protected`, `public`) exist in OOP, not in procedural C.
+- Objects communicate by **message passing** (calling methods).
+
+### How to answer the previous questions
+
+- **What is OOP / why needed / basic concepts (NTRCA, Senior Officer):** definition + analogy + 4 pillars (with one-line examples) + extra features table; for "why" use the advantages table.
+- **Principles / features / properties of OOP (many exams):** list class & object, encapsulation, abstraction, inheritance, polymorphism, message passing, dynamic binding — 1–2 lines each, code for each if marks allow (BPSC 5 marks).
+- **OOP vs structured/procedural (+2 examples each):** use both comparison tables; examples: C, Pascal vs Java, C++.
+- **Advantages of OOP over structured:** modularity, reuse, data security, extensibility, real-world modelling, easy maintenance.
+- **Encapsulation & inheritance advantages:** use the bullet block above.
+- **Abstraction and polymorphism with example:** `Shape`/`Circle` and `Dog`/`Cat` codes.
+- **Inheritance, polymorphism, encapsulation explained / with code:** copy the three pillar snippets.
+- **Name 3 OOP languages:** Java, C++, Python (also C#, Ruby).
+- **"Overloading vs overriding" part:** see the Polymorphism topic table.
+- **MCQ "not a property/feature of OOP":** choose recursion/loops/top-down/goto/procedure.
+- **MCQ "Encapsulation ensures":** data hiding/security. **"Object inside another class":** composition. **"Pure OOP language":** Smalltalk. **"Core property":** encapsulation/abstraction-based class & object model (pick the pillar in the options). **"Property accessed from":** through an object of the class (dot operator) / its member methods.
+
+*Source (GfG): Four Main Object Oriented Programming Concepts of Java, Introduction of Object Oriented Programming — https://www.geeksforgeeks.org/java/four-main-object-oriented-programming-concepts-of-java/, https://www.geeksforgeeks.org/dsa/introduction-of-object-oriented-programming/, https://www.geeksforgeeks.org/software-engineering/differences-between-procedural-and-object-oriented-programming/*
+
+**Previous MCQ questions:**
+- **Which of the following is not property of the Object Oriented Programming Concept?** *[NPCBL Executive Trainee (Software) 2023 compact it 38 (ET: N/A)]*
+- **Which of the following modifiers cannot be applied to a method in C++?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*
+- **Which is not the feature of JAVA OOP?** *[Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 180 (ET: N/A)]*
+- **Object Oriented programming এর বৈশিষ্ট্য কোনটি?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 186 (ET: N/A)], [BPSC Assistant Network Engineer 2019 compact it 198 (ET: N/A)]*
+- **Encapsulation এর মাধ্যমে object oriented programming এর কোন বৈশিষ্ট্যটি নিশ্চিত হয়?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 189 (ET: N/A)]*
+- **Which of the following provides a programmer with the facility of using object of a class inside other classes?** *[Probashi Kallyan Bank Programmer: 2019 compact it 209 (ET: AUST)]*
+- **Which one is pure object-oriented language?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 219 (ET: N/A)]*
+- **Which is not feature of object-oriented programming?** *[Combined Bank Maintenance Engineer 2018 compact it 225 (ET: N/A)]*
+- **Which is not a feature of object-oriented programming?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*
+- **Which one of the following is the core property of Object-Oriented Programming?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 259 (ET: N/A)]*
+- **In object Oriented Programming, a property can be accessed from ________** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 260 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What is Object-Oriented Programming (OOP)? What are the main principles of OOP? What is the difference between Method Overloading and Method Overriding?** *[Senior Officer IT (Job ID: 10225) Date: 22-05-2026 (ET: N/A)]*
+- **Explain OOP Feature.** *[DPDC Assistant Engineer (CSE) 17.10.2025 compact it 1453 (ET: N/A)]*
+- **Explain how encapsulation and inheritance are advantageous in object oriented programming.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 420 (ET: BIBM)]*
+- **Write down the advantages of OOP over traditional structured programming language** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 527 (ET: MIST)]*
+- **Write down the Principle of OOP. What is Polymorphism? Write the name of 3 OOP language.** *[DESCO Sub-Assistant Engineer 20.05.2023 compact it 581 (ET: DESCO)]*
+- **What is Abstraction and Polymorphism expalin with example?** *[Bangladesh Livestock Research Institute Assistant Maintenance Engineer 20.05.2023 compact it 497 (ET: N/A)]*
+- **(খ) কী কী ধারণার উপর ভিত্তি করে OOP প্রতিষ্ঠিত? ধারণাগুলো ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 601 (ET: N/A)]*
+- **(ক) অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং কী? এটা কেন দরকার? অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং এর মৌলিক ধারণাগুলো লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 619 (ET: N/A)]*
+- **Write down the principle of OOP?** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)], [BARC Data Entry Officer 10.09.2022 compact it 703 (ET: N/A)]*
+- **Write down the properties/function of OOP?** *[Telephone Shilpa Sangstha Ltd. (TSS) Assistant Programmer 2022 compact it 718 (ET: N/A)]*
+- **Write down the main feature of Object Oriented Programming (OOP).** *[BKSP Assistant Programmer 03.12.2022 compact it 730 (ET: N/A)]*
+- **(ক) Procedural Oriented ও Object Oriented Programming Languages মধ্যে পার্থক্য কি? উভয় Language এর ২টি করে উদাহরণ দিন।** *[BPSC Assistant Programmer (ICT Ministry) 2021 compact it 767 (ET: N/A)]*
+- **(i) Object Oriented Programming এর যেকোন দুটি বৈশিষ্ট্য উদাহরণসহ ব্যাখ্যা করুন।** *[BPSC Assistant Programmer (Ministry of Commerce) 2021 compact it 781 (ET: N/A)]*
+- **Write the definition of Inheritance, Polymorphism with coding example.** *[6 Banks & Financial Institutions Assistant Programmer 2021 compact it 835 (ET: N/A)]*
+- **Object Oriented Programming (OOP) language -এর প্রধান বৈশিষ্ট্য গুলো কী কী? দুটি OOP language -এর নাম লিখুন।** *[41th BCS 2021 compact it 881 (ET: N/A)]*
+- **৮. অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং এর বৈশিষ্ট্য লিখ?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 941 (ET: N/A)]*
+- **Object Oriented Programming এর চারটি গুরুত্বপূর্ণ বৈশিষ্ট্য লিখুন?** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1020-1021 (ET: N/A)]*
+- **What are the difference between Structure Programming and Objest Oriented Progrmamming?** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1023 (ET: N/A)]*
+- **Inheritance, Polymorphism and Encapsulation ব্যাখ্যা করুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1078 (ET: N/A)]*
+- **Explain feature of OOP.** *[Palli Sanchay Bank Programmer 2018 compact it 1170-1171 (ET: N/A)]*
+- **What do you mean by Polymorphism and Inheritance in Object Oriented Programming (OOP)? Give appropriate example.** *[Pubali Bank Ltd. Senior Officer (SD) 2018 compact it 1173 (ET: N/A)]*
+- **(a) What are the basic features of object-oriented concepts? Give example code for each of them. [5 marks]** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 337]]*
 These four pillars work together: encapsulation protects an object's data, abstraction simplifies what the user needs to know, inheritance shares behaviour, and polymorphism lets one interface serve many implementations.
 
 ### Encapsulation vs Abstraction (frequently confused)
@@ -423,13 +579,34 @@ class Circle {
 | | getters: `getX()`, `getY()`, `getRadius()` |
 
 **Data flow of the translation method:**
-```mermaid
-flowchart LR
-    I["Input: dx, dy"] --> T["translate(dx, dy)"]
-    S["Current state: x, y"] --> T
-    T --> N["x = x + dx, y = y + dy"]
-    N --> O["New state stored in object#59; radius unchanged"]
+```java
+class Circle {
+    private double x, y, radius;          // STATE - private, so only this class may change it
+
+    void translate(double dx, double dy) {  // BEHAVIOUR - moves the circle
+        this.x = this.x + dx;               // reads the current state, writes the new state
+        this.y = this.y + dy;               // radius is NOT touched - moving is not resizing
+    }
+}
 ```
+
+| | |
+|---|---|
+| **Input** | the parameters `dx, dy` — how far to move |
+| **Current state** | the object's own `x, y` — read through **`this`** |
+| **Operation** | `x = x + dx`, `y = y + dy` |
+| **New state** | stored **back into the same object**; `radius` is deliberately **unchanged** |
+
+**What this method really demonstrates:** a method **operates on the state of the object
+it was called on**. `c1.translate(2,3)` moves `c1` and leaves every other circle alone,
+because each object has **its own copy of the instance fields** — `this` is the hidden
+parameter telling the method which object it is working for.
+
+The fields are **`private`**, so the only way to move a circle is through this method —
+which is what lets the class **guarantee that `radius` is never corrupted by a move**.
+Note also that `translate` **mutates** the object rather than returning a new one; the
+alternative **immutable** design (returning a brand-new `Circle`) is safer in concurrent
+code, which is why `String` in Java is immutable.
 - Worked numbers: circle at (2, 3), r = 1. `translate(4, -1)` → centre becomes (6, 2). Perimeter = 2 × 3.1416 × 1 = 6.283; area = 3.1416 — translation never changes perimeter or area.
 
 ### Getters, setters and constructors together
@@ -856,13 +1033,116 @@ int main() {
 
 It lets code written *today* work correctly with subclasses written *tomorrow* — the **open-closed principle**: a loop over a `Shape[]` array calling `area()` needs no change at all when a new `Triangle` subclass is added later.
 
-```mermaid
-flowchart LR
-    P["Polymorphism"] --> C["Compile-time"]
-    P --> R["Runtime"]
-    C --> O1["Overloading - compiler decides"]
-    R --> O2["Overriding - JVM decides, needs inheritance"]
-```
+| | **Overloading** (compile-time) | **Overriding** (runtime) |
+|---|---|---|
+| Who decides which method runs | the **compiler** | the **JVM**, at run time |
+| Based on | the **argument list** at the call site | the **actual object type** |
+| Binding | **static / early** | **dynamic / late** |
+| Where the methods live | **the same class** (or a subclass) | **superclass and subclass** |
+| Inheritance needed? | **no** | **yes** |
+| Parameters | **must differ** in number, type or order | **must be identical** |
+| Return type | may differ, but **cannot differ alone** | must be the same or a **covariant** subtype |
+| Access modifier | anything | **cannot be more restrictive** than the parent's |
+| `static` / `private` / `final` methods | can be overloaded | **cannot be overridden** |
+
+**The one-line test:** *same class, different parameters* → **overloading**;
+*parent and child, same signature* → **overriding**.
+
+**The classic trap:** `Animal a = new Dog();` — the **reference type is Animal** but the
+**object is a Dog**. Calling `a.sound()` runs **Dog's** version, because overriding is
+resolved by the object at run time. But if `sound()` were `static`, it would run
+**Animal's**, because static methods are **hidden, not overridden**, and resolve by the
+**reference** type instead. The same reference rule explains why `a.fetch()` will not
+compile at all when `fetch()` exists only in `Dog` — the compiler only sees `Animal`.
+The compiler resolves overloading purely from what it sees in the source code; overriding is only resolved once the program is actually running and the real object is known.
+
+### Advantages and disadvantages (GfG)
+
+| Advantages | Disadvantages |
+|---|---|
+| Flexible, reusable code | Code can be harder to understand |
+| Better readability (one name for related work) | Debugging run-time polymorphism is harder |
+| Easy to add new classes without changing old code | Needs more classes and methods |
+| Supports abstraction and loose coupling | Small run-time overhead for dynamic dispatch |
+
+### Common exam traps & quick MCQ facts
+
+- Polymorphism = "many forms"; Greek *poly* (many) + *morph* (form).
+- Overloading = compile-time = static = early binding; overriding = runtime = dynamic = late binding.
+- Return type alone **cannot** overload a method.
+- Static methods are **hidden**, not overridden; `final` and `private` methods cannot be overridden.
+- Parent reference → child object is the most common use of polymorphism.
+- Operators that **cannot** be overloaded: `::`, `.`, `.*`, `?:`, `sizeof`, `typeid`.
+- Must be member: `=`, `[]`, `()`, `->`. Prefer global/friend: `<<`, `>>`.
+- Destructor of class `Vehicle` is **`~Vehicle()`** — no return type, no parameters, cannot be overloaded.
+- An abstract class can have **0** instances (only references/pointers).
+- Constructors cannot be virtual; destructors can.
+- Overloaded functions = **functions with the same name but different parameter lists** (resolved at compile time).
+- Java does **not** support user-defined operator overloading.
+
+### How to answer the previous questions
+
+- **Define polymorphism / explain with example:** "many forms"; give overloading (`add`) and overriding (`Animal`/`Dog`) examples; mention both types.
+- **Types of polymorphism / compile-time vs runtime:** draw the mermaid tree and copy the GfG comparison table.
+- **Overloading vs overriding (difference):** use the 8-row comparison table + memory aid.
+- **Java program demonstrating overriding:** use the `Parent`/`Subclass1`/`Subclass2` program with output.
+- **Function overloading with example (C++ or Java):** `area()` or `Multiply()` example.
+- **Operator overloading with example:** `Number operator+` example, plus the "cannot overload" list.
+- **Virtual function with example:** Animal/Dog C++ code + vtable/vptr explanation + effect of removing `virtual`.
+- **Static vs dynamic binding:** the binding section and `obj.s()` / `obj.d()` example.
+- **MCQ "same message, different response" / "routine uses different types" / "more than one meaning":** polymorphism.
+- **Operator MCQs:** use the can/cannot and member/global lists.
+- **Destructor of Vehicle:** `~Vehicle()`.
+- **Instances of abstract class:** zero.
+- **Same name, different parameters in same class:** method overloading.
+- **"Consider the following code" (overriding/hiding trace):** first classify each method with the overload/override/hide rules, then decide output by object type (override) or reference type (hide/static).
+
+*Source (GfG): Overloading vs Overriding in Java, Polymorphism in Java, Can we Overload or Override static methods in java?, Method Hiding in Java — https://www.geeksforgeeks.org/java/difference-between-method-overloading-and-method-overriding-in-java/, https://www.geeksforgeeks.org/java/polymorphism-in-java/, https://www.geeksforgeeks.org/java/can-we-overload-or-override-static-methods-in-java/, https://www.geeksforgeeks.org/java/method-hiding-in-java/, https://www.geeksforgeeks.org/cpp/operator-overloading-cpp/, https://www.geeksforgeeks.org/cpp/virtual-function-cpp/. The m1–m4 classification table is my own working (not from GfG).*
+
+**Previous MCQ questions:**
+- **Which of the following operators should be preferred to overload as a global function rather than a member method?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxii (ET: DU)]*
+- **Which of the following operators cannot be overloaded in C/C++ ?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 28 (ET: BIBM)]*
+- **A feature of Object oriented programming languages that allows a specific routine to use variables of different types at different times, is called OOP?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*
+- **A function having more than one distinct meaning is called ______ function** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*
+- **The feature in object-oriented programming that allows the same operation to be carried out differently, depending on the object, is-** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 85 (ET: N/A)]*
+- **The most common use of ________ in OOP occurs when a parent class reference is used to refer to a child class object.** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 174 (ET: N/A)]*
+- **Which of the following is the destructor of class Vehicle?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 207 (ET: AUST)]*
+- **The operator that cannot be overloaded is ________.** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 207 (ET: AUST)]*
+- **Which functions overloads the ">>" operator?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 208 (ET: AUST)]*
+- **Which of the following operator functions cannot be global i.e. must be a member function?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 208 (ET: AUST)]*
+- **Which of the following is the destructor for class “vehicle”?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 236 (ET: N/A)]*
+- **Which operator that can be overloaded is?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 237 (ET: N/A)]*
+- **How many instances of an abstract can be created?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 237 (ET: N/A)]*
+- **If same message is passed to objects of several different classes and all of those can respond in a different way, what is this feature called?** *[Combined Bank Senior Officer (IT) 2018 compact it 221 (ET: DU)]*
+- **What is the process of defining two or more methods within the same class that have same name but different parameters declaration?** *[Combined 3 Bank Assistant Programmer 2018 compact it 232 (ET: N/A)]*
+- **Overloaded functions are ________** *[Bangladesh Bank Assistant Programmer 2011 compact it 271 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Explain the concepts of Inheritance and Polymorphism in Java. Write a Java program to demonstrate method overriding.** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
+- **What is runtime polymorphism and compile time polymorphism? Explain it's with example.** *[IFIC Bank Officer IT 2025 compact it 1448 (ET: IFIC)]*
+- **What is polymorphism?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+- **b) What is polymorphism in the context of an object-oriented paradigm? Explain the method of overloading and method of overriding with suitable examples.** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1344 (ET: N/A)]*
+- **Explain the concept of polymorphism in Object-oriented Programming with example?** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1336 (ET: N/A)]*
+- **What is Polymorphism? Discuss about different types of Polymorphism with example?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 296 (ET: BIBM)]*
+- **(খ) Function Overloading উদাহরণসহ ব্যাখ্যা করুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 408 (ET: N/A)]*
+- **(a) Define function overloading and function overriding with examples.** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 492 (ET: N/A)]*
+- **What is virtual function with example?** *[BITAC Assistant Programmer 27.10.2023 compact it 560 (ET: BUTEX)], [Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 506 (ET: N/A)]*
+- **(গ) Overloading এবং overriding এর মধ্যে পার্থক্য কী?** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 619 (ET: N/A)]*
+- **What is Polymorphism? Java language এর আলোকে ব্যাখ্যা কর।** *[BTCL Junior Assistant Manager 2022 compact it 640 (ET: BUET)]*
+- **(a) What is Polymorphism? Distinguish between compile time and runtime polymorphisms.** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (ICT) 13.09.2022 compact it 694 (ET: N/A)]*
+- **Write a Java code with a case where you have to mentioned functionalities with override method.** *[Pubali Bank Limited; Assistant Engineer (SD) 2022 compact it 757 (ET: N/A)]*
+- **(i) Object Oriented Programming এ Static binding and Dynamic binding কি? ব্যাখ্যা করুন।** *[BPSC Assistant Programmer (Ministry of Commerce) 2021 compact it 789 (ET: N/A)]*
+- **Explain method overloading and Method overriding with example.** *[RAKUB Programmer (PO) 12.10.2021 compact it 850-851 (ET: N/A)]*
+- **(b) What is function overloading and operator overloading. Give example.** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 892 (ET: N/A)]*
+- **Object Oriented Programming এ Method Overloading and Method Overriding এর মধ্যে পার্থক্য কী?** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1023 (ET: N/A)]*
+- **Function overloading and Operator overloading বলতে কী বুঝেন? উদাহরণ দিন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1082 (ET: N/A)]*
+- **(a) What is method overloading?** *[BPSC Assistant Programmer (ICT) 2019 compact it 1139 (ET: N/A)]*
+- **(b) Explain Polymorphism concept of OOP language.** *[BPSC Assistant Programmer (ICT) 2019 compact it 1140 (ET: N/A)]*
+- **Difference between method overloading and overriding in java.** *[Agrani Bank Ltd. Senior Officer (IT) 2017 compact it 1220 (ET: N/A)]*
+- **What is polymorphism? What is the difference between method overriding and method overloading?** *[Bangladesh Bank Assistant Programmer 2016 compact it 1265 (ET: N/A)]*
+- **Consider the following code:** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 436 (ET: BIBM)]*
+- **What is polymorphism? Differences in types of polymorphism. Define.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 353-354]]*
+- **What is polymorphism in the context of OOP? Explain with example.** *[Financial Reporting Council Bangladesh Assistant Programmer; Date: 10 May, 2024 Exam taker: FRCB; Marks: Non:60 Tech:40 [compact it 400]]*
 The compiler resolves overloading purely from what it sees in the source code; overriding is only resolved once the program is actually running and the real object is known.
 
 ### Advantages and disadvantages (GfG)

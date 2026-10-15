@@ -140,15 +140,122 @@ Customer -> Merchant site -> Payment gateway -> Issuing bank
 ### Cashless payment types (GfG)
 - **Mobile banking, digital banking, payment gateways (PayPal, Paytm, RazorPay), UPI, digital wallets, Point of Sale (PoS).**
 
-```mermaid
-flowchart LR
-  C["Customer"] --> M["Merchant"]
-  M --> G["Payment gateway"]
-  G --> I["Issuing bank"]
-  I --> G
-  G --> A["Acquiring bank"]
-  A --> M
-```
+| Step | Who | What moves |
+|---|---|---|
+| 1 | **Customer → Merchant** | card or wallet details entered at checkout |
+| 2 | **Merchant → Payment gateway** | the encrypted authorisation request |
+| 3 | **Gateway → card network → Issuing bank** | "does this customer have the funds, and is this card valid?" |
+| 4 | **Issuing bank → Gateway** | **approved** or **declined** (this is the **authorisation**) |
+| 5 | **Gateway → Acquiring bank → Merchant** | the merchant is told, and the money is **settled** into their account later (usually T+1 to T+3) |
+
+**The two banks are the part people confuse:** the **issuing bank** is the **customer's**
+bank, which issued the card and actually holds the money; the **acquiring bank** is the
+**merchant's** bank, which receives it. Note also that **authorisation and settlement are
+separate events** — the approval is instant, the money moves later.
+
+**In Bangladesh:** **MFS (Mobile Financial Services)** — **bKash, Nagad, Rocket, Upay** —
+dominate retail payments; the interbank infrastructure run by **Bangladesh Bank** is
+**BACH** (cheque clearing), **BEFTN** (bulk electronic fund transfer, next-day), **RTGS**
+(real-time gross settlement, used for large-value and instant transfers) and **NPSB**
+(the National Payment Switch, which is what lets one bank's card work in another bank's ATM).
+Card security terms worth knowing: **EMV chip**, **3-D Secure / OTP**, **PCI-DSS** compliance,
+and **tokenisation**, which replaces the real card number with a substitute.
+The gateway carries the request to the customer's bank and brings back approval.
+
+### RTGS (Real Time Gross Settlement) (Huo Academy)
+- **RTGS** = electronic funds transfer system used by banks to transfer money **instantly and individually** from one bank account to another. Used mainly for **high-value transfers**.
+- **Key features:** **Real time** (no waiting for batch processing); **Gross settlement** (each transaction settled one-to-one, not grouped); **high-value transfers**; **safe and secure** (operated through central banking systems).
+- **How it works:** (1) sender requests transfer through bank branch or online banking → (2) bank sends instruction to the central payment system → (3) amount is transferred instantly to the beneficiary bank → (4) receiver gets funds, usually within minutes.
+- **Advantages:** fast transfer; secure; suitable for urgent/high-value transactions; available through internet banking.
+- **Disadvantages:** high minimum transfer amount; transaction charges (vary by bank); needs accurate information (account number / IFSC / SWIFT code); limited banking hours in some cases; no easy cancellation once processed; needs internet/banking access; server or network problems may cause delay.
+- **Example:** a company must pay 10 lakh BDT urgently to a supplier — RTGS is preferred because the money reaches the supplier's account almost immediately.
+
+### NPSB (National Payment Switch Bangladesh) (Huo Academy)
+- **NPSB** = centralized electronic payment network operated by **Bangladesh Bank**; it sits between the sender bank and the receiver bank.
+- **How it works:** (1) customer gives a transfer request through mobile banking, internet banking or ATM/POS → (2) sender bank sends the request to the NPSB network → (3) NPSB checks account information, bank information and transaction validity → (4) NPSB forwards the request to the receiver bank → (5) receiver bank credits the beneficiary account instantly → (6) confirmation message goes to both parties.
+- **Why used:** to provide fast interbank transactions; to connect all banks under one payment network; to support digital banking in Bangladesh.
+- **Advantages:** instant fund transfer; available 24/7; easy ATM and POS transactions; supports online banking; fast and secure.
+- **Disadvantages:** network/server issues may interrupt service; transfer limits may exist; requires internet or digital banking access; sometimes transaction charges apply.
+- **Example:** a Dutch-Bangla Bank customer transfers money instantly to a BRAC Bank account using mobile banking through NPSB.
+
+### BEFTN (Bangladesh Electronic Funds Transfer Network) (Huo Academy)
+- **BEFTN** = electronic fund transfer system operated by **Bangladesh Bank**; it works in **batches**, so it is **not instant**.
+- **How it works:** (1) customer or organization submits transfer instruction to the bank → (2) sender bank collects many transactions in a batch → (3) the batch file is sent to the BEFTN system → (4) BEFTN processes and sorts transactions bank-wise → (5) Bangladesh Bank settles the transactions → (6) receiver bank receives the instruction → (7) money is deposited into beneficiary accounts.
+- **Why used:** salary payments; utility bill payments; government payments; bulk fund transfer.
+- **Advantages:** low transaction cost; safe and reliable; good for bulk payments; reduces paper cheque usage.
+- **Disadvantages:** not instant; takes several hours or one business day; depends on banking schedule; delays may occur during holidays.
+- **Example:** a company sends salaries to 500 employees' bank accounts through BEFTN.
+
+| Point | RTGS | NPSB | BEFTN |
+|---|---|---|---|
+| Processing | Real time, one-by-one (gross) | Instant switch between banks | Batch processing |
+| Speed | Within minutes | Instant, 24/7 | Several hours to one business day |
+| Typical use | High-value, urgent transfers | Everyday interbank, ATM/POS, mobile/internet banking | Salary, bills, government and bulk payments |
+| Operated by | Central banking system | Bangladesh Bank | Bangladesh Bank |
+
+### HRMS (Human Resource Management System) in Banking (Huo Academy)
+- **HRMS** = software system used by banks to manage employee-related activities digitally and efficiently.
+- **How it works:** (1) employee information is stored in the HRMS database → (2) employees log in to the HRMS portal/app to apply for leave, check salary slips, view attendance and update personal information → (3) the HR department monitors and manages recruitment, promotions, payroll, performance evaluation and training → (4) the system automatically generates reports and updates records.
+- **Why used in banking:** to automate HR activities; to reduce paperwork; to manage thousands of employees efficiently; to improve employee monitoring and performance management.
+- **Main functions:** payroll management, attendance management, leave management, recruitment, performance evaluation, training management.
+- **Advantages:** saves time and cost; reduces manual paperwork; fast payroll processing; easy attendance and leave management; improves data accuracy; better performance tracking; secure employee database.
+- **Disadvantages:** high installation and maintenance cost; requires technical knowledge; system failure may disrupt operations; data security risks if poorly managed; employee training is needed.
+- **Example:** a Pubali Bank PLC employee applies for leave through the bank's HRMS portal; the manager approves it online and the leave record updates automatically.
+
+### Core Banking System (CBS) (Huo Academy)
+- **CBS** = centralized banking system that lets customers access banking services from **any branch** of the bank ("Anywhere Banking"). All branches, ATM, internet banking and mobile banking connect to one **central server/database**.
+- **How it works:** (1) all branches connect to a central server/database → (2) customer account information is stored centrally → (3) a transaction request (deposit, withdrawal, fund transfer, loan payment) goes to the CBS server → (4) CBS processes and updates the transaction instantly → (5) updated information is available in all branches and digital channels.
+- **Why used:** to centralize banking operations; to provide "Anywhere Banking"; to improve transaction speed and accuracy; to support ATM, internet banking and mobile banking.
+- **Main functions:**
+
+| Function | Purpose |
+|---|---|
+| Account Management | Maintain customer accounts |
+| Deposit & Withdrawal | Process transactions |
+| Fund Transfer | Transfer money between accounts |
+| Loan Management | Handle loans and installments |
+| ATM Integration | Support ATM services |
+| Online Banking | Support internet/mobile banking |
+
+- **Advantages:** banking from any branch; faster transactions; real-time account update; better customer service; supports online and mobile banking; reduces paperwork; centralized data management.
+- **Disadvantages:** high setup and maintenance cost; server/network failure can affect all branches; cybersecurity risks; requires skilled IT support; system upgrade can be complex.
+- **Example:** a customer opens an account at the Janata Bank PLC Dhaka branch but withdraws money from the Chattogram branch using the same account through CBS.
+
+### Customer Relationship Management (CRM) in Banking (Huo Academy)
+- **CRM** = system used by banks to manage customer information, communication, services and relationships effectively.
+- **Three types of CRM:**
+
+| Type | Purpose | Key activities | How it helps | Example |
+|---|---|---|---|---|
+| **Operational CRM** | Manages daily customer operations | Sales automation, customer service, marketing automation | Better communication with customers | Auto SMS alerts and loan offers |
+| **Analytical CRM** | Analyzes customer data and behavior | Data analysis, behavior tracking, market trend analysis | Better decisions and personalized offers | Offer suitable credit cards or loans |
+| **Collaborative CRM** | Shares customer info across departments | Information sharing, customer communication, department coordination | Faster and better customer service | Share complaint info for quick solution |
+
+- **How CRM works:** (1) collect customer information (name, contact details, account history, transaction behavior, loan and service records) → (2) store data in a centralized CRM system → (3) employees use CRM to provide support, track activities and offer suitable products → (4) analyze customer behavior and preferences → (5) send personalized offers (loan offers, credit card offers, SMS/email notifications, personalized services).
+- **Why used in banking:** to improve customer satisfaction; to build long-term relationships; to increase sales of banking products; to provide personalized services.
+- **Main functions:**
+
+| Function | Purpose |
+|---|---|
+| Customer Data Management | Store customer information |
+| Customer Support | Handle complaints and queries |
+| Marketing | Promote banking products |
+| Sales Management | Increase product sales |
+| Customer Analysis | Understand customer behavior |
+
+- **Advantages:** better customer service; faster problem resolution; personalized product offers; improves customer retention; centralized customer information; helps marketing and sales.
+- **Disadvantages:** high implementation cost; requires employee training; data privacy and security risks; system complexity; wrong data may affect service.
+- **Example:** a customer of Eastern Bank PLC frequently uses credit card services; the bank's CRM analyzes the behavior and automatically offers a premium credit card and loan package.
+
+*Source (Huo Academy, huoacademy.com): Digital Banking notes — RTGS, NPSB, BEFTN, HRMS, CBS, CRM (pages 1–6).*
+
+*Source (GfG): Electronic Banking (e-Banking); Payment Gateway; What is Cashless Payment System — https://www.geeksforgeeks.org/finance/electronic-banking-e-banking-types-features-advantages/ ; https://www.geeksforgeeks.org/blogs/payment-gateway/ ; https://www.geeksforgeeks.org/blogs/what-is-cashless-payment-system/ ; https://www.geeksforgeeks.org/computer-networks/e-commerce/. The worked channel examples and SSLCOMMERZ are the writer's own (not from GfG). Bangladesh-specific software/EPS types and the ten ICT innovations come from the question bank, not GfG.*
+
+**Previous Written questions:**
+- **Describe the transformative power of ICT with ten innovative applications for the online banking system.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 304 (ET: BIBM)]*
+- **Make a list of banking software used in Bangladesh. List the essential features for successful Banking Software and Apps.** *[Sonali & Janata Bank Officer (IT) 2020 compact it 986-987 (ET: DU)]* *[Bangladesh Bank Recruitment Test 2020 (ET: N/A)]*
+- **What is digital banking and how does it differ from traditional banking? How can digital banking promote financial inclusion?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 554 (ET: BIBM)]*
+- **(a) Define Electronic Payment System (EPS) with necessary diagram. Name 5 types of EPS.** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 486 (ET: N/A)]*
 The gateway carries the request to the customer's bank and brings back approval.
 
 ### RTGS (Real Time Gross Settlement) (Huo Academy)
