@@ -43,15 +43,26 @@ Source: `all-previous-year-answer/written-answers/english.md` and `all-previous-
 - It also covers two "cousins" that appear in the same MCQ block: **analogy** (word-pair relationship, e.g. OATH : PROMISE) and **one-word / fill-in-the-blank vocabulary** (e.g. "A building where aircraft are kept" → *hangar*).
 - In the last 16 years this topic gave **106 MCQ + 17 written** questions — more than any other English topic. Almost every bank/BPSC/BUET-set paper has 3-6 questions from here.
 
-```mermaid
-flowchart TD
-    A["Vocabulary Question"] --> B["Synonym: same meaning"]
-    A --> C["Antonym: opposite meaning"]
-    A --> D["Word Meaning / Usage in a blank"]
-    A --> E["Idiom or Phrase: fixed, non-literal meaning"]
-    A --> F["Phrasal Verb: verb + particle"]
-    A --> G["Analogy: same relationship pair"]
-```
+| Question type | What is asked | Trap to avoid |
+|---|---|---|
+| **Synonym** | a word with the **same** meaning | picking the antonym by mistake |
+| **Antonym** | a word with the **opposite** meaning | **circle the word “antonym”** before choosing |
+| **Word meaning in a blank** | the word that fits the **context** | a word that is right in isolation but wrong in the sentence |
+| **Idiom / phrase** | a **fixed** expression with a non-literal meaning | translating it word by word |
+| **Analogy** | the **relationship** between a pair, not the words | matching topic instead of relationship |
+
+**The single most useful habit is to say the key word's meaning in your own words (or in
+Bangla) before looking at the options** — otherwise the options steer you.
+
+**Check the part of speech**: the answer must match. The antonym of *panic* (noun) is
+*calm* (noun), not *calmly*.
+
+**Prefixes usually, but not always, reverse a word**: *in-, im-, il-, ir-, un-, dis-,
+non-, mis-* — possible → impossible, legal → illegal. The famous exception is
+**inflammable, which means the same as flammable**, not the opposite.
+
+**Look-alike traps** are the commonest loss of marks: *infamous* is **not** the opposite of
+*famous* — it means famous **for something bad**.
 
 ### 1. Key definitions (simple first, then the grammar term)
 | Term | Simple meaning | Example |
@@ -430,14 +441,30 @@ flowchart TD
 | Essay / Composition (BPSC) | 300–600 words | Sub-headings following the hints |
 | Opinion essay (IBA style) | 250–350 words | Both views + your opinion + example |
 
-```mermaid
-flowchart LR
-    A["Topic Given"] --> B["Plan 2 minutes: 4-5 points"]
-    B --> C["Introduction: 1-2 sentences"]
-    C --> D["Body: 2-4 points with detail"]
-    D --> E["Conclusion: 1-2 sentences"]
-    E --> F["Check: word count, spelling, tense"]
-```
+| Stage | Time | What to do |
+|---|---|---|
+| **1. Plan** | **2 minutes** | jot **4-5 points** in the margin — never start writing immediately |
+| **2. Introduction** | 1-2 sentences | state the topic and your line of approach |
+| **3. Body** | the bulk | **one point per paragraph**, each with explanation and an example |
+| **4. Conclusion** | 1-2 sentences | restate the position; **add no new point here** |
+| **5. Revise** | 1-2 minutes | check spelling, tense consistency, subject-verb agreement |
+
+**Why the two minutes of planning repay themselves:** an unplanned essay repeats itself,
+drifts off topic and stops abruptly when time runs out. A five-point plan guarantees
+structure even if you write less than you hoped.
+
+| | **Paragraph** | **Essay** | **Focus writing** |
+|---|---|---|---|
+| Length | **one** paragraph | several paragraphs | short, tightly focused |
+| Structure | topic sentence + support + closing | intro + body + conclusion | definition, significance, Bangladesh context |
+| Typical marks | few | many | medium |
+
+**A paragraph needs exactly one controlling idea, announced in its topic sentence** — that
+is the definition examiners test. **Coherence** comes from linking words: *moreover,
+however, therefore, in contrast, consequently, finally*.
+
+For **focus writing** on a current topic, the reliable shape is **what it is → why it
+matters → the Bangladesh situation → what should be done**.
 
 ### Standard structure (works for almost any topic)
 1. **Introduction** — define/introduce the topic in one or two sentences.
@@ -618,15 +645,28 @@ In conclusion, a cashless Bangladesh is possible only when every citizen becomes
 - A pronoun after a preposition takes the **object form**: *between you and **me*** (not *I*), *with **him***.
 - Real-life analogy: prepositions are like road signs — they tell you *where*, *when* and *how* two things are connected.
 
-```mermaid
-flowchart TD
-    A["Preposition"] --> B["Place: in, on, at, under"]
-    A --> C["Time: since, for, during, by"]
-    A --> D["Direction: to, into, towards, through"]
-    A --> E["Cause/Reason: because of, due to, owing to"]
-    A --> F["Fixed Verb+Prep: comply with, insist on"]
-    A --> G["Fixed Adjective+Prep: devoid of, guilty of"]
-```
+| Use | Prepositions | Examples |
+|---|---|---|
+| **Place** | **in** (enclosed), **on** (surface), **at** (a point) | *in Dhaka*, *on the table*, *at the gate* |
+| **Time** | **in** (month, year), **on** (day, date), **at** (clock time) | *in 2026*, *on Monday*, *at 5 pm* |
+| **Duration** | **since** (a point), **for** (a length), **during**, **by** (deadline) | *since 2020*, *for three years* |
+| **Direction** | **to, into, towards, through, across** | *went into the room* |
+| **Agent / means** | **by, with** | *written **by** him*, *cut **with** a knife* |
+
+**The in / on / at rule is the one that decides most questions: in = large or enclosed,
+on = a surface or a day, at = a precise point.** It works the same way for place and for
+time, which is why they are learned together.
+
+**Since vs for** is the next most common: **since** takes a **point in time** (*since
+Monday, since 1971*), **for** takes a **period** (*for two hours, for ten years*).
+
+**Appropriate prepositions must simply be memorised**, because they follow no rule:
+*afraid **of***, *angry **with** a person* but *angry **at** a thing*, *different **from***,
+*good **at***, *interested **in***, *married **to***, *depend **on***, *consist **of***,
+*prefer A **to** B*, *superior/inferior **to*** (never *than*).
+
+**Never use a preposition after these verbs**: *discuss, enter, marry, resemble, attack,
+reach* — “*discuss about the matter*” is wrong.
 
 ### Kinds of prepositions (by form)
 | Kind | What it is | Examples |
@@ -817,15 +857,28 @@ flowchart TD
 - MCQs usually say "Choose the correct sentence", "Which underlined part is incorrect?", "Make it comparative", "The complex form of …", "Add the correct question tag". Written papers say "Correct the following sentences" or "Rewrite as directed in brackets".
 - Most errors come from a small set of rules: **subject–verb agreement, tense, articles, prepositions, comparison, pronoun case, word order, redundancy**. Learn the rules once and you can fix almost any sentence.
 
-```mermaid
-flowchart TD
-    A["Sentence Task"] --> B["Find the Error"]
-    A --> C["Simple to Complex/Compound"]
-    A --> D["Complex/Compound to Simple"]
-    A --> E["Degree Change: Positive/Comparative/Superlative"]
-    A --> F["Question Tags"]
-    A --> G["Assertive to Interrogative/Exclamatory"]
-```
+| Task | What to check |
+|---|---|
+| **Find the error** | **subject-verb agreement**, tense consistency, preposition, article, pronoun case, parallelism |
+| **Simple → Complex** | expand a phrase into a **clause** with a connector (*because, although, who, that*) |
+| **Complex → Simple** | compress a clause into a **phrase** (participle, infinitive, prepositional) |
+| **Simple → Compound** | join two independent ideas with **and / but / so / or** |
+| **Affirmative ↔ Negative** | keep the meaning, change the form (*Only he can do it* → *None but he can do it*) |
+| **Assertive ↔ Interrogative / Exclamatory** | *He is very kind* → *How kind he is!* |
+
+**The three sentence types by structure** must be clear first, because every transformation
+depends on them: a **simple** sentence has **one** independent clause; a **compound**
+sentence has **two or more independent clauses** joined by a coordinating conjunction;
+a **complex** sentence has **one independent + at least one dependent clause**.
+
+**Worked example of the three forms of one idea:**
+- **Simple:** *Being ill, he could not attend.*
+- **Complex:** *As he was ill, he could not attend.*
+- **Compound:** *He was ill, so he could not attend.*
+
+**The error most often planted is subject-verb agreement across a long phrase:** *The list
+of items **is** (not *are*) on the desk* — the subject is **list**, not *items*. Watch also
+for **parallelism** (*she likes reading, writing and **to sing*** → *singing*).
 
 ### 1. Sentence structure — the building blocks
 - **Clause** = a group of words with a subject + finite verb. **Independent (main) clause** can stand alone; **dependent (subordinate) clause** cannot ("because he was ill").
@@ -1006,16 +1059,28 @@ Steps: (1) find the two ideas; (2) choose the joiner that keeps the same meaning
 - English has three time zones (past, present, future) × four aspects (simple, continuous, perfect, perfect continuous) = 12 basic tenses. Exams usually test only a handful of these in context — especially present perfect, past simple, future perfect passive and conditionals.
 - Analogy: time is the *road* (past/present/future), aspect is the *camera angle* (a snapshot, a video, a "done" stamp).
 
-```mermaid
-flowchart LR
-    A["Time"] --> B["Past"]
-    A --> C["Present"]
-    A --> D["Future"]
-    E["Aspect"] --> F["Simple"]
-    E --> G["Continuous"]
-    E --> H["Perfect"]
-    E --> I["Perfect Continuous"]
-```
+| | **Past** | **Present** | **Future** |
+|---|---|---|---|
+| **Indefinite** | went | go / goes | will go |
+| **Continuous** | was going | am / is / are going | will be going |
+| **Perfect** | had gone | have / has gone | will have gone |
+| **Perfect continuous** | had been going | have / has been going | will have been going |
+
+**Twelve tenses = 3 times × 4 aspects** — memorising the grid is easier than memorising
+twelve separate names.
+
+**The distinctions that carry marks:**
+- **Present perfect vs past indefinite**: use the **past indefinite with a finished time
+  expression** (*I saw him **yesterday***), and the **present perfect when the time is
+  unstated or unfinished** (*I **have seen** him*). **“I have seen him yesterday” is wrong.**
+- **Past perfect** marks the **earlier** of two past actions: *The train **had left** before
+  I **reached** the station.*
+- After **since / for** with a continuing action, use the **perfect** or **perfect
+  continuous**: *He **has been living** here **since** 2015.*
+
+**Verbs that are not used in the continuous form** (stative verbs): *know, believe,
+understand, like, love, hate, want, need, seem, belong, contain* — so “*I am knowing*” is
+wrong.
 
 ### The 12 tenses with structure (verb = *write*)
 | Tense | Structure | Example | Main use |
@@ -1096,15 +1161,25 @@ flowchart LR
 - **Inversion** (no *if*): "**Had I known** you were waiting outside, I **would have invited** you in." = If I had known… Also "**Were I** rich, I would help." "**Should** you need help, call me."
 - Mixed: "If I had studied (past), I would be an engineer now (present)."
 
-```mermaid
-flowchart TD
-    A["If-clause verb?"] --> B["present simple"]
-    A --> C["past simple or were"]
-    A --> D["past perfect"]
-    B --> E["will + V1 (Type 1)"]
-    C --> F["would/could + V1 (Type 2)"]
-    D --> G["would have + V3 (Type 3)"]
-```
+| Type | If-clause | Main clause | Meaning |
+|---|---|---|---|
+| **Zero** | present simple | present simple | a **general truth** — *If you heat ice, it melts.* |
+| **First** | **present simple** | **will + base** | a **real, likely** future — *If it rains, I **will** stay home.* |
+| **Second** | **past simple** (*were* for all persons) | **would + base** | **unreal / improbable** now — *If I **were** rich, I **would** travel.* |
+| **Third** | **past perfect** | **would have + past participle** | **impossible** — the past cannot change — *If I **had studied**, I **would have passed**.* |
+
+**The rule that prevents most mistakes: never put *will* or *would* in the if-clause.**
+“*If I will go…*” is wrong; it is “**If I go…**”.
+
+**Use *were*, not *was*, in the second conditional** — *If I **were** you* — because it is a
+**subjunctive**, not a past tense. The same applies after *as if*, *as though* and *wish*:
+*I wish I **were** taller.*
+
+**Mixed conditional** is worth recognising: a past condition with a present result —
+*If I **had studied** medicine, I **would be** a doctor now.*
+
+Other ways to open a conditional: **unless** (= if…not), **provided that**, **in case**,
+and the inverted form **Had I known…** (= *If I had known…*).
 
 ### Subjunctive mood (a common trap)
 - After **wish**, **if**, **as if/as though**, and verbs of recommendation (*suggest, recommend, insist that*), English uses the base form or "were" for all persons, not the normal agreement form.
@@ -1197,16 +1272,29 @@ flowchart TD
 - Simple rule: **a word's part of speech is decided by its job in the sentence, not by its spelling.** "*Round*" can be a noun (a round of golf), verb (round the corner), adjective (a round table), adverb (turn round) and preposition (round the world).
 - Analogy: a cricket player can bat, bowl or keep wicket — the role depends on what he is doing in that over.
 
-```mermaid
-flowchart TD
-    A["Word in a Sentence"] --> B["Noun: names a thing"]
-    A --> P["Pronoun: replaces a noun"]
-    A --> C["Verb: an action or state"]
-    A --> D["Adjective: describes a noun"]
-    A --> E["Adverb: describes a verb/adjective/adverb"]
-    A --> F["Preposition/Conjunction: connects words"]
-    A --> I["Interjection: sudden feeling"]
-```
+| Part of speech | Names / does | Example |
+|---|---|---|
+| **Noun** | a person, place, thing or idea | *Dhaka, honesty, book* |
+| **Pronoun** | replaces a noun | *he, it, they, who* |
+| **Verb** | an action or state | *run, is, seem* |
+| **Adjective** | describes a **noun** | *a **tall** boy* |
+| **Adverb** | modifies a **verb, adjective or another adverb** | *runs **quickly*** |
+| **Preposition** | relates a noun to the rest | *in, on, between* |
+| **Conjunction** | joins words or clauses | *and, but, because* |
+| **Interjection** | sudden feeling | *Alas! Hurrah!* |
+
+**The same word changes its part of speech with its use** — the point examiners test:
+*He went **round** the corner* (preposition) · *a **round** table* (adjective) · *the next
+**round*** (noun) · *Please **round** it off* (verb).
+
+**Sentence elements** are a different question from parts of speech:
+**Subject** (who/what the sentence is about), **Predicate** (what is said about it),
+**Object** — **direct** (*He gave **a book***) and **indirect** (*He gave **me** a book*) —
+**Complement** (completes the sense after a linking verb: *He is **a doctor***) and
+**Adjunct/Adverbial** (extra information: *He came **yesterday***).
+
+**Adjective vs adverb is the usual trap**: *He speaks **good** English* (adjective
+describing *English*) but *He speaks English **well*** (adverb describing *speaks*).
 
 ### 1. Quick definitions with examples
 | Part of speech | Job | Test question | Example |
@@ -1369,14 +1457,31 @@ flowchart TD
 - 19 written questions; almost every **bank IT written** paper (BIBM, MIST, DU sets) has a Bangla → English passage of 5–8 sentences, usually on **banking, economy, ICT, environment or national development**. BPSC/BARC/BOF papers prefer single sentences and proverbs.
 - Marks are given for: correct meaning (most), grammar and tense, vocabulary/terminology, natural flow, spelling.
 
-```mermaid
-flowchart LR
-    A["Source Sentence"] --> B["Understand full meaning first"]
-    B --> C["Find subject, verb, time"]
-    C --> D["Pick the correct English tense/structure"]
-    D --> E["Write natural, grammatical English"]
-    E --> F["Re-check: does it mean the same thing?"]
-```
+| Step | What to do |
+|---|---|
+| 1 | **Read the whole sentence and get the meaning first** — never translate word by word |
+| 2 | Find the **subject, the main verb and the time** |
+| 3 | Choose the English **tense and structure** that carries that meaning |
+| 4 | Write it, then **re-read for agreement, article and preposition** |
+
+**Word-by-word translation is the single biggest source of lost marks**, because Bangla and
+English differ in word order: Bangla is **Subject-Object-Verb**, English is
+**Subject-Verb-Object**. *আমি ভাত খাই* → **I eat rice**, not “*I rice eat*”.
+
+**Differences that cause the commonest errors:**
+
+| Bangla feature | English requirement |
+|---|---|
+| no articles | **a / an / the must be supplied** |
+| হওয়া often dropped | the **verb “to be” is compulsory** — *He **is** a student* |
+| one form for he/she | **gender must be chosen**, and *it* for things |
+| postpositions | **prepositions come before** the noun |
+
+**For idioms and proverbs, translate the meaning, not the words:** *নাচতে না জানলে উঠান
+বাঁকা* → **A bad workman quarrels with his tools**, not a literal rendering.
+
+In the other direction (English → Bangla), keep the **Bangla natural** rather than
+mirroring English structure — examiners reward fluency, not literalness.
 
 ### Golden rules for Bangla → English translation
 1. **Never translate word-by-word.** Bangla proverbs and idioms need an equivalent English idiom, not a literal version.
@@ -1553,15 +1658,29 @@ flowchart LR
 - The question shape is almost always the same: **four spellings of one word (or four different words), pick the correct one**. 17 MCQs + 2 written in 16 years — usually 1 mark each, easy marks if you have revised a list.
 - English spelling is hard because the same sound can be written many ways (*f* in *fun, phone, laugh*) and many letters are silent (*knife, psychology, hour*).
 
-```mermaid
-flowchart TD
-    A["Spelling Trap"] --> B["Silent Letters: psychology, hour"]
-    A --> C["Double Letters: missile, commission"]
-    A --> D["Confusing Vowel Order: receive vs recieve"]
-    A --> E["Similar-Sounding Words: hanger vs hangar"]
-    A --> F["Unstressed vowel: separate, maintenance"]
-    A --> G["Suffix changes: travelled, beginning"]
-```
+| Trap | Examples |
+|---|---|
+| **Silent letters** | **p**sychology, **h**our, **k**nowledge, **w**rite, dou**b**t, recei**p**t, forei**g**n |
+| **Double letters** | mi**ss**ile, commi**ss**ion, nece**ss**ary, acco**mm**odation, occa**ss**ion ✗ → **occasion** ✓ |
+| **ie / ei** | rec**ei**ve, bel**ie**ve, ach**ie**ve, forf**ei**t |
+| **‑able / ‑ible** | comfort**able**, respons**ible**, permiss**ible** |
+| **‑ant / ‑ent** | import**ant**, independ**ent**, consist**ent** |
+| **‑ceed / ‑cede** | **only three** take ‑ceed: **proceed, exceed, succeed**; the rest take ‑cede (precede, recede, concede) |
+
+**The ie/ei rule is worth memorising with its exception:** *“i before e, except after c”* —
+bel**ie**ve, ach**ie**ve, but rec**ei**ve, dec**ei**ve. The common exceptions are
+**seize, weird, foreign, height, neither, leisure**.
+
+**Only three verbs end in ‑ceed** — *proceed, exceed, succeed* — which makes every other
+one ‑cede. That is a reliable exam shortcut.
+
+**Most frequently misspelled in these papers:** *accommodation, occurrence, necessary,
+separate, definitely, embarrass, maintenance, privilege, questionnaire, millennium,
+bureaucracy, entrepreneur, committee, parallel, liaison, rhythm*.
+
+**Confusable pairs** are a separate trap: *stationary* (still) vs *stationery* (paper);
+*principal* (chief) vs *principle* (rule); *compliment* (praise) vs *complement*
+(completes); *advice* (noun) vs *advise* (verb); *practice* (noun) vs *practise* (verb).
 
 ### 1. How to solve a spelling MCQ — step by step
 1. **Cover the options** and try to write the word yourself first (from memory of reading it).
@@ -1719,14 +1838,28 @@ flowchart TD
 - 17 MCQ + 1 written. One PGCB (BUET) paper alone had 8 literature MCQs, so a short revision of **author–work pairs, nicknames, periods and literary terms** can win several marks quickly.
 - Questions also include non-literature "famous books" (e.g. *Glimpses of World History*, *Playing It My Way*) — so learn a few general famous books too.
 
-```mermaid
-flowchart LR
-    A["English Literature Facts"] --> B["Author - Work pairs"]
-    A --> C["Literary Periods/Dates"]
-    A --> D["Famous Quotes - Source"]
-    A --> E["Literary Terms: epic, simile, sonnet"]
-    A --> F["Nicknames: Poet of Nature"]
-```
+| Question type | What is asked | How to prepare |
+|---|---|---|
+| **Author – work** | who wrote what | learn the **most famous one or two** works per author |
+| **Periods and dates** | which age a writer belongs to | fix the **boundary dates** |
+| **Famous quotations** | which work a line comes from | memorise the few repeatedly asked ones |
+| **Characters** | which play or novel a character is from | Hamlet, Macbeth, Shylock, Othello |
+
+**The names that recur in these papers:**
+
+| Author | Known for |
+|---|---|
+| **Geoffrey Chaucer** | *The Canterbury Tales* — **“Father of English Poetry”** |
+| **William Shakespeare** | *Hamlet, Macbeth, Othello, King Lear, The Merchant of Venice* — **154 sonnets**, **37 plays** |
+| **John Milton** | *Paradise Lost* |
+| **William Wordsworth** | *The Daffodils* — **Romantic**, Poet Laureate |
+| **Charles Dickens** | *Oliver Twist, A Tale of Two Cities, David Copperfield* |
+| **G. B. Shaw** | *Arms and the Man, Pygmalion* |
+| **T. S. Eliot** | *The Waste Land* |
+
+**The quotations most often set:** *“To be, or not to be”* — **Hamlet**; *“Frailty, thy name
+is woman”* — **Hamlet**; *“All the world’s a stage”* — **As You Like It**; *“It was the best
+of times, it was the worst of times”* — **A Tale of Two Cities**.
 
 ### 1. Periods of English literature (timeline)
 | Period | Approx. years | Key writers |
@@ -1744,17 +1877,31 @@ flowchart LR
 
 - The Romantic period is usually dated from **1798** (*Lyrical Ballads* by Wordsworth and Coleridge) to **1832** (Reform Act / death of Walter Scott).
 
-```mermaid
-flowchart LR
-    p1["Old English 450-1066"] --> p2["Middle 1066-1500"]
-    p2 --> p3["Elizabethan 1558-1603"]
-    p3 --> p4["Puritan 1603-1660"]
-    p4 --> p5["Restoration 1660-1700"]
-    p5 --> p6["Augustan 1700-1798"]
-    p6 --> p7["Romantic 1798-1832"]
-    p7 --> p8["Victorian 1832-1901"]
-    p8 --> p9["Modern 1901-1945"]
-```
+| Period | Dates | Marked by |
+|---|---|---|
+| **Old English (Anglo-Saxon)** | **450-1066** | *Beowulf* |
+| **Middle English** | **1066-1500** | **Chaucer**, *The Canterbury Tales* |
+| **Elizabethan / Renaissance** | **1558-1603** | **Shakespeare**, Marlowe, Spenser |
+| **Jacobean / Puritan** | **1603-1660** | **Milton**, Donne |
+| **Restoration** | **1660-1700** | Dryden, comedy of manners |
+| **Neoclassical / Augustan** | **1700-1798** | Pope, Swift, Dr Johnson |
+| **Romantic** | **1798-1832** | **Wordsworth**, Coleridge, Keats, Shelley, Byron |
+| **Victorian** | **1832-1901** | **Dickens**, Tennyson, Browning, Hardy |
+| **Modern** | **1901-1945** | **T. S. Eliot**, Yeats, Joyce, Woolf |
+| **Post-modern** | **1945-** | Beckett, Golding, Pinter |
+
+**Two dates anchor the whole timeline and are worth memorising exactly:**
+**1066** — the Norman Conquest, which ends Old English; and **1798** — the publication of
+**Wordsworth and Coleridge’s *Lyrical Ballads***, which is taken to begin the **Romantic
+age**.
+
+**1558-1603** is simply the **reign of Queen Elizabeth I**, which is why the age carries
+her name — an easy way to remember the boundary. **1901** is the death of Queen Victoria,
+ending the Victorian age.
+
+**The period a writer belongs to is asked as often as the works themselves**, so fix each
+major name to its age: Chaucer → Middle English, Shakespeare → Elizabethan, Milton →
+Puritan, Wordsworth → Romantic, Dickens → Victorian, Eliot → Modern.
 
 ### 2. Author–work pairs seen in this exam bank
 | Work | Author |
@@ -1905,13 +2052,29 @@ flowchart LR
 - **Determiner** is the bigger family; articles are just three members of it. A determiner always comes **before** a noun (and before any adjective of that noun): *the **big** house*, *many **new** students*.
 - Bangla has no articles, so Bangladeshi learners often drop them ("He joined army") or add them wrongly ("The gold is precious"). That is why 13 MCQ + 2 written questions came from this small topic.
 
-```mermaid
-flowchart TD
-    A["Noun coming up"] --> B{"Countable or Uncountable?"}
-    B -->|"Countable, one, first mention"| C["a / an"]
-    B -->|"Specific, already known, unique"| D["the"]
-    B -->|"Uncountable or general plural"| E["No article / some determiner"]
-```
+| Article | Use it when | Example |
+|---|---|---|
+| **a / an** | **singular countable**, mentioned for the **first time**, non-specific | *I saw **a** dog.* |
+| **the** | **specific**, already mentioned, or **unique** | *I saw **the** dog again.* · ***the** sun* |
+| **no article (zero)** | **plural or uncountable** used in a **general** sense | *Dogs are loyal.* · *Water is essential.* |
+
+**a or an depends on the SOUND, not the letter** — the rule most often tested:
+**an** hour, **an** MA, **an** honest man (silent *h*, vowel sound); but **a** university,
+**a** European, **a** one-taka note (they begin with a *y* or *w* sound).
+
+**“The” is required** before: **superlatives** (*the best*), **ordinals** (*the first*),
+**unique things** (*the sun, the moon, the earth*), **rivers, seas, oceans and mountain
+ranges** (*the Padma, the Himalayas*), **newspapers**, and **a nation as a group**
+(*the Bangladeshis*).
+
+**“The” is omitted** before: **proper names** (*Rahim*), **most countries** (*Bangladesh*,
+but **the** USA, **the** UK, **the** Netherlands), **languages** (*English*), **meals**
+(*breakfast*), **games** (*cricket*), and abstract nouns used generally (*Honesty is the
+best policy*).
+
+**Determiners** go with articles: *this/that/these/those*, *some/any*, *much/many*,
+*few/little*. Note **few = almost none** (negative), **a few = some** (positive); likewise
+**little / a little** for uncountables.
 
 ### 1. Kinds of determiners
 | Kind | Words | Example |
@@ -2052,11 +2215,41 @@ flowchart TD
 - Real-life analogy: the same photo can be described as "Rahim took the photo" (focus on the photographer) or "The photo was taken by Rahim" (focus on the photo).
 - Only **transitive verbs** (verbs with an object) have a passive form.
 
-```mermaid
-flowchart LR
-    A["Active: Subject does the action"] -->|"move object to front, add be + past participle"| B["Passive: Subject receives the action"]
-    B -->|"by + doer, optional"| C["Agent, only if needed"]
 ```
+   ACTIVE:    He       wrote      a letter.
+              subject   verb       object
+                 \                   /
+                  \    swap them    /
+                   v               v
+   PASSIVE:   A letter  was written  by him.
+              new subj   be + V3      by + doer (optional)
+```
+
+**Three mechanical steps:** move the **object to the front**, change the verb to
+**be + past participle (V3)** keeping the **original tense**, and put the old subject after
+**by** — or drop it when it is unknown or unimportant.
+
+| Tense | Active | Passive |
+|---|---|---|
+| Present indefinite | writes | **is written** |
+| Past indefinite | wrote | **was written** |
+| Present continuous | is writing | **is being written** |
+| Past continuous | was writing | **was being written** |
+| Present perfect | has written | **has been written** |
+| Future indefinite | will write | **will be written** |
+| Modal | can write | **can be written** |
+
+**Perfect continuous and future continuous tenses have no natural passive** — a point
+examiners sometimes test.
+
+**Special cases:** an **imperative** becomes *Let + object + be + V3* (*Do it* → ***Let it
+be done***); with **two objects**, either may become the subject (*I was given a book* /
+*A book was given to me*); and **intransitive verbs have no passive at all**, since there
+is no object to promote.
+
+**Why the passive is used:** when the **doer is unknown** (*The shop was robbed*),
+**unimportant**, or when the focus belongs on the action — which is why it dominates
+**scientific and official writing**.
 
 ### The core transformation rule
 1. The **object** of the active sentence becomes the **subject** of the passive sentence.
@@ -2186,15 +2379,30 @@ flowchart LR
 - These are **memory** questions (12 MCQ in 16 years, no written): a list revised a few times is enough to score them.
 - Number also affects the **verb**: a singular subject takes a singular verb (*The news **is** good*), a plural subject a plural verb (*The data **are**…* in formal style).
 
-```mermaid
-flowchart TD
-    A["Noun Form"] --> B["Regular Plural: +s/+es"]
-    A --> C["Irregular Plural: man-men, mouse-mice"]
-    A --> D["Latin/Greek Plural: index-indices, crisis-crises"]
-    A --> E["Same in Both Forms: aircraft, sheep"]
-    A --> F["Always plural / no plural"]
-    A --> G["Gender: masculine/feminine/common/neuter"]
-```
+| Rule | Examples |
+|---|---|
+| **+s** | book → book**s** |
+| **+es** after s, sh, ch, x, z | bus → bus**es**, box → box**es** |
+| **consonant + y → ies** | city → cit**ies** (but *boy → boys*, vowel + y) |
+| **f/fe → ves** | knife → kni**ves**, leaf → lea**ves** (but *roof → roofs*, *chief → chiefs*) |
+| **Irregular** | man → **men**, mouse → **mice**, child → **children**, tooth → **teeth**, foot → **feet**, ox → **oxen** |
+| **Unchanged** | sheep, deer, fish, aircraft, series, species |
+| **Latin / Greek** | index → **indices**, crisis → **crises**, phenomenon → **phenomena**, criterion → **criteria**, datum → **data**, radius → **radii**, analysis → **analyses** |
+
+**The Latin and Greek plurals are the most heavily tested row**, especially
+**criterion/criteria** and **phenomenon/phenomena** — writing “*a criteria*” is a common
+error.
+
+**Compound nouns pluralise the main word**: *brother**s**-in-law*, *passers**-by***,
+*commander**s**-in-chief*.
+
+**Gender** terms: **masculine** (*lion, actor*), **feminine** (*lioness, actress*),
+**common** (*teacher, friend* — either sex) and **neuter** (*book, table* — no sex).
+Modern usage prefers **common-gender words** — *chairperson, police officer, flight
+attendant* — in place of gender-marked ones.
+
+**Nouns that look plural but take a singular verb:** *news, mathematics, physics, politics,
+economics* — *The news **is** good.* And *scissors, trousers, spectacles* are always plural.
 
 ### 1. Regular plural rules (step by step)
 | Rule | Singular → Plural | Examples |
@@ -2345,14 +2553,33 @@ flowchart TD
 - When turning direct into indirect speech, four things typically shift: the **reporting verb**, the **linker** (that/if/whether/wh-word/to), the **tense** (backshift), and **pronouns/time-place words**.
 - Parts of a direct sentence: *He said to me* = **reporting verb part**; *"I am tired."* = **reported speech**.
 
-```mermaid
-flowchart TD
-    A["Direct Speech"] --> B["Change reporting verb if needed"]
-    B --> C["Choose linker: that / if / wh-word / to"]
-    C --> D["Backshift the tense one step into the past"]
-    D --> E["Adjust pronouns to match the reporter"]
-    E --> F["Adjust time/place words: now to then, here to there"]
-```
+| Step | Rule |
+|---|---|
+| 1 | **Change the reporting verb** if needed — *say* → *tell* (with an object), *said to* → *told* |
+| 2 | **Choose the linker** — **that** (statement), **if/whether** (yes-no question), the **wh-word** (wh-question), **to + verb** (command/request) |
+| 3 | **Backshift the tense one step into the past** |
+| 4 | **Change pronouns** to suit the new speaker |
+| 5 | **Change time and place words** |
+
+**The backshift table:**
+
+| Direct | Indirect |
+|---|---|
+| present indefinite | past indefinite |
+| present continuous | past continuous |
+| present perfect / past indefinite | **past perfect** |
+| will | **would** · can → could · may → might · shall → should |
+
+**Word changes:** *now → then*, *today → that day*, *tomorrow → the next day*,
+*yesterday → the previous day*, *here → there*, *this → that*, *ago → before*.
+
+**The exception that is always asked: do NOT backshift a universal truth or habitual
+fact.** *He said, “The earth moves round the sun”* → *He said that the earth **moves**
+round the sun* — not *moved*.
+
+**By sentence type:** a **command/request** becomes *ordered/requested/advised + to + verb*
+(*“Go out,” he said* → *He ordered him **to go** out*); an **exclamation** becomes
+*exclaimed with joy/sorrow that…*; and an **optative** becomes *prayed/wished that…*
 
 ### 1. Tense backshift table (when the reporting verb is past)
 | Direct | Indirect (shifts back) |
@@ -2473,15 +2700,32 @@ flowchart TD
 - **Formal letter** (to an editor, an official, a manager) and **application** (a formal written request, e.g. to a government office) share the same skeleton but differ slightly in tone and closing. A third type, the **personal/informal letter** (to a friend or brother), uses a warm tone and a simpler layout.
 - 6 written questions in the bank — BPSC ministry papers and bank papers (BIBM) ask one letter of 10–15 marks. Marks go to **format (about 30%)**, content/purpose, language and tone.
 
-```mermaid
-flowchart TD
-    A["Formal Letter/Application"] --> B["Date"]
-    B --> C["Receiver's Address/Title"]
-    C --> D["Subject line"]
-    D --> E["Salutation: Sir / Dear Sir"]
-    E --> F["Body: 2-3 short paragraphs"]
-    F --> G["Closing: Yours faithfully/sincerely + Name"]
-```
+| # | Part | Note |
+|---|---|---|
+| 1 | **Date** | top left |
+| 2 | **Receiver’s designation and address** | *The Manager, …* — **designation, not a personal name**, in an application |
+| 3 | **Subject line** | one line stating the purpose — **compulsory in an application** |
+| 4 | **Salutation** | *Sir / Madam* (formal), *Dear Sir* |
+| 5 | **Body** | **¶1** purpose · **¶2** details and reason · **¶3** request and closing |
+| 6 | **Complimentary close** | *Yours faithfully* / *Yours sincerely* |
+| 7 | **Signature, name, designation** | |
+| 8 | **Enclosures** | if documents are attached |
+
+**“Yours faithfully” vs “Yours sincerely” is the detail most often marked:** use
+**Yours faithfully** when you began with *Dear Sir/Madam* (**name unknown**), and
+**Yours sincerely** when you began with the person’s **name** (*Dear Mr Rahman*). Note that
+**“Yours” never takes an apostrophe**.
+
+| | **Formal letter / application** | **Informal letter** |
+|---|---|---|
+| To | an officer or institution | family, friends |
+| Tone | impersonal, respectful | personal, relaxed |
+| Structure | **fixed, with a subject line** | flexible |
+| Close | *Yours faithfully/sincerely* | *Yours affectionately*, *Love* |
+
+**Keep it short and specific** — an application is judged on **correct format, clear
+purpose and polite tone**, not on length. Contractions (*don’t, can’t*) and slang are
+avoided in formal writing.
 
 ### Standard skeleton
 1. **Date** (top left or right).
@@ -2603,13 +2847,26 @@ On behalf of the residents of Section-10, Mirpur, Dhaka
 - **Word formation** = making new words from existing ones. Main methods: **derivation** (adding a prefix/suffix), **compounding** (joining two words: *blackboard*), **conversion** (same word, new part of speech: *a text → to text*), **clipping** (*telephone → phone*), **blending** (*smoke + fog → smog*), **acronyms** (*NASA*).
 - A **suffix** (end) usually changes the **part of speech**; a **prefix** (beginning) usually changes the **meaning** (*happy → unhappy*).
 
-```mermaid
-flowchart LR
-    A["Root idea"] --> B["Noun form: -tion, -ment, -age, -ness"]
-    A --> C["Verb form: -en, -ify, -ise, -ate"]
-    A --> D["Adjective form: -ful, -ive, -ous, -ory, -able"]
-    A --> E["Adverb form: -ly"]
-```
+| Target word class | Common suffixes | Examples |
+|---|---|---|
+| **Noun** | **‑tion, ‑sion, ‑ment, ‑ness, ‑ity, ‑ance, ‑ence, ‑age, ‑ship, ‑hood** | educa**tion**, judg**ment**, happi**ness**, abil**ity**, friend**ship** |
+| **Verb** | **‑en, ‑ify, ‑ise/‑ize, ‑ate** | short**en**, beaut**ify**, modern**ise**, activ**ate** |
+| **Adjective** | **‑ful, ‑less, ‑ive, ‑ous, ‑able, ‑ible, ‑al, ‑ic, ‑ory** | hope**ful**, care**less**, act**ive**, danger**ous**, comfort**able** |
+| **Adverb** | **‑ly** | quick**ly**, happi**ly** |
+
+**Prefixes change meaning rather than word class:**
+**un‑, in‑, im‑, il‑, ir‑, dis‑, non‑, mis‑** (negation) · **re‑** (again) ·
+**pre‑** (before) · **post‑** (after) · **sub‑** (under) · **super‑, over‑** (above, too
+much) · **anti‑** (against) · **bi‑, tri‑** (two, three).
+
+**The in‑/im‑/il‑/ir‑ choice follows the first letter of the root**, which makes it
+predictable: **im‑** before **m, p, b** (im**p**ossible, im**m**ortal), **il‑** before **l**
+(il**l**egal), **ir‑** before **r** (ir**r**egular), **in‑** elsewhere (in**c**omplete).
+
+**One root yields a whole family**, and exam questions exploit exactly this: *act* →
+**action** (noun), **active** (adjective), **actively** (adverb), **activate** (verb),
+**activity**, **inactive**, **reactivate**. The trick is to **decide which word class the
+blank needs first**, then pick the suffix.
 
 ### 1. Common suffix patterns
 | Suffix | Turns word into | Example |
@@ -2740,14 +2997,32 @@ flowchart LR
 - 5 written questions — all from BPSC ministry and passport-office English papers (usually 10–15 marks, 2–3 marks per question). Bank MCQ papers sometimes give a short passage with 3–5 MCQs.
 - **Comprehension** = understanding. The examiner checks understanding, so answers must be **in your own words**, short (1–3 sentences each) and based only on the passage.
 
-```mermaid
-flowchart TD
-    A["Read the questions first"] --> B["Read the passage once fully"]
-    B --> C["Identify the main idea/theme"]
-    C --> D["Answer factual detail questions by re-scanning"]
-    D --> E["Answer inference/tone questions using your own words"]
-    E --> F["Suggest a title if asked - short and on-theme"]
-```
+| Step | Why |
+|---|---|
+| **1. Read the questions first** | you then read the passage **knowing what to look for** |
+| **2. Read the passage once, fully** | get the **overall sense** before hunting details |
+| **3. Identify the main idea / theme** | usually in the **first or last** sentence of a paragraph |
+| **4. Answer factual questions by scanning back** | **do not rely on memory** — locate the line |
+| **5. Answer inference questions from the sense** | the answer is implied, **not stated word for word** |
+| **6. Answer vocabulary questions from context** | the surrounding words define the sense |
+
+**The rule that decides most marks: every answer must come from the passage, not from your
+own knowledge.** An option can be perfectly true in the real world and still be wrong
+because the passage does not say it.
+
+**Question types and how they differ:**
+
+| Type | Asks | Where the answer is |
+|---|---|---|
+| **Factual / detail** | what is stated | **explicitly in a line** |
+| **Main idea / title** | what the whole passage is about | the overall drift, not one line |
+| **Inference** | what follows from it | **implied**, between the lines |
+| **Vocabulary in context** | the sense of a word **as used here** | the surrounding sentence |
+| **Tone / attitude** | the writer’s stance | word choice — critical, neutral, appreciative |
+
+**For a title**, choose the option that covers the **whole** passage — one that fits only
+one paragraph is too narrow, and one broader than the passage is too wide. Beware of
+options containing **always, never, all, only** — absolute words are usually too strong.
 
 ### Question types and how to answer them
 | Question type | Example wording | How to answer |
@@ -2853,12 +3128,32 @@ flowchart TD
 - Why English has such words: many come from **Latin/Greek roots** that pack a whole idea into one word (*omni* = all + *scient* = knowing → *omniscient* = one who knows everything).
 - Good writers use them to be **concise** — the same skill is rewarded in précis and report writing.
 
-```mermaid
-flowchart LR
-    A["Long Phrase"] --> B["Find the key idea"]
-    B --> C["Recall the root/suffix"]
-    C --> D["One precise word with the same meaning"]
-```
+| Phrase | One word |
+|---|---|
+| One who studies the stars and planets | **Astronomer** (astrologer = fortune teller) |
+| One who knows many languages | **Polyglot** |
+| One who eats everything | **Omnivorous** |
+| A government by the people | **Democracy** |
+| A government by officials | **Bureaucracy** |
+| One who hates mankind | **Misanthrope** |
+| One who loves mankind | **Philanthropist** |
+| A speech made without preparation | **Extempore** |
+| Something that cannot be avoided | **Inevitable** |
+| Something no longer in use | **Obsolete** |
+| A place where money is coined | **Mint** |
+| A life history written by oneself | **Autobiography** |
+| One who is new to a job | **Novice** |
+| That which cannot be read | **Illegible** (*unreadable* = dull to read) |
+
+**The method is to work from the Greek and Latin roots**, because they recur:
+**‑cracy** = rule (demo**cracy**, auto**cracy**, bureau**cracy**) · **‑phile** = lover /
+**‑phobe** = fearer (biblio**phile**, xeno**phobe**) · **‑cide** = killing (sui**cide**,
+homi**cide**) · **poly‑** = many · **mono‑** = one · **anthropo‑** = man · **bio‑** = life ·
+**auto‑** = self.
+
+**Watch the near-miss pairs**, which is where the marks are lost: **astronomer** (science)
+vs **astrologer** (horoscopes); **illegible** (cannot be deciphered) vs **unreadable** (too
+dull); **eligible** (qualified) vs **illegible**.
 
 ### How to solve — step by step
 1. Find the **key idea** in the phrase: *person? place? study? government? killing? fear?*
@@ -3036,13 +3331,30 @@ flowchart LR
 | Quotation marks (" ") | exact words spoken, titles | He said, "I will come." |
 | Brackets ( ) | extra, non-essential information | Dhaka (the capital) is big. |
 
-```mermaid
-flowchart TD
-    A["Punctuation"] --> B["Comma: pause, list, clause joiner"]
-    A --> C["Apostrophe: possession or contraction"]
-    A --> D["Semicolon: joins two related sentences"]
-    A --> E["Capitalization: names, sentence-start, I"]
-```
+| Mark | Use |
+|---|---|
+| **Full stop (.)** | ends a statement; also in abbreviations |
+| **Comma (,)** | a short pause, items in a list, after an introductory phrase, around a non-defining clause |
+| **Semicolon (;)** | joins **two closely related independent clauses** without a conjunction |
+| **Colon (:)** | introduces a **list, explanation or quotation** |
+| **Apostrophe (’)** | **possession** (*Rahim’s book*) or **contraction** (*don’t*) |
+| **Question mark (?)** | after a **direct** question only |
+| **Quotation marks (“ ”)** | direct speech, titles |
+| **Hyphen (-) / dash (—)** | joins words / marks a break in thought |
+
+**The apostrophe causes the most errors, and the rule is simple:** **its** = belonging to
+it (**no apostrophe**), **it’s** = it is. Likewise *your / you’re*, *their / they’re /
+there*, *whose / who’s*. For possession, **singular = ’s** (*the boy’s book*), **plural
+ending in s = s’** (*the boys’ books*).
+
+**Semicolon vs comma** is the other tested point: two complete sentences **cannot** be
+joined by a comma alone (a **comma splice**) — use a **semicolon**, a full stop, or a
+**comma + conjunction**.
+
+**Capitalisation:** the first word of a sentence; **I**; proper nouns (names, places,
+countries, **nationalities, languages**); **days and months** (but **not seasons**);
+titles before a name (*President Rahman*); the first word and main words of a title; and
+the first word of direct speech.
 
 ### Comma rules in detail
 1. **List**: separate three or more items. *She bought pens, books and bags.*
@@ -3130,14 +3442,33 @@ flowchart TD
 | Details/examples | removed | kept | added by you |
 | Own opinion | never | never | yes |
 
-```mermaid
-flowchart TD
-    A["Read Passage Fully"] --> B["Underline the main idea of each paragraph"]
-    B --> C["Drop examples, repetition, minor details"]
-    C --> D["Write ONE paragraph in your own words"]
-    D --> E["Give it a short title"]
-    E --> F["Count words and revise"]
-```
+| Step | What to do |
+|---|---|
+| 1 | **Read the whole passage** to get the central idea |
+| 2 | **Underline the main idea of each paragraph** |
+| 3 | **Drop** examples, repetition, illustrations, quotations and minor detail |
+| 4 | Write **one connected paragraph in your own words** |
+| 5 | Give it a **short title** |
+| 6 | Check the **length** and that nothing essential is lost |
+
+**The standard length is about one-third of the original** — count roughly and state the
+word count at the end if asked.
+
+**The rules that are marked:**
+- **Always in your own words**, not copied sentences — that is the whole skill being tested.
+- **Always in the third person and the past tense**, even if the original is in the first
+  person (*I think…* becomes *The writer thought…*).
+- **No new idea, opinion or example of your own** may be added.
+- **Keep the original order** of ideas.
+- **One paragraph only**, however long the original.
+
+**What to cut first:** examples beginning *for instance / such as*, repeated statements,
+rhetorical questions, direct quotations, figures of speech and descriptive padding. What to
+**keep**: the argument, the causes and effects, and the conclusion.
+
+**Précis vs summary vs abstract:** a **précis** is a strict one-third compression in your
+own words; a **summary** is a looser shortening; an **abstract** is a brief statement of
+scope placed **before** a research paper.
 
 ### Step-by-step method
 1. **Read twice.** First for the general idea, second for the key points.
@@ -3242,14 +3573,32 @@ Why it works: the examples (screens, tiredness) are removed; the message is kept
 | Litotes | Understatement using a negative | He is not a bad player (= quite good). |
 | Transferred epithet | Adjective moved from the person to a thing | A sleepless night |
 
-```mermaid
-flowchart LR
-    A["Figures of Speech"] --> B["Simile: like/as"]
-    A --> C["Metaphor: direct comparison"]
-    A --> D["Personification: human quality to object"]
-    A --> E["Hyperbole: exaggeration"]
-    A --> F["Onomatopoeia: sound word"]
-```
+| Figure | Definition | Example |
+|---|---|---|
+| **Simile** | comparison **using *like* or *as*** | *He is **as** brave **as** a lion.* |
+| **Metaphor** | **direct** comparison, **without** *like/as* | *He **is** a lion in battle.* |
+| **Personification** | a **human quality given to a thing or idea** | *The wind **whispered**.* |
+| **Hyperbole** | deliberate **exaggeration** | *I have told you **a thousand times**.* |
+| **Alliteration** | the **same initial consonant** repeated | ***S**ix **s**ick **s**heep* |
+| **Onomatopoeia** | a word **imitating a sound** | *buzz, hiss, crack* |
+| **Oxymoron** | **two contradictory words together** | *bitter-sweet, deafening silence* |
+| **Irony** | the opposite of what is meant | *“What lovely weather!” in a storm* |
+| **Apostrophe** | addressing the **absent or inanimate** | *O Death, where is thy sting?* |
+| **Antithesis** | **sharply contrasted ideas** balanced | *Man proposes, God disposes.* |
+| **Euphemism** | a **mild word for a harsh one** | *passed away* for *died* |
+| **Metonymy** | a thing named by something **associated** with it | *the **Crown**, the **Pen** is mightier…* |
+
+**Simile vs metaphor is the distinction asked above all others, and the test is mechanical:
+if *like* or *as* appears it is a simile; if the comparison is stated as a fact, it is a
+metaphor.**
+
+**Personification vs metaphor:** personification specifically gives a **human** attribute to
+a **non-human** thing, so *The wind whispered* is personification while *He is a lion* is
+metaphor.
+
+**Oxymoron vs paradox:** an **oxymoron is two contradictory words** side by side; a
+**paradox is a whole statement** that seems self-contradictory but holds a truth —
+*“The child is father of the man.”*
 
 ### Simile vs metaphor vs personification
 | Test | Simile | Metaphor | Personification |
@@ -3333,12 +3682,29 @@ flowchart LR
 | Adjective (relative) clause | describes a noun, usually starts with who/which/that | The man **who stole my bag** was tall. |
 | Adverb clause | describes the verb — time, reason, condition, contrast | Although he is poor, he is honest. |
 
-```mermaid
-flowchart TD
-    A["Subordinate Clause"] --> B["Noun Clause: acts as subject/object"]
-    A --> C["Adjective Clause: describes a noun, who/which/that"]
-    A --> D["Adverb Clause: time/reason/condition/contrast"]
-```
+| Clause | Works as | Begins with | Example |
+|---|---|---|---|
+| **Noun clause** | a **noun** — subject or object | *that, what, who, whether, why, how* | *I know **that he is honest**.* |
+| **Adjective (relative) clause** | an **adjective** — describes a noun | *who, whom, whose, which, that* | *The man **who came** is my uncle.* |
+| **Adverb clause** | an **adverb** — modifies a verb | *when, where, because, although, if, so that* | *He left **because he was ill**.* |
+
+**How to identify one quickly — the method examiners expect:** replace the clause with a
+single word. If **“it”** fits, it is a **noun clause** (*I know **it***). If it answers
+**which / what kind**, it is an **adjective clause**. If it answers **when / where / why /
+how**, it is an **adverb clause**.
+
+**Adverb clauses by meaning:** time (*when, while, before, after, until*), reason
+(*because, since, as*), condition (*if, unless*), contrast (*although, though, even if*),
+purpose (*so that, in order that*), result (*so…that*), comparison (*than, as…as*).
+
+**Defining vs non-defining adjective clauses** is a punctuation question: a **defining**
+clause identifies which one and takes **no commas** (*The boy **who won** is my brother*);
+a **non-defining** clause adds extra information and **must be enclosed in commas**
+(*Rahim, **who won the prize**, is my brother*). **That** can only introduce a **defining**
+clause.
+
+**Phrase vs clause** underpins all of this: a **clause has its own subject and verb**;
+a **phrase does not**.
 
 ### Noun clauses
 - Usual starters: **that, whether, if, what, who, why, how, when, where**.
@@ -3418,11 +3784,31 @@ flowchart TD
 | Comparative | compares two things (-er / more) | Iron is more useful than copper. |
 | Superlative | compares three or more (-est / most) | Iron is the most useful metal. |
 
-```mermaid
-flowchart LR
-    A["Positive: no comparison"] --> B["Comparative: -er / more, compares 2"]
-    B --> C["Superlative: -est / most, compares 3+"]
-```
+| Degree | Compares | Form | Example |
+|---|---|---|---|
+| **Positive** | **nothing** | base form | *He is **tall**.* |
+| **Comparative** | **two** things | **‑er** or **more** | *He is **taller** than I.* |
+| **Superlative** | **three or more** | **‑est** or **most**, with **the** | *He is **the tallest** of all.* |
+
+**‑er/‑est for short words (one syllable and many two-syllable ones), more/most for longer
+ones** — *tall → taller*, but *beautiful → more beautiful*. **Never use both**:
+“*more taller*” is wrong, and is a favourite planted error.
+
+**Irregular forms:** *good/well → **better** → **best*** · *bad → **worse** → **worst*** ·
+*little → less → least* · *much/many → **more** → **most*** · *far → farther/further →
+farthest/furthest*.
+
+**The transformation question** is standard — the same idea in all three degrees:
+- **Superlative:** *Dhaka is **the largest** city in Bangladesh.*
+- **Comparative:** *Dhaka is **larger than any other** city in Bangladesh.*
+- **Positive:** ***No other** city in Bangladesh is **as large as** Dhaka.*
+
+**Note “any other”, not “any”**, in the comparative form — omitting *other* illogically
+compares Dhaka with itself.
+
+**Latin comparatives take *to*, never *than***: *superior **to***, *inferior **to***,
+*senior **to***, *junior **to***, *prefer A **to** B*. And some adjectives have **no**
+comparison at all because they are absolute: *unique, perfect, round, square, eternal*.
 
 ### Formation rules
 1. **One-syllable adjectives**: add **-er / -est** (tall → taller → tallest).
@@ -3506,12 +3892,34 @@ flowchart LR
 - Two related ideas: **pleonasm** (extra words that add nothing) and **tautology** (saying the same thing twice in different words).
 - Good writing is short and clear: if you can delete a word without losing meaning, delete it.
 
-```mermaid
-flowchart TD
-    A["Wordy/Redundant Sentence"] --> B["Spot the repeated idea"]
-    B --> C["Remove the unnecessary word"]
-    C --> D["Shorter, cleaner sentence"]
-```
+| Redundant | Correct | Why |
+|---|---|---|
+| return **back** | **return** | *return* already means “go back” |
+| repeat **again** | **repeat** | *repeat* means to do again |
+| **free** gift | **gift** | a gift is free by definition |
+| **past** history | **history** | history is past |
+| **new** innovation | **innovation** | an innovation is new |
+| **each and every** | **each** *or* **every** | the same idea twice |
+| **end** result | **result** | |
+| **basic** fundamentals | **fundamentals** | |
+| **advance** planning | **planning** | |
+| join **together** | **join** | |
+| **true** facts | **facts** | a fact is true |
+| in **close** proximity | in proximity / near | |
+| **absolutely** essential | essential | |
+| **cooperate** together | cooperate | |
+
+**The underlying rule: if removing a word changes nothing, the word is redundant** —
+and examiners award marks for the shorter, cleaner sentence.
+
+**Other common errors in the same question type:**
+- **Double negatives** — “*I don’t know **nothing***” → *I don’t know **anything***.
+- **Double comparatives** — “*more better*” → *better*.
+- **Wrong preposition** — “*discuss **about***” → *discuss*; “*comprises **of***” →
+  *comprises* (or *consists of*).
+- **Misplaced modifier** — *Walking down the road, **the tree** fell on him* (the tree was
+  not walking).
+- **Faulty parallelism** — *She likes **reading, writing and to sing*** → *singing*.
 
 ### Common redundant phrases
 | Redundant | Better |
@@ -3608,12 +4016,28 @@ flowchart TD
 | Memo (memorandum) | Internal office communication | Header (To/From/Date/Subject), no salutation, direct and brief |
 | Notice | Public announcement to a group | Boxed/formal, states what/when/where clearly, dated and signed |
 
-```mermaid
-flowchart LR
-    A["Office Writing Need"] --> B["Email: external/internal, has greeting"]
-    A --> C["Memo: internal only, header format, no greeting"]
-    A --> D["Notice: public announcement, boxed layout"]
-```
+| | **Email** | **Memo** | **Notice** |
+|---|---|---|---|
+| Audience | internal **or external** | **internal only** | a **group or the public** |
+| Greeting | **yes** (*Dear Sir*) | **no greeting, no complimentary close** | no |
+| Format | To, Cc, Subject, body, signature | **To / From / Date / Subject** header block | **boxed**, with a heading |
+| Signature | yes | usually **initials** beside the From line | **issuing authority** below |
+| Purpose | correspondence | instruction or information within an office | announcement to many |
+
+**The memo is the one examiners test hardest, because of what it lacks: a memo has no
+salutation and no “Yours faithfully”.** It opens straight into the four-line header —
+**To, From, Date, Subject** — and then the message, because it circulates **inside** one
+organisation where such formalities are unnecessary.
+
+**A notice** must carry: the **name of the organisation**, the word **NOTICE**, the
+**date**, a **heading**, the **body** (what, when, where, who it concerns) and the
+**signature with designation** of the issuing authority. It is written in the **third
+person** and is kept short, factual and impersonal, usually inside a box.
+
+**Email conventions worth stating:** a **specific subject line**, one topic per email,
+**Cc** for those who should know and **Bcc** to protect a large recipient list, a clear
+action or request, and a professional sign-off. Formal email avoids contractions, slang,
+emojis and ALL CAPS (which reads as shouting).
 
 ### Email writing
 **Parts of an email**
@@ -3753,14 +4177,35 @@ Principal
 | Ends with | recommendations | conclusion |
 | Tone | formal, impersonal | can be personal/literary |
 
-```mermaid
-flowchart TD
-    A["Report"] --> B["Title"]
-    B --> C["Introduction: purpose of the report"]
-    C --> D["Findings/Body: facts, data, observations"]
-    D --> E["Conclusion"]
-    E --> F["Recommendations"]
-```
+| # | Section | Contains |
+|---|---|---|
+| 1 | **Title** | what the report is about |
+| 2 | **Introduction** | the **purpose and scope**, and who ordered it |
+| 3 | **Findings / Body** | **facts, data and observations** — organised under headings |
+| 4 | **Conclusion** | what the findings **mean** |
+| 5 | **Recommendations** | what **should be done** |
+| 6 | **Signature** | name, designation, date |
+
+**The distinction that is marked: findings are facts, conclusions are interpretation, and
+recommendations are proposed action.** Mixing them — putting an opinion among the findings,
+or a new fact in the conclusion — is the usual error.
+
+**Style rules:** a report is written in the **third person** and the **passive voice**
+(*It was observed that…*), in **formal, impersonal language**, and is **factual and
+objective** — personal feeling has no place in it. Headings, numbered sections, tables and
+charts are used freely because the reader needs to find information quickly.
+
+| Type | Purpose |
+|---|---|
+| **Informational** | presents facts **without** recommendations |
+| **Analytical** | examines a problem and **recommends** |
+| **Investigative / inquiry** | reports on an incident |
+| **Progress** | reports on work in hand |
+| **Newspaper report** | includes a **headline, dateline and byline**, written for the public |
+
+**A newspaper report differs in shape:** it uses the **inverted pyramid** — the most
+important information first — and answers the **5 W’s and H** (what, when, where, who, why,
+how) in the opening paragraph.
 
 ### Standard report structure
 1. **Title** — clear and specific (e.g. "Report on Internet Downtime in the Head Office").
@@ -3860,13 +4305,38 @@ Lab Assistant
 - Example: *give* = hand over; *give up* = stop; *give in* = surrender.
 - Analogy: like a magnet pair — the verb and particle stick together and make a new word.
 
-```mermaid
-flowchart TD
-    A["Phrasal Verb"] --> B["Separable: object can split the verb+particle"]
-    A --> C["Inseparable: object must follow together"]
-    A --> D["Transitive: takes an object"]
-    A --> E["Intransitive: no object"]
-```
+| Type | Behaviour | Example |
+|---|---|---|
+| **Separable** | the object **may come between** the verb and the particle | *turn **the light** off* / *turn off **the light*** |
+| **Inseparable** | the object **must follow the whole unit** | *look after **the baby*** — never *look the baby after* |
+| **Transitive** | **takes an object** | *put off **the meeting*** |
+| **Intransitive** | **takes no object** | *The plane **took off**.* |
+
+**The rule that is always tested: with a separable phrasal verb, a PRONOUN object MUST go
+in the middle.** *Turn it off* is correct; **“*turn off it*” is wrong**. A noun object may
+go either side.
+
+**High-frequency phrasal verbs from these papers:**
+
+| Verb | Meaning |
+|---|---|
+| **put off** | postpone |
+| **put up with** | tolerate |
+| **call off** | cancel |
+| **give up** | stop, abandon |
+| **look after** | take care of |
+| **look into** | investigate |
+| **look for** | search |
+| **bring up** | raise a child; mention a topic |
+| **carry on** | continue |
+| **break out** | start suddenly (war, disease) |
+| **turn down** | reject; reduce volume |
+| **get along with** | have a good relationship |
+| **run out of** | exhaust the supply |
+
+**Note that one phrasal verb often has several unrelated meanings** — *break down* can mean
+a machine stopping, a person weeping, or an analysis into parts — so the **context decides**,
+which is exactly what the MCQ is testing.
 
 ### Three structures
 | Structure | Example | Meaning |
