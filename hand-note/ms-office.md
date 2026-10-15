@@ -135,12 +135,26 @@ Flash Fill : Excel notices a pattern in what you are typing (e.g. splitting a
 | Relationship of two variables (-1 to +1) | CORREL |
 | Quartiles | QUARTILE |
 
-```mermaid
-flowchart TD
-    R["Ribbon - tools and tabs"] --> W["Worksheet grid"]
-    FB["Formula Bar - shows selected cell content"] --> W
-    W --> S["Status Bar - quick sum and average"]
-```
+| Part | What it is |
+|---|---|
+| **Ribbon** | the tabbed toolbar (Home, Insert, Formulas, Data…), each tab holding **groups** of commands |
+| **Formula Bar** | shows the **actual content** of the selected cell — the formula, not the displayed result |
+| **Name Box** | shows the **address** of the selected cell, and lets you jump to one |
+| **Worksheet grid** | the **columns (letters) × rows (numbers)** of cells |
+| **Sheet tabs** | the worksheets inside one **workbook** |
+| **Status Bar** | shows a quick **Sum, Average and Count** of the selected cells |
+
+**The vocabulary that gets asked:** a **workbook** is the **file**; a **worksheet** is one
+**sheet** inside it; a **cell** is one box, addressed as **column-letter + row-number
+(A1)**; a **range** is a block, written **A1:C10**.
+
+**The modern limits** (Excel 2007 onward, `.xlsx`): **1,048,576 rows × 16,384 columns
+(A to XFD)**. The older `.xls` format held only **65,536 rows × 256 columns**, which is why
+the two numbers are both examined.
+
+**The Formula Bar distinction is the practical point:** click a cell showing `150` and the
+Formula Bar may reveal `=SUM(A1:A10)` — the **cell displays the result while the bar shows
+what produced it**, which is how you inspect and correct a sheet you did not write.
 Everything in Excel revolves around the worksheet grid — the ribbon supplies the tools, the formula bar shows what is really inside the selected cell, and the status bar gives an instant summary of whatever is selected.
 
 ### Common exam traps & quick MCQ facts
@@ -282,12 +296,27 @@ Table of Contents        : References tab, built from heading styles
 - **Insert > Header / Footer / Page Number.** A footer printed "by default" on **all pages** unless "Different First Page" or "Different Odd & Even" is ticked.
 - Use for page numbers, document title, date, author.
 
-```mermaid
-flowchart LR
-    T["Title Bar"] --> R["Ribbon Tabs"]
-    R --> WS["Workspace - editing area"]
-    WS --> F["Footer - repeats on every page"]
-```
+| Part | Purpose |
+|---|---|
+| **Title Bar** | the document name and the window controls |
+| **Quick Access Toolbar** | a small customisable strip — Save, Undo, Redo |
+| **Ribbon tabs** | **Home, Insert, Design, Layout, References, Mailings, Review, View** |
+| **Workspace** | the editing area — the page itself |
+| **Ruler** | margins, indents and tab stops |
+| **Header / Footer** | content that **repeats on every page** — page numbers, titles |
+| **Status Bar** | page number, word count, language, view buttons |
+
+**Why header/footer matter in the exam: they are typed once and appear on every page**,
+which is also where **automatic page numbers** live — typing a number by hand on each page
+is the wrong answer.
+
+**Views worth naming:** **Print Layout** (how it will print — the default), **Web Layout**,
+**Read Mode**, **Outline** (structure by heading level) and **Draft**.
+
+**Formatting is examined in three levels:** **character** (font, size, bold, colour),
+**paragraph** (alignment, line spacing, indents, bullets) and **page** (margins,
+orientation, size, columns). A **section break** is what allows different page settings —
+say a landscape page — **within one document**, which a plain page break cannot do.
 The ribbon organises Word's large toolset into labelled tabs, so a beginner can find "Insert a table" or "Change the font" without hunting through menus.
 
 ### Common exam traps & quick MCQ facts
@@ -439,12 +468,36 @@ Marks in B2:B6 = 35, 70, 90, 45, 80. Count of passes (>=40): `=COUNTIF(B2:B6,">=
 ### Cell references in formulas (quick)
 Relative `A1` changes when copied; absolute `$A$1` stays fixed (press **F4** to toggle); mixed `$A1` / `A$1`.
 
-```mermaid
-flowchart LR
-    E["= sign"] --> F["Function name"]
-    F --> A["Arguments (range)"]
-    A --> R["Result in the cell"]
 ```
+   =SUM(A1:A10)
+   ^  ^   ^
+   |  |   +--- ARGUMENT (a range, a value, or another function)
+   |  +------- FUNCTION NAME
+   +---------- every formula MUST start with =
+```
+
+| Function | Does | Example |
+|---|---|---|
+| **SUM** | adds | `=SUM(A1:A10)` |
+| **AVERAGE** | mean | `=AVERAGE(B2:B20)` |
+| **COUNT / COUNTA** | counts **numbers** / counts **non-empty** cells | `=COUNTA(A:A)` |
+| **MAX / MIN** | largest / smallest | `=MAX(C1:C50)` |
+| **IF** | a condition | `=IF(A1>=40,"Pass","Fail")` |
+| **SUMIF / COUNTIF** | conditional totals | `=SUMIF(A:A,"Dhaka",B:B)` |
+| **VLOOKUP** | finds a value in the **first column** and returns one from another | `=VLOOKUP(A2,Sheet2!A:D,3,FALSE)` |
+| **CONCATENATE / &** | joins text | `=A1&" "&B1` |
+| **LEN, LEFT, RIGHT, MID, TRIM** | text handling | `=LEFT(A1,3)` |
+| **TODAY / NOW** | current date / date-time | `=TODAY()` |
+
+**The VLOOKUP detail that is always tested is the last argument: `FALSE` (or 0) means an
+EXACT match, `TRUE` means approximate** — and approximate silently returns wrong answers on
+unsorted data, which is why `FALSE` is almost always correct. Note too that **VLOOKUP can
+only look to the right**, since it searches the first column of the range.
+
+**Common errors and what they mean:** **`#DIV/0!`** divide by zero · **`#N/A`** lookup
+found nothing · **`#VALUE!`** wrong data type · **`#REF!`** the referenced cell was
+**deleted** · **`#NAME?`** a misspelled function name · **`#####`** merely a column too
+narrow.
 Every formula follows this same shape: the equals sign switches the cell into "calculate" mode, the function names the operation, and the arguments say what data to operate on.
 
 ### Common exam traps & quick MCQ facts
@@ -591,12 +644,29 @@ Customisable layouts and themes; media integration (images, charts, tables); tra
 7. Rehearse, then press **F5**.
 8. Save as .pptx (or export to PDF / video).
 
-```mermaid
-flowchart LR
-    S1["Slide 1"] -->|"Transition"| S2["Slide 2"]
-    S2 -->|"Transition"| S3["Slide 3"]
-    S2 --> A["Animation on one object"]
-```
+| | **Transition** | **Animation** |
+|---|---|---|
+| Applies to | **a whole slide** — the move **from one slide to the next** | **an object on a slide** — text, image, chart |
+| How many per slide | **one** | **many**, in a chosen order |
+| Examples | Fade, Push, Wipe, Morph | Appear, Fly In, Zoom, Emphasis, Exit |
+
+**That distinction is the single most asked PowerPoint question: a transition is between
+slides, an animation is within a slide.**
+
+**Animation categories:** **Entrance** (how it arrives), **Emphasis** (how it draws
+attention while present), **Exit** (how it leaves) and **Motion Path** (how it moves). Each
+can start **On Click**, **With Previous** or **After Previous**.
+
+| View | Use |
+|---|---|
+| **Normal** | editing one slide |
+| **Slide Sorter** | reordering, and applying transitions in bulk |
+| **Notes Page** | speaker notes |
+| **Reading / Slide Show** | presenting — **F5** from the start, **Shift+F5** from the current slide |
+| **Presenter View** | notes and the next slide on **your** screen only |
+
+Keys during a show: **N / Space / →** next, **P / ←** previous, **B** black screen, **W**
+white screen, **Esc** end.
 A transition governs how the whole slide changes; an animation governs how one object on a single slide moves — mixing the two terms up is a very common exam trap.
 
 ### Common exam traps & quick MCQ facts
@@ -715,13 +785,30 @@ Select (retrieve), Parameter, Crosstab, Action queries (Make-Table, Append, Upda
 ### Uses
 School/student records, small business inventory, front-end for larger back-end databases, repetitive-task automation with macros.
 
-```mermaid
-flowchart TD
-    T["Table - raw data"] --> Q["Query - retrieves and filters"]
-    Q --> F["Form - data entry screen"]
-    Q --> R["Report - formatted summary"]
-    M["Macro and Module"] --> T
-```
+| Object | Purpose |
+|---|---|
+| **Table** | **stores the actual data** — the only object that does; rows are **records**, columns are **fields** |
+| **Query** | **retrieves, filters, sorts, joins and calculates** — it stores **no data of its own** |
+| **Form** | a friendly **data-entry and viewing screen** for one record at a time |
+| **Report** | **formatted output for printing**, with grouping and totals |
+| **Macro** | automates a task without code |
+| **Module** | **VBA code** for anything a macro cannot do |
+
+**The point examiners press on: only Tables hold data.** A query, form or report is a
+**view onto** table data — delete a query and no data is lost; delete the table and
+everything depending on it breaks.
+
+**Form vs Report** is the other pair: a **form is for input, on screen, usually one record**;
+a **report is for output, on paper, usually many records with subtotals**. Reports are
+**read-only**.
+
+**Field data types:** Short Text, Long Text, **Number**, **Date/Time**, **Currency**,
+**AutoNumber** (generates a unique id — the usual primary key), Yes/No, Attachment, Hyperlink.
+
+**Relationships** are defined between tables with a **primary key** on the “one” side and a
+**foreign key** on the “many” side, and **referential integrity** stops you creating an
+order for a customer who does not exist. Access is a **desktop RDBMS** — fine for small
+multi-user work, but for serious concurrency you move to SQL Server or MySQL.
 Tables hold the data; queries pull out exactly what is needed; forms and reports are two different ways of presenting that same data — one for editing, one for reading.
 
 ### Common exam traps & quick MCQ facts
@@ -787,11 +874,33 @@ When you copy a formula, Excel does **not** copy the text. It remembers the *dis
 3. Excel counts the same distance from the **new** cell for every relative part.
 4. Any part with `$` is **not** recalculated; it stays as typed.
 
-```mermaid
-flowchart LR
-    F["Formula in E2: =C2/A2"] -->|"copy down one row"| G["E3: =C3/A3"]
-    F -->|"copy right one column"| H["F2: =D2/B2"]
 ```
+   RELATIVE   A1    copying the formula CHANGES both parts
+   ABSOLUTE  $A$1   copying it changes NEITHER   ($ locks what follows it)
+   MIXED     A$1    column moves, ROW is locked
+   MIXED     $A1    COLUMN is locked, row moves
+
+   =C2/A2  copied DOWN one row   -> =C3/A3   (row numbers advance)
+   =C2/A2  copied RIGHT one col  -> =D2/B2   (column letters advance)
+```
+
+| Reference | Copying down | Copying right |
+|---|---|---|
+| **A1** (relative) | **changes** to A2 | **changes** to B1 |
+| **$A$1** (absolute) | stays `$A$1` | stays `$A$1` |
+| **A$1** (mixed) | stays row 1 | **changes** to B$1 |
+| **$A1** (mixed) | **changes** to $A2 | stays column A |
+
+**The rule in one line: the `$` locks whatever comes immediately after it.**
+**F4** cycles a reference through all four forms while editing.
+
+**Why absolute references exist — the classic worked case:** to multiply a whole column by
+**one** VAT rate in cell `B1`, write `=A2*$B$1`. Copied down it becomes `=A3*$B$1`,
+`=A4*$B$1` — the rate stays put. Written as `=A2*B1` it would drift to `B2`, `B3` and
+return zeros. That drift is the commonest spreadsheet error there is.
+
+A reference to another sheet is written **`Sheet2!A1`**, and to another workbook
+**`[Book2.xlsx]Sheet1!A1`**.
 
 ### Worked example 1 - Relative (default)
 
@@ -937,14 +1046,30 @@ Insert tab -> PivotTable -> choose range -> drag fields into
    Rows / Columns / Values / Filters
 ```
 
-```mermaid
-flowchart LR
-    D["Raw data - hundreds of rows"] --> P["Pivot Table"]
-    P --> Rw["Rows - grouping"]
-    P --> Cl["Columns - second grouping"]
-    P --> Vl["Values - sum, count, average"]
-    P --> Fl["Filters - narrow the view"]
-```
+| Pivot area | What you drag there | Result |
+|---|---|---|
+| **Rows** | a field to group **down** the side | one row per category |
+| **Columns** | a field to group **across** the top | one column per category |
+| **Values** | the field to **aggregate** | **Sum, Count, Average, Max, Min** |
+| **Filters** | a field to restrict the whole table | shows one slice at a time |
+
+**A pivot table summarises hundreds or thousands of rows into a compact cross-tabulation
+without writing a single formula** — and rearranging it is just dragging a field from one
+area to another, which is what “pivoting” means.
+
+**The worked example to have ready:** a sales sheet with Date, Region, Product and Amount.
+Put **Region in Rows**, **Product in Columns** and **Sum of Amount in Values**, and you
+instantly get sales per product per region — a task that would otherwise need a grid of
+SUMIFS formulas.
+
+**The point that is always examined: a pivot table does not update automatically when the
+source data changes — you must Refresh.** If rows are added below the range, the source
+must be re-specified, which is why the data is best stored as an **Excel Table** (Ctrl+T)
+so the range grows by itself.
+
+Related tools: **Slicers** give clickable visual filters, a **Pivot Chart** plots the pivot
+table, and the source data must be a **clean rectangular block with unique column headings
+and no blank rows** — the usual reason a pivot table refuses to build.
 
 ### Worked example 1 - total per salesperson
 
@@ -1067,14 +1192,27 @@ Combo Chart  : mixes two chart types in one chart
 4. Excel builds the chart automatically from the selected data.
 5. Use **Chart Design** and **Format** tabs (appear when the chart is selected) to change style, colours, add title, axis titles, data labels and legend. *(tab names not from GfG)*
 
-```mermaid
-flowchart LR
-    D["Select data range"] --> I["Insert tab - Charts group"]
-    I --> C1["Column or Bar"]
-    I --> C2["Line"]
-    I --> C3["Pie"]
-    I --> C4["Area, Surface, Combo"]
-```
+| Chart | Best for | Note |
+|---|---|---|
+| **Column / Bar** | **comparing values across categories** | column = vertical, bar = horizontal |
+| **Line** | a **trend over time** | the standard for time series |
+| **Pie** | **parts of a single whole** | only for **one** data series, and only a few slices |
+| **Scatter (XY)** | **relationship between two numeric variables** | the correct choice for correlation |
+| **Area** | cumulative totals over time | |
+| **Combo** | two series of very different scale | uses a **secondary axis** |
+
+**The choice questions usually turn on two rules.** A **pie chart shows composition of one
+whole and must total 100%** — using it to compare separate quantities, or with a dozen
+slices, is the standard wrong answer. And **a line chart implies continuity**, so it belongs
+to time or ordered data, not to unrelated categories.
+
+**Chart parts worth naming:** **chart area**, **plot area**, **data series**, **data
+points**, **category (X) axis**, **value (Y) axis**, **legend**, **data labels**,
+**gridlines** and **title**.
+
+**F11** creates a chart on a new sheet from the selected range; **Alt+F1** embeds one in
+the current sheet. A chart stays **linked to its source range**, so editing the numbers
+**updates the chart immediately** — unlike a pivot table, which needs a refresh.
 
 ### Parts of a chart
 
@@ -1179,14 +1317,29 @@ The data source can be a **Word table, Excel sheet, Access table, Outlook contac
 6. **Finish:** **Finish group** -> **Finish & Merge** -> **Edit Individual Documents** -> in "Merge to New Document" choose **All** -> OK.
 7. Word makes a new document with **one page per person**. **Save** it.
 
-```mermaid
-flowchart LR
-    T["Main document - template"] --> M["Mail Merge"]
-    L["Recipient list - Word, Excel, Access"] --> M
-    M --> O1["Letter 1"]
-    M --> O2["Letter 2"]
-    M --> O3["Letter 3 and so on"]
-```
+| Ingredient | What it is |
+|---|---|
+| **Main document** | the **template** — the letter, label or envelope, written **once** |
+| **Data source** | the **recipient list** — a Word table, **Excel sheet**, Access table or Outlook contacts |
+| **Merge fields** | placeholders such as **«Name», «Address»** inserted into the template |
+| **Merged output** | **one personalised copy per record** |
+
+**Mail merge produces many personalised documents from one template plus one list** — the
+standard use being a circular letter to hundreds of customers where only the name and
+address differ.
+
+**The six steps** (Mailings tab → Start Mail Merge):
+**1.** choose the document type → **2.** select the starting document → **3.** select
+recipients → **4.** write the letter and **insert merge fields** → **5.** **preview**
+the results → **6.** **finish and merge** — to print, to email, or to a new document.
+
+**The practical detail examiners like:** the first row of an Excel data source must be the
+**field names (column headings)**, because those become the merge fields. Rules such as
+**If…Then…Else** can vary the text per record, and **Filter / Sort recipients** restricts
+the merge to a subset — so you can write to customers in one city only.
+
+Besides letters, the same mechanism produces **mailing labels, envelopes, certificates and
+bulk email**.
 
 ### Mailings tab groups
 
@@ -1275,12 +1428,30 @@ A **style** is a **set of predefined formatting instructions** (font, size, colo
 
 Modify the style once (right-click -> Modify, or change text and "Update Heading 1 to Match Selection") and **all text using it changes automatically**.
 
-```mermaid
-flowchart LR
-    S["Style Heading 1 defined once"] --> H1["Chapter 1 heading"]
-    S --> H2["Chapter 2 heading"]
-    S --> H3["Chapter 3 heading"]
-```
+**A style is a named set of formatting applied by reference, not by hand.** Define
+**Heading 1** once — font, size, colour, spacing — and every heading using it changes the
+moment you edit the style. Formatting fifty headings manually means fifty edits later.
+
+| Benefit | Why it follows |
+|---|---|
+| **Consistency** | every heading is identical by construction |
+| **One-click restyling** | change the style, not the document |
+| **Automatic Table of Contents** | Word builds the TOC **from the heading styles** |
+| **Navigation Pane** | jump between headings |
+| **Accessibility** | screen readers use the heading structure |
+
+**The TOC point is the examinable one: an automatic table of contents is only possible if
+the headings use Heading 1/2/3 styles.** Text merely made big and bold is invisible to it.
+
+**A template (`.dotx`)** is a reusable starting document carrying styles, layout and
+boilerplate — letterheads, reports, invoices. Word's own default is `Normal.dotm`.
+
+**Track Changes** records every insertion, deletion and formatting change with the
+**author's name and timestamp**, shown as **markup**; a reviewer then **accepts or rejects**
+each one. **Comments** are separate — notes in the margin that suggest rather than alter.
+The caution worth stating: a document still carrying tracked changes **contains its full
+editing history**, so it should be accepted/rejected and inspected before being sent
+outside — **Document Inspector** removes hidden metadata.
 
 #### Why use styles (5 benefits, GfG)
 
@@ -1399,13 +1570,36 @@ The **Slide Master** is the top slide in a hidden "design layer" of the presenta
 
 Click **Close Master View** (Slide Master tab) to return to **Normal** view. All existing and new slides now follow the new design.
 
-```mermaid
-flowchart TD
-    SM["Slide Master - top"] --> L1["Layout: Title Slide"]
-    SM --> L2["Layout: Title and Content"]
-    SM --> L3["Layout: Two Content"]
-    SM -->|"logo, font and colour set once"| All["Applied to every slide"]
 ```
+   SLIDE MASTER          <- set the logo, fonts, colours, background ONCE here
+        |
+        +--> Layout: Title Slide
+        +--> Layout: Title and Content
+        +--> Layout: Two Content
+        +--> Layout: Blank  ...
+                |
+                v
+        every slide using that layout inherits the change
+```
+
+**The Slide Master sits above the layouts, and the layouts above the slides** — so a change
+made to the master **flows down to every slide at once**. Add a company logo there and it
+appears on all hundred slides; add it slide by slide and you will miss one.
+
+| Level | Controls |
+|---|---|
+| **Slide Master** | theme fonts and colours, background, logo, footer, **everything shared** |
+| **Layout** | the arrangement of placeholders for one *kind* of slide |
+| **Individual slide** | its own content, plus any local override |
+
+Reach it through **View → Slide Master**, and note that you **must close Master View** to
+return to editing slides — a common point of confusion.
+
+**Transitions and animations** belong with it: a **transition is between slides (one per
+slide)**, an **animation is applied to an object on a slide (many, in sequence)**. Use
+**Apply To All** to give every slide the same transition, and keep **Rehearse Timings** for
+self-running shows. The design advice examiners echo is the **6×6 rule** — about six bullet
+points, six words each — because slides support the speaker rather than replacing them.
 
 #### Three master types
 
@@ -1520,12 +1714,30 @@ Example: "show all customers from Dhaka who ordered more than 5 items"
 - Every visual query is really an **SQL statement**; Access gives a drag-and-drop grid (**Design View**) and you can switch to **SQL View** to see or edit the code.
 - A saved query can be re-run later; it fetches whatever matches *at that moment*.
 
-```mermaid
-flowchart LR
-    T1["Table: Customers"] --> Q["Query with conditions"]
-    T2["Table: Orders"] --> Q
-    Q --> R["Matching records only"]
-```
+| Query type | Does |
+|---|---|
+| **Select** | retrieves and displays matching records — the commonest |
+| **Parameter** | **prompts the user** for a value when it runs |
+| **Crosstab** | a **spreadsheet-style summary**, like a pivot table |
+| **Action** | **changes data** — Append, Update, Delete, Make-Table |
+
+**Queries are built in Query Design (the QBE grid) or written directly in SQL View** — and
+Access translates between the two, which makes it a useful way to learn SQL.
+
+| Join | Returns |
+|---|---|
+| **Inner join** | only records **matching in both** tables |
+| **Left outer join** | **all** from the left table, plus matches from the right |
+| **Right outer join** | all from the right, plus matches from the left |
+
+**Criteria syntax worth memorising:** `>100` · `Between 10 And 50` · `Like "A*"` (Access
+uses **`*`**, while standard SQL uses `%`) · `Is Null` · `Not "Dhaka"` · `#01/01/2026#`
+for dates. **Criteria on the same row are combined with AND; criteria on different rows with
+OR** — the grid detail that is always tested.
+
+**Aggregate functions** (the Totals row): **Sum, Avg, Count, Max, Min, First, Last**,
+with **Group By** setting the grouping — exactly matching SQL's `GROUP BY`, and `HAVING`
+filtering the resulting groups while `WHERE` filters the rows beforehand.
 
 ### Types of Access queries
 
@@ -1671,14 +1883,29 @@ Email CLIENT : the program a user runs to read/send that mail
                (Outlook is one; a web browser reading Gmail is another)
 ```
 
-```mermaid
-flowchart LR
-    U["User"] --> O["Outlook - email client"]
-    O <-->|"IMAP, POP3, Exchange, SMTP"| S["Mail server"]
-    O --> C["Calendar"]
-    O --> T["Tasks"]
-    O --> P["Contacts"]
-```
+| Protocol | Direction | Port | Behaviour |
+|---|---|---|---|
+| **SMTP** | **sending** | **25**, 587 (submission), 465 (SSL) | pushes mail to the server |
+| **POP3** | **receiving** | **110**, 995 (SSL) | **downloads and usually deletes** from the server — one device |
+| **IMAP** | **receiving** | **143**, 993 (SSL) | **keeps mail on the server and syncs** — many devices |
+| **Exchange / MAPI** | both | — | Microsoft's own, syncing mail, calendar and contacts |
+
+**The POP3 vs IMAP distinction is the one asked: POP3 downloads to one machine, IMAP keeps
+everything on the server and mirrors it everywhere.** Read a message on your phone with
+IMAP and it shows as read on your laptop too; with POP3 it may not even be there.
+
+**SMTP sends, POP3/IMAP receive** is the other half, and it explains why a misconfigured
+account can receive mail but not send it, or the reverse.
+
+**Outlook is more than email**, which is the usual “features of Outlook” answer: **Mail,
+Calendar** (appointments, meetings, invitations), **Contacts**, **Tasks**, **Notes**, plus
+**Rules** for automatic sorting, **folders and categories**, **search**, and an
+**out-of-office auto-reply**.
+
+The fields to distinguish: **To** (primary recipients), **Cc** (copied, visible to all) and
+**Bcc** (**blind** — other recipients cannot see them), which is the correct way to email a
+large list without exposing everyone's address. Data is stored in a **`.pst`** or
+**`.ost`** file.
 
 ### Email protocols (basic)
 
@@ -1859,11 +2086,29 @@ End Sub
 ```
 (Placed in the ThisWorkbook code module, `Workbook_Open` runs automatically on opening and shows a "Welcome!" message box.)
 
-```mermaid
-flowchart LR
-    A["Record or write actions"] --> M["Macro stored in VBA module"]
-    M --> R["Run: button, shortcut or on open"]
-```
+**A macro is a recorded or written sequence of actions that can be replayed on demand** —
+the standard cure for a task repeated daily.
+
+| Step | How |
+|---|---|
+| **Create** | **record** it (View → Macros → Record) or **write VBA** in the editor (**Alt+F11**) |
+| **Store** | in a **VBA module** inside the workbook, or in the **Personal Macro Workbook** to make it available to every file |
+| **Run** | a **button**, a **keyboard shortcut**, the Macros dialog, or automatically **on open** |
+
+**Recording is the sensible way to start:** record the task once, then open the generated
+VBA and edit it — which is far easier than writing from scratch and is how most people
+learn the object model.
+
+**VBA — Visual Basic for Applications** — is the language behind it, built into Word, Excel,
+Access, PowerPoint and Outlook. Its basics: **`Sub` … `End Sub`** for a procedure,
+variables with **`Dim`**, **`If`/`For`/`Do`** control flow, **`MsgBox`** for output, and an
+object model of **Workbook → Worksheet → Range** (`Range("A1").Value = 10`).
+
+**The security point is examinable:** because macros are code, they can carry **macro
+viruses**, which is why Office **disables macros by default** and shows a security warning.
+A file containing macros must be saved in a **macro-enabled format — `.xlsm`, `.docm`,
+`.pptm`** — and saving as plain `.xlsx` **silently discards every macro**, which is the
+classic mistake.
 
 ### Saving: macro-enabled formats
 
@@ -1979,12 +2224,31 @@ Opening an old `.doc`, `.xls` or `.ppt` file in a modern Office app works, but t
 
 Any Office app can export to PDF: **File -> Save As** (choose PDF) or **File -> Export -> Create PDF/XPS**. The result is a **fixed, universally readable, non-editable** copy.
 
-```mermaid
-flowchart LR
-    W["docx - Word"] --> P["pdf - fixed copy"]
-    E["xlsx - Excel"] --> P
-    S["pptx - PowerPoint"] --> P
-```
+| Application | Modern (XML) | Legacy | Macro-enabled | Template |
+|---|---|---|---|---|
+| **Word** | **.docx** | .doc | **.docm** | .dotx |
+| **Excel** | **.xlsx** | .xls | **.xlsm** | .xltx |
+| **PowerPoint** | **.pptx** | .ppt | **.pptm** | .potx |
+| **Access** | **.accdb** | .mdb | — | — |
+
+**The `x` marks the Office Open XML formats introduced in Office 2007**, and the change
+matters: they are **compressed ZIP packages of XML**, so files are **smaller**, **less prone
+to corruption** (a damaged part can often be recovered), and **readable by other software**.
+Rename a `.docx` to `.zip` and you can open it — a favourite demonstration question.
+
+**Why the `m` variants exist:** the plain `x` formats **cannot store macros at all**, which
+is a security decision — so a file with macros must be `.docm` / `.xlsm` / `.pptm`, and
+saving it as `.docx` **silently strips them**.
+
+**PDF** is the other half of the diagram: it is a **fixed-layout format** that looks
+identical on every device and is **not meant to be edited**, which is why it is used for
+final distribution, forms and printing. Office exports to it directly (**File → Export**, or
+Save As → PDF).
+
+**Compatibility:** newer Office opens old formats, but an old version needs the
+**Compatibility Pack**; **Compatibility Mode** disables newer features when editing a `.doc`.
+**CSV** is the universal plain-text exchange format for tabular data — but it holds **no
+formatting, formulas or multiple sheets**.
 
 ### Choosing a format - worked examples
 
@@ -2132,11 +2396,34 @@ On Mac, **Ctrl** is replaced by **Command** (e.g. Command+C); Redo is Command+Sh
 | F7 | Spelling check *(not from GfG)* |
 | F12 | Save As *(not from GfG)* |
 
-```mermaid
-flowchart LR
-    K["Keyboard shortcut"] --> C["Common across Word, Excel, PowerPoint"]
-    K --> S["App-specific, for example F5 in PowerPoint"]
-```
+| Shortcut | Does |
+|---|---|
+| **Ctrl+N / O / S / P** | New · Open · **Save** · Print |
+| **Ctrl+C / X / V** | Copy · Cut · Paste |
+| **Ctrl+Z / Y** | **Undo** · Redo |
+| **Ctrl+B / I / U** | Bold · Italic · Underline |
+| **Ctrl+A** | Select All |
+| **Ctrl+F / H** | Find · **Find and Replace** |
+| **F1 / F12** | Help · **Save As** |
+| **Alt+Tab / Ctrl+W** | switch window · close document |
+
+| App-specific | |
+|---|---|
+| **Excel — Ctrl+Home / Ctrl+End** | go to **A1** / the last used cell |
+| **Excel — Ctrl+Arrow** | jump to the edge of the data block |
+| **Excel — F2** | edit the active cell |
+| **Excel — F4** | cycle **relative ↔ absolute** references |
+| **Excel — Ctrl+;** | insert today's **date** |
+| **Excel — Alt+=** | **AutoSum** |
+| **Word — Ctrl+E / L / R / J** | centre · left · right · justify |
+| **Word — Shift+F7** | thesaurus |
+| **PowerPoint — F5 / Shift+F5** | slide show from the **start** / from the **current slide** |
+| **PowerPoint — B / W** during a show | black · white screen |
+
+**The ones most often asked are F5 and Shift+F5 in PowerPoint, F4 in Excel, and F12 for
+Save As.** Note the pattern worth stating: most **Ctrl** shortcuts are **common across the
+whole suite**, while the **function keys** tend to be **application-specific** — which is
+why F5 means “slide show” in PowerPoint but “Go To” in Excel.
 
 ### Worked examples
 
