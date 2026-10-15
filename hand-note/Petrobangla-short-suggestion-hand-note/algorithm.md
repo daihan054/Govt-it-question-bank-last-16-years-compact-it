@@ -202,14 +202,11 @@ Constant O(1), logarithmic O(log n), linear O(n), linearithmic O(n log n), quadr
 | O(2ⁿ) | Naive recursive Fibonacci, subsets | astronomically large |
 | O(n!) | Brute-force travelling salesman | even larger |
 
-```mermaid
-flowchart LR
-  A["Algorithm"] --> B["Time complexity"]
-  A --> C["Space complexity"]
-  B --> D["Best: Omega"]
-  B --> E["Average: Theta"]
-  B --> F["Worst: Big-O"]
-```
+![A graph showing f(n) staying below c times g(n) after a point n0, illustrating f(n) = O(g(n))](../images/big-o-notation-gfg.png)
+
+![A graph showing f(n) sandwiched between c1 times g(n) and c2 times g(n) after a point n0, illustrating Theta notation](../images/asymptotic-notation-gfg.png)
+
+*This is what the three notations actually mean. In the first graph **f(n) stays under c·g(n) for every n beyond n0** — g is an **upper bound**, written **f(n) = O(g(n))**, and that is the worst case. In the second graph f(n) is **trapped between c1·g(n) and c2·g(n)** — g is a **tight bound**, written **Θ(g(n))**, the average or exact case. Flip the first picture (f staying **above** c·g(n)) and you have **Ω**, the lower bound or best case. Two things the pictures make obvious and exams test: the bound only has to hold **after some n0**, so small inputs do not matter, and **constants are swallowed by c**, which is why O(3n² + 5n) is just O(n²). The same best/average/worst split applies to **space complexity** as well as time. (Graphs: GeeksforGeeks, "Types of Asymptotic Notations in Complexity Analysis of Algorithms".)*
 Complexity is measured for time and space, and each is given for best, average and worst case.
 
 ### Time vs space complexity
@@ -487,16 +484,11 @@ Model justification (write in 4 points):
 - Uses: database indexes (B-trees), `git bisect`, IP routing tables, square root, rotated-array search.
 - Other search: **jump search** and **interpolation search** are in the "future" topics.
 
-```mermaid
-flowchart TD
-  A["Sorted array, low and high"] --> B["mid = middle index"]
-  B --> C{"Compare target with A[mid]"}
-  C -->|"equal"| D["Found"]
-  C -->|"target smaller"| E["Search left half"]
-  C -->|"target larger"| F["Search right half"]
-  E --> B
-  F --> B
-```
+![Binary search step 1 on the sorted array 2, 5, 8, 12, 16, 23, 38, 56, 72, 91: low = 0, high = 9, mid = 4 holding 16; the key 23 is larger, so the search moves to the right half](../images/binary-search-step1-gfg.webp)
+
+![Binary search step 2: low = 5, high = 9, mid = 7 holding 56; the key 23 is smaller, so the search moves to the left half](../images/binary-search-step2-gfg.webp)
+
+*The loop above, traced on real numbers while searching for 23. **Step 1:** `mid = (0 + 9) / 2 = 4`, `arr[4] = 16`, and because 23 > 16 the whole left half (indexes 0-4) is thrown away in **one comparison**. **Step 2:** `mid = (5 + 9) / 2 = 7`, `arr[7] = 56`, and because 23 < 56 the right part goes too. Each comparison removes half of what is left, so **k comparisons cover 2^k elements** and the worst case is **log2 n = O(log n)**. (Diagrams: GeeksforGeeks, "Binary Search".)*
 Each comparison removes half of the remaining items.
 
 ### Common exam traps & quick MCQ facts
@@ -686,15 +678,9 @@ Linear search is also called **sequential search**.
 ### Second highest element in an array (linear scan idea)
 - Keep `max` and `second`. Scan once: if `A[i] > max` then `second = max; max = A[i]`; else if `A[i] > second` and `A[i] != max` then `second = A[i]`. Time O(n). (See "Algorithm Basics" topic for the full answer.)
 
-```mermaid
-flowchart LR
-  A["Start at index 0"] --> B{"A[i] equals target?"}
-  B -->|"Yes"| C["Return i"]
-  B -->|"No"| D["i = i + 1"]
-  D --> E{"End of list?"}
-  E -->|"No"| B
-  E -->|"Yes"| F["Return -1"]
-```
+![Linear search for key 30 in the array 10, 50, 30, 70, 80, 60, 20, 90, 40: the current position is index 1 holding 50, which is not equal to the key, so the search moves on](../images/linear-search-gfg.webp)
+
+*The loop above on real data: start at index 0, compare, and on a mismatch simply **move one step right**. Here index 1 holds 50, which is not 30, so `i` becomes 2 — where it will find the key on the next comparison. Everything about linear search follows from this picture: it needs **no sorted order and no random access**, so it works on a **linked list** where binary search cannot; the worst case is **n comparisons (O(n))**, the best case is **1 (O(1))** when the key is first, and the average is about **n/2**. (Diagram: GeeksforGeeks, "Linear Search".)*
 Check every item in order. Stop at the first match or at the end.
 
 ### Common exam traps & quick MCQ facts
@@ -832,14 +818,68 @@ Use one short array `[29, 10, 14, 37, 13]` for all four.
 - Quick sort best/average `T(n) = 2T(n/2) + n` → O(n log n) (balanced pivot).
 - Heap sort: build heap O(n) + n deletions × O(log n) → O(n log n).
 
-```mermaid
-flowchart TD
-  S["Sorting"] --> C["Comparison based"]
-  S --> N["Non-comparison"]
-  C --> C1["O(n²): Bubble, Selection, Insertion"]
-  C --> C2["O(n log n): Merge, Quick, Heap"]
-  N --> N1["Counting, Radix, Bucket"]
-```
+| Family | Algorithms | Time | Why it is in this family |
+|---|---|---|---|
+| **Comparison, simple** | Bubble, Selection, Insertion | **O(n²)** | They decide order by asking "is a > b?" and move elements one position at a time. |
+| **Comparison, divide & conquer / heap** | Merge, Quick, Heap | **O(n log n)** | Still comparison based, but each comparison settles a whole half or a whole heap level, not one neighbour. |
+| **Non-comparison** | Counting, Radix, Bucket | **O(n + k)**, **O(nk)**, **O(n + k)** avg | They never compare two elements — the **value itself is used as an index**, which is the only way to beat the bound below. |
+
+**The line that matters:** any sort that decides order purely by comparing pairs cannot
+do better than **Ω(n log n)** in the worst case — that is a proven lower bound, not a
+missing idea. Counting, radix and bucket sort escape it only because they stop comparing
+and start indexing, which is why they need to know the **range of the values (k)** in advance.
+Simple sorts are O(n²). Divide-and-conquer or heap sorts are O(n log n). Counting, radix and bucket avoid comparisons.
+
+### Common exam traps & quick MCQ facts
+- **Not in-place** (comparison sorts) → **Merge sort**.
+- **Not stable** → **Selection, Quick, Heap** (and Shell).
+- **Only online sort** → **Insertion sort**.
+- Maximum inversions → array in **reverse (descending) order**, count n(n−1)/2.
+- Quick sort worst case **O(n²)** (sorted/reverse input with first/last pivot); merge and heap are **O(n log n) always**.
+- Least dependent on input order → **Merge sort** (also heap sort; selection sort's time is also input-independent at O(n²)).
+- Linked list, minimum time → **Merge sort**.
+- Small extra memory, many items → **Heap sort**.
+- 1 GB data, 100 MB RAM → **external (merge) sort**.
+- Fastest in general practice → **Quick sort**; slowest → **Bubble sort**.
+- Nearly sorted `{1, 2, 3, 8, 15, 10}` → **Insertion sort**.
+- Comparison sorts cannot beat **Ω(n log n)** worst case; counting sort is O(n + k).
+- Merge sort space O(n); quick sort O(log n) stack; heap sort O(1).
+- Radix sort uses a **stable** sort (counting sort) per digit.
+
+### How to answer the previous questions
+- **Random linked list, minimum time** → Merge sort.
+- **Least dependent on initial ordering** → Merge sort.
+- **Very small extra memory, many items** → Heap sort.
+- **Not an in-place algorithm** → Merge sort.
+- **Maximum inversions** → reverse (descending) sorted array.
+- **S = {1, 2, 3, 8, 15, 10}, fastest** → Insertion sort (nearly sorted, 1 inversion).
+- **"কোন Algorithm দ্রুত sorting করে?" / "Fastest sorting algorithm?"** → Quick sort in practice (average O(n log n)); mention merge/heap guarantee O(n log n) and counting/radix linear for small integer keys.
+- **Not stable in typical implementation** → Quick sort / Heap sort / Selection sort (whichever is in the options).
+- **1 GB with 100 MB RAM** → External merge sort (explain the 4 steps for written).
+- **Slowest algorithm** → Bubble sort.
+- **Best/worst/average of given sorting algorithms (DPDC)** → copy rows from the master table.
+- **Worst case of bubble, quick, merge (BTCL)** → O(n²), O(n²), O(n log n).
+- **Describe four types of sorting with example** → the four-algorithm section above.
+
+*Source (GfG): analysis-of-different-sorting-techniques, comparison-among-bubble-sort-selection-sort-and-insertion-sort — https://www.geeksforgeeks.org/dsa/analysis-of-different-sorting-techniques/. The external-sort recipe and the maximum-inversion formula `n(n−1)/2` are (not from GfG).* Additional GfG page: https://www.geeksforgeeks.org/dsa/stable-and-unstable-sorting-algorithms/ (student-record stability example, making unstable sorts stable). Classification table rows on internal/external, Ω(n log n) lower bound, four-algorithm traces: not from GfG.
+
+**Previous MCQ questions:**
+- **Which of the following sorting algorithms can be used to sort a random linked list with minimum time complexity?** *[Combined Bank Officer (IT) 04.10.2024 compact it 15 (ET: BIBM)], [Combined Bank Assistant Programmer 09.02.2024 compact it 20 (ET: BIBM)]*
+- **Which of the following sort algorithms has execution time that is least dependent on initial ordering of the input?** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*
+- **If we have a very small amount of additional memory, but a large number of items to sort, which of the following sorting algorithm should we use?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 44 (ET: N/A)]*
+- **Which of the following is not an in-place algorithm?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 87 (ET: N/A)]*
+- **An inversion in a an array A[] is a pair (A[i], A[j] such that A[i]>A[j} and i<j. An array will have maximum number of inversions if it is-** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 87 (ET: N/A)]*
+- **Given a sequence, S= {1, 2, 3, 8, 15, 10}; which of the following algorithms will be the fasted to sort this sequence in ascending order?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 153 (ET: DU)]*
+- **কোন Algorithm টি দ্রুত sorting করে?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 188 (ET: N/A)]*
+- **Which of the following is not a stable sorting algorithm in its typical implementation?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 204 (ET: AUST)]*
+- **You have to sort 1GB of data with only 100MB of available main memory. Which sorting technique will be more appropriate?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 204 (ET: AUST)]*
+- **Which is the slowest algorithm?** *[Bangladesh Bank Assistant Programmer 2016 compact it 244 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Write the Best case, worst case and average case time complexity for the following sorting algorithms.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1365 (ET: BUET)]*
+- **Fastest sorting algorithms?** *[BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
+- **Bubble sort, Quick sort and Merge sort algorithm এর Worst case complexity নির্ণয় কর।** *[BTCL Junior Assistant Manager 2022 compact it 640 (ET: BUET)]*
+- **Describe four types sorting algorithm with example.** *[Combined Bank Senior Officer (IT/ICT) 2019 compact it 1114-1115 (ET: DU)]*
 Simple sorts are O(n²). Divide-and-conquer or heap sorts are O(n log n). Counting, radix and bucket avoid comparisons.
 
 ### Common exam traps & quick MCQ facts
@@ -1105,15 +1145,13 @@ int main(void) {
 | Online | No | No | Yes |
 | Speed in test of 10,000 random ints (GfG) | slowest (0.13 s) | 0.035 s | fastest (0.018 s) |
 
-```mermaid
-flowchart LR
-  A["Unsorted array"] --> B["Bubble: swap neighbours"]
-  A --> C["Selection: pick min, swap to front"]
-  A --> D["Insertion: insert into sorted part"]
-  B --> E["Sorted"]
-  C --> E
-  D --> E
-```
+![Bubble sort first pass on 5, 6, 1, 3: 6 and 1 are swapped, then 6 and 3 are swapped, leaving 6 at the end as the first sorted element](../images/bubble-sort-gfg.webp)
+
+![Selection sort step 1 on 64, 25, 12, 22, 11: the minimum element 11 is found and swapped with the current element 64 at index 0](../images/selection-sort-gfg.webp)
+
+![Insertion sort on 23, 1, 10, 5, 2 over four passes, each pass taking the next element and sliding it back into its place in the sorted left part](../images/insertion-sort-gfg.png)
+
+*The three simple sorts, side by side, doing the same job three different ways. **Bubble** compares **neighbours** and swaps them, so after one pass the largest value has bubbled to the end. **Selection** scans the unsorted part for the **minimum** and swaps it into the front — note it does **one swap per pass, at most n-1 in total**, the fewest of any of these. **Insertion** takes the next element and **slides it back** into the already-sorted left part, which is why it finishes in **O(n) on already-sorted input** and why it is the only **online** sort of the three (it can sort data as it arrives). All three are **O(n²)** in the worst case; bubble and insertion are **stable**, selection is **not**. (Diagrams: GeeksforGeeks, "Bubble Sort", "Selection Sort" and "Insertion Sort".)*
 All three are simple O(n²) sorts. They differ in how they move items.
 
 ### Advantages, disadvantages, uses (GfG)
@@ -1391,15 +1429,13 @@ GfG summary: quick sort is usually faster but can fall to O(n²); merge sort "sa
 | Uses | Merge of sorted halves | Binary heap |
 | Cache | Good | Poor |
 
-```mermaid
-flowchart TD
-  A["38 27 43 10"] --> B["38 27"]
-  A --> C["43 10"]
-  B --> D["27 38"]
-  C --> E["10 43"]
-  D --> F["10 27 38 43"]
-  E --> F
-```
+![Merge sort step 1: the array 38, 27, 43, 10 is split into the halves 38, 27 and 43, 10](../images/merge-sort-divide-gfg.webp)
+
+![Merge sort step 3: single cells are merged in pairs, 38 and 27 into 27, 38, and 43 and 10 into 10, 43](../images/merge-sort-steps-gfg.webp)
+
+![Merge sort step 4: the sorted halves 27, 38 and 10, 43 are merged into the final sorted array 10, 27, 38, 43](../images/merge-sort-final-gfg.webp)
+
+*The same array as the note above, traced end to end. **Divide:** keep halving until each piece is a single element — single elements are sorted by definition. **Conquer:** merge pairs back together, always taking the smaller front element first, so 38 and 27 become 27, 38. **Combine:** merge the two sorted halves into the final 10, 27, 38, 43. Halving takes **log2 n levels** and each level merges all **n** elements once, which is the **O(n log n)** — and it holds in the best, average **and** worst case, unlike quick sort. The merging needs somewhere to put the result, so merge sort costs **O(n) extra space**; it is **stable** because equal elements are taken from the left half first. (Diagrams: GeeksforGeeks, "Merge Sort".)*
 The array is split down to single items, then sorted pairs are merged back up.
 
 ### Common exam traps & quick MCQ facts
@@ -1639,15 +1675,11 @@ Worst: T(n) = T(n-1) + n
 | In-place | Yes | No | Yes |
 | Work done in | Divide (partition) | Combine (merge) | Heapify |
 
-```mermaid
-flowchart TD
-  A["Array"] --> B["Pick pivot"]
-  B --> C["Partition: smaller left, larger right"]
-  C --> D["Sort left part"]
-  C --> E["Sort right part"]
-  D --> F["Sorted array"]
-  E --> F
-```
+![Quick sort on 10, 30, 40, 90, 80 with pivot 40: after partitioning, 10 and 30 lie to its left and 90 and 80 to its right, and quickSort is then called recursively on each side](../images/quick-sort-gfg.webp)
+
+![The recursive partitioning of 4, 3, 1, 2, 5, 9, 7, 10, 6, showing the pivot chosen at each level until every sub-array is a single element](../images/quick-sort-recursion-gfg.webp)
+
+*The first picture is one **partition** step: the pivot 40 is placed so that **everything smaller sits to its left and everything larger to its right**. That is the key fact — after partitioning, **the pivot is already in its final sorted position** and never moves again. The second picture repeats this on both sides, level after level, until every piece is one element. If the pivot splits roughly in half each time there are **log n levels** of **n** work, giving **O(n log n)** on average; if the pivot is always the smallest or largest value (for example, taking the first element of an already-sorted array) the split is 1 and n-1, giving **n levels and O(n²)** — quick sort's famous worst case. Quick sort is **in-place** (only O(log n) stack space) but **not stable**. (Diagrams: GeeksforGeeks, "Quick Sort".)*
 The pivot lands in its final place. The two sides are then sorted the same way.
 
 ### Common exam traps & quick MCQ facts
@@ -1826,15 +1858,11 @@ A graph `G = (V, E)` has a set of **vertices (nodes)** `V` and a set of **edges 
 ### Uses of graphs
 Social networks (people = vertices), maps and routes, computer networks, dependency graphs, recommendation systems. GfG also lists operating systems (resource graphs), compiler design, biological networks and the web graph used by search engines.
 
-```mermaid
-flowchart TD
-  G["Graph (V, E)"] --> U["Undirected"]
-  G --> D["Directed"]
-  G --> W["Weighted"]
-  U --> T["Tree: connected + acyclic"]
-  U --> K["Complete graph Kn"]
-  D --> DAG["DAG: no cycle"]
-```
+![A weighted directed graph with edge costs 5, 2, 7, 3 and 4 beside an unweighted undirected graph on four vertices](../images/graph-weighted-gfg.webp)
+
+![A cyclic graph in which V1, V2, V5 and V4 form a closed loop, beside an acyclic graph on the same vertices with no loop](../images/graph-cyclic-gfg.webp)
+
+*Four of the graph types in one place. The first pair: in a **weighted** graph every edge carries a cost (so "shortest" means cheapest, not fewest edges), while in an **unweighted** graph every edge counts as 1. Note the arrows on the left graph — it is also **directed**, so an edge V1→V2 does not let you travel V2→V1; the right one is **undirected**. The second pair: the left graph is **cyclic** (V1-V2-V5-V4-V1 returns to its start), the right one is **acyclic**. Those two ideas combine into the names you need: a **tree** is a connected, undirected, acyclic graph with exactly **n-1 edges**, and a **DAG** is a directed acyclic graph — the only kind a topological sort can be run on. (Diagrams: GeeksforGeeks, "Graph Data Structure and Algorithms".)*
 A graph can be undirected, directed or weighted. Trees and complete graphs are special undirected graphs. DAGs are special directed graphs.
 
 ### Common exam traps & quick MCQ facts
@@ -2062,13 +2090,11 @@ Branching factor b = 4, goal at depth d = 5.
 - **Directed graph:** keep `visited[]` and `recStack[]`. If DFS meets a vertex already in the current recursion stack, there is a **back edge → cycle**. See the "Topological Sort & Cycle Detection" topic.
 - **Undirected graph:** a visited neighbour that is **not the parent** means a cycle. BFS can also detect it the same way.
 
-```mermaid
-flowchart LR
-  S["Start vertex"] --> B["BFS: queue, level by level"]
-  S --> D["DFS: stack, deep then backtrack"]
-  B --> B1["Shortest path in unweighted graph"]
-  D --> D1["Cycles, topological sort, components"]
-```
+![BFS on a graph with vertices 0 to 4: source vertex 0 is marked visited, written to res[] and pushed into a queue whose front points at 0](../images/bfs-graph-gfg.webp)
+
+![DFS on a graph with vertices 0 to 4: source vertex 0 is marked visited in visited[] and written to res[], and the recursion stack holds dfsRec(0)](../images/dfs-graph-gfg.webp)
+
+*Same idea, different container — and that is the only real difference between the two. The top picture is **BFS**: the next vertex to expand comes out of a **queue**, so the walk fans out level by level and the first time BFS reaches a vertex it has used the fewest edges — that is why **BFS gives the shortest path in an unweighted graph**. The bottom picture is **DFS**: the next vertex comes off a **stack** (here the recursion stack, `dfsRec(0)`), so the walk plunges as deep as it can and only then backtracks — which is what exposes structure such as cycles, topological order and connected components. Both keep a **visited[] array** so a cycle cannot trap them, and both run in **O(V + E)** with an adjacency list. (Diagrams: GeeksforGeeks, "BFS for a Graph" and "DFS for a Graph".)*
 Same start, two strategies. Pick BFS for nearest answers and DFS for structure problems.
 
 ### Common exam traps & quick MCQ facts
@@ -2269,17 +2295,11 @@ int main(void) {
 ### Uses
 Network design (cables, roads, pipelines, power lines), clustering, approximation for TSP.
 
-```mermaid
-flowchart LR
-  A["Sort edges by weight"] --> B["Pick smallest edge"]
-  B --> C{"Forms a cycle?"}
-  C -->|"Yes"| D["Reject"]
-  C -->|"No"| E["Add to MST"]
-  D --> F{"V-1 edges?"}
-  E --> F
-  F -->|"No"| B
-  F -->|"Yes"| G["MST done"]
-```
+![The input graph for Kruskal's algorithm: nine vertices numbered 0 to 8 joined by weighted edges such as 4, 8, 11, 7, 1, 2, 6, 14, 9 and 10](../images/kruskal-gfg.webp)
+
+![The same graph after Kruskal's algorithm: the chosen minimum spanning tree edges are highlighted, edge 1-2 of weight 8 is discarded because it would form a cycle, and edge 3-4 of weight 9 is included](../images/kruskal-mst-gfg.webp)
+
+*Kruskal on a real graph. Start from the input (first picture), **sort every edge by weight** and keep taking the cheapest one that does **not create a cycle** — the second picture shows exactly that decision: edge 1-2 (weight 8) is **discarded because it would close a cycle**, while edge 3-4 (weight 9) is safe and goes in. Cycle checking is done with a **Disjoint Set (Union-Find)**, which is why Kruskal costs **O(E log E)** — the sort dominates. Stop when the tree has **V-1 edges**. Compare with **Prim**, which instead grows **one connected tree** from a starting vertex, always adding the cheapest edge leaving it — better on **dense** graphs (**O(E log V)** with a heap), while Kruskal suits **sparse** ones. Both always produce the same total weight. (Diagrams: GeeksforGeeks, "Kruskal's Minimum Spanning Tree Algorithm".)*
 Kruskal keeps adding the cheapest safe edge until the tree has V−1 edges.
 
 ### Common exam traps & quick MCQ facts
@@ -2458,15 +2478,9 @@ Fax and text transmission, **ZIP / GZIP / PKZIP**, multimedia codecs (**JPEG, PN
 | LZW / LZ77 | Lossless | Dictionary of repeated strings (ZIP, GIF) |
 | JPEG (DCT) | Lossy | Throws away detail the eye misses, then Huffman-codes the rest |
 
-```mermaid
-flowchart TD
-  A["Frequencies of characters"] --> B["Min-heap of leaves"]
-  B --> C["Take two smallest nodes"]
-  C --> D["Merge into a parent (sum)"]
-  D --> E{"One node left?"}
-  E -->|"No"| C
-  E -->|"Yes"| F["Read codes: left 0, right 1"]
-```
+![A Huffman tree whose root is 55, with a left child 25 leading to leaves c (12) and d (13), and a right child 30 leading to an internal node 14 with leaves a (5) and b (9) and to a leaf e (16)](../images/huffman-tree-gfg.png)
+
+*The finished Huffman tree for characters with frequencies a=5, b=9, c=12, d=13, e=16. Read the construction bottom-up: the **two smallest frequencies, 5 and 9, were merged first** into 14; then 12 and 13 into 25; then 14 and 16 into 30; then 25 and 30 into the root 55 — which equals the total frequency, a quick way to check your tree. Now read the codes top-down, taking **0 for a left branch and 1 for a right**: c = 00, d = 01, a = 110, b = 111, e = 10. The pattern to notice is that **rare symbols (a, b) sit deepest and get the longest codes while frequent ones (e) sit shallow and get short codes** — that is where the compression comes from. Because **every character is a leaf**, no code is a prefix of another, so the stream decodes without separators. Building it costs **O(n log n)**. (Diagram: GeeksforGeeks, "Huffman Coding".)*
 The two rarest symbols are merged again and again. Rare symbols end up deep, so they get long codes.
 
 ### Common exam traps & quick MCQ facts
@@ -2649,15 +2663,9 @@ Substations S1…S5, costs: S1-S2 2, S1-S3 6, S2-S3 3, S2-S4 8, S3-S4 2, S3-S5 7
 ### Uses
 GPS and maps, network routing (OSPF uses Dijkstra), flight planning, power-transmission cost between substations, robot pathfinding.
 
-```mermaid
-flowchart TD
-  A["Need shortest path"] --> B{"Weighted?"}
-  B -->|"No"| C["BFS"]
-  B -->|"Yes"| D{"Negative edges?"}
-  D -->|"No"| E["Dijkstra"]
-  D -->|"Yes"| F["Bellman-Ford"]
-  A --> G["All pairs: Floyd-Warshall"]
-```
+![Dijkstra's algorithm finished on a weighted graph with vertices 0 to 4: the priority queue is empty and dist[] holds 0, 4, 8, 10, 10 as the final shortest distances from source 0](../images/dijkstra-gfg.webp)
+
+*Dijkstra finished, from source vertex 0. The **dist[] array is the answer**: 0 to 1 costs 4, 0 to 2 costs 8, 0 to 3 and 0 to 4 cost 10 each. The algorithm repeatedly pulls the **nearest unfinished vertex out of a priority queue**, which is why it runs in **O((V + E) log V)** — and also why it **breaks on negative edges**: once a vertex is popped Dijkstra assumes its distance is final, and a negative edge found later would contradict that. Keep the choice rule in mind: **unweighted graph → BFS**; **weighted, no negative edge → Dijkstra**; **negative edges → Bellman-Ford** (O(V·E), and it also detects negative cycles); **every pair at once → Floyd-Warshall** (O(V³)). (Diagram: GeeksforGeeks, "Dijkstra's Shortest Path Algorithm".)*
 Pick the algorithm by whether the graph is weighted and whether it has negative edges.
 
 ### Common exam traps & quick MCQ facts
@@ -2858,23 +2866,43 @@ Another all-pairs method for **sparse** graphs. It re-weights edges (using Bellm
 - Disadvantages: cannot handle negative cycles; O(V³) is too slow for large sparse graphs; needs O(V²) matrix; Johnson is preferred for sparse graphs.
 - Related (GfG): **Kleene's algorithm** (a generalisation) converts finite automata to regular expressions; Warshall's algorithm (boolean version) finds **transitive closure** (not from GfG).
 
-```mermaid
-flowchart TD
-  A["Distance matrix"] --> B["Pick intermediate vertex k"]
-  B --> C["For every pair (i, j)"]
-  C --> D{"dist[i][k] + dist[k][j] < dist[i][j]?"}
-  D -->|"Yes"| E["Update dist[i][j]"]
-  D -->|"No"| F["Keep"]
-```
+![Floyd-Warshall setup: a 5 by 5 distance matrix over vertices A to E holding edge weights, 0 on the diagonal and 10^8 standing for infinity where no direct edge exists, beside the directed weighted graph it came from](../images/floyd-warshall-gfg.webp)
+
+*The starting state. **dist[i][j] begins as the direct edge weight**, **0 on the diagonal** (no cost to stay put) and **infinity — written 10⁸ to avoid overflow when two are added — wherever there is no direct edge**. The algorithm is then three nested loops: for each **intermediate vertex k**, for every pair (i, j), ask whether **going i → k → j is shorter than the best i → j found so far**, and keep the smaller. After trying every vertex as a stop-over, the matrix holds the shortest distance between **every pair**. That is **O(V³) time and O(V²) space** — worse than running Dijkstra from one source, but it solves all pairs at once and, unlike Dijkstra, it **tolerates negative edge weights**. A **negative value appearing on the diagonal** afterwards means the graph contains a **negative cycle**. (Diagram: GeeksforGeeks, "Floyd-Warshall Algorithm".)*
 Try each vertex as a "stop-over" and keep any shorter route.
 
-```mermaid
-flowchart LR
-  J1["Add vertex s, 0-weight edges"] --> J2["Bellman-Ford from s gives h"]
-  J2 --> J3["Reweight: w + h(u) - h(v)"]
-  J3 --> J4["Dijkstra from every vertex"]
-  J4 --> J5["Undo: d - h(u) + h(v)"]
-```
+| # | Step | Why it is there |
+|---|---|---|
+| 1 | Add a **new vertex s** with a **0-weight edge to every vertex** | gives a source that can reach everything without changing any existing path |
+| 2 | Run **Bellman-Ford from s** to get a potential **h(v)** for each vertex | Bellman-Ford is the only one that tolerates negative edges — and it also **reports a negative cycle**, in which case Johnson stops here |
+| 3 | **Reweight** every edge: **w'(u,v) = w(u,v) + h(u) − h(v)** | this is provably **never negative**, yet it changes every path between the same two vertices by the same amount, so the **shortest path does not change** |
+| 4 | Run **Dijkstra from every vertex** on the reweighted graph | now legal, because no weight is negative any more |
+| 5 | **Undo** the shift: **d(u,v) = d'(u,v) − h(u) + h(v)** | converts the distances back to the original weights |
+
+**Why bother:** Johnson gives all-pairs shortest paths in **O(V·E·log V)**, which beats
+Floyd–Warshall's **O(V³)** on a **sparse** graph, while still coping with **negative edges**
+(but not negative cycles). On a dense graph, Floyd–Warshall is simpler and just as fast.
+Johnson's five steps.
+
+### Common exam traps & quick MCQ facts
+- All-pairs shortest path technique: **Floyd–Warshall = Dynamic Programming**.
+- Floyd–Warshall data structure: **adjacency matrix** (2-D array).
+- Time **O(V³)**, space **O(V²)**; three nested loops with **k outermost**.
+- Works with negative **edges**, fails with negative **cycles**; detect via negative **diagonal**.
+- Johnson = **Bellman–Ford once + Dijkstra V times**; time **O(V² log V + VE)**.
+- Johnson re-weighting: **w' = w + h[u] − h[v]**.
+- For **sparse** graphs prefer Johnson; for **dense** graphs Floyd–Warshall.
+- Dijkstra alone **cannot** handle negative edges — that is why Johnson re-weights first.
+- In D^k, row k and column k stay the same as in D^(k−1).
+- Boolean version of the same triple loop = **Warshall's transitive closure** (not from GfG).
+
+### How to answer the previous questions
+- **"Which technique finds all-pairs shortest distances?"** → Floyd–Warshall (dynamic programming), O(V³); Johnson for sparse graphs.
+- **"Which data structure suits Floyd–Warshall?"** → adjacency matrix / 2-D distance matrix (O(V²) space).
+- **"Apply Floyd–Warshall to this graph"** → write D0, then D1 … Dn using `min(d[i][j], d[i][k] + d[k][j])`, as in the 4-vertex example; keep row/column k fixed to save time.
+- **"How does Johnson handle negative weights?"** → Bellman–Ford potentials, re-weight to non-negative, Dijkstra from each vertex, convert back.
+
+*Source (GfG): shortest-path-algorithms-a-complete-guide, floyd-warshall-algorithm-dp-16, johnsons-algorithm — https://www.geeksforgeeks.org/dsa/shortest-path-algorithms-a-complete-guide/, https://www.geeksforgeeks.org/dsa/floyd-warshall-algorithm-dp-16/, https://www.geeksforgeeks.org/dsa/johnsons-algorithm/. The 3-vertex and 4-vertex matrix examples, the negative-cycle example, path reconstruction, the Johnson A-B-C example, the D^k recurrence wording, Warshall closure remark and the last two comparison columns are (not from GfG).*
 Johnson's five steps.
 
 ### Common exam traps & quick MCQ facts
@@ -3070,17 +3098,9 @@ Huffman coding, Kruskal, Prim, Dijkstra, job sequencing.
 - GfG limits: cannot look ahead; choices are irrevocable; does badly when the immediate gain does not match the global goal.
 - **Applications (GfG):** network routing and spanning trees, compression (Huffman), scheduling, resource allocation, path finding.
 
-```mermaid
-flowchart LR
-  A["Sort by greedy rule"] --> B["Pick best local choice"]
-  B --> C{"Feasible?"}
-  C -->|"Yes"| D["Add to solution"]
-  C -->|"No"| E["Skip"]
-  D --> F{"More items?"}
-  E --> F
-  F -->|"Yes"| B
-  F -->|"No"| G["Answer"]
-```
+![Activity selection: the array of activities is sorted by finish time as [1,2], [3,4], [0,6], [5,7], [5,9], [8,9], the first activity [1,2] is selected, and the answer count is 1](../images/activity-selection-gfg.webp)
+
+*The greedy loop above, running on the activity-selection problem. The **greedy rule here is "sort by finish time"** — notice the array is ordered 2, 4, 6, 7, 9, 9 by second value, not by start time or by length. Then the algorithm simply **takes the first activity and walks right, taking any activity whose start is at least the last finish**. That is the pattern of every greedy algorithm: **sort by one rule, then take the best local choice without ever reconsidering it**. It works only when the problem has the **greedy-choice property** — a locally best choice is part of some globally best answer. That holds for activity selection, fractional knapsack, Huffman, Kruskal and Prim; it **fails** for 0/1 knapsack, which is why that one needs DP. (Diagram: GeeksforGeeks, "Activity Selection Problem".)*
 Sort by a rule, then keep taking the best choice that still fits.
 
 ### Common exam traps & quick MCQ facts
@@ -3308,21 +3328,14 @@ print(lcs("AGGTAB", "GXTXAYB"))   # Output: 4
 | Best space | O(W) | O(n) | O(1) |
 | Naive recursion | O(2ⁿ) | O(2^min(m,n)) | O(2ⁿ) |
 
-```mermaid
-flowchart TD
-  A["Item i, capacity j"] --> B{"Weight fits?"}
-  B -->|"No"| C["dp[i][j] = dp[i-1][j]"]
-  B -->|"Yes"| D["max(skip, take)"]
-  D --> E["dp[i][j] = max(dp[i-1][j], val + dp[i-1][j-wt])"]
-```
+![A recursion tree for the 0/1 knapsack problem with wt = {1,1,1}, W = 2 and val = {10,20,30}, branching at every item into choose and not-choose, with several identical sub-calls such as K(1,1) and K(0,0) appearing more than once](../images/knapsack-gfg.webp)
+
+*The first picture names the **two DP styles**: **top-down = recursion plus a cache (memoization)**, **bottom-up = fill a table in order (tabulation)**. The second picture shows **why either is needed**. In that recursion tree `K(1,1)` appears twice and `K(0,0)` and `K(0,1)` appear three times each — these are the **overlapping sub-problems**. Plain recursion recomputes every one of them, giving exponential time; DP solves each **exactly once** and reuses the answer, which is what collapses the cost to polynomial. Memoization only computes the states it actually reaches and so can be lazier; tabulation avoids recursion-stack space and is usually faster in practice. (Diagrams: GeeksforGeeks, "Tabulation vs Memoization" and "0/1 Knapsack Problem".)*
 For each item you choose the better of "skip" and "take".
 
-```mermaid
-flowchart TD
-  S["Cell (i, j)"] --> M{"s1[i-1] == s2[j-1]?"}
-  M -->|"Yes"| Dg["dp[i][j] = dp[i-1][j-1] + 1"]
-  M -->|"No"| Mx["dp[i][j] = max(up, left)"]
-```
+![Recursion tree for the longest common subsequence of AXYT and AYZX: each node branches by skipping the last character of S1 or of S2, and the state L(AXY, AYZ) appears twice](../images/lcs-gfg.webp)
+
+*LCS of **"AXYT"** and **"AYZX"**, worked as recursion. The last characters T and X **do not match**, so the answer is the better of two sub-problems — **drop the last character of S1** or **drop the last character of S2** — which is exactly the `max(up, left)` rule above. (When the last characters *do* match, you instead drop both and add 1 — the diagonal move.) The highlighted boxes show **L("AXY", "AYZ") computed twice** on different paths: the **overlapping sub-problems** that make plain recursion **O(2^n)** and make DP worth it. Filling the (m+1) x (n+1) table instead gives **O(m·n)** time and space, with `dp[m][n]` as the LCS length. Remember the distinction: a **subsequence** keeps order but allows gaps, unlike a substring, which must be contiguous. (Diagram: GeeksforGeeks, "Longest Common Subsequence".)*
 LCS: a match moves diagonally and adds 1; a mismatch copies the larger neighbour.
 
 ### Advantages / disadvantages of the DP approach
