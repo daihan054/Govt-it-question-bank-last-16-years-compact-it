@@ -216,31 +216,14 @@ Intermediate devices only go up to the layer they need: a **switch** opens the f
 
 *Source (GfG): What is E2EE (End to End Encryption)?, IP Security (IPSec), Difference between IPSec and SSL — https://www.geeksforgeeks.org/computer-networks/what-is-e2eeend-to-end-encryption/, https://www.geeksforgeeks.org/computer-networks/ip-security-ipsec/, https://www.geeksforgeeks.org/difference-between-ipsec-and-ssl/. The layer-by-layer cost and maintainability comparison is my own reasoning (not from GfG).*
 
-```mermaid
-flowchart TD
-  L7["7 Application"] --> L6["6 Presentation"]
-  L6 --> L5["5 Session"]
-  L5 --> L4["4 Transport"]
-  L4 --> L3["3 Network"]
-  L3 --> L2["2 Data Link"]
-  L2 --> L1["1 Physical"]
-```
+![The seven OSI layers stacked from layer 7 Application at the top down through Presentation, Session, Transport, Network, Data Link to layer 1 Physical](../images/osi-seven-layers.png)
+
+*The seven layers, top to bottom. Remember them with **"All People Seem To Need Data Processing"** (7→1) or **"Please Do Not Throw Sausage Pizza Away"** (1→7). What each one carries is the examinable part: **Physical** moves raw **bits** over the medium; **Data Link** groups them into **frames**, adds **MAC addresses** and does error detection (**CRC**) — its sublayers are **LLC and MAC**; **Network** adds **IP addresses** and routes **packets**; **Transport** provides **end-to-end delivery** with **TCP/UDP port numbers**, splitting data into **segments**; **Session** opens, manages and closes conversations; **Presentation** handles **translation, encryption and compression**; **Application** is the layer the user's program talks to (HTTP, SMTP, FTP). The **PDU names — bits, frames, packets, segments, data** — are asked constantly, as is the fact that **encryption belongs to the Presentation layer** and **routers work at layer 3**. (Diagram: GeeksforGeeks, "OSI Model".)*
 On the sender's side data moves down the stack to the wire. On the receiver's side it moves back up.
 
-```mermaid
-flowchart LR
-  subgraph A["Host A"]
-    A7["7-5 App/Pres/Sess"] --> A4["4 Transport"] --> A3["3 Network"] --> A2["2 Data Link"] --> A1["1 Physical"]
-  end
-  subgraph R["Router"]
-    R1["1 Physical"] --> R2["2 Data Link"] --> R3["3 Network"] --> R2b["2 Data Link"] --> R1b["1 Physical"]
-  end
-  subgraph B["Host B"]
-    B1["1 Physical"] --> B2["2 Data Link"] --> B3["3 Network"] --> B4["4 Transport"] --> B7["7-5 App/Pres/Sess"]
-  end
-  A1 --> R1
-  R1b --> B1
-```
+![Data flow through the OSI model: on the sending host data passes down all seven layers, crosses the physical medium to an intermediate router which processes only the lower three layers, and then travels up all seven layers on the receiving host](../images/osi-data-flow.png)
+
+*How data actually travels, and the point is the **router in the middle**. On the sender, data goes **down** the stack, each layer adding its own **header** — that is **encapsulation**. It crosses the physical medium, and on the receiver it goes **up**, each layer stripping its own header (**de-encapsulation**). The router in between only climbs to **layer 3**: it needs the **IP address to decide where to forward**, so it has no reason to look at the transport or application layers at all. That single fact explains the whole device hierarchy — a **hub works at layer 1**, a **switch at layer 2**, a **router at layer 3**, and only the **end hosts** run the full seven. Note also that each layer **talks logically to its peer layer** on the other host (the sender's Transport layer to the receiver's Transport layer), even though the data physically travels all the way down and back up. (Diagram: GeeksforGeeks, "OSI Model Layers".)*
 A router only climbs up to Layer 3 to read the IP address; the end hosts use all seven layers.
 
 ### Advantages and disadvantages of the OSI model
@@ -473,12 +456,9 @@ Foundation of the Internet, platform independent, dependable (TCP), scalable fro
 ### Disadvantages
 Hard to learn all the protocols, **loose layer boundaries**, TCP overhead, weak built-in security (TLS/SSL had to be added), not originally built for real-time audio/video, does not separate service/interface/protocol clearly.
 
-```mermaid
-flowchart TD
-  A["Application: HTTP, DNS, SMTP"] --> T["Transport: TCP, UDP"]
-  T --> I["Internet: IP, ICMP, ARP"]
-  I --> N["Network Access: Ethernet, Wi-Fi"]
-```
+![The four TCP/IP layers: Application, Transport, Internet and Network Access, with their protocols listed beside each](../images/tcpip-four-layers.webp)
+
+*The **TCP/IP model** is what the internet actually runs on, and it has **four layers** against OSI's seven. **Application** merges OSI's top three (Application, Presentation, Session) and holds **HTTP, HTTPS, FTP, SMTP, DNS, DHCP, Telnet, SSH**. **Transport** is end-to-end delivery — **TCP** (connection-oriented, reliable, ordered, with acknowledgements and retransmission) and **UDP** (connectionless, unreliable, but fast and low-overhead, used for DNS, DHCP, VoIP and streaming). **Internet** handles addressing and routing — **IP, ICMP, ARP, IGMP**. **Network Access (Link)** merges OSI's Data Link and Physical — **Ethernet, Wi-Fi, PPP**. Port numbers worth memorising: **FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, HTTPS 443**. (Diagram: GeeksforGeeks, "TCP/IP Model".)*
 Data starts at the Application layer and each lower layer adds its own header before the bits reach the wire.
 
 ### Common exam traps & quick MCQ facts
@@ -600,25 +580,21 @@ Data → **Segment** (Transport; "datagram" for UDP) → **Packet** (Network/Int
 | Internet | Addressing, routing, fragmentation | IP, ICMP, ARP, IGMP |
 | Network Access | Frames, MAC, physical signalling | Ethernet, Wi-Fi, PPP |
 
-```mermaid
-flowchart LR
-  subgraph OSI
-    O7["Application / Presentation / Session"]
-    O4["Transport"]
-    O3["Network"]
-    O2["Data Link / Physical"]
-  end
-  subgraph TCPIP
-    T4["Application"]
-    T3["Transport"]
-    T2["Internet"]
-    T1["Network Access"]
-  end
-  O7 --- T4
-  O4 --- T3
-  O3 --- T2
-  O2 --- T1
-```
+![OSI and TCP/IP models side by side, showing OSI's seven layers mapped onto TCP/IP's four, with Application, Presentation and Session all mapping to TCP/IP's Application layer and Data Link and Physical mapping to Network Access](../images/osi-vs-tcpip.webp)
+
+*The mapping, layer by layer. **OSI's Application, Presentation and Session all collapse into TCP/IP's single Application layer**, and **Data Link plus Physical collapse into Network Access**; Transport and Network map one-to-one onto Transport and Internet.
+
+| | **OSI** | **TCP/IP** |
+|---|---|---|
+| Layers | **7** | **4** |
+| Developed by | **ISO** | **DARPA** |
+| Role | a **theoretical reference model** | a **practical, implemented** protocol suite |
+| Protocol dependence | **protocol-independent** — a generic framework | **built around its own protocols** |
+| Layer coupling | strictly separated | some layers overlap |
+| Transport | connection-oriented only | **both** TCP and UDP |
+| Use today | **teaching, troubleshooting and vocabulary** | **what the internet actually runs on** |
+
+**The one-line answer examiners want: OSI is the reference model used to describe and teach networking; TCP/IP is the model actually implemented.** That is also why engineers still say "a layer-3 problem" (OSI vocabulary) while the traffic itself runs on TCP/IP. (Diagram: GeeksforGeeks, "Difference between OSI and TCP/IP Model".)*
 Seven OSI layers fold into four TCP/IP layers. The top three OSI layers become one, and the bottom two become one.
 
 ### Common exam traps & quick MCQ facts
@@ -724,17 +700,9 @@ A **DNS client** is called a **resolver**. A DNS server stores records like A, A
 7. The resolver sends the IP back to the browser (and caches it).
 8. The browser connects to the web server and the page loads.
 
-```mermaid
-flowchart LR
-  B["Browser"] -->|"1. IP of www.example.com?"| R["Resolver (ISP)"]
-  R -->|"2. ask"| RT["Root server"]
-  RT -->|"3. go to .com TLD"| R
-  R -->|"4. ask"| T["TLD server (.com)"]
-  T -->|"5. go to authoritative"| R
-  R -->|"6. ask"| A["Authoritative server"]
-  A -->|"7. 93.184.x.x"| R
-  R -->|"8. 93.184.x.x"| B
-```
+![DNS resolution steps: the browser asks the resolver, which queries the root server, then the TLD server, then the authoritative name server, and finally returns the IP address to the browser](../images/dns-resolution.webp)
+
+***DNS translates a name into an IP address**, because the network can only route to numbers. If the resolver has nothing cached it walks the hierarchy: **root server** (which knows who runs `.com`) → **TLD server** (which knows who is authoritative for `example.com`) → **authoritative server** (which holds the actual record) → the IP comes back. Only then does the browser open a TCP connection. Two distinctions get asked. **Recursive vs iterative:** the client makes a **recursive** query — "go and find me the final answer" — while the resolver makes **iterative** queries to each server, each returning a referral to the next. And **caching** is why this is fast in practice: the browser, the OS and the resolver all keep answers until the **TTL** expires. **DNS runs on port 53**, uses **UDP** for ordinary lookups and **TCP** for zone transfers and large responses. Record types: **A** (IPv4), **AAAA** (IPv6), **CNAME** (alias), **MX** (mail), **NS** (name server), **PTR** (reverse lookup). This lookup is exactly what **DNS spoofing/pharming** attacks. (Diagram: GeeksforGeeks, "Domain Name System (DNS)".)*
 The resolver walks down the tree, asking one level at a time, and returns the final IP to the browser.
 
 **Worked example: hierarchical resolution of `xyz.uv.gov.bd`**
@@ -964,16 +932,15 @@ DHCP removes all of these: central management, no duplicates, address reuse thro
 3. **Request:** the client picks one offer and **broadcasts** a request naming that server. This tells the chosen server to allocate it and tells **other servers to withdraw** their offers.
 4. **Acknowledge (ACK):** the chosen server confirms and gives the full configuration. Only now does the client use the address (it may first send an ARP probe to be sure nobody else has it).
 
-```mermaid
-sequenceDiagram
-  participant C as Client (no IP)
-  participant S as DHCP Server
-  C->>S: DHCPDISCOVER (broadcast, 0.0.0.0 to 255.255.255.255)
-  S->>C: DHCPOFFER (IP + mask + gateway + DNS + lease)
-  C->>S: DHCPREQUEST (broadcast: I choose this server)
-  S->>C: DHCPACK (IP is yours for the lease time)
-  Note over C: Uses IP, renews at T1 = 50 percent of lease
-```
+![Step 1 DISCOVER: a client with no IP broadcasts a DHCP discover message to find any DHCP server](../images/dhcp-1-discover.webp)
+
+![Step 2 OFFER: the DHCP server replies offering an IP address, subnet mask, gateway, DNS and a lease time](../images/dhcp-2-offer.webp)
+
+![Step 3 REQUEST: the client broadcasts its acceptance of that particular offer](../images/dhcp-3-request.webp)
+
+![Step 4 ACK: the server acknowledges and the address is now leased to the client](../images/dhcp-4-ack.webp)
+
+*The four steps of **DORA — Discover, Offer, Request, Acknowledge** — which is the most asked item in DHCP. **Discover:** the client has no address at all, so it **broadcasts** from **0.0.0.0 to 255.255.255.255**. **Offer:** a server proposes an address plus the **subnet mask, default gateway, DNS servers and lease time**. **Request:** the client **broadcasts again** — not unicasts — because if several servers made offers, the broadcast tells the others their offers are declined. **Acknowledge:** the server confirms and the lease begins. The client then **renews at T1 = 50% of the lease** (unicast to the same server) and, failing that, at **T2 = 87.5%** by broadcast. DHCP uses **UDP ports 67 (server) and 68 (client)**. If no server answers at all, the host falls back to **APIPA — a self-assigned 169.254.x.x address** — which gives LAN-only connectivity and is the classic sign of a dead DHCP server. (Diagrams: GeeksforGeeks, "Dynamic Host Configuration Protocol (DHCP)".)*
 The four messages spell **DORA**. After the ACK the device uses the IP until the lease ends, then renews it.
 
 **Timing diagram (ASCII) for written answers**
@@ -1205,12 +1172,17 @@ NAT table entry created at step 2: `192.168.1.10:51000 ↔ 203.0.113.5:62001 ↔
  +------------------+
 ```
 
-```mermaid
-flowchart LR
-  P1["PC 192.168.1.10"] --> R["NAT router"]
-  P2["PC 192.168.1.11"] --> R
-  R -->|"Public IP 203.0.113.5"| I["Internet"]
-```
+![NAT in operation: private hosts on a 192.168.x.x network send traffic through a NAT router which rewrites the source address to a single public IP before forwarding to the internet](../images/nat-working.webp)
+
+***NAT rewrites the private source address in each outgoing packet to the router's public address**, and reverses the translation on the way back. It exists because **IPv4 addresses ran out**: an entire office can share **one** public IP. The **private ranges** reserved for this (RFC 1918) are worth memorising — **10.0.0.0/8**, **172.16.0.0/12** and **192.168.0.0/16** — and these are **never routable on the public internet**.
+
+| Type | How it maps |
+|---|---|
+| **Static NAT** | **one private ↔ one public**, fixed — for a server that must be reachable from outside |
+| **Dynamic NAT** | private addresses take public ones **from a pool**, as available |
+| **PAT / NAT overload** | **many private → one public**, distinguished by **port number** — what almost every home router does |
+
+**PAT is the one that actually solves the shortage**, since it multiplexes thousands of sessions onto a single address by tracking **IP + port** pairs in a translation table. The security side-effect is that NAT **hides the internal topology** and blocks unsolicited inbound connections — though it is **not a firewall**. Its cost is breaking end-to-end connectivity, which is why **VoIP, gaming and peer-to-peer need port forwarding, STUN or UPnP**. (Diagram: GeeksforGeeks, "Network Address Translation (NAT)".)*
 Two PCs with private IPs go out through one router and share the router's single public IP. Port numbers keep their traffic separate.
 
 ### Types of NAT
@@ -1473,14 +1445,17 @@ ICMP is a Layer-3 helper protocol for **error reporting and network diagnostics*
 | IGMP | Multicast groups | 3 | IP (protocol 2) |
 | DHCP | Full IP configuration | 7 | UDP 67/68 |
 
-```mermaid
-sequenceDiagram
-  participant A as Host A
-  participant All as All hosts on the LAN
-  participant B as Host B
-  A->>All: ARP request (broadcast): who has IP of B?
-  B->>A: ARP reply (unicast): my MAC is xx
-```
+![ARP operation: a host broadcasts an ARP request asking which machine owns a given IP address, and the owner replies with its MAC address](../images/arp-overview.webp)
+
+***ARP finds the MAC address that belongs to a known IP address** — necessary because the **Data Link layer can only deliver to a MAC**, while applications work with IPs. The exchange is two messages and the asymmetry is the point: the **request is broadcast** to every host on the LAN ("who has 192.168.1.5?"), but the **reply is unicast** back to the asker alone. The result is cached in the **ARP table** for a few minutes, so the broadcast is not repeated for every packet.
+
+| Protocol | Direction | Purpose |
+|---|---|---|
+| **ARP** | **IP → MAC** | the normal case |
+| **RARP** | **MAC → IP** | obsolete, replaced by **DHCP** |
+| **ICMP** | — | error and diagnostic messages — **ping** and **traceroute** |
+
+**ARP is examined alongside its weakness: it has no authentication**, so any host may answer a request with its own MAC. That is **ARP spoofing/poisoning**, which puts an attacker in the middle of the conversation — countered by **dynamic ARP inspection** and static entries. Note too that **ARP is confined to a single LAN**: for a destination on another network, the host ARPs for its **default gateway**, not for the final destination. (Diagram: GeeksforGeeks, "ARP Protocol".)*
 Only the owner of the asked IP answers. Host A saves that MAC and then sends frames directly.
 
 ### Common exam traps & quick MCQ facts
@@ -1552,12 +1527,34 @@ Network devices are physical appliances that let computers on a network communic
 
 \*A modem is usually placed at Layer 1 because it changes the signal form (some books put it at Layer 1–2).
 
-```mermaid
-flowchart TB
-  L7["Layer 4-7: Gateway, Firewall, Proxy"] --> L3["Layer 3: Router, Brouter, L3 switch"]
-  L3 --> L2["Layer 2: Switch, Bridge, Access Point, NIC"]
-  L2 --> L1["Layer 1: Repeater, Hub, Modem"]
-```
+| OSI layer | Devices | What they understand |
+|---|---|---|
+| **4-7** Transport-Application | **Gateway, Firewall, Proxy**, load balancer | **ports and content** — a gateway even **translates between protocols** |
+| **3** Network | **Router**, **Brouter**, **Layer-3 switch** | **IP addresses** — routes between networks |
+| **2** Data Link | **Switch**, **Bridge**, **Access Point**, **NIC** | **MAC addresses** — forwards frames within one network |
+| **1** Physical | **Repeater**, **Hub**, **Modem**, cables | **only bits** — no addresses at all |
+
+**The rule running down the table: the higher the layer, the more the device understands,
+and the more intelligent its forwarding decision.** A hub cannot tell one frame from
+another and copies everything everywhere; a switch reads the **MAC**; a router reads the
+**IP**; a firewall reads **ports and sometimes the payload itself**.
+
+**Collision and broadcast domains** are the examined consequence:
+
+| Device | Collision domains | Broadcast domains |
+|---|---|---|
+| **Hub** | **1** (all ports share one) | 1 |
+| **Switch** | **1 per port** | **1** (unless VLANs divide it) |
+| **Router** | 1 per port | **1 per port** — it **does not forward broadcasts** |
+
+**So a switch breaks up collision domains while a router breaks up broadcast domains** — the
+single most asked line in this topic, and the reason a broadcast storm floods a whole
+switched LAN but stops at the router.
+
+Two more worth defining: a **modem** modulates digital data onto an analog carrier and back
+(**mo**dulator-**dem**odulator), and a **gateway** is the only device that **translates
+between different protocols**, which is why it must operate right up at the application
+layer.
 Higher-layer devices are smarter: they look deeper into the data before deciding what to do.
 
 ### Layer 1 – Physical layer devices
@@ -1720,14 +1717,19 @@ Example network: Router with 2 interfaces → each goes to a 4-port switch → o
 ### Benefits of network devices (GfG)
 1. Enable communication by sending and receiving data. 2. Give efficient and secure connections. 3. Improve performance by managing traffic. 4. Extend coverage and fix attenuation.
 
-```mermaid
-flowchart LR
-  PC1["PC 1"] --> SW["Switch (Layer 2)"]
-  PC2["PC 2"] --> SW
-  SW --> R["Router (Layer 3)"]
-  R --> M["Modem"]
-  M --> I["Internet / ISP"]
-```
+![A network built from devices: computers connect to hubs, hubs to switches, two switches to a router at the top, and a bridge joins one more segment of computers](../images/network-devices-interconnect.jpg)
+
+*A real network showing where each device sits, and the hierarchy is the exam answer.
+
+| Device | OSI layer | Forwards using | Collision domains | Broadcast domains |
+|---|---|---|---|---|
+| **Hub / Repeater** | **1 Physical** | nothing — **copies bits to every port** | **one, shared** | one |
+| **Bridge** | **2 Data Link** | **MAC address** | one per port | one |
+| **Switch** | **2 Data Link** | **MAC address** | **one per port** | **one** (unless VLANs) |
+| **Router** | **3 Network** | **IP address** | one per port | **one per port** — it **blocks broadcasts** |
+| **Gateway** | **4-7** | protocol translation | — | — |
+
+**The two key facts: a switch divides collision domains but not broadcast domains, while a router divides both.** That is precisely why a broadcast storm spreads across an entire switched LAN but stops dead at the router. The other contrast is hub versus switch — a **hub repeats every frame to every port** (so all ports share one collision domain and bandwidth), whereas a **switch learns MAC addresses and forwards only to the correct port**, giving each port its own full bandwidth. (Diagram: GeeksforGeeks, "Network Devices".)*
 PCs in one LAN talk through the switch by MAC address. Traffic to another network goes to the router, then through the modem to the ISP.
 
 ### Common exam traps & quick MCQ facts
@@ -1921,14 +1923,17 @@ Based on **binary (modulo-2) division**, not addition. Very strong: detects sing
 | Checksum | Sum of data | Most simple errors | Errors that cancel out |
 | CRC | Remainder of division | Burst and multi-bit errors | Very rare patterns |
 
-```mermaid
-flowchart LR
-  D["Data"] --> G["Sender adds check bits (CRC)"]
-  G --> CH["Noisy channel"]
-  CH --> V["Receiver divides again"]
-  V -->|"Remainder 0"| OK["Accept"]
-  V -->|"Remainder not 0"| ER["Reject / resend"]
-```
+![CRC error detection: the sender divides the data by a generator polynomial and appends the remainder as check bits, and the receiver divides the received frame by the same polynomial, accepting it only if the remainder is zero](../images/crc-working.webp)
+
+***CRC (Cyclic Redundancy Check)** works by **binary division**. The sender appends **n zeros** (for a generator of n+1 bits), divides by the **generator polynomial** using **XOR**, and replaces those zeros with the **remainder — the CRC bits**. The receiver divides the whole received frame by the **same generator**: **remainder zero means accept, anything else means the frame was corrupted** and is discarded for retransmission.
+
+| Method | Detects | Overhead |
+|---|---|---|
+| **Parity bit** | **odd numbers of bit errors only** — misses any even number | 1 bit |
+| **Checksum** | most errors; used by **IP, TCP, UDP** headers | 16 bits |
+| **CRC** | **all single-bit and burst errors up to the generator's length** — far the strongest | n bits |
+
+**The crucial distinction: these are error *detection*, not error *correction*** — they tell you a frame is damaged, and the fix is **retransmission (ARQ)**. **Hamming code** is the one that actually **corrects**, locating a single-bit error from its parity bits. CRC is what **Ethernet's Frame Check Sequence** uses, which is why it is the Data Link layer's standard. (Diagram: GeeksforGeeks, "Cyclic Redundancy Check (CRC)".)*
 The receiver repeats the same division. A zero remainder means the data most likely arrived intact.
 
 ### Related calculations seen in this topic's questions
@@ -2039,15 +2044,17 @@ Flow control **controls the speed of sending so the receiver is not overwhelmed*
 - Efficiency: one frame per round-trip time (RTT). `Efficiency = 1 / (1 + 2a)`, where `a = propagation time / transmission time`.
 - Pros: simple, reliable, fine for LANs. Cons: poor use of the link, bad for satellite/high-delay links.
 
-```mermaid
-sequenceDiagram
-  participant S as Sender
-  participant R as Receiver
-  S->>R: Frame 0
-  R->>S: ACK 1
-  S->>R: Frame 1
-  R->>S: ACK 0
-```
+![Stop-and-wait ARQ: the sender transmits frame 0 and waits, the receiver acknowledges, then the sender transmits frame 1 and waits for its acknowledgement](../images/stop-and-wait-arq.png)
+
+***Stop-and-Wait**: send one frame, then **wait for its acknowledgement before sending the next**. Simple and needing only a **1-bit sequence number** (alternating 0 and 1, which is enough to detect a duplicate caused by a lost ACK), but **badly inefficient on a long or fast link**, because the sender idles for a whole round-trip after every single frame.
+
+| Protocol | Window size | Retransmits on error |
+|---|---|---|
+| **Stop-and-Wait** | **1** | just that frame |
+| **Go-Back-N** | **N** | the errored frame **and every frame after it** |
+| **Selective Repeat** | N | **only the damaged frame** |
+
+**The sliding-window protocols exist precisely to fill that idle time** by allowing several frames in flight at once. **Go-Back-N** needs no receiver buffer but wastes bandwidth re-sending good frames; **Selective Repeat** is efficient but the receiver must **buffer and reorder**. Window sizes: Go-Back-N allows **2ᵐ − 1** and Selective Repeat **2ᵐ⁻¹** for an m-bit sequence number. **Efficiency = N / (1 + 2a)** where **a = propagation time / transmission time** — so the longer the link, the larger the window must be. Keep **flow control** (stopping a fast sender from drowning a slow receiver) apart from **congestion control** (stopping senders from overloading the **network**). (Diagram: GeeksforGeeks, "Stop and Wait ARQ".)*
 In Stop-and-Wait every frame waits for its acknowledgement before the next one is sent.
 
 **Sliding Window**
@@ -2118,12 +2125,20 @@ The receiver attaches its ACK to a **data frame it is sending back** (in a full-
 **Other methods:** load shedding (drop packets on purpose), traffic shaping, **RED** (random early detection). **TCP** does congestion control with **slow start** (cwnd doubles each RTT), **congestion avoidance** (cwnd +1 per RTT after ssthresh), **fast retransmit** (3 duplicate ACKs) and fast recovery.
 - Congestion control is mainly a **Network/Transport layer** job (TCP at Transport; router queue management at Network).
 
-```mermaid
-flowchart LR
-  A["Bursty input"] --> B["Bucket (queue)"]
-  B --> C["Fixed-rate output"]
-  B --> D["Overflow dropped"]
-```
+![The leaky bucket algorithm: bursty incoming traffic fills a bucket, water leaks out at a constant rate, and anything arriving once the bucket is full overflows and is discarded](../images/leaky-bucket.webp)
+
+*The **leaky bucket** algorithm shapes traffic. Packets arrive in **bursts** and go into a queue (the bucket); they leave at a **fixed, constant rate**, whatever the input looked like; and if the bucket is **full, the excess is simply discarded**. The effect is to convert a bursty stream into a **smooth, predictable one** — which is what a network needs to avoid congestion.
+
+| | **Leaky bucket** | **Token bucket** |
+|---|---|---|
+| Output rate | **strictly constant** | **can burst** up to the tokens saved |
+| Saves unused capacity? | **no** — idle time is lost | **yes** — tokens accumulate |
+| Discards | excess **packets** | excess **tokens** |
+| Flexibility | rigid | **more flexible**, so more widely used |
+
+**That second row is the examined difference:** a host that has been quiet can, with a token bucket, send a **burst** afterwards because it has banked tokens; with a leaky bucket it can never exceed the drain rate no matter how long it waited.
+
+The related terms: **congestion control** manages load across the whole **network** (TCP's slow start, congestion avoidance, AIMD), while **flow control** is strictly **end-to-end** between one sender and one receiver. (Diagram: GeeksforGeeks, "Leaky Bucket Algorithm".)*
 
 ### Flow control vs congestion control
 
@@ -2413,13 +2428,21 @@ Directed broadcast reaches all hosts of one **specific** network (routers may fo
 - IPv4 header is 20–60 bytes; it has fields like version, header length, TTL, protocol, header checksum, source IP, destination IP (not from GfG).
 IPv4: 32 bits, decimal, about 4.3 billion addresses, IPsec optional. IPv6: 128 bits, hexadecimal, about 340 undecillion addresses, IPsec built in. (See the IPv6 topic.)
 
-```mermaid
-flowchart TD
-  IP["IPv4 address (32 bits)"] --> N["Network ID"]
-  IP --> H["Host ID"]
-  N --> C["Class A, B, C decides how many bits"]
-  H --> S["All 0s = network address, all 1s = broadcast"]
-```
+![An IPv4 address split into a network ID portion and a host ID portion, with the class determining how many bits each part occupies](../images/ipv4-network-id-host-id.webp)
+
+*Every IPv4 address is **32 bits** split into a **Network ID** and a **Host ID**, and the **class** decides where the split falls.
+
+| Class | First octet | Default mask | Network/Host bits | Hosts per network |
+|---|---|---|---|---|
+| **A** | **1-126** | **/8** (255.0.0.0) | 8 / 24 | **16,777,214** |
+| **B** | **128-191** | **/16** (255.255.0.0) | 16 / 16 | **65,534** |
+| **C** | **192-223** | **/24** (255.255.255.0) | 24 / 8 | **254** |
+| **D** | **224-239** | — | **multicast** | — |
+| **E** | **240-255** | — | **experimental** | — |
+
+**The two addresses you can never assign to a host** are the rule to state: **all host bits 0 = the network address**, and **all host bits 1 = the broadcast address**. That is why usable hosts are **2ⁿ − 2**.
+
+Other reserved values that get asked: **127.0.0.1** is **loopback** (which is why 127 is missing from class A's range), **169.254.x.x** is **APIPA**, and **10/172.16-31/192.168** are the **private** ranges. (Diagram: GeeksforGeeks, "IPv4 Addressing".)*
 The class (or the CIDR mask) decides where the line between network and host falls.
 
 ### Common exam traps & quick MCQ facts
@@ -2621,15 +2644,11 @@ An IPv6 host can get an address three ways: **manual**, **SLAAC (stateless)**, o
 
 Purpose of each step: link-local gives the host a way to talk on the link at all; DAD prevents two devices using one address; RS/RA find the router and the network prefix; the final address lets the host reach the Internet.
 
-```mermaid
-sequenceDiagram
-  participant H as Host
-  participant R as Router
-  H->>H: Make link-local fe80::IID and run DAD (NS)
-  H->>R: Router Solicitation to ff02::2
-  R->>H: Router Advertisement (prefix, gateway, M/O flags)
-  H->>H: Global address = prefix + IID, DAD again
-```
+![IPv6 stateless address autoconfiguration: the host forms a link-local address, performs duplicate address detection, sends a router solicitation, receives a router advertisement with the prefix, and forms its global address](../images/ipv6-slaac.png)
+
+***SLAAC — Stateless Address Autoconfiguration** — is how an IPv6 host configures itself **without any DHCP server**, which is one of IPv6's headline features. The host first builds a **link-local address (fe80::/10)** from its interface identifier and runs **DAD (Duplicate Address Detection)** using a Neighbour Solicitation to be sure nobody else has it. It then **multicasts a Router Solicitation to ff02::2** (the all-routers group); the router replies with a **Router Advertisement carrying the network prefix and gateway**, and the host forms its **global address = prefix + interface ID**, running DAD once more.
+
+**IPv6 essentials:** **128 bits** (against IPv4's 32), written as **eight groups of four hex digits**, with **`::` collapsing one run of consecutive zero groups — usable only once per address**. There is **no broadcast** in IPv6 (multicast replaces it), **no NAT needed**, **IPsec support is built in**, the header is **simpler and fixed at 40 bytes**, and **fragmentation is done by the source host, not by routers**. Transition mechanisms are **dual stack**, **tunnelling** and **translation (NAT64)**. (Diagram: GeeksforGeeks, "IPv6 Stateless Address Autoconfiguration".)*
 SLAAC needs no DHCP server: the router gives the prefix, the host builds the rest.
 
 #### EUI-64 worked example (GfG)
@@ -2932,13 +2951,20 @@ Worked examples from GfG for host counting:
 **VLSM advantages:** efficient use of IPs, flexible design, easy growth, less broadcast, very important for public IPs.
 **VLSM disadvantages:** needs careful planning and skill, more configuration and documentation, risk of IP conflicts if done wrongly, old hardware or protocols may not support it, needs trained staff. VLSM needs a **classless routing protocol** that carries the mask (RIPv2, OSPF, EIGRP), not RIPv1.
 
-```mermaid
-flowchart LR
-  A["192.168.1.0/24 (256 addresses)"] --> B["Sales /25 (126 hosts)"]
-  A --> C["Development /26 (62 hosts)"]
-  A --> D["Accounts /27 (30 hosts)"]
-  A --> E["Management /29 (6 hosts)"]
-```
+![Subnetting 192.168.1.0/24 into smaller subnets of different sizes, each with its own network address, usable host range and broadcast address](../images/subnetting-192-168-1-0.webp)
+
+***VLSM (Variable Length Subnet Masking)** gives each department a subnet **sized to its actual need**, instead of wasting a fixed block on everyone. The method is always the same: **sort the requirements largest first**, then allocate.
+
+| Department | Hosts needed | Prefix | Block size | Usable hosts |
+|---|---|---|---|---|
+| **Sales** | ~126 | **/25** | 128 | **126** |
+| **Development** | ~62 | **/26** | 64 | **62** |
+| **Accounts** | ~30 | **/27** | 32 | **30** |
+| **Management** | ~6 | **/29** | 8 | **6** |
+
+**The formulas to have ready:** **hosts = 2^(32−prefix) − 2** (subtracting the network and broadcast addresses), **subnets = 2^(borrowed bits)**, and **block size = 256 − the interesting octet of the mask**.
+
+**Why largest first matters:** allocating a small subnet into the middle of the space fragments it and can leave no contiguous block large enough for a bigger department later. **CIDR** is the same idea applied above the old class boundaries — `/x` notation replacing classful masks entirely, which is also what allows **route summarisation**. (Diagram: GeeksforGeeks, "Subnetting and VLSM".)*
 The big block is cut into pieces of different sizes. The biggest need is served first and each next block starts where the last one ended.
 
 ### CIDR (Classless Inter-Domain Routing)
@@ -3303,11 +3329,34 @@ Rule: lower-case **b** = bit, upper-case **B** = byte (× 8).
 3. Required received power = −47 + (−8.3) = **−55.3 dBm**.
 4. Transmit power = received + path loss = −55.3 + 60 = **+4.7 dBm ≈ 3 mW** (not from GfG — standard dB method).
 
-```mermaid
-flowchart LR
-  S["Sender"] -->|"Transmission time = size / bandwidth"| L["Link"]
-  L -->|"Propagation time = distance / speed"| R["Receiver"]
-```
+| Delay | Formula | Depends on |
+|---|---|---|
+| **Transmission delay** | **packet size ÷ bandwidth** | **how big** the packet is and **how fast** the link is |
+| **Propagation delay** | **distance ÷ propagation speed** | **how far** it must travel — *not* on packet size |
+| **Queuing delay** | time waiting in router buffers | **congestion** |
+| **Processing delay** | time the router spends examining the header | router speed |
+
+> **Total delay = transmission + propagation + queuing + processing**
+
+**The distinction that gets tested: transmission delay depends on the packet's size, while
+propagation delay depends only on the distance.** Sending a 1 KB packet and a 1 MB packet
+across the same link gives very different transmission times but **identical propagation
+time**. Propagation speed is roughly **2 × 10⁸ m/s** in copper or fibre (about two-thirds of
+the speed of light).
+
+**Bandwidth vs throughput vs latency** is the other confusion worth settling:
+**bandwidth** is the link's **maximum theoretical** rate, **throughput** is what you
+**actually achieve** (always lower, after overhead, congestion and errors), and **latency**
+is the **delay** for data to get there. A satellite link can have huge bandwidth and still
+feel slow, because its propagation delay is enormous.
+
+**The two capacity formulas:**
+> **Nyquist (noiseless): C = 2 × B × log₂(L)** bits/s, for L signal levels
+> **Shannon (noisy): C = B × log₂(1 + S/N)** bits/s
+
+**SNR in decibels = 10 × log₁₀(S/N)**. The lesson of Shannon's formula is that **noise
+sets a hard ceiling on capacity** — beyond it, adding more signal levels only produces
+errors, which is why Nyquist alone is optimistic for any real channel.
 Transmission time is how long it takes to push all bits onto the link. Propagation time is how long one bit takes to cross it.
 
 ### Common exam traps & quick MCQ facts
@@ -3420,16 +3469,20 @@ Uses (GfG):
 
 So the MCQ *"A device that allows one of several analog or digital input signals to be selected and transmits the selected input into a single medium"* → **Multiplexer (MUX)**. And *"What technique allows simultaneous transmission of multiple signals across a single data link?"* → **Multiplexing**.
 
-```mermaid
-flowchart LR
-  A["Input 1"] --> M["MUX"]
-  B["Input 2"] --> M
-  C["Input 3"] --> M
-  M -->|"One shared link"| D["DEMUX"]
-  D --> X["Output 1"]
-  D --> Y["Output 2"]
-  D --> Z["Output 3"]
-```
+![Multiplexing: three separate inputs enter a multiplexer, share one common transmission link, and are separated again by a demultiplexer into three outputs](../images/multiplexing-mux-demux.png)
+
+***Multiplexing lets several signals share one physical link**, and a **demultiplexer** separates them again at the far end — which is what makes long-distance links economic, since laying the cable is the expensive part.
+
+| Technique | Shares the link by | Used for |
+|---|---|---|
+| **FDM** Frequency Division | giving each signal its **own frequency band**, separated by **guard bands** | radio, TV, analog cable |
+| **TDM** Time Division | giving each signal its **own time slot** | **digital telephony**, E1/T1 |
+| **WDM** Wavelength Division | giving each signal its **own wavelength (colour) of light** | **fibre optics** — essentially FDM for light |
+| **CDM / CDMA** Code Division | giving each signal a **unique code**, all sharing the whole band and time | mobile networks |
+
+**TDM splits into two kinds**, and the distinction is regularly asked: **synchronous TDM** gives every source a fixed slot **whether or not it has data**, so empty slots waste bandwidth; **asynchronous (statistical) TDM** allocates slots **only to sources that actually have data**, which is far more efficient but needs addressing in each slot.
+
+Bandwidth arithmetic: in FDM the link bandwidth must be **at least the sum of the signal bandwidths plus the guard bands**; in TDM the link's **data rate must be at least the sum of the input rates**. **E1 = 32 channels × 64 kbps = 2.048 Mbps**, **T1 = 24 channels = 1.544 Mbps**. (Diagram: GeeksforGeeks, "Multiplexing in Computer Networks".)*
 Three inputs share one link and are separated again at the far end.
 
 ### Main types at a glance
@@ -3782,13 +3835,15 @@ Sends only **1 bit per sample**: `1` if the signal went up compared to the stair
 
 **Codec (coder-decoder):** the device that digitises (A/D) and converts back (D/A).
 
-```mermaid
-flowchart LR
-  A["Analog signal"] --> S["Sampling"]
-  S --> Q["Quantization"]
-  Q --> E["Encoding"]
-  E --> D["Digital bits"]
-```
+![Pulse code modulation: a continuous analog waveform is sampled at intervals, each sample is quantized to the nearest discrete level, and each level is encoded as a binary code word](../images/pcm-quantization.png)
+
+***PCM — Pulse Code Modulation — turns an analog signal into digital bits in three steps.** **Sampling:** measure the amplitude at regular intervals. **Quantization:** round each sample to the nearest of a fixed set of levels — this is where **quantization error** (at most **half a step**) enters, and it is **unavoidable**; the only cure is more bits. **Encoding:** write each level as a binary code word.
+
+**The two formulas that carry the numericals:**
+> **Nyquist: f_s ≥ 2 × f_max** — sample at **at least twice the highest frequency**, or high frequencies masquerade as low ones (**aliasing**), which is why an **anti-aliasing low-pass filter** precedes every sampler.
+> **Bit rate = sampling rate × bits per sample**
+
+**The worked example to remember is telephony:** voice is limited to **4 kHz**, so sampling at **8000 samples/s** with **8 bits** per sample gives **64 kbps** — the standard **DS0** channel from which E1 and T1 are built. For audio CDs the figures are **44.1 kHz × 16 bits × 2 channels ≈ 1.41 Mbps**. With **n bits there are 2ⁿ levels**, and **SNR improves by about 6 dB per extra bit**. (Diagram: GeeksforGeeks, "Pulse Code Modulation".)*
 The smooth wave is measured, rounded to levels, and written as binary numbers.
 
 ### Worked examples
