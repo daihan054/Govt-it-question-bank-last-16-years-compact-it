@@ -241,14 +241,7 @@ Run times A=10, B=6, C=2, D=4, E=8 minutes; priorities 3, 5, 2, 1, 4 (5 = highes
 | Priority | Can be either | Urgent tasks first | Starvation (fixed by aging) |
 | Round Robin | Always | Interactive/time-sharing systems | Quantum size is a trade-off |
 
-```mermaid
-flowchart LR
-    R["Ready Queue"] --> S{"Scheduler"}
-    S -->|"FCFS"| P1["Run in arrival order"]
-    S -->|"SJF"| P2["Run shortest burst first"]
-    S -->|"RR"| P3["Run one time slice each, rotate"]
-    S -->|"Priority"| P4["Run highest priority first"]
-```
+![CPU scheduling algorithms split into preemptive — priority scheduling, shortest remaining job first, longest remaining job first and round robin — and non-preemptive — first come first serve, shortest job first, longest job first and highest response ratio next](../images/cpu-scheduling-gfg.png)
 Every scheduling algorithm is really just a different rule for picking the *next* process out of the same ready queue.
 
 ### Side MCQs listed under this topic

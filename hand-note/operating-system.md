@@ -625,14 +625,20 @@ Run times A=10, B=6, C=2, D=4, E=8 minutes; priorities 3, 5, 2, 1, 4 (5 = highes
 | Priority | Can be either | Urgent tasks first | Starvation (fixed by aging) |
 | Round Robin | Always | Interactive/time-sharing systems | Quantum size is a trade-off |
 
-```mermaid
-flowchart LR
-    R["Ready Queue"] --> S{"Scheduler"}
-    S -->|"FCFS"| P1["Run in arrival order"]
-    S -->|"SJF"| P2["Run shortest burst first"]
-    S -->|"RR"| P3["Run one time slice each, rotate"]
-    S -->|"Priority"| P4["Run highest priority first"]
-```
+![CPU scheduling algorithms split into preemptive — priority scheduling, shortest remaining job first, longest remaining job first and round robin — and non-preemptive — first come first serve, shortest job first, longest job first and highest response ratio next](images/cpu-scheduling-gfg.png)
+
+***The first split is preemptive vs non-preemptive**, and it decides everything else. **Non-preemptive:** once a process has the CPU it **keeps it until it finishes or blocks** — simple, but one long job makes everyone wait (the **convoy effect**). **Preemptive:** the OS can **take the CPU away** mid-execution, on a timer or when a higher-priority process arrives — responsive, but every switch costs a **context switch**.
+
+| Algorithm | Type | Note |
+|---|---|---|
+| **FCFS** | non-preemptive | simplest; **convoy effect**; poor average waiting time |
+| **SJF** | non-preemptive | **provably optimal average waiting time**, but the burst length must be *known* |
+| **SRTF** | **preemptive** | the preemptive form of SJF |
+| **Priority** | either | risks **starvation**, cured by **ageing** |
+| **Round Robin** | **preemptive** | each gets a **time quantum** — fair, and the standard for **time-sharing** |
+| **HRRN** | non-preemptive | ratio **(W+B)/B** prevents starvation |
+
+**The quantum is the exam point for Round Robin: too large and it degenerates into FCFS; too small and context-switch overhead dominates.** The metrics to compute are **turnaround = completion − arrival**, **waiting = turnaround − burst**, and **response = first CPU − arrival**. (Diagram: GeeksforGeeks, "CPU Scheduling in Operating Systems".)*
 Every scheduling algorithm is really just a different rule for picking the *next* process out of the same ready queue.
 
 ### Side MCQs listed under this topic
@@ -891,14 +897,34 @@ Multiprocessing     : uses MORE THAN ONE physical CPU/core to genuinely run
 
 **How multiprogramming works on a uniprocessor** (written): keep many jobs in the job pool in RAM. The CPU runs job A. When A asks for I/O, the OS saves A's state and gives the CPU to job B. When A's I/O finishes, A returns to the ready queue. The CPU never waits for I/O, so utilization rises.
 
-```mermaid
-flowchart TD
-    A["Job A runs on CPU"] --> B["Job A needs I/O"]
-    B --> C["OS saves A state"]
-    C --> D["CPU given to Job B"]
-    D --> E["Job A I/O completes"]
-    E --> A
 ```
+   WITHOUT multiprogramming          WITH multiprogramming
+
+   A: [CPU][--- I/O wait ---]        A: [CPU][--- I/O ---]      [CPU]
+   B:                      [CPU]     B:       [CPU][-- I/O --]
+                                     C:             [CPU]
+        CPU IDLE during every             CPU always has
+        I/O wait  =  wasted               something to run
+```
+
+**The whole idea: I/O is thousands of times slower than the CPU, so while one job waits for
+a disk the CPU would otherwise sit idle.** Multiprogramming keeps several jobs in memory
+and switches to another whenever the current one blocks — which is what raises **CPU
+utilisation** and **throughput**.
+
+| Concept | What it means |
+|---|---|
+| **Multiprogramming** | several jobs in memory; the CPU switches when one **blocks** |
+| **Multitasking (time-sharing)** | switches on a **timer** as well, so many users get quick response |
+| **Multiprocessing** | **more than one CPU/core** genuinely running at the same instant |
+| **Multithreading** | one process split into **threads sharing its memory** |
+
+**Multiprogramming vs multiprocessing is the pair examiners separate: multiprogramming is
+about one CPU shared cleverly, multiprocessing is about actually having several CPUs.**
+
+The cost is **context switching** — saving one process's PCB and loading another's — which
+is **pure overhead doing no useful work**, so the OS balances responsiveness against the
+switching cost.
 
 Multitasking vs multiprocessing: multitasking = many tasks on ONE CPU by quick switching (illusion of parallelism); multiprocessing = many tasks on MANY CPUs (real parallelism). Multitasking vs multiprogramming: multitasking = multiprogramming + time-sharing (Round Robin quantum), so it also gives good response time.
 
@@ -2055,17 +2081,15 @@ Similar in shape to the process life cycle, but all within one process's boundar
 | Blocked / Waiting | Waiting for I/O, a lock, or another thread |
 | Terminated (Dead) | Finished run() or killed |
 
-```mermaid
-stateDiagram-v2
-    [*] --> New
-    New --> Runnable : start
-    Runnable --> Running : scheduler picks
-    Running --> Runnable : time slice over
-    Running --> Blocked : waits for I/O or lock
-    Blocked --> Runnable : event done
-    Running --> Terminated : run ends
-    Terminated --> [*]
-```
+![Process state diagram: New is admitted to Ready, which dispatches to Running and returns on timeout; Running releases to Exit or waits on an event to Blocked; Ready and Blocked can each be suspended out to secondary memory and activated back](images/process-states-gfg.webp)
+
+*The life of a process. **New → Ready** (admitted), **Ready → Running** (the **dispatcher** hands over the CPU), **Running → Ready** on a **timeout** — its quantum expired, which is preemption — **Running → Blocked** when it **waits for I/O or a lock**, **Blocked → Ready** when that event completes, and **Running → Exit** when it finishes.
+
+**The distinction always asked is Ready vs Blocked:** a **Ready** process wants only the **CPU** and could run this instant; a **Blocked** process **could not run even if the CPU were free**, because it is waiting for something else. That is exactly why **Blocked never goes straight to Running** — it must pass through Ready.
+
+The two states in the pink region, **Suspended Ready** and **Suspended Blocked**, live in **secondary memory**, swapped out by the **medium-term scheduler** when RAM runs short. That gives the three schedulers: **long-term** (admits jobs, setting the degree of multiprogramming), **medium-term** (swapping) and **short-term** (picks who runs next, and runs most often).
+
+The OS tracks each process in its **PCB (Process Control Block)** — process ID, state, program counter, registers, memory limits, open files — and a **context switch** is precisely saving one PCB and loading another, which is **pure overhead doing no useful work**. (Diagram: GeeksforGeeks, "States of a Process".)*
 
 ### User-level vs kernel-level threads
 
@@ -2114,14 +2138,24 @@ Small race-condition example: balance = 100. Thread A reads 100 and adds 50; thr
 | Control block | PCB | TCB (thread control block) |
 | Id | PID | TID |
 
-```mermaid
-flowchart TD
-    P["One Process"] --> T1["Thread 1"]
-    P --> T2["Thread 2"]
-    P --> T3["Thread 3"]
-    T1 -.->|"shares memory"| T2
-    T2 -.->|"shares memory"| T3
-```
+![A single-threaded process with one set of code, data, files, registers and stack, beside a multithreaded process where code, data and files are shared but each thread has its own registers and stack](images/threads-process-gfg.png)
+
+*The picture settles the whole topic: in a multithreaded process the threads **share the code, data and open files**, but **each keeps its own registers and its own stack**.
+
+| Shared between threads | Private to each thread |
+|---|---|
+| **code, data (heap), open files**, signals | **stack, registers, program counter**, thread ID |
+
+**Why the stack must be private:** each thread runs its own call chain with its own local variables, so a shared stack would be meaningless. **Why sharing the data is both the advantage and the danger:** communication between threads is as cheap as reading a variable — far cheaper than inter-process communication — but two threads writing the same variable at once produces a **race condition**, which is why mutexes, semaphores and `synchronized` exist.
+
+| | **Process** | **Thread** |
+|---|---|---|
+| Memory | **its own address space** | **shares the process space** |
+| Creation cost | **heavy** | **light** |
+| Communication | IPC — pipes, shared memory, message queues | just shared variables |
+| Isolation | one crash cannot touch another | **one bad thread can crash the whole process** |
+
+**User-level threads** are managed by a library and switch fast, but **one blocking call blocks every thread in the process**; **kernel-level threads** are scheduled by the OS, so they can genuinely run **in parallel on different cores**. (Diagram: GeeksforGeeks, "Thread in Operating System".)*
 All three threads live inside the same process and can see the same data directly — which is exactly what makes multithreading both fast and risky at the same time.
 
 ### RAID levels (asked together with thread cancellation)
@@ -2592,16 +2626,11 @@ Alongside Linux, this exam bank also tests practical Windows system administrati
 ```
 (Steps 5-9 file names are standard Windows facts, not from GfG.)
 
-```mermaid
-flowchart TD
-    A["Power on"] --> B["POST by BIOS or UEFI"]
-    B --> C["Select boot device"]
-    C --> D["Read MBR or EFI boot loader"]
-    D --> E["Windows Boot Manager"]
-    E --> F["Kernel loaded into RAM"]
-    F --> G["Drivers and services start"]
-    G --> H["Login screen and desktop"]
-```
+![The boot sequence from power-up down to operation: system startup in BIOS, stage 1 bootloader in the master boot record, stage 2 bootloader such as GRUB, then the kernel, then init in user space](images/boot-process-gfg.webp)
+
+*The same chain on any operating system, each stage loading the next — which is why it is called **bootstrapping**. **Power on:** the CPU jumps to a fixed address in **ROM**, where the **BIOS/UEFI firmware** lives (it is firmware, so it works with no disk present). **POST** tests RAM, keyboard and essential hardware, reporting faults as **beep codes**. The **boot order**, stored in **CMOS** and kept alive by the **CMOS battery**, picks the device. The **stage-1 boot loader** sits in the **MBR** — the first 512 bytes of the disk — or, on UEFI systems, in the **EFI System Partition**; it loads a **stage-2 loader** (**Windows Boot Manager**, or **GRUB** on Linux), which loads the **OS kernel into RAM**. The kernel then starts **drivers and services**, and finally the **login screen**.
+
+**BIOS vs UEFI** is the standard comparison: BIOS is 16-bit, uses **MBR**, and is limited to **2 TB** disks and four primary partitions; **UEFI** is modern, uses **GPT**, boots faster, has a graphical setup and supports **Secure Boot**. A **cold boot** is from power-off; a **warm boot** is a restart that skips most of POST. (Diagram: GeeksforGeeks, "What happens when we turn on a computer?".)*
 
 ### Dual booting
 
@@ -3010,11 +3039,31 @@ Value of the result vs time:
 
 Industrial control, medical devices (pacemaker, ventilator), automotive (ABS, airbag, engine control), aerospace and defence, robotics, telecom switches, digital cameras, smart-home gadgets.
 
-```mermaid
-flowchart LR
-    E["External event"] -->|"must respond within deadline"| R["RTOS kernel"]
-    R -->|"preempts lower priority"| T["Highest-priority task runs"]
-```
+| | **Hard real-time** | **Soft real-time** |
+|---|---|---|
+| Missing a deadline | **catastrophic failure** | **degraded quality**, tolerable |
+| Examples | **airbag deployment**, pacemaker, nuclear plant control, flight control | video streaming, online gaming, VoIP |
+| Guarantee | the deadline is **absolute** | **best effort** |
+
+**The defining property of an RTOS is not speed but predictability.** A general-purpose OS
+optimises **average** performance and throughput; an RTOS guarantees a **worst-case bound**.
+A system that usually responds in 1 ms but occasionally takes 50 ms is **useless** for an
+airbag, even though its average is excellent.
+
+**The properties that deliver that guarantee:** **deterministic timing** (a known worst
+case), **preemptive priority-based scheduling** (the highest-priority ready task runs
+**immediately**, preempting anything lower), **minimal interrupt latency**, and a **small,
+fast kernel**.
+
+**Priority inversion** is the classic RTOS problem to name: a **high**-priority task waits
+on a lock held by a **low**-priority task, which is itself preempted by a **medium**-priority
+task — so the high-priority task is effectively blocked by the medium one. The fix is
+**priority inheritance**, where the low-priority holder temporarily inherits the waiting
+task's priority. (This famously nearly ended the **Mars Pathfinder** mission.)
+
+Scheduling algorithms used: **Rate Monotonic (RMS)** — static priority, shorter period gets
+higher priority — and **Earliest Deadline First (EDF)** — dynamic priority. Examples:
+**VxWorks, QNX, FreeRTOS, RTLinux**.
 An RTOS is built around one guarantee: whatever else is running, the most time-critical task gets the CPU immediately.
 
 ### Common exam traps & quick MCQ facts
@@ -3118,13 +3167,33 @@ Cloud platforms (AWS, Azure, GCP), IoT networks, distributed databases, CDNs, HP
 
 Authentication using username/password or user keys, and **One Time Passwords (OTP)**; also encryption and access control (not from GfG).
 
-```mermaid
-flowchart TD
-    U["User"] --> V["Single system view - illusion"]
-    V --> N1["Node 1"]
-    V --> N2["Node 2"]
-    V --> N3["Node 3"]
-```
+**A distributed OS manages a collection of independent machines but presents them to the
+user as a single system** — the user never needs to know which node holds a file or runs a
+process. That illusion is called **transparency**, and its forms are the examinable list:
+
+| Transparency | Hides |
+|---|---|
+| **Access** | the difference between local and remote resources |
+| **Location** | **where** a resource physically is |
+| **Migration** | that a resource **moved** |
+| **Replication** | that there are **several copies** |
+| **Concurrency** | that **others are using it too** |
+| **Failure** | that a component **has failed** |
+
+| Advantages | Disadvantages |
+|---|---|
+| **resource sharing**, speed-up through parallelism | **complex** to design and debug |
+| **reliability** — one node failing need not stop the system | depends entirely on the **network** |
+| **incremental growth** — add nodes as needed | **security** across many machines is harder |
+
+**The hard problems are the ones examiners ask about:** there is **no global clock**, so
+ordering events across nodes needs **logical clocks (Lamport timestamps)**; **mutual
+exclusion and deadlock detection** must work without shared memory; and **partial failure**
+— one node dying while others continue — has no equivalent in a single machine.
+
+Keep it apart from a **network OS**, where the user **knows** there are separate machines
+and explicitly logs in or copies files between them; the distributed OS hides that entirely.
+Examples: **Amoeba**, **Plan 9**, and in practice today **cluster and cloud** systems.
 The "single system" box is a carefully maintained illusion; underneath it several independent machines do the work.
 
 ### Common exam traps & quick MCQ facts
@@ -3198,12 +3267,33 @@ Core OS layer (lowest)           : 64-bit support, Bluetooth, security, accelera
 ```
 Layers do not talk to hardware directly; each uses the layer below via frameworks.
 
-```mermaid
-flowchart TD
-    CT["Cocoa Touch"] --> ML["Media layer"]
-    ML --> CS["Core Services"]
-    CS --> CO["Core OS - Darwin kernel"]
-```
+**iOS layers, top (closest to the app) to bottom (closest to the hardware):**
+
+| Layer | Provides |
+|---|---|
+| **Cocoa Touch** | **UI framework**, touch and gesture handling, notifications |
+| **Media** | graphics, audio, video, animation |
+| **Core Services** | networking, **SQLite**, location, iCloud, foundation data types |
+| **Core OS** | the **Darwin (XNU) kernel**, drivers, security, power, low-level file system |
+
+| | **Android** | **iOS** |
+|---|---|---|
+| Kernel | **Linux** | **Darwin / XNU** (Unix-based) |
+| Source | **open source (AOSP)** | **closed source** |
+| Language | **Java / Kotlin** | **Swift / Objective-C** |
+| Runtime | **ART** (Android Runtime; was Dalvik) | compiled native |
+| App format | **.apk** | **.ipa** |
+| Store | Play Store — plus **sideloading allowed** | App Store only |
+| Hardware | **many manufacturers** | **Apple only** |
+
+**The architectural consequence of that last row** is worth stating: because Apple controls
+both hardware and software, iOS can be **tightly optimised for a few devices**; Android must
+run on thousands of different devices, which is the cause of **fragmentation** and of slower
+update rollout.
+
+**Android's own layers** are the mirror question: **Linux kernel → HAL → native libraries +
+Android Runtime (ART) → application framework → applications**. Both systems use the same
+security model at bottom: **each app runs sandboxed as its own user, with permissions**.
 
 **iOS features**: strong security, smooth multitasking, gesture controls (swipe, tap, pinch), Safari browser, Siri, tight hardware-software integration, apps written in **Swift** or Objective-C using Xcode; apps installed from the **App Store** only (unless jailbroken).
 
@@ -3436,15 +3526,18 @@ Type 2 (hosted): runs AS AN APPLICATION on top of a normal host OS.
 | Setup | Complex, dedicated machine | Easy - install like an app |
 | Typical use | Data centres, cloud | Personal dev/test |
 
-```mermaid
-flowchart TD
-    H1["Hardware"] --> T1["Type 1 Hypervisor"]
-    T1 --> VM1["VM 1"]
-    T1 --> VM2["VM 2"]
-    H2["Hardware"] --> OS["Host OS"]
-    OS --> T2["Type 2 Hypervisor - an app"]
-    T2 --> VM3["VM 3"]
-```
+![Type 1 bare-metal virtualization: three guest VMs each with their own application and guest OS run on a hypervisor which sits directly on the physical hardware of CPU, RAM and storage](images/hypervisor-type1-gfg.webp)
+
+*The **hypervisor (VMM)** lets one physical machine run several complete operating systems at once: it **allocates the real CPU, RAM and disk among the guests and keeps them isolated**, so a crash or a compromise in one guest cannot reach another. Each VM carries its **own full guest OS**, which is why VMs are heavy — gigabytes in size, tens of seconds to boot.
+
+| | **Type 1 (bare-metal)** | **Type 2 (hosted)** |
+|---|---|---|
+| Runs on | **the hardware directly** (shown here) | **on top of a host OS** |
+| Performance | **better** — no host OS in the path | lower |
+| Used in | **data centres and cloud providers** | desktops, testing, learning |
+| Examples | **VMware ESXi, Microsoft Hyper-V, Xen, KVM** | **VirtualBox, VMware Workstation** |
+
+**Containers are the lighter alternative**, and the contrast is examined: a container packages only the **application and its libraries** and **shares the host kernel**, so it is **MBs rather than GBs** and starts in **seconds rather than minutes** — but it gives **weaker isolation** and **cannot run a different OS kernel**. The trade-off in one line: **isolation (VMs) versus density and speed (containers)**. (Diagram: GeeksforGeeks, "Virtualization in Cloud Computing and Types".)*
 The one difference that matters most: is there a full host OS between the hypervisor and the real hardware?
 
 ### Types of virtualization
@@ -3667,12 +3760,32 @@ Accounting/Auditing : logging WHAT you did (for later checking)
 ```
 **Authentication factors**: something you **know** (password), something you **have** (token, phone, smart card), something you **are** (fingerprint, face). **Multi-factor authentication (MFA)** combines two or more.
 
-```mermaid
-flowchart LR
-    U["User"] -->|"1 Authenticate"| A["Verify identity"]
-    A -->|"2 Authorize"| P["Check permissions"]
-    P -->|"allowed"| R["Access granted to resource"]
-```
+| Step | Question | Mechanism |
+|---|---|---|
+| **1. Authentication** | **Who are you?** | password, **biometrics**, smart card, **OTP / MFA** |
+| **2. Authorization** | **What are you allowed to do?** | permissions, **ACLs**, capability lists, roles |
+| **3. Access** | the operation proceeds | the file opens, the command runs |
+| **4. Auditing** | **What did you do?** | logs — which is what makes **non-repudiation** possible |
+
+**Keeping the first two apart is the single most asked point: authentication proves
+identity, authorization grants permission — and authorization only ever happens after
+authentication succeeds.** Logging in correctly and then being refused a file is
+**authorization** failing, not authentication.
+
+**Unix/Linux permissions** are the standard worked example: **rwx for owner, group and
+others**, written numerically as **r=4, w=2, x=1** — so **chmod 755** gives the owner
+**rwx (7)** and group and others **r-x (5)**. For a **directory**, `x` means permission to
+**enter** it, not to execute it.
+
+**Access control models** worth naming: **DAC** (the owner decides — standard file
+permissions), **MAC** (the **system** enforces labels, used in military and SELinux),
+**RBAC** (permissions attached to **roles**, the usual enterprise model) and **ABAC**
+(decided from attributes and context).
+
+**The principle of least privilege** underlies all of it: every user and process should
+hold **only the permissions it actually needs**, which limits the damage when an account is
+compromised. The hardware support for this is **user mode vs kernel mode**, which stops an
+application executing privileged instructions directly.
 They are always separate steps, even if both happen at one login prompt.
 
 ### Access control models
@@ -3928,11 +4041,35 @@ Automate it with **cron**: `crontab -e` then `0 2 * * * /home/user/backup.sh` (r
 
 Put the script folder in `PATH`, or add `source ~/path/jump.sh` to `~/.bashrc` so functions load in every new terminal.
 
-```mermaid
-flowchart LR
-    S["script.sh text file"] -->|"chmod +x"| E["Executable"]
-    E -->|"./script.sh"| R["Shell reads and runs each line in order"]
+```bash
+#!/bin/bash                 # the SHEBANG - tells the OS which interpreter to use
+
+for f in *.txt; do          # loop over every .txt file
+    echo "Backing up $f"    # $f is the variable
+    cp "$f" /backup/        # quotes matter: they protect spaces in names
+done
 ```
+
+| Step | Command | What it does |
+|---|---|---|
+| 1 | write `script.sh` | a **plain text file** of shell commands |
+| 2 | **`chmod +x script.sh`** | marks it **executable** — the step people forget |
+| 3 | **`./script.sh`** | the shell reads and runs each line **in order** |
+
+**The shebang `#!/bin/bash` on the first line** tells the kernel which interpreter to hand
+the file to — without it the script runs under whatever shell happens to be current, which
+is why a script that works for one user fails for another.
+
+**Why automate at all:** a task done by hand is slow, and more importantly **inconsistent**
+— a script does it the same way every time, can be **scheduled** (**cron** on Linux, Task
+Scheduler on Windows) and leaves a record of exactly what was done.
+
+**Essentials worth knowing:** variables (`name=value`, read as `$name` — **no spaces around
+the `=`**), **`$1 $2`** for arguments and **`$0`** for the script name, **`$?`** for the
+last exit status (**0 means success**), `if`/`for`/`while`, **pipes `|`** to chain commands
+and **redirection `>` `>>`** to write to files. The usual tools alongside them are **grep,
+sed, awk, find and cut**. The Windows equivalents are **Batch (.bat)** and the far more
+capable **PowerShell (.ps1)**.
 A shell script is the same commands you would type by hand, saved once and replayed on demand.
 
 ### Common exam traps & quick MCQ facts
