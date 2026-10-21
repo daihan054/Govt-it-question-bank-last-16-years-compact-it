@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 11 subtopics · 140 questions
+**Table of Contents** — 11 subtopics · 141 questions
 
 - [Microprocessor Architecture & Functions (38)](#microprocessor-architecture--functions-38)
   - [Microprocessor vs Microcontroller (6)](#microprocessor-vs-microcontroller-6)
@@ -18,7 +18,7 @@
 - [Secondary Storage (HDD vs SSD) (10)](#secondary-storage-hdd-vs-ssd-10)
 - [Instruction Pipelining & Hazards (9)](#instruction-pipelining--hazards-9)
 - [Assembly Language & Addressing Modes (8)](#assembly-language--addressing-modes-8)
-- [CPU Performance & Instruction Cycle (7)](#cpu-performance--instruction-cycle-7)
+- [CPU Performance & Instruction Cycle (8)](#cpu-performance--instruction-cycle-8)
 - [Multi-Core & Multi-Threading (5)](#multi-core--multi-threading-5)
 - [RISC vs CISC Architecture (4)](#risc-vs-cisc-architecture-4)
 - [8085 Microprocessor & Edge Computing (3)](#8085-microprocessor--edge-computing-3)
@@ -28,6 +28,7 @@
 ---
 
 ## Microprocessor Architecture & Functions (38)
+
 
 ### Microprocessor vs Microcontroller (6)
 
@@ -320,7 +321,7 @@ MOV AX, A534H এবং MOV AX, [A534H]
 
 8. **Explain the instructions LDS, PUSHF, TEST and CLD.** *[Multiple Ministry Assistant Programmer 2017 compact it 1235 (ET: N/A)]*
 
-## CPU Performance & Instruction Cycle (7)
+## CPU Performance & Instruction Cycle (8)
 
 1. **There was a CPU cycle math** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 400 (ET: BUET)]*
 
@@ -342,6 +343,9 @@ MOV AX, A534H এবং MOV AX, [A534H]
    | B | 300 | 3 |
    | C | 200 | 2 |
    | D | 100 | 3 |
+
+
+8. **Define Amdahl's law. How does it mathematically dictate the absolute maximum performance speedup a system can achieve when adding more cpu cores.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
 ## Multi-Core & Multi-Threading (5)
 

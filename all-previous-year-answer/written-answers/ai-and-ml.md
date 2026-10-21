@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 12 subtopics · 69 questions
+**Table of Contents** — 12 subtopics · 70 questions
 
 - [Artificial Intelligence & Machine Learning (23)](#artificial-intelligence--machine-learning-23)
   - [Cybersecurity & Information Security (6)](#cybersecurity--information-security-6)
@@ -14,7 +14,7 @@
 - [Artificial Intelligence & Expert Systems (8)](#artificial-intelligence--expert-systems-8)
 - [Deep Learning & Neural Networks (ANN, CNN, RNN) (8)](#deep-learning--neural-networks-ann-cnn-rnn-8)
 - [Machine Learning Paradigms (Supervised vs Unsupervised) (6)](#machine-learning-paradigms-supervised-vs-unsupervised-6)
-- [Model Evaluation & Datasets (5)](#model-evaluation--datasets-5)
+- [Model Evaluation & Datasets (6)](#model-evaluation--datasets-6)
 - [Generative AI & Explainable AI (XAI) (5)](#generative-ai--explainable-ai-xai-5)
 - [Supervised Learning (Decision Trees) (4)](#supervised-learning-decision-trees-4)
 - [Advanced Machine Learning & Deep Learning (RL, DL, Federated Learning) (3)](#advanced-machine-learning--deep-learning-rl-dl-federated-learning-3)
@@ -28,6 +28,7 @@
 ---
 
 ## Artificial Intelligence & Machine Learning (23)
+
 
 ### Cybersecurity & Information Security (6)
 
@@ -813,7 +814,7 @@ Answer: Machine learning is a branch of Artificial Intelligence in which a compu
    - Product and video recommendation — Daraz, YouTube and Netflix suggest items learned from past behaviour.
    - Bank fraud detection — a card transaction that does not match the customer's usual pattern is flagged and blocked in real time.
 
-## Model Evaluation & Datasets (5)
+## Model Evaluation & Datasets (6)
 
 1. **Write down the Role of Validation set in ML.** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1448 (ET: N/A)]*
 
@@ -941,6 +942,21 @@ Answer:
 
    - Both sets are held out of training, but they answer different questions. Validation asks "which settings are best?", test asks "how good is the finished model on data nobody tuned against?".
    - Cross-validation scores tend to be slightly optimistic, which is exactly why a separate untouched test set is still needed at the end.
+
+
+6. **An engineering model is deployed to identify critical network hardware failures. Explain why an administrator must optimize for recall instead of precision if the business penalty for a missed failure is catastrophic.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+   Answer: An administrator must optimize for recall because recall measures the proportion of actual hardware failures correctly identified, minimizing False Negatives where a critical failure is missed.
+
+   - Definition of Metrics:
+     Recall = TP / (TP + FN). Measures ability to catch all true failure events.
+     Precision = TP / (TP + FP). Measures how many predicted failures are actually true.
+   - Cost of False Negative (FN):
+     A False Negative means a critical hardware failure goes undetected, leading to severe network outage, business downtime, data loss, and catastrophic financial penalties.
+   - Cost of False Positive (FP):
+     A False Positive means a healthy device is flagged as failing, leading only to a routine inspection or redundant hardware check by network engineers, which carries negligible cost.
+   - Conclusion:
+     Because missing a failure (FN) is catastrophic while an extra check (FP) is harmless, the system must maximize Recall to ensure FN approaches zero.
 
 ## Generative AI & Explainable AI (XAI) (5)
 

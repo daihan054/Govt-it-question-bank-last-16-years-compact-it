@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 139 questions
+**Table of Contents** — 6 subtopics · 140 questions
 
 - [বাংলা ব্যাকরণ ও সাহিত্য (61)](#বাংলা-ব্যাকরণ-ও-সাহিত্য-61)
   - [বাংলা ব্যাকরণ (Bangla Grammar) (49)](#বাংলা-ব্যাকরণ-bangla-grammar-49)
   - [বাংলা সাহিত্য (Bangla Literature) (12)](#বাংলা-সাহিত্য-bangla-literature-12)
-- [Focus Writing (41)](#focus-writing-41)
-  - [Essay & Composition Writing (29)](#essay--composition-writing-29)
+- [Focus Writing (42)](#focus-writing-42)
+  - [Essay & Composition Writing (30)](#essay--composition-writing-30)
   - [General Knowledge (Bangladesh Facts) (8)](#general-knowledge-bangladesh-facts-8)
   - [Reading Comprehension (Bangla Passage) (2)](#reading-comprehension-bangla-passage-2)
   - [Translation (2)](#translation-2)
@@ -19,6 +19,7 @@
 ---
 
 ## বাংলা ব্যাকরণ ও সাহিত্য (61)
+
 
 ### বাংলা ব্যাকরণ (Bangla Grammar) (49)
 
@@ -165,9 +166,10 @@
 
 **৫ টা ম্যাথ, বাংলা ব্যাকরণ, অনুবাদ ইত্যাদি।** *[BRiCM Assistant Maintenance Engineer; Date: 24 Feburary, 2025 Exam Taker: BRiCM; Exam Type: Written [bitbox it book 42]]*
 
-## Focus Writing (41)
+## Focus Writing (42)
 
-### Essay & Composition Writing (29)
+
+### Essay & Composition Writing (30)
 
 1. Focus Writing in Bangla: "বাংলাদেশের অর্থনীতিতে মোবাইল ব্যাংকিং: সম্ভাবনা, বাধা ও উত্তরণের উপায়" *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
 
@@ -226,6 +228,9 @@
 28. **“রোহিঙ্গাদের মায়ানমারে প্রত্যাবর্তন, বাংলাদেশের স্থিতিশীলতা ও নিরাপত্তার জন্য জরুরী” – এ বিষয়ে আপনার মতামত দিন। (03)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 316]]*
 
 29. **Bangla: রচনা “আন্তর্জাতিক প্রযুক্তিতে বৈদেশিক আয়”** *[National Skills Development Authority – NSDA Post: Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:90 GK:60, T:30 [bitbox it book 376]]*
+
+
+30. **তথ্য ও প্রযুক্তির ব্যবহারে সচেতনতা বৃদ্ধি ও করণীয়। (১৫ নম্বর)** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
 ### General Knowledge (Bangladesh Facts) (8)
 

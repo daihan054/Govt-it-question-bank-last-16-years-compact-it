@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 20 subtopics · 310 questions
+**Table of Contents** — 20 subtopics · 312 questions
 
-- [SQL Queries (98)](#sql-queries-98)
-  - [SQL Query Writing Practice (84)](#sql-query-writing-practice-84)
+- [SQL Queries (99)](#sql-queries-99)
+  - [SQL Query Writing Practice (85)](#sql-query-writing-practice-85)
   - [SQL Output Analysis & Query Tracing (8)](#sql-output-analysis--query-tracing-8)
   - [Views, DDL & Relational Algebra Concepts (6)](#views-ddl--relational-algebra-concepts-6)
 - [Keys in DBMS (34)](#keys-in-dbms-34)
@@ -15,7 +15,7 @@
 - [Normalization & Database Design (23)](#normalization--database-design-23)
   - [Normalization Concepts (1NF/2NF/3NF/BCNF, Functional Dependency) (22)](#normalization-concepts-1nf2nf3nfbcnf-functional-dependency-22)
   - [Off-topic / Misplaced (duplicate ER-diagram question) (1)](#off-topic--misplaced-duplicate-er-diagram-question-1)
-- [SQL Commands (DDL, DML, DCL, TCL) (18)](#sql-commands-ddl-dml-dcl-tcl-18)
+- [SQL Commands (DDL, DML, DCL, TCL) (19)](#sql-commands-ddl-dml-dcl-tcl-19)
 - [Transaction Management & ACID Properties (15)](#transaction-management--acid-properties-15)
 - [Relational Data Model & ER Relationships (14)](#relational-data-model--er-relationships-14)
 - [Indexing & Query Optimization (B-Tree, B+ Tree) (10)](#indexing--query-optimization-b-tree-b-tree-10)
@@ -35,9 +35,10 @@
 
 ---
 
-## SQL Queries (98)
+## SQL Queries (99)
 
-### SQL Query Writing Practice (84)
+
+### SQL Query Writing Practice (85)
 
 1. Consider the following relation: **Employee(EmpID, Name, Department, Salary)**. Write an SQL query to retrieve the **Department**, the **total number of employees**, and the **average salary** for each department. The output should display one record for each department. [SO IT 25-07-2026]
 
@@ -412,6 +413,9 @@ a. Find student information. b. Find the courses and the number of students wher
        Student (student_name, gender, class_code, test_score)
     ```
 
+
+85. **Write an SQL query to retrieve employees whose salary is greater than the average salary of their respective department from an employees table (Columns: employee_id, name, salary, department).** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
 ### SQL Output Analysis & Query Tracing (8)
 
 1. **Given the following two tables (Students and Marks) in a database, write down the output of the given SQL queries and write down the SQL queries for the outputs:** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1344 (ET: N/A)]*
@@ -602,6 +606,7 @@ SELECT *FROM students ORDER BY ID, NAME DESC
 
 ## DBMS Architecture & Features (26)
 
+
 ### DBMS Fundamentals & Advantages (13)
 
 1. (a) DBMS এর মূল বৈশিষ্ট্য লিখুন।
@@ -729,6 +734,7 @@ SELECT *FROM students ORDER BY ID, NAME DESC
 
 ## Normalization & Database Design (23)
 
+
 ### Normalization Concepts (1NF/2NF/3NF/BCNF, Functional Dependency) (22)
 
 1. **What is Normalization? How do 1NF and 2NF work in a database? Give examples.** *[Senior Officer IT (Job ID: 10225) Date: 22-05-2026 (ET: N/A)]*
@@ -795,7 +801,7 @@ SELECT *FROM students ORDER BY ID, NAME DESC
 1. **(a) Draw an E-R diagram of a Library Management System. Where** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 74]]*
 (i) A library has multiple books. (ii) Each book can have multiple copies.
 
-## SQL Commands (DDL, DML, DCL, TCL) (18)
+## SQL Commands (DDL, DML, DCL, TCL) (19)
 
 1. Example Query of DDL, DML, DCL. *[BEPRC Assistant Programmer 08.08.2026 (ET: N/A)]*
 
@@ -838,6 +844,9 @@ SELECT *FROM students ORDER BY ID, NAME DESC
 | 3 | Musfiq | Dhaka | 1205 |
 
 18. **What are the difference among DDL, DML and DCL?** *[NWPGCL Assistant Engineer (CSE) 2018 compact it 1213 (ET: N/A)]*
+
+
+19. **Explain the distinct filtering behaviors of a WHERE clause versus a HAVING clause within a SQL statement containing an aggregate execution layout.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
 ## Transaction Management & ACID Properties (15)
 

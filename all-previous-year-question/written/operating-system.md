@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 211 questions
+**Table of Contents** — 15 subtopics · 217 questions
 
-- [Linux / Unix Commands & Administration (48)](#linux--unix-commands--administration-48)
+- [Linux / Unix Commands & Administration (53)](#linux--unix-commands--administration-53)
 - [CPU Scheduling Algorithms (27)](#cpu-scheduling-algorithms-27)
 - [OS Concepts & System Software (24)](#os-concepts--system-software-24)
 - [Deadlock & Resource Allocation (23)](#deadlock--resource-allocation-23)
 - [Memory Management & Paging (18)](#memory-management--paging-18)
 - [Virtual Memory & Page Replacement (Thrashing) (16)](#virtual-memory--page-replacement-thrashing-16)
 - [Process Management & Process States (12)](#process-management--process-states-12)
-- [Concurrency, Threads & Synchronization (11)](#concurrency-threads--synchronization-11)
+- [Concurrency, Threads & Synchronization (12)](#concurrency-threads--synchronization-12)
 - [File Systems & Disk Management (7)](#file-systems--disk-management-7)
 - [OS Concepts & Process Management (7)](#os-concepts--process-management-7)
   - [Process States & Multithreading (3)](#process-states--multithreading-3)
@@ -24,7 +24,7 @@
 
 ---
 
-## Linux / Unix Commands & Administration (48)
+## Linux / Unix Commands & Administration (53)
 
 1. **Write Linux command:** *[Islami Bank PLC Senior Officer (Network/System) 14.03.2025 compact it 1331 (ET: BUET)]*
    (a) Give a file Read Write and Execute permission.
@@ -162,6 +162,17 @@
     (b) Change the ownership of a file or directory.
     (c) Terminate a running process.
     (d) Display the first 10 lines of a text file.
+
+
+49. **Explain what the command chmod 750 means in terms of permissions.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+50. **Write the Linux command to set owner permission to r-w-x, group permission to r-x, and others to no permission.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+51. **What is the function/meaning of the command chown root:admin filename.sh?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+52. **A high traffic web application suddenly begins failing with database connection timeouts under peak load. At the same time, the underlying Linux OS kernel hosting the database reports "too many open files" error and network socket exhaustion. Explain the root cause of this failure at the linux os kernel level.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+53. **State the exact administrative activity performed by running the command chmod 755 script.sh on a linux target file.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
 ## CPU Scheduling Algorithms (27)
 
@@ -482,7 +493,7 @@ Physical memory (RAM): 4 GB, Page size: 4 KB, Virtual address space: 32 bits, Pa
 
 12. **(b) What are the difference between process and thread?** *[BPSC Assistant Programmer (ICT) 2019 compact it 1139 (ET: N/A)]*
 
-## Concurrency, Threads & Synchronization (11)
+## Concurrency, Threads & Synchronization (12)
 
 1. Multi-threaded processing and distributed computing have become essential. *[Combined Bank Officer (IT) 03.01.2026 debug it (ET: N/A)]*
 
@@ -526,6 +537,9 @@ int main(int argc, char *argv[]){
 
 11. **Define thread cancellation, target thread. Enumerate the different RAID level.** *[Sonali & Janata Bank Officer (IT/ICT) 2019 compact it 1106-1107 (ET: AUST)]*
 
+
+12. **Differentiate process from a thread regarding memory space allocation.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
 ## File Systems & Disk Management (7)
 
 1. **NTFS stands for __________?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1462 (ET: N/A)]*
@@ -543,6 +557,7 @@ int main(int argc, char *argv[]){
 7. **Explain inode data structures in Linux OS.** *[Agrani Bank Ltd. Senior Officer (IT) 2017 compact it 1220-1221 (ET: N/A)]*
 
 ## OS Concepts & Process Management (7)
+
 
 ### Process States & Multithreading (3)
 

@@ -1,7 +1,7 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 130 questions
+**Table of Contents** — 10 subtopics · 131 questions
 
-- [OOP Concepts (Inheritance & Polymorphism) (55)](#oop-concepts-inheritance--polymorphism-55)
+- [OOP Concepts (Inheritance & Polymorphism) (56)](#oop-concepts-inheritance--polymorphism-56)
 - [Java Programming & Methods (19)](#java-programming--methods-19)
   - [Java/C# Coding Exercises (12)](#javac-coding-exercises-12)
   - [Java Platform Concepts (JVM/JDK/JRE/GC) (7)](#java-platform-concepts-jvmjdkjregc-7)
@@ -22,7 +22,7 @@
 
 ---
 
-## OOP Concepts (Inheritance & Polymorphism) (55)
+## OOP Concepts (Inheritance & Polymorphism) (56)
 
 1. Explain the concepts of Inheritance and Polymorphism in Java. Write a Java program to demonstrate method overriding. *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
 
@@ -168,7 +168,11 @@ public class main{
 
 55. **What is compile-time polymorphism in Object-Oriented Programming (OOP)? Explain how it is achieved and illustrate the concept with a suitable code example.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
+
+56. **Difference between Compile time polymorphism & Run time polymorphism.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
 ## Java Programming & Methods (19)
+
 
 ### Java/C# Coding Exercises (12)
 
@@ -263,6 +267,7 @@ Public class class B extends class A {
 11. **In java language: write a class named Bicycle having 3 integer variables (speed, gear, cost) and a constructor to initialize the variables. Also write a class named MountBike that inherits Bicycle class, having an extra variable speedcost and a constructor to initialize the variable.** *[DESCO Assistant Engineer (CSE) 2016 compact it 1269 (ET: N/A)]*
 
 ## OOP Concepts (Inheritance, Polymorphism, Encapsulation) (11)
+
 
 ### OOP Concepts (Polymorphism, Inheritance, Friend Function) (5)
 

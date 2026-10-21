@@ -1,31 +1,32 @@
 <!-- TOC START -->
-**Table of Contents** — 4 subtopics · 214 questions
+**Table of Contents** — 4 subtopics · 221 questions
 
-- [Bangladesh Affairs (114)](#bangladesh-affairs-114)
+- [Bangladesh Affairs (117)](#bangladesh-affairs-117)
   - [Liberation War & Bangabandhu History (39)](#liberation-war--bangabandhu-history-39)
-  - [Geography & Natural Resources (15)](#geography--natural-resources-15)
-  - [Constitution, Politics & Governance (12)](#constitution-politics--governance-12)
-  - [Economy, Banking & Institutions (12)](#economy-banking--institutions-12)
-  - [Energy & Power Sector (6)](#energy--power-sector-6)
-  - [ICT & Digital Bangladesh (9)](#ict--digital-bangladesh-9)
-  - [Sports (2)](#sports-2)
+  - [Geography & Natural Resources (16)](#geography--natural-resources-16)
+  - [Constitution, Politics & Governance (13)](#constitution-politics--governance-13)
+  - [Economy, Banking & Institutions (13)](#economy-banking--institutions-13)
   - [Culture, Literature & Awards (10)](#culture-literature--awards-10)
+  - [ICT & Digital Bangladesh (9)](#ict--digital-bangladesh-9)
   - [Current Affairs & Miscellaneous (9)](#current-affairs--miscellaneous-9)
-- [International Affairs (70)](#international-affairs-70)
+  - [Energy & Power Sector (6)](#energy--power-sector-6)
+  - [Sports (2)](#sports-2)
+- [International Affairs (73)](#international-affairs-73)
   - [International Organizations & Abbreviations (20)](#international-organizations--abbreviations-20)
-  - [World Geography (11)](#world-geography-11)
   - [Global Economy & Development (13)](#global-economy--development-13)
-  - [Current Conflicts & Geopolitics (8)](#current-conflicts--geopolitics-8)
+  - [World Geography (12)](#world-geography-12)
+  - [History, Civilization & Personalities (12)](#history-civilization--personalities-12)
+  - [Current Conflicts & Geopolitics (9)](#current-conflicts--geopolitics-9)
   - [Sports (7)](#sports-7)
-  - [History, Civilization & Personalities (11)](#history-civilization--personalities-11)
-- [Everyday Science & Environment (22)](#everyday-science--environment-22)
+- [Everyday Science & Environment (23)](#everyday-science--environment-23)
 - [Banking & ICT Abbreviations (8)](#banking--ict-abbreviations-8)
 
 <!-- TOC END -->
 
 ---
 
-## Bangladesh Affairs (114)
+## Bangladesh Affairs (117)
+
 
 ### Liberation War & Bangabandhu History (39)
 
@@ -107,7 +108,7 @@
 
 39. **মুজিব বর্ষ জাতির পিতার সম্মানার্থে গৃহীত একটি পদক্ষেপ। জাতরি পিতার সম্মান রক্ষার্থে BREB এর নেওয়া মুজিব বর্ষের চারটি উদ্যোগ লিখুন।** *[BREB Junior Assistant Manager (ICT) 2021 compact it 949 (ET: N/A)]*
 
-### Geography & Natural Resources (15)
+### Geography & Natural Resources (16)
 
 1. Which river is known as the "Lifeline of Bangladesh"? *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
 
@@ -139,7 +140,10 @@
 
 15. **১০. আয়তনের দিক থেকে বিশ্বে বাংলাদেশের অবস্থান কততম?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
-### Constitution, Politics & Governance (12)
+
+16. **Where is the Shaat Gombuj Mosque (ষাট গম্বুজ মসজিদ) located in Bangladesh?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+### Constitution, Politics & Governance (13)
 
 1. **প্রস্তাবিত প্রাদেশিক সরকার ব্যবস্থা বাংলাদেশের জন্য কতটা বাস্তবসম্মত? আপনার মতামত উপস্থাপন করুন।** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
 
@@ -165,7 +169,10 @@
 
 12. **৯. বাংলাদেশের রাষ্ট্রপ্রধান এর নাম কি?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
-### Economy, Banking & Institutions (12)
+
+13. **What are the fundamental principles of the Bangladesh Constitution (BD Constitution principles)?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+### Economy, Banking & Institutions (13)
 
 1. **বাংলাদেশের মোট স্বাক্ষরতার হার (শিক্ষিতের হার) কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1368 (ET: BUET)]*
 
@@ -191,45 +198,8 @@
 
 12. **৩. MOWCA এর পূর্ণরূপ লিখুন?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 943 (ET: N/A)]*
 
-### Energy & Power Sector (6)
 
-1. **মাথাপিছু বিদ্যুৎ শক্তির ফর্মুলা লিখুন।** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
-
-2. **দেশে বর্তমানে মাথাপিছু বিদ্যুৎ শক্তি কত?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
-
-3. **বাংলাদেশ ভারত থেকে কত মেগাওয়াট বিদ্যুৎ আমদানি করে এবং সেটি দেশে কোন দিক দিয়ে প্রবেশ করে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
-
-4. **দেশের সর্বোচ্চ বিদ্যুৎ উৎপাদন কত এবং সেটি কবে হয়েছে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
-
-5. **বাংলাদেশের বিদ্যুৎ বিতরণ কোম্পানি গুলোর নাম লিখ?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
-
-6. **In which year did the first coal-fired Ultra Super Critical Thermal Power Plant start the commercial power supply to the national grid of Bangladesh?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 429 (ET: BIBM)]*
-
-### ICT & Digital Bangladesh (9)
-
-1. What is the name of the first submarine communications cable system that Bangladesh is connected to? [SO IT 25-07-2026]
-
-2. **স্মার্ট বাংলাদেশের মূল স্তম্ভ কোনগুলো এবং সেগুলো কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
-
-3. **জুম এর অল্টারনেটিভ বাংলাদেশি সফটওয়্যার developed by ICT Division?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
-
-4. **As per the declaration of the government, Bangladesh will turn into 'Smart Bangladesh' by which year?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 430 (ET: BIBM)]*
-
-5. **5.5 What is the name of the first submarine communications cable system that Bangladesh is connected to?** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
-
-6. **Write Short Note: (i) About Digital Bangladesh (ii) About March Month Importance** *[NPCBL Executive Trainee (Software) 26.05.2023 compact it 501 (ET: IBA)]*
-
-7. **বঙ্গবন্ধু স্যাটেলাইট-১ কোন ধরণের উপগ্রহ?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 737 (ET: N/A)]*
-
-8. **বঙ্গবন্ধু-১' স্যাটেলাইট সম্বন্ধে সংক্ষিপ্ত বর্ণনা দিন?** *[41th BCS 2021 compact it 882-883 (ET: N/A)]*
-
-9. **২০. সাবমেরিন কেবল নেটওয়ার্কের সাথে বাংলাদেশ যুক্ত হয়েছে কত সালে?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
-
-### Sports (2)
-
-1. **বাংলাদেশ কত সালে টেস্ট ক্রিকেটের মর্যাদা পায়?** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 597 (ET: N/A)]*
-
-2. **৬. T-20 World Cup এ বাংলাদেশ মূল পর্বে কয়টি ম্যাচ জয়লাভ করেছে।** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
+13. **How many foreign commercial banks are currently operating in Bangladesh?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
 ### Culture, Literature & Awards (10)
 
@@ -253,6 +223,26 @@
 
 10. **৪. সম্প্রতি প্রধানমন্ত্রী শেখ হাসিনা কি পুরস্কারে ভূষিত হয়েছেন? কারা প্রদান করেছে সেই পুরস্কার?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 943 (ET: N/A)]*
 
+### ICT & Digital Bangladesh (9)
+
+1. What is the name of the first submarine communications cable system that Bangladesh is connected to? [SO IT 25-07-2026]
+
+2. **স্মার্ট বাংলাদেশের মূল স্তম্ভ কোনগুলো এবং সেগুলো কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
+
+3. **জুম এর অল্টারনেটিভ বাংলাদেশি সফটওয়্যার developed by ICT Division?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+
+4. **As per the declaration of the government, Bangladesh will turn into 'Smart Bangladesh' by which year?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 430 (ET: BIBM)]*
+
+5. **5.5 What is the name of the first submarine communications cable system that Bangladesh is connected to?** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
+
+6. **Write Short Note: (i) About Digital Bangladesh (ii) About March Month Importance** *[NPCBL Executive Trainee (Software) 26.05.2023 compact it 501 (ET: IBA)]*
+
+7. **বঙ্গবন্ধু স্যাটেলাইট-১ কোন ধরণের উপগ্রহ?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 737 (ET: N/A)]*
+
+8. **বঙ্গবন্ধু-১' স্যাটেলাইট সম্বন্ধে সংক্ষিপ্ত বর্ণনা দিন?** *[41th BCS 2021 compact it 882-883 (ET: N/A)]*
+
+9. **২০. সাবমেরিন কেবল নেটওয়ার্কের সাথে বাংলাদেশ যুক্ত হয়েছে কত সালে?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
+
 ### Current Affairs & Miscellaneous (9)
 
 1. **FTR এবং TIP এর পার্থক্য উল্লেখ করে এদের মধ্যে পার্থক্য কি?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
@@ -273,7 +263,28 @@
 
 9. **২. আজকে বাংলা তারিখ, মাস, বঙ্গাব্দ লিখুন।** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
-## International Affairs (70)
+### Energy & Power Sector (6)
+
+1. **মাথাপিছু বিদ্যুৎ শক্তির ফর্মুলা লিখুন।** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+2. **দেশে বর্তমানে মাথাপিছু বিদ্যুৎ শক্তি কত?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+3. **বাংলাদেশ ভারত থেকে কত মেগাওয়াট বিদ্যুৎ আমদানি করে এবং সেটি দেশে কোন দিক দিয়ে প্রবেশ করে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+4. **দেশের সর্বোচ্চ বিদ্যুৎ উৎপাদন কত এবং সেটি কবে হয়েছে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+5. **বাংলাদেশের বিদ্যুৎ বিতরণ কোম্পানি গুলোর নাম লিখ?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+6. **In which year did the first coal-fired Ultra Super Critical Thermal Power Plant start the commercial power supply to the national grid of Bangladesh?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 429 (ET: BIBM)]*
+
+### Sports (2)
+
+1. **বাংলাদেশ কত সালে টেস্ট ক্রিকেটের মর্যাদা পায়?** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 597 (ET: N/A)]*
+
+2. **৬. T-20 World Cup এ বাংলাদেশ মূল পর্বে কয়টি ম্যাচ জয়লাভ করেছে।** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
+
+## International Affairs (73)
+
 
 ### International Organizations & Abbreviations (20)
 
@@ -317,30 +328,6 @@
 
 20. **৫. CIRDAP এর সদর দপ্তর কোথায়?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
-### World Geography (11)
-
-1. Which country has the world's longest coastline? *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
-
-2. **পৃথিবীর সর্ববৃহৎ দ্বীপটির নাম কী? এটি কোথায় অবস্থিত এবং কোন দেশের নিয়ন্ত্রণাধীন?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
-
-3. **বিশ্ব অর্থনীতিতে হরমুজ প্রণালির গুরুত্ব কী?** *[সাধারণ জ্ঞান: আন্তর্জাতিক বিষয়াবলি, বিষয় কোড: ১০৪, মান: ৪০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
-
-4. **কোন প্রণালী এশিয়া আফ্রিকাকে পৃথক করেছে?** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 508 (ET: N/A)]*
-
-5. **১২. ইউক্রেনের ৩টি সমুদ্রবন্দরের নাম লিখুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
-
-6. **১৩. নিম্নলিখিত দেশগুলির রাজধানীর নাম লিখুন: লিবিয়া, হন্ডুরাস, লাটভিয়া।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
-
-7. **সুয়েজ খাল কোন ২টি সাগরকে যুক্ত করেছে।** *[BWMRI Assistant Maintenance Engineer 2022 compact it 737 (ET: N/A)]*
-
-8. **আয়তন ও জনসংখ্যায় এশিয়া মহাদেশের ক্ষুদ্রতম দেশ কোনটি?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 737 (ET: N/A)]*
-
-9. **৩. আফগানিস্তান এর মুদ্রার নাম কি?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
-
-10. **৪. হোয়াইট হল কোথায় অবস্থিত?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
-
-11. **৭. সোয়াজিল্যান্ড কোন মহাদেশে অবস্থিত?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
-
 ### Global Economy & Development (13)
 
 1. **সবুজ গ্রিন হাউস গ্যাসের প্রভাবের LDC এর ভূমিকা কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
@@ -369,41 +356,34 @@
 
 13. **১৪. শ্রীলংকার অর্থনৈতিক বিপর্যয়ের মূল কারণ কি?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
 
-### Current Conflicts & Geopolitics (8)
+### World Geography (12)
 
-1. **রাশিয়া ও ইউক্রেন যুদ্ধের মূল কারণগুলো কী কী? ব্যাখ্যা করুন।** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
+1. Which country has the world's longest coastline? *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
 
-2. **পিং পং কূটনীতি (Ping Pong Diplomacy) কী? এর ফলাফল কী হয়েছিল?** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
+2. **পৃথিবীর সর্ববৃহৎ দ্বীপটির নাম কী? এটি কোথায় অবস্থিত এবং কোন দেশের নিয়ন্ত্রণাধীন?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
-3. **মানবিক করিডোর কী? ইউক্রেন কোন বন্দরকে মানবিক করিডোর ঘোষণা করেছে?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
+3. **বিশ্ব অর্থনীতিতে হরমুজ প্রণালির গুরুত্ব কী?** *[সাধারণ জ্ঞান: আন্তর্জাতিক বিষয়াবলি, বিষয় কোড: ১০৪, মান: ৪০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
-4. **যুক্তরাষ্ট্র সরকারের নতুন দপ্তর "ডিপার্টমেন্ট অব গভর্নমেন্ট এফিসিয়েন্সি" এর প্রধান নির্বাহী কর্মকর্তা কে?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
+4. **কোন প্রণালী এশিয়া আফ্রিকাকে পৃথক করেছে?** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 508 (ET: N/A)]*
 
-5. **“অপারেশন আয়রন সর্ডস কী?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
+5. **১২. ইউক্রেনের ৩টি সমুদ্রবন্দরের নাম লিখুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
 
-6. **ভারত-চীন যুদ্ধ কত সালে হয়?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1450 (ET: N/A)]*
+6. **১৩. নিম্নলিখিত দেশগুলির রাজধানীর নাম লিখুন: লিবিয়া, হন্ডুরাস, লাটভিয়া।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
 
-7. **১১. বাংলাদেশের সাথে মিয়ানমারের প্রধান সমস্যার উল্লেখ করত: এর সমাধানের উপায় সংক্ষেপে বর্ণনা করুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 669 (ET: N/A)]*
+7. **সুয়েজ খাল কোন ২টি সাগরকে যুক্ত করেছে।** *[BWMRI Assistant Maintenance Engineer 2022 compact it 737 (ET: N/A)]*
 
-8. **১৫. রাশিয়া-ইউক্রেন যুদ্ধের মূল কারণ সম্পর্কে তিনটি বাক্য লিখুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
+8. **আয়তন ও জনসংখ্যায় এশিয়া মহাদেশের ক্ষুদ্রতম দেশ কোনটি?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 737 (ET: N/A)]*
 
-### Sports (7)
+9. **৩. আফগানিস্তান এর মুদ্রার নাম কি?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
-1. **2026 সালে ফিফা ফুটবল বিশ্বকাপ কোথায় হবে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+10. **৪. হোয়াইট হল কোথায় অবস্থিত?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
-2. **Carlos Ancelotti কোন দেশের কোন ক্লাবের ম্যানেজার?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+11. **৭. সোয়াজিল্যান্ড কোন মহাদেশে অবস্থিত?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
-3. **টেস্ট ক্রিকেটে এখন পর্যন্ত কোন কোন বোলার 700 উইকেট লাভ করেছে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
 
-4. **Who will host the T20 World Cup 2024?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 323 (ET: BIBM)]*
+12. **The Durand Line separates which two countries?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
-5. **How many country participated in cricket world cup 2023?** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 529 (ET: MIST)]*
-
-6. **The first ODI Cricket was played on January 5, 1971 between which countries?** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
-
-7. **Which city of China, the Asian Olympic be held in 2023?** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 521 (ET: MIST)]*
-
-### History, Civilization & Personalities (11)
+### History, Civilization & Personalities (12)
 
 1. **Concept of Westminster Government?** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 313 (ET: N/A)]*
 
@@ -427,7 +407,47 @@
 
 11. **জার্মানির প্রধানমন্ত্রী সমমর্যাদার পদ কোনটি ও সর্বপ্রথম মহিলার নাম কি?** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 923 (ET: N/A)]*
 
-## Everyday Science & Environment (22)
+
+12. **Which city was the first paperless city in the world?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+### Current Conflicts & Geopolitics (9)
+
+1. **রাশিয়া ও ইউক্রেন যুদ্ধের মূল কারণগুলো কী কী? ব্যাখ্যা করুন।** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
+
+2. **পিং পং কূটনীতি (Ping Pong Diplomacy) কী? এর ফলাফল কী হয়েছিল?** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
+
+3. **মানবিক করিডোর কী? ইউক্রেন কোন বন্দরকে মানবিক করিডোর ঘোষণা করেছে?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
+
+4. **যুক্তরাষ্ট্র সরকারের নতুন দপ্তর "ডিপার্টমেন্ট অব গভর্নমেন্ট এফিসিয়েন্সি" এর প্রধান নির্বাহী কর্মকর্তা কে?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
+
+5. **“অপারেশন আয়রন সর্ডস কী?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
+
+6. **ভারত-চীন যুদ্ধ কত সালে হয়?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1450 (ET: N/A)]*
+
+7. **১১. বাংলাদেশের সাথে মিয়ানমারের প্রধান সমস্যার উল্লেখ করত: এর সমাধানের উপায় সংক্ষেপে বর্ণনা করুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 669 (ET: N/A)]*
+
+8. **১৫. রাশিয়া-ইউক্রেন যুদ্ধের মূল কারণ সম্পর্কে তিনটি বাক্য লিখুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
+
+
+9. **Which is China's first domestically developed aircraft carrier?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+### Sports (7)
+
+1. **2026 সালে ফিফা ফুটবল বিশ্বকাপ কোথায় হবে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+2. **Carlos Ancelotti কোন দেশের কোন ক্লাবের ম্যানেজার?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+3. **টেস্ট ক্রিকেটে এখন পর্যন্ত কোন কোন বোলার 700 উইকেট লাভ করেছে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+4. **Who will host the T20 World Cup 2024?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 323 (ET: BIBM)]*
+
+5. **How many country participated in cricket world cup 2023?** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 529 (ET: MIST)]*
+
+6. **The first ODI Cricket was played on January 5, 1971 between which countries?** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
+
+7. **Which city of China, the Asian Olympic be held in 2023?** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 521 (ET: MIST)]*
+
+## Everyday Science & Environment (23)
 
 1. **শব্দ দূষণ কী? এর উৎস কী কী? শব্দ দূষণ কীভাবে রোধ করা যায়?** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
 
@@ -472,6 +492,9 @@
 21. **১৯. তিনটি যৌগমূলকের নাম লিখুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
 
 22. **২০. আইনস্টাইনকে বিংশশতাব্দীর সর্বশ্রেষ্ঠ বিজ্ঞানী বলা হয় কেন?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
+
+
+23. **In which continent was COP30 held?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
 ## Banking & ICT Abbreviations (8)
 

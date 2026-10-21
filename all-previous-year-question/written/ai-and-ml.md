@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 12 subtopics · 69 questions
+**Table of Contents** — 12 subtopics · 70 questions
 
 - [Artificial Intelligence & Machine Learning (23)](#artificial-intelligence--machine-learning-23)
   - [Cybersecurity & Information Security (6)](#cybersecurity--information-security-6)
@@ -14,7 +14,7 @@
 - [Artificial Intelligence & Expert Systems (8)](#artificial-intelligence--expert-systems-8)
 - [Deep Learning & Neural Networks (ANN, CNN, RNN) (8)](#deep-learning--neural-networks-ann-cnn-rnn-8)
 - [Machine Learning Paradigms (Supervised vs Unsupervised) (6)](#machine-learning-paradigms-supervised-vs-unsupervised-6)
-- [Model Evaluation & Datasets (5)](#model-evaluation--datasets-5)
+- [Model Evaluation & Datasets (6)](#model-evaluation--datasets-6)
 - [Generative AI & Explainable AI (XAI) (5)](#generative-ai--explainable-ai-xai-5)
 - [Supervised Learning (Decision Trees) (4)](#supervised-learning-decision-trees-4)
 - [Advanced Machine Learning & Deep Learning (RL, DL, Federated Learning) (3)](#advanced-machine-learning--deep-learning-rl-dl-federated-learning-3)
@@ -28,6 +28,7 @@
 ---
 
 ## Artificial Intelligence & Machine Learning (23)
+
 
 ### Cybersecurity & Information Security (6)
 
@@ -150,7 +151,7 @@
 
 6. **What do you mean by machine learning? Name three machine learning application in our daily life?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 680 (ET: N/A)]*
 
-## Model Evaluation & Datasets (5)
+## Model Evaluation & Datasets (6)
 
 1. **Write down the Role of Validation set in ML.** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1448 (ET: N/A)]*
 
@@ -166,6 +167,9 @@
 4. **You are a designing a machine learning model for a binary classification problem. The model has three features: f1, f2, f3. Derive the objective and loss function for this problem.** *[BDCCL Assistant Manager (Cloud) 14.10.2022 compact it 746 (ET: N/A)]*
 
 5. **Write down the difference between test set and validation set.** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1033 (ET: BUET)]*
+
+
+6. **An engineering model is deployed to identify critical network hardware failures. Explain why an administrator must optimize for recall instead of precision if the business penalty for a missed failure is catastrophic.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
 ## Generative AI & Explainable AI (XAI) (5)
 

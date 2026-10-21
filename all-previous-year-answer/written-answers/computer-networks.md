@@ -1,23 +1,26 @@
 <!-- TOC START -->
-**Table of Contents** — 33 subtopics · 549 questions
+**Table of Contents** — 33 subtopics · 565 questions
 
-- [Subnetting & IP Addressing (122)](#subnetting--ip-addressing-122)
-  - [Subnetting & CIDR Calculations (82)](#subnetting--cidr-calculations-82)
+- [Subnetting & IP Addressing (124)](#subnetting--ip-addressing-124)
+  - [Subnetting & CIDR Calculations (84)](#subnetting--cidr-calculations-84)
   - [IP Address Classes & Public/Private Ranges (28)](#ip-address-classes--publicprivate-ranges-28)
   - [IP Addressing Fundamentals & Special Addresses (12)](#ip-addressing-fundamentals--special-addresses-12)
-- [OSI & TCP/IP Reference Model (57)](#osi--tcpip-reference-model-57)
-  - [OSI Model (29)](#osi-model-29)
+- [OSI & TCP/IP Reference Model (58)](#osi--tcpip-reference-model-58)
+  - [OSI Model (30)](#osi-model-30)
   - [TCP/IP Model (12)](#tcpip-model-12)
   - [OSI vs TCP/IP Comparison (7)](#osi-vs-tcpip-comparison-7)
   - [Off-topic / Misplaced Content (5)](#off-topic--misplaced-content-5)
   - [Networking Protocols & PDU Concepts (4)](#networking-protocols--pdu-concepts-4)
 - [Networking Fundamentals & Terminology (32)](#networking-fundamentals--terminology-32)
+- [Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (25)](#application-layer-protocols--troubleshooting-dns-dhcp-https-25)
 - [Networking Devices (24)](#networking-devices-24)
   - [Networking Devices (Hub, Switch, Router, Bridge, Gateway) (19)](#networking-devices-hub-switch-router-bridge-gateway-19)
   - [Off-topic / Misplaced (4)](#off-topic--misplaced-4)
   - [Network Topology (1)](#network-topology-1)
-- [Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (23)](#application-layer-protocols--troubleshooting-dns-dhcp-https-23)
 - [Transport Layer (TCP & UDP) (22)](#transport-layer-tcp--udp-22)
+- [Routing Protocols & Route Configuration (22)](#routing-protocols--route-configuration-22)
+  - [Routing Protocols & Route Configuration (21)](#routing-protocols--route-configuration-21)
+  - [Off-topic Math Problem (1)](#off-topic-math-problem-1)
 - [Physical Layer & Transmission Media (Cables & Wiring) (21)](#physical-layer--transmission-media-cables--wiring-21)
   - [Physical Layer & Transmission Media (15)](#physical-layer--transmission-media-15)
   - [Off-topic / Misplaced (6)](#off-topic--misplaced-6)
@@ -25,21 +28,18 @@
 - [Multiplexing & Bandwidth (19)](#multiplexing--bandwidth-19)
   - [Multiplexing & Bandwidth Calculations (18)](#multiplexing--bandwidth-calculations-18)
   - [Off-topic Math Problem (1)](#off-topic-math-problem-1)
-- [Routing Protocols & Route Configuration (19)](#routing-protocols--route-configuration-19)
-  - [Routing Protocols & Route Configuration (18)](#routing-protocols--route-configuration-18)
-  - [Off-topic Math Problem (1)](#off-topic-math-problem-1)
-- [Communication System & Transmission Modes (17)](#communication-system--transmission-modes-17)
-- [Network Address Translation (NAT) (17)](#network-address-translation-nat-17)
-  - [NAT & PAT (13)](#nat--pat-13)
+- [Network Address Translation (NAT) (18)](#network-address-translation-nat-18)
+  - [NAT & PAT (14)](#nat--pat-14)
   - [Off-topic (English/GK/math) (4)](#off-topic-englishgkmath-4)
+- [Communication System & Transmission Modes (17)](#communication-system--transmission-modes-17)
 - [Data Rate & Channel Capacity (Nyquist, Shannon) (16)](#data-rate--channel-capacity-nyquist-shannon-16)
 - [Error Detection & Data Communication (CRC, Throughput) (15)](#error-detection--data-communication-crc-throughput-15)
-- [Network Topologies (14)](#network-topologies-14)
-- [IPv6 Addressing (13)](#ipv6-addressing-13)
+- [Network Topologies (15)](#network-topologies-15)
+- [IPv6 Addressing (15)](#ipv6-addressing-15)
+- [Flow Control & Data Link Layer (Stop-and-Wait) (15)](#flow-control--data-link-layer-stop-and-wait-15)
 - [Physical Layer & Optical Fiber (Attenuation & Power Budget) (13)](#physical-layer--optical-fiber-attenuation--power-budget-13)
-- [Flow Control & Data Link Layer (Stop-and-Wait) (12)](#flow-control--data-link-layer-stop-and-wait-12)
 - [Network Services (DHCP, NAT) (11)](#network-services-dhcp-nat-11)
-- [Digital Modulation & Signal Processing (BPSK, QPSK) (10)](#digital-modulation--signal-processing-bpsk-qpsk-10)
+- [Digital Modulation & Signal Processing (BPSK, QPSK) (11)](#digital-modulation--signal-processing-bpsk-qpsk-11)
 - [Email Architecture & Protocols (SMTP, POP3, IMAP) (10)](#email-architecture--protocols-smtp-pop3-imap-10)
 - [Application Layer & Well-Known Port Numbers (6)](#application-layer--well-known-port-numbers-6)
 - [Pulse Code Modulation (PCM) & Signal Processing (6)](#pulse-code-modulation-pcm--signal-processing-6)
@@ -58,9 +58,10 @@
 
 ---
 
-## Subnetting & IP Addressing (122)
+## Subnetting & IP Addressing (124)
 
-### Subnetting & CIDR Calculations (82)
+
+### Subnetting & CIDR Calculations (84)
 
 1. **An organization is granted the IPv4 network block 14.24.74.0/24 and needs to segment it into two subnets: Subnet A (requires 120 addresses) and Subnet B (requires 60 addresses). Allocating sequentially from the requirement first to maximize remaining address space, state only the Network Address (with its CIDR mask) and the Broadcast Address for both subnets.** [SO IT 25-07-2026]
 
@@ -1731,6 +1732,54 @@ Answer:
     - Addresses 192.168.10.88 to 192.168.10.255 stay free for future growth.
     - The /30 blocks for D and E are the standard choice for point-to-point links, where exactly two usable addresses are needed.
 
+
+83. **Given the network 192.168.0.0/24, divide it into 4 equal subnets. For each subnet, find the Network Address, Subnet Mask, Usable IP Range, and Broadcast Address.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: To create 4 equal subnets from a /24 network, borrow 2 bits because 2^2 = 4. The new prefix is /24 + 2 = /26 (Subnet Mask: 255.255.255.192). The block size per subnet is 256 / 4 = 64 addresses.
+
+    | Subnet # | Network Address | Subnet Mask | Usable Host IP Range | Broadcast Address |
+    |---|---|---|---|---|
+    | Subnet 1 | 192.168.0.0/26 | 255.255.255.192 | 192.168.0.1 – 192.168.0.62 | 192.168.0.63 |
+    | Subnet 2 | 192.168.0.64/26 | 255.255.255.192 | 192.168.0.65 – 192.168.0.126 | 192.168.0.127 |
+    | Subnet 3 | 192.168.0.128/26 | 255.255.255.192 | 192.168.0.129 – 192.168.0.190 | 192.168.0.191 |
+    | Subnet 4 | 192.168.0.192/26 | 255.255.255.192 | 192.168.0.193 – 192.168.0.254 | 192.168.0.255 |
+
+    - Each subnet provides 2^(32-26) - 2 = 64 - 2 = 62 usable host IP addresses.
+
+84. **Design a VLSM subnet scheme for network 10.100.0.0/22 to accommodate subnets for 250 hosts, 120 hosts, and 50 hosts. State the CIDR notation, subnet mask, network address, broadcast address, and usable IP range for each subnet.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: Sort host requirements in descending order: Subnet A (250 hosts), Subnet B (120 hosts), Subnet C (50 hosts).
+
+    - Step 1: Subnet A (250 hosts)
+      - Host bits needed: 2^h - 2 >= 250 => h = 8 bits (2^8 - 2 = 254 usable hosts).
+      - CIDR Prefix: 32 - 8 = /24. Subnet Mask: 255.255.255.0.
+      - Network Address: 10.100.0.0/24
+      - Usable IP Range: 10.100.0.1 – 10.100.0.254
+      - Broadcast Address: 10.100.0.255
+
+    - Step 2: Subnet B (120 hosts)
+      - Next available address: 10.100.1.0
+      - Host bits needed: 2^h - 2 >= 120 => h = 7 bits (2^7 - 2 = 126 usable hosts).
+      - CIDR Prefix: 32 - 7 = /25. Subnet Mask: 255.255.255.128.
+      - Network Address: 10.100.1.0/25
+      - Usable IP Range: 10.100.1.1 – 10.100.1.126
+      - Broadcast Address: 10.100.1.127
+
+    - Step 3: Subnet C (50 hosts)
+      - Next available address: 10.100.1.128
+      - Host bits needed: 2^h - 2 >= 50 => h = 6 bits (2^6 - 2 = 62 usable hosts).
+      - CIDR Prefix: 32 - 6 = /26. Subnet Mask: 255.255.255.192.
+      - Network Address: 10.100.1.128/26
+      - Usable IP Range: 10.100.1.129 – 10.100.1.190
+      - Broadcast Address: 10.100.1.191
+
+    - Summary Table:
+      | Subnet | Hosts Needed | CIDR | Subnet Mask | Network Address | Usable IP Range | Broadcast Address |
+      |---|---|---|---|---|---|---|
+      | A | 250 | /24 | 255.255.255.0 | 10.100.0.0 | 10.100.0.1 – 10.100.0.254 | 10.100.0.255 |
+      | B | 120 | /25 | 255.255.255.128 | 10.100.1.0 | 10.100.1.1 – 10.100.1.126 | 10.100.1.127 |
+      | C | 50 | /26 | 255.255.255.192 | 10.100.1.128 | 10.100.1.129 – 10.100.1.190 | 10.100.1.191 |
+
 ### IP Address Classes & Public/Private Ranges (28)
 
 1. **(a) IP address এবং MAC/MU এর পার্থক্য লেখ।**
@@ -2472,11 +2521,11 @@ Answer: The Domain Name System (DNS) is a hierarchical, decentralized naming sys
     - All five devices are inside the same 192.168.0.0/24 private network, so the packets are delivered directly, without a router or NAT.
     - The source and destination IP addresses sit in the IP (network layer) header and do not change while the packet stays in this LAN; only the MAC addresses change at each hop.
 
-## OSI & TCP/IP Reference Model (57)
+## OSI & TCP/IP Reference Model (58)
 
 > Best Tutorial: [GeeksforGeeks - Open Systems Interconnection Model (OSI)](https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/)
 
-### OSI Model (29)
+### OSI Model (30)
 
 1. **Mention the layers of the OSI Model and the function of each layer.** *[Combined Bank Officer (IT) 03.01.2026 debug it (ET: N/A)]*
 
@@ -3097,6 +3146,37 @@ Answer: The `Data Link layer (Layer 2)` converts a bit stream into frames.
 
    - Framing methods include character count, byte stuffing with flag bytes, and bit stuffing (inserting a 0 after five consecutive 1s, as HDLC does).
    - Other Data Link functions: physical addressing, error detection, flow control and media access control.
+
+
+30. **Draw and explain the 7 layers of the OSI Model.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: The Open Systems Interconnection (OSI) reference model is a 7-layer architectural framework developed by ISO for standardized network communications.
+
+    ```
+    +-----------------------------------------+
+    | 7. Application  (HTTP, DNS, SMTP, FTP)  |
+    +-----------------------------------------+
+    | 6. Presentation (SSL/TLS, JPEG, ASCII)  |
+    +-----------------------------------------+
+    | 5. Session      (RPC, NetBIOS, Sockets) |
+    +-----------------------------------------+
+    | 4. Transport    (TCP, UDP) - Segment    |
+    +-----------------------------------------+
+    | 3. Network      (IP, ICMP, OSPF) - Packet
+    +-----------------------------------------+
+    | 2. Data Link    (Ethernet, MAC) - Frame |
+    +-----------------------------------------+
+    | 1. Physical     (Bits, Cables, RJ-45)   |
+    +-----------------------------------------+
+    ```
+
+    - Layer 7 - Application Layer: Provides direct network interface to user applications and services (HTTP, FTP, SMTP, DNS).
+    - Layer 6 - Presentation Layer: Handles data formatting, syntax translation, data compression, and encryption/decryption (TLS, JPEG, ASCII).
+    - Layer 5 - Session Layer: Establishes, manages, synchronizes, and terminates communication sessions between local and remote applications.
+    - Layer 4 - Transport Layer: Provides end-to-end communication, flow control, segmentation, error recovery, and port addressing (TCP, UDP). PDU is Segment.
+    - Layer 3 - Network Layer: Manages logical addressing (IP) and determines path selection/routing across internetworks. PDU is Packet.
+    - Layer 2 - Data Link Layer: Handles physical node-to-node frame delivery, MAC addressing, error detection (CRC), and media access control. PDU is Frame.
+    - Layer 1 - Physical Layer: Transmits raw unstructured bit streams over physical transmission media (cables, connectors, electrical/optical signals).
 
 ### TCP/IP Model (12)
 
@@ -4430,7 +4510,635 @@ Answer: A computer network means an interconnected collection of two or more `au
    - Judged on `performance`, `reliability` and `security`.
    - In short: a computer network turns a room full of separate computers into one cooperating system.
 
+## Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (25)
+
+1. **** [http://BSCPL.bd.gov](http://BSCPL.bd.gov) is connected to multiple international ISPs, and users can successfully access other websites, but they are unable to access the [http://BSCPL.bd.gov](http://BSCPL.bd.gov) website. The network uses essential services such as DNS, DHCP, and HTTPS, each performing different functions in the communication process. Identify the roles of DNS, DHCP, and HTTPS, determine which component or configuration could be responsible for this site-specific failure, and explain the possible causes and troubleshooting steps. [BSCCPL AME 21-08-2026 (BUET)]
+
+Answer: Other sites work but only this one site fails. That single fact narrows the problem sharply: the internet connection, DHCP and the general routing are all fine, so the fault lies in something specific to BSCPL.bd.gov.
+
+Roles of the three services
+
+| Service | Role in the communication | Port |
+|---|---|---|
+| DNS | Translates the name BSCPL.bd.gov into an IP address. Without it the browser has no address to connect to | UDP/TCP 53 |
+| DHCP | Automatically gives each client an IP address, subnet mask, default gateway and DNS server address | UDP 67 (server), 68 (client) |
+| HTTPS | Carries the actual web request over TCP inside a TLS-encrypted channel, and authenticates the server through its certificate | TCP 443 |
+
+   Which component is responsible
+   - `DNS is the most likely cause`, because a failure limited to one domain while every other site works is the classic signature of a name-resolution or a certificate problem for that domain. DHCP can be ruled out immediately — if DHCP were broken, nothing at all would work.
+
+   Possible causes, grouped
+   - `DNS`: authoritative server for bd.gov down/unreachable; A record missing/wrong/mistyped; zone or domain registration expired; stale/poisoned resolver cache pointing to an old IP; split-horizon DNS returning an internal address to outside users; long TTL keeping an old record cached after a genuine IP change.
+   - `HTTPS/certificate`: TLS cert expired, wrong common name, or missing intermediate chain (browser blocks the site); only old TLS 1.0/1.1 supported; port 443 closed/firewalled.
+   - `Server/network`: web server down or overloaded; firewall/ACL dropping traffic to that IP; asymmetric routing or a black-holed route at one of the ISPs.
+
+   Troubleshooting steps, in order
+
+   - Step 1 — confirm it is DNS
+   ```
+   nslookup BSCPL.bd.gov
+   dig BSCPL.bd.gov +trace
+   ```
+   If no address is returned, the fault is DNS. If an address is returned, move to step 3.
+
+   - Step 2 — test with a different resolver: `nslookup BSCPL.bd.gov 8.8.8.8`. If Google's resolver answers but the local one doesn't, the local DNS/cache is at fault — flush with `ipconfig /flushdns` or `systemd-resolve --flush-caches`.
+   - Step 3 — test reachability of the resolved IP: `ping`, `tracert`, `telnet <IP> 443` — separates "unreachable host" from "service refused".
+   - Step 4 — bypass DNS: add a temporary hosts-file entry mapping the correct IP. If the site then loads, DNS is confirmed as the problem.
+   - Step 5 — check the certificate: `openssl s_client -connect BSCPL.bd.gov:443 -servername BSCPL.bd.gov` — check expiry, common name, chain.
+   - Step 6 — check from outside (external checker or mobile connection): works outside but not inside → problem is local (firewall, internal DNS view, proxy).
+   - Step 7 — check the server itself: confirm the web service is running, review logs, verify firewall allows 443.
+
+2. **Write down the DNS function.** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1449 (ET: N/A)]*
+
+Answer: DNS (Domain Name System) is the internet's naming service. Its main function is to translate human-readable domain names into machine-readable IP addresses.
+
+   Functions
+   - Name to IP resolution (forward lookup) — www.google.com becomes 142.250.190.78. This is the primary job, and it is why people never have to remember numbers.
+   - IP to name resolution (reverse lookup) — using PTR records in the in-addr.arpa zone. Mail servers rely on this to check that a sending IP matches its claimed name.
+   - Mail routing — MX records tell a sending mail server which host accepts mail for a domain.
+   - Load distribution — several A records for one name, or a short TTL, spread users across servers; this is how CDNs steer traffic.
+   - Service discovery — SRV records advertise which host and port provide a service.
+   - Aliasing — CNAME records point one name at another.
+   - Caching — resolvers store answers for the TTL period, which cuts traffic and speeds up later lookups.
+   - Hierarchy and delegation — the namespace is divided into zones, so no single server has to hold the whole internet.
+
+Common record types
+
+| Record | Purpose |
+|---|---|
+| A | Name to IPv4 address |
+| AAAA | Name to IPv6 address |
+| CNAME | Alias for another name |
+| MX | Mail exchanger |
+| NS | Name servers for the zone |
+| PTR | IP to name (reverse) |
+| SOA | Start of authority — zone parameters |
+| TXT | Free text; used for SPF, DKIM and domain verification |
+
+   - DNS uses port 53: UDP for ordinary queries, TCP for zone transfers and for responses larger than 512 bytes.
+
+3. **Why does the Domain Name System (DNS) primarily use UDP as its transport layer protocol instead of TCP? Describe the sequence of events that take place during the DNS name resolution process when a user enters www.companybd.com into a web browser and presses Enter.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1421 (ET: E-Zone)]*
+
+Answer:
+
+   Why DNS uses UDP rather than TCP
+   - Speed/low overhead — a query+reply is one small exchange; TCP's 3-way handshake would roughly triple the delay, and UDP's header (8 bytes vs TCP's 20) needs no connection setup/teardown.
+   - Small messages fit inside 512 bytes, so TCP's segmentation/reliability machinery isn't needed; a lost reply is simply retried (cheaper than TCP's retransmission logic for a one-shot request).
+   - Server scalability — UDP is stateless, so a busy resolver just answers and forgets instead of holding millions of open TCP connections.
+
+   When DNS does use TCP: zone transfers (AXFR/IXFR, must be reliable); any response over 512 bytes (server sets the TC flag, resolver retries over TCP — common with DNSSEC/IPv6); and encrypted variants DoT/DoH.
+
+   Sequence of events for www.companybd.com
+
+   - Step 1 — the browser checks its own cache, then the operating system cache, then the hosts file. If a valid entry exists, resolution stops here.
+   - Step 2 — if not cached, the OS sends a recursive query to the configured resolver, usually the ISP's or 8.8.8.8, on UDP port 53.
+   - Step 3 — the resolver checks its own cache. If it has the answer within its TTL, it returns it immediately.
+   - Step 4 — otherwise the resolver queries a root server. The root does not know the address, but replies with the name servers for `.com`. This is an iterative referral.
+   - Step 5 — the resolver queries the `.com` TLD server, which replies with the authoritative name servers for `companybd.com`.
+   - Step 6 — the resolver queries the authoritative server for companybd.com, which returns the A record for www with its IP address.
+   - Step 7 — the resolver caches the answer for the TTL period and returns it to the client, which also caches it.
+   - Step 8 — the browser now opens a TCP connection to that IP on port 443, completes the TLS handshake, sends the HTTP GET, and renders the page.
+
+   ```
+   Client --recursive--> Resolver --iterative--> Root (.)        "ask .com"
+                                 --iterative--> .com TLD         "ask ns1.companybd.com"
+                                 --iterative--> Authoritative     "93.184.x.x"
+   Client <---answer------ Resolver (caches it for the TTL)
+   ```
+   - Note the pattern: the client makes one recursive query; the resolver does the iterative work of walking down the hierarchy.
+
+4. **What is DHCP?** *[BCC Assistant Network Engineer 18.10.2025 compact it 1441 (ET: BCC)]*
+
+Answer: DHCP (Dynamic Host Configuration Protocol) is an application-layer protocol that automatically assigns IP addresses and other network settings to devices when they join a network.
+
+   What it supplies
+   - IP address, subnet mask, default gateway, DNS server addresses, and often the domain name, NTP server and lease time.
+
+   Key facts
+   - Ports: UDP 67 for the server, UDP 68 for the client.
+   - It works through the four-step `DORA` exchange: Discover, Offer, Request, Acknowledge.
+   - Addresses are leased for a limited time and must be renewed, normally at 50 percent of the lease (T1) and again at 87.5 percent (T2).
+   - A relay agent (IP helper) forwards DHCP broadcasts across a router, so one server can serve many subnets.
+
+   Advantages
+   - No manual configuration, so no typing errors and no duplicate addresses.
+   - Central management; a change to the gateway or DNS server is made once, on the server.
+   - Efficient reuse of a limited address pool as devices come and go.
+   - Essential for mobile devices that move between networks.
+
+   Disadvantages and risks
+   - No built-in authentication, so a rogue DHCP server can hand out a false gateway and intercept traffic. DHCP snooping on the switch is the defence.
+   - DHCP starvation, where an attacker requests every address in the pool. Port security limits it.
+   - If the server fails, new clients cannot obtain an address.
+
+   - Reservations tie one MAC address to one fixed IP, giving static-like stability with central management.
+
+5. **Which protocol is used by the ping tools?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+
+Answer: The ping tool uses `ICMP` (Internet Control Message Protocol).
+
+   - ping sends an ICMP Echo Request (Type 8) and waits for an ICMP Echo Reply (Type 0).
+   - ICMP is a Network layer (Layer 3) protocol carried directly inside IP, with protocol number 1. It uses no port numbers, because it is not a transport protocol.
+   - What ping reports: whether the host is reachable, the round-trip time in milliseconds, the TTL of the reply, and the percentage of packets lost.
+
+Other ICMP messages
+
+| Type | Message | Meaning |
+|---|---|---|
+| 0 | Echo Reply | Response to a ping |
+| 3 | Destination Unreachable | No route, or port closed |
+| 5 | Redirect | Use a better gateway |
+| 8 | Echo Request | The ping itself |
+| 11 | Time Exceeded | TTL reached zero — this is what traceroute exploits |
+
+   - Note: traceroute on Linux uses UDP with increasing TTL by default, while Windows tracert uses ICMP. Many firewalls block ICMP, so a failed ping does not always mean the host is down.
+
+6. **Which server can be used to dinamically assign IP address to the PCs is a LAN?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1452 (ET: N/A)]*
+
+Answer: A `DHCP server` (Dynamic Host Configuration Protocol server) dynamically assigns IP addresses to PCs on a LAN.
+
+   - It hands out the IP address, subnet mask, default gateway and DNS server addresses automatically, so no machine has to be configured by hand.
+   - It runs on UDP port 67, with clients on port 68, and uses the DORA exchange — Discover, Offer, Request, Acknowledge.
+   - It can be a dedicated server (Windows Server, Linux ISC DHCP), or the service built into a router or Layer 3 switch. Home routers all run one.
+   - Each address is given on a lease and returned to the pool when the lease expires, so a limited pool serves many devices over time.
+   - Reservations bind a specific MAC address to a fixed IP for printers and servers.
+   - If no DHCP server answers, a Windows client self-assigns an APIPA address from 169.254.0.0/16, which only allows local communication — that address is a clear sign the DHCP server is unreachable.
+
+7. **Explain how do DHCP work?** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 565 (ET: N/A)], [BREB Assistant Programmer (AP) 21.02.2025 compact it 1335 (ET: N/A)]*
+
+Answer: DHCP works through a four-step exchange known as `DORA` — Discover, Offer, Request, Acknowledge. It uses UDP port 67 (server) and 68 (client).
+
+   The four steps
+
+   - 1. DHCP DISCOVER — the client has no address, so it broadcasts to 255.255.255.255 from source 0.0.0.0, asking whether any DHCP server is present. The broadcast carries the client's MAC address.
+   - 2. DHCP OFFER — every DHCP server that hears the discover reserves a free address from its pool and replies with an offer containing that IP, the subnet mask, gateway, DNS servers and the lease time.
+   - 3. DHCP REQUEST — the client accepts one offer (normally the first that arrives) and broadcasts a request naming that server. The broadcast tells the other servers to release the addresses they had reserved.
+   - 4. DHCP ACK — the chosen server confirms the assignment, writes the binding into its database, and the client configures its interface. If the address has become unavailable it sends a DHCP NAK instead, and the client restarts from Discover.
+
+   ```
+   CLIENT                                  SERVER
+     |------- DHCP DISCOVER (broadcast) ----->|
+     |<------ DHCP OFFER  (IP proposed) ------|
+     |------- DHCP REQUEST (broadcast) ------>|
+     |<------ DHCP ACK   (confirmed) ---------|
+           client now has IP, mask, gateway, DNS
+   ```
+
+   Lease renewal
+   - T1, at 50 percent of the lease, the client unicasts a renewal request to the same server.
+   - T2, at 87.5 percent, if there was no reply, the client broadcasts to any server.
+   - If the lease expires with no reply, the client gives up the address and starts DORA again.
+   - `ipconfig /release` and `ipconfig /renew` force these steps manually.
+
+   Across subnets
+   - Routers do not forward broadcasts, so a DHCP relay agent (the `ip helper-address` command) converts the broadcast into a unicast towards the central server. That is how one server can serve many VLANs.
+
+   Security notes
+   - DHCP has no authentication. A rogue server can hand out a false gateway and become a man in the middle; DHCP snooping on the switch blocks offers from untrusted ports.
+   - DHCP starvation exhausts the pool with forged MAC addresses; port security limits the number of MACs per port.
+
+8. **SMTP, DNS, DHCP, NAT এর কাজ কি লিখ?** *[BTCL Junior Assistant Manager 2022 compact it 639 (ET: BUET)]*
+
+Answer: (Answered in English, as required for IT topics.)
+
+   SMTP (Simple Mail Transfer Protocol)
+   - Sends and relays email. It pushes a message from the client to its mail server, and from one mail server to the next, until it reaches the recipient's server.
+   - Ports: 25 for server-to-server relay, 587 for client submission with STARTTLS, 465 for implicit TLS.
+   - It is a push protocol and handles sending only. Retrieval is done by POP3 (port 110) or IMAP (port 143).
+
+   DNS (Domain Name System)
+   - Translates domain names into IP addresses (forward lookup) and IP addresses back into names (reverse lookup, using PTR records).
+   - Also directs mail with MX records, distributes load with multiple A records, and caches answers for the TTL period.
+   - Port 53: UDP for queries, TCP for zone transfers and large responses.
+
+   DHCP (Dynamic Host Configuration Protocol)
+   - Automatically assigns an IP address, subnet mask, default gateway and DNS servers to a client joining the network.
+   - Uses the DORA exchange over UDP ports 67 and 68; addresses are leased for a limited time and reused when returned.
+   - Removes manual configuration errors and address conflicts.
+
+   NAT (Network Address Translation)
+   - Translates private IP addresses into a public one, so many internal hosts can share a single public address. This is a major reason IPv4 has lasted so long.
+   - Types: static NAT (one-to-one), dynamic NAT (from a pool) and PAT or NAT overload (many-to-one, distinguished by port number — what home routers use).
+   - It also hides internal addressing, which gives a basic layer of security, but it breaks end-to-end connectivity and complicates protocols such as VoIP and FTP.
+
+9. **What is DNS? What is forward and reverse lookup DNS?** *[NSDA Assistant Maintenance Engineer Date: 04-03-2022 compact it 658 (ET: N/A)]*
+
+Answer:
+
+   What is DNS
+   - The Domain Name System is the internet's distributed naming service. It translates human-readable domain names into IP addresses, so users never have to remember numbers.
+   - It is hierarchical: root servers (.) at the top, then TLD servers (.com, .org, .bd), then authoritative servers for each individual domain. Each level delegates to the level below, so no single server holds the whole internet.
+   - It runs on port 53 — UDP for ordinary queries, TCP for zone transfers and large responses — and it caches answers for the TTL period.
+
+   Forward lookup
+   - Converts a `name into an IP address`, which is the normal direction. www.example.com -> 93.184.216.34.
+   - Uses A records (IPv4) and AAAA records (IPv6).
+   - It is what happens every time a browser opens a website.
+
+   Reverse lookup
+   - Converts an `IP address into a name`. 93.184.216.34 -> www.example.com.
+   - Uses PTR records held in the special zone `in-addr.arpa` for IPv4 (or ip6.arpa for IPv6). The IP is written backwards: 34.216.184.93.in-addr.arpa.
+   - Uses: email anti-spam checks (a mail server verifies that the sending IP has a matching PTR record), logging and diagnostics that show names instead of numbers, and troubleshooting with `nslookup <IP>` or `dig -x <IP>`.
+
+| Point | Forward lookup | Reverse lookup |
+|---|---|---|
+| Direction | Name -> IP | IP -> Name |
+| Record type | A / AAAA | PTR |
+| Zone | The normal domain zone | in-addr.arpa / ip6.arpa |
+| Main use | Browsing, any client connection | Mail validation, logging, diagnostics |
+
+10. **What is ICMP, SMTP, POP server, Boot loader and Clustering?** *[NSDA Assistant Maintenance Engineer Date: 04-03-2022 compact it 659 (ET: N/A)]*
+
+Answer:
+
+   ICMP (Internet Control Message Protocol)
+   - A Network layer protocol carried inside IP (protocol number 1) that reports errors and carries diagnostic messages. It uses no port numbers.
+   - Messages: Echo Request/Reply (ping), Destination Unreachable, Time Exceeded (used by traceroute), Redirect, Source Quench.
+   - It does not carry user data; it exists so that hosts and routers can report problems.
+
+   SMTP (Simple Mail Transfer Protocol)
+   - The application-layer protocol that sends and relays email, from client to server and between servers. Ports 25 (relay), 587 (submission with TLS) and 465 (implicit TLS).
+   - It is a push protocol; retrieval is handled by POP3 or IMAP. Related standards SPF, DKIM and DMARC verify the sender.
+
+   POP server (Post Office Protocol)
+   - A mail server that lets a client download messages from the mailbox, on port 110 (995 with SSL).
+   - POP3 normally downloads and then deletes the message from the server, so mail lives on one device and offline access is easy.
+   - IMAP (port 143, or 993 with SSL) is the alternative: it keeps mail on the server and synchronises folders and read status across many devices, which suits modern multi-device use.
+
+   Boot loader
+   - A small program that runs when a computer is switched on and loads the operating system kernel into memory.
+   - Sequence: BIOS or UEFI performs POST, reads the MBR or the EFI system partition, and hands control to the boot loader, which then loads the kernel.
+   - Examples: GRUB and LILO on Linux, Windows Boot Manager (bootmgr) on Windows, U-Boot on embedded systems. A multi-boot loader shows a menu of installed operating systems.
+
+   Clustering
+   - Joining several computers so they behave as one system, for higher availability and performance.
+   - Types: high-availability clusters (a standby takes over if the active node fails), load-balancing clusters (work is shared among nodes), and high-performance computing clusters (many nodes compute in parallel).
+   - Benefits: no single point of failure, scalability by adding nodes, and maintenance without downtime. Components include a heartbeat link, shared storage and a virtual IP that follows the active node.
+
+11. **Write a command how to find DNS www.egcb.gov.bd and which protocol uses?** *[EGCB Assistant Engineer (CSE) 2022 compact it 716 (ET: BUET)]*
+
+Answer:
+
+   Commands to find the DNS record
+   ```
+   nslookup www.egcb.gov.bd
+   dig www.egcb.gov.bd
+   dig www.egcb.gov.bd A +short
+   host www.egcb.gov.bd
+   ```
+   - `nslookup` works on both Windows and Linux. `dig` and `host` are the standard Linux tools and give more detail.
+   - To query a specific server: `nslookup www.egcb.gov.bd 8.8.8.8`
+   - To follow the full delegation chain from the root: `dig www.egcb.gov.bd +trace`
+   - For the reverse direction: `nslookup <IP>` or `dig -x <IP>`
+
+   Protocol used
+   - The query itself uses `DNS`, which runs on `UDP port 53`.
+   - TCP port 53 is used instead when the response is larger than 512 bytes (the server sets the TC flag and the resolver retries over TCP) and for zone transfers between name servers.
+   - Encrypted variants: DNS over TLS on port 853 and DNS over HTTPS on port 443.
+
+   Sample output shape
+   ```
+   Server:   8.8.8.8
+   Address:  8.8.8.8#53
+
+   Non-authoritative answer:
+   Name:     www.egcb.gov.bd
+   Address:  103.x.x.x
+   ```
+   - "Non-authoritative" means the answer came from a resolver's cache rather than from the domain's own authoritative server.
+
+12. **For the following description of various IP networking protocols write down the protocol name and its full form in the following table:** *[BTCL Assistant Manager (Technical) 2021 compact it 764 (ET: BUET)]*
+
+Answer: The description table was not printed with the question, so the standard IP networking protocols and their full forms are given.
+
+| Protocol | Full form | Layer | Function |
+|---|---|---|---|
+| IP | Internet Protocol | Network | Logical addressing and routing of packets |
+| TCP | Transmission Control Protocol | Transport | Reliable, connection-oriented, ordered delivery |
+| UDP | User Datagram Protocol | Transport | Fast, connectionless delivery with no guarantee |
+| ICMP | Internet Control Message Protocol | Network | Error reporting and diagnostics — ping, traceroute |
+| ARP | Address Resolution Protocol | Network / Data Link | Maps a known IP address to a MAC address |
+| RARP | Reverse Address Resolution Protocol | Network / Data Link | Maps a MAC address to an IP address (obsolete) |
+| DHCP | Dynamic Host Configuration Protocol | Application | Automatically assigns IP, mask, gateway and DNS |
+| DNS | Domain Name System | Application | Translates names to IP addresses and back |
+| HTTP | HyperText Transfer Protocol | Application | Transfers web pages, TCP port 80 |
+| HTTPS | HTTP Secure | Application | HTTP inside a TLS-encrypted channel, TCP port 443 |
+| FTP | File Transfer Protocol | Application | File transfer, TCP ports 20 and 21 |
+| SMTP | Simple Mail Transfer Protocol | Application | Sends and relays email, port 25/587 |
+| POP3 | Post Office Protocol version 3 | Application | Downloads mail from the server, port 110 |
+| IMAP | Internet Message Access Protocol | Application | Keeps and synchronises mail on the server, port 143 |
+| SNMP | Simple Network Management Protocol | Application | Monitors and manages network devices, port 161 |
+| Telnet | Telecommunication Network | Application | Remote login in plain text, port 23 |
+| SSH | Secure Shell | Application | Encrypted remote login, port 22 |
+| IGMP | Internet Group Management Protocol | Network | Multicast group membership |
+| OSPF | Open Shortest Path First | Network | Link-state interior routing protocol |
+| BGP | Border Gateway Protocol | Application over TCP 179 | Routing between autonomous systems |
+| NAT | Network Address Translation | Network | Translates private addresses to public |
+
+13. **(a) How does a browser retrieve IP address from URL?** *[BPSC Workshop Maintenance Engineer (CSE) 2021 compact it 794 (ET: N/A)]*
+
+Answer: The browser turns a URL into an IP address through DNS resolution, checking a series of caches first and only then querying the DNS hierarchy.
+
+   Step by step
+   - Step 1 — the browser parses the URL and extracts the hostname. From `https://www.example.com/page.html` the hostname is www.example.com.
+   - Step 2 — it checks its own DNS cache. Chrome keeps one; `chrome://net-internals/#dns` shows it.
+   - Step 3 — it asks the operating system, which checks the OS resolver cache (`ipconfig /displaydns` on Windows).
+   - Step 4 — the OS checks the hosts file, which overrides DNS entirely.
+   - Step 5 — if still unresolved, the OS sends a recursive query to the configured DNS resolver on UDP port 53.
+   - Step 6 — the resolver checks its own cache. If the record is present and within its TTL, it answers immediately.
+   - Step 7 — otherwise the resolver walks the hierarchy iteratively: a root server refers it to the `.com` TLD servers, the TLD servers refer it to the authoritative servers for example.com, and the authoritative server returns the A record.
+   - Step 8 — the resolver caches the answer for the TTL and returns it. The OS and the browser cache it too.
+   - Step 9 — the browser opens a TCP connection to that IP on port 443, completes the TLS handshake, sends the HTTP request and renders the response.
+
+   ```
+   Browser cache -> OS cache -> hosts file -> Resolver cache
+           -> Root (.) -> .com TLD -> Authoritative -> IP address
+   ```
+   - Caching at every level is what keeps this fast: most lookups never leave the machine, and few ever reach a root server.
+
+14. **(d) What is DNS? “TCP/IP is used in DNS”- justify the statement.** *[BPSC Workshop Maintenance Engineer (CSE) 2021 compact it 795 (ET: N/A)]*
+
+Answer:
+
+   What is DNS
+   - The Domain Name System is the internet's distributed, hierarchical naming service. It translates domain names into IP addresses and back, using port 53.
+   - Structure: root servers, TLD servers (.com, .org, .bd), and authoritative servers for each domain, with resolvers doing the lookup work on behalf of clients and caching the results for the TTL.
+   - Records include A, AAAA, CNAME, MX, NS, PTR, SOA and TXT.
+
+   Justification — "TCP/IP is used in DNS"
+   - DNS is an application-layer protocol of the TCP/IP suite. It cannot work on its own; it relies on the lower layers of TCP/IP for every message it sends. Concretely:
+
+   - It uses `UDP` (a TCP/IP transport protocol) on port 53 for ordinary queries and responses. UDP is chosen for speed, because a query is a single small exchange and a handshake would be wasteful.
+   - It uses `TCP` on port 53 when a response exceeds 512 bytes (the server sets the TC flag and the resolver retries over TCP) and for zone transfers between primary and secondary servers, which must be reliable and are large.
+   - It uses `IP` for addressing and routing: every DNS query is carried inside an IP packet from the resolver to the name server, and it is IP addresses that DNS ultimately returns.
+   - It is defined as part of the TCP/IP application layer in RFC 1034 and RFC 1035, alongside HTTP, SMTP and FTP.
+   - The dependency is mutual in practice: DNS needs TCP/IP to carry its messages, and TCP/IP applications need DNS to turn names into the addresses they must connect to.
+
+   - Conclusion: the statement is correct. DNS is a TCP/IP application-layer service that uses both UDP and TCP over IP, which is exactly why it is described as "using TCP/IP".
+
+15. **(b) How is Hierarchical DNS resolution done in Domain Naming System? Give an example resolution for xyz.uv.gov.bd domain name.** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 802 (ET: N/A)]*
+
+Answer:
+
+   Hierarchical DNS resolution
+   - The DNS namespace is a tree. No single server holds everything; each level knows only its children and delegates the rest.
+   ```
+                       . (root)
+                       |
+         +-------+-----+-----+-------+
+        com     org    net    bd    edu        <- top-level domains
+                               |
+                             gov.bd            <- second level
+                               |
+                             uv.gov.bd         <- sub-domain
+                               |
+                           xyz.uv.gov.bd       <- host
+   ```
+   - The client sends one recursive query to its resolver; the resolver then performs iterative queries down the tree.
+
+   Example — resolving xyz.uv.gov.bd
+
+   - Step 1 — the client asks its local resolver for xyz.uv.gov.bd (recursive query).
+   - Step 2 — the resolver checks its cache. If the answer is there and still within its TTL, it stops here.
+   - Step 3 — otherwise it queries a `root server`. The root does not know the address, but it returns the name servers for `.bd`.
+   - Step 4 — it queries the `.bd` TLD server, which returns the name servers for `gov.bd`.
+   - Step 5 — it queries the `gov.bd` server, which returns the name servers for `uv.gov.bd`.
+   - Step 6 — it queries the `uv.gov.bd` authoritative server, which finally returns the A record for `xyz.uv.gov.bd`, say 203.112.x.x.
+   - Step 7 — the resolver caches every referral and the final answer for their TTLs, then returns the address to the client.
+
+   ```
+   Client --recursive--> Resolver
+                           |--iterative--> Root        -> "ask .bd servers"
+                           |--iterative--> .bd         -> "ask gov.bd servers"
+                           |--iterative--> gov.bd      -> "ask uv.gov.bd servers"
+                           |--iterative--> uv.gov.bd   -> "203.112.x.x"
+   Client <--answer-------- Resolver
+   ```
+   - Why the hierarchy matters: it distributes both the data and the load, allows each organisation to manage its own zone, and makes the system scale to billions of names. Caching means a root server is rarely troubled — most queries are answered from a cache long before that.
+
+16. **What is Web cashing? Why we use web cashing?** *[Sonali Bank Ltd. Officer IT 2021 compact it 908 (ET: N/A)]*
+
+Answer:
+
+   What is web caching
+   - Web caching is storing a copy of a web resource — an HTML page, image, script or video segment — closer to the user, so that later requests are served from the copy instead of fetching it again from the origin server.
+   - A proxy server that does this is called a web cache or proxy cache.
+
+   Where caches exist
+   - Browser cache — on the user's own disk, private to that user.
+   - Proxy or organisational cache — one cache serving a whole office or campus.
+   - ISP cache — serving all of a provider's customers.
+   - CDN edge server — a distributed cache placed near users worldwide; this is the dominant form today.
+   - Reverse proxy — sitting in front of the origin server to protect it.
+
+   How it works
+   - The client requests a resource. If the cache holds a fresh copy (its expiry has not passed), it returns it immediately — a cache hit.
+   - If not, it forwards the request to the origin, stores the response and returns it — a cache miss.
+   - Freshness is controlled by HTTP headers: `Cache-Control: max-age`, `Expires`, `ETag` and `Last-Modified`. A conditional request (`If-None-Match`) lets the server reply `304 Not Modified` with no body, which is very cheap.
+
+   Why we use it
+   - Faster response — the content comes from nearby, so latency drops sharply. This is the single biggest reason.
+   - Less bandwidth used on the expensive upstream link, which matters greatly for an ISP or a campus.
+   - Reduced load on the origin server, so it can serve more users with the same hardware.
+   - Better availability — cached content may still be served when the origin is briefly unreachable.
+   - Lower cost, since bandwidth and server capacity are the two main expenses of a busy site.
+   - Better user experience and, indirectly, better search ranking.
+
+   Limitations
+   - Stale content if TTLs are set too long; personalised or private pages must not be cached (`Cache-Control: private, no-store`).
+   - Cache invalidation is genuinely hard — the usual solution is versioned file names such as `style.v3.css`.
+
+17. **What is DNS Resolver?** *[Sonali Bank Ltd. Officer IT 2021 compact it 908-909 (ET: N/A)]*
+
+Answer: A DNS resolver (also called a recursive resolver or recursive name server) is the DNS server that does the actual work of looking up a name on behalf of a client.
+
+   What it does
+   - Receives a recursive query from the client — "give me the IP address for www.example.com".
+   - Checks its own cache first. If a valid record is present, it answers straight away.
+   - If not, it performs iterative queries down the hierarchy: root server -> TLD server -> authoritative server.
+   - Caches the answer for its TTL, so later clients are served instantly.
+   - Returns the final answer to the client, marked "non-authoritative" if it came from cache.
+
+   Types of resolver
+   - Stub resolver — the small piece of code inside the operating system or browser. It cannot walk the hierarchy; it just forwards the query to a recursive resolver.
+   - Recursive resolver — the full resolver, run by an ISP or a public service, that does the hierarchy walk.
+   - Forwarding resolver — passes queries to another resolver rather than resolving them itself, common on office routers.
+
+   Common public resolvers
+   - Google 8.8.8.8 and 8.8.4.4, Cloudflare 1.1.1.1, Quad9 9.9.9.9, OpenDNS 208.67.222.222.
+
+   Why it matters
+   - It is the component that makes caching effective, so most lookups never reach a root or TLD server.
+   - Its choice affects speed, privacy and filtering — some resolvers block malicious domains, and DoH/DoT encrypt the query so it cannot be read or altered in transit.
+   - A misconfigured or poisoned resolver is a serious security problem, since it can silently send users to attacker-controlled addresses. DNSSEC validation at the resolver is the defence.
+
+18. **DNS server এবং DHCP server এর কাজ কী?** *[NESCO Junior Assistant Manager (ICT) 2021 compact it 911 (ET: BUET)]*
+
+Answer: (Answered in English, as required for IT topics.)
+
+   DNS server
+   - Translates domain names into IP addresses (forward lookup, A and AAAA records) and IP addresses back into names (reverse lookup, PTR records).
+   - Directs email using MX records, and supports aliases (CNAME), name servers (NS) and verification data (TXT, for SPF and DKIM).
+   - Works hierarchically — root, TLD, authoritative — and caches answers for the TTL period, which is what makes the whole system fast.
+   - Port 53: UDP for queries, TCP for zone transfers and large responses.
+   - Without DNS, users would have to type IP addresses for every site.
+
+   DHCP server
+   - Automatically assigns an IP address, subnet mask, default gateway and DNS server addresses to every device that joins the network.
+   - Uses the DORA exchange — Discover, Offer, Request, Acknowledge — over UDP ports 67 and 68.
+   - Addresses are leased for a limited time and returned to the pool when they expire, so a limited pool serves many devices.
+   - Reservations tie a specific MAC address to a fixed IP for printers and servers.
+   - Without DHCP, every device would need manual configuration, which is slow and causes duplicate-address errors.
+
+   How they work together
+   - DHCP tells a new client which DNS server to use. So DHCP configures the client, and DNS then lets that client find other hosts by name. A failure in DHCP stops a client getting on the network at all; a failure in DNS leaves it connected but unable to resolve names.
+
+19. **দূরবর্তী কম্পিউটার সংযোগ এর জন্য কোন প্রোটোকল ব্যবহার করা হয়?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 944 (ET: N/A)]*
+
+Answer: (Answered in English, as required for IT topics.) For connecting to a remote computer, the protocols used are:
+
+   - `SSH (Secure Shell)` — TCP port 22. The standard today. It provides an encrypted command-line session, plus secure file transfer through SCP and SFTP and port forwarding. It authenticates with a password or, better, a key pair.
+   - `Telnet` — TCP port 23. The older protocol for the same purpose, but everything including the password travels in plain text, so it must not be used over an untrusted network. SSH replaced it.
+   - `RDP (Remote Desktop Protocol)` — TCP port 3389. Microsoft's protocol for a full graphical Windows desktop, with encryption.
+   - `VNC (Virtual Network Computing)` — port 5900. A cross-platform graphical remote desktop; it should be tunnelled through SSH or a VPN, since it is weakly encrypted on its own.
+
+| Protocol | Port | Interface | Encrypted |
+|---|---|---|---|
+| SSH | 22 | Command line | Yes |
+| Telnet | 23 | Command line | No |
+| RDP | 3389 | Graphical (Windows) | Yes |
+| VNC | 5900 | Graphical (cross-platform) | Weak, tunnel it |
+
+   - Best practice for remote access: use SSH with key-based authentication, disable password login and root login, change the default port, and place the whole thing behind a VPN.
+
+20. **(a) Differentiate between DNS server and caches.** *[BPSC Assistant Programmer (ICT) 2019 compact it 1142 (ET: N/A)]*
+
+Answer: A DNS server is the machine that answers name queries; a DNS cache is the temporary store of answers it has already learned.
+
+| Point | DNS server | DNS cache |
+|---|---|---|
+| What it is | A service that resolves names to IP addresses | A temporary store of previous answers |
+| Where it lives | A dedicated server, ISP resolver or router | Inside the browser, the OS, the resolver or the router |
+| Data held | The authoritative zone file, or the full resolution capability | Only recently used records, and only while the TTL lasts |
+| Persistence | Permanent, administratively maintained | Temporary; entries expire with the TTL and are lost on flush |
+| Answer type | Authoritative if it owns the zone | Always non-authoritative |
+| Purpose | To provide resolution for the namespace it serves | To make repeated lookups fast and reduce query traffic |
+| Failure effect | Names cannot be resolved at all | Lookups become slower, and stale entries can point to a dead address |
+
+   How they work together
+   - A resolver is a DNS server that keeps a cache. On each query it looks in the cache first; only on a miss does it walk the hierarchy from root to TLD to authoritative server, and it then caches what it learns.
+   - Caching exists at several levels — browser, operating system, router, ISP resolver — so most queries never leave the user's own machine.
+   - Cache problems are flushed with `ipconfig /flushdns` on Windows or `systemd-resolve --flush-caches` on Linux; this is the standard fix after a site's IP address has changed.
+
+21. **What is the difference between DNS server and caches? What is the importance of DNS cache in World Wide Web?** *[Bangladesh Water Development Board Assistant Programmer 2018 compact it 1189 (ET: N/A)]*
+
+Answer:
+
+Difference between a DNS server and a cache
+
+| Point | DNS server | DNS cache |
+|---|---|---|
+| Nature | A service that resolves names | A temporary store of already-resolved answers |
+| Location | Dedicated server, ISP resolver, or router | Browser, OS, router, resolver |
+| Contents | Zone data, or full resolution capability | Only recent records, held for their TTL |
+| Lifetime | Permanent | Temporary, expires with the TTL |
+| Authority | Authoritative for the zones it owns | Always non-authoritative |
+| Purpose | To answer queries for the namespace | To answer repeat queries instantly |
+
+   Importance of the DNS cache to the World Wide Web
+   - Speed — a cached lookup takes microseconds; a full walk from root to TLD to authoritative server can take hundreds of milliseconds. Since a single modern web page may reference dozens of hostnames, caching removes a large part of page-load time.
+   - Scale — there are billions of DNS queries per second worldwide. Without caching, the 13 root server clusters and the TLD servers would be overwhelmed instantly. Caching is what makes the hierarchy survivable.
+   - Reduced bandwidth and cost, especially on expensive international links.
+   - Resilience — if an authoritative server briefly fails, cached records keep the site reachable until they expire.
+   - Better user experience, and indirectly better search ranking, because page load time is a ranking factor.
+
+   The trade-off
+   - Stale data. When a site changes its IP address, cached entries still point to the old one until the TTL expires. Administrators therefore lower the TTL before a planned migration.
+   - Cache poisoning — an attacker injects a false record so users are silently sent to a malicious server. DNSSEC, source-port randomisation and query ID randomisation are the defences.
+   - Fix for a client: `ipconfig /flushdns` on Windows, `systemd-resolve --flush-caches` on Linux.
+
+22. **Write short notes on DHCP and SMTP.** *[Bangladesh Bank Assistant Maintenance Engineer 2017 compact it 1227 (ET: N/A)]*
+
+**What is the DHCP in computer networking? What is the purpose of DHCP in network.** *[BRiCM Assistant Maintenance Engineer; Date: 24 Feburary, 2025 Exam Taker: BRiCM; Exam Type: Written [bitbox it book 41]]*
+
+Answer:
+
+   DHCP (Dynamic Host Configuration Protocol)
+   - An application-layer protocol that automatically gives a device joining a network its IP address, subnet mask, default gateway, DNS servers and lease time.
+   - Ports: UDP 67 (server) and UDP 68 (client).
+   - Works through the `DORA` exchange:
+     - Discover — the client broadcasts, looking for a server.
+     - Offer — servers reply with an available address and settings.
+     - Request — the client broadcasts its acceptance of one offer.
+     - Acknowledge — the chosen server confirms and records the binding.
+   - Addresses are leased, renewed at T1 (50 percent) and T2 (87.5 percent) of the lease, and returned to the pool when they expire.
+   - A relay agent (`ip helper-address`) forwards the broadcast across a router so one server can serve many subnets.
+   - Benefits: no manual configuration, no duplicate addresses, central management, efficient reuse of a limited pool.
+   - Risks: no authentication, so rogue servers and starvation attacks are possible. DHCP snooping and port security are the defences. If no server answers, a Windows client falls back to an APIPA address in 169.254.0.0/16.
+
+   SMTP (Simple Mail Transfer Protocol)
+   - The application-layer protocol used to send and relay email — from the client to its mail server, and from one mail server to the next.
+   - Ports: 25 for server-to-server relay, 587 for client submission with STARTTLS, 465 for implicit TLS.
+   - It is a push protocol and handles sending only; retrieval uses POP3 (110) or IMAP (143).
+   - A session is a simple text dialogue: HELO/EHLO, MAIL FROM, RCPT TO, DATA, then the message ending with a single dot, then QUIT. The server replies with codes such as 250 OK and 550 Rejected.
+   - Components: the Mail User Agent (the client program), the Mail Transfer Agent (Postfix, Sendmail, Exchange) and the Mail Delivery Agent that puts the message in the mailbox.
+   - Weakness: SMTP by itself does not verify the sender, which is why spam and spoofing are possible. SPF, DKIM and DMARC were added to authenticate the sending domain.
+
+23. **a. What is SQL, b. What is API c. What is recursion d. DNS port number?** *[Bangladesh Bridge Authority Post: Assistant Programmer; Date: 12 July, 2025 Exam Taker: IBA; Written: 80 Marks Tech: 3*10=30, Non-Tech: Bangla 10, Math 10, English 15, GK 15 [bitbox it book 91-92]]*
+
+Answer:
+   - a. SQL (Structured Query Language): A domain-specific standard programming language designed for managing, querying, defining, and manipulating data held in Relational Database Management Systems (RDBMS). Includes DDL (CREATE, ALTER), DML (SELECT, INSERT, UPDATE, DELETE), and DCL (GRANT, REVOKE).
+   - b. API (Application Programming Interface): A formalized set of definitions, rules, and communication protocols that enables disparate software systems to interact, exchange data, and leverage each other's functionalities (e.g., RESTful APIs, SOAP, GraphQL).
+   - c. Recursion: A computational method where a function solves a problem by calling itself repeatedly on smaller sub-problems until it reaches a terminating base case (e.g., factorial computation, DFS graph traversal).
+   - d. DNS Port Number: Port 53. Standard name resolution queries use UDP port 53 for low-latency lookups; zone transfers and responses exceeding 512 bytes use TCP port 53.
+
+
+24. **A system can successfully ping the public DNS IP 8.8.8.8, but cannot access web domains by name (e.g., website URL). What is the exact DNS/network issue, and how would you diagnose and resolve it step-by-step?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: The system has healthy Layer 1–3 network connectivity and valid default gateway routing (since pinging 8.8.8.8 succeeds), but lacks operational DNS name resolution at Layer 7.
+
+    - Exact Network Issue:
+      The client cannot resolve Fully Qualified Domain Names (FQDNs) to IP addresses. Possible causes:
+      - Missing or incorrect DNS server IP configured on the network adapter.
+      - DNS server IP is configured but unreachable/timing out.
+      - Outbound UDP/TCP port 53 traffic is blocked by a local firewall, router ACL, or ISP.
+      - Corrupted local DNS resolver cache.
+
+    - Step-by-Step Diagnosis and Resolution:
+      - Step 1: Check Current DNS Configuration
+        Run `ipconfig /all` (Windows) or `cat /etc/resolv.conf` (Linux). Verify whether valid DNS server IPs are assigned.
+      - Step 2: Test DNS Resolution Directly
+        Run `nslookup google.com` or `dig google.com`.
+        - If it returns "DNS request timed out" or "Server failed", DNS resolution is failing.
+        - Run `nslookup google.com 8.8.8.8` to force query against Google DNS:
+          - If it succeeds: The client's configured DNS server is dead.
+          - If it fails/times out: Outbound UDP/TCP port 53 is being blocked by a firewall or ISP.
+      - Step 3: Flush Local DNS Cache
+        Run `ipconfig /flushdns` (Windows) or `systemd-resolve --flush-caches` (Linux) to clear stale or poisoned entries.
+      - Step 4: Configure Valid Public DNS
+        Manually set or push via DHCP reliable DNS resolvers:
+        - Primary DNS: `8.8.8.8` (Google) or `1.1.1.1` (Cloudflare).
+        - Secondary DNS: `8.8.4.4` or `1.0.0.1`.
+      - Step 5: Verify Resolution
+        Ping `google.com` by domain name and open a web browser to confirm web access is restored.
+
+25. **A corporate network pool experiences exhaustion due to a high volume of transient guest devices. What lease duration parameters adjustment resolves this?** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+    Answer: Reduce the DHCP lease duration for the guest network pool from the typical default (e.g., 24–72 hours or 8 days) to a significantly shorter duration, typically between 1 to 4 hours (e.g., 1–2 hours in high-turnover environments).
+
+    - Why This Resolves Pool Exhaustion:
+      - Transient guest users (visitors, clients, delivery personnel) connect briefly and leave the premises.
+      - Under standard long lease durations, their allocated IP addresses remain locked and reserved in the DHCP lease table for days after they have left.
+      - Shortening the lease duration ensures that when transient devices leave and do not renew at the T1 timer (50% of lease time), the DHCP server expires the lease promptly and returns the IP address to the available free pool for new visitors.
+
+    - Additional Recommended Adjustments:
+      - Short Lease Time Configuration: Set guest DHCP scope lease time to 3600 seconds (1 hour) or 7200 seconds (2 hours).
+      - Subnet Expansion: Expand the guest subnet pool (e.g., enlarge from a /24 to a /23 or /22 subnet) if physical guest traffic volume exceeds the pool capacity.
+      - Enable Aggressive Lease Scavenging: Configure the DHCP server to reclaim abandoned or expired leases immediately.
+      - Separate Guest VLAN/Scope: Ensure the guest network has a dedicated DHCP scope isolated from corporate devices.
+
 ## Networking Devices (24)
+
 
 ### Networking Devices (Hub, Switch, Router, Bridge, Gateway) (19)
 
@@ -5024,588 +5732,6 @@ Comparison of Network Topologies:
 | Single Point of Failure | Backbone cable failure brings down entire network | Single node or link failure breaks the whole loop | Central switch failure downs the network; individual cable fault affects only that node | Root node or backbone failure isolates entire branch subtrees |
 | Scalability & Installation | Easy to install; difficult to troubleshoot when scaled | Easy to install; reconfiguration disrupts network | Very easy to add/remove devices without affecting others | Highly scalable for large corporate networks |
 | Data Collision | High collision risk; uses CSMA/CD | No collisions due to token-based transmission | Minimal collision (switches manage collision domains) | Low collision within switched branch segments |
-
-## Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (23)
-
-1. **** [http://BSCPL.bd.gov](http://BSCPL.bd.gov) is connected to multiple international ISPs, and users can successfully access other websites, but they are unable to access the [http://BSCPL.bd.gov](http://BSCPL.bd.gov) website. The network uses essential services such as DNS, DHCP, and HTTPS, each performing different functions in the communication process. Identify the roles of DNS, DHCP, and HTTPS, determine which component or configuration could be responsible for this site-specific failure, and explain the possible causes and troubleshooting steps. [BSCCPL AME 21-08-2026 (BUET)]
-
-Answer: Other sites work but only this one site fails. That single fact narrows the problem sharply: the internet connection, DHCP and the general routing are all fine, so the fault lies in something specific to BSCPL.bd.gov.
-
-Roles of the three services
-
-| Service | Role in the communication | Port |
-|---|---|---|
-| DNS | Translates the name BSCPL.bd.gov into an IP address. Without it the browser has no address to connect to | UDP/TCP 53 |
-| DHCP | Automatically gives each client an IP address, subnet mask, default gateway and DNS server address | UDP 67 (server), 68 (client) |
-| HTTPS | Carries the actual web request over TCP inside a TLS-encrypted channel, and authenticates the server through its certificate | TCP 443 |
-
-   Which component is responsible
-   - `DNS is the most likely cause`, because a failure limited to one domain while every other site works is the classic signature of a name-resolution or a certificate problem for that domain. DHCP can be ruled out immediately — if DHCP were broken, nothing at all would work.
-
-   Possible causes, grouped
-   - `DNS`: authoritative server for bd.gov down/unreachable; A record missing/wrong/mistyped; zone or domain registration expired; stale/poisoned resolver cache pointing to an old IP; split-horizon DNS returning an internal address to outside users; long TTL keeping an old record cached after a genuine IP change.
-   - `HTTPS/certificate`: TLS cert expired, wrong common name, or missing intermediate chain (browser blocks the site); only old TLS 1.0/1.1 supported; port 443 closed/firewalled.
-   - `Server/network`: web server down or overloaded; firewall/ACL dropping traffic to that IP; asymmetric routing or a black-holed route at one of the ISPs.
-
-   Troubleshooting steps, in order
-
-   - Step 1 — confirm it is DNS
-   ```
-   nslookup BSCPL.bd.gov
-   dig BSCPL.bd.gov +trace
-   ```
-   If no address is returned, the fault is DNS. If an address is returned, move to step 3.
-
-   - Step 2 — test with a different resolver: `nslookup BSCPL.bd.gov 8.8.8.8`. If Google's resolver answers but the local one doesn't, the local DNS/cache is at fault — flush with `ipconfig /flushdns` or `systemd-resolve --flush-caches`.
-   - Step 3 — test reachability of the resolved IP: `ping`, `tracert`, `telnet <IP> 443` — separates "unreachable host" from "service refused".
-   - Step 4 — bypass DNS: add a temporary hosts-file entry mapping the correct IP. If the site then loads, DNS is confirmed as the problem.
-   - Step 5 — check the certificate: `openssl s_client -connect BSCPL.bd.gov:443 -servername BSCPL.bd.gov` — check expiry, common name, chain.
-   - Step 6 — check from outside (external checker or mobile connection): works outside but not inside → problem is local (firewall, internal DNS view, proxy).
-   - Step 7 — check the server itself: confirm the web service is running, review logs, verify firewall allows 443.
-
-2. **Write down the DNS function.** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1449 (ET: N/A)]*
-
-Answer: DNS (Domain Name System) is the internet's naming service. Its main function is to translate human-readable domain names into machine-readable IP addresses.
-
-   Functions
-   - Name to IP resolution (forward lookup) — www.google.com becomes 142.250.190.78. This is the primary job, and it is why people never have to remember numbers.
-   - IP to name resolution (reverse lookup) — using PTR records in the in-addr.arpa zone. Mail servers rely on this to check that a sending IP matches its claimed name.
-   - Mail routing — MX records tell a sending mail server which host accepts mail for a domain.
-   - Load distribution — several A records for one name, or a short TTL, spread users across servers; this is how CDNs steer traffic.
-   - Service discovery — SRV records advertise which host and port provide a service.
-   - Aliasing — CNAME records point one name at another.
-   - Caching — resolvers store answers for the TTL period, which cuts traffic and speeds up later lookups.
-   - Hierarchy and delegation — the namespace is divided into zones, so no single server has to hold the whole internet.
-
-Common record types
-
-| Record | Purpose |
-|---|---|
-| A | Name to IPv4 address |
-| AAAA | Name to IPv6 address |
-| CNAME | Alias for another name |
-| MX | Mail exchanger |
-| NS | Name servers for the zone |
-| PTR | IP to name (reverse) |
-| SOA | Start of authority — zone parameters |
-| TXT | Free text; used for SPF, DKIM and domain verification |
-
-   - DNS uses port 53: UDP for ordinary queries, TCP for zone transfers and for responses larger than 512 bytes.
-
-3. **Why does the Domain Name System (DNS) primarily use UDP as its transport layer protocol instead of TCP? Describe the sequence of events that take place during the DNS name resolution process when a user enters www.companybd.com into a web browser and presses Enter.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1421 (ET: E-Zone)]*
-
-Answer:
-
-   Why DNS uses UDP rather than TCP
-   - Speed/low overhead — a query+reply is one small exchange; TCP's 3-way handshake would roughly triple the delay, and UDP's header (8 bytes vs TCP's 20) needs no connection setup/teardown.
-   - Small messages fit inside 512 bytes, so TCP's segmentation/reliability machinery isn't needed; a lost reply is simply retried (cheaper than TCP's retransmission logic for a one-shot request).
-   - Server scalability — UDP is stateless, so a busy resolver just answers and forgets instead of holding millions of open TCP connections.
-
-   When DNS does use TCP: zone transfers (AXFR/IXFR, must be reliable); any response over 512 bytes (server sets the TC flag, resolver retries over TCP — common with DNSSEC/IPv6); and encrypted variants DoT/DoH.
-
-   Sequence of events for www.companybd.com
-
-   - Step 1 — the browser checks its own cache, then the operating system cache, then the hosts file. If a valid entry exists, resolution stops here.
-   - Step 2 — if not cached, the OS sends a recursive query to the configured resolver, usually the ISP's or 8.8.8.8, on UDP port 53.
-   - Step 3 — the resolver checks its own cache. If it has the answer within its TTL, it returns it immediately.
-   - Step 4 — otherwise the resolver queries a root server. The root does not know the address, but replies with the name servers for `.com`. This is an iterative referral.
-   - Step 5 — the resolver queries the `.com` TLD server, which replies with the authoritative name servers for `companybd.com`.
-   - Step 6 — the resolver queries the authoritative server for companybd.com, which returns the A record for www with its IP address.
-   - Step 7 — the resolver caches the answer for the TTL period and returns it to the client, which also caches it.
-   - Step 8 — the browser now opens a TCP connection to that IP on port 443, completes the TLS handshake, sends the HTTP GET, and renders the page.
-
-   ```
-   Client --recursive--> Resolver --iterative--> Root (.)        "ask .com"
-                                 --iterative--> .com TLD         "ask ns1.companybd.com"
-                                 --iterative--> Authoritative     "93.184.x.x"
-   Client <---answer------ Resolver (caches it for the TTL)
-   ```
-   - Note the pattern: the client makes one recursive query; the resolver does the iterative work of walking down the hierarchy.
-
-4. **What is DHCP?** *[BCC Assistant Network Engineer 18.10.2025 compact it 1441 (ET: BCC)]*
-
-Answer: DHCP (Dynamic Host Configuration Protocol) is an application-layer protocol that automatically assigns IP addresses and other network settings to devices when they join a network.
-
-   What it supplies
-   - IP address, subnet mask, default gateway, DNS server addresses, and often the domain name, NTP server and lease time.
-
-   Key facts
-   - Ports: UDP 67 for the server, UDP 68 for the client.
-   - It works through the four-step `DORA` exchange: Discover, Offer, Request, Acknowledge.
-   - Addresses are leased for a limited time and must be renewed, normally at 50 percent of the lease (T1) and again at 87.5 percent (T2).
-   - A relay agent (IP helper) forwards DHCP broadcasts across a router, so one server can serve many subnets.
-
-   Advantages
-   - No manual configuration, so no typing errors and no duplicate addresses.
-   - Central management; a change to the gateway or DNS server is made once, on the server.
-   - Efficient reuse of a limited address pool as devices come and go.
-   - Essential for mobile devices that move between networks.
-
-   Disadvantages and risks
-   - No built-in authentication, so a rogue DHCP server can hand out a false gateway and intercept traffic. DHCP snooping on the switch is the defence.
-   - DHCP starvation, where an attacker requests every address in the pool. Port security limits it.
-   - If the server fails, new clients cannot obtain an address.
-
-   - Reservations tie one MAC address to one fixed IP, giving static-like stability with central management.
-
-5. **Which protocol is used by the ping tools?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
-
-Answer: The ping tool uses `ICMP` (Internet Control Message Protocol).
-
-   - ping sends an ICMP Echo Request (Type 8) and waits for an ICMP Echo Reply (Type 0).
-   - ICMP is a Network layer (Layer 3) protocol carried directly inside IP, with protocol number 1. It uses no port numbers, because it is not a transport protocol.
-   - What ping reports: whether the host is reachable, the round-trip time in milliseconds, the TTL of the reply, and the percentage of packets lost.
-
-Other ICMP messages
-
-| Type | Message | Meaning |
-|---|---|---|
-| 0 | Echo Reply | Response to a ping |
-| 3 | Destination Unreachable | No route, or port closed |
-| 5 | Redirect | Use a better gateway |
-| 8 | Echo Request | The ping itself |
-| 11 | Time Exceeded | TTL reached zero — this is what traceroute exploits |
-
-   - Note: traceroute on Linux uses UDP with increasing TTL by default, while Windows tracert uses ICMP. Many firewalls block ICMP, so a failed ping does not always mean the host is down.
-
-6. **Which server can be used to dinamically assign IP address to the PCs is a LAN?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1452 (ET: N/A)]*
-
-Answer: A `DHCP server` (Dynamic Host Configuration Protocol server) dynamically assigns IP addresses to PCs on a LAN.
-
-   - It hands out the IP address, subnet mask, default gateway and DNS server addresses automatically, so no machine has to be configured by hand.
-   - It runs on UDP port 67, with clients on port 68, and uses the DORA exchange — Discover, Offer, Request, Acknowledge.
-   - It can be a dedicated server (Windows Server, Linux ISC DHCP), or the service built into a router or Layer 3 switch. Home routers all run one.
-   - Each address is given on a lease and returned to the pool when the lease expires, so a limited pool serves many devices over time.
-   - Reservations bind a specific MAC address to a fixed IP for printers and servers.
-   - If no DHCP server answers, a Windows client self-assigns an APIPA address from 169.254.0.0/16, which only allows local communication — that address is a clear sign the DHCP server is unreachable.
-
-7. **Explain how do DHCP work?** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 565 (ET: N/A)], [BREB Assistant Programmer (AP) 21.02.2025 compact it 1335 (ET: N/A)]*
-
-Answer: DHCP works through a four-step exchange known as `DORA` — Discover, Offer, Request, Acknowledge. It uses UDP port 67 (server) and 68 (client).
-
-   The four steps
-
-   - 1. DHCP DISCOVER — the client has no address, so it broadcasts to 255.255.255.255 from source 0.0.0.0, asking whether any DHCP server is present. The broadcast carries the client's MAC address.
-   - 2. DHCP OFFER — every DHCP server that hears the discover reserves a free address from its pool and replies with an offer containing that IP, the subnet mask, gateway, DNS servers and the lease time.
-   - 3. DHCP REQUEST — the client accepts one offer (normally the first that arrives) and broadcasts a request naming that server. The broadcast tells the other servers to release the addresses they had reserved.
-   - 4. DHCP ACK — the chosen server confirms the assignment, writes the binding into its database, and the client configures its interface. If the address has become unavailable it sends a DHCP NAK instead, and the client restarts from Discover.
-
-   ```
-   CLIENT                                  SERVER
-     |------- DHCP DISCOVER (broadcast) ----->|
-     |<------ DHCP OFFER  (IP proposed) ------|
-     |------- DHCP REQUEST (broadcast) ------>|
-     |<------ DHCP ACK   (confirmed) ---------|
-           client now has IP, mask, gateway, DNS
-   ```
-
-   Lease renewal
-   - T1, at 50 percent of the lease, the client unicasts a renewal request to the same server.
-   - T2, at 87.5 percent, if there was no reply, the client broadcasts to any server.
-   - If the lease expires with no reply, the client gives up the address and starts DORA again.
-   - `ipconfig /release` and `ipconfig /renew` force these steps manually.
-
-   Across subnets
-   - Routers do not forward broadcasts, so a DHCP relay agent (the `ip helper-address` command) converts the broadcast into a unicast towards the central server. That is how one server can serve many VLANs.
-
-   Security notes
-   - DHCP has no authentication. A rogue server can hand out a false gateway and become a man in the middle; DHCP snooping on the switch blocks offers from untrusted ports.
-   - DHCP starvation exhausts the pool with forged MAC addresses; port security limits the number of MACs per port.
-
-8. **SMTP, DNS, DHCP, NAT এর কাজ কি লিখ?** *[BTCL Junior Assistant Manager 2022 compact it 639 (ET: BUET)]*
-
-Answer: (Answered in English, as required for IT topics.)
-
-   SMTP (Simple Mail Transfer Protocol)
-   - Sends and relays email. It pushes a message from the client to its mail server, and from one mail server to the next, until it reaches the recipient's server.
-   - Ports: 25 for server-to-server relay, 587 for client submission with STARTTLS, 465 for implicit TLS.
-   - It is a push protocol and handles sending only. Retrieval is done by POP3 (port 110) or IMAP (port 143).
-
-   DNS (Domain Name System)
-   - Translates domain names into IP addresses (forward lookup) and IP addresses back into names (reverse lookup, using PTR records).
-   - Also directs mail with MX records, distributes load with multiple A records, and caches answers for the TTL period.
-   - Port 53: UDP for queries, TCP for zone transfers and large responses.
-
-   DHCP (Dynamic Host Configuration Protocol)
-   - Automatically assigns an IP address, subnet mask, default gateway and DNS servers to a client joining the network.
-   - Uses the DORA exchange over UDP ports 67 and 68; addresses are leased for a limited time and reused when returned.
-   - Removes manual configuration errors and address conflicts.
-
-   NAT (Network Address Translation)
-   - Translates private IP addresses into a public one, so many internal hosts can share a single public address. This is a major reason IPv4 has lasted so long.
-   - Types: static NAT (one-to-one), dynamic NAT (from a pool) and PAT or NAT overload (many-to-one, distinguished by port number — what home routers use).
-   - It also hides internal addressing, which gives a basic layer of security, but it breaks end-to-end connectivity and complicates protocols such as VoIP and FTP.
-
-9. **What is DNS? What is forward and reverse lookup DNS?** *[NSDA Assistant Maintenance Engineer Date: 04-03-2022 compact it 658 (ET: N/A)]*
-
-Answer:
-
-   What is DNS
-   - The Domain Name System is the internet's distributed naming service. It translates human-readable domain names into IP addresses, so users never have to remember numbers.
-   - It is hierarchical: root servers (.) at the top, then TLD servers (.com, .org, .bd), then authoritative servers for each individual domain. Each level delegates to the level below, so no single server holds the whole internet.
-   - It runs on port 53 — UDP for ordinary queries, TCP for zone transfers and large responses — and it caches answers for the TTL period.
-
-   Forward lookup
-   - Converts a `name into an IP address`, which is the normal direction. www.example.com -> 93.184.216.34.
-   - Uses A records (IPv4) and AAAA records (IPv6).
-   - It is what happens every time a browser opens a website.
-
-   Reverse lookup
-   - Converts an `IP address into a name`. 93.184.216.34 -> www.example.com.
-   - Uses PTR records held in the special zone `in-addr.arpa` for IPv4 (or ip6.arpa for IPv6). The IP is written backwards: 34.216.184.93.in-addr.arpa.
-   - Uses: email anti-spam checks (a mail server verifies that the sending IP has a matching PTR record), logging and diagnostics that show names instead of numbers, and troubleshooting with `nslookup <IP>` or `dig -x <IP>`.
-
-| Point | Forward lookup | Reverse lookup |
-|---|---|---|
-| Direction | Name -> IP | IP -> Name |
-| Record type | A / AAAA | PTR |
-| Zone | The normal domain zone | in-addr.arpa / ip6.arpa |
-| Main use | Browsing, any client connection | Mail validation, logging, diagnostics |
-
-10. **What is ICMP, SMTP, POP server, Boot loader and Clustering?** *[NSDA Assistant Maintenance Engineer Date: 04-03-2022 compact it 659 (ET: N/A)]*
-
-Answer:
-
-   ICMP (Internet Control Message Protocol)
-   - A Network layer protocol carried inside IP (protocol number 1) that reports errors and carries diagnostic messages. It uses no port numbers.
-   - Messages: Echo Request/Reply (ping), Destination Unreachable, Time Exceeded (used by traceroute), Redirect, Source Quench.
-   - It does not carry user data; it exists so that hosts and routers can report problems.
-
-   SMTP (Simple Mail Transfer Protocol)
-   - The application-layer protocol that sends and relays email, from client to server and between servers. Ports 25 (relay), 587 (submission with TLS) and 465 (implicit TLS).
-   - It is a push protocol; retrieval is handled by POP3 or IMAP. Related standards SPF, DKIM and DMARC verify the sender.
-
-   POP server (Post Office Protocol)
-   - A mail server that lets a client download messages from the mailbox, on port 110 (995 with SSL).
-   - POP3 normally downloads and then deletes the message from the server, so mail lives on one device and offline access is easy.
-   - IMAP (port 143, or 993 with SSL) is the alternative: it keeps mail on the server and synchronises folders and read status across many devices, which suits modern multi-device use.
-
-   Boot loader
-   - A small program that runs when a computer is switched on and loads the operating system kernel into memory.
-   - Sequence: BIOS or UEFI performs POST, reads the MBR or the EFI system partition, and hands control to the boot loader, which then loads the kernel.
-   - Examples: GRUB and LILO on Linux, Windows Boot Manager (bootmgr) on Windows, U-Boot on embedded systems. A multi-boot loader shows a menu of installed operating systems.
-
-   Clustering
-   - Joining several computers so they behave as one system, for higher availability and performance.
-   - Types: high-availability clusters (a standby takes over if the active node fails), load-balancing clusters (work is shared among nodes), and high-performance computing clusters (many nodes compute in parallel).
-   - Benefits: no single point of failure, scalability by adding nodes, and maintenance without downtime. Components include a heartbeat link, shared storage and a virtual IP that follows the active node.
-
-11. **Write a command how to find DNS www.egcb.gov.bd and which protocol uses?** *[EGCB Assistant Engineer (CSE) 2022 compact it 716 (ET: BUET)]*
-
-Answer:
-
-   Commands to find the DNS record
-   ```
-   nslookup www.egcb.gov.bd
-   dig www.egcb.gov.bd
-   dig www.egcb.gov.bd A +short
-   host www.egcb.gov.bd
-   ```
-   - `nslookup` works on both Windows and Linux. `dig` and `host` are the standard Linux tools and give more detail.
-   - To query a specific server: `nslookup www.egcb.gov.bd 8.8.8.8`
-   - To follow the full delegation chain from the root: `dig www.egcb.gov.bd +trace`
-   - For the reverse direction: `nslookup <IP>` or `dig -x <IP>`
-
-   Protocol used
-   - The query itself uses `DNS`, which runs on `UDP port 53`.
-   - TCP port 53 is used instead when the response is larger than 512 bytes (the server sets the TC flag and the resolver retries over TCP) and for zone transfers between name servers.
-   - Encrypted variants: DNS over TLS on port 853 and DNS over HTTPS on port 443.
-
-   Sample output shape
-   ```
-   Server:   8.8.8.8
-   Address:  8.8.8.8#53
-
-   Non-authoritative answer:
-   Name:     www.egcb.gov.bd
-   Address:  103.x.x.x
-   ```
-   - "Non-authoritative" means the answer came from a resolver's cache rather than from the domain's own authoritative server.
-
-12. **For the following description of various IP networking protocols write down the protocol name and its full form in the following table:** *[BTCL Assistant Manager (Technical) 2021 compact it 764 (ET: BUET)]*
-
-Answer: The description table was not printed with the question, so the standard IP networking protocols and their full forms are given.
-
-| Protocol | Full form | Layer | Function |
-|---|---|---|---|
-| IP | Internet Protocol | Network | Logical addressing and routing of packets |
-| TCP | Transmission Control Protocol | Transport | Reliable, connection-oriented, ordered delivery |
-| UDP | User Datagram Protocol | Transport | Fast, connectionless delivery with no guarantee |
-| ICMP | Internet Control Message Protocol | Network | Error reporting and diagnostics — ping, traceroute |
-| ARP | Address Resolution Protocol | Network / Data Link | Maps a known IP address to a MAC address |
-| RARP | Reverse Address Resolution Protocol | Network / Data Link | Maps a MAC address to an IP address (obsolete) |
-| DHCP | Dynamic Host Configuration Protocol | Application | Automatically assigns IP, mask, gateway and DNS |
-| DNS | Domain Name System | Application | Translates names to IP addresses and back |
-| HTTP | HyperText Transfer Protocol | Application | Transfers web pages, TCP port 80 |
-| HTTPS | HTTP Secure | Application | HTTP inside a TLS-encrypted channel, TCP port 443 |
-| FTP | File Transfer Protocol | Application | File transfer, TCP ports 20 and 21 |
-| SMTP | Simple Mail Transfer Protocol | Application | Sends and relays email, port 25/587 |
-| POP3 | Post Office Protocol version 3 | Application | Downloads mail from the server, port 110 |
-| IMAP | Internet Message Access Protocol | Application | Keeps and synchronises mail on the server, port 143 |
-| SNMP | Simple Network Management Protocol | Application | Monitors and manages network devices, port 161 |
-| Telnet | Telecommunication Network | Application | Remote login in plain text, port 23 |
-| SSH | Secure Shell | Application | Encrypted remote login, port 22 |
-| IGMP | Internet Group Management Protocol | Network | Multicast group membership |
-| OSPF | Open Shortest Path First | Network | Link-state interior routing protocol |
-| BGP | Border Gateway Protocol | Application over TCP 179 | Routing between autonomous systems |
-| NAT | Network Address Translation | Network | Translates private addresses to public |
-
-13. **(a) How does a browser retrieve IP address from URL?** *[BPSC Workshop Maintenance Engineer (CSE) 2021 compact it 794 (ET: N/A)]*
-
-Answer: The browser turns a URL into an IP address through DNS resolution, checking a series of caches first and only then querying the DNS hierarchy.
-
-   Step by step
-   - Step 1 — the browser parses the URL and extracts the hostname. From `https://www.example.com/page.html` the hostname is www.example.com.
-   - Step 2 — it checks its own DNS cache. Chrome keeps one; `chrome://net-internals/#dns` shows it.
-   - Step 3 — it asks the operating system, which checks the OS resolver cache (`ipconfig /displaydns` on Windows).
-   - Step 4 — the OS checks the hosts file, which overrides DNS entirely.
-   - Step 5 — if still unresolved, the OS sends a recursive query to the configured DNS resolver on UDP port 53.
-   - Step 6 — the resolver checks its own cache. If the record is present and within its TTL, it answers immediately.
-   - Step 7 — otherwise the resolver walks the hierarchy iteratively: a root server refers it to the `.com` TLD servers, the TLD servers refer it to the authoritative servers for example.com, and the authoritative server returns the A record.
-   - Step 8 — the resolver caches the answer for the TTL and returns it. The OS and the browser cache it too.
-   - Step 9 — the browser opens a TCP connection to that IP on port 443, completes the TLS handshake, sends the HTTP request and renders the response.
-
-   ```
-   Browser cache -> OS cache -> hosts file -> Resolver cache
-           -> Root (.) -> .com TLD -> Authoritative -> IP address
-   ```
-   - Caching at every level is what keeps this fast: most lookups never leave the machine, and few ever reach a root server.
-
-14. **(d) What is DNS? “TCP/IP is used in DNS”- justify the statement.** *[BPSC Workshop Maintenance Engineer (CSE) 2021 compact it 795 (ET: N/A)]*
-
-Answer:
-
-   What is DNS
-   - The Domain Name System is the internet's distributed, hierarchical naming service. It translates domain names into IP addresses and back, using port 53.
-   - Structure: root servers, TLD servers (.com, .org, .bd), and authoritative servers for each domain, with resolvers doing the lookup work on behalf of clients and caching the results for the TTL.
-   - Records include A, AAAA, CNAME, MX, NS, PTR, SOA and TXT.
-
-   Justification — "TCP/IP is used in DNS"
-   - DNS is an application-layer protocol of the TCP/IP suite. It cannot work on its own; it relies on the lower layers of TCP/IP for every message it sends. Concretely:
-
-   - It uses `UDP` (a TCP/IP transport protocol) on port 53 for ordinary queries and responses. UDP is chosen for speed, because a query is a single small exchange and a handshake would be wasteful.
-   - It uses `TCP` on port 53 when a response exceeds 512 bytes (the server sets the TC flag and the resolver retries over TCP) and for zone transfers between primary and secondary servers, which must be reliable and are large.
-   - It uses `IP` for addressing and routing: every DNS query is carried inside an IP packet from the resolver to the name server, and it is IP addresses that DNS ultimately returns.
-   - It is defined as part of the TCP/IP application layer in RFC 1034 and RFC 1035, alongside HTTP, SMTP and FTP.
-   - The dependency is mutual in practice: DNS needs TCP/IP to carry its messages, and TCP/IP applications need DNS to turn names into the addresses they must connect to.
-
-   - Conclusion: the statement is correct. DNS is a TCP/IP application-layer service that uses both UDP and TCP over IP, which is exactly why it is described as "using TCP/IP".
-
-15. **(b) How is Hierarchical DNS resolution done in Domain Naming System? Give an example resolution for xyz.uv.gov.bd domain name.** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 802 (ET: N/A)]*
-
-Answer:
-
-   Hierarchical DNS resolution
-   - The DNS namespace is a tree. No single server holds everything; each level knows only its children and delegates the rest.
-   ```
-                       . (root)
-                       |
-         +-------+-----+-----+-------+
-        com     org    net    bd    edu        <- top-level domains
-                               |
-                             gov.bd            <- second level
-                               |
-                             uv.gov.bd         <- sub-domain
-                               |
-                           xyz.uv.gov.bd       <- host
-   ```
-   - The client sends one recursive query to its resolver; the resolver then performs iterative queries down the tree.
-
-   Example — resolving xyz.uv.gov.bd
-
-   - Step 1 — the client asks its local resolver for xyz.uv.gov.bd (recursive query).
-   - Step 2 — the resolver checks its cache. If the answer is there and still within its TTL, it stops here.
-   - Step 3 — otherwise it queries a `root server`. The root does not know the address, but it returns the name servers for `.bd`.
-   - Step 4 — it queries the `.bd` TLD server, which returns the name servers for `gov.bd`.
-   - Step 5 — it queries the `gov.bd` server, which returns the name servers for `uv.gov.bd`.
-   - Step 6 — it queries the `uv.gov.bd` authoritative server, which finally returns the A record for `xyz.uv.gov.bd`, say 203.112.x.x.
-   - Step 7 — the resolver caches every referral and the final answer for their TTLs, then returns the address to the client.
-
-   ```
-   Client --recursive--> Resolver
-                           |--iterative--> Root        -> "ask .bd servers"
-                           |--iterative--> .bd         -> "ask gov.bd servers"
-                           |--iterative--> gov.bd      -> "ask uv.gov.bd servers"
-                           |--iterative--> uv.gov.bd   -> "203.112.x.x"
-   Client <--answer-------- Resolver
-   ```
-   - Why the hierarchy matters: it distributes both the data and the load, allows each organisation to manage its own zone, and makes the system scale to billions of names. Caching means a root server is rarely troubled — most queries are answered from a cache long before that.
-
-16. **What is Web cashing? Why we use web cashing?** *[Sonali Bank Ltd. Officer IT 2021 compact it 908 (ET: N/A)]*
-
-Answer:
-
-   What is web caching
-   - Web caching is storing a copy of a web resource — an HTML page, image, script or video segment — closer to the user, so that later requests are served from the copy instead of fetching it again from the origin server.
-   - A proxy server that does this is called a web cache or proxy cache.
-
-   Where caches exist
-   - Browser cache — on the user's own disk, private to that user.
-   - Proxy or organisational cache — one cache serving a whole office or campus.
-   - ISP cache — serving all of a provider's customers.
-   - CDN edge server — a distributed cache placed near users worldwide; this is the dominant form today.
-   - Reverse proxy — sitting in front of the origin server to protect it.
-
-   How it works
-   - The client requests a resource. If the cache holds a fresh copy (its expiry has not passed), it returns it immediately — a cache hit.
-   - If not, it forwards the request to the origin, stores the response and returns it — a cache miss.
-   - Freshness is controlled by HTTP headers: `Cache-Control: max-age`, `Expires`, `ETag` and `Last-Modified`. A conditional request (`If-None-Match`) lets the server reply `304 Not Modified` with no body, which is very cheap.
-
-   Why we use it
-   - Faster response — the content comes from nearby, so latency drops sharply. This is the single biggest reason.
-   - Less bandwidth used on the expensive upstream link, which matters greatly for an ISP or a campus.
-   - Reduced load on the origin server, so it can serve more users with the same hardware.
-   - Better availability — cached content may still be served when the origin is briefly unreachable.
-   - Lower cost, since bandwidth and server capacity are the two main expenses of a busy site.
-   - Better user experience and, indirectly, better search ranking.
-
-   Limitations
-   - Stale content if TTLs are set too long; personalised or private pages must not be cached (`Cache-Control: private, no-store`).
-   - Cache invalidation is genuinely hard — the usual solution is versioned file names such as `style.v3.css`.
-
-17. **What is DNS Resolver?** *[Sonali Bank Ltd. Officer IT 2021 compact it 908-909 (ET: N/A)]*
-
-Answer: A DNS resolver (also called a recursive resolver or recursive name server) is the DNS server that does the actual work of looking up a name on behalf of a client.
-
-   What it does
-   - Receives a recursive query from the client — "give me the IP address for www.example.com".
-   - Checks its own cache first. If a valid record is present, it answers straight away.
-   - If not, it performs iterative queries down the hierarchy: root server -> TLD server -> authoritative server.
-   - Caches the answer for its TTL, so later clients are served instantly.
-   - Returns the final answer to the client, marked "non-authoritative" if it came from cache.
-
-   Types of resolver
-   - Stub resolver — the small piece of code inside the operating system or browser. It cannot walk the hierarchy; it just forwards the query to a recursive resolver.
-   - Recursive resolver — the full resolver, run by an ISP or a public service, that does the hierarchy walk.
-   - Forwarding resolver — passes queries to another resolver rather than resolving them itself, common on office routers.
-
-   Common public resolvers
-   - Google 8.8.8.8 and 8.8.4.4, Cloudflare 1.1.1.1, Quad9 9.9.9.9, OpenDNS 208.67.222.222.
-
-   Why it matters
-   - It is the component that makes caching effective, so most lookups never reach a root or TLD server.
-   - Its choice affects speed, privacy and filtering — some resolvers block malicious domains, and DoH/DoT encrypt the query so it cannot be read or altered in transit.
-   - A misconfigured or poisoned resolver is a serious security problem, since it can silently send users to attacker-controlled addresses. DNSSEC validation at the resolver is the defence.
-
-18. **DNS server এবং DHCP server এর কাজ কী?** *[NESCO Junior Assistant Manager (ICT) 2021 compact it 911 (ET: BUET)]*
-
-Answer: (Answered in English, as required for IT topics.)
-
-   DNS server
-   - Translates domain names into IP addresses (forward lookup, A and AAAA records) and IP addresses back into names (reverse lookup, PTR records).
-   - Directs email using MX records, and supports aliases (CNAME), name servers (NS) and verification data (TXT, for SPF and DKIM).
-   - Works hierarchically — root, TLD, authoritative — and caches answers for the TTL period, which is what makes the whole system fast.
-   - Port 53: UDP for queries, TCP for zone transfers and large responses.
-   - Without DNS, users would have to type IP addresses for every site.
-
-   DHCP server
-   - Automatically assigns an IP address, subnet mask, default gateway and DNS server addresses to every device that joins the network.
-   - Uses the DORA exchange — Discover, Offer, Request, Acknowledge — over UDP ports 67 and 68.
-   - Addresses are leased for a limited time and returned to the pool when they expire, so a limited pool serves many devices.
-   - Reservations tie a specific MAC address to a fixed IP for printers and servers.
-   - Without DHCP, every device would need manual configuration, which is slow and causes duplicate-address errors.
-
-   How they work together
-   - DHCP tells a new client which DNS server to use. So DHCP configures the client, and DNS then lets that client find other hosts by name. A failure in DHCP stops a client getting on the network at all; a failure in DNS leaves it connected but unable to resolve names.
-
-19. **দূরবর্তী কম্পিউটার সংযোগ এর জন্য কোন প্রোটোকল ব্যবহার করা হয়?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 944 (ET: N/A)]*
-
-Answer: (Answered in English, as required for IT topics.) For connecting to a remote computer, the protocols used are:
-
-   - `SSH (Secure Shell)` — TCP port 22. The standard today. It provides an encrypted command-line session, plus secure file transfer through SCP and SFTP and port forwarding. It authenticates with a password or, better, a key pair.
-   - `Telnet` — TCP port 23. The older protocol for the same purpose, but everything including the password travels in plain text, so it must not be used over an untrusted network. SSH replaced it.
-   - `RDP (Remote Desktop Protocol)` — TCP port 3389. Microsoft's protocol for a full graphical Windows desktop, with encryption.
-   - `VNC (Virtual Network Computing)` — port 5900. A cross-platform graphical remote desktop; it should be tunnelled through SSH or a VPN, since it is weakly encrypted on its own.
-
-| Protocol | Port | Interface | Encrypted |
-|---|---|---|---|
-| SSH | 22 | Command line | Yes |
-| Telnet | 23 | Command line | No |
-| RDP | 3389 | Graphical (Windows) | Yes |
-| VNC | 5900 | Graphical (cross-platform) | Weak, tunnel it |
-
-   - Best practice for remote access: use SSH with key-based authentication, disable password login and root login, change the default port, and place the whole thing behind a VPN.
-
-20. **(a) Differentiate between DNS server and caches.** *[BPSC Assistant Programmer (ICT) 2019 compact it 1142 (ET: N/A)]*
-
-Answer: A DNS server is the machine that answers name queries; a DNS cache is the temporary store of answers it has already learned.
-
-| Point | DNS server | DNS cache |
-|---|---|---|
-| What it is | A service that resolves names to IP addresses | A temporary store of previous answers |
-| Where it lives | A dedicated server, ISP resolver or router | Inside the browser, the OS, the resolver or the router |
-| Data held | The authoritative zone file, or the full resolution capability | Only recently used records, and only while the TTL lasts |
-| Persistence | Permanent, administratively maintained | Temporary; entries expire with the TTL and are lost on flush |
-| Answer type | Authoritative if it owns the zone | Always non-authoritative |
-| Purpose | To provide resolution for the namespace it serves | To make repeated lookups fast and reduce query traffic |
-| Failure effect | Names cannot be resolved at all | Lookups become slower, and stale entries can point to a dead address |
-
-   How they work together
-   - A resolver is a DNS server that keeps a cache. On each query it looks in the cache first; only on a miss does it walk the hierarchy from root to TLD to authoritative server, and it then caches what it learns.
-   - Caching exists at several levels — browser, operating system, router, ISP resolver — so most queries never leave the user's own machine.
-   - Cache problems are flushed with `ipconfig /flushdns` on Windows or `systemd-resolve --flush-caches` on Linux; this is the standard fix after a site's IP address has changed.
-
-21. **What is the difference between DNS server and caches? What is the importance of DNS cache in World Wide Web?** *[Bangladesh Water Development Board Assistant Programmer 2018 compact it 1189 (ET: N/A)]*
-
-Answer:
-
-Difference between a DNS server and a cache
-
-| Point | DNS server | DNS cache |
-|---|---|---|
-| Nature | A service that resolves names | A temporary store of already-resolved answers |
-| Location | Dedicated server, ISP resolver, or router | Browser, OS, router, resolver |
-| Contents | Zone data, or full resolution capability | Only recent records, held for their TTL |
-| Lifetime | Permanent | Temporary, expires with the TTL |
-| Authority | Authoritative for the zones it owns | Always non-authoritative |
-| Purpose | To answer queries for the namespace | To answer repeat queries instantly |
-
-   Importance of the DNS cache to the World Wide Web
-   - Speed — a cached lookup takes microseconds; a full walk from root to TLD to authoritative server can take hundreds of milliseconds. Since a single modern web page may reference dozens of hostnames, caching removes a large part of page-load time.
-   - Scale — there are billions of DNS queries per second worldwide. Without caching, the 13 root server clusters and the TLD servers would be overwhelmed instantly. Caching is what makes the hierarchy survivable.
-   - Reduced bandwidth and cost, especially on expensive international links.
-   - Resilience — if an authoritative server briefly fails, cached records keep the site reachable until they expire.
-   - Better user experience, and indirectly better search ranking, because page load time is a ranking factor.
-
-   The trade-off
-   - Stale data. When a site changes its IP address, cached entries still point to the old one until the TTL expires. Administrators therefore lower the TTL before a planned migration.
-   - Cache poisoning — an attacker injects a false record so users are silently sent to a malicious server. DNSSEC, source-port randomisation and query ID randomisation are the defences.
-   - Fix for a client: `ipconfig /flushdns` on Windows, `systemd-resolve --flush-caches` on Linux.
-
-22. **Write short notes on DHCP and SMTP.** *[Bangladesh Bank Assistant Maintenance Engineer 2017 compact it 1227 (ET: N/A)]*
-
-**What is the DHCP in computer networking? What is the purpose of DHCP in network.** *[BRiCM Assistant Maintenance Engineer; Date: 24 Feburary, 2025 Exam Taker: BRiCM; Exam Type: Written [bitbox it book 41]]*
-
-Answer:
-
-   DHCP (Dynamic Host Configuration Protocol)
-   - An application-layer protocol that automatically gives a device joining a network its IP address, subnet mask, default gateway, DNS servers and lease time.
-   - Ports: UDP 67 (server) and UDP 68 (client).
-   - Works through the `DORA` exchange:
-     - Discover — the client broadcasts, looking for a server.
-     - Offer — servers reply with an available address and settings.
-     - Request — the client broadcasts its acceptance of one offer.
-     - Acknowledge — the chosen server confirms and records the binding.
-   - Addresses are leased, renewed at T1 (50 percent) and T2 (87.5 percent) of the lease, and returned to the pool when they expire.
-   - A relay agent (`ip helper-address`) forwards the broadcast across a router so one server can serve many subnets.
-   - Benefits: no manual configuration, no duplicate addresses, central management, efficient reuse of a limited pool.
-   - Risks: no authentication, so rogue servers and starvation attacks are possible. DHCP snooping and port security are the defences. If no server answers, a Windows client falls back to an APIPA address in 169.254.0.0/16.
-
-   SMTP (Simple Mail Transfer Protocol)
-   - The application-layer protocol used to send and relay email — from the client to its mail server, and from one mail server to the next.
-   - Ports: 25 for server-to-server relay, 587 for client submission with STARTTLS, 465 for implicit TLS.
-   - It is a push protocol and handles sending only; retrieval uses POP3 (110) or IMAP (143).
-   - A session is a simple text dialogue: HELO/EHLO, MAIL FROM, RCPT TO, DATA, then the message ending with a single dot, then QUIT. The server replies with codes such as 250 OK and 550 Rejected.
-   - Components: the Mail User Agent (the client program), the Mail Transfer Agent (Postfix, Sendmail, Exchange) and the Mail Delivery Agent that puts the message in the mailbox.
-   - Weakness: SMTP by itself does not verify the sender, which is why spam and spoofing are possible. SPF, DKIM and DMARC were added to authenticate the sending domain.
-
-23. **a. What is SQL, b. What is API c. What is recursion d. DNS port number?** *[Bangladesh Bridge Authority Post: Assistant Programmer; Date: 12 July, 2025 Exam Taker: IBA; Written: 80 Marks Tech: 3*10=30, Non-Tech: Bangla 10, Math 10, English 15, GK 15 [bitbox it book 91-92]]*
-
-Answer:
-   - a. SQL (Structured Query Language): A domain-specific standard programming language designed for managing, querying, defining, and manipulating data held in Relational Database Management Systems (RDBMS). Includes DDL (CREATE, ALTER), DML (SELECT, INSERT, UPDATE, DELETE), and DCL (GRANT, REVOKE).
-   - b. API (Application Programming Interface): A formalized set of definitions, rules, and communication protocols that enables disparate software systems to interact, exchange data, and leverage each other's functionalities (e.g., RESTful APIs, SOAP, GraphQL).
-   - c. Recursion: A computational method where a function solves a problem by calling itself repeatedly on smaller sub-problems until it reaches a terminating base case (e.g., factorial computation, DFS graph traversal).
-   - d. DNS Port Number: Port 53. Standard name resolution queries use UDP port 53 for low-latency lookups; zone transfers and responses exceeding 512 bytes use TCP port 53.
 
 ## Transport Layer (TCP & UDP) (22)
 
@@ -6315,7 +6441,735 @@ Answer:
    - TCP/IP — Transmission Control Protocol / Internet Protocol
    - HTTPS — HyperText Transfer Protocol Secure
 
+## Routing Protocols & Route Configuration (22)
+
+
+### Routing Protocols & Route Configuration (21)
+
+1. **A BGP router receives multiple routes to the same destination network from different neighboring autonomous systems. The available routes are given in the following table, containing Path, LOCAL_PREF, AS_PATH, ORIGIN, and MED values. Using the standard BGP best-path selection rules, analyze the attributes in the given order and determine which path will be selected as the best route, showing the comparison and justification for each step.** [BSCCPL AME 21-08-2026 (BUET)]
+
+| Path | LOCAL_PREF | AS_PATH | ORIGIN | MED |
+|---|---|---|---|---|
+| Path 1 | 200 | 65001 65010 | IGP | 50 |
+| Path 2 | 150 | 65020 | IGP | 5 |
+| Path 3 | 200 | 65030 65040 | IGP | 10 |
+| Path 4 | 200 | 65050 65060 | IGP | 20 |
+
+   Answer: BGP evaluates attributes in a fixed order and stops at the first attribute that produces a single winner.
+
+   The BGP best-path selection order
+   - 1. Highest WEIGHT (Cisco proprietary, local to the router)
+   - 2. Highest LOCAL_PREF
+   - 3. Locally originated route (network / redistribute / aggregate)
+   - 4. Shortest AS_PATH
+   - 5. Lowest ORIGIN type (IGP < EGP < Incomplete)
+   - 6. Lowest MED
+   - 7. eBGP over iBGP
+   - 8. Lowest IGP metric to the next hop
+   - 9. Oldest eBGP path, then lowest router ID, then lowest neighbour address
+
+   Step-by-step comparison
+
+   Step 1 — WEIGHT
+   - Not given for any path, so all are equal at the default. No decision. Continue.
+
+Step 2 — LOCAL_PREF (highest wins)
+
+| Path | LOCAL_PREF | Result |
+|---|---|---|
+| Path 1 | 200 | survives |
+| Path 2 | 150 | `ELIMINATED` |
+| Path 3 | 200 | survives |
+| Path 4 | 200 | survives |
+
+   - Path 2 is removed even though it has the shortest AS_PATH and lowest MED — LOCAL_PREF is checked long before those, so a lower LOCAL_PREF loses regardless.
+
+   Step 3 — Locally originated
+   - None of the paths is locally originated; all are learned from neighbours. No decision.
+
+Step 4 — Shortest AS_PATH
+
+| Path | AS_PATH | Length |
+|---|---|---|
+| Path 1 | 65001 65010 | 2 |
+| Path 3 | 65030 65040 | 2 |
+| Path 4 | 65050 65060 | 2 |
+
+   - All remaining paths have length 2. Tie. Continue.
+
+   Step 5 — Lowest ORIGIN
+   - All three are `IGP`, which is the lowest (best) origin code. Tie. Continue.
+
+Step 6 — Lowest MED (lowest wins)
+
+| Path | MED | Result |
+|---|---|---|
+| Path 1 | 50 | eliminated |
+| Path 3 | `10` | `BEST` |
+| Path 4 | 20 | eliminated |
+
+   Conclusion
+   - The selected best path is `Path 3` (LOCAL_PREF 200, AS_PATH 65030 65040, ORIGIN IGP, MED 10).
+
+Justification summary
+
+| Step | Attribute | Outcome |
+|---|---|---|
+| 1 | Weight | All equal |
+| 2 | LOCAL_PREF | Path 2 eliminated (150 < 200) |
+| 3 | Local origin | None |
+| 4 | AS_PATH | All length 2, tie |
+| 5 | ORIGIN | All IGP, tie |
+| 6 | MED | Path 3 wins with 10 |
+
+   Important practical caveat
+   - By default BGP compares MED only between paths received from the `same` neighbouring AS. Here the three surviving paths come from AS 65001, AS 65030 and AS 65050 — three different neighbours — so on a real router the MED comparison would be skipped unless `bgp always-compare-med` is configured, and the decision would fall through to step 8 (lowest IGP metric to the next hop) or step 9 (lowest router ID).
+   - The question asks for the standard rules applied in the given order, so `Path 3` is the intended answer.
+
+2. **Static route Configuration: Configure R0 to reach PC1 you can assume any Vendor, Cisco, Huawei, juniper** *[Islami Bank PLC Senior Officer (Network/System) 14.03.2025 compact it 1331 (ET: BUET)]*
+
+Answer: A static route is configured manually and tells the router exactly which next hop to use for a given destination network.
+
+   Assumed topology
+   ```
+   PC0            R0            R1            PC1
+   192.168.1.10   Gi0/0         Gi0/0         192.168.2.10
+                  192.168.1.1   192.168.2.1
+                  Gi0/1 -------- Gi0/1
+                  10.0.0.1      10.0.0.2
+                       (WAN link 10.0.0.0/30)
+   ```
+   - R0 knows about 192.168.1.0/24 directly, but not about 192.168.2.0/24 where PC1 lives. A static route is needed.
+
+   Cisco IOS
+   ```
+   R0> enable
+   R0# configure terminal
+   R0(config)# interface GigabitEthernet0/0
+   R0(config-if)#  ip address 192.168.1.1 255.255.255.0
+   R0(config-if)#  no shutdown
+   R0(config-if)# exit
+   R0(config)# interface GigabitEthernet0/1
+   R0(config-if)#  ip address 10.0.0.1 255.255.255.252
+   R0(config-if)#  no shutdown
+   R0(config-if)# exit
+   !
+   ! static route to reach PC1's network through R1
+   R0(config)# ip route 192.168.2.0 255.255.255.0 10.0.0.2
+   R0(config)# end
+   R0# write memory
+   ```
+   - Syntax: `ip route <destination network> <mask> <next-hop IP | exit interface>`
+   - A default route would instead be `ip route 0.0.0.0 0.0.0.0 10.0.0.2`.
+
+   Return route on R1 (needed, or the reply cannot come back)
+   ```
+   R1(config)# ip route 192.168.1.0 255.255.255.0 10.0.0.1
+   ```
+
+   Huawei VRP
+   ```
+   [R0] interface GigabitEthernet0/0/1
+   [R0-GigabitEthernet0/0/1] ip address 10.0.0.1 255.255.255.252
+   [R0-GigabitEthernet0/0/1] quit
+   [R0] ip route-static 192.168.2.0 255.255.255.0 10.0.0.2
+   ```
+
+   Juniper Junos
+   ```
+   user@R0# set interfaces ge-0/0/1 unit 0 family inet address 10.0.0.1/30
+   user@R0# set routing-options static route 192.168.2.0/24 next-hop 10.0.0.2
+   user@R0# commit
+   ```
+
+   Verification
+   ```
+   R0# show ip route
+   R0# show ip route static
+   R0# ping 192.168.2.10
+   R0# traceroute 192.168.2.10
+   ```
+   - Points to remember: a static route needs a matching return route on the far side; the administrative distance of a static route is 1, so it beats any dynamic protocol; and on a broadcast link a next-hop IP address is preferred to an exit interface, because an exit interface alone forces proxy ARP.
+
+3. **What is OSPF? Briefly Explain.** *[DESCO Sub-Assistant Engineer 20.06.2025 compact it 1358 (ET: BUET)]*
+
+Answer: OSPF (Open Shortest Path First) is a link-state, classless interior gateway protocol used to find the best path inside one autonomous system. It is an open standard (RFC 2328), so it works between vendors.
+
+   How it works
+   - Step 1 — Neighbour discovery. Each router sends Hello packets to multicast 224.0.0.5 every 10 seconds on a broadcast link, and forms adjacencies with routers that agree on area, timers and authentication.
+   - Step 2 — Link-state advertisement. Each router describes its own links and their costs in an LSA and floods it to every router in the area.
+   - Step 3 — Link-state database. Every router in an area ends up with an identical LSDB, which is a complete map of the area's topology.
+   - Step 4 — SPF calculation. Each router runs `Dijkstra's shortest path first algorithm` on that map, placing itself at the root, and computes the lowest-cost path to every network.
+   - Step 5 — Routing table. The best paths are installed. Only incremental updates are flooded afterwards, plus a full refresh every 30 minutes.
+
+   Key characteristics
+   - Metric: `cost` = reference bandwidth ÷ interface bandwidth (lower is better). Runs directly over IP (protocol 89, no TCP/UDP). Administrative distance 110.
+   - Classless (carries subnet mask, supports VLSM/CIDR); converges fast since changes are flooded immediately; supports equal-cost multipath and MD5 authentication.
+
+   Areas: large networks are divided into areas to limit LSA flooding/SPF cost. Area 0 is the backbone; every other area connects to it via an ABR; an ASBR connects OSPF to an external domain.
+   - Three tables per router: neighbour, topology (LSDB), routing. DR/BDR are elected on broadcast networks to avoid full mesh adjacency (DR at multicast 224.0.0.6).
+
+   Advantages and drawbacks
+   - Advantages: fast convergence, no hop-count limit, efficient use of bandwidth, hierarchical and scalable, vendor neutral.
+   - Drawbacks: more CPU and memory than RIP, more complex to design and configure, and requires careful area planning.
+
+4. **Which of the following is a pair of routing protocol?** *[BCC Assistant Network Engineer 18.10.2025 compact it 1441 (ET: BCC)]*
+   * **(A) TCP and IP**
+   * **(B) HTTP and FTP**
+   * **(C) RIP and OSPF**
+   * **(D) ARP and RARP**
+
+   Answer: The correct option is `(C) RIP and OSPF`.
+
+   - RIP (Routing Information Protocol) — a distance-vector interior gateway protocol using hop count as its metric, with a maximum of 15 hops. Based on the Bellman-Ford algorithm.
+   - OSPF (Open Shortest Path First) — a link-state interior gateway protocol using cost (based on bandwidth) as its metric. Based on Dijkstra's algorithm.
+   - Both build and maintain the IP routing table, which is precisely what makes them routing protocols.
+
+Why the others are wrong
+
+| Option | What they actually are |
+|---|---|
+| (A) TCP and IP | TCP is a transport protocol, IP is a routed (not routing) protocol |
+| (B) HTTP and FTP | Application-layer protocols for web and file transfer |
+| (C) `RIP and OSPF` | `Both are routing protocols — correct` |
+| (D) ARP and RARP | Address resolution protocols, mapping between IP and MAC |
+
+   - Other routing protocols worth knowing: EIGRP (Cisco advanced distance vector), IS-IS (link state) and BGP (path vector, used between autonomous systems).
+   - Important distinction: a routed protocol (IP) carries user data; a routing protocol (RIP, OSPF, BGP) carries the information routers use to build their tables.
+
+5. **BGP is __________ protocol.** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+
+Answer: BGP is a `path vector` routing protocol, and it is the `exterior gateway protocol (EGP)` of the internet.
+
+   Key facts
+   - Full form: Border Gateway Protocol. Current version is BGP-4 (RFC 4271).
+   - Type: path vector — it advertises the complete AS_PATH, the list of autonomous systems a route has traversed, rather than a simple distance.
+   - Use: routing `between` autonomous systems. It is what ties the whole internet together.
+   - Transport: runs over `TCP port 179`, which gives it reliable delivery, so it needs no flooding mechanism of its own.
+   - Administrative distance: 20 for eBGP, 200 for iBGP.
+   - Metric: none in the usual sense. BGP chooses paths by `policy`, using attributes such as WEIGHT, LOCAL_PREF, AS_PATH length, ORIGIN and MED.
+
+   Two forms
+   - eBGP — between routers in different autonomous systems.
+   - iBGP — between routers inside the same autonomous system, to carry external routes across it.
+
+   Why the AS_PATH matters
+   - Besides choosing the shortest path in AS terms, the AS_PATH prevents loops: a router rejects any advertisement that already contains its own AS number.
+
+   - BGP is described as slow to converge and complex, but that is the price of carrying more than a million internet routes and of allowing each operator to express its own commercial routing policy.
+
+6. **BGP stands for __________?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
+
+Answer: BGP stands for `Border Gateway Protocol`.
+
+   - It is the exterior gateway protocol that routes traffic between autonomous systems, and it is what makes the global internet a single reachable network.
+   - Current version: BGP-4, defined in RFC 4271.
+   - It is a `path vector` protocol: it advertises the full AS_PATH, the list of autonomous systems a route has crossed.
+   - It runs over `TCP port 179`, so delivery is reliable and ordered.
+   - Administrative distance: 20 for eBGP, 200 for iBGP.
+   - It selects paths by policy — WEIGHT, LOCAL_PREF, AS_PATH length, ORIGIN, MED — not by a simple metric.
+   - The AS_PATH also prevents loops, since a router discards any route that already contains its own AS number.
+   - Scale: the global BGP table now carries well over a million IPv4 prefixes.
+
+7. **Which routing protocol use Dijkstra Algorithm?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
+
+Answer: `OSPF` (Open Shortest Path First) uses Dijkstra's algorithm, and so does `IS-IS`. Both are link-state protocols.
+
+   How Dijkstra is used in OSPF
+   - Every router floods LSAs describing its own links and their costs, so all routers in an area build an identical link-state database — a complete map of the topology.
+   - Each router then runs Dijkstra's Shortest Path First algorithm on that map, placing itself at the root of the tree.
+   - The algorithm repeatedly picks the nearest unvisited node, adds it to the tree, and relaxes the cost of its neighbours, until every network has a known lowest-cost path.
+   - Those results become the routing table.
+   - Metric: cost = reference bandwidth ÷ interface bandwidth, so faster links have lower cost.
+
+Algorithms used by the other protocols
+
+| Protocol | Type | Algorithm | Metric |
+|---|---|---|---|
+| RIP | Distance vector | Bellman-Ford | Hop count (max 15) |
+| `OSPF` | Link state | `Dijkstra (SPF)` | Cost from bandwidth |
+| IS-IS | Link state | `Dijkstra (SPF)` | Cost |
+| EIGRP | Advanced distance vector | DUAL (Diffusing Update Algorithm) | Composite: bandwidth and delay |
+| BGP | Path vector | Best-path selection by policy | Attributes, not a metric |
+
+   - Note the pattern: link-state protocols need the whole topology, which is exactly what Dijkstra requires. Distance-vector protocols know only what their neighbours tell them, which is why they use Bellman-Ford instead.
+
+8. **What is Routing? Explain different types of Routing? Why using benefit of an Adhoce routing? Which routing algorithm is used in shortest path algorithm?** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 525 (ET: MIST)]*
+
+Answer:
+
+   What is routing
+   - Routing is the process of selecting a path for traffic to travel from a source network to a destination network, and forwarding packets along that path. Routers do this using the destination IP address and a routing table, choosing the entry with the longest matching prefix.
+
+   Types of routing
+
+   1. Static routing — routes entered manually by the administrator.
+   - Advantages: no CPU or bandwidth overhead, complete control, secure, predictable.
+   - Disadvantages: no automatic reaction to a link failure, and unmanageable in a large network.
+
+   2. Default routing — a single route (0.0.0.0/0) used for everything not matched elsewhere. Typical on a stub network with one exit.
+
+   3. Dynamic routing — routers learn routes from each other automatically.
+   - Interior Gateway Protocols, used inside one autonomous system:
+     - Distance vector — RIP, IGRP. Each router tells its neighbours its whole table; Bellman-Ford.
+     - Link state — OSPF, IS-IS. Each router floods a description of its links; every router runs Dijkstra on a complete map.
+     - Advanced distance vector — EIGRP, which uses the DUAL algorithm and keeps a topology table.
+   - Exterior Gateway Protocol — BGP, a path vector protocol used between autonomous systems.
+
+   Benefits of ad hoc routing
+   - Used in MANETs and sensor networks with no fixed infrastructure and moving nodes — ideal for disaster relief, military and temporary field deployment.
+   - Self-organising and self-healing (nodes discover neighbours, repair routes on failure/movement), multi-hop reach via intermediate nodes, low cost and rapid deployment (no towers/cabling/controller), and no single point of failure.
+   - Protocol families: reactive (AODV, DSR — on-demand, low overhead), proactive (DSDV, OLSR — always-current tables, low latency), hybrid (ZRP).
+
+   Shortest path algorithm
+   - The classic shortest-path algorithm used in routing is `Dijkstra's algorithm`, employed by the link-state protocols OSPF and IS-IS.
+   - Distance-vector protocols such as RIP use the `Bellman-Ford` algorithm instead, which also finds shortest paths but converges more slowly and can suffer from the count-to-infinity problem.
+
+9. **(b) Distinguish between routing and forwarding. What are the advantages of net specific routing over host specific routing?** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 490 (ET: N/A)]*
+
+Answer:
+
+(a) Routing vs forwarding
+
+| Point | Routing | Forwarding |
+|---|---|---|
+| What it is | Deciding the paths — building the routing table | Moving one packet from an input port to the correct output port |
+| Time scale | Slow, in the background; seconds to minutes | Fast, per packet; nanoseconds |
+| Plane | Control plane | Data plane |
+| Inputs | Routing protocol messages, administrative configuration | The destination IP address in the packet header |
+| Output | The routing table (RIB), and from it the forwarding table (FIB) | The packet, sent out of one interface |
+| Implementation | Software, running RIP, OSPF, BGP | Hardware, ASIC or TCAM lookup |
+| Frequency | Runs when the topology changes | Runs for every single packet |
+
+   - Analogy: routing is drawing the road map; forwarding is a driver reading the signpost at one junction and turning.
+   - This separation is precisely what SDN exploits: it lifts the control plane out of the box and leaves only the forwarding plane behind.
+
+   (b) Advantages of network-specific routing over host-specific routing
+   - Host-specific routing keeps one entry per individual host; network-specific routing keeps one entry per whole network.
+
+   - Much smaller routing tables. One entry for 192.168.1.0/24 replaces up to 254 host entries. On the internet this is the difference between a workable table and an impossible one.
+   - Faster lookup, because there are fewer entries to search, which directly improves forwarding speed.
+   - Less memory and cheaper hardware, since TCAM is expensive.
+   - Less update traffic, because a network entry changes far less often than the set of hosts inside it.
+   - Easier administration — adding a new PC to an existing subnet needs no routing change anywhere.
+   - Better scalability, and it enables route aggregation (supernetting), where many networks are advertised as one prefix.
+   - Faster convergence, because fewer entries have to be recomputed and re-advertised.
+
+   - Host-specific routing is still used, sparingly, for special cases: a /32 route for a critical server, policy routing for one host, or troubleshooting. It is checked first, because the longest prefix always wins.
+
+10. **Consider the following routing table at an IP router:** *[BAPEX Assistant General Manager (ICT) 20.01.2023 compact it 461 (ET: BUET)]*
+
+| Network | Subnet mask | Outgoing Interface |
+|---|---|---|
+| 172.168.164.0 | 255.255.254.0 | Interface 0 |
+| 172.168.166.0 | 255.255.254.0 | Interface 1 |
+| 172.168.168.0 | 255.255.254.0 | Interface 2 |
+| 172.168.170.0 | 255.255.254.0 | Interface 3 |
+| 0.0.0.0 | Default | Interface 4 |
+
+**For each IP address in Group: I indentify the correct choice of the outgoing from Group: II using the entries from the routing table above.**
+
+| Group: I | Group: II |
+|---|---|
+| 172.168.165.121 | Interface 0 |
+| 172.168.167.151 | Interface 1 |
+| 172.168.163.151 | Interface 2 |
+| 172.168.171.92 | Interface 3 |
+| 0.0.0.0 | Interface 4 |
+
+*[BAPEX Assistant General Manager (ICT) 20.01.2023 compact it 462 (ET: BUET)]*
+
+   Answer: The router uses `longest prefix match`. Each mask is 255.255.254.0 (/23), so each entry covers 2 consecutive values in the third octet.
+
+Step 1 — work out the range of each entry
+
+| Network | Mask | Range covered | Interface |
+|---|---|---|---|
+| 172.168.164.0 | /23 | 172.168.164.0 – 172.168.165.255 | Interface 0 |
+| 172.168.166.0 | /23 | 172.168.166.0 – 172.168.167.255 | Interface 1 |
+| 172.168.168.0 | /23 | 172.168.168.0 – 172.168.169.255 | Interface 2 |
+| 172.168.170.0 | /23 | 172.168.170.0 – 172.168.171.255 | Interface 3 |
+| 0.0.0.0 | default | Everything else | Interface 4 |
+
+Step 2 — match each address
+
+| Group: I address | Falls in | Outgoing interface |
+|---|---|---|
+| 172.168.165.121 | 164.0 – 165.255 | `Interface 0` |
+| 172.168.167.151 | 166.0 – 167.255 | `Interface 1` |
+| 172.168.163.151 | No entry matches (163 < 164) | `Interface 4` (default) |
+| 172.168.171.92 | 170.0 – 171.255 | `Interface 3` |
+| 0.0.0.0 | Matches only the default route | `Interface 4` |
+
+   Working shown for the tricky ones
+   - 172.168.163.151 — the third octet 163 is below the lowest configured network, 164. No specific entry covers it, so the default route is used.
+   - 172.168.171.92 — 171 is the odd half of the 170/171 pair, so it belongs to 172.168.170.0/23.
+   - Note that Interface 2 (172.168.168.0/23, covering third octets 168 and 169) is not used by any address in this list.
+
+   - Rule to remember for a /23: the block always starts on an even third octet and covers that octet and the next one.
+
+11. **Define distance Vector and Link state routing protocols.** *[BPSC (Ministry of Home Affairs) Assistant Engineer 17.05.2022 compact it 635 (ET: N/A)]*
+
+Answer:
+
+   Distance vector routing
+   - Each router knows only the distance (metric) and direction (next hop) to every destination — hence "distance vector".
+   - It periodically sends its `entire routing table` to its `directly connected neighbours` only.
+   - On receiving a neighbour's table it applies the Bellman-Ford equation: cost to X through neighbour N = cost to N + N's cost to X, keeping the minimum.
+   - It has no map of the network; it trusts what neighbours say. This is "routing by rumour".
+   - Convergence is slow, and the count-to-infinity problem can occur; it is limited by split horizon, route poisoning, poison reverse and hold-down timers.
+   - Metric: usually hop count. RIP allows at most 15 hops, so 16 means unreachable.
+   - Examples: RIP, RIPv2, IGRP. EIGRP is an advanced form using the DUAL algorithm.
+   - Low CPU and memory use, easy to configure — suited to small networks.
+
+   Link state routing
+   - Each router discovers its own directly connected links and their costs, and floods this information as an LSA to `every router in the area`, not just to neighbours.
+   - Every router therefore builds an identical link-state database — a complete map of the topology.
+   - Each router independently runs `Dijkstra's SPF algorithm` on that map to compute the shortest path to every destination.
+   - Updates are sent only when something changes (plus a periodic refresh), and they are flooded immediately, so convergence is fast.
+   - Metric: cost, normally derived from bandwidth.
+   - Examples: OSPF, IS-IS.
+   - Needs more CPU and memory, and careful hierarchical design with areas — suited to large networks.
+
+| Point | Distance vector | Link state |
+|---|---|---|
+| Knowledge | Only what neighbours report | Full topology map |
+| Sends | Whole table, to neighbours | Link information, to everyone in the area |
+| Frequency | Periodic (RIP every 30 s) | On change only |
+| Algorithm | Bellman-Ford | Dijkstra |
+| Convergence | Slow | Fast |
+| Loops | Possible; needs split horizon and hold-down | Rare, because every router sees the same map |
+| Resources | Low CPU and memory | High CPU and memory |
+| Scale | Small networks | Large networks |
+
+12. **What are static and dynamic routing? Given their relative advantages.** *[BPSC (Ministry of Home Affairs) Assistant Engineer 17.05.2022 compact it 635 (ET: N/A)]*
+
+Answer:
+
+   Static routing
+   - Routes are entered manually by the administrator with a command such as `ip route 192.168.2.0 255.255.255.0 10.0.0.2`.
+   - The router never changes them by itself; if the path fails, traffic simply stops until someone edits the configuration.
+   - Administrative distance is 1, so a static route beats every dynamic protocol.
+
+   Dynamic routing
+   - Routers exchange information automatically using a routing protocol — RIP, OSPF, EIGRP, IS-IS or BGP — and build their tables themselves.
+   - When a link fails, the protocol detects it and recomputes an alternative path without human intervention.
+
+   Relative advantages
+
+   Advantages of static routing
+   - No CPU, memory or bandwidth overhead — nothing is exchanged between routers.
+   - Complete administrative control over exactly which path is used.
+   - More secure: no routing updates to intercept, spoof or poison.
+   - Predictable and easy to troubleshoot; the path never changes unexpectedly.
+   - Ideal for a small network, a stub site with one exit, or a backup route with a higher administrative distance (a floating static route).
+
+   Advantages of dynamic routing
+   - Automatic adaptation — a failed link is routed around within seconds, with no human action.
+   - Scalable — a network of hundreds of routers is impossible to maintain by hand.
+   - Less administrative work; adding a new network is advertised automatically.
+   - Load balancing across equal-cost (and in EIGRP, unequal-cost) paths.
+   - Chooses the best path by a real metric, and keeps choosing it as conditions change.
+   - Fewer human errors than manual entry.
+
+   Disadvantages of each
+   - Static: no fault tolerance, unmanageable at scale, and every change is a manual change.
+   - Dynamic: consumes CPU, memory and bandwidth; more complex to design and troubleshoot; and routing updates are a security surface, which is why authentication is used.
+
+   When to use which
+   - Static — small networks, stub sites, default routes to an ISP, backup routes, and specific policy exceptions.
+   - Dynamic — medium and large networks, any network with redundant paths, and anywhere fast automatic recovery is needed.
+   - Most real networks use both: dynamic routing internally, and a static default route pointing at the ISP.
+
+13. **What is Routing? Write down the difference between static routing and dynamic routing.** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 837-838 (ET: N/A)]*
+
+Answer:
+
+   What is routing
+   - Routing is the process of choosing a path for traffic from a source network to a destination network, and forwarding packets along it. A router looks at the destination IP address of each packet and consults its routing table, selecting the entry with the longest matching prefix.
+   - The routing table can be filled in three ways: directly connected networks, static routes and dynamic routing protocols.
+
+Static routing vs dynamic routing
+
+| Point | Static routing | Dynamic routing |
+|---|---|---|
+| Configuration | Entered manually by the administrator | Learned automatically by a routing protocol |
+| Adaptation | None; a failed link stops traffic | Automatic reroute within seconds |
+| Protocols used | None | RIP, OSPF, EIGRP, IS-IS, BGP |
+| CPU and memory | Almost none | Significant |
+| Bandwidth | None used | Routing updates consume bandwidth |
+| Administrative distance | 1 | RIP 120, OSPF 110, EIGRP 90, eBGP 20 |
+| Security | High — nothing to intercept or spoof | Lower; updates need authentication |
+| Scalability | Poor beyond a few routers | Excellent |
+| Complexity | Simple to write, hard to maintain at scale | Complex to design, easy to maintain |
+| Predictability | Completely predictable | Path may change with conditions |
+| Best suited to | Small or stub networks, default routes, backup routes | Medium and large networks with redundant paths |
+
+   - Most production networks combine the two: a dynamic protocol inside the organisation, and a static default route towards the ISP.
+   - A floating static route (a static route with a deliberately high administrative distance) is a common way to provide a backup path that only activates when the dynamic route disappears.
+
+14. **Name of the Algorithm RIP, OSPF and EIGRP routing protocol.** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 838 (ET: N/A)]*
+
+Answer: The algorithm used by each protocol.
+
+| Protocol | Full form | Type | Algorithm | Metric |
+|---|---|---|---|---|
+| RIP | Routing Information Protocol | Distance vector | `Bellman-Ford` | Hop count, maximum 15 |
+| OSPF | Open Shortest Path First | Link state | `Dijkstra (Shortest Path First)` | Cost = reference bandwidth ÷ interface bandwidth |
+| EIGRP | Enhanced Interior Gateway Routing Protocol | Advanced distance vector (hybrid) | `DUAL — Diffusing Update Algorithm` | Composite: bandwidth and delay by default |
+
+   Brief notes
+   - RIP / Bellman-Ford — each router adds one hop to what its neighbours report and keeps the minimum. Simple, but slow to converge and vulnerable to count-to-infinity, which is why split horizon and hold-down timers are needed. Updates every 30 seconds. Administrative distance 120.
+   - OSPF / Dijkstra — every router floods LSAs, builds an identical map of the area, and computes the shortest-path tree with itself at the root. Fast convergence, no hop limit, scales with areas. Runs on IP protocol 89. Administrative distance 110.
+   - EIGRP / DUAL — keeps a topology table with a successor (best route) and a feasible successor (a pre-verified loop-free backup). If the successor fails, the feasible successor is installed immediately with no recomputation, which gives near-instant convergence. Administrative distance 90 (internal). It is Cisco-originated but was published as RFC 7868.
+
+   - Also worth knowing: IS-IS uses Dijkstra like OSPF, and BGP uses no shortest-path algorithm at all — it selects by policy attributes.
+
+15. **What is Autonomous system? What is the difference between Link state routing protocol and Distance vector routing protocol?** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 838-839 (ET: N/A)]*
+
+Answer:
+
+   What is an autonomous system
+   - An Autonomous System (AS) is a collection of IP networks and routers under a single administrative authority that presents a common, clearly defined routing policy to the internet.
+   - Each AS is identified by a globally unique Autonomous System Number (ASN), assigned by IANA through the regional registries. ASNs were originally 16 bits (1–65535) and are now 32 bits; 64512–65534 is reserved for private use.
+   - Examples: an ISP, a large university, a bank with its own internet presence, or a content provider such as Google (AS15169).
+   - Routing inside an AS uses an Interior Gateway Protocol (RIP, OSPF, EIGRP, IS-IS); routing between autonomous systems uses the Exterior Gateway Protocol BGP.
+   - The purpose of the concept is scalability: the internet is not treated as millions of individual routers but as tens of thousands of autonomous systems, each of which internally does what it likes.
+
+Link state vs distance vector
+
+| Point | Distance vector | Link state |
+|---|---|---|
+| What each router knows | Distance and next hop only, as reported by neighbours | The full topology of the area |
+| What it sends | Its entire routing table | Information about its own links (LSAs) |
+| Sends to | Directly connected neighbours only | Every router in the area, by flooding |
+| When it sends | Periodically (RIP every 30 s) plus on change | Only when something changes, plus periodic refresh |
+| Algorithm | Bellman-Ford | Dijkstra (SPF) |
+| Convergence | Slow | Fast |
+| Loop risk | Real; needs split horizon, poison reverse, hold-down | Very low, since all routers share one map |
+| Count to infinity | Possible | Not possible |
+| CPU and memory | Low | High |
+| Bandwidth used | Higher (whole table, repeatedly) | Lower after the initial flood |
+| Hierarchy | None | Areas, with a backbone area 0 |
+| Scale | Small networks | Large networks |
+| Examples | RIP, RIPv2, IGRP | OSPF, IS-IS |
+
+   - EIGRP sits between the two: it is a distance-vector protocol at heart, but its DUAL algorithm and topology table give it link-state-like convergence speed.
+
+16. **Cost calculation of EIGRP formula.** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 839 (ET: N/A)]*
+
+Answer: EIGRP uses a composite metric built from up to five components, weighted by the K values.
+
+   Full formula
+   ```
+   Metric = 256 × [ (K1 × Bandwidth) + (K2 × Bandwidth) / (256 − Load) + (K3 × Delay) ]
+                 × [ K5 / (Reliability + K4) ]
+   ```
+   - The last bracket is applied only when K5 is not zero.
+
+   Default K values
+   ```
+   K1 = 1, K2 = 0, K3 = 1, K4 = 0, K5 = 0
+   ```
+
+   Simplified default formula
+   - With the defaults, the load, reliability and MTU terms drop out entirely:
+   ```
+   Metric = 256 × (Bandwidth + Delay)
+   ```
+   where
+   ```
+   Bandwidth = 10,000,000 / (minimum bandwidth in kbps along the path)
+   Delay     = (sum of all interface delays in microseconds) / 10
+   ```
+
+   Worked example
+   - Path: FastEthernet (100,000 kbps, delay 100 µs) then Serial (1544 kbps, delay 20,000 µs).
+   - Minimum bandwidth along the path = 1544 kbps
+   ```
+   Bandwidth term = 10,000,000 / 1544        = 6476  (integer division)
+   Delay term     = (100 + 20,000) / 10      = 2010
+   Metric         = 256 × (6476 + 2010)      = 256 × 8486 = 2,172,416
+   ```
+
+   Points to remember
+   - Only the `minimum` bandwidth on the whole path is used, but the `sum` of all delays.
+   - Bandwidth is expressed in kbps and delay in tens of microseconds; both use integer arithmetic, so remainders are discarded.
+   - Load and reliability are excluded by default because they change constantly, and a metric that keeps changing causes route flapping.
+   - The K values must match on both routers or the neighbour adjacency will not form.
+   - Administrative distance: 90 for internal EIGRP, 170 for external.
+
+17. **Given a totology of distance vector routing. Find the table of each node for the 1^{\text{st}} route.** *[JGTDSL Assistant Engineer (CSE) 08.10.2021 compact it 859-860 (ET: N/A)]*
+
+Answer: The topology figure was not printed with the question, so the distance-vector procedure is given with a worked example that can be adapted to any topology.
+
+   The algorithm (Bellman-Ford, as used by RIP)
+   - Step 1 — Initialisation. Each node's table contains 0 to itself, the link cost to each direct neighbour, and infinity to every other node.
+   - Step 2 — Exchange. Each node sends its whole distance vector to its direct neighbours only.
+   - Step 3 — Update. On receiving neighbour N's vector, node X computes for every destination D:
+   ```
+   cost(X, D) = min over all neighbours N of [ cost(X, N) + cost(N, D) ]
+   ```
+   and records N as the next hop for the minimum.
+   - Step 4 — Repeat until no table changes. That state is convergence.
+
+   Worked example
+   ```
+           2          3
+      A -------- B -------- C
+       \                   /
+        \_______ 7 _______/
+   ```
+
+Initial tables (round 0 — direct links only)
+
+| From A | Cost | Next hop |
+|---|---|---|
+| A | 0 | — |
+| B | 2 | B |
+| C | 7 | C |
+
+| From B | Cost | Next hop |
+|---|---|---|
+| A | 2 | A |
+| B | 0 | — |
+| C | 3 | C |
+
+| From C | Cost | Next hop |
+|---|---|---|
+| A | 7 | A |
+| B | 3 | B |
+| C | 0 | — |
+
+   After the first exchange (round 1)
+   - A learns from B: cost to C via B = 2+3 = `5` (better than direct 7) → A updates. C learns from B: cost to A via B = 3+2 = `5` (better than direct 7) → C updates. B already has the best routes, so no change.
+
+| From A | Cost | Next hop |
+|---|---|---|
+| A | 0 | — |
+| B | 2 | B |
+| C | `5` | `B` |
+
+| From C | Cost | Next hop |
+|---|---|---|
+| A | `5` | `B` |
+| B | 3 | B |
+| C | 0 | — |
+
+   - Round 2 produces no further change, so the network has converged.
+
+   Key points: each node knows only distances/next hops, never the full topology ("routing by rumour"); convergence is slow and count-to-infinity can occur on link failure (countered by split horizon, poison reverse, hold-down timers); RIP uses hop count, max 15 (16 = unreachable). <!-- verify -->
+
+18. **What is difference between link state routing and distance vector routing?** *[Sonali Bank Ltd. Officer IT 2021 compact it 909 (ET: N/A)]*
+
+Answer:
+
+| Point | Distance vector routing | Link state routing |
+|---|---|---|
+| What each router knows | Only the distance and direction reported by its neighbours | A complete map of the whole area |
+| Information sent | The entire routing table | Only its own link information (LSA) |
+| Sent to | Directly connected neighbours | Every router in the area, by flooding |
+| When sent | Periodically (RIP every 30 s) and on change | Only when a change occurs, plus a periodic refresh |
+| Algorithm | Bellman-Ford | Dijkstra (Shortest Path First) |
+| Metric | Usually hop count | Cost, derived from bandwidth |
+| Convergence | Slow | Fast |
+| Routing loops | Possible; needs split horizon, poison reverse, hold-down | Very unlikely, since all routers share one map |
+| Count to infinity | Can occur | Cannot occur |
+| CPU and memory | Low | High |
+| Bandwidth used | Higher — the whole table, repeatedly | Lower after the initial flood |
+| Hierarchy | None | Areas, with backbone area 0 |
+| Scalability | Small networks | Large networks |
+| Configuration | Simple | Complex, needs area design |
+| Examples | RIP, RIPv2, IGRP | OSPF, IS-IS |
+
+   Core distinction
+   - Distance vector: "tell your neighbours everything you know."
+   - Link state: "tell everyone what you know about yourself."
+   - That single difference explains the rest of the table — the algorithm each can use, the convergence speed, the loop behaviour and the resource cost.
+   - EIGRP is a hybrid: distance vector in principle, but its DUAL algorithm and pre-computed feasible successors give it link-state-like convergence.
+
+
+19. **OSPF & Dijkstra Algorithm: What is Link-State Advertisement (LSA) used for in OSPF? How does Dijkstra's shortest path algorithm work in OSPF routing?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: Open Shortest Path First (OSPF) is an Interior Gateway Protocol (IGP) based on the link-state routing algorithm.
+
+    - What Link-State Advertisement (LSA) is Used For:
+      - LSAs are data packets generated by OSPF routers to advertise the state and cost of their local interfaces, neighboring links, and reachable network prefixes.
+      - LSAs are reliably flooded throughout an OSPF area.
+      - All routers in the same area collect these LSAs to construct an identical Link-State Database (LSDB), which acts as a complete topological map of the network.
+      - Types of LSAs include Type 1 (Router LSA), Type 2 (Network LSA), Type 3 (Summary LSA), and Type 5 (AS-External LSA).
+
+    - How Dijkstra's Algorithm Works in OSPF:
+      - Step 1 (Graph Representation): The router treats the LSDB as a directed weighted graph where routers are nodes and links are edges with assigned costs (Cost = Reference Bandwidth / Interface Bandwidth).
+      - Step 2 (Root Placement): The executing router places itself as the root node of the Shortest Path First (SPF) tree.
+      - Step 3 (Iterative Path Computation):
+        - Maintains two sets: visited nodes with permanent shortest distances, and unvisited candidate neighbor nodes.
+        - Examines unvisited neighbors of the current node, computes cumulative path cost from the root, and updates tentative costs.
+        - Selects the unvisited node with the smallest cumulative cost and marks it as permanent.
+        - Repeats until all network destinations are included in the tree.
+      - Step 4 (Routing Table Insertion): The resulting SPF tree determines the loop-free shortest path and next-hop IP interface for each destination subnet, installing them into the IP routing table.
+
+20. **Border Gateway Protocol (BGP): List 5 steps/attributes used by BGP for best path selection, ordered from highest to lowest priority.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: When a BGP router receives multiple routes to the same destination prefix, it evaluates path attributes sequentially and selects the best path using the following criteria (ordered highest to lowest priority):
+
+    - 1. Highest Weight (Cisco proprietary):
+      Evaluated first. A locally configured attribute on the router; highest weight wins (default 0, 32768 for locally originated routes). It is local to the router and not advertised to peers.
+    - 2. Highest LOCAL_PREF (Local Preference):
+      Standard BGP attribute advertised across internal BGP (iBGP) peers within the same Autonomous System (AS). Highest LOCAL_PREF wins (default 100).
+    - 3. Locally Originated Routes:
+      Prefers the path that was originated locally on the router via `network` or `aggregate` command over routes learned from other BGP peers.
+    - 4. Shortest AS_PATH:
+      Prefers the path traversing the fewest Autonomous System numbers in the AS_PATH attribute (shortest AS path length).
+    - 5. Lowest Origin Code:
+      Prefers the route with the lowest origin type: IGP (Internal) is preferred over EGP (Exterior), which is preferred over INCOMPLETE (redistributed routes).
+    - Subsequent tie-breakers (if still tied): Lowest MED (Multi-Exit Discriminator) -> eBGP over iBGP -> Lowest IGP metric to BGP next hop -> Lowest BGP Router ID.
+
+21. **A core router receives a packet with destination IP address 192.168.20.45. The router's forwarding table contains the following overlapping routes: 192.168.0.0/16, 192.168.16.0/20, 192.168.20.0/22, 192.168.20.32/27. Identify the exact routing interface the router will use to forward this packet.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+    Answer: Under standard IP forwarding, routers resolve overlapping routes using the Longest Prefix Match (LPM) rule, selecting the matching route with the most specific (longest) subnet mask.
+
+    - Address Analysis of Destination IP (192.168.20.45):
+      - Route 1: `192.168.0.0/16`
+        Matches address range: 192.168.0.0 to 192.168.255.255. Match length = 16 bits.
+      - Route 2: `192.168.16.0/20`
+        Block size = 2^(32-20) = 4096 (16 in 3rd octet).
+        Matches address range: 192.168.16.0 to 192.168.31.255. Match length = 20 bits.
+      - Route 3: `192.168.20.0/22`
+        Block size = 2^(32-22) = 1024 (4 in 3rd octet).
+        Matches address range: 192.168.20.0 to 192.168.23.255. Match length = 22 bits.
+      - Route 4: `192.168.20.32/27`
+        4th octet block size = 2^(32-27) = 32.
+        Subnet range: 192.168.20.32 to 192.168.20.63.
+        Since 45 falls between 32 and 63, this route matches! Match length = 27 bits.
+
+    - Decision:
+      All four routes encompass destination IP 192.168.20.45. Applying the Longest Prefix Match rule:
+      27 bits > 22 bits > 20 bits > 16 bits.
+
+    - Conclusion:
+      The router will forward the packet using the interface associated with the route `192.168.20.32/27`.
+
+### Off-topic Math Problem (1)
+
+1. **The trip from Dhata to Rajshahi takes 4\frac{1}{2} hours when travelling at a constant speed of 70 miles per hour. How long, in hours, does the trip take when travelling at a constant speed of 60 miles per hour.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 357]]*
+
+Answer:
+
+   Step 1: Calculate total distance ($d$):
+   - Given Speed ($v_1$) = $70\text{ mph}$
+   - Time ($t_1$) = $4\frac{1}{2}\text{ hours} = 4.5\text{ hours} = \frac{9}{2}\text{ hours}$
+   $$\text{Distance } (d) = v_1 \times t_1 = 70 \times 4.5 = 315\text{ miles}$$
+
+   Step 2: Calculate time at new speed ($v_2 = 60\text{ mph}$):
+   $$\text{New Time } (t_2) = \frac{\text{Distance } (d)}{v_2} = \frac{315}{60} = \frac{21}{4} = 5.25\text{ hours}$$
+
+   - $5.25\text{ hours} = 5\frac{1}{4}\text{ hours} = 5\text{ hours and } 15\text{ minutes}$.
+
+   Final Answer: 5.25 hours (or $5\frac{1}{4}$ hours).
+
 ## Physical Layer & Transmission Media (Cables & Wiring) (21)
+
 
 ### Physical Layer & Transmission Media (15)
 
@@ -7281,6 +8135,7 @@ Answer:
 
 ## Multiplexing & Bandwidth (19)
 
+
 ### Multiplexing & Bandwidth Calculations (18)
 
 1. **Five channels, each with a 100-kHz bandwidth, are to be multiplexed together. What is the minimum bandwidth of the link if there is a need for a guard band of 10 kHz between the channels to prevent interference?** [SO IT 25-07-2026]
@@ -7897,987 +8752,10 @@ Answer:
    - Propagation Time = 50 ms (or $0.05\text{ s}$)
    - Transmission Time = 0.02048 ms (or $20.48\text{ }\mu\text{s}$)
 
-## Routing Protocols & Route Configuration (19)
+## Network Address Translation (NAT) (18)
 
-### Routing Protocols & Route Configuration (18)
 
-1. **A BGP router receives multiple routes to the same destination network from different neighboring autonomous systems. The available routes are given in the following table, containing Path, LOCAL_PREF, AS_PATH, ORIGIN, and MED values. Using the standard BGP best-path selection rules, analyze the attributes in the given order and determine which path will be selected as the best route, showing the comparison and justification for each step.** [BSCCPL AME 21-08-2026 (BUET)]
-
-| Path | LOCAL_PREF | AS_PATH | ORIGIN | MED |
-|---|---|---|---|---|
-| Path 1 | 200 | 65001 65010 | IGP | 50 |
-| Path 2 | 150 | 65020 | IGP | 5 |
-| Path 3 | 200 | 65030 65040 | IGP | 10 |
-| Path 4 | 200 | 65050 65060 | IGP | 20 |
-
-   Answer: BGP evaluates attributes in a fixed order and stops at the first attribute that produces a single winner.
-
-   The BGP best-path selection order
-   - 1. Highest WEIGHT (Cisco proprietary, local to the router)
-   - 2. Highest LOCAL_PREF
-   - 3. Locally originated route (network / redistribute / aggregate)
-   - 4. Shortest AS_PATH
-   - 5. Lowest ORIGIN type (IGP < EGP < Incomplete)
-   - 6. Lowest MED
-   - 7. eBGP over iBGP
-   - 8. Lowest IGP metric to the next hop
-   - 9. Oldest eBGP path, then lowest router ID, then lowest neighbour address
-
-   Step-by-step comparison
-
-   Step 1 — WEIGHT
-   - Not given for any path, so all are equal at the default. No decision. Continue.
-
-Step 2 — LOCAL_PREF (highest wins)
-
-| Path | LOCAL_PREF | Result |
-|---|---|---|
-| Path 1 | 200 | survives |
-| Path 2 | 150 | `ELIMINATED` |
-| Path 3 | 200 | survives |
-| Path 4 | 200 | survives |
-
-   - Path 2 is removed even though it has the shortest AS_PATH and lowest MED — LOCAL_PREF is checked long before those, so a lower LOCAL_PREF loses regardless.
-
-   Step 3 — Locally originated
-   - None of the paths is locally originated; all are learned from neighbours. No decision.
-
-Step 4 — Shortest AS_PATH
-
-| Path | AS_PATH | Length |
-|---|---|---|
-| Path 1 | 65001 65010 | 2 |
-| Path 3 | 65030 65040 | 2 |
-| Path 4 | 65050 65060 | 2 |
-
-   - All remaining paths have length 2. Tie. Continue.
-
-   Step 5 — Lowest ORIGIN
-   - All three are `IGP`, which is the lowest (best) origin code. Tie. Continue.
-
-Step 6 — Lowest MED (lowest wins)
-
-| Path | MED | Result |
-|---|---|---|
-| Path 1 | 50 | eliminated |
-| Path 3 | `10` | `BEST` |
-| Path 4 | 20 | eliminated |
-
-   Conclusion
-   - The selected best path is `Path 3` (LOCAL_PREF 200, AS_PATH 65030 65040, ORIGIN IGP, MED 10).
-
-Justification summary
-
-| Step | Attribute | Outcome |
-|---|---|---|
-| 1 | Weight | All equal |
-| 2 | LOCAL_PREF | Path 2 eliminated (150 < 200) |
-| 3 | Local origin | None |
-| 4 | AS_PATH | All length 2, tie |
-| 5 | ORIGIN | All IGP, tie |
-| 6 | MED | Path 3 wins with 10 |
-
-   Important practical caveat
-   - By default BGP compares MED only between paths received from the `same` neighbouring AS. Here the three surviving paths come from AS 65001, AS 65030 and AS 65050 — three different neighbours — so on a real router the MED comparison would be skipped unless `bgp always-compare-med` is configured, and the decision would fall through to step 8 (lowest IGP metric to the next hop) or step 9 (lowest router ID).
-   - The question asks for the standard rules applied in the given order, so `Path 3` is the intended answer.
-
-2. **Static route Configuration: Configure R0 to reach PC1 you can assume any Vendor, Cisco, Huawei, juniper** *[Islami Bank PLC Senior Officer (Network/System) 14.03.2025 compact it 1331 (ET: BUET)]*
-
-Answer: A static route is configured manually and tells the router exactly which next hop to use for a given destination network.
-
-   Assumed topology
-   ```
-   PC0            R0            R1            PC1
-   192.168.1.10   Gi0/0         Gi0/0         192.168.2.10
-                  192.168.1.1   192.168.2.1
-                  Gi0/1 -------- Gi0/1
-                  10.0.0.1      10.0.0.2
-                       (WAN link 10.0.0.0/30)
-   ```
-   - R0 knows about 192.168.1.0/24 directly, but not about 192.168.2.0/24 where PC1 lives. A static route is needed.
-
-   Cisco IOS
-   ```
-   R0> enable
-   R0# configure terminal
-   R0(config)# interface GigabitEthernet0/0
-   R0(config-if)#  ip address 192.168.1.1 255.255.255.0
-   R0(config-if)#  no shutdown
-   R0(config-if)# exit
-   R0(config)# interface GigabitEthernet0/1
-   R0(config-if)#  ip address 10.0.0.1 255.255.255.252
-   R0(config-if)#  no shutdown
-   R0(config-if)# exit
-   !
-   ! static route to reach PC1's network through R1
-   R0(config)# ip route 192.168.2.0 255.255.255.0 10.0.0.2
-   R0(config)# end
-   R0# write memory
-   ```
-   - Syntax: `ip route <destination network> <mask> <next-hop IP | exit interface>`
-   - A default route would instead be `ip route 0.0.0.0 0.0.0.0 10.0.0.2`.
-
-   Return route on R1 (needed, or the reply cannot come back)
-   ```
-   R1(config)# ip route 192.168.1.0 255.255.255.0 10.0.0.1
-   ```
-
-   Huawei VRP
-   ```
-   [R0] interface GigabitEthernet0/0/1
-   [R0-GigabitEthernet0/0/1] ip address 10.0.0.1 255.255.255.252
-   [R0-GigabitEthernet0/0/1] quit
-   [R0] ip route-static 192.168.2.0 255.255.255.0 10.0.0.2
-   ```
-
-   Juniper Junos
-   ```
-   user@R0# set interfaces ge-0/0/1 unit 0 family inet address 10.0.0.1/30
-   user@R0# set routing-options static route 192.168.2.0/24 next-hop 10.0.0.2
-   user@R0# commit
-   ```
-
-   Verification
-   ```
-   R0# show ip route
-   R0# show ip route static
-   R0# ping 192.168.2.10
-   R0# traceroute 192.168.2.10
-   ```
-   - Points to remember: a static route needs a matching return route on the far side; the administrative distance of a static route is 1, so it beats any dynamic protocol; and on a broadcast link a next-hop IP address is preferred to an exit interface, because an exit interface alone forces proxy ARP.
-
-3. **What is OSPF? Briefly Explain.** *[DESCO Sub-Assistant Engineer 20.06.2025 compact it 1358 (ET: BUET)]*
-
-Answer: OSPF (Open Shortest Path First) is a link-state, classless interior gateway protocol used to find the best path inside one autonomous system. It is an open standard (RFC 2328), so it works between vendors.
-
-   How it works
-   - Step 1 — Neighbour discovery. Each router sends Hello packets to multicast 224.0.0.5 every 10 seconds on a broadcast link, and forms adjacencies with routers that agree on area, timers and authentication.
-   - Step 2 — Link-state advertisement. Each router describes its own links and their costs in an LSA and floods it to every router in the area.
-   - Step 3 — Link-state database. Every router in an area ends up with an identical LSDB, which is a complete map of the area's topology.
-   - Step 4 — SPF calculation. Each router runs `Dijkstra's shortest path first algorithm` on that map, placing itself at the root, and computes the lowest-cost path to every network.
-   - Step 5 — Routing table. The best paths are installed. Only incremental updates are flooded afterwards, plus a full refresh every 30 minutes.
-
-   Key characteristics
-   - Metric: `cost` = reference bandwidth ÷ interface bandwidth (lower is better). Runs directly over IP (protocol 89, no TCP/UDP). Administrative distance 110.
-   - Classless (carries subnet mask, supports VLSM/CIDR); converges fast since changes are flooded immediately; supports equal-cost multipath and MD5 authentication.
-
-   Areas: large networks are divided into areas to limit LSA flooding/SPF cost. Area 0 is the backbone; every other area connects to it via an ABR; an ASBR connects OSPF to an external domain.
-   - Three tables per router: neighbour, topology (LSDB), routing. DR/BDR are elected on broadcast networks to avoid full mesh adjacency (DR at multicast 224.0.0.6).
-
-   Advantages and drawbacks
-   - Advantages: fast convergence, no hop-count limit, efficient use of bandwidth, hierarchical and scalable, vendor neutral.
-   - Drawbacks: more CPU and memory than RIP, more complex to design and configure, and requires careful area planning.
-
-4. **Which of the following is a pair of routing protocol?** *[BCC Assistant Network Engineer 18.10.2025 compact it 1441 (ET: BCC)]*
-   * **(A) TCP and IP**
-   * **(B) HTTP and FTP**
-   * **(C) RIP and OSPF**
-   * **(D) ARP and RARP**
-
-   Answer: The correct option is `(C) RIP and OSPF`.
-
-   - RIP (Routing Information Protocol) — a distance-vector interior gateway protocol using hop count as its metric, with a maximum of 15 hops. Based on the Bellman-Ford algorithm.
-   - OSPF (Open Shortest Path First) — a link-state interior gateway protocol using cost (based on bandwidth) as its metric. Based on Dijkstra's algorithm.
-   - Both build and maintain the IP routing table, which is precisely what makes them routing protocols.
-
-Why the others are wrong
-
-| Option | What they actually are |
-|---|---|
-| (A) TCP and IP | TCP is a transport protocol, IP is a routed (not routing) protocol |
-| (B) HTTP and FTP | Application-layer protocols for web and file transfer |
-| (C) `RIP and OSPF` | `Both are routing protocols — correct` |
-| (D) ARP and RARP | Address resolution protocols, mapping between IP and MAC |
-
-   - Other routing protocols worth knowing: EIGRP (Cisco advanced distance vector), IS-IS (link state) and BGP (path vector, used between autonomous systems).
-   - Important distinction: a routed protocol (IP) carries user data; a routing protocol (RIP, OSPF, BGP) carries the information routers use to build their tables.
-
-5. **BGP is __________ protocol.** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
-
-Answer: BGP is a `path vector` routing protocol, and it is the `exterior gateway protocol (EGP)` of the internet.
-
-   Key facts
-   - Full form: Border Gateway Protocol. Current version is BGP-4 (RFC 4271).
-   - Type: path vector — it advertises the complete AS_PATH, the list of autonomous systems a route has traversed, rather than a simple distance.
-   - Use: routing `between` autonomous systems. It is what ties the whole internet together.
-   - Transport: runs over `TCP port 179`, which gives it reliable delivery, so it needs no flooding mechanism of its own.
-   - Administrative distance: 20 for eBGP, 200 for iBGP.
-   - Metric: none in the usual sense. BGP chooses paths by `policy`, using attributes such as WEIGHT, LOCAL_PREF, AS_PATH length, ORIGIN and MED.
-
-   Two forms
-   - eBGP — between routers in different autonomous systems.
-   - iBGP — between routers inside the same autonomous system, to carry external routes across it.
-
-   Why the AS_PATH matters
-   - Besides choosing the shortest path in AS terms, the AS_PATH prevents loops: a router rejects any advertisement that already contains its own AS number.
-
-   - BGP is described as slow to converge and complex, but that is the price of carrying more than a million internet routes and of allowing each operator to express its own commercial routing policy.
-
-6. **BGP stands for __________?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
-
-Answer: BGP stands for `Border Gateway Protocol`.
-
-   - It is the exterior gateway protocol that routes traffic between autonomous systems, and it is what makes the global internet a single reachable network.
-   - Current version: BGP-4, defined in RFC 4271.
-   - It is a `path vector` protocol: it advertises the full AS_PATH, the list of autonomous systems a route has crossed.
-   - It runs over `TCP port 179`, so delivery is reliable and ordered.
-   - Administrative distance: 20 for eBGP, 200 for iBGP.
-   - It selects paths by policy — WEIGHT, LOCAL_PREF, AS_PATH length, ORIGIN, MED — not by a simple metric.
-   - The AS_PATH also prevents loops, since a router discards any route that already contains its own AS number.
-   - Scale: the global BGP table now carries well over a million IPv4 prefixes.
-
-7. **Which routing protocol use Dijkstra Algorithm?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
-
-Answer: `OSPF` (Open Shortest Path First) uses Dijkstra's algorithm, and so does `IS-IS`. Both are link-state protocols.
-
-   How Dijkstra is used in OSPF
-   - Every router floods LSAs describing its own links and their costs, so all routers in an area build an identical link-state database — a complete map of the topology.
-   - Each router then runs Dijkstra's Shortest Path First algorithm on that map, placing itself at the root of the tree.
-   - The algorithm repeatedly picks the nearest unvisited node, adds it to the tree, and relaxes the cost of its neighbours, until every network has a known lowest-cost path.
-   - Those results become the routing table.
-   - Metric: cost = reference bandwidth ÷ interface bandwidth, so faster links have lower cost.
-
-Algorithms used by the other protocols
-
-| Protocol | Type | Algorithm | Metric |
-|---|---|---|---|
-| RIP | Distance vector | Bellman-Ford | Hop count (max 15) |
-| `OSPF` | Link state | `Dijkstra (SPF)` | Cost from bandwidth |
-| IS-IS | Link state | `Dijkstra (SPF)` | Cost |
-| EIGRP | Advanced distance vector | DUAL (Diffusing Update Algorithm) | Composite: bandwidth and delay |
-| BGP | Path vector | Best-path selection by policy | Attributes, not a metric |
-
-   - Note the pattern: link-state protocols need the whole topology, which is exactly what Dijkstra requires. Distance-vector protocols know only what their neighbours tell them, which is why they use Bellman-Ford instead.
-
-8. **What is Routing? Explain different types of Routing? Why using benefit of an Adhoce routing? Which routing algorithm is used in shortest path algorithm?** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 525 (ET: MIST)]*
-
-Answer:
-
-   What is routing
-   - Routing is the process of selecting a path for traffic to travel from a source network to a destination network, and forwarding packets along that path. Routers do this using the destination IP address and a routing table, choosing the entry with the longest matching prefix.
-
-   Types of routing
-
-   1. Static routing — routes entered manually by the administrator.
-   - Advantages: no CPU or bandwidth overhead, complete control, secure, predictable.
-   - Disadvantages: no automatic reaction to a link failure, and unmanageable in a large network.
-
-   2. Default routing — a single route (0.0.0.0/0) used for everything not matched elsewhere. Typical on a stub network with one exit.
-
-   3. Dynamic routing — routers learn routes from each other automatically.
-   - Interior Gateway Protocols, used inside one autonomous system:
-     - Distance vector — RIP, IGRP. Each router tells its neighbours its whole table; Bellman-Ford.
-     - Link state — OSPF, IS-IS. Each router floods a description of its links; every router runs Dijkstra on a complete map.
-     - Advanced distance vector — EIGRP, which uses the DUAL algorithm and keeps a topology table.
-   - Exterior Gateway Protocol — BGP, a path vector protocol used between autonomous systems.
-
-   Benefits of ad hoc routing
-   - Used in MANETs and sensor networks with no fixed infrastructure and moving nodes — ideal for disaster relief, military and temporary field deployment.
-   - Self-organising and self-healing (nodes discover neighbours, repair routes on failure/movement), multi-hop reach via intermediate nodes, low cost and rapid deployment (no towers/cabling/controller), and no single point of failure.
-   - Protocol families: reactive (AODV, DSR — on-demand, low overhead), proactive (DSDV, OLSR — always-current tables, low latency), hybrid (ZRP).
-
-   Shortest path algorithm
-   - The classic shortest-path algorithm used in routing is `Dijkstra's algorithm`, employed by the link-state protocols OSPF and IS-IS.
-   - Distance-vector protocols such as RIP use the `Bellman-Ford` algorithm instead, which also finds shortest paths but converges more slowly and can suffer from the count-to-infinity problem.
-
-9. **(b) Distinguish between routing and forwarding. What are the advantages of net specific routing over host specific routing?** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 490 (ET: N/A)]*
-
-Answer:
-
-(a) Routing vs forwarding
-
-| Point | Routing | Forwarding |
-|---|---|---|
-| What it is | Deciding the paths — building the routing table | Moving one packet from an input port to the correct output port |
-| Time scale | Slow, in the background; seconds to minutes | Fast, per packet; nanoseconds |
-| Plane | Control plane | Data plane |
-| Inputs | Routing protocol messages, administrative configuration | The destination IP address in the packet header |
-| Output | The routing table (RIB), and from it the forwarding table (FIB) | The packet, sent out of one interface |
-| Implementation | Software, running RIP, OSPF, BGP | Hardware, ASIC or TCAM lookup |
-| Frequency | Runs when the topology changes | Runs for every single packet |
-
-   - Analogy: routing is drawing the road map; forwarding is a driver reading the signpost at one junction and turning.
-   - This separation is precisely what SDN exploits: it lifts the control plane out of the box and leaves only the forwarding plane behind.
-
-   (b) Advantages of network-specific routing over host-specific routing
-   - Host-specific routing keeps one entry per individual host; network-specific routing keeps one entry per whole network.
-
-   - Much smaller routing tables. One entry for 192.168.1.0/24 replaces up to 254 host entries. On the internet this is the difference between a workable table and an impossible one.
-   - Faster lookup, because there are fewer entries to search, which directly improves forwarding speed.
-   - Less memory and cheaper hardware, since TCAM is expensive.
-   - Less update traffic, because a network entry changes far less often than the set of hosts inside it.
-   - Easier administration — adding a new PC to an existing subnet needs no routing change anywhere.
-   - Better scalability, and it enables route aggregation (supernetting), where many networks are advertised as one prefix.
-   - Faster convergence, because fewer entries have to be recomputed and re-advertised.
-
-   - Host-specific routing is still used, sparingly, for special cases: a /32 route for a critical server, policy routing for one host, or troubleshooting. It is checked first, because the longest prefix always wins.
-
-10. **Consider the following routing table at an IP router:** *[BAPEX Assistant General Manager (ICT) 20.01.2023 compact it 461 (ET: BUET)]*
-
-| Network | Subnet mask | Outgoing Interface |
-|---|---|---|
-| 172.168.164.0 | 255.255.254.0 | Interface 0 |
-| 172.168.166.0 | 255.255.254.0 | Interface 1 |
-| 172.168.168.0 | 255.255.254.0 | Interface 2 |
-| 172.168.170.0 | 255.255.254.0 | Interface 3 |
-| 0.0.0.0 | Default | Interface 4 |
-
-**For each IP address in Group: I indentify the correct choice of the outgoing from Group: II using the entries from the routing table above.**
-
-| Group: I | Group: II |
-|---|---|
-| 172.168.165.121 | Interface 0 |
-| 172.168.167.151 | Interface 1 |
-| 172.168.163.151 | Interface 2 |
-| 172.168.171.92 | Interface 3 |
-| 0.0.0.0 | Interface 4 |
-
-*[BAPEX Assistant General Manager (ICT) 20.01.2023 compact it 462 (ET: BUET)]*
-
-   Answer: The router uses `longest prefix match`. Each mask is 255.255.254.0 (/23), so each entry covers 2 consecutive values in the third octet.
-
-Step 1 — work out the range of each entry
-
-| Network | Mask | Range covered | Interface |
-|---|---|---|---|
-| 172.168.164.0 | /23 | 172.168.164.0 – 172.168.165.255 | Interface 0 |
-| 172.168.166.0 | /23 | 172.168.166.0 – 172.168.167.255 | Interface 1 |
-| 172.168.168.0 | /23 | 172.168.168.0 – 172.168.169.255 | Interface 2 |
-| 172.168.170.0 | /23 | 172.168.170.0 – 172.168.171.255 | Interface 3 |
-| 0.0.0.0 | default | Everything else | Interface 4 |
-
-Step 2 — match each address
-
-| Group: I address | Falls in | Outgoing interface |
-|---|---|---|
-| 172.168.165.121 | 164.0 – 165.255 | `Interface 0` |
-| 172.168.167.151 | 166.0 – 167.255 | `Interface 1` |
-| 172.168.163.151 | No entry matches (163 < 164) | `Interface 4` (default) |
-| 172.168.171.92 | 170.0 – 171.255 | `Interface 3` |
-| 0.0.0.0 | Matches only the default route | `Interface 4` |
-
-   Working shown for the tricky ones
-   - 172.168.163.151 — the third octet 163 is below the lowest configured network, 164. No specific entry covers it, so the default route is used.
-   - 172.168.171.92 — 171 is the odd half of the 170/171 pair, so it belongs to 172.168.170.0/23.
-   - Note that Interface 2 (172.168.168.0/23, covering third octets 168 and 169) is not used by any address in this list.
-
-   - Rule to remember for a /23: the block always starts on an even third octet and covers that octet and the next one.
-
-11. **Define distance Vector and Link state routing protocols.** *[BPSC (Ministry of Home Affairs) Assistant Engineer 17.05.2022 compact it 635 (ET: N/A)]*
-
-Answer:
-
-   Distance vector routing
-   - Each router knows only the distance (metric) and direction (next hop) to every destination — hence "distance vector".
-   - It periodically sends its `entire routing table` to its `directly connected neighbours` only.
-   - On receiving a neighbour's table it applies the Bellman-Ford equation: cost to X through neighbour N = cost to N + N's cost to X, keeping the minimum.
-   - It has no map of the network; it trusts what neighbours say. This is "routing by rumour".
-   - Convergence is slow, and the count-to-infinity problem can occur; it is limited by split horizon, route poisoning, poison reverse and hold-down timers.
-   - Metric: usually hop count. RIP allows at most 15 hops, so 16 means unreachable.
-   - Examples: RIP, RIPv2, IGRP. EIGRP is an advanced form using the DUAL algorithm.
-   - Low CPU and memory use, easy to configure — suited to small networks.
-
-   Link state routing
-   - Each router discovers its own directly connected links and their costs, and floods this information as an LSA to `every router in the area`, not just to neighbours.
-   - Every router therefore builds an identical link-state database — a complete map of the topology.
-   - Each router independently runs `Dijkstra's SPF algorithm` on that map to compute the shortest path to every destination.
-   - Updates are sent only when something changes (plus a periodic refresh), and they are flooded immediately, so convergence is fast.
-   - Metric: cost, normally derived from bandwidth.
-   - Examples: OSPF, IS-IS.
-   - Needs more CPU and memory, and careful hierarchical design with areas — suited to large networks.
-
-| Point | Distance vector | Link state |
-|---|---|---|
-| Knowledge | Only what neighbours report | Full topology map |
-| Sends | Whole table, to neighbours | Link information, to everyone in the area |
-| Frequency | Periodic (RIP every 30 s) | On change only |
-| Algorithm | Bellman-Ford | Dijkstra |
-| Convergence | Slow | Fast |
-| Loops | Possible; needs split horizon and hold-down | Rare, because every router sees the same map |
-| Resources | Low CPU and memory | High CPU and memory |
-| Scale | Small networks | Large networks |
-
-12. **What are static and dynamic routing? Given their relative advantages.** *[BPSC (Ministry of Home Affairs) Assistant Engineer 17.05.2022 compact it 635 (ET: N/A)]*
-
-Answer:
-
-   Static routing
-   - Routes are entered manually by the administrator with a command such as `ip route 192.168.2.0 255.255.255.0 10.0.0.2`.
-   - The router never changes them by itself; if the path fails, traffic simply stops until someone edits the configuration.
-   - Administrative distance is 1, so a static route beats every dynamic protocol.
-
-   Dynamic routing
-   - Routers exchange information automatically using a routing protocol — RIP, OSPF, EIGRP, IS-IS or BGP — and build their tables themselves.
-   - When a link fails, the protocol detects it and recomputes an alternative path without human intervention.
-
-   Relative advantages
-
-   Advantages of static routing
-   - No CPU, memory or bandwidth overhead — nothing is exchanged between routers.
-   - Complete administrative control over exactly which path is used.
-   - More secure: no routing updates to intercept, spoof or poison.
-   - Predictable and easy to troubleshoot; the path never changes unexpectedly.
-   - Ideal for a small network, a stub site with one exit, or a backup route with a higher administrative distance (a floating static route).
-
-   Advantages of dynamic routing
-   - Automatic adaptation — a failed link is routed around within seconds, with no human action.
-   - Scalable — a network of hundreds of routers is impossible to maintain by hand.
-   - Less administrative work; adding a new network is advertised automatically.
-   - Load balancing across equal-cost (and in EIGRP, unequal-cost) paths.
-   - Chooses the best path by a real metric, and keeps choosing it as conditions change.
-   - Fewer human errors than manual entry.
-
-   Disadvantages of each
-   - Static: no fault tolerance, unmanageable at scale, and every change is a manual change.
-   - Dynamic: consumes CPU, memory and bandwidth; more complex to design and troubleshoot; and routing updates are a security surface, which is why authentication is used.
-
-   When to use which
-   - Static — small networks, stub sites, default routes to an ISP, backup routes, and specific policy exceptions.
-   - Dynamic — medium and large networks, any network with redundant paths, and anywhere fast automatic recovery is needed.
-   - Most real networks use both: dynamic routing internally, and a static default route pointing at the ISP.
-
-13. **What is Routing? Write down the difference between static routing and dynamic routing.** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 837-838 (ET: N/A)]*
-
-Answer:
-
-   What is routing
-   - Routing is the process of choosing a path for traffic from a source network to a destination network, and forwarding packets along it. A router looks at the destination IP address of each packet and consults its routing table, selecting the entry with the longest matching prefix.
-   - The routing table can be filled in three ways: directly connected networks, static routes and dynamic routing protocols.
-
-Static routing vs dynamic routing
-
-| Point | Static routing | Dynamic routing |
-|---|---|---|
-| Configuration | Entered manually by the administrator | Learned automatically by a routing protocol |
-| Adaptation | None; a failed link stops traffic | Automatic reroute within seconds |
-| Protocols used | None | RIP, OSPF, EIGRP, IS-IS, BGP |
-| CPU and memory | Almost none | Significant |
-| Bandwidth | None used | Routing updates consume bandwidth |
-| Administrative distance | 1 | RIP 120, OSPF 110, EIGRP 90, eBGP 20 |
-| Security | High — nothing to intercept or spoof | Lower; updates need authentication |
-| Scalability | Poor beyond a few routers | Excellent |
-| Complexity | Simple to write, hard to maintain at scale | Complex to design, easy to maintain |
-| Predictability | Completely predictable | Path may change with conditions |
-| Best suited to | Small or stub networks, default routes, backup routes | Medium and large networks with redundant paths |
-
-   - Most production networks combine the two: a dynamic protocol inside the organisation, and a static default route towards the ISP.
-   - A floating static route (a static route with a deliberately high administrative distance) is a common way to provide a backup path that only activates when the dynamic route disappears.
-
-14. **Name of the Algorithm RIP, OSPF and EIGRP routing protocol.** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 838 (ET: N/A)]*
-
-Answer: The algorithm used by each protocol.
-
-| Protocol | Full form | Type | Algorithm | Metric |
-|---|---|---|---|---|
-| RIP | Routing Information Protocol | Distance vector | `Bellman-Ford` | Hop count, maximum 15 |
-| OSPF | Open Shortest Path First | Link state | `Dijkstra (Shortest Path First)` | Cost = reference bandwidth ÷ interface bandwidth |
-| EIGRP | Enhanced Interior Gateway Routing Protocol | Advanced distance vector (hybrid) | `DUAL — Diffusing Update Algorithm` | Composite: bandwidth and delay by default |
-
-   Brief notes
-   - RIP / Bellman-Ford — each router adds one hop to what its neighbours report and keeps the minimum. Simple, but slow to converge and vulnerable to count-to-infinity, which is why split horizon and hold-down timers are needed. Updates every 30 seconds. Administrative distance 120.
-   - OSPF / Dijkstra — every router floods LSAs, builds an identical map of the area, and computes the shortest-path tree with itself at the root. Fast convergence, no hop limit, scales with areas. Runs on IP protocol 89. Administrative distance 110.
-   - EIGRP / DUAL — keeps a topology table with a successor (best route) and a feasible successor (a pre-verified loop-free backup). If the successor fails, the feasible successor is installed immediately with no recomputation, which gives near-instant convergence. Administrative distance 90 (internal). It is Cisco-originated but was published as RFC 7868.
-
-   - Also worth knowing: IS-IS uses Dijkstra like OSPF, and BGP uses no shortest-path algorithm at all — it selects by policy attributes.
-
-15. **What is Autonomous system? What is the difference between Link state routing protocol and Distance vector routing protocol?** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 838-839 (ET: N/A)]*
-
-Answer:
-
-   What is an autonomous system
-   - An Autonomous System (AS) is a collection of IP networks and routers under a single administrative authority that presents a common, clearly defined routing policy to the internet.
-   - Each AS is identified by a globally unique Autonomous System Number (ASN), assigned by IANA through the regional registries. ASNs were originally 16 bits (1–65535) and are now 32 bits; 64512–65534 is reserved for private use.
-   - Examples: an ISP, a large university, a bank with its own internet presence, or a content provider such as Google (AS15169).
-   - Routing inside an AS uses an Interior Gateway Protocol (RIP, OSPF, EIGRP, IS-IS); routing between autonomous systems uses the Exterior Gateway Protocol BGP.
-   - The purpose of the concept is scalability: the internet is not treated as millions of individual routers but as tens of thousands of autonomous systems, each of which internally does what it likes.
-
-Link state vs distance vector
-
-| Point | Distance vector | Link state |
-|---|---|---|
-| What each router knows | Distance and next hop only, as reported by neighbours | The full topology of the area |
-| What it sends | Its entire routing table | Information about its own links (LSAs) |
-| Sends to | Directly connected neighbours only | Every router in the area, by flooding |
-| When it sends | Periodically (RIP every 30 s) plus on change | Only when something changes, plus periodic refresh |
-| Algorithm | Bellman-Ford | Dijkstra (SPF) |
-| Convergence | Slow | Fast |
-| Loop risk | Real; needs split horizon, poison reverse, hold-down | Very low, since all routers share one map |
-| Count to infinity | Possible | Not possible |
-| CPU and memory | Low | High |
-| Bandwidth used | Higher (whole table, repeatedly) | Lower after the initial flood |
-| Hierarchy | None | Areas, with a backbone area 0 |
-| Scale | Small networks | Large networks |
-| Examples | RIP, RIPv2, IGRP | OSPF, IS-IS |
-
-   - EIGRP sits between the two: it is a distance-vector protocol at heart, but its DUAL algorithm and topology table give it link-state-like convergence speed.
-
-16. **Cost calculation of EIGRP formula.** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 839 (ET: N/A)]*
-
-Answer: EIGRP uses a composite metric built from up to five components, weighted by the K values.
-
-   Full formula
-   ```
-   Metric = 256 × [ (K1 × Bandwidth) + (K2 × Bandwidth) / (256 − Load) + (K3 × Delay) ]
-                 × [ K5 / (Reliability + K4) ]
-   ```
-   - The last bracket is applied only when K5 is not zero.
-
-   Default K values
-   ```
-   K1 = 1, K2 = 0, K3 = 1, K4 = 0, K5 = 0
-   ```
-
-   Simplified default formula
-   - With the defaults, the load, reliability and MTU terms drop out entirely:
-   ```
-   Metric = 256 × (Bandwidth + Delay)
-   ```
-   where
-   ```
-   Bandwidth = 10,000,000 / (minimum bandwidth in kbps along the path)
-   Delay     = (sum of all interface delays in microseconds) / 10
-   ```
-
-   Worked example
-   - Path: FastEthernet (100,000 kbps, delay 100 µs) then Serial (1544 kbps, delay 20,000 µs).
-   - Minimum bandwidth along the path = 1544 kbps
-   ```
-   Bandwidth term = 10,000,000 / 1544        = 6476  (integer division)
-   Delay term     = (100 + 20,000) / 10      = 2010
-   Metric         = 256 × (6476 + 2010)      = 256 × 8486 = 2,172,416
-   ```
-
-   Points to remember
-   - Only the `minimum` bandwidth on the whole path is used, but the `sum` of all delays.
-   - Bandwidth is expressed in kbps and delay in tens of microseconds; both use integer arithmetic, so remainders are discarded.
-   - Load and reliability are excluded by default because they change constantly, and a metric that keeps changing causes route flapping.
-   - The K values must match on both routers or the neighbour adjacency will not form.
-   - Administrative distance: 90 for internal EIGRP, 170 for external.
-
-17. **Given a totology of distance vector routing. Find the table of each node for the 1^{\text{st}} route.** *[JGTDSL Assistant Engineer (CSE) 08.10.2021 compact it 859-860 (ET: N/A)]*
-
-Answer: The topology figure was not printed with the question, so the distance-vector procedure is given with a worked example that can be adapted to any topology.
-
-   The algorithm (Bellman-Ford, as used by RIP)
-   - Step 1 — Initialisation. Each node's table contains 0 to itself, the link cost to each direct neighbour, and infinity to every other node.
-   - Step 2 — Exchange. Each node sends its whole distance vector to its direct neighbours only.
-   - Step 3 — Update. On receiving neighbour N's vector, node X computes for every destination D:
-   ```
-   cost(X, D) = min over all neighbours N of [ cost(X, N) + cost(N, D) ]
-   ```
-   and records N as the next hop for the minimum.
-   - Step 4 — Repeat until no table changes. That state is convergence.
-
-   Worked example
-   ```
-           2          3
-      A -------- B -------- C
-       \                   /
-        \_______ 7 _______/
-   ```
-
-Initial tables (round 0 — direct links only)
-
-| From A | Cost | Next hop |
-|---|---|---|
-| A | 0 | — |
-| B | 2 | B |
-| C | 7 | C |
-
-| From B | Cost | Next hop |
-|---|---|---|
-| A | 2 | A |
-| B | 0 | — |
-| C | 3 | C |
-
-| From C | Cost | Next hop |
-|---|---|---|
-| A | 7 | A |
-| B | 3 | B |
-| C | 0 | — |
-
-   After the first exchange (round 1)
-   - A learns from B: cost to C via B = 2+3 = `5` (better than direct 7) → A updates. C learns from B: cost to A via B = 3+2 = `5` (better than direct 7) → C updates. B already has the best routes, so no change.
-
-| From A | Cost | Next hop |
-|---|---|---|
-| A | 0 | — |
-| B | 2 | B |
-| C | `5` | `B` |
-
-| From C | Cost | Next hop |
-|---|---|---|
-| A | `5` | `B` |
-| B | 3 | B |
-| C | 0 | — |
-
-   - Round 2 produces no further change, so the network has converged.
-
-   Key points: each node knows only distances/next hops, never the full topology ("routing by rumour"); convergence is slow and count-to-infinity can occur on link failure (countered by split horizon, poison reverse, hold-down timers); RIP uses hop count, max 15 (16 = unreachable). <!-- verify -->
-
-18. **What is difference between link state routing and distance vector routing?** *[Sonali Bank Ltd. Officer IT 2021 compact it 909 (ET: N/A)]*
-
-Answer:
-
-| Point | Distance vector routing | Link state routing |
-|---|---|---|
-| What each router knows | Only the distance and direction reported by its neighbours | A complete map of the whole area |
-| Information sent | The entire routing table | Only its own link information (LSA) |
-| Sent to | Directly connected neighbours | Every router in the area, by flooding |
-| When sent | Periodically (RIP every 30 s) and on change | Only when a change occurs, plus a periodic refresh |
-| Algorithm | Bellman-Ford | Dijkstra (Shortest Path First) |
-| Metric | Usually hop count | Cost, derived from bandwidth |
-| Convergence | Slow | Fast |
-| Routing loops | Possible; needs split horizon, poison reverse, hold-down | Very unlikely, since all routers share one map |
-| Count to infinity | Can occur | Cannot occur |
-| CPU and memory | Low | High |
-| Bandwidth used | Higher — the whole table, repeatedly | Lower after the initial flood |
-| Hierarchy | None | Areas, with backbone area 0 |
-| Scalability | Small networks | Large networks |
-| Configuration | Simple | Complex, needs area design |
-| Examples | RIP, RIPv2, IGRP | OSPF, IS-IS |
-
-   Core distinction
-   - Distance vector: "tell your neighbours everything you know."
-   - Link state: "tell everyone what you know about yourself."
-   - That single difference explains the rest of the table — the algorithm each can use, the convergence speed, the loop behaviour and the resource cost.
-   - EIGRP is a hybrid: distance vector in principle, but its DUAL algorithm and pre-computed feasible successors give it link-state-like convergence.
-
-### Off-topic Math Problem (1)
-
-1. **The trip from Dhata to Rajshahi takes 4\frac{1}{2} hours when travelling at a constant speed of 70 miles per hour. How long, in hours, does the trip take when travelling at a constant speed of 60 miles per hour.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 357]]*
-
-Answer:
-
-   Step 1: Calculate total distance ($d$):
-   - Given Speed ($v_1$) = $70\text{ mph}$
-   - Time ($t_1$) = $4\frac{1}{2}\text{ hours} = 4.5\text{ hours} = \frac{9}{2}\text{ hours}$
-   $$\text{Distance } (d) = v_1 \times t_1 = 70 \times 4.5 = 315\text{ miles}$$
-
-   Step 2: Calculate time at new speed ($v_2 = 60\text{ mph}$):
-   $$\text{New Time } (t_2) = \frac{\text{Distance } (d)}{v_2} = \frac{315}{60} = \frac{21}{4} = 5.25\text{ hours}$$
-
-   - $5.25\text{ hours} = 5\frac{1}{4}\text{ hours} = 5\text{ hours and } 15\text{ minutes}$.
-
-   Final Answer: 5.25 hours (or $5\frac{1}{4}$ hours).
-
-## Communication System & Transmission Modes (17)
-
-1. What is a communication system? Describe the different types of transmission modes with examples. *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
-
-Answer:
-
-   Communication system
-   - A communication system is the set of hardware, software and medium that carries a message from a source to a destination in a form the destination can understand.
-   - Its job is to move information reliably, so it must also handle coding, signalling and error control, not just carry the signal.
-
-   Transmission modes — direction of flow
-
-   Simplex
-   - Data flows in one direction only. One device only sends, the other only receives.
-   - Example: keyboard to computer, computer to monitor, radio and television broadcast.
-
-   Half duplex
-   - Both devices can send and receive, but only one at a time. The whole channel capacity is given to whichever side is transmitting.
-   - Example: walkie-talkie, CB radio, a hub-based Ethernet segment.
-
-   Full duplex
-   - Both devices can send and receive at the same time. The link is either two separate paths or one path divided by frequency.
-   - Example: telephone call, modern switched Ethernet, mobile phone conversation.
-
-| Point | Simplex | Half duplex | Full duplex |
-|---|---|---|---|
-| Direction | One way | Two way, one at a time | Two way, at the same time |
-| Channel use | Full capacity, one way | Full capacity, alternating | Capacity shared between two directions |
-| Performance | Lowest | Medium | Highest |
-| Example | Keyboard to CPU | Walkie-talkie | Telephone |
-
-2. **How many types of modes are used in data transferring through networks? Briefly explain those modes. Differentiate between TCP vs UDP.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 338 (ET: BIBM)]*
-
-Answer:
-
-   Transmission modes are classified in two ways.
-
-   By direction of flow — three types
-   - Simplex — one direction only, such as keyboard to computer.
-   - Half duplex — both directions but one at a time, such as a walkie-talkie.
-   - Full duplex — both directions at the same time, such as a telephone call.
-
-   By number of wires used — two types
-   - Serial — bits are sent one after another on a single line. Cheap and suitable for long distance; used by USB, Ethernet and RS-232.
-   - Parallel — several bits are sent at once on separate lines. Fast but expensive and limited to short distance because of skew and crosstalk; used by the old printer port.
-
-   TCP vs UDP
-
-| Point | TCP | UDP |
-|---|---|---|
-| Connection | Connection oriented, three-way handshake first | Connectionless, sends immediately |
-| Reliability | Reliable — acknowledgement and retransmission | Unreliable — no acknowledgement, no retransmission |
-| Ordering | Delivers data in order using sequence numbers | No ordering, packets may arrive out of order |
-| Flow and congestion control | Yes, both | No |
-| Header size | 20 bytes minimum | 8 bytes |
-| Speed | Slower because of the extra control | Faster, very low overhead |
-| Use | Web, email, file transfer, bank transaction | Video streaming, VoIP, online games, DNS |
-
-3. **(b) Name and define five components of Data communication system with necessary diagram.** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 487 (ET: N/A)]*
-
-Answer:
-
-```mermaid
-flowchart LR
-    S["1. Sender"] --> M["3. Transmission medium"]
-    M --> R["2. Receiver"]
-    MSG["4. Message (data)"] -.-> S
-    P["5. Protocol (agreed rules)"] -.-> S
-    P -.-> R
-```
-
-   - Message — the information to be communicated. It may be text, number, image, audio or video.
-   - Sender — the device that creates and sends the message, such as a computer, phone or camera.
-   - Receiver — the device that accepts the message, such as a computer, printer or television.
-   - Transmission medium — the physical path the message travels on. It may be guided such as twisted pair, coaxial cable or optical fibre, or unguided such as radio, microwave or infrared.
-   - Protocol — the set of rules both sides agree on. Without a common protocol two connected devices still cannot understand each other, in the same way that two people speaking different languages cannot talk.
-
-4. **(a) Differentiate between half-duplex and full duplex transmission.** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 489 (ET: N/A)]*
-
-Answer:
-
-| Point | Half duplex | Full duplex |
-|---|---|---|
-| Direction | Both directions, but only one at a time | Both directions at the same time |
-| Channel capacity | Whole capacity goes to the side that is transmitting | Capacity is split between the two directions |
-| Waiting | A device must wait for the other to finish | No waiting |
-| Performance | Lower throughput | Roughly double the throughput |
-| Collision | Possible, so CSMA/CD or a turn-taking rule is needed | No collision on a switched link |
-| Implementation | One shared path | Two separate paths, or one path split by frequency |
-| Example | Walkie-talkie, hub-based Ethernet | Telephone, switched Ethernet |
-
-   - Short version: half duplex is a one-lane bridge where cars take turns; full duplex is a two-lane road where both directions move together.
-
-5. **(গ) উদাহরণসহ Simplex, half-duplex এবং duplex কমিউনিকেশন সিস্টেমের পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 628 (ET: N/A)]*
-
-Answer:
-
-| Point | Simplex | Half duplex | Full duplex |
-|---|---|---|---|
-| Direction of data | One way only | Two way, one at a time | Two way, simultaneously |
-| Roles | One device is always the sender, the other always the receiver | Both devices act as sender and receiver by turns | Both act as sender and receiver together |
-| Channel capacity | Whole capacity used in one direction | Whole capacity used by the active side | Capacity shared by both directions |
-| Throughput | Lowest | Medium | Highest |
-| Example | Keyboard to CPU, TV and radio broadcast, printer | Walkie-talkie, CB radio, hub-based Ethernet | Telephone call, mobile call, switched Ethernet |
-
-   - Note on terminology: duplex means two-way. Half duplex is two-way but alternating; full duplex is two-way at the same time. When a question says only duplex, it normally means full duplex.
-
-6. **What is the difference between Synchronous and Asynchronous transmission?** *[CAAB Assistant Maintenance Engineer (AME) 2022 compact it 723 (ET: N/A)], [RAKUB Assistant Network System Engineer 03.11.2023 compact it 550 (ET: BIBM)]*
-
-Answer:
-
-| Point | Asynchronous transmission | Synchronous transmission |
-|---|---|---|
-| Unit sent | One character or byte at a time | A continuous block or frame of many bytes |
-| Framing | Each character carries a start bit and one or two stop bits | The block is framed by sync characters or a flag, no per-character bits |
-| Clock | No common clock, the receiver resynchronises on each start bit | Sender and receiver share a common clock, or the clock is recovered from the data |
-| Gap between units | Gaps are allowed and may be of any length | No gaps, the stream is continuous |
-| Overhead | High, about 2–3 extra bits for every 5–8 data bits | Low, a few bytes for a whole block |
-| Speed and efficiency | Slower, less efficient | Faster, much more efficient for bulk data |
-| Cost | Cheap and simple | More complex hardware |
-| Example | Keyboard input, RS-232 serial port | Ethernet frames, SONET/SDH, disk and memory transfers |
-
-7. **Briefly mention the main रणनीति impairments in telecommunication channel. Considering these impairments explain which communication is better between analog and digital communication systems?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 674 (ET: N/A)]*
-
-Answer:
-
-   Main transmission impairments
-
-   Attenuation
-   - Loss of signal strength as the signal travels through the medium, because energy is absorbed by the medium and converted to heat. It is measured in decibels.
-   - Remedy: amplifiers for analog, repeaters for digital.
-
-   Distortion
-   - Change in the shape of the signal. A composite signal has many frequency components and each travels at a slightly different speed, so they arrive with different delays and the received waveform no longer matches the sent one.
-   - This spreads the pulses and causes intersymbol interference. Remedy: equalisation and limiting the bandwidth.
-
-   Noise
-   - Unwanted energy added to the signal. Types are thermal noise from random electron motion, induced noise from motors and appliances, crosstalk from a neighbouring wire, and impulse noise from lightning or power spikes.
-   - Measured as signal-to-noise ratio (SNR). Remedy: shielding, twisting, better SNR and error-correcting codes.
-
-   Which is better — digital
-
-   - An amplifier boosts the analog signal and the accumulated noise together. After several hops the noise is amplified so many times that the signal becomes unusable, and the damage is permanent.
-   - A digital repeater does not amplify; it decides whether the incoming voltage is a 0 or a 1 and generates a brand new clean pulse. So noise picked up on one hop is removed and does not accumulate.
-   - Digital also allows error detection and correction with CRC and Hamming code, encryption, compression and multiplexing, none of which is easy in analog.
-   - Conclusion: because of attenuation, distortion and noise, digital communication is better for long distance and for reliable data, which is why the whole telecom network has moved to digital.
-
-8. **Describe the data communication system with necessary diagram.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 679 (ET: N/A)]*
-
-Answer:
-
-   A data communication system is an arrangement of hardware and software that exchanges data between two devices through a transmission medium. Its effectiveness is judged by four things — delivery to the correct destination, accuracy, timeliness, and low jitter.
-
-```mermaid
-flowchart LR
-    SRC["Source<br/>(computer)"] --> TX["Transmitter<br/>(modem / NIC)"]
-    TX --> CH["Transmission medium<br/>(cable / radio)"]
-    CH --> RX["Receiver<br/>(modem / NIC)"]
-    RX --> DST["Destination<br/>(computer)"]
-```
-
-   - Source — produces the data to be sent.
-   - Transmitter — converts the data into a signal that suits the medium, for example a modem turning bits into an analog signal.
-   - Transmission medium — the physical path, guided (twisted pair, coaxial, fibre) or unguided (radio, microwave, satellite).
-   - Receiver — converts the received signal back into data.
-   - Destination — takes the data and uses it.
-   - The five components in the standard five-part answer are message, sender, receiver, medium and protocol; the block model above shows how they are connected in practice.
-
-9. **Write down the Data Communication elements.** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
-
-Answer:
-
-    - Message — the data or information being exchanged: text, number, image, audio or video.
-    - Sender — the device that sends the message, such as a computer, phone or sensor.
-    - Receiver — the device that receives the message, such as a computer, printer or television.
-    - Transmission medium — the physical path between sender and receiver: twisted pair, coaxial cable, optical fibre, radio, microwave or satellite.
-    - Protocol — the agreed rules that govern the exchange, covering syntax, semantics and timing.
-
-10. **(ক) Data Communication System এর পাঁচটি প্রধান Component এর চিত্রসহকারে বর্ণনা দিন।** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 704 (ET: N/A)]*
-
-Answer:
-
-```mermaid
-flowchart LR
-    SND["Sender"] -- "Message" --> MED["Transmission medium"]
-    MED -- "Message" --> RCV["Receiver"]
-    PRO["Protocol — rules followed by both sides"] -.-> SND
-    PRO -.-> RCV
-```
-
-    - Message — the information itself. It may be text, numbers, pictures, audio or video.
-    - Sender — the device that creates the message and puts it on the medium.
-    - Receiver — the device that takes the message off the medium and uses it.
-    - Transmission medium — the physical channel between them. Guided media are twisted pair, coaxial cable and optical fibre; unguided media are radio wave, microwave and infrared.
-    - Protocol — the common set of rules. It fixes the syntax (format of the data), the semantics (meaning of each field) and the timing (when and how fast to send). Two devices connected by a wire still cannot communicate if they do not follow the same protocol.
-
-11. **(খ) Data Communication কত প্রকার? উদাহরণসহ সংক্ষিপ্ত বর্ণনা দিন।** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 704 (ET: N/A)]*
-
-Answer:
-
-    Data communication is classified in two ways.
-
-    By direction of data flow — three types
-    - Simplex — one direction only. Example: keyboard to CPU, radio broadcast.
-    - Half duplex — both directions, one at a time. Example: walkie-talkie.
-    - Full duplex — both directions at the same time. Example: telephone call.
-
-    By the way bits are placed on the line — two types
-    - Serial — one bit at a time on a single line. Cheap and good for long distance. Example: USB, Ethernet. Serial is further divided into synchronous and asynchronous.
-    - Parallel — several bits at a time on parallel lines. Fast but costly and only for short distance. Example: the old parallel printer port, internal system bus.
-
-12. **Define full duplex with an example.** *[CAAB Assistant Programmer (AP) 2022 compact it 726 (ET: N/A)]*
-
-Answer:
-
-    - Full duplex is a transmission mode in which both devices can send and receive data at the same time. The link carries traffic in both directions simultaneously.
-    - It is achieved either by using two separate physical paths, one for each direction, or by splitting one path into two frequency bands.
-    - The total capacity of the link is shared between the two directions.
-    - Example: a telephone call — both people can speak and hear at the same moment. Another example is a modern switched Ethernet link, where the PC and the switch each use a separate pair of wires.
-
-13. **Which communication mode use serial communication? (a) Duplex (b) Half Duplex (c) Simplex (d) All** *[BCC Assistant Programmer 12.02.2021 compact it 812 (ET: BUET)]*
-
-Answer:
-
-    - (d) All
-    - Serial communication means sending one bit at a time over a single line. It says nothing about direction.
-    - Simplex, half duplex and full duplex are direction modes, and every one of them can be implemented serially — for example a simplex serial sensor feed, a half duplex RS-485 bus, and a full duplex RS-232 link with separate TX and RX lines.
-
-14. **(c) Illustrate a communication model in simplified form.** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1027-1028 (ET: N/A)]*
-
-Answer:
-
-```mermaid
-flowchart LR
-    A["Source"] --> B["Transmitter"]
-    B --> C["Transmission system"]
-    C --> D["Receiver"]
-    D --> E["Destination"]
-```
-
-    - Source — generates the data to be transmitted, for example a computer or a telephone.
-    - Transmitter — encodes and converts the data into a signal suitable for the medium, for example a modem converting a bit stream into an analog signal.
-    - Transmission system — the medium and any intermediate equipment, from a single cable up to a complex network.
-    - Receiver — converts the received signal back into a form the destination can handle, for example a modem converting the analog signal back to bits.
-    - Destination — accepts the incoming data and uses it.
-    - The simplified form is often written as: Source → Transmitter → Channel → Receiver → Destination, with noise acting on the channel.
-
-15. **(a) Draw a general model of communication system. Discuss different modes of communications.** *[BPSC Assistant Programmer (ICT) 2019 compact it 1141-1142 (ET: N/A)]*
-
-Answer:
-
-```mermaid
-flowchart LR
-    S["Source"] --> T["Transmitter<br/>(encoder / modulator)"]
-    T --> C["Channel<br/>(medium)"]
-    C --> R["Receiver<br/>(demodulator / decoder)"]
-    R --> D["Destination"]
-    N["Noise"] -.-> C
-```
-
-    Modes of communication
-
-    By direction
-    - Simplex — one direction only. Example: television broadcast.
-    - Half duplex — both directions but alternately. Example: walkie-talkie.
-    - Full duplex — both directions at once. Example: telephone.
-
-    By how bits are placed on the line
-    - Serial — one bit at a time; cheap, used for long distance.
-    - Parallel — many bits at once; fast but short distance only.
-
-    By synchronisation
-    - Asynchronous — one character at a time with start and stop bits; simple but high overhead.
-    - Synchronous — continuous blocks with a shared clock; efficient for bulk data.
-
-    By number of receivers
-    - Unicast — one to one. Multicast — one to a group. Broadcast — one to all.
-
-16. **Write down the problem of asynchronous data transmission? How to solve this Problem using synchronous data transmission?** *[WZPDCL Assistant Engineer (CSE) 2019 compact it 1152 (ET: KUET)]*
-
-Answer:
-
-    Problems of asynchronous transmission
-    - High overhead. Every character of 5–8 data bits must carry a start bit, one or two stop bits and often a parity bit. So 2–3 extra bits are spent on every character, which can waste 20–30 percent of the capacity.
-    - Low speed and low efficiency, which makes it unsuitable for bulk data such as a file transfer.
-    - Idle gaps of any length are allowed between characters, so the line stays under-used.
-    - The receiver resynchronises on every start bit, so a small clock drift within a long character can still cause a framing error.
-    - No error control beyond a single parity bit, which cannot detect an even number of errors.
-
-    How synchronous transmission solves it
-    - Data is sent as a continuous block or frame of many bytes instead of one character at a time, so start and stop bits per character disappear and the overhead drops to a few bytes for the whole block.
-    - The sender and receiver share a common clock, or the receiver recovers the clock from the data stream using line coding such as Manchester encoding, so timing stays locked for the whole block.
-    - There are no gaps between bytes; the line is used continuously, which raises throughput sharply.
-    - The block carries a strong error check such as CRC covering the whole frame, which is far better than one parity bit per character.
-    - The cost is more complex and more expensive hardware, so asynchronous is still used for slow, bursty inputs such as a keyboard.
-
-17. **What is data communication? Define Simplex, half duplex and full duplex.** *[ICT Ministry Assistant Programmer 2017 compact it 1239 (ET: N/A)]*
-
-Answer:
-
-    Data communication
-    - Data communication is the exchange of data between two devices through some form of transmission medium, such as a cable or radio link.
-    - For it to work the devices must be part of a communication system made of hardware and software, and must follow a common protocol.
-    - Its quality is judged by delivery to the right destination, accuracy, timeliness and low jitter.
-
-    Simplex
-    - Data flows in one direction only; one device sends and the other only receives. Example: keyboard to computer, radio broadcast.
-
-    Half duplex
-    - Both devices can send and receive, but only one at a time. The full capacity of the channel goes to whichever side is currently transmitting. Example: walkie-talkie.
-
-    Full duplex
-    - Both devices can send and receive at the same time, using either two separate paths or one path split by frequency. The capacity is shared between the two directions. Example: telephone call, switched Ethernet.
-
-## Network Address Translation (NAT) (17)
-
-### NAT & PAT (13)
+### NAT & PAT (14)
 
 1. **Network Address Translation (NAT) maps internal networks to the public internet.**
    * (a) Explain the historical IP addressing limitation that made NAT a necessity globally.
@@ -9412,6 +9290,19 @@ Translation table structure
 
    - Key point: the unique `source port` is what allows many internal hosts to share a single public address. Rows 1 and 2 above show two hosts that chose the same internal port, yet the router keeps them separate by allocating different global ports.
 
+
+14. **What is Port Address Translation (PAT) and how does it work?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: Port Address Translation (PAT), also known as NAT Overload, is an extension of Network Address Translation that maps multiple private IP addresses to a single public IP address by assigning unique Layer 4 source port numbers to each session.
+
+    - How PAT Works:
+      - Step 1 (Outbound Request): When internal client PC1 (192.168.1.10:5000) sends a packet to an internet server, the router intercepts the packet.
+      - Step 2 (Translation & Table Entry): The router replaces the private IP and source port with its own public IP and an assigned unique external port (e.g., 203.0.113.1:60001), saving this mapping into its NAT translation table.
+      - Step 3 (Inbound Response): When the web server replies to 203.0.113.1:60001, the router inspects the destination port, looks up port 60001 in its NAT table, translates it back to 192.168.1.10:5000, and forwards the packet to PC1.
+    - Benefits:
+      - Conserves scarce IPv4 public addresses (thousands of internal devices can share a single public IP).
+      - Provides an inherent security barrier because incoming unsolicited traffic cannot reach internal private IPs without an active state table entry.
+
 ### Off-topic (English/GK/math) (4)
 
 1. **Read the following passage and answer the questions that follow:** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 329-330]]*
@@ -9474,6 +9365,320 @@ Answer:
 
    Conclusion:
    - By the Principle of Mathematical Induction, $n^2 < 2^n$ is true for all natural numbers $n \ge 5$.
+
+## Communication System & Transmission Modes (17)
+
+1. What is a communication system? Describe the different types of transmission modes with examples. *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
+
+Answer:
+
+   Communication system
+   - A communication system is the set of hardware, software and medium that carries a message from a source to a destination in a form the destination can understand.
+   - Its job is to move information reliably, so it must also handle coding, signalling and error control, not just carry the signal.
+
+   Transmission modes — direction of flow
+
+   Simplex
+   - Data flows in one direction only. One device only sends, the other only receives.
+   - Example: keyboard to computer, computer to monitor, radio and television broadcast.
+
+   Half duplex
+   - Both devices can send and receive, but only one at a time. The whole channel capacity is given to whichever side is transmitting.
+   - Example: walkie-talkie, CB radio, a hub-based Ethernet segment.
+
+   Full duplex
+   - Both devices can send and receive at the same time. The link is either two separate paths or one path divided by frequency.
+   - Example: telephone call, modern switched Ethernet, mobile phone conversation.
+
+| Point | Simplex | Half duplex | Full duplex |
+|---|---|---|---|
+| Direction | One way | Two way, one at a time | Two way, at the same time |
+| Channel use | Full capacity, one way | Full capacity, alternating | Capacity shared between two directions |
+| Performance | Lowest | Medium | Highest |
+| Example | Keyboard to CPU | Walkie-talkie | Telephone |
+
+2. **How many types of modes are used in data transferring through networks? Briefly explain those modes. Differentiate between TCP vs UDP.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 338 (ET: BIBM)]*
+
+Answer:
+
+   Transmission modes are classified in two ways.
+
+   By direction of flow — three types
+   - Simplex — one direction only, such as keyboard to computer.
+   - Half duplex — both directions but one at a time, such as a walkie-talkie.
+   - Full duplex — both directions at the same time, such as a telephone call.
+
+   By number of wires used — two types
+   - Serial — bits are sent one after another on a single line. Cheap and suitable for long distance; used by USB, Ethernet and RS-232.
+   - Parallel — several bits are sent at once on separate lines. Fast but expensive and limited to short distance because of skew and crosstalk; used by the old printer port.
+
+   TCP vs UDP
+
+| Point | TCP | UDP |
+|---|---|---|
+| Connection | Connection oriented, three-way handshake first | Connectionless, sends immediately |
+| Reliability | Reliable — acknowledgement and retransmission | Unreliable — no acknowledgement, no retransmission |
+| Ordering | Delivers data in order using sequence numbers | No ordering, packets may arrive out of order |
+| Flow and congestion control | Yes, both | No |
+| Header size | 20 bytes minimum | 8 bytes |
+| Speed | Slower because of the extra control | Faster, very low overhead |
+| Use | Web, email, file transfer, bank transaction | Video streaming, VoIP, online games, DNS |
+
+3. **(b) Name and define five components of Data communication system with necessary diagram.** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 487 (ET: N/A)]*
+
+Answer:
+
+```mermaid
+flowchart LR
+    S["1. Sender"] --> M["3. Transmission medium"]
+    M --> R["2. Receiver"]
+    MSG["4. Message (data)"] -.-> S
+    P["5. Protocol (agreed rules)"] -.-> S
+    P -.-> R
+```
+
+   - Message — the information to be communicated. It may be text, number, image, audio or video.
+   - Sender — the device that creates and sends the message, such as a computer, phone or camera.
+   - Receiver — the device that accepts the message, such as a computer, printer or television.
+   - Transmission medium — the physical path the message travels on. It may be guided such as twisted pair, coaxial cable or optical fibre, or unguided such as radio, microwave or infrared.
+   - Protocol — the set of rules both sides agree on. Without a common protocol two connected devices still cannot understand each other, in the same way that two people speaking different languages cannot talk.
+
+4. **(a) Differentiate between half-duplex and full duplex transmission.** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 489 (ET: N/A)]*
+
+Answer:
+
+| Point | Half duplex | Full duplex |
+|---|---|---|
+| Direction | Both directions, but only one at a time | Both directions at the same time |
+| Channel capacity | Whole capacity goes to the side that is transmitting | Capacity is split between the two directions |
+| Waiting | A device must wait for the other to finish | No waiting |
+| Performance | Lower throughput | Roughly double the throughput |
+| Collision | Possible, so CSMA/CD or a turn-taking rule is needed | No collision on a switched link |
+| Implementation | One shared path | Two separate paths, or one path split by frequency |
+| Example | Walkie-talkie, hub-based Ethernet | Telephone, switched Ethernet |
+
+   - Short version: half duplex is a one-lane bridge where cars take turns; full duplex is a two-lane road where both directions move together.
+
+5. **(গ) উদাহরণসহ Simplex, half-duplex এবং duplex কমিউনিকেশন সিস্টেমের পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 628 (ET: N/A)]*
+
+Answer:
+
+| Point | Simplex | Half duplex | Full duplex |
+|---|---|---|---|
+| Direction of data | One way only | Two way, one at a time | Two way, simultaneously |
+| Roles | One device is always the sender, the other always the receiver | Both devices act as sender and receiver by turns | Both act as sender and receiver together |
+| Channel capacity | Whole capacity used in one direction | Whole capacity used by the active side | Capacity shared by both directions |
+| Throughput | Lowest | Medium | Highest |
+| Example | Keyboard to CPU, TV and radio broadcast, printer | Walkie-talkie, CB radio, hub-based Ethernet | Telephone call, mobile call, switched Ethernet |
+
+   - Note on terminology: duplex means two-way. Half duplex is two-way but alternating; full duplex is two-way at the same time. When a question says only duplex, it normally means full duplex.
+
+6. **What is the difference between Synchronous and Asynchronous transmission?** *[CAAB Assistant Maintenance Engineer (AME) 2022 compact it 723 (ET: N/A)], [RAKUB Assistant Network System Engineer 03.11.2023 compact it 550 (ET: BIBM)]*
+
+Answer:
+
+| Point | Asynchronous transmission | Synchronous transmission |
+|---|---|---|
+| Unit sent | One character or byte at a time | A continuous block or frame of many bytes |
+| Framing | Each character carries a start bit and one or two stop bits | The block is framed by sync characters or a flag, no per-character bits |
+| Clock | No common clock, the receiver resynchronises on each start bit | Sender and receiver share a common clock, or the clock is recovered from the data |
+| Gap between units | Gaps are allowed and may be of any length | No gaps, the stream is continuous |
+| Overhead | High, about 2–3 extra bits for every 5–8 data bits | Low, a few bytes for a whole block |
+| Speed and efficiency | Slower, less efficient | Faster, much more efficient for bulk data |
+| Cost | Cheap and simple | More complex hardware |
+| Example | Keyboard input, RS-232 serial port | Ethernet frames, SONET/SDH, disk and memory transfers |
+
+7. **Briefly mention the main रणनीति impairments in telecommunication channel. Considering these impairments explain which communication is better between analog and digital communication systems?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 674 (ET: N/A)]*
+
+Answer:
+
+   Main transmission impairments
+
+   Attenuation
+   - Loss of signal strength as the signal travels through the medium, because energy is absorbed by the medium and converted to heat. It is measured in decibels.
+   - Remedy: amplifiers for analog, repeaters for digital.
+
+   Distortion
+   - Change in the shape of the signal. A composite signal has many frequency components and each travels at a slightly different speed, so they arrive with different delays and the received waveform no longer matches the sent one.
+   - This spreads the pulses and causes intersymbol interference. Remedy: equalisation and limiting the bandwidth.
+
+   Noise
+   - Unwanted energy added to the signal. Types are thermal noise from random electron motion, induced noise from motors and appliances, crosstalk from a neighbouring wire, and impulse noise from lightning or power spikes.
+   - Measured as signal-to-noise ratio (SNR). Remedy: shielding, twisting, better SNR and error-correcting codes.
+
+   Which is better — digital
+
+   - An amplifier boosts the analog signal and the accumulated noise together. After several hops the noise is amplified so many times that the signal becomes unusable, and the damage is permanent.
+   - A digital repeater does not amplify; it decides whether the incoming voltage is a 0 or a 1 and generates a brand new clean pulse. So noise picked up on one hop is removed and does not accumulate.
+   - Digital also allows error detection and correction with CRC and Hamming code, encryption, compression and multiplexing, none of which is easy in analog.
+   - Conclusion: because of attenuation, distortion and noise, digital communication is better for long distance and for reliable data, which is why the whole telecom network has moved to digital.
+
+8. **Describe the data communication system with necessary diagram.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 679 (ET: N/A)]*
+
+Answer:
+
+   A data communication system is an arrangement of hardware and software that exchanges data between two devices through a transmission medium. Its effectiveness is judged by four things — delivery to the correct destination, accuracy, timeliness, and low jitter.
+
+```mermaid
+flowchart LR
+    SRC["Source<br/>(computer)"] --> TX["Transmitter<br/>(modem / NIC)"]
+    TX --> CH["Transmission medium<br/>(cable / radio)"]
+    CH --> RX["Receiver<br/>(modem / NIC)"]
+    RX --> DST["Destination<br/>(computer)"]
+```
+
+   - Source — produces the data to be sent.
+   - Transmitter — converts the data into a signal that suits the medium, for example a modem turning bits into an analog signal.
+   - Transmission medium — the physical path, guided (twisted pair, coaxial, fibre) or unguided (radio, microwave, satellite).
+   - Receiver — converts the received signal back into data.
+   - Destination — takes the data and uses it.
+   - The five components in the standard five-part answer are message, sender, receiver, medium and protocol; the block model above shows how they are connected in practice.
+
+9. **Write down the Data Communication elements.** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
+
+Answer:
+
+    - Message — the data or information being exchanged: text, number, image, audio or video.
+    - Sender — the device that sends the message, such as a computer, phone or sensor.
+    - Receiver — the device that receives the message, such as a computer, printer or television.
+    - Transmission medium — the physical path between sender and receiver: twisted pair, coaxial cable, optical fibre, radio, microwave or satellite.
+    - Protocol — the agreed rules that govern the exchange, covering syntax, semantics and timing.
+
+10. **(ক) Data Communication System এর পাঁচটি প্রধান Component এর চিত্রসহকারে বর্ণনা দিন।** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 704 (ET: N/A)]*
+
+Answer:
+
+```mermaid
+flowchart LR
+    SND["Sender"] -- "Message" --> MED["Transmission medium"]
+    MED -- "Message" --> RCV["Receiver"]
+    PRO["Protocol — rules followed by both sides"] -.-> SND
+    PRO -.-> RCV
+```
+
+    - Message — the information itself. It may be text, numbers, pictures, audio or video.
+    - Sender — the device that creates the message and puts it on the medium.
+    - Receiver — the device that takes the message off the medium and uses it.
+    - Transmission medium — the physical channel between them. Guided media are twisted pair, coaxial cable and optical fibre; unguided media are radio wave, microwave and infrared.
+    - Protocol — the common set of rules. It fixes the syntax (format of the data), the semantics (meaning of each field) and the timing (when and how fast to send). Two devices connected by a wire still cannot communicate if they do not follow the same protocol.
+
+11. **(খ) Data Communication কত প্রকার? উদাহরণসহ সংক্ষিপ্ত বর্ণনা দিন।** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 704 (ET: N/A)]*
+
+Answer:
+
+    Data communication is classified in two ways.
+
+    By direction of data flow — three types
+    - Simplex — one direction only. Example: keyboard to CPU, radio broadcast.
+    - Half duplex — both directions, one at a time. Example: walkie-talkie.
+    - Full duplex — both directions at the same time. Example: telephone call.
+
+    By the way bits are placed on the line — two types
+    - Serial — one bit at a time on a single line. Cheap and good for long distance. Example: USB, Ethernet. Serial is further divided into synchronous and asynchronous.
+    - Parallel — several bits at a time on parallel lines. Fast but costly and only for short distance. Example: the old parallel printer port, internal system bus.
+
+12. **Define full duplex with an example.** *[CAAB Assistant Programmer (AP) 2022 compact it 726 (ET: N/A)]*
+
+Answer:
+
+    - Full duplex is a transmission mode in which both devices can send and receive data at the same time. The link carries traffic in both directions simultaneously.
+    - It is achieved either by using two separate physical paths, one for each direction, or by splitting one path into two frequency bands.
+    - The total capacity of the link is shared between the two directions.
+    - Example: a telephone call — both people can speak and hear at the same moment. Another example is a modern switched Ethernet link, where the PC and the switch each use a separate pair of wires.
+
+13. **Which communication mode use serial communication? (a) Duplex (b) Half Duplex (c) Simplex (d) All** *[BCC Assistant Programmer 12.02.2021 compact it 812 (ET: BUET)]*
+
+Answer:
+
+    - (d) All
+    - Serial communication means sending one bit at a time over a single line. It says nothing about direction.
+    - Simplex, half duplex and full duplex are direction modes, and every one of them can be implemented serially — for example a simplex serial sensor feed, a half duplex RS-485 bus, and a full duplex RS-232 link with separate TX and RX lines.
+
+14. **(c) Illustrate a communication model in simplified form.** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1027-1028 (ET: N/A)]*
+
+Answer:
+
+```mermaid
+flowchart LR
+    A["Source"] --> B["Transmitter"]
+    B --> C["Transmission system"]
+    C --> D["Receiver"]
+    D --> E["Destination"]
+```
+
+    - Source — generates the data to be transmitted, for example a computer or a telephone.
+    - Transmitter — encodes and converts the data into a signal suitable for the medium, for example a modem converting a bit stream into an analog signal.
+    - Transmission system — the medium and any intermediate equipment, from a single cable up to a complex network.
+    - Receiver — converts the received signal back into a form the destination can handle, for example a modem converting the analog signal back to bits.
+    - Destination — accepts the incoming data and uses it.
+    - The simplified form is often written as: Source → Transmitter → Channel → Receiver → Destination, with noise acting on the channel.
+
+15. **(a) Draw a general model of communication system. Discuss different modes of communications.** *[BPSC Assistant Programmer (ICT) 2019 compact it 1141-1142 (ET: N/A)]*
+
+Answer:
+
+```mermaid
+flowchart LR
+    S["Source"] --> T["Transmitter<br/>(encoder / modulator)"]
+    T --> C["Channel<br/>(medium)"]
+    C --> R["Receiver<br/>(demodulator / decoder)"]
+    R --> D["Destination"]
+    N["Noise"] -.-> C
+```
+
+    Modes of communication
+
+    By direction
+    - Simplex — one direction only. Example: television broadcast.
+    - Half duplex — both directions but alternately. Example: walkie-talkie.
+    - Full duplex — both directions at once. Example: telephone.
+
+    By how bits are placed on the line
+    - Serial — one bit at a time; cheap, used for long distance.
+    - Parallel — many bits at once; fast but short distance only.
+
+    By synchronisation
+    - Asynchronous — one character at a time with start and stop bits; simple but high overhead.
+    - Synchronous — continuous blocks with a shared clock; efficient for bulk data.
+
+    By number of receivers
+    - Unicast — one to one. Multicast — one to a group. Broadcast — one to all.
+
+16. **Write down the problem of asynchronous data transmission? How to solve this Problem using synchronous data transmission?** *[WZPDCL Assistant Engineer (CSE) 2019 compact it 1152 (ET: KUET)]*
+
+Answer:
+
+    Problems of asynchronous transmission
+    - High overhead. Every character of 5–8 data bits must carry a start bit, one or two stop bits and often a parity bit. So 2–3 extra bits are spent on every character, which can waste 20–30 percent of the capacity.
+    - Low speed and low efficiency, which makes it unsuitable for bulk data such as a file transfer.
+    - Idle gaps of any length are allowed between characters, so the line stays under-used.
+    - The receiver resynchronises on every start bit, so a small clock drift within a long character can still cause a framing error.
+    - No error control beyond a single parity bit, which cannot detect an even number of errors.
+
+    How synchronous transmission solves it
+    - Data is sent as a continuous block or frame of many bytes instead of one character at a time, so start and stop bits per character disappear and the overhead drops to a few bytes for the whole block.
+    - The sender and receiver share a common clock, or the receiver recovers the clock from the data stream using line coding such as Manchester encoding, so timing stays locked for the whole block.
+    - There are no gaps between bytes; the line is used continuously, which raises throughput sharply.
+    - The block carries a strong error check such as CRC covering the whole frame, which is far better than one parity bit per character.
+    - The cost is more complex and more expensive hardware, so asynchronous is still used for slow, bursty inputs such as a keyboard.
+
+17. **What is data communication? Define Simplex, half duplex and full duplex.** *[ICT Ministry Assistant Programmer 2017 compact it 1239 (ET: N/A)]*
+
+Answer:
+
+    Data communication
+    - Data communication is the exchange of data between two devices through some form of transmission medium, such as a cable or radio link.
+    - For it to work the devices must be part of a communication system made of hardware and software, and must follow a common protocol.
+    - Its quality is judged by delivery to the right destination, accuracy, timeliness and low jitter.
+
+    Simplex
+    - Data flows in one direction only; one device sends and the other only receives. Example: keyboard to computer, radio broadcast.
+
+    Half duplex
+    - Both devices can send and receive, but only one at a time. The full capacity of the channel goes to whichever side is currently transmitting. Example: walkie-talkie.
+
+    Full duplex
+    - Both devices can send and receive at the same time, using either two separate paths or one path split by frequency. The capacity is shared between the two directions. Example: telephone call, switched Ethernet.
 
 ## Data Rate & Channel Capacity (Nyquist, Shannon) (16)
 
@@ -10336,7 +10541,7 @@ Answer:
 
 15. **Networking Related Math: (just figure is given)** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
-## Network Topologies (14)
+## Network Topologies (15)
 
 1. **What is Star vs Mesh Topology?** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1449 (ET: N/A)]*
 
@@ -10657,7 +10862,20 @@ Answer:
 | Tree | Hierarchy of star segments on a backbone | Scales well for large campuses | Whole branch fails if the parent fails |
 | Hybrid | Mixture of two or more topologies | Flexible, reliable, fits real buildings | Complex design and higher cost |
 
-## IPv6 Addressing (13)
+
+15. **What is network topology? Define and describe different types of network topology.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: Network topology is the schematic layout and arrangement of network nodes and connecting communication links in a computer network.
+
+    - Types of Network Topologies:
+      - Star Topology: All nodes are individually connected to a central hub or switch. If a cable fails, only that single node is disconnected. Easy to troubleshoot, but if the central switch fails, the entire network goes down.
+      - Bus Topology: All devices share a single common transmission backbone cable terminated at both ends. Simple and cost-effective for small networks, but cable break stops all communication and collisions increase with nodes.
+      - Ring Topology: Each device is connected to exactly two neighboring devices, forming a circular unidirectional/bidirectional loop (Token Ring). Predictable performance without collisions, but a single link failure can break the whole ring.
+      - Mesh Topology: Every device connects via dedicated point-to-point links to other devices (Full mesh: `n*(n-1)/2` links; Partial mesh). Offers highest redundancy, fault tolerance, and security, but requires expensive cabling.
+      - Tree (Hierarchical) Topology: Combines multiple star topologies connected to a central bus backbone in a parent-child hierarchy. Scalable and easy to manage hierarchically.
+      - Hybrid Topology: Combination of two or more distinct topologies (e.g., Star-Bus or Star-Ring) used in enterprise networks.
+
+## IPv6 Addressing (15)
 
 1. 4B:30:10:21:2A:1B, 4C:20:1B:2E:08:E7 Identify which of the given IPv6 addresses represent Unicast and Multicast communication, and determine whether any of them represents a Broadcast address. Explain your answer based on the IPv6 addressing rules. [BSCCPL AME 21-08-2026 (BUET)]
 
@@ -10916,6 +11134,440 @@ Answer:
     FF02::1             all-nodes multicast on the link
     2001:db8::/32       the block reserved for documentation
     ```
+
+
+14. **IPv4 vs IPv6: List 3 major differences between IPv4 and IPv6. What is used as a substitute for ARP in IPv6?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: In IPv6, the Neighbor Discovery Protocol (NDP) is used as a substitute for ARP.
+
+    - 3 Major Differences Between IPv4 and IPv6:
+      | Parameter | IPv4 | IPv6 |
+      |---|---|---|
+      | Address Size & Space | 32-bit address (~4.3 billion addresses), represented in dotted decimal (e.g., `192.168.1.1`) | 128-bit address (~3.4 x 10^38 addresses), represented in hexadecimal with colons (e.g., `2001:db8::1`) |
+      | Header & Processing | Variable length header (20–60 bytes) with checksum; routers perform packet fragmentation | Fixed length header (40 bytes) with no checksum; fragmentation done only by source host, speeding router transit |
+      | Address Resolution | Uses broadcast-based Address Resolution Protocol (ARP) to map IP to MAC | Uses multicast-based Neighbor Discovery Protocol (NDP) using ICMPv6 Neighbor Solicitation / Advertisement |
+
+    - Substitute for ARP in IPv6 (NDP):
+      - IPv6 eliminates broadcast entirely. Instead, NDP operates via ICMPv6 using:
+        - Neighbor Solicitation (NS - ICMPv6 type 135): Multicast to the solicited-node multicast address.
+        - Neighbor Advertisement (NA - ICMPv6 type 136): Unicast response with the link-layer MAC address.
+
+15. **IPv6 headers enable faster processing and resulting throughput across intermediates transit routers than the legacy IPv4. Explain the key reasons.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+    Answer: IPv6 headers enable faster processing and higher throughput on intermediate transit routers because the header architecture was redesigned to eliminate router-level bottlenecks present in IPv4.
+
+    - Key Reasons for Faster Processing:
+      - Fixed 40-Byte Header Size: IPv4 has a variable header length (20–60 bytes due to options) requiring routers to process the IHL (Internet Header Length) field. IPv6 has a fixed 40-byte base header, allowing hardware ASICs and pipelined CPUs to parse headers at line rate.
+      - Elimination of Header Checksum: In IPv4, routers must recalculate and verify the header checksum at every hop because the TTL field decrements. IPv6 completely removed the header checksum (relying on Layer 2 and Layer 4 checksums), saving CPU cycles on intermediate routers.
+      - No Router-Level Fragmentation: In IPv4, routers fragment packets that exceed an outgoing interface's MTU. In IPv6, intermediate transit routers never perform fragmentation; if a packet exceeds MTU, the router drops it and sends an ICMPv6 "Packet Too Big" message to the source host, which performs Path MTU Discovery (PMTUD).
+      - Daisy-Chained Extension Headers: Specialized options in IPv6 are placed into separate Extension Headers chained via the "Next Header" field. Intermediate routers only inspect hop-by-hop extension headers, skipping all end-to-end options (e.g., routing, fragmentation, ESP).
+      - Optimized Routing Table Lookups: Hierarchical address allocation in IPv6 facilitates efficient route summarization, keeping routing tables smaller and lookup times faster.
+
+## Flow Control & Data Link Layer (Stop-and-Wait) (15)
+
+1. A single-mode optical fiber communication link connects two locations 250\text{ km} apart using WDM technology with 50 channels, where each channel provides a bit rate of 10\text{ Gbps}. The refractive index of the fiber is 1.5, and data is transmitted using the Stop-and-Wait protocol. A 1\text{ GB} file is divided into suitable data frames, and after successfully receiving each frame, the receiver sends a 54-byte acknowledgment (ACK) back to the sender. Assuming no processing or queuing delay, determine the total time required to completely transfer the 1\text{ GB} file, including data transmission time, propagation delay, ACK transmission time, and the Stop-and-Wait waiting time. [BSCCPL AME 21-08-2026 (BUET)]
+
+Answer:
+
+   Given
+   ```
+   Distance          = 250 km = 250,000 m
+   Refractive index  n = 1.5
+   Channels          = 50, each 10 Gbps
+   File size         = 1 GB
+   ACK size          = 54 bytes
+   Frame size        = 1500 bytes (standard Ethernet MTU, taken as the "suitable" frame)
+   ```
+
+   Step 1 — speed of light in the fiber
+   ```
+   v = c / n = (3 × 10^8) / 1.5 = 2 × 10^8 m/s
+   ```
+
+   Step 2 — propagation delay (one way)
+   ```
+   Tp = distance / v = 250,000 / (2 × 10^8)
+      = 1.25 × 10^-3 s = 1250 µs
+   ```
+
+   Step 3 — total link bit rate with WDM
+   ```
+   R = 50 × 10 Gbps = 500 Gbps = 5 × 10^11 bps
+   ```
+
+   Step 4 — transmission time of one data frame
+   ```
+   Tt = (1500 × 8) / (5 × 10^11) = 12,000 / (5 × 10^11)
+      = 2.4 × 10^-8 s = 0.024 µs
+   ```
+
+   Step 5 — transmission time of one ACK
+   ```
+   Tack = (54 × 8) / (5 × 10^11) = 432 / (5 × 10^11)
+        = 8.64 × 10^-10 s = 0.00086 µs
+   ```
+
+   Step 6 — time for one Stop-and-Wait cycle
+   ```
+   Tcycle = Tt + Tp + Tack + Tp
+          = 0.024 + 1250 + 0.00086 + 1250
+          = 2500.025 µs = 2.500025 × 10^-3 s
+   ```
+
+   Step 7 — number of frames
+   ```
+   N = 1 GB / 1500 bytes = 10^9 / 1500 = 666,667 frames
+   ```
+
+   Step 8 — total transfer time
+   ```
+   Total = N × Tcycle
+         = 666,667 × 2.500025 × 10^-3
+         = 1666.68 s
+         ≈ 27.8 minutes
+   ```
+
+   Total time ≈ 1666.7 seconds ≈ 27.8 minutes
+
+   Link efficiency
+   ```
+   η = Tt / Tcycle = 0.024 / 2500.025 = 0.0000096 = 0.00096 %
+   Effective throughput = 0.00096 % of 500 Gbps ≈ 4.8 Mbps
+   ```
+
+   - This is the real lesson of the problem. A 500 Gbps link is reduced to about 4.8 Mbps because Stop-and-Wait allows only one frame in flight while the sender waits 2500 µs for the acknowledgement. A sliding-window protocol with a large window is essential on a long fast link.
+   - Assumptions to state in the exam: the frame size is taken as 1500 bytes because the question says "suitable data frames" without giving a value, and 1 GB is taken as 10^9 bytes. If 1 GB = 2^30 bytes is used, N = 715,828 and the total becomes about 1789.6 s. <!-- verify -->
+
+2. **Using an explanation of the difference between flow-control and congestion control, discuss the impact of a stable end-to-end latency.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 424 (ET: BIBM)]*
+
+Answer:
+
+   Difference
+
+| Point | Flow control | Congestion control |
+|---|---|---|
+| Protects | The receiver from being overwhelmed | The network — routers and links — from being overwhelmed |
+| Problem solved | Receiver buffer overflow | Router queue overflow and packet loss |
+| Scope | Between two endpoints only | Everyone sharing the network |
+| Mechanism in TCP | Receiver window rwnd, advertised by the receiver | Congestion window cwnd, guessed by the sender from loss and delay |
+| Feedback | Explicit — the receiver states its free buffer | Implicit — packet loss, timeout or ECN marking |
+| Layer | Data link layer and transport layer | Transport and network layer |
+
+   - TCP sends the smaller of the two windows, so both limits apply at once.
+
+   Impact of a stable end-to-end latency
+   - RTT estimation becomes accurate. TCP computes the retransmission timeout from the smoothed RTT and its variance, so a steady RTT gives a tight timeout. A jittery RTT forces a large timeout, and lost segments are then detected slowly.
+   - Fewer spurious retransmissions. When latency suddenly rises, an ACK arrives after the timer has expired and the sender resends data that was never lost, wasting bandwidth and needlessly halving the congestion window.
+   - Smooth window growth. Congestion control reacts to loss; with stable latency the sender can raise cwnd steadily and keep the pipe full, so throughput stays close to bandwidth × RTT.
+   - Better flow control. The receiver window advertisement arrives predictably, so the sender neither stalls nor overruns the receiver.
+   - Application quality. Voice, video and trading applications depend on low jitter, not only on low delay. A stable 100 ms is far better than a delay swinging between 20 ms and 150 ms, because the playout buffer can be kept small.
+   - Fairness. When all flows see a similar stable RTT they converge to a fair share; flows with very different RTTs are treated unfairly by standard TCP.
+
+3. **(খ) Congestion কী? Network-এ কীভাবে Congestion নিয়ন্ত্রণ করা যায়? আলোচনা করুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 415 (ET: N/A)]*
+
+Answer:
+
+   What congestion is
+   - Congestion happens when more packets enter a part of the network than it can carry. Router queues fill up, delay rises sharply and packets start being dropped.
+   - If nothing is done, the senders retransmit the lost packets, which adds even more traffic. The throughput then collapses instead of levelling off. This is called congestion collapse.
+
+   How congestion is controlled
+
+   Open-loop methods — prevent it before it happens
+   - Admission control — do not accept a new flow unless the resources for it are free.
+   - Traffic shaping — smooth the sending rate with a leaky bucket or a token bucket, so bursts do not hit the router all at once.
+   - Traffic policing — mark or drop traffic that exceeds the agreed rate at the network edge.
+   - Good resource planning — enough bandwidth, enough buffer and enough router capacity.
+
+   Closed-loop methods — react after it is detected
+   - Slow start — the sender begins with a congestion window of one segment and doubles it every RTT until a threshold is reached.
+   - Congestion avoidance — after the threshold, the window grows by only one segment per RTT, so the rise is linear and gentle.
+   - Fast retransmit and fast recovery — three duplicate ACKs mean a single lost segment, so the sender resends it at once and halves the window instead of dropping back to one.
+   - Explicit signalling — ECN marks the packet instead of dropping it; a choke packet or an ICMP source quench tells the sender to slow down.
+   - Random Early Detection (RED) — the router drops a few packets early, before the queue is full, so senders slow down gradually rather than all at once.
+   - Load shedding and priority dropping — discard the least important packets when the queue is already full.
+
+   - Avoid confusing it with flow control: congestion control protects the network, flow control protects the receiver.
+
+4. **Unit of data link layer?** *[BCC Assistant Programmer 11.11.2023 compact it 547 (ET: N/A)]*
+
+Answer:
+
+   - The unit, or protocol data unit (PDU), of the data link layer is the FRAME.
+   - A frame is made of a header holding the source and destination MAC addresses, the payload (the network-layer packet), and a trailer holding the CRC for error detection.
+   - PDU names at the other layers: bits at the physical layer, packet or datagram at the network layer, segment at the transport layer, and data or message at the upper layers.
+
+5. **(ক) নেটওয়ার্কে ডাটা প্যাকেটে trailer কোথায় এবং কেন ব্যবহার করা হয়? উদাহরণ দিন।** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 775 (ET: N/A)]*
+
+Answer:
+
+   Where the trailer is
+   - The trailer is placed at the END of the frame, after the data, and it is added by the DATA LINK layer. The header goes in front of the data and the trailer goes behind it.
+
+```
+   +----------+----------------------+-----------+
+   |  Header  |        Data          |  Trailer  |
+   | MAC addr |   (network packet)   | FCS / CRC |
+   +----------+----------------------+-----------+
+```
+
+   Why it is used
+   - It carries the Frame Check Sequence (FCS), which is a CRC computed over the whole frame. The receiver recalculates it and compares; a mismatch means the frame was corrupted and it is discarded.
+   - It can also mark the end of the frame, so the receiver knows where one frame stops and the next begins.
+   - It is placed at the end and not at the front for a practical reason: the CRC can only be calculated after all the bits of the frame are known. Putting it last lets the sender compute it on the fly as the frame goes out.
+
+   Examples
+   - Ethernet (IEEE 802.3) — a 4-byte FCS field at the end of every frame, holding a CRC-32.
+   - HDLC and PPP — a 2-byte or 4-byte FCS, followed by the closing flag 01111110.
+   - Note that only the data link layer adds a trailer. The IP header and the TCP header are headers only, with no trailer.
+
+6. **How STP works? Explain congestion control algorithm.** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 842-843 (ET: N/A)]*
+
+Answer:
+
+   How STP works
+   - STP (Spanning Tree Protocol, IEEE 802.1D) removes loops from a switched network. Loops are dangerous at layer 2 because a frame has no TTL, so a broadcast would circulate for ever and cause a broadcast storm.
+   - Step 1 — elect the root bridge. All switches exchange BPDUs. The switch with the lowest bridge ID (priority followed by MAC address) becomes the root.
+   - Step 2 — each non-root switch picks one root port, the port with the lowest path cost towards the root.
+   - Step 3 — on every segment, one designated port is chosen, again by lowest cost to the root.
+   - Step 4 — every remaining port is put into blocking state, which breaks the loop while keeping the link ready as a backup.
+   - Port states are blocking, listening, learning, forwarding and disabled. Convergence takes about 30–50 seconds in classic STP, which is why RSTP (802.1w) is used today, converging in a few seconds.
+   - If an active link fails, a blocked port is reactivated automatically, so STP gives loop prevention and redundancy together.
+
+   Congestion control algorithm in TCP
+   - Slow start — cwnd starts at 1 MSS and doubles every RTT, so growth is exponential until it reaches the slow-start threshold (ssthresh).
+   - Congestion avoidance — beyond ssthresh, cwnd grows by only 1 MSS per RTT, which is additive increase.
+   - On a timeout — the network is badly congested, so ssthresh is set to half the current window and cwnd drops back to 1 MSS, restarting slow start.
+   - Fast retransmit — three duplicate ACKs indicate one lost segment, so it is resent immediately without waiting for the timer.
+   - Fast recovery — after fast retransmit, cwnd is halved instead of reset to 1, so the connection keeps running. This combination is called AIMD, additive increase multiplicative decrease.
+   - Supporting mechanisms at the router: RED drops a few packets early to warn senders, and ECN marks packets instead of dropping them.
+
+7. **Host A is sending data to Host B over a full duplex link. A and B are using the sliding window protocol for flow control. The send and receive window size are 5 packets each. Data packets (sent only from A to B) are all 1000 bytes long and transmission time for such a packet is 50\mu\text{s}. Acknowledgement packets (sent only from B to A) are very small and require negligible transmission time. The propagation delay over the link is 200\mu\text{s}. What is the maximum achievable throughput in this communication?** *[BAUST Assistant Programmer 2021 compact it 918 (ET: N/A)]*
+
+Answer:
+
+   Given
+   ```
+   Window size, N   = 5 packets
+   Packet size      = 1000 bytes = 8000 bits
+   Transmission time, Tt = 50 µs
+   Propagation delay, Tp = 200 µs
+   ACK transmission time = negligible
+   ```
+
+   Step 1 — length of one cycle
+   ```
+   The sender may send 5 packets, then must wait for the first ACK.
+   Cycle time = Tt + 2 × Tp
+              = 50 + 2(200)
+              = 450 µs
+   ```
+
+   Step 2 — check whether the window is enough to fill the pipe
+   ```
+   Time to send 5 packets = 5 × 50 = 250 µs
+   250 µs < 450 µs, so the sender stalls and the link is not fully used.
+   ```
+
+   Step 3 — data delivered in one cycle
+   ```
+   5 packets × 8000 bits = 40,000 bits
+   ```
+
+   Step 4 — throughput
+   ```
+   Throughput = data per cycle / cycle time
+              = 40,000 bits / (450 × 10^-6 s)
+              = 8.889 × 10^7 bps
+              = 88.89 Mbps
+   ```
+
+   Maximum achievable throughput ≈ 88.89 Mbps
+
+   Cross-check with efficiency
+   ```
+   Link bandwidth = 8000 bits / 50 µs = 160 Mbps
+   Efficiency η = (N × Tt) / (Tt + 2Tp) = (5 × 50) / 450 = 0.5556
+   Throughput = 0.5556 × 160 Mbps = 88.89 Mbps  ✓
+   ```
+
+   - To use the link fully the window would need to be N ≥ (Tt + 2Tp) / Tt = 450/50 = 9 packets.
+
+8. **What is the piggybacking and MAC Address?** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 921 (ET: N/A)]*
+
+Answer:
+
+   Piggybacking
+   - Piggybacking means carrying an acknowledgement inside an outgoing data frame instead of sending a separate ACK frame.
+   - On a full-duplex link both sides usually have data to send. So when B has to acknowledge a frame from A, it waits a short time and places the ACK in the header of the next data frame going to A.
+   - Advantage: one frame does the work of two, which saves bandwidth and improves channel utilisation.
+   - Disadvantage: the ACK is delayed while B waits for data of its own. A timer is therefore used — if no data appears before it expires, a plain ACK is sent anyway.
+
+   MAC address
+   - A MAC (Media Access Control) address is the permanent physical address burned into a network interface card by the manufacturer. It identifies a device on a local network segment.
+   - It is 48 bits long, written as 6 pairs of hexadecimal digits, for example 00:1A:2B:3C:4D:5E.
+   - The first 24 bits are the OUI, which identifies the manufacturer; the last 24 bits are the serial number assigned by that manufacturer.
+   - It works at the data link layer and is used only within one LAN. A router rewrites the source and destination MAC at every hop, while the IP addresses stay unchanged.
+   - FF:FF:FF:FF:FF:FF is the broadcast MAC address. ARP is the protocol that finds the MAC address matching a known IP address.
+
+9. **(i) Congestion Control কী? কী কী ভাবে Congestion Control করা যায়?** *[BPSC Assistant Network Engineer 2020 compact it 950 (ET: N/A)]*
+
+Answer:
+
+   What congestion control is
+   - Congestion control is the set of techniques that stop too much traffic from entering the network, so that router queues do not overflow, delay does not explode and packets are not dropped.
+   - Its aim is to protect the network as a whole, unlike flow control which protects only the receiver.
+
+   Ways to control congestion
+
+   Open loop — prevention
+   - Admission control before a new flow is accepted.
+   - Traffic shaping with a leaky bucket, which sends at a fixed rate, or a token bucket, which allows a controlled burst.
+   - Traffic policing at the network edge, marking or dropping traffic above the agreed rate.
+   - Retransmission, window and acknowledgement policies designed so they do not add unnecessary traffic.
+
+   Closed loop — reaction
+   - Slow start and congestion avoidance in TCP, which raise the sending rate gradually and cut it on loss (AIMD).
+   - Fast retransmit and fast recovery, which repair a single loss without collapsing the window.
+   - Backpressure, where a congested router tells the upstream router to slow down.
+   - Choke packet or ICMP source quench sent directly to the sender.
+   - Explicit Congestion Notification (ECN), which marks packets instead of dropping them.
+   - Random Early Detection (RED) at the router, dropping a few packets before the queue is full.
+   - Load shedding, discarding low-priority packets when the queue is already full.
+
+10. **Two OSI layers which known as “flow Control” which are those? Write them and explain.** *[Bangladesh Bank Assistant Programmer 2019 compact it 1156 (ET: DU)]*
+
+Answer:
+
+    The two layers that perform flow control are the DATA LINK layer (Layer 2) and the TRANSPORT layer (Layer 4).
+
+    Data link layer — hop by hop
+    - It controls the flow between two directly connected devices on one physical link, for example a PC and the switch it is plugged into.
+    - It makes sure a fast sender does not overflow the buffer of the adjacent receiver on that single hop.
+    - Mechanisms: Stop-and-Wait, Go-Back-N and Selective Repeat sliding windows, and Ethernet PAUSE frames (IEEE 802.3x).
+    - Its scope ends at the next device; it knows nothing about the far end of the path.
+
+    Transport layer — end to end
+    - It controls the flow between the two end hosts of the connection, across every router in between.
+    - TCP does this with the receiver window (rwnd). The receiver advertises its free buffer space in every ACK, and the sender never sends more unacknowledged data than that.
+    - A window of zero stops the sender completely; the sender then probes with a window-probe segment until the receiver opens the window again.
+    - UDP has no flow control at all, which is one of the main differences from TCP.
+
+    - Short way to remember it: layer 2 flow control is between neighbours, layer 4 flow control is between the two ends of the conversation.
+
+11. **What is piggybacking in Networking? Difference among Hub, Switch and Router.** *[BCC-4TDC Assistant Programmer 2019 compact it 1161 (ET: BCC)]*
+
+Answer:
+
+    Piggybacking
+    - Piggybacking is the technique of attaching an acknowledgement to an outgoing data frame instead of sending a separate ACK frame.
+    - It works on a full-duplex link where both sides have data to send, so one frame carries both the data and the acknowledgement.
+    - Advantage: saves bandwidth and improves channel utilisation. Disadvantage: the ACK is delayed while waiting for outgoing data, so a timer is used to send a plain ACK if no data appears.
+
+    Difference among Hub, Switch and Router
+
+| Point | Hub | Switch | Router |
+|---|---|---|---|
+| OSI layer | Layer 1, physical | Layer 2, data link | Layer 3, network |
+| Address used | None | MAC address | IP address |
+| Forwarding | Floods the frame to every port | Sends the frame only to the correct port | Routes the packet on the best path from the routing table |
+| Intelligence | None, a multi-port repeater | Learns a MAC address table | Runs routing protocols such as RIP, OSPF, BGP |
+| Collision domain | One for all ports | One per port | One per port |
+| Broadcast domain | One | One (unless VLANs are used) | One per interface — it blocks broadcasts |
+| Duplex | Half only | Full duplex | Full duplex |
+| Connects | Devices in one LAN segment | Devices within one network | Two or more different networks |
+| Extra features | None | VLAN, STP, port security, QoS | NAT, DHCP, ACL, firewall, fragmentation |
+| Status | Obsolete | Standard in every LAN | Needed for internet access |
+
+12. **Explain IEEE 802.3 frame format.** *[Multiple Ministry Assistant Programmer 2017 compact it 1233 (ET: N/A)]*
+
+Answer:
+
+    IEEE 802.3 is the standard Ethernet frame used on wired LANs.
+
+```
+ +----------+-----+----------+----------+--------+-----------+-----+-----+
+ | Preamble | SFD | Dest MAC | Src MAC  | Length | Data      | Pad | FCS |
+ |  7 bytes |  1  |  6 bytes | 6 bytes  | 2 bytes| 46-1500 B |     |  4  |
+ +----------+-----+----------+----------+--------+-----------+-----+-----+
+ |<-- not counted -->|<------------ frame: 64 to 1518 bytes ----------->|
+```
+
+    - Preamble — 7 bytes of alternating 1s and 0s (10101010). It lets the receiver's clock lock on to the incoming bit stream.
+    - SFD (Start Frame Delimiter) — 1 byte, 10101011. The final pair of 1s tells the receiver that the actual frame starts with the next bit.
+    - Destination MAC address — 6 bytes. The physical address of the receiver, or FF:FF:FF:FF:FF:FF for a broadcast.
+    - Source MAC address — 6 bytes. The physical address of the sender.
+    - Length or Type — 2 bytes. A value of 1500 or less is the length of the data field (802.3); a value of 1536 (0x0600) or more is the EtherType that names the upper-layer protocol, such as 0x0800 for IPv4.
+    - Data — 46 to 1500 bytes, carrying the network-layer packet.
+    - Pad — extra bytes added when the data is shorter than 46 bytes, so that the frame reaches the 64-byte minimum. The minimum exists so that CSMA/CD can detect a collision before the sender finishes transmitting.
+    - FCS (Frame Check Sequence) — 4 bytes of CRC-32 in the trailer, covering everything from the destination address to the pad. The receiver recomputes it and discards the frame if it does not match.
+
+    - Frame size: minimum 64 bytes, maximum 1518 bytes, not counting the preamble and SFD. A jumbo frame extends the data field up to 9000 bytes but is outside the standard.
+
+
+13. **Spanning Tree Protocol (STP): Why is Spanning Tree Protocol used? Why do loops occur in switches, and how does STP work to prevent loops?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: Spanning Tree Protocol (STP, IEEE 802.1D) is a Layer 2 network protocol used to prevent switching loops and broadcast storms in redundant Ethernet networks.
+
+    - Why Loops Occur in Switches:
+      - Redundant physical links between switches are deployed to avoid single points of failure.
+      - When an unknown unicast or broadcast frame (e.g., ARP request) enters a switch, the switch floods it out of all ports.
+      - Because Ethernet frames lack a TTL (Time-to-Live) field, looped frames circulate indefinitely between switches.
+      - Consequences: Broadcast storms that saturate link bandwidth, MAC address table flapping (thrashing), and duplicate frame deliveries that crash host network stacks.
+
+    - How STP Works to Prevent Loops:
+      - Root Bridge Election: Switches exchange Bridge Protocol Data Units (BPDUs). The switch with the lowest Bridge ID (Priority + MAC address) is elected Root Bridge.
+      - Port Role Determination:
+        - Root Port (RP): One port on each non-root switch with the lowest root path cost to the root bridge.
+        - Designated Port (DP): The port with the lowest path cost on each segment (forwards traffic). All ports on the Root Bridge are DPs.
+        - Non-Designated / Blocking Port (BP): Redundant ports placed into blocking mode to break the loop.
+      - Topology Pruning: Logically blocks redundant paths while keeping them in standby. If an active link fails, STP recalculates and unblocks the standby port automatically.
+
+14. **Excessive broadcast traffic in LAN. What is the cause and solution?** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+    Answer: Excessive broadcast traffic in a LAN (often escalating into a broadcast storm) occurs when broadcast frames consume excessive bandwidth and switch CPU cycles, degrading network performance.
+
+    - Causes of Excessive Broadcast Traffic:
+      - Switching Loops: Redundant physical switch links without Spanning Tree Protocol (STP enabled) or STP misconfiguration cause Layer 2 frames to circulate and multiply endlessly.
+      - Oversized Broadcast Domains: A single flat network (e.g., large /16 or /20 subnet) with hundreds of hosts generating ARP requests, DHCP discovers, and NetBIOS broadcasts.
+      - Faulty Hardware or Malfunctioning NIC: A failing network card or jabbering port that floods the network with continuous broadcast packets.
+      - Malware / Worm Infections: Infected endpoint devices actively scanning the local subnet via ARP and UDP broadcasts to propagate.
+      - IP/MAC Spoofing Attacks: Malicious hosts generating DoS floods via broadcast amplification.
+
+    - Solutions:
+      - Enable Spanning Tree Protocol (STP / RSTP / MSTP): Enforce STP with BPDU Guard and Root Guard to automatically block redundant paths and eliminate switching loops.
+      - Network Segmentation via VLANs: Subdivide the flat LAN into smaller VLANs (e.g. max 150–250 hosts per subnet/VLAN) to confine broadcasts to small Layer 2 domains.
+      - Broadcast Storm Control: Configure storm control thresholds on switch access ports to drop broadcast traffic exceeding a defined percentage (e.g. `storm-control broadcast level 10.0`).
+      - Port Security & DAI: Implement Dynamic ARP Inspection (DAI) and DHCP Snooping to filter rogue ARP and DHCP broadcasts.
+      - Identify and Quarantine Faulty Hosts: Monitor switch port counters (`show interfaces`) for abnormal broadcast rates and isolate defective or infected machines.
+
+15. **A satellite link has a one-way propagation delay of 250 ms and a transmission rate 1 Mbps. Frame size 1000 bytes, calculate utilization efficiency if stop-and-wait protocol is used what is the minimum window size required to achieve 100% efficiency.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+    Answer: Given:
+    - One-way propagation delay (Tp) = 250 ms = 0.250 s
+    - Transmission rate (Bandwidth, B) = 1 Mbps = 10^6 bps
+    - Frame size (L) = 1000 bytes = 1000 * 8 = 8000 bits
+
+    - Step 1: Calculate Transmission Delay (Tt)
+      Tt = L / B = 8000 bits / 10^6 bps = 0.008 s = 8 ms
+
+    - Step 2: Calculate Propagation Parameter (a)
+      a = Tp / Tt = 250 ms / 8 ms = 31.25
+
+    - Step 3: Calculate Stop-and-Wait Utilization Efficiency (eta)
+      Assuming negligible ACK transmission time and processing delay:
+      Total cycle time = Tt + 2 * Tp = 8 ms + 2 * (250 ms) = 508 ms
+      eta = Tt / (Tt + 2 * Tp) = 1 / (1 + 2a)
+      eta = 8 / 508 = 0.015748 = 1.575%
+
+    - Step 4: Calculate Minimum Window Size (W) for 100% Efficiency
+      To achieve 100% efficiency (eta = 1.0) using sliding window protocol:
+      W >= 1 + 2a = 1 + 2 * (31.25) = 1 + 62.5 = 63.5
+      W = ceil(Total Cycle Time / Tt) = ceil(508 / 8) = 64 frames
+
+    - Result:
+      - Stop-and-Wait Efficiency = 1.575%
+      - Minimum window size for 100% efficiency = 64 frames.
 
 ## Physical Layer & Optical Fiber (Attenuation & Power Budget) (13)
 
@@ -11260,347 +11912,6 @@ Answer:
 | Cost | Lower | Higher |
 | Typical use | LAN, data centre, building backbone | WAN, metro, submarine |
 
-## Flow Control & Data Link Layer (Stop-and-Wait) (12)
-
-1. A single-mode optical fiber communication link connects two locations 250\text{ km} apart using WDM technology with 50 channels, where each channel provides a bit rate of 10\text{ Gbps}. The refractive index of the fiber is 1.5, and data is transmitted using the Stop-and-Wait protocol. A 1\text{ GB} file is divided into suitable data frames, and after successfully receiving each frame, the receiver sends a 54-byte acknowledgment (ACK) back to the sender. Assuming no processing or queuing delay, determine the total time required to completely transfer the 1\text{ GB} file, including data transmission time, propagation delay, ACK transmission time, and the Stop-and-Wait waiting time. [BSCCPL AME 21-08-2026 (BUET)]
-
-Answer:
-
-   Given
-   ```
-   Distance          = 250 km = 250,000 m
-   Refractive index  n = 1.5
-   Channels          = 50, each 10 Gbps
-   File size         = 1 GB
-   ACK size          = 54 bytes
-   Frame size        = 1500 bytes (standard Ethernet MTU, taken as the "suitable" frame)
-   ```
-
-   Step 1 — speed of light in the fiber
-   ```
-   v = c / n = (3 × 10^8) / 1.5 = 2 × 10^8 m/s
-   ```
-
-   Step 2 — propagation delay (one way)
-   ```
-   Tp = distance / v = 250,000 / (2 × 10^8)
-      = 1.25 × 10^-3 s = 1250 µs
-   ```
-
-   Step 3 — total link bit rate with WDM
-   ```
-   R = 50 × 10 Gbps = 500 Gbps = 5 × 10^11 bps
-   ```
-
-   Step 4 — transmission time of one data frame
-   ```
-   Tt = (1500 × 8) / (5 × 10^11) = 12,000 / (5 × 10^11)
-      = 2.4 × 10^-8 s = 0.024 µs
-   ```
-
-   Step 5 — transmission time of one ACK
-   ```
-   Tack = (54 × 8) / (5 × 10^11) = 432 / (5 × 10^11)
-        = 8.64 × 10^-10 s = 0.00086 µs
-   ```
-
-   Step 6 — time for one Stop-and-Wait cycle
-   ```
-   Tcycle = Tt + Tp + Tack + Tp
-          = 0.024 + 1250 + 0.00086 + 1250
-          = 2500.025 µs = 2.500025 × 10^-3 s
-   ```
-
-   Step 7 — number of frames
-   ```
-   N = 1 GB / 1500 bytes = 10^9 / 1500 = 666,667 frames
-   ```
-
-   Step 8 — total transfer time
-   ```
-   Total = N × Tcycle
-         = 666,667 × 2.500025 × 10^-3
-         = 1666.68 s
-         ≈ 27.8 minutes
-   ```
-
-   Total time ≈ 1666.7 seconds ≈ 27.8 minutes
-
-   Link efficiency
-   ```
-   η = Tt / Tcycle = 0.024 / 2500.025 = 0.0000096 = 0.00096 %
-   Effective throughput = 0.00096 % of 500 Gbps ≈ 4.8 Mbps
-   ```
-
-   - This is the real lesson of the problem. A 500 Gbps link is reduced to about 4.8 Mbps because Stop-and-Wait allows only one frame in flight while the sender waits 2500 µs for the acknowledgement. A sliding-window protocol with a large window is essential on a long fast link.
-   - Assumptions to state in the exam: the frame size is taken as 1500 bytes because the question says "suitable data frames" without giving a value, and 1 GB is taken as 10^9 bytes. If 1 GB = 2^30 bytes is used, N = 715,828 and the total becomes about 1789.6 s. <!-- verify -->
-
-2. **Using an explanation of the difference between flow-control and congestion control, discuss the impact of a stable end-to-end latency.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 424 (ET: BIBM)]*
-
-Answer:
-
-   Difference
-
-| Point | Flow control | Congestion control |
-|---|---|---|
-| Protects | The receiver from being overwhelmed | The network — routers and links — from being overwhelmed |
-| Problem solved | Receiver buffer overflow | Router queue overflow and packet loss |
-| Scope | Between two endpoints only | Everyone sharing the network |
-| Mechanism in TCP | Receiver window rwnd, advertised by the receiver | Congestion window cwnd, guessed by the sender from loss and delay |
-| Feedback | Explicit — the receiver states its free buffer | Implicit — packet loss, timeout or ECN marking |
-| Layer | Data link layer and transport layer | Transport and network layer |
-
-   - TCP sends the smaller of the two windows, so both limits apply at once.
-
-   Impact of a stable end-to-end latency
-   - RTT estimation becomes accurate. TCP computes the retransmission timeout from the smoothed RTT and its variance, so a steady RTT gives a tight timeout. A jittery RTT forces a large timeout, and lost segments are then detected slowly.
-   - Fewer spurious retransmissions. When latency suddenly rises, an ACK arrives after the timer has expired and the sender resends data that was never lost, wasting bandwidth and needlessly halving the congestion window.
-   - Smooth window growth. Congestion control reacts to loss; with stable latency the sender can raise cwnd steadily and keep the pipe full, so throughput stays close to bandwidth × RTT.
-   - Better flow control. The receiver window advertisement arrives predictably, so the sender neither stalls nor overruns the receiver.
-   - Application quality. Voice, video and trading applications depend on low jitter, not only on low delay. A stable 100 ms is far better than a delay swinging between 20 ms and 150 ms, because the playout buffer can be kept small.
-   - Fairness. When all flows see a similar stable RTT they converge to a fair share; flows with very different RTTs are treated unfairly by standard TCP.
-
-3. **(খ) Congestion কী? Network-এ কীভাবে Congestion নিয়ন্ত্রণ করা যায়? আলোচনা করুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 415 (ET: N/A)]*
-
-Answer:
-
-   What congestion is
-   - Congestion happens when more packets enter a part of the network than it can carry. Router queues fill up, delay rises sharply and packets start being dropped.
-   - If nothing is done, the senders retransmit the lost packets, which adds even more traffic. The throughput then collapses instead of levelling off. This is called congestion collapse.
-
-   How congestion is controlled
-
-   Open-loop methods — prevent it before it happens
-   - Admission control — do not accept a new flow unless the resources for it are free.
-   - Traffic shaping — smooth the sending rate with a leaky bucket or a token bucket, so bursts do not hit the router all at once.
-   - Traffic policing — mark or drop traffic that exceeds the agreed rate at the network edge.
-   - Good resource planning — enough bandwidth, enough buffer and enough router capacity.
-
-   Closed-loop methods — react after it is detected
-   - Slow start — the sender begins with a congestion window of one segment and doubles it every RTT until a threshold is reached.
-   - Congestion avoidance — after the threshold, the window grows by only one segment per RTT, so the rise is linear and gentle.
-   - Fast retransmit and fast recovery — three duplicate ACKs mean a single lost segment, so the sender resends it at once and halves the window instead of dropping back to one.
-   - Explicit signalling — ECN marks the packet instead of dropping it; a choke packet or an ICMP source quench tells the sender to slow down.
-   - Random Early Detection (RED) — the router drops a few packets early, before the queue is full, so senders slow down gradually rather than all at once.
-   - Load shedding and priority dropping — discard the least important packets when the queue is already full.
-
-   - Avoid confusing it with flow control: congestion control protects the network, flow control protects the receiver.
-
-4. **Unit of data link layer?** *[BCC Assistant Programmer 11.11.2023 compact it 547 (ET: N/A)]*
-
-Answer:
-
-   - The unit, or protocol data unit (PDU), of the data link layer is the FRAME.
-   - A frame is made of a header holding the source and destination MAC addresses, the payload (the network-layer packet), and a trailer holding the CRC for error detection.
-   - PDU names at the other layers: bits at the physical layer, packet or datagram at the network layer, segment at the transport layer, and data or message at the upper layers.
-
-5. **(ক) নেটওয়ার্কে ডাটা প্যাকেটে trailer কোথায় এবং কেন ব্যবহার করা হয়? উদাহরণ দিন।** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 775 (ET: N/A)]*
-
-Answer:
-
-   Where the trailer is
-   - The trailer is placed at the END of the frame, after the data, and it is added by the DATA LINK layer. The header goes in front of the data and the trailer goes behind it.
-
-```
-   +----------+----------------------+-----------+
-   |  Header  |        Data          |  Trailer  |
-   | MAC addr |   (network packet)   | FCS / CRC |
-   +----------+----------------------+-----------+
-```
-
-   Why it is used
-   - It carries the Frame Check Sequence (FCS), which is a CRC computed over the whole frame. The receiver recalculates it and compares; a mismatch means the frame was corrupted and it is discarded.
-   - It can also mark the end of the frame, so the receiver knows where one frame stops and the next begins.
-   - It is placed at the end and not at the front for a practical reason: the CRC can only be calculated after all the bits of the frame are known. Putting it last lets the sender compute it on the fly as the frame goes out.
-
-   Examples
-   - Ethernet (IEEE 802.3) — a 4-byte FCS field at the end of every frame, holding a CRC-32.
-   - HDLC and PPP — a 2-byte or 4-byte FCS, followed by the closing flag 01111110.
-   - Note that only the data link layer adds a trailer. The IP header and the TCP header are headers only, with no trailer.
-
-6. **How STP works? Explain congestion control algorithm.** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 842-843 (ET: N/A)]*
-
-Answer:
-
-   How STP works
-   - STP (Spanning Tree Protocol, IEEE 802.1D) removes loops from a switched network. Loops are dangerous at layer 2 because a frame has no TTL, so a broadcast would circulate for ever and cause a broadcast storm.
-   - Step 1 — elect the root bridge. All switches exchange BPDUs. The switch with the lowest bridge ID (priority followed by MAC address) becomes the root.
-   - Step 2 — each non-root switch picks one root port, the port with the lowest path cost towards the root.
-   - Step 3 — on every segment, one designated port is chosen, again by lowest cost to the root.
-   - Step 4 — every remaining port is put into blocking state, which breaks the loop while keeping the link ready as a backup.
-   - Port states are blocking, listening, learning, forwarding and disabled. Convergence takes about 30–50 seconds in classic STP, which is why RSTP (802.1w) is used today, converging in a few seconds.
-   - If an active link fails, a blocked port is reactivated automatically, so STP gives loop prevention and redundancy together.
-
-   Congestion control algorithm in TCP
-   - Slow start — cwnd starts at 1 MSS and doubles every RTT, so growth is exponential until it reaches the slow-start threshold (ssthresh).
-   - Congestion avoidance — beyond ssthresh, cwnd grows by only 1 MSS per RTT, which is additive increase.
-   - On a timeout — the network is badly congested, so ssthresh is set to half the current window and cwnd drops back to 1 MSS, restarting slow start.
-   - Fast retransmit — three duplicate ACKs indicate one lost segment, so it is resent immediately without waiting for the timer.
-   - Fast recovery — after fast retransmit, cwnd is halved instead of reset to 1, so the connection keeps running. This combination is called AIMD, additive increase multiplicative decrease.
-   - Supporting mechanisms at the router: RED drops a few packets early to warn senders, and ECN marks packets instead of dropping them.
-
-7. **Host A is sending data to Host B over a full duplex link. A and B are using the sliding window protocol for flow control. The send and receive window size are 5 packets each. Data packets (sent only from A to B) are all 1000 bytes long and transmission time for such a packet is 50\mu\text{s}. Acknowledgement packets (sent only from B to A) are very small and require negligible transmission time. The propagation delay over the link is 200\mu\text{s}. What is the maximum achievable throughput in this communication?** *[BAUST Assistant Programmer 2021 compact it 918 (ET: N/A)]*
-
-Answer:
-
-   Given
-   ```
-   Window size, N   = 5 packets
-   Packet size      = 1000 bytes = 8000 bits
-   Transmission time, Tt = 50 µs
-   Propagation delay, Tp = 200 µs
-   ACK transmission time = negligible
-   ```
-
-   Step 1 — length of one cycle
-   ```
-   The sender may send 5 packets, then must wait for the first ACK.
-   Cycle time = Tt + 2 × Tp
-              = 50 + 2(200)
-              = 450 µs
-   ```
-
-   Step 2 — check whether the window is enough to fill the pipe
-   ```
-   Time to send 5 packets = 5 × 50 = 250 µs
-   250 µs < 450 µs, so the sender stalls and the link is not fully used.
-   ```
-
-   Step 3 — data delivered in one cycle
-   ```
-   5 packets × 8000 bits = 40,000 bits
-   ```
-
-   Step 4 — throughput
-   ```
-   Throughput = data per cycle / cycle time
-              = 40,000 bits / (450 × 10^-6 s)
-              = 8.889 × 10^7 bps
-              = 88.89 Mbps
-   ```
-
-   Maximum achievable throughput ≈ 88.89 Mbps
-
-   Cross-check with efficiency
-   ```
-   Link bandwidth = 8000 bits / 50 µs = 160 Mbps
-   Efficiency η = (N × Tt) / (Tt + 2Tp) = (5 × 50) / 450 = 0.5556
-   Throughput = 0.5556 × 160 Mbps = 88.89 Mbps  ✓
-   ```
-
-   - To use the link fully the window would need to be N ≥ (Tt + 2Tp) / Tt = 450/50 = 9 packets.
-
-8. **What is the piggybacking and MAC Address?** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 921 (ET: N/A)]*
-
-Answer:
-
-   Piggybacking
-   - Piggybacking means carrying an acknowledgement inside an outgoing data frame instead of sending a separate ACK frame.
-   - On a full-duplex link both sides usually have data to send. So when B has to acknowledge a frame from A, it waits a short time and places the ACK in the header of the next data frame going to A.
-   - Advantage: one frame does the work of two, which saves bandwidth and improves channel utilisation.
-   - Disadvantage: the ACK is delayed while B waits for data of its own. A timer is therefore used — if no data appears before it expires, a plain ACK is sent anyway.
-
-   MAC address
-   - A MAC (Media Access Control) address is the permanent physical address burned into a network interface card by the manufacturer. It identifies a device on a local network segment.
-   - It is 48 bits long, written as 6 pairs of hexadecimal digits, for example 00:1A:2B:3C:4D:5E.
-   - The first 24 bits are the OUI, which identifies the manufacturer; the last 24 bits are the serial number assigned by that manufacturer.
-   - It works at the data link layer and is used only within one LAN. A router rewrites the source and destination MAC at every hop, while the IP addresses stay unchanged.
-   - FF:FF:FF:FF:FF:FF is the broadcast MAC address. ARP is the protocol that finds the MAC address matching a known IP address.
-
-9. **(i) Congestion Control কী? কী কী ভাবে Congestion Control করা যায়?** *[BPSC Assistant Network Engineer 2020 compact it 950 (ET: N/A)]*
-
-Answer:
-
-   What congestion control is
-   - Congestion control is the set of techniques that stop too much traffic from entering the network, so that router queues do not overflow, delay does not explode and packets are not dropped.
-   - Its aim is to protect the network as a whole, unlike flow control which protects only the receiver.
-
-   Ways to control congestion
-
-   Open loop — prevention
-   - Admission control before a new flow is accepted.
-   - Traffic shaping with a leaky bucket, which sends at a fixed rate, or a token bucket, which allows a controlled burst.
-   - Traffic policing at the network edge, marking or dropping traffic above the agreed rate.
-   - Retransmission, window and acknowledgement policies designed so they do not add unnecessary traffic.
-
-   Closed loop — reaction
-   - Slow start and congestion avoidance in TCP, which raise the sending rate gradually and cut it on loss (AIMD).
-   - Fast retransmit and fast recovery, which repair a single loss without collapsing the window.
-   - Backpressure, where a congested router tells the upstream router to slow down.
-   - Choke packet or ICMP source quench sent directly to the sender.
-   - Explicit Congestion Notification (ECN), which marks packets instead of dropping them.
-   - Random Early Detection (RED) at the router, dropping a few packets before the queue is full.
-   - Load shedding, discarding low-priority packets when the queue is already full.
-
-10. **Two OSI layers which known as “flow Control” which are those? Write them and explain.** *[Bangladesh Bank Assistant Programmer 2019 compact it 1156 (ET: DU)]*
-
-Answer:
-
-    The two layers that perform flow control are the DATA LINK layer (Layer 2) and the TRANSPORT layer (Layer 4).
-
-    Data link layer — hop by hop
-    - It controls the flow between two directly connected devices on one physical link, for example a PC and the switch it is plugged into.
-    - It makes sure a fast sender does not overflow the buffer of the adjacent receiver on that single hop.
-    - Mechanisms: Stop-and-Wait, Go-Back-N and Selective Repeat sliding windows, and Ethernet PAUSE frames (IEEE 802.3x).
-    - Its scope ends at the next device; it knows nothing about the far end of the path.
-
-    Transport layer — end to end
-    - It controls the flow between the two end hosts of the connection, across every router in between.
-    - TCP does this with the receiver window (rwnd). The receiver advertises its free buffer space in every ACK, and the sender never sends more unacknowledged data than that.
-    - A window of zero stops the sender completely; the sender then probes with a window-probe segment until the receiver opens the window again.
-    - UDP has no flow control at all, which is one of the main differences from TCP.
-
-    - Short way to remember it: layer 2 flow control is between neighbours, layer 4 flow control is between the two ends of the conversation.
-
-11. **What is piggybacking in Networking? Difference among Hub, Switch and Router.** *[BCC-4TDC Assistant Programmer 2019 compact it 1161 (ET: BCC)]*
-
-Answer:
-
-    Piggybacking
-    - Piggybacking is the technique of attaching an acknowledgement to an outgoing data frame instead of sending a separate ACK frame.
-    - It works on a full-duplex link where both sides have data to send, so one frame carries both the data and the acknowledgement.
-    - Advantage: saves bandwidth and improves channel utilisation. Disadvantage: the ACK is delayed while waiting for outgoing data, so a timer is used to send a plain ACK if no data appears.
-
-    Difference among Hub, Switch and Router
-
-| Point | Hub | Switch | Router |
-|---|---|---|---|
-| OSI layer | Layer 1, physical | Layer 2, data link | Layer 3, network |
-| Address used | None | MAC address | IP address |
-| Forwarding | Floods the frame to every port | Sends the frame only to the correct port | Routes the packet on the best path from the routing table |
-| Intelligence | None, a multi-port repeater | Learns a MAC address table | Runs routing protocols such as RIP, OSPF, BGP |
-| Collision domain | One for all ports | One per port | One per port |
-| Broadcast domain | One | One (unless VLANs are used) | One per interface — it blocks broadcasts |
-| Duplex | Half only | Full duplex | Full duplex |
-| Connects | Devices in one LAN segment | Devices within one network | Two or more different networks |
-| Extra features | None | VLAN, STP, port security, QoS | NAT, DHCP, ACL, firewall, fragmentation |
-| Status | Obsolete | Standard in every LAN | Needed for internet access |
-
-12. **Explain IEEE 802.3 frame format.** *[Multiple Ministry Assistant Programmer 2017 compact it 1233 (ET: N/A)]*
-
-Answer:
-
-    IEEE 802.3 is the standard Ethernet frame used on wired LANs.
-
-```
- +----------+-----+----------+----------+--------+-----------+-----+-----+
- | Preamble | SFD | Dest MAC | Src MAC  | Length | Data      | Pad | FCS |
- |  7 bytes |  1  |  6 bytes | 6 bytes  | 2 bytes| 46-1500 B |     |  4  |
- +----------+-----+----------+----------+--------+-----------+-----+-----+
- |<-- not counted -->|<------------ frame: 64 to 1518 bytes ----------->|
-```
-
-    - Preamble — 7 bytes of alternating 1s and 0s (10101010). It lets the receiver's clock lock on to the incoming bit stream.
-    - SFD (Start Frame Delimiter) — 1 byte, 10101011. The final pair of 1s tells the receiver that the actual frame starts with the next bit.
-    - Destination MAC address — 6 bytes. The physical address of the receiver, or FF:FF:FF:FF:FF:FF for a broadcast.
-    - Source MAC address — 6 bytes. The physical address of the sender.
-    - Length or Type — 2 bytes. A value of 1500 or less is the length of the data field (802.3); a value of 1536 (0x0600) or more is the EtherType that names the upper-layer protocol, such as 0x0800 for IPv4.
-    - Data — 46 to 1500 bytes, carrying the network-layer packet.
-    - Pad — extra bytes added when the data is shorter than 46 bytes, so that the frame reaches the 64-byte minimum. The minimum exists so that CSMA/CD can detect a collision before the sender finishes transmitting.
-    - FCS (Frame Check Sequence) — 4 bytes of CRC-32 in the trailer, covering everything from the destination address to the pad. The receiver recomputes it and discards the frame if it does not match.
-
-    - Frame size: minimum 64 bytes, maximum 1518 bytes, not counting the preamble and SFD. A jumbo frame extends the data field up to 9000 bytes but is outside the standard.
-
 ## Network Services (DHCP, NAT) (11)
 
 1. **What is the DHCP in computer networking?** *[BRiCM Assistant Maintenance Engineer 24.02.2024 compact it 405 (ET: N/A)]*
@@ -11777,7 +12088,7 @@ Answer:
     - Acknowledge — the server sends DHCPACK, records the binding and the lease starts.
     - The client renews at half the lease time, and releases the address on shutdown so it can be reused.
 
-## Digital Modulation & Signal Processing (BPSK, QPSK) (10)
+## Digital Modulation & Signal Processing (BPSK, QPSK) (11)
 
 1. **Draw Bit Error Rate vs Signal to Noise Ratio curve of QPSK and BPSK.** *[NWPGCL Assistant Manager (ICT) 12.01.2024 compact it 293 (ET: BUET)]*
 
@@ -12041,6 +12352,25 @@ Answer:
     - The first form is used in practice because the rectangular grid is easy to generate with two independent I and Q amplitude modulators, and easy to decide at the receiver.
     - The second form spreads the points more evenly on the circle, which can help on a channel with phase noise, but it is harder to build.
     - In both cases 16 symbols means log2(16) = 4 bits per symbol, so with a baud rate of 1000 the bit rate is 4000 bps.
+
+
+11. **A net link utilizes 16QAM. If the underlying signal system operates at bound rate 2400 Baud. Calculate exact Corresponding data in bps.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+    Answer: Given:
+    - Modulation scheme: 16-QAM (Quadrature Amplitude Modulation with 16 distinct signal states, M = 16)
+    - Baud rate (Symbol rate), S = 2400 Baud (symbols/sec)
+
+    - Calculation:
+      Number of bits per symbol (n):
+      n = log2(M) = log2(16) = 4 bits per symbol (or baud)
+
+      Data rate in bits per second (R):
+      R = Baud Rate * n
+      R = 2400 * 4
+      R = 9600 bps (or 9.6 kbps)
+
+    - Result:
+      The exact corresponding data rate is 9600 bps.
 
 ## Email Architecture & Protocols (SMTP, POP3, IMAP) (10)
 

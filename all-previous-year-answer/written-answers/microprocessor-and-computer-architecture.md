@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 11 subtopics · 140 questions
+**Table of Contents** — 11 subtopics · 141 questions
 
 - [Microprocessor Architecture & Functions (38)](#microprocessor-architecture--functions-38)
   - [Microprocessor vs Microcontroller (6)](#microprocessor-vs-microcontroller-6)
@@ -18,7 +18,7 @@
 - [Secondary Storage (HDD vs SSD) (10)](#secondary-storage-hdd-vs-ssd-10)
 - [Instruction Pipelining & Hazards (9)](#instruction-pipelining--hazards-9)
 - [Assembly Language & Addressing Modes (8)](#assembly-language--addressing-modes-8)
-- [CPU Performance & Instruction Cycle (7)](#cpu-performance--instruction-cycle-7)
+- [CPU Performance & Instruction Cycle (8)](#cpu-performance--instruction-cycle-8)
 - [Multi-Core & Multi-Threading (5)](#multi-core--multi-threading-5)
 - [RISC vs CISC Architecture (4)](#risc-vs-cisc-architecture-4)
 - [8085 Microprocessor & Edge Computing (3)](#8085-microprocessor--edge-computing-3)
@@ -28,6 +28,7 @@
 ---
 
 ## Microprocessor Architecture & Functions (38)
+
 
 ### Microprocessor vs Microcontroller (6)
 
@@ -6819,7 +6820,7 @@ Answer: LDS — Load pointer using DS
    | `TEST` | Logical compare | dest AND src, result discarded | SF, ZF, PF set; CF, OF cleared |
    | `CLD` | Clear direction flag | DF <- 0, string ops go forward | DF only |
 
-## CPU Performance & Instruction Cycle (7)
+## CPU Performance & Instruction Cycle (8)
 
 1. **There was a CPU cycle math** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 400 (ET: BUET)]*
 
@@ -7301,6 +7302,26 @@ Answer: Microprocessor speed depends on several factors together, not clock freq
                    = (500 x 10^6) / (2 x 10^6) = 250 MIPS
    ```
    - CPU execution time = 4 microseconds and the processor performance = 250 MIPS.
+
+
+8. **Define Amdahl's law. How does it mathematically dictate the absolute maximum performance speedup a system can achieve when adding more cpu cores.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+   Answer: Amdahl's Law states that the overall performance speedup of a system gained from using multiple processors is strictly limited by the sequential fraction of the program that cannot be parallelized.
+
+   - Formula:
+     Speedup = 1 / ( (1 - P) + (P / N) )
+     Where:
+     P = Proportion of the program that can be executed in parallel (0 <= P <= 1).
+     (1 - P) = Serial portion of the program that must run sequentially.
+     N = Number of processor cores added.
+
+   - Maximum Theoretical Speedup (As N -> infinity):
+     When the number of cores N becomes arbitrarily large (N -> infinity), the parallel term (P / N) approaches zero:
+     Speedup_max = lim (N -> inf) [ 1 / ( (1 - P) + (P / N) ) ] = 1 / (1 - P)
+
+   - Key Implications:
+     - The serial part (1 - P) forms an absolute bottleneck. If 10% of a program is serial (1 - P = 0.10), the maximum speedup can never exceed 1 / 0.10 = 10x, regardless of whether 100 or 10,000 cores are added.
+     - Adding more cores yields diminishing returns as the serial execution time begins to dominate total runtime.
 
 ## Multi-Core & Multi-Threading (5)
 

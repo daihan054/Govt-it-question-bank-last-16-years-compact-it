@@ -1,12 +1,12 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 302 questions
+**Table of Contents** — 10 subtopics · 303 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
 | 1 | [Basic Programs & Control Statements](#basic-programs--control-statements-135) | 135 |
 | 2 | [Output Tracing & Control Flow](#output-tracing--control-flow-57) | 57 |
 | 3 | [Recursion & Functions](#recursion--functions-39) | 39 |
-| 4 | [Operators, Data Types & Language Concepts](#operators-data-types--language-concepts-25) | 25 |
+| 4 | [Operators, Data Types & Language Concepts](#operators-data-types--language-concepts-26) | 26 |
 | 5 | [Flowcharts & Algorithms](#flowcharts--algorithms-16) | 16 |
 | 6 | [String Manipulation & Algorithms](#string-manipulation--algorithms-16) | 16 |
 | 7 | [Formula-Based Series (Practice)](#formula-based-series-practice-5) | 5 |
@@ -1364,7 +1364,7 @@ int main() {
 
 39. **a) Using recursion, develop a computer program to find the n-th Fibonacci number using this rule. [5 marks]** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 340]]*
 
-## Operators, Data Types & Language Concepts (25)
+## Operators, Data Types & Language Concepts (26)
 
 1. **(b) What is the difference between sizeof c+1 and sizeof (c+1)?** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 483 (ET: N/A)]*
 
@@ -1420,6 +1420,9 @@ int main() {
 24. **Using examples explain data types used in C language.** *[Multiple Ministry Assistant Programmer 2017 compact it 1231 (ET: N/A)]*
 
 25. **Explain in details the different forms of looping statement in C language.** *[Multiple Ministry Assistant Programmer 2017 compact it 1233-1235 (ET: N/A)]*
+
+
+26. **Describe run time error vs compile time error.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
 ## Flowcharts & Algorithms (16)
 

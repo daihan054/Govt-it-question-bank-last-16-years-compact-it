@@ -1,7 +1,7 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 130 questions
+**Table of Contents** — 10 subtopics · 131 questions
 
-- [OOP Concepts (Inheritance & Polymorphism) (55)](#oop-concepts-inheritance--polymorphism-55)
+- [OOP Concepts (Inheritance & Polymorphism) (56)](#oop-concepts-inheritance--polymorphism-56)
 - [Java Programming & Methods (19)](#java-programming--methods-19)
   - [Java/C# Coding Exercises (12)](#javac-coding-exercises-12)
   - [Java Platform Concepts (JVM/JDK/JRE/GC) (7)](#java-platform-concepts-jvmjdkjregc-7)
@@ -22,7 +22,7 @@
 
 ---
 
-## OOP Concepts (Inheritance & Polymorphism) (55)
+## OOP Concepts (Inheritance & Polymorphism) (56)
 
 1. **Explain the concepts of Inheritance and Polymorphism in Java. Write a Java program to demonstrate method overriding.** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
 
@@ -4938,7 +4938,25 @@ Answer: What polymorphism is
     ```
     - The compiler picks the version from the argument list, so it is fast. Run-time polymorphism (method overriding) is decided at run time instead.
 
+
+56. **Difference between Compile time polymorphism & Run time polymorphism.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+    Answer: Compile-time polymorphism (static binding) is resolved during compilation, whereas run-time polymorphism (dynamic binding) is resolved during program execution based on the actual object type.
+
+    | Parameter | Compile-Time Polymorphism | Run-Time Polymorphism |
+    |---|---|---|
+    | Binding Time | Static binding (resolved at compile time) | Dynamic binding (resolved at runtime) |
+    | Implementation | Method overloading, operator overloading | Method overriding using inheritance and virtual functions |
+    | Execution Speed | Faster execution because method call is already resolved | Slower execution due to runtime lookup via virtual table (vtable) |
+    | Flexibility | Less flexible because behavior is fixed at compile time | Highly flexible because behavior depends on dynamic runtime object |
+    | Inheritance | Not required | Inheritance is required |
+
+    - Example:
+      Compile-time: `add(int a, int b)` and `add(int a, int b, int c)` in the same class.
+      Run-time: Base class `Animal` with virtual method `sound()`, overridden in derived class `Dog`.
+
 ## Java Programming & Methods (19)
+
 
 ### Java/C# Coding Exercises (12)
 
@@ -8318,6 +8336,7 @@ Answer: `MountBike` extends `Bicycle`, so it inherits `speed`, `gear` and `cost`
     ```
 
 ## OOP Concepts (Inheritance, Polymorphism, Encapsulation) (11)
+
 
 ### OOP Concepts (Polymorphism, Inheritance, Friend Function) (5)
 

@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 20 subtopics · 310 questions
+**Table of Contents** — 20 subtopics · 312 questions
 
-- [SQL Queries (98)](#sql-queries-98)
-  - [SQL Query Writing Practice (84)](#sql-query-writing-practice-84)
+- [SQL Queries (99)](#sql-queries-99)
+  - [SQL Query Writing Practice (85)](#sql-query-writing-practice-85)
   - [SQL Output Analysis & Query Tracing (8)](#sql-output-analysis--query-tracing-8)
   - [Views, DDL & Relational Algebra Concepts (6)](#views-ddl--relational-algebra-concepts-6)
 - [Keys in DBMS (34)](#keys-in-dbms-34)
@@ -15,7 +15,7 @@
 - [Normalization & Database Design (23)](#normalization--database-design-23)
   - [Normalization Concepts (1NF/2NF/3NF/BCNF, Functional Dependency) (22)](#normalization-concepts-1nf2nf3nfbcnf-functional-dependency-22)
   - [Off-topic / Misplaced (duplicate ER-diagram question) (1)](#off-topic--misplaced-duplicate-er-diagram-question-1)
-- [SQL Commands (DDL, DML, DCL, TCL) (18)](#sql-commands-ddl-dml-dcl-tcl-18)
+- [SQL Commands (DDL, DML, DCL, TCL) (19)](#sql-commands-ddl-dml-dcl-tcl-19)
 - [Transaction Management & ACID Properties (15)](#transaction-management--acid-properties-15)
 - [Relational Data Model & ER Relationships (14)](#relational-data-model--er-relationships-14)
 - [Indexing & Query Optimization (B-Tree, B+ Tree) (10)](#indexing--query-optimization-b-tree-b-tree-10)
@@ -35,9 +35,10 @@
 
 ---
 
-## SQL Queries (98)
+## SQL Queries (99)
 
-### SQL Query Writing Practice (84)
+
+### SQL Query Writing Practice (85)
 
 1. **Consider the following relation: **Employee(EmpID, Name, Department, Salary)**. Write an SQL query to retrieve the **Department**, the **total number of employees**, and the **average salary** for each department. The output should display one record for each department.** [SO IT 25-07-2026]
 
@@ -5955,6 +5956,38 @@ a. Find student information. b. Find the courses and the number of students wher
     - In query (iii) every column of the SELECT list is either in the GROUP BY clause or inside an aggregate function, which is the rule for a valid grouped query.
     - MIN, AVG and MAX skip NULL values, so absent students do not pull the class average down.
 
+
+85. **Write an SQL query to retrieve employees whose salary is greater than the average salary of their respective department from an employees table (Columns: employee_id, name, salary, department).** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: Use a correlated subquery that calculates the average salary for each employee's department and filters rows where the employee's salary exceeds that department average.
+
+    Query:
+    ```sql
+    SELECT employee_id, name, salary, department
+    FROM employees e1
+    WHERE salary > (
+        SELECT AVG(salary)
+        FROM employees e2
+        WHERE e2.department = e1.department
+    );
+    ```
+
+    Alternative using Window Functions:
+    ```sql
+    WITH DeptAvg AS (
+        SELECT employee_id, name, salary, department,
+               AVG(salary) OVER (PARTITION BY department) AS avg_dept_salary
+        FROM employees
+    )
+    SELECT employee_id, name, salary, department
+    FROM DeptAvg
+    WHERE salary > avg_dept_salary;
+    ```
+
+    Explanation:
+    - The correlated subquery compares each outer row's `salary` with the `AVG(salary)` computed specifically for `e1.department`.
+    - Only employees earning above their own department's average are returned.
+
 ### SQL Output Analysis & Query Tracing (8)
 
 1. **Given the following two tables (Students and Marks) in a database, write down the output of the given SQL queries and write down the SQL queries for the outputs:** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1344 (ET: N/A)]*
@@ -7264,6 +7297,7 @@ Answer:
 
 ## DBMS Architecture & Features (26)
 
+
 ### DBMS Fundamentals & Advantages (13)
 
 1. **(a) DBMS এর মূল বৈশিষ্ট্য লিখুন। (b) HTTP ও HTTPS প্রোটোকলের মধ্যে সুরক্ষার দিক থেকে পার্থক্য ব্যাখ্যা করুন।** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
@@ -8285,6 +8319,7 @@ Answer:
     ```
 
 ## Normalization & Database Design (23)
+
 
 ### Normalization Concepts (1NF/2NF/3NF/BCNF, Functional Dependency) (22)
 
@@ -9921,7 +9956,7 @@ Answer:
     - `BOOK` to `BOOK_COPY`: One-to-Many (1:N) relationship (each book ISBN possesses multiple physical copies).
     - `BOOK_COPY` to `MEMBER` via `LOAN`: Many-to-Many resolved through loan issue records.
 
-## SQL Commands (DDL, DML, DCL, TCL) (18)
+## SQL Commands (DDL, DML, DCL, TCL) (19)
 
 1. **Example Query of DDL, DML, DCL.** *[BEPRC Assistant Programmer 08.08.2026 (ET: N/A)]*
 
@@ -10132,6 +10167,28 @@ Answer:
     | Purpose | Defines/changes structure | Manipulates data | Controls access/permissions |
     | Commands | `CREATE`, `ALTER`, `DROP` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` | `GRANT`, `REVOKE` |
     | Auto-commit | Yes, immediately | No, can be rolled back | Yes |
+
+
+19. **Explain the distinct filtering behaviors of a WHERE clause versus a HAVING clause within a SQL statement containing an aggregate execution layout.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+    Answer: The WHERE clause filters individual rows before any grouping or aggregation takes place, whereas the HAVING clause filters summary groups after aggregation and the GROUP BY clause have been evaluated.
+
+    | Feature | WHERE Clause | HAVING Clause |
+    |---|---|---|
+    | Execution Order | Evaluated before `GROUP BY` and aggregate functions | Evaluated after `GROUP BY` and aggregate functions |
+    | Filtering Target | Filters individual table rows (records) | Filters aggregated groups of rows |
+    | Aggregate Functions | Cannot contain aggregate functions (e.g. `SUM`, `AVG`, `COUNT` are invalid in `WHERE`) | Can and typically does contain aggregate functions (e.g. `HAVING COUNT(*) > 5`) |
+    | Usage with GROUP BY | Can be used with or without `GROUP BY` | Usually used only in conjunction with `GROUP BY` |
+    | Index Usage | Can utilize database indexes to optimize row retrieval | Cannot use standard row indexes; operates on already computed aggregate results |
+
+    - Example:
+      ```sql
+      SELECT department, COUNT(*) AS emp_count
+      FROM employees
+      WHERE salary > 30000          -- Filters individual rows before grouping
+      GROUP BY department
+      HAVING COUNT(*) > 5;          -- Filters groups after aggregation
+      ```
 
 ## Transaction Management & ACID Properties (15)
 

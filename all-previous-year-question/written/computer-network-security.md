@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 200 questions
+**Table of Contents** — 15 subtopics · 205 questions
 
-- [Social Engineering & Cyber Attacks (33)](#social-engineering--cyber-attacks-33)
-  - [Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (19)](#network--infrastructure-attacks-mitm-spoofing-dosddos-macdnsdhcp-attacks-19)
+- [Social Engineering & Cyber Attacks (35)](#social-engineering--cyber-attacks-35)
+  - [Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (21)](#network--infrastructure-attacks-mitm-spoofing-dosddos-macdnsdhcp-attacks-21)
   - [Cyber Attack Overview & Classification (10)](#cyber-attack-overview--classification-10)
   - [Social Engineering Attacks (Phishing & Pharming) (4)](#social-engineering-attacks-phishing--pharming-4)
 - [Cryptography (31)](#cryptography-31)
-- [Firewalls & Network Defense (20)](#firewalls--network-defense-20)
-- [Malware & Security Threats (20)](#malware--security-threats-20)
-- [Web Security Vulnerabilities (19)](#web-security-vulnerabilities-19)
+- [Firewalls & Network Defense (21)](#firewalls--network-defense-21)
+- [Malware & Security Threats (21)](#malware--security-threats-21)
+- [Web Security Vulnerabilities (20)](#web-security-vulnerabilities-20)
 - [Authentication & Access Control (16)](#authentication--access-control-16)
   - [Two-Factor / Multi-Factor Authentication (8)](#two-factor--multi-factor-authentication-8)
   - [Digital Signatures & Certificates (6)](#digital-signatures--certificates-6)
@@ -31,9 +31,10 @@
 
 ---
 
-## Social Engineering & Cyber Attacks (33)
+## Social Engineering & Cyber Attacks (35)
 
-### Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (19)
+
+### Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (21)
 
 1. **(b) What is an ARP poisoning attack, and how does it work?** *[NPCBL Sub Assistant Engineer: Cyber Security Analyst Date: 11 July 2026 (ET: N/A)]*
 
@@ -72,6 +73,11 @@
 18. **Briefly describe about DoS, IP address spoofing and Man-in-the-middle attacks.** *[BPDB Assistant Engineer (CSE) 2018 compact it 1215 (ET: N/A)]*
 
 19. **What is MAC Flood in Switch? How attacker gets benefitted from it?** *[BTCL Assistant Manager (Technical) 2017 compact it 1255 (ET: N/A)]*
+
+
+20. **Man-in-the-Middle (MitM) Attack: How does a MitM attack occur in banking transactions, and what specific steps should be taken to prevent and mitigate it?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+21. **How does Dynamic ARP Inspection (DAI) help prevent ARP spoofing with the aid of the DHCP snooping binding database?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
 ### Cyber Attack Overview & Classification (10)
 
@@ -169,7 +175,7 @@
 
 31. **b) What is a digital signature? And why is that important?** *[Ministry of Finance Programmer 2013 compact it 1272 (ET: N/A)]*
 
-## Firewalls & Network Defense (20)
+## Firewalls & Network Defense (21)
 
 1. **As a cybersecurity analyst at a nuclear power plant, what IDS strategies and steps are required to prevent cyberattacks?** *[NPCBL Sub Assistant Engineer: Cyber Security Analyst Date: 11 July 2026 (ET: N/A)]*
 
@@ -218,7 +224,10 @@
 
 20. **What is DMZ? Explain with appropriate figure.** *[NESCO Manager (Software) 2018 compact it 1207 (ET: N/A)]*
 
-## Malware & Security Threats (20)
+
+21. **Differentiate between a Firewall, an Intrusion Detection System (IDS), and an Intrusion Prevention System (IPS).** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+## Malware & Security Threats (21)
 
 1. Differentiate between a Computer Virus and a Computer Worm based on how they spread and replicate across host networks. *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
 
@@ -260,7 +269,10 @@
 
 20. **c) What is a computer virus? Name of the two software that are used to prevent the virus.** *[Ministry of Finance Programmer 2013 compact it 1272 (ET: N/A)]*
 
-## Web Security Vulnerabilities (19)
+
+21. **Ransomware Incident Response: If a bank's branches experience a ransomware attack, outline the step-by-step actions an IT personnel / cybersecurity administrator should take.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+## Web Security Vulnerabilities (20)
 
 1. Describe the SQL Injection and Cross-Site Scripting (XSS) web security threats and suggest preventive measures for each. *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
 
@@ -300,7 +312,11 @@
 
 19. **What are the important steps to secure a web server?** *[Bangladesh Bank Assistant Maintenance Engineer 2017 compact it 1228 (ET: N/A)]*
 
+
+20. **What is Cross site scripting? Reflected XSS & stored XSS in terms of how the payload is delivered to the victim.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
 ## Authentication & Access Control (16)
+
 
 ### Two-Factor / Multi-Factor Authentication (8)
 
@@ -341,6 +357,7 @@
 2. **১৮. পাসওয়ার্ড সুরক্ষা জন্য যে পদ্ধতি ব্যবহার করা হয় তার নাম কী?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
 
 ## Cryptography & Network Security (14)
+
 
 ### GK / English Essay Questions (Off-topic) (6)
 

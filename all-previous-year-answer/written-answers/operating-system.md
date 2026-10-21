@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 211 questions
+**Table of Contents** — 15 subtopics · 217 questions
 
-- [Linux / Unix Commands & Administration (48)](#linux--unix-commands--administration-48)
+- [Linux / Unix Commands & Administration (53)](#linux--unix-commands--administration-53)
 - [CPU Scheduling Algorithms (27)](#cpu-scheduling-algorithms-27)
 - [OS Concepts & System Software (24)](#os-concepts--system-software-24)
 - [Deadlock & Resource Allocation (23)](#deadlock--resource-allocation-23)
 - [Memory Management & Paging (18)](#memory-management--paging-18)
 - [Virtual Memory & Page Replacement (Thrashing) (16)](#virtual-memory--page-replacement-thrashing-16)
 - [Process Management & Process States (12)](#process-management--process-states-12)
-- [Concurrency, Threads & Synchronization (11)](#concurrency-threads--synchronization-11)
+- [Concurrency, Threads & Synchronization (12)](#concurrency-threads--synchronization-12)
 - [File Systems & Disk Management (7)](#file-systems--disk-management-7)
 - [OS Concepts & Process Management (7)](#os-concepts--process-management-7)
   - [Process States & Multithreading (3)](#process-states--multithreading-3)
@@ -24,7 +24,7 @@
 
 ---
 
-## Linux / Unix Commands & Administration (48)
+## Linux / Unix Commands & Administration (53)
 
 1. **Write Linux command:** *[Islami Bank PLC Senior Officer (Network/System) 14.03.2025 compact it 1331 (ET: BUET)]*
    (a) Give a file Read Write and Execute permission.
@@ -3676,6 +3676,70 @@ Answer: (Answered in English, as required for IT topics.) Several commands creat
        head file.txt             # default is 10 lines
        head -n 10 file.txt       # same, written explicitly
     ```
+
+
+49. **Explain what the command chmod 750 means in terms of permissions.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: In Linux, the command `chmod 750` sets read, write, and execute permissions on a file or directory using octal permission notation.
+
+    - Permission Breakdown by Role:
+      7 (Owner/User): 4 (read) + 2 (write) + 1 (execute) = `rwx`. The file owner has full read, write, and execute permissions.
+      5 (Group): 4 (read) + 0 (no write) + 1 (execute) = `r-x`. Group members can read and execute the file, but cannot modify it.
+      0 (Others): 0 (no permissions) = `---`. All other users have no access whatsoever.
+    - Symbolic Representation: `-rwxr-x---`.
+
+50. **Write the Linux command to set owner permission to r-w-x, group permission to r-x, and others to no permission.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: The command is:
+    ```bash
+    chmod 750 <filename>
+    ```
+
+    Alternative using symbolic notation:
+    ```bash
+    chmod u=rwx,g=rx,o= <filename>
+    ```
+
+    - Calculation:
+      Owner (u): r (4) + w (2) + x (1) = 7
+      Group (g): r (4) + - (0) + x (1) = 5
+      Others (o): - (0) + - (0) + - (0) = 0
+
+51. **What is the function/meaning of the command chown root:admin filename.sh?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: The `chown root:admin filename.sh` command changes both the user ownership and the group ownership of the file `filename.sh`.
+
+    - Components:
+      `chown`: Linux utility used to change file owner and group.
+      `root`: Sets the user owner of the file to the `root` superuser.
+      `:` (colon): Separates the new user owner from the new group owner.
+      `admin`: Sets the group owner of the file to the `admin` group.
+      `filename.sh`: Target script file whose ownership attributes are being updated.
+    - Administrative Requirement: Executing this command requires root privileges (e.g. `sudo chown root:admin filename.sh`).
+
+52. **A high traffic web application suddenly begins failing with database connection timeouts under peak load. At the same time, the underlying Linux OS kernel hosting the database reports "too many open files" error and network socket exhaustion. Explain the root cause of this failure at the linux os kernel level.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+    Answer: In Linux, network sockets and database connections are treated as file descriptors (FDs). Under peak traffic, the volume of concurrent TCP connections and database files exceeds the configured kernel file descriptor limit, causing socket exhaustion and connection timeouts.
+
+    - Root Causes at Kernel Level:
+      - File Descriptor Limit Exceeded: Each active TCP socket connection requires an open file descriptor. When open FDs reach the per-process limit (`ulimit -n`) or system-wide limit (`fs.file-max`), the kernel rejects new socket creation with `EMFILE` ("Too many open files") or `ENFILE` ("File table overflow").
+      - Ephemeral Port Exhaustion: High-rate connection churn consumes all ports in `net.ipv4.ip_local_port_range`, causing new outbound connections to stall.
+      - TIME_WAIT Socket Accumulation: Rapidly closed connections remain in `TIME_WAIT` state (default 60s) to ensure delayed packets clear, tying up socket tables and kernel memory.
+      - Backlog Queue Overflow: The TCP listen backlog (`net.core.somaxconn`) fills up, dropping incoming SYN packets and triggering application timeouts.
+    - Resolution at Kernel Level:
+      - Increase file descriptor limits via `/etc/security/limits.conf` (`nofile 65535`) and `sysctl -w fs.file-max=2097152`.
+      - Enable TCP reuse and widen port range: `net.ipv4.tcp_tw_reuse = 1` and `net.ipv4.ip_local_port_range = 1024 65535`.
+      - Increase connection backlog: `net.core.somaxconn = 65535`.
+
+53. **State the exact administrative activity performed by running the command chmod 755 script.sh on a linux target file.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+    Answer: The command `chmod 755 script.sh` changes the access permissions of the target file `script.sh` to `-rwxr-xr-x`.
+
+    - Exact Administrative Permissions Assigned:
+      - Owner (User = 7): Granted Read, Write, and Execute (`rwx`) permissions. The owner can view, modify, and run the script as an executable.
+      - Group (Group = 5): Granted Read and Execute (`r-x`) permissions. Members of the file's assigned group can view and run the script, but cannot modify or delete its contents.
+      - Others (World = 5): Granted Read and Execute (`r-x`) permissions. All other system users can view and run the script, but cannot modify it.
+    - Use Case: This is the standard permission scheme used for public executable scripts and system binaries in Linux.
 
 ## CPU Scheduling Algorithms (27)
 
@@ -7542,7 +7606,7 @@ Answer:
     - A process is a self-contained, independent execution unit with its own memory space; a thread is a lighter execution unit that lives inside a process and shares that process's memory and resources with its sibling threads.
     - Multiple threads within one process can run concurrently and communicate cheaply through shared variables, whereas separate processes are isolated and need explicit inter-process communication (IPC) to exchange data.
 
-## Concurrency, Threads & Synchronization (11)
+## Concurrency, Threads & Synchronization (12)
 
 1. **Multi-threaded processing and distributed computing have become essential.** *[Combined Bank Officer (IT) 03.01.2026 debug it (ET: N/A)]*
 
@@ -7682,6 +7746,21 @@ Answer:
     - RAID 6 — like RAID 5 but with double distributed parity, tolerates two disk failures.
     - RAID 10 (1+0) — a stripe of mirrors, combining RAID 1's redundancy with RAID 0's performance.
 
+
+12. **Differentiate process from a thread regarding memory space allocation.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+    Answer: A process is allocated an independent, isolated virtual memory address space by the operating system, whereas threads created within the same process share that common memory address space while maintaining their own private stack and register contexts.
+
+    | Memory Component | Process Allocation | Thread Allocation |
+    |---|---|---|
+    | Address Space | Completely separate and isolated from other processes; memory protection enforced by MMU | Shared; all threads of a process share the same text, data, and heap segments |
+    | Code / Text Segment | Separate copy loaded into process memory space | Shared among all peer threads |
+    | Heap Segment | Dedicated heap per process for dynamic memory allocation | Shared heap; threads can read/write objects allocated by each other |
+    | Stack Segment | Dedicated stack per process | Private stack per thread for local variables and function calls |
+    | Registers & PC | Dedicated Process Control Block (PCB) state | Private Program Counter (PC) and register state stored in Thread Control Block (TCB) |
+    | Memory Overhead | High overhead due to creating new page tables and address spaces | Low overhead; shares existing address space and page tables |
+    | Inter-Entity Communication | Requires IPC mechanisms (pipes, message queues, shared memory) | Direct memory access via shared global variables and pointers |
+
 ## File Systems & Disk Management (7)
 
 1. **NTFS stands for __________?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1462 (ET: N/A)]*
@@ -7758,6 +7837,7 @@ Answer:
    - The file name itself is stored only in the directory entry, which maps a name to an inode number; this is why a "hard link" (another name pointing to the same inode) does not duplicate the file's data.
 
 ## OS Concepts & Process Management (7)
+
 
 ### Process States & Multithreading (3)
 

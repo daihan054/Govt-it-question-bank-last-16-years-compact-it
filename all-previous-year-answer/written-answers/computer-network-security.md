@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 200 questions
+**Table of Contents** — 15 subtopics · 205 questions
 
-- [Social Engineering & Cyber Attacks (33)](#social-engineering--cyber-attacks-33)
-  - [Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (19)](#network--infrastructure-attacks-mitm-spoofing-dosddos-macdnsdhcp-attacks-19)
+- [Social Engineering & Cyber Attacks (35)](#social-engineering--cyber-attacks-35)
+  - [Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (21)](#network--infrastructure-attacks-mitm-spoofing-dosddos-macdnsdhcp-attacks-21)
   - [Cyber Attack Overview & Classification (10)](#cyber-attack-overview--classification-10)
   - [Social Engineering Attacks (Phishing & Pharming) (4)](#social-engineering-attacks-phishing--pharming-4)
 - [Cryptography (31)](#cryptography-31)
-- [Firewalls & Network Defense (20)](#firewalls--network-defense-20)
-- [Malware & Security Threats (20)](#malware--security-threats-20)
-- [Web Security Vulnerabilities (19)](#web-security-vulnerabilities-19)
+- [Firewalls & Network Defense (21)](#firewalls--network-defense-21)
+- [Malware & Security Threats (21)](#malware--security-threats-21)
+- [Web Security Vulnerabilities (20)](#web-security-vulnerabilities-20)
 - [Authentication & Access Control (16)](#authentication--access-control-16)
   - [Two-Factor / Multi-Factor Authentication (8)](#two-factor--multi-factor-authentication-8)
   - [Digital Signatures & Certificates (6)](#digital-signatures--certificates-6)
@@ -31,9 +31,10 @@
 
 ---
 
-## Social Engineering & Cyber Attacks (33)
+## Social Engineering & Cyber Attacks (35)
 
-### Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (19)
+
+### Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (21)
 
 1. **(b) What is an ARP poisoning attack, and how does it work?** *[NPCBL Sub Assistant Engineer: Cyber Security Analyst Date: 11 July 2026 (ET: N/A)]*
 
@@ -622,6 +623,41 @@ Answer: MAC flooding is an attack that overflows a switch's CAM (MAC address) ta
     Prevention
     - Port security — limit MAC addresses per port with a violation action of shutdown or restrict. This is the direct fix.
     - Sticky MAC binding, 802.1X authentication, VLAN segmentation, disabling unused ports, monitoring CAM table size, and encryption so that captured traffic is unreadable.
+
+
+20. **Man-in-the-Middle (MitM) Attack: How does a MitM attack occur in banking transactions, and what specific steps should be taken to prevent and mitigate it?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: A Man-in-the-Middle (MitM) attack occurs when an attacker secretly intercepts, alters, or relays communication between a banking client and the bank server without either party knowing.
+
+    - How MitM Occurs in Banking Transactions:
+      - ARP Spoofing: On a local LAN, the attacker sends forged ARP replies linking their MAC address to the default gateway's IP, intercepting all unencrypted local banking traffic.
+      - DNS Spoofing / Cache Poisoning: Corrupts DNS records to redirect users typing the bank's URL to a fake phishing server.
+      - SSL/TLS Stripping: Downgrades HTTPS connections to unencrypted HTTP, allowing the attacker to read login credentials and transaction OTPs in plain text.
+      - Rogue Wi-Fi Hotspots (Evil Twin): An attacker sets up a fake public Wi-Fi access point in public venues to capture mobile banking sessions.
+      - Session Hijacking: Stealing active session cookies or authentication tokens to authorize unauthorized transactions.
+    - Prevention and Mitigation Steps:
+      - Enforce End-to-End TLS 1.3: Mandate strong encryption for all web and mobile banking endpoints, disabling outdated SSL/TLS ciphers.
+      - HTTP Strict Transport Security (HSTS): Configure `HSTS` headers with preloading to prevent SSL stripping attacks.
+      - Certificate Pinning: Implement SSL certificate / public key pinning in mobile banking apps to block rogue CA certificates and proxies.
+      - Dynamic ARP Inspection (DAI) and DHCP Snooping: Enable DAI on enterprise switches to block fake ARP packets.
+      - Mutual TLS (mTLS): Require client certificate authentication for critical API transactions between branch systems and core banking servers.
+      - Out-of-Band Multi-Factor Authentication: Send one-time passwords (OTP) or transaction signing prompts via separate, encrypted channels.
+
+21. **How does Dynamic ARP Inspection (DAI) help prevent ARP spoofing with the aid of the DHCP snooping binding database?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: Dynamic ARP Inspection (DAI) prevents ARP spoofing on a local switch by intercepting all ARP packets on untrusted switch ports and verifying their IP-to-MAC bindings against the trusted DHCP snooping binding database.
+
+    - The ARP Spoofing Problem:
+      Because standard ARP is stateless and lacks authentication, any host can broadcast unsolicited ARP replies claiming ownership of another device's IP (e.g. the default gateway), poisoning neighbor ARP caches.
+    - How DHCP Snooping Builds the Database:
+      When DHCP snooping is enabled, the switch tracks DHCP negotiations on untrusted ports and records valid leases (IP address, MAC address, lease time, VLAN, and switch port) into a secure DHCP Snooping Binding Table.
+    - How DAI Validates ARP Packets:
+      - Switch ports are categorized as Trusted (connected to routers, switches, servers) or Untrusted (connected to end-user hosts).
+      - All ARP requests and replies arriving on untrusted ports are intercepted by the switch CPU/hardware.
+      - DAI compares the sender's MAC and IP address in the ARP packet against the DHCP snooping binding database (or static ARP access-lists for static IPs).
+      - If a valid match exists, the ARP packet is forwarded normally.
+      - If the binding does not match (or is missing), DAI immediately drops the packet and logs an alert.
+    - Rate Limiting: DAI also enforces rate-limiting on ARP packets to prevent CPU denial-of-service exhaustion on the switch.
 
 ### Cyber Attack Overview & Classification (10)
 
@@ -1873,7 +1909,7 @@ Answer: A digital signature is a cryptographic value attached to a digital docum
 
     - Important distinction: a digital signature is cryptographic and verifiable; a scanned image of a handwritten signature (an "electronic signature") is neither — it can be copied and pasted onto any document.
 
-## Firewalls & Network Defense (20)
+## Firewalls & Network Defense (21)
 
 1. **As a cybersecurity analyst at a nuclear power plant, what IDS strategies and steps are required to prevent cyberattacks?** *[NPCBL Sub Assistant Engineer: Cyber Security Analyst Date: 11 July 2026 (ET: N/A)]*
 
@@ -2511,7 +2547,21 @@ Answer: A DMZ (Demilitarized Zone) is a separate network segment placed between 
     - DMZ → LAN: deny by default; permit only one narrowly defined path if the application genuinely requires it.
     - LAN → DMZ and LAN → Internet: allowed under policy.
 
-## Malware & Security Threats (20)
+
+21. **Differentiate between a Firewall, an Intrusion Detection System (IDS), and an Intrusion Prevention System (IPS).** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: A Firewall controls and filters network traffic based on predefined IP and port rules, an IDS passively monitors and alerts on suspicious traffic, and an IPS actively inspects inline traffic to detect and block threats in real time.
+
+    | Feature | Firewall | Intrusion Detection System (IDS) | Intrusion Prevention System (IPS) |
+    |---|---|---|---|
+    | Primary Function | Inspects packet headers and permits/denies traffic by rules | Passively monitors traffic and alerts administrators of attacks | Actively inspects packet payloads and blocks/drops malicious packets |
+    | Network Placement | Inline at network perimeter or between subnet boundaries | Out-of-band / Promiscuous mode via SPAN/TAP port | Inline directly in the data transmission path |
+    | Action Mechanism | Drops or accepts packets based on IP, port, protocol, and state | Read-only; generates log entries, alerts, and notifications | Inline enforcement; drops packets, resets TCP connections, blocks IPs |
+    | Inspection Depth | Layer 3 and Layer 4 headers (Next-Gen firewalls inspect L7) | Deep Packet Inspection (DPI) looking for signatures/anomalies | Deep Packet Inspection (DPI) looking for signatures/anomalies |
+    | Network Latency | Minimal processing latency | Zero impact on production network latency | Adds slight processing latency because traffic passes through it |
+    | False Positives Impact | Legitimate traffic may be blocked by misconfigured ACL | Generates alert fatigue, but does not disrupt network traffic | Can accidentally drop legitimate traffic if falsely triggered |
+
+## Malware & Security Threats (21)
 
 1. **Differentiate between a Computer Virus and a Computer Worm based on how they spread and replicate across host networks.** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
 
@@ -3020,7 +3070,32 @@ Answer:
     - Quarantine and removal of infected files.
     - Web and email protection, blocking malicious sites and attachments before they reach the user.
 
-## Web Security Vulnerabilities (19)
+
+21. **Ransomware Incident Response: If a bank's branches experience a ransomware attack, outline the step-by-step actions an IT personnel / cybersecurity administrator should take.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: If a ransomware attack strikes bank branches, IT personnel must immediately contain the spread, preserve evidence, neutralize the threat, and restore critical banking services following standard incident response phases:
+
+    - Step 1: Immediate Isolation and Containment
+      - Disconnect affected workstations and branch servers from the local network and WAN immediately (unplug Ethernet cables and disable Wi-Fi) to halt lateral movement.
+      - Block WAN/VPN connections between the affected branches, central data center, and Core Banking System (CBS) to protect core databases.
+      - Do not shut down or reboot compromised machines immediately; keep them powered on to preserve volatile RAM memory for forensic analysis.
+    - Step 2: Triage and Threat Assessment
+      - Identify the ransomware variant, encrypted file extensions, and ransom note.
+      - Inspect firewall and proxy logs to identify Command-and-Control (C2) server IPs and block them at perimeter firewalls.
+      - Check Active Directory domain controllers, backup servers, and shared network storage for signs of compromise.
+    - Step 3: Eradication and Mitigation
+      - Terminate rogue processes and disable compromised domain/user credentials across Active Directory.
+      - Quarantine and wipe infected endpoint systems completely using clean OS images.
+      - Patch the entry vulnerability (e.g. vulnerable VPN gateway, phishing attachment, or unpatched RDP port).
+    - Step 4: Recovery and Restoration
+      - Verify that existing data backups (offline, immutable, or air-gapped) are uninfected and intact before restoring.
+      - Rebuild branch systems from verified golden images and restore database transaction data up to the last known clean recovery point.
+      - Bring systems online in an isolated testing VLAN first to verify stability before reconnecting to the core banking network.
+    - Step 5: Post-Incident Activity and Reporting
+      - Report the incident to executive management, the CERT/SOC team, and regulatory authorities (Bangladesh Bank Cyber Security Alert/BGD e-GOV CIRT).
+      - Document lessons learned, strengthen endpoint detection and response (EDR), and implement mandatory multi-factor authentication.
+
+## Web Security Vulnerabilities (20)
 
 1. **Describe the SQL Injection and Cross-Site Scripting (XSS) web security threats and suggest preventive measures for each.** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
 
@@ -3710,7 +3785,28 @@ Answer:
 
     - Underlying principle: defence in depth plus default deny — remove everything not needed, permit only what is required, and monitor everything that remains.
 
+
+20. **What is Cross site scripting? Reflected XSS & stored XSS in terms of how the payload is delivered to the victim.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+    Answer: Cross-Site Scripting (XSS) is a client-side code injection vulnerability where an attacker injects malicious scripts (usually JavaScript) into a trusted website, which then executes inside a victim's web browser.
+
+    - Reflected XSS vs Stored XSS (Payload Delivery):
+
+      Reflected XSS (Non-Persistent):
+      - Payload Delivery: The malicious script is not stored on the server. Instead, it is delivered to the victim via a crafted URL link, email, or phishing message containing the payload in a query parameter.
+      - Execution: When the victim clicks the link, the server reads the input from the HTTP request and reflects it immediately in the HTTP response page without proper sanitization. The victim's browser executes the script.
+      - Scope: Affects only the individual victim who clicks the specifically crafted link.
+
+      Stored XSS (Persistent):
+      - Payload Delivery: The malicious script is permanently stored in the target application's database or server storage (e.g., in a comment box, user profile field, forum post, or message board).
+      - Execution: When any victim visits the affected page, the server retrieves the stored script from the database and embeds it into the HTML page sent to the victim, executing automatically in their browser.
+      - Scope: Affects any user who views the page containing the stored content, making it far more dangerous and widespread.
+
+    - Primary Impact: Session hijacking via `document.cookie` theft, unauthorized actions, phishing form injection, and keystroke logging.
+    - Prevention: Context-aware output encoding (HTML, JavaScript, URL encoding), strict input validation, and implementing a strong Content Security Policy (CSP).
+
 ## Authentication & Access Control (16)
+
 
 ### Two-Factor / Multi-Factor Authentication (8)
 
@@ -4178,6 +4274,7 @@ Answer: The method used to protect passwords is hashing with a salt — commonly
     - Strong password policy, account lockout after failed attempts, multi-factor authentication, and never transmitting passwords except over TLS.
 
 ## Cryptography & Network Security (14)
+
 
 ### GK / English Essay Questions (Off-topic) (6)
 

@@ -1,31 +1,32 @@
 <!-- TOC START -->
-**Table of Contents** — 4 subtopics · 214 questions
+**Table of Contents** — 4 subtopics · 221 questions
 
-- [Bangladesh Affairs (114)](#bangladesh-affairs-114)
+- [Bangladesh Affairs (117)](#bangladesh-affairs-117)
   - [Liberation War & Bangabandhu History (39)](#liberation-war--bangabandhu-history-39)
-  - [Geography & Natural Resources (15)](#geography--natural-resources-15)
-  - [Constitution, Politics & Governance (12)](#constitution-politics--governance-12)
-  - [Economy, Banking & Institutions (12)](#economy-banking--institutions-12)
-  - [Energy & Power Sector (6)](#energy--power-sector-6)
-  - [ICT & Digital Bangladesh (9)](#ict--digital-bangladesh-9)
-  - [Sports (2)](#sports-2)
+  - [Geography & Natural Resources (16)](#geography--natural-resources-16)
+  - [Constitution, Politics & Governance (13)](#constitution-politics--governance-13)
+  - [Economy, Banking & Institutions (13)](#economy-banking--institutions-13)
   - [Culture, Literature & Awards (10)](#culture-literature--awards-10)
+  - [ICT & Digital Bangladesh (9)](#ict--digital-bangladesh-9)
   - [Current Affairs & Miscellaneous (9)](#current-affairs--miscellaneous-9)
-- [International Affairs (70)](#international-affairs-70)
+  - [Energy & Power Sector (6)](#energy--power-sector-6)
+  - [Sports (2)](#sports-2)
+- [International Affairs (73)](#international-affairs-73)
   - [International Organizations & Abbreviations (20)](#international-organizations--abbreviations-20)
-  - [World Geography (11)](#world-geography-11)
   - [Global Economy & Development (13)](#global-economy--development-13)
-  - [Current Conflicts & Geopolitics (8)](#current-conflicts--geopolitics-8)
+  - [World Geography (12)](#world-geography-12)
+  - [History, Civilization & Personalities (12)](#history-civilization--personalities-12)
+  - [Current Conflicts & Geopolitics (9)](#current-conflicts--geopolitics-9)
   - [Sports (7)](#sports-7)
-  - [History, Civilization & Personalities (11)](#history-civilization--personalities-11)
-- [Everyday Science & Environment (22)](#everyday-science--environment-22)
+- [Everyday Science & Environment (23)](#everyday-science--environment-23)
 - [Banking & ICT Abbreviations (8)](#banking--ict-abbreviations-8)
 
 <!-- TOC END -->
 
 ---
 
-## Bangladesh Affairs (114)
+## Bangladesh Affairs (117)
+
 
 ### Liberation War & Bangabandhu History (39)
 
@@ -216,7 +217,7 @@ Answer:
     - ৩. পল্লী এলাকার প্রত্যন্ত অঞ্চলে সোলার ইরিগেশন পাম্প সম্প্রসারণ।
     - ৪. হয়রানি ও দুর্নীতিমুক্ত বিদ্যুৎ বিলিং ও প্রিপেইড মিটার স্থাপন কার্যক্রম জোরদার।
 
-### Geography & Natural Resources (15)
+### Geography & Natural Resources (16)
 
 1. **Which river is known as the "Lifeline of Bangladesh"?** *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
 
@@ -297,7 +298,14 @@ Answer:
 
 Answer: ৯৪তম (মোট আয়তন ১,৪৭,৫৭০ বর্গ কিলোমিটার)।
 
-### Constitution, Politics & Governance (12)
+
+16. **Where is the Shaat Gombuj Mosque (ষাট গম্বুজ মসজিদ) located in Bangladesh?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: The Sixty Dome Mosque (Shaat Gombuj Mosque) is located in the Bagerhat district of the Khulna division, southwestern Bangladesh.
+    - It was built in the 15th century by Khan Jahan Ali during the Bengal Sultanate.
+    - It is a designated UNESCO World Heritage Site (Historic Mosque City of Bagerhat).
+
+### Constitution, Politics & Governance (13)
 
 1. **প্রস্তাবিত প্রাদেশিক সরকার ব্যবস্থা বাংলাদেশের জন্য কতটা বাস্তবসম্মত? আপনার মতামত উপস্থাপন করুন।** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
 
@@ -364,7 +372,16 @@ Answer: জাতীয় সংসদের মোট আসন ৩৫০ট�
 
 Answer: মহামান্য রাষ্ট্রপতি (বর্তমান পদাধিকারী: মোহাম্মদ সাহাবুদ্দিন)।
 
-### Economy, Banking & Institutions (12)
+
+13. **What are the fundamental principles of the Bangladesh Constitution (BD Constitution principles)?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: According to Article 8(1) of the Constitution of the People's Republic of Bangladesh, the four fundamental principles of state policy are:
+    - Nationalism (জাতীয়তাবাদ) — Article 9
+    - Socialism (সমাজতন্ত্র ও শোষণমুক্তি) — Article 10
+    - Democracy (গণতন্ত্র ও মানবাধিকার) — Article 11
+    - Secularism (ধর্মনিরপেক্ষতা ও ধর্মীয় স্বাধীনতা) — Article 12
+
+### Economy, Banking & Institutions (13)
 
 1. **বাংলাদেশের মোট স্বাক্ষরতার হার (শিক্ষিতের হার) কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1368 (ET: BUET)]*
 
@@ -434,39 +451,63 @@ Answer:
 
 Answer: Ministry of Women and Children Affairs.
 
-### Energy & Power Sector (6)
 
-1. **মাথাপিছু বিদ্যুৎ শক্তির ফর্মুলা লিখুন।** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+13. **How many foreign commercial banks are currently operating in Bangladesh?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: Currently, there are 9 foreign commercial banks (FCBs) operating in Bangladesh under the regulation of Bangladesh Bank.
+    - Standard Chartered Bank
+    - Citibank N.A.
+    - Commercial Bank of Ceylon
+    - Habib Bank Limited
+    - State Bank of India
+    - National Bank of Pakistan
+    - Woori Bank
+    - Bank Alfalah
+    - The Hongkong and Shanghai Banking Corporation (HSBC)
+
+### Culture, Literature & Awards (10)
+
+1. **২০২৫ সালে প্রতিবাদী তারুণ্য ক্ষেত্রে "স্বাধীনতা পুরস্কার" কাকে প্রদান করা হয়?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
+
+Answer: বৈষম্যবিরোধী ছাত্র আন্দোলনে শহীদদের আত্মত্যাগের স্বীকৃতিস্বরূপ জুলাই বিপ্লবের তারুণ্যকে যৌথভাবে প্রদান করা হয়। <!-- verify -->
+
+2. **জাতীয় সংগীত এর প্রথম কত লাইন পরিবেশন করা হয়?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1450 (ET: N/A)]*
+
+Answer: যে কোনো রাষ্ট্রীয় অনুষ্ঠানে সামরিক বা রাষ্ট্রীয় বাদনে প্রথম ৪ লাইন এবং সাধারণ অনুষ্ঠানে প্রথম ১০ লাইন গাওয়া হয়।
+
+3. **What is Padma Shri Award? Mention the name of Renowned Bangladeshi singer who has recently got the Padma Shri Award.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 322 (ET: BIBM)]*
 
 Answer:
-    মাথাপিছু বিদ্যুৎ উৎপাদন/ব্যবহার = (দেশে মোট উৎপাদিত/ব্যবহৃত বিদ্যুৎ শক্তি (kWh)) / (মোট জনসংখ্যা)
-    Per Capita Electricity Generation (kWh) = (Total Gross Electricity Generation in a year (kWh)) / (Total Population)
+    - Padma Shri is the fourth-highest civilian award in the Republic of India, awarded for distinguished contribution in various fields including arts, education, and social work.
+    - Renowned Bangladeshi Rabindra Sangeet exponent Rezwana Choudhury Bannya received the Padma Shri award in 2024 for her contribution to the Arts.
 
-2. **দেশে বর্তমানে মাথাপিছু বিদ্যুৎ শক্তি কত?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+4. **What is the name of the first Bangladeshi film at the Oscars?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 430 (ET: BIBM)]*
 
-Answer: প্রায় ৬০২ কিলোওয়াট-আওয়ার (kWh / Per Capita)।
+Answer: "Matir Moina" (The Clay Bird, 2002), directed by Tareque Masud (submitted in the Best Foreign Language Film category).
 
-3. **বাংলাদেশ ভারত থেকে কত মেগাওয়াট বিদ্যুৎ আমদানি করে এবং সেটি দেশে কোন দিক দিয়ে প্রবেশ করে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+5. **American poet and activist Allen Ginsberg wrote a poem, inspired by the plight of the East Bengali refugees from the 1971 Bangladesh Liberation War. What is the name of the poem?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 430 (ET: BIBM)]*
 
-Answer: বাংলাদেশ ভারত থেকে প্রায় ২,৬৫৬ মেগাওয়াট বিদ্যুৎ আমদানি করে। এটি মূলত কুষ্টিয়ার ভেড়ামারা (পশ্চিম সীমান্ত) এবং কুমিল্লার সুর্যমণিনগর-ত্রিপুরা (পূর্ব সীমান্ত) গ্রিড দিয়ে প্রবেশ করে।
+Answer: "September on Jessore Road".
 
-4. **দেশের সর্বোচ্চ বিদ্যুৎ উৎপাদন কত এবং সেটি কবে হয়েছে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+6. **Who got independence award 2023?** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 529 (ET: MIST)]*
 
-Answer: ১৬,৪৭৭ মেগাওয়াট (৩০ এপ্রিল ২০২৪ তারিখে)।
+Answer: In 2023, 9 distinguished individuals (including Freedom Fighter AKM Shamsul Haque, Dr. Mohammad Amjad Hossain) and 1 institution (Fire Service and Civil Defence Directorate) received the Independence Award.
 
-5. **বাংলাদেশের বিদ্যুৎ বিতরণ কোম্পানি গুলোর নাম লিখ?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+7. **জাতীয় যুব দিবস কবে?** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 508 (ET: N/A)]*
 
-Answer:
-    - ১. BPDB (বাংলাদেশ বিদ্যুৎ উন্নয়ন বোর্ড)
-    - ২. BREB (বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড)
-    - ৩. DPDC (ঢাকা পাওয়ার ডিস্ট্রিবিউশন কোম্পানি লিমিটেড)
-    - ৪. DESCO (ঢাকা ইলেকট্রিক সাপ্লাই কোম্পানি লিমিটেড)
-    - ৫. WZPDCL (ওয়েস্ট জোন পাওয়ার ডিস্ট্রিবিউশন কোম্পানি লিমিটেড)
-    - ৬. NESCO (নর্দার্ন ইলেকট্রিসিটি সাপ্লাই কোম্পানি পিএলসি)
+Answer: ১ নভেম্বর।
 
-6. **In which year did the first coal-fired Ultra Super Critical Thermal Power Plant start the commercial power supply to the national grid of Bangladesh?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 429 (ET: BIBM)]*
+8. **Who was awarded the Meril-Prothom Alo Lifetime Award 2022?** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
 
-Answer: In 2020 (Payra 1320 MW Thermal Power Plant started first commercial supply in May 2020).
+Answer: Renowned playback singer Syed Abdul Hadi and actress Rozina.
+
+9. **বাংলাদেশের জাতীয় পতাকার ডিজাইনার কে?** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 597 (ET: N/A)]*
+
+Answer: কামরুল হাসান (প্রাথমিক পতাকার মানচিত্র খচিত নকশাকার ছিলেন শিব নারায়ণ দাস)।
+
+10. **৪. সম্প্রতি প্রধানমন্ত্রী শেখ হাসিনা কি পুরস্কারে ভূষিত হয়েছেন? কারা প্রদান করেছে সেই পুরস্কার?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 943 (ET: N/A)]*
+
+Answer: 'এসডিজি প্রগ্রেস অ্যাওয়ার্ড' (SDG Progress Award); এটি প্রদান করেছে জাতিসংঘের সাসটেইনেবল ডেভেলপমেন্ট সলিউশনস নেটওয়ার্ক (SDSN)।
 
 ### ICT & Digital Bangladesh (9)
 
@@ -518,60 +559,6 @@ Answer:
 9. **২০. সাবমেরিন কেবল নেটওয়ার্কের সাথে বাংলাদেশ যুক্ত হয়েছে কত সালে?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
 
 Answer: ২০০৫ সালে (SEA-ME-WE 4 সাবমেরিন কেবলের মাধ্যমে)।
-
-### Sports (2)
-
-1. **বাংলাদেশ কত সালে টেস্ট ক্রিকেটের মর্যাদা পায়?** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 597 (ET: N/A)]*
-
-Answer: ২০০০ সালে (২৬ জুন ২০০০ তারিখে আইসিসি ১০ম টেস্ট খেলুড়ে দেশ হিসেবে বাংলাদেশকে মর্যাদা দেয়)।
-
-2. **৬. T-20 World Cup এ বাংলাদেশ মূল পর্বে কয়টি ম্যাচ জয়লাভ করেছে।** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
-
-Answer: ২০২৪ টি-টোয়েন্টি বিশ্বকাপের মূল পর্বে (গ্রুপ পর্বে) বাংলাদেশ ৩টি ম্যাচ জয়লাভ করে (শ্রীলঙ্কা, নেদারল্যান্ডস ও নেপালের বিরুদ্ধে)।
-
-### Culture, Literature & Awards (10)
-
-1. **২০২৫ সালে প্রতিবাদী তারুণ্য ক্ষেত্রে "স্বাধীনতা পুরস্কার" কাকে প্রদান করা হয়?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
-
-Answer: বৈষম্যবিরোধী ছাত্র আন্দোলনে শহীদদের আত্মত্যাগের স্বীকৃতিস্বরূপ জুলাই বিপ্লবের তারুণ্যকে যৌথভাবে প্রদান করা হয়। <!-- verify -->
-
-2. **জাতীয় সংগীত এর প্রথম কত লাইন পরিবেশন করা হয়?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1450 (ET: N/A)]*
-
-Answer: যে কোনো রাষ্ট্রীয় অনুষ্ঠানে সামরিক বা রাষ্ট্রীয় বাদনে প্রথম ৪ লাইন এবং সাধারণ অনুষ্ঠানে প্রথম ১০ লাইন গাওয়া হয়।
-
-3. **What is Padma Shri Award? Mention the name of Renowned Bangladeshi singer who has recently got the Padma Shri Award.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 322 (ET: BIBM)]*
-
-Answer:
-    - Padma Shri is the fourth-highest civilian award in the Republic of India, awarded for distinguished contribution in various fields including arts, education, and social work.
-    - Renowned Bangladeshi Rabindra Sangeet exponent Rezwana Choudhury Bannya received the Padma Shri award in 2024 for her contribution to the Arts.
-
-4. **What is the name of the first Bangladeshi film at the Oscars?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 430 (ET: BIBM)]*
-
-Answer: "Matir Moina" (The Clay Bird, 2002), directed by Tareque Masud (submitted in the Best Foreign Language Film category).
-
-5. **American poet and activist Allen Ginsberg wrote a poem, inspired by the plight of the East Bengali refugees from the 1971 Bangladesh Liberation War. What is the name of the poem?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 430 (ET: BIBM)]*
-
-Answer: "September on Jessore Road".
-
-6. **Who got independence award 2023?** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 529 (ET: MIST)]*
-
-Answer: In 2023, 9 distinguished individuals (including Freedom Fighter AKM Shamsul Haque, Dr. Mohammad Amjad Hossain) and 1 institution (Fire Service and Civil Defence Directorate) received the Independence Award.
-
-7. **জাতীয় যুব দিবস কবে?** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 508 (ET: N/A)]*
-
-Answer: ১ নভেম্বর।
-
-8. **Who was awarded the Meril-Prothom Alo Lifetime Award 2022?** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
-
-Answer: Renowned playback singer Syed Abdul Hadi and actress Rozina.
-
-9. **বাংলাদেশের জাতীয় পতাকার ডিজাইনার কে?** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 597 (ET: N/A)]*
-
-Answer: কামরুল হাসান (প্রাথমিক পতাকার মানচিত্র খচিত নকশাকার ছিলেন শিব নারায়ণ দাস)।
-
-10. **৪. সম্প্রতি প্রধানমন্ত্রী শেখ হাসিনা কি পুরস্কারে ভূষিত হয়েছেন? কারা প্রদান করেছে সেই পুরস্কার?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 943 (ET: N/A)]*
-
-Answer: 'এসডিজি প্রগ্রেস অ্যাওয়ার্ড' (SDG Progress Award); এটি প্রদান করেছে জাতিসংঘের সাসটেইনেবল ডেভেলপমেন্ট সলিউশনস নেটওয়ার্ক (SDSN)।
 
 ### Current Affairs & Miscellaneous (9)
 
@@ -645,7 +632,52 @@ Answer:
 
 Answer: পরীক্ষার দিন অনুযায়ী যথাক্রমে বাংলা তারিখ, মাস এবং বঙ্গাব্দ লিখতে হবে (যেমন: ২১ ভাদ্র ১৪৩১ বঙ্গাব্দ)।
 
-## International Affairs (70)
+### Energy & Power Sector (6)
+
+1. **মাথাপিছু বিদ্যুৎ শক্তির ফর্মুলা লিখুন।** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+Answer:
+    মাথাপিছু বিদ্যুৎ উৎপাদন/ব্যবহার = (দেশে মোট উৎপাদিত/ব্যবহৃত বিদ্যুৎ শক্তি (kWh)) / (মোট জনসংখ্যা)
+    Per Capita Electricity Generation (kWh) = (Total Gross Electricity Generation in a year (kWh)) / (Total Population)
+
+2. **দেশে বর্তমানে মাথাপিছু বিদ্যুৎ শক্তি কত?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+Answer: প্রায় ৬০২ কিলোওয়াট-আওয়ার (kWh / Per Capita)।
+
+3. **বাংলাদেশ ভারত থেকে কত মেগাওয়াট বিদ্যুৎ আমদানি করে এবং সেটি দেশে কোন দিক দিয়ে প্রবেশ করে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+Answer: বাংলাদেশ ভারত থেকে প্রায় ২,৬৫৬ মেগাওয়াট বিদ্যুৎ আমদানি করে। এটি মূলত কুষ্টিয়ার ভেড়ামারা (পশ্চিম সীমান্ত) এবং কুমিল্লার সুর্যমণিনগর-ত্রিপুরা (পূর্ব সীমান্ত) গ্রিড দিয়ে প্রবেশ করে।
+
+4. **দেশের সর্বোচ্চ বিদ্যুৎ উৎপাদন কত এবং সেটি কবে হয়েছে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+Answer: ১৬,৪৭৭ মেগাওয়াট (৩০ এপ্রিল ২০২৪ তারিখে)।
+
+5. **বাংলাদেশের বিদ্যুৎ বিতরণ কোম্পানি গুলোর নাম লিখ?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+Answer:
+    - ১. BPDB (বাংলাদেশ বিদ্যুৎ উন্নয়ন বোর্ড)
+    - ২. BREB (বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড)
+    - ৩. DPDC (ঢাকা পাওয়ার ডিস্ট্রিবিউশন কোম্পানি লিমিটেড)
+    - ৪. DESCO (ঢাকা ইলেকট্রিক সাপ্লাই কোম্পানি লিমিটেড)
+    - ৫. WZPDCL (ওয়েস্ট জোন পাওয়ার ডিস্ট্রিবিউশন কোম্পানি লিমিটেড)
+    - ৬. NESCO (নর্দার্ন ইলেকট্রিসিটি সাপ্লাই কোম্পানি পিএলসি)
+
+6. **In which year did the first coal-fired Ultra Super Critical Thermal Power Plant start the commercial power supply to the national grid of Bangladesh?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 429 (ET: BIBM)]*
+
+Answer: In 2020 (Payra 1320 MW Thermal Power Plant started first commercial supply in May 2020).
+
+### Sports (2)
+
+1. **বাংলাদেশ কত সালে টেস্ট ক্রিকেটের মর্যাদা পায়?** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 597 (ET: N/A)]*
+
+Answer: ২০০০ সালে (২৬ জুন ২০০০ তারিখে আইসিসি ১০ম টেস্ট খেলুড়ে দেশ হিসেবে বাংলাদেশকে মর্যাদা দেয়)।
+
+2. **৬. T-20 World Cup এ বাংলাদেশ মূল পর্বে কয়টি ম্যাচ জয়লাভ করেছে।** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
+
+Answer: ২০২৪ টি-টোয়েন্টি বিশ্বকাপের মূল পর্বে (গ্রুপ পর্বে) বাংলাদেশ ৩টি ম্যাচ জয়লাভ করে (শ্রীলঙ্কা, নেদারল্যান্ডস ও নেপালের বিরুদ্ধে)।
+
+## International Affairs (73)
+
 
 ### International Organizations & Abbreviations (20)
 
@@ -745,64 +777,6 @@ Answer: Convention on the Elimination of All Forms of Discrimination Against Wom
 20. **৫. CIRDAP এর সদর দপ্তর কোথায়?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
 Answer: ঢাকা, বাংলাদেশ (চামেলি হাউজ)।
-
-### World Geography (11)
-
-1. **Which country has the world's longest coastline?** *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
-
-Answer: Canada (with a total coastline of over 202,080 kilometers).
-
-2. **পৃথিবীর সর্ববৃহৎ দ্বীপটির নাম কী? এটি কোথায় অবস্থিত এবং কোন দেশের নিয়ন্ত্রণাধীন?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
-
-Answer:
-    - নাম: গ্রিনল্যান্ড (Greenland — আয়তন প্রায় ২১,৬৬,০৮৬ বর্গ কিমি)।
-    - অবস্থান: উত্তর আটলান্টিক ও আর্কটিক মহাসাগরের মধ্যবর্তী অঞ্চলে।
-    - নিয়ন্ত্রণ: ডেনমার্কের একটি স্বায়ত্তশাসিত অঞ্চল।
-
-3. **বিশ্ব অর্থনীতিতে হরমুজ প্রণালির গুরুত্ব কী?** *[সাধারণ জ্ঞান: আন্তর্জাতিক বিষয়াবলি, বিষয় কোড: ১০৪, মান: ৪০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
-
-Answer:
-    - বৈশ্বিক জ্বালানি করিডোর: পারস্য উপসাগর ও ওমান উপসাগরের মধ্যবর্তী এ প্রণালি দিয়ে বিশ্বের মোট সমুদ্রবাহিত পেট্রোলিয়াম তেলের প্রায় ২০-২৫% পরিবাহিত হয়।
-    - বাণিজ্যিক গুরুত্ব: সৌদি আরব, ইরান, ইরাক, ইউএই ও কুয়েতের মতো শীর্ষ ওপেক (OPEC) তেল রপ্তানিকারক দেশের প্রধান জ্বালানি রপ্তানি পথ।
-    - মূল্য নিয়ন্ত্রণ: হরমুজ প্রণালিতে যেকোনো সামরিক অস্থিরতা মুহূর্তের মধ্যে আন্তর্জাতিক বাজারে তেলের দাম বহুগুণ বৃদ্ধি করে এবং বৈশ্বিক সরবরাহ শৃঙ্খলে ধস নামায়।
-
-4. **কোন প্রণালী এশিয়া আফ্রিকাকে পৃথক করেছে?** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 508 (ET: N/A)]*
-
-Answer: বাব-এল-মান্দেব প্রণালী (Bab-el-Mandeb Strait)।
-
-5. **১২. ইউক্রেনের ৩টি সমুদ্রবন্দরের নাম লিখুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
-
-Answer:
-    - ১. ওডেসা বন্দর (Port of Odesa)
-    - ২. মারিউপোল বন্দর (Port of Mariupol)
-    - ৩. চোরনোমোরস্ক বন্দর (Port of Chornomorsk)
-
-6. **১৩. নিম্নলিখিত দেশগুলির রাজধানীর নাম লিখুন: লিবিয়া, হন্ডুরাস, লাটভিয়া।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
-
-Answer:
-    - লিবিয়া: ত্রিপোলি (Tripoli)
-    - হন্ডুরাস: তেগুসিগালপা (Tegucigalpa)
-    - লাটভিয়া: রিগা (Riga)
-
-7. **সুয়েজ খাল কোন ২টি সাগরকে যুক্ত করেছে।** *[BWMRI Assistant Maintenance Engineer 2022 compact it 737 (ET: N/A)]*
-
-Answer: ভূমধ্যসাগর এবং লোহিত সাগরকে।
-
-8. **আয়তন ও জনসংখ্যায় এশিয়া মহাদেশের ক্ষুদ্রতম দেশ কোনটি?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 737 (ET: N/A)]*
-
-Answer: মালদ্বীপ (Maldives)।
-
-9. **৩. আফগানিস্তান এর মুদ্রার নাম কি?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
-
-Answer: আফগানি (Afghani)।
-
-10. **৪. হোয়াইট হল কোথায় অবস্থিত?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
-
-Answer: লন্ডন, যুক্তরাজ্য (যুক্তরাজ্যের প্রশাসনিক দপ্তরসমূহের কেন্দ্রস্থল)।
-
-11. **৭. সোয়াজিল্যান্ড কোন মহাদেশে অবস্থিত?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
-
-Answer: আফ্রিকা মহাদেশে (বর্তমান নাম: এসওয়াতিনি রাজ্য / Kingdom of Eswatini)।
 
 ### Global Economy & Development (13)
 
@@ -907,88 +881,72 @@ Answer:
     - একতরফাভাবে রাসায়নিক সার নিষিদ্ধ করায় কৃষি উৎপাদনে বিপর্যয়।
     - বৈদেশিক মুদ্রার রিজার্ভ নিঃশেষ হয়ে আমদানি ব্যয় পরিশোধে অক্ষমতা ও চরম মুদ্রাস্ফীতি।
 
-### Current Conflicts & Geopolitics (8)
+### World Geography (12)
 
-1. **রাশিয়া ও ইউক্রেন যুদ্ধের মূল কারণগুলো কী কী? ব্যাখ্যা করুন।** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
+1. **Which country has the world's longest coastline?** *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
 
-Answer:
-   - ন্যাটোর পূর্বমুখী সম্প্রসারণ: ইউক্রেনের পশ্চিমা সামরিক জোট ন্যাটোতে যোগদানের প্রচেষ্টা রাশিয়া তার জাতীয় নিরাপত্তার জন্য সরাসরি হুমকি বলে বিবেচনা করে।
-   - ভূরাজনৈতিক আধিপত্য: সোভিয়েত ইউনিয়নের পতনের পর ইউক্রেনকে তার প্রভাববলয়ে রাখা রাশিয়ার কৌশলগত ভূরাজনৈতিক স্বার্থ।
-   - ক্রিমিয়া ও দনবাস সংকট: ২০১৪ সালে রাশিয়ার ক্রিমিয়া অন্তর্ভুক্তি এবং ইউক্রেনের পূর্বাঞ্চলীয় রুশভাষী দনবাস (দোনেৎস্ক ও লুহানস্ক) অঞ্চলের সংঘাত এ যুদ্ধের ক্ষেত্র তৈরি করে।
+Answer: Canada (with a total coastline of over 202,080 kilometers).
 
-2. **পিং পং কূটনীতি (Ping Pong Diplomacy) কী? এর ফলাফল কী হয়েছিল?** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
+2. **পৃথিবীর সর্ববৃহৎ দ্বীপটির নাম কী? এটি কোথায় অবস্থিত এবং কোন দেশের নিয়ন্ত্রণাধীন?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
 Answer:
-   - পিং পং কূটনীতি: ১৯৭১ সালে জাপানের নাগোয়ায় বিশ্ব টেবিল টেনিস চ্যাম্পিয়নশিপ চলাকালীন মার্কিন টেবিল টেনিস দলের চীন সফরের মাধ্যমে দুই বৈরী দেশের মধ্যে গড়ে ওঠা অনানুষ্ঠানিক কূটনৈতিক যোগাযোগকে পিং পং কূটনীতি বলা হয়।
-   - ফলাফল: দুই দশকেরও বেশি সময় ধরে চলা তিক্ত সম্পর্কের বরফ গলে এবং ১৯৭২ সালে মার্কিন প্রেসিডেন্ট রিচার্ড নিক্সনের ঐতিহাসিক বেইজিং সফরের পথ উন্মুক্ত হয়, যা শেষ পর্যন্ত চীন-যুক্তরাষ্ট্র আনুষ্ঠানিক কূটনৈতিক সম্পর্ক প্রতিষ্ঠা করে।
+    - নাম: গ্রিনল্যান্ড (Greenland — আয়তন প্রায় ২১,৬৬,০৮৬ বর্গ কিমি)।
+    - অবস্থান: উত্তর আটলান্টিক ও আর্কটিক মহাসাগরের মধ্যবর্তী অঞ্চলে।
+    - নিয়ন্ত্রণ: ডেনমার্কের একটি স্বায়ত্তশাসিত অঞ্চল।
 
-3. **মানবিক করিডোর কী? ইউক্রেন কোন বন্দরকে মানবিক করিডোর ঘোষণা করেছে?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
-
-Answer:
-    - মানবিক করিডোর (Humanitarian Corridor): যুদ্ধ বা সশস্ত্র সংঘাত চলাকালীন বেসামরিক নাগরিকদের নিরাপদে সরিয়ে নেওয়া এবং ত্রাণসামগ্রী ও খাদ্য পরিবহনের জন্য নির্ধারিত একটি নির্দিষ্ট সংঘাতমুক্ত অস্থায়ী পথ।
-    - ঘোষিত বন্দর: কৃষ্ণসাগরের 'ওডেসা' (Odesa) এবং সংলগ্ন চোরনোমোরস্ক ও পিভদেনি বন্দরসমূহ।
-
-4. **যুক্তরাষ্ট্র সরকারের নতুন দপ্তর "ডিপার্টমেন্ট অব গভর্নমেন্ট এফিসিয়েন্সি" এর প্রধান নির্বাহী কর্মকর্তা কে?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
-
-Answer: ইলন মাস্ক (Elon Musk) এবং বিবেক রামাস্বামী (Vivek Ramaswamy)।
-
-5. **“অপারেশন আয়রন সর্ডস কী?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
-
-Answer: ২০২৩ সালের ৭ অক্টোবর হামাসের হামলার প্রতিক্রিয়ায় গাজা উপত্যকায় ইসরায়েলি প্রতিরক্ষা বাহিনী (IDF) কর্তৃক পরিচালিত সর্বাত্মক সামরিক অভিযানের সাংকেতিক নাম।
-
-6. **ভারত-চীন যুদ্ধ কত সালে হয়?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1450 (ET: N/A)]*
-
-Answer: ১৯৬২ সালে (২০ অক্টোবর থেকে ২০ নভেম্বর ১৯৬২)।
-
-7. **১১. বাংলাদেশের সাথে মিয়ানমারের প্রধান সমস্যার উল্লেখ করত: এর সমাধানের উপায় সংক্ষেপে বর্ণনা করুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 669 (ET: N/A)]*
+3. **বিশ্ব অর্থনীতিতে হরমুজ প্রণালির গুরুত্ব কী?** *[সাধারণ জ্ঞান: আন্তর্জাতিক বিষয়াবলি, বিষয় কোড: ১০৪, মান: ৪০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
 Answer:
-    - প্রধান সমস্যা: জোরপূর্বক বাস্তুচ্যুত প্রায় ১২ লক্ষ রোহিঙ্গা শরণার্থীর টেকসই প্রত্যাবাসনে মিয়ানমারের অনীহা ও সীমান্ত এলাকায় সংঘাত।
-    - সমাধানের উপায়:
-      - মিয়ানমারে রোহিঙ্গাদের নাগরিকত্ব, নিরাপত্তা ও মৌলিক অধিকার নিশ্চিত করতে জাতিসংঘ ও আন্তর্জাতিক সম্প্রদায়ের প্রত্যক্ষ নজরদারি জোরদার করা।
-      - আসিয়ান (ASEAN), চীন ও ভারতের কূটনৈতিক প্রভাব কাজে লাগিয়ে নিরাপদ অঞ্চল (Safe Zone) তৈরি করা।
+    - বৈশ্বিক জ্বালানি করিডোর: পারস্য উপসাগর ও ওমান উপসাগরের মধ্যবর্তী এ প্রণালি দিয়ে বিশ্বের মোট সমুদ্রবাহিত পেট্রোলিয়াম তেলের প্রায় ২০-২৫% পরিবাহিত হয়।
+    - বাণিজ্যিক গুরুত্ব: সৌদি আরব, ইরান, ইরাক, ইউএই ও কুয়েতের মতো শীর্ষ ওপেক (OPEC) তেল রপ্তানিকারক দেশের প্রধান জ্বালানি রপ্তানি পথ।
+    - মূল্য নিয়ন্ত্রণ: হরমুজ প্রণালিতে যেকোনো সামরিক অস্থিরতা মুহূর্তের মধ্যে আন্তর্জাতিক বাজারে তেলের দাম বহুগুণ বৃদ্ধি করে এবং বৈশ্বিক সরবরাহ শৃঙ্খলে ধস নামায়।
 
-8. **১৫. রাশিয়া-ইউক্রেন যুদ্ধের মূল কারণ সম্পর্কে তিনটি বাক্য লিখুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
+4. **কোন প্রণালী এশিয়া আফ্রিকাকে পৃথক করেছে?** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 508 (ET: N/A)]*
+
+Answer: বাব-এল-মান্দেব প্রণালী (Bab-el-Mandeb Strait)।
+
+5. **১২. ইউক্রেনের ৩টি সমুদ্রবন্দরের নাম লিখুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
 
 Answer:
-    - ১. ইউক্রেনের পশ্চিমা সামরিক জোট ন্যাটোতে (NATO) যোগদানের আনুষ্ঠানিক চেষ্টা রাশিয়া তার নিরাপত্তার জন্য মারাত্মক হুমকি মনে করে।
-    - ২. সোভিয়েত-পরবর্তী যুগে রাশিয়ার সীমান্ত নিরাপত্তা ও পূর্ব ইউরোপে ঐতিহাসিক ভূরাজনৈতিক প্রভাববলয় পুনর্প্রতিষ্ঠার প্রচেষ্টা।
-    - ৩. পূর্ব ইউক্রেনের দনবাস অঞ্চলে রুশ বংশোদ্ভূতদের নিরাপত্তা দাবি এবং ২০১৪ সালে ক্রিমিয়া অধিগ্রহণের ধারাবাহিক দ্বন্দ্ব।
+    - ১. ওডেসা বন্দর (Port of Odesa)
+    - ২. মারিউপোল বন্দর (Port of Mariupol)
+    - ৩. চোরনোমোরস্ক বন্দর (Port of Chornomorsk)
 
-### Sports (7)
+6. **১৩. নিম্নলিখিত দেশগুলির রাজধানীর নাম লিখুন: লিবিয়া, হন্ডুরাস, লাটভিয়া।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
 
-1. **2026 সালে ফিফা ফুটবল বিশ্বকাপ কোথায় হবে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+Answer:
+    - লিবিয়া: ত্রিপোলি (Tripoli)
+    - হন্ডুরাস: তেগুসিগালপা (Tegucigalpa)
+    - লাটভিয়া: রিগা (Riga)
 
-Answer: যৌথভাবে উত্তর আমেরিকার ৩টি দেশে অনুষ্ঠিত হবে — যুক্তরাষ্ট্র, কানাডা এবং মেক্সিকো।
+7. **সুয়েজ খাল কোন ২টি সাগরকে যুক্ত করেছে।** *[BWMRI Assistant Maintenance Engineer 2022 compact it 737 (ET: N/A)]*
 
-2. **Carlos Ancelotti কোন দেশের কোন ক্লাবের ম্যানেজার?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+Answer: ভূমধ্যসাগর এবং লোহিত সাগরকে।
 
-Answer: তিনি ইতালির নাগরিক এবং স্প্যানিশ ফুটবল ক্লাব রিয়াল মাদ্রিদ (Real Madrid)-এর প্রধান ম্যানেজার/কোচ।
+8. **আয়তন ও জনসংখ্যায় এশিয়া মহাদেশের ক্ষুদ্রতম দেশ কোনটি?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 737 (ET: N/A)]*
 
-3. **টেস্ট ক্রিকেটে এখন পর্যন্ত কোন কোন বোলার 700 উইকেট লাভ করেছে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+Answer: মালদ্বীপ (Maldives)।
 
-Answer: ৩ জন বোলার:
-    - ১. মুত্তিয়া মুরালিধরন (শ্রীলঙ্কা — ৮০০ উইকেট)
-    - ২. শেন ওয়ার্ন (অস্ট্রেলিয়া — ৭০৮ উইকেট)
-    - ৩. জেমস অ্যান্ডারসন (ইংল্যান্ড — ৭০০+ উইকেট)
+9. **৩. আফগানিস্তান এর মুদ্রার নাম কি?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
-4. **Who will host the T20 World Cup 2024?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 323 (ET: BIBM)]*
+Answer: আফগানি (Afghani)।
 
-Answer: Jointly hosted by the United States (USA) and the West Indies.
+10. **৪. হোয়াইট হল কোথায় অবস্থিত?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
-5. **How many country participated in cricket world cup 2023?** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 529 (ET: MIST)]*
+Answer: লন্ডন, যুক্তরাজ্য (যুক্তরাজ্যের প্রশাসনিক দপ্তরসমূহের কেন্দ্রস্থল)।
 
-Answer: 10 countries.
+11. **৭. সোয়াজিল্যান্ড কোন মহাদেশে অবস্থিত?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
-6. **The first ODI Cricket was played on January 5, 1971 between which countries?** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
+Answer: আফ্রিকা মহাদেশে (বর্তমান নাম: এসওয়াতিনি রাজ্য / Kingdom of Eswatini)।
 
-Answer: Between Australia and England (at the Melbourne Cricket Ground).
 
-7. **Which city of China, the Asian Olympic be held in 2023?** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 521 (ET: MIST)]*
+12. **The Durand Line separates which two countries?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
-Answer: Hangzhou, China (19th Asian Games).
+    Answer: The Durand Line separates Afghanistan and Pakistan.
+    - Established in 1893 between Sir Mortimer Durand (representing British India) and Afghan Amir Abdur Rahman Khan.
+    - Total length is approximately 2,670 kilometers (1,660 miles).
 
-### History, Civilization & Personalities (11)
+### History, Civilization & Personalities (12)
 
 1. **Concept of Westminster Government?** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 313 (ET: N/A)]*
 
@@ -1043,7 +1001,102 @@ Answer:
     - সমমর্যাদার পদ: ফেডারেল চ্যান্সেলর (Federal Chancellor / Bundeskanzler)।
     - প্রথম নারী চ্যান্সেলর: আঙ্গেলা মেরকেল (Angela Merkel)।
 
-## Everyday Science & Environment (22)
+
+12. **Which city was the first paperless city in the world?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: Dubai (United Arab Emirates) became the world's first 100% paperless government and city in December 2021.
+    - Achieved through the Dubai Paperless Strategy launched by the Digital Dubai authority.
+    - Eliminated over 336 million sheets of paper and digitized all internal and external government transactions.
+
+### Current Conflicts & Geopolitics (9)
+
+1. **রাশিয়া ও ইউক্রেন যুদ্ধের মূল কারণগুলো কী কী? ব্যাখ্যা করুন।** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
+
+Answer:
+   - ন্যাটোর পূর্বমুখী সম্প্রসারণ: ইউক্রেনের পশ্চিমা সামরিক জোট ন্যাটোতে যোগদানের প্রচেষ্টা রাশিয়া তার জাতীয় নিরাপত্তার জন্য সরাসরি হুমকি বলে বিবেচনা করে।
+   - ভূরাজনৈতিক আধিপত্য: সোভিয়েত ইউনিয়নের পতনের পর ইউক্রেনকে তার প্রভাববলয়ে রাখা রাশিয়ার কৌশলগত ভূরাজনৈতিক স্বার্থ।
+   - ক্রিমিয়া ও দনবাস সংকট: ২০১৪ সালে রাশিয়ার ক্রিমিয়া অন্তর্ভুক্তি এবং ইউক্রেনের পূর্বাঞ্চলীয় রুশভাষী দনবাস (দোনেৎস্ক ও লুহানস্ক) অঞ্চলের সংঘাত এ যুদ্ধের ক্ষেত্র তৈরি করে।
+
+2. **পিং পং কূটনীতি (Ping Pong Diplomacy) কী? এর ফলাফল কী হয়েছিল?** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
+
+Answer:
+   - পিং পং কূটনীতি: ১৯৭১ সালে জাপানের নাগোয়ায় বিশ্ব টেবিল টেনিস চ্যাম্পিয়নশিপ চলাকালীন মার্কিন টেবিল টেনিস দলের চীন সফরের মাধ্যমে দুই বৈরী দেশের মধ্যে গড়ে ওঠা অনানুষ্ঠানিক কূটনৈতিক যোগাযোগকে পিং পং কূটনীতি বলা হয়।
+   - ফলাফল: দুই দশকেরও বেশি সময় ধরে চলা তিক্ত সম্পর্কের বরফ গলে এবং ১৯৭২ সালে মার্কিন প্রেসিডেন্ট রিচার্ড নিক্সনের ঐতিহাসিক বেইজিং সফরের পথ উন্মুক্ত হয়, যা শেষ পর্যন্ত চীন-যুক্তরাষ্ট্র আনুষ্ঠানিক কূটনৈতিক সম্পর্ক প্রতিষ্ঠা করে।
+
+3. **মানবিক করিডোর কী? ইউক্রেন কোন বন্দরকে মানবিক করিডোর ঘোষণা করেছে?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
+
+Answer:
+    - মানবিক করিডোর (Humanitarian Corridor): যুদ্ধ বা সশস্ত্র সংঘাত চলাকালীন বেসামরিক নাগরিকদের নিরাপদে সরিয়ে নেওয়া এবং ত্রাণসামগ্রী ও খাদ্য পরিবহনের জন্য নির্ধারিত একটি নির্দিষ্ট সংঘাতমুক্ত অস্থায়ী পথ।
+    - ঘোষিত বন্দর: কৃষ্ণসাগরের 'ওডেসা' (Odesa) এবং সংলগ্ন চোরনোমোরস্ক ও পিভদেনি বন্দরসমূহ।
+
+4. **যুক্তরাষ্ট্র সরকারের নতুন দপ্তর "ডিপার্টমেন্ট অব গভর্নমেন্ট এফিসিয়েন্সি" এর প্রধান নির্বাহী কর্মকর্তা কে?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
+
+Answer: ইলন মাস্ক (Elon Musk) এবং বিবেক রামাস্বামী (Vivek Ramaswamy)।
+
+5. **“অপারেশন আয়রন সর্ডস কী?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
+
+Answer: ২০২৩ সালের ৭ অক্টোবর হামাসের হামলার প্রতিক্রিয়ায় গাজা উপত্যকায় ইসরায়েলি প্রতিরক্ষা বাহিনী (IDF) কর্তৃক পরিচালিত সর্বাত্মক সামরিক অভিযানের সাংকেতিক নাম।
+
+6. **ভারত-চীন যুদ্ধ কত সালে হয়?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1450 (ET: N/A)]*
+
+Answer: ১৯৬২ সালে (২০ অক্টোবর থেকে ২০ নভেম্বর ১৯৬২)।
+
+7. **১১. বাংলাদেশের সাথে মিয়ানমারের প্রধান সমস্যার উল্লেখ করত: এর সমাধানের উপায় সংক্ষেপে বর্ণনা করুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 669 (ET: N/A)]*
+
+Answer:
+    - প্রধান সমস্যা: জোরপূর্বক বাস্তুচ্যুত প্রায় ১২ লক্ষ রোহিঙ্গা শরণার্থীর টেকসই প্রত্যাবাসনে মিয়ানমারের অনীহা ও সীমান্ত এলাকায় সংঘাত।
+    - সমাধানের উপায়:
+      - মিয়ানমারে রোহিঙ্গাদের নাগরিকত্ব, নিরাপত্তা ও মৌলিক অধিকার নিশ্চিত করতে জাতিসংঘ ও আন্তর্জাতিক সম্প্রদায়ের প্রত্যক্ষ নজরদারি জোরদার করা।
+      - আসিয়ান (ASEAN), চীন ও ভারতের কূটনৈতিক প্রভাব কাজে লাগিয়ে নিরাপদ অঞ্চল (Safe Zone) তৈরি করা।
+
+8. **১৫. রাশিয়া-ইউক্রেন যুদ্ধের মূল কারণ সম্পর্কে তিনটি বাক্য লিখুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
+
+Answer:
+    - ১. ইউক্রেনের পশ্চিমা সামরিক জোট ন্যাটোতে (NATO) যোগদানের আনুষ্ঠানিক চেষ্টা রাশিয়া তার নিরাপত্তার জন্য মারাত্মক হুমকি মনে করে।
+    - ২. সোভিয়েত-পরবর্তী যুগে রাশিয়ার সীমান্ত নিরাপত্তা ও পূর্ব ইউরোপে ঐতিহাসিক ভূরাজনৈতিক প্রভাববলয় পুনর্প্রতিষ্ঠার প্রচেষ্টা।
+    - ৩. পূর্ব ইউক্রেনের দনবাস অঞ্চলে রুশ বংশোদ্ভূতদের নিরাপত্তা দাবি এবং ২০১৪ সালে ক্রিমিয়া অধিগ্রহণের ধারাবাহিক দ্বন্দ্ব।
+
+
+9. **Which is China's first domestically developed aircraft carrier?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+   Answer: Shandong (Type 002) is China's first domestically built aircraft carrier, commissioned into the People's Liberation Army Navy (PLAN) in December 2019.
+   - China's first carrier, the Liaoning, was a retrofitted Soviet vessel (Varyag).
+   - Shandong was built entirely in Dalian, China, featuring an improved ski-jump takeoff layout and expanded hangar capacity.
+
+### Sports (7)
+
+1. **2026 সালে ফিফা ফুটবল বিশ্বকাপ কোথায় হবে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+Answer: যৌথভাবে উত্তর আমেরিকার ৩টি দেশে অনুষ্ঠিত হবে — যুক্তরাষ্ট্র, কানাডা এবং মেক্সিকো।
+
+2. **Carlos Ancelotti কোন দেশের কোন ক্লাবের ম্যানেজার?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+Answer: তিনি ইতালির নাগরিক এবং স্প্যানিশ ফুটবল ক্লাব রিয়াল মাদ্রিদ (Real Madrid)-এর প্রধান ম্যানেজার/কোচ।
+
+3. **টেস্ট ক্রিকেটে এখন পর্যন্ত কোন কোন বোলার 700 উইকেট লাভ করেছে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+Answer: ৩ জন বোলার:
+    - ১. মুত্তিয়া মুরালিধরন (শ্রীলঙ্কা — ৮০০ উইকেট)
+    - ২. শেন ওয়ার্ন (অস্ট্রেলিয়া — ৭০৮ উইকেট)
+    - ৩. জেমস অ্যান্ডারসন (ইংল্যান্ড — ৭০০+ উইকেট)
+
+4. **Who will host the T20 World Cup 2024?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 323 (ET: BIBM)]*
+
+Answer: Jointly hosted by the United States (USA) and the West Indies.
+
+5. **How many country participated in cricket world cup 2023?** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 529 (ET: MIST)]*
+
+Answer: 10 countries.
+
+6. **The first ODI Cricket was played on January 5, 1971 between which countries?** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
+
+Answer: Between Australia and England (at the Melbourne Cricket Ground).
+
+7. **Which city of China, the Asian Olympic be held in 2023?** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 521 (ET: MIST)]*
+
+Answer: Hangzhou, China (19th Asian Games).
+
+## Everyday Science & Environment (23)
 
 1. **শব্দ দূষণ কী? এর উৎস কী কী? শব্দ দূষণ কীভাবে রোধ করা যায়?** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
 
@@ -1177,6 +1230,13 @@ Answer:
     - আপেক্ষিকতার তত্ত্ব: স্থান-কাল ও মহাকর্ষ সম্পর্কিত চিরায়ত ধারণাকে পাল্টে দিয়ে বিশেষ (১৯০৫) ও সাধারণ (১৯১৫) আপেক্ষিকতার তত্ত্ব আবিষ্কার।
     - ভর-শক্তি সমীকরণ: বিশ্বখ্যাত $E = mc^2$ সূত্রের মাধ্যমে পারমাণবিক শক্তির ভিত্তি প্রতিষ্ঠা।
     - কোয়ান্টাম তত্ত্ব: আলোক-তড়িৎ ক্রিয়া (Photoelectric Effect) ব্যাখ্যার মাধ্যমে আধুনিক কোয়ান্টাম বলবিদ্যার সূচনা এবং ১৯২১ সালে নোবেল পুরস্কার লাভ।
+
+
+23. **In which continent was COP30 held?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+    Answer: COP30 (2025 United Nations Climate Change Conference) is held in South America, hosted in Belém (Pará state), Brazil.
+    - Located in the gateway to the Brazilian Amazon rainforest.
+    - Marked the 30th anniversary of the UN Framework Convention on Climate Change (UNFCCC) climate summit.
 
 ## Banking & ICT Abbreviations (8)
 

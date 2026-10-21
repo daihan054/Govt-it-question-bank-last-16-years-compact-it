@@ -1,35 +1,35 @@
 # Written Question Count (Last 16 Years)
 
-Category and subcategory wise question count from every written paper in the [`written/`](../) folder.
-Sorted by count, highest first. Total **3458** questions.
+Category and subcategory wise question count from every written paper in the [written/](../) folder.
+Sorted by count, highest first. Total **3499** questions.
 
 ## IT questions
 
-Total: **2889** questions.
+Total: **2922** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
-| **Computer Networks** | **— all subcategories —** | **549** |
-| | Subnetting & IP Addressing | 122 |
-| | OSI & TCP/IP Reference Model | 57 |
+| **Computer Networks** | **— all subcategories —** | **565** |
+| | Subnetting & IP Addressing | 124 |
+| | OSI & TCP/IP Reference Model | 58 |
 | | Networking Fundamentals & Terminology | 32 |
+| | Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) | 25 |
 | | Networking Devices | 24 |
-| | Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) | 23 |
 | | Transport Layer (TCP & UDP) | 22 |
+| | Routing Protocols & Route Configuration | 22 |
 | | Physical Layer & Transmission Media (Cables & Wiring) | 21 |
 | | Wireless Networks & IoT (mmWave) | 19 |
 | | Multiplexing & Bandwidth | 19 |
-| | Routing Protocols & Route Configuration | 19 |
+| | Network Address Translation (NAT) | 18 |
 | | Communication System & Transmission Modes | 17 |
-| | Network Address Translation (NAT) | 17 |
 | | Data Rate & Channel Capacity (Nyquist, Shannon) | 16 |
 | | Error Detection & Data Communication (CRC, Throughput) | 15 |
-| | Network Topologies | 14 |
-| | IPv6 Addressing | 13 |
+| | Network Topologies | 15 |
+| | IPv6 Addressing | 15 |
+| | Flow Control & Data Link Layer (Stop-and-Wait) | 15 |
 | | Physical Layer & Optical Fiber (Attenuation & Power Budget) | 13 |
-| | Flow Control & Data Link Layer (Stop-and-Wait) | 12 |
 | | Network Services (DHCP, NAT) | 11 |
-| | Digital Modulation & Signal Processing (BPSK, QPSK) | 10 |
+| | Digital Modulation & Signal Processing (BPSK, QPSK) | 11 |
 | | Email Architecture & Protocols (SMTP, POP3, IMAP) | 10 |
 | | Application Layer & Well-Known Port Numbers | 6 |
 | | Pulse Code Modulation (PCM) & Signal Processing | 6 |
@@ -43,13 +43,13 @@ Total: **2889** questions.
 | | Address Resolution (ARP & RARP) | 2 |
 | | VLANs & Subnetting Comparison | 2 |
 | | High Availability & Redundancy Protocols (VRRP, HSRP) | 1 |
-| **Database** | **— all subcategories —** | **310** |
-| | SQL Queries | 98 |
+| **Database** | **— all subcategories —** | **312** |
+| | SQL Queries | 99 |
 | | Keys in DBMS | 34 |
 | | DBMS Architecture & Features | 26 |
 | | ER Diagram & Database Design | 26 |
 | | Normalization & Database Design | 23 |
-| | SQL Commands (DDL, DML, DCL, TCL) | 18 |
+| | SQL Commands (DDL, DML, DCL, TCL) | 19 |
 | | Transaction Management & ACID Properties | 15 |
 | | Relational Data Model & ER Relationships | 14 |
 | | Indexing & Query Optimization (B-Tree, B+ Tree) | 10 |
@@ -64,26 +64,26 @@ Total: **2889** questions.
 | | Relational Keys (Candidate, Super, Primary, Foreign Key) | 1 |
 | | Indexing in DBMS | 1 |
 | | Keys, Constraints & Database Objects | 1 |
-| **C Programming** | **— all subcategories —** | **302** |
+| **C Programming** | **— all subcategories —** | **303** |
 | | Basic Programs & Control Statements | 135 |
 | | Output Tracing & Control Flow | 57 |
 | | Recursion & Functions | 39 |
-| | Operators, Data Types & Language Concepts | 25 |
+| | Operators, Data Types & Language Concepts | 26 |
 | | Flowcharts & Algorithms | 16 |
 | | String Manipulation & Algorithms | 16 |
 | | Formula-Based Series (Practice) | 5 |
 | | File Handling | 4 |
 | | Pointers | 4 |
 | | Command Line Arguments & Basic Programs | 1 |
-| **Operating System** | **— all subcategories —** | **211** |
-| | Linux / Unix Commands & Administration | 48 |
+| **Operating System** | **— all subcategories —** | **217** |
+| | Linux / Unix Commands & Administration | 53 |
 | | CPU Scheduling Algorithms | 27 |
 | | OS Concepts & System Software | 24 |
 | | Deadlock & Resource Allocation | 23 |
 | | Memory Management & Paging | 18 |
 | | Virtual Memory & Page Replacement (Thrashing) | 16 |
 | | Process Management & Process States | 12 |
-| | Concurrency, Threads & Synchronization | 11 |
+| | Concurrency, Threads & Synchronization | 12 |
 | | File Systems & Disk Management | 7 |
 | | OS Concepts & Process Management | 7 |
 | | CPU Scheduling | 6 |
@@ -102,12 +102,12 @@ Total: **2889** questions.
 | | Quantum Computing & Emerging Technologies | 3 |
 | | Digital Banking & Financial Inclusion | 2 |
 | | User Interfaces (CLI vs GUI) | 1 |
-| **Computer & Network Security** | **— all subcategories —** | **200** |
-| | Social Engineering & Cyber Attacks | 33 |
+| **Computer & Network Security** | **— all subcategories —** | **205** |
+| | Social Engineering & Cyber Attacks | 35 |
 | | Cryptography | 31 |
-| | Firewalls & Network Defense | 20 |
-| | Malware & Security Threats | 20 |
-| | Web Security Vulnerabilities | 19 |
+| | Firewalls & Network Defense | 21 |
+| | Malware & Security Threats | 21 |
+| | Web Security Vulnerabilities | 20 |
 | | Authentication & Access Control | 16 |
 | | Cryptography & Network Security | 14 |
 | | Security Protocols (SSL/TLS, HTTPS) | 12 |
@@ -161,7 +161,7 @@ Total: **2889** questions.
 | | Heap & Priority Queue | 2 |
 | | Huffman Coding & Data Compression | 1 |
 | | NP-Completeness & Complexity Reduction | 1 |
-| **Microprocessor & Computer Architecture** | **— all subcategories —** | **140** |
+| **Microprocessor & Computer Architecture** | **— all subcategories —** | **141** |
 | | Microprocessor Architecture & Functions | 38 |
 | | Memory Hierarchy & Storage | 27 |
 | | RAID Architecture & Storage | 15 |
@@ -169,12 +169,12 @@ Total: **2889** questions.
 | | Secondary Storage (HDD vs SSD) | 10 |
 | | Instruction Pipelining & Hazards | 9 |
 | | Assembly Language & Addressing Modes | 8 |
-| | CPU Performance & Instruction Cycle | 7 |
+| | CPU Performance & Instruction Cycle | 8 |
 | | Multi-Core & Multi-Threading | 5 |
 | | RISC vs CISC Architecture | 4 |
 | | 8085 Microprocessor & Edge Computing | 3 |
-| **Object Oriented Programming (OOP)** | **— all subcategories —** | **130** |
-| | OOP Concepts (Inheritance & Polymorphism) | 55 |
+| **Object Oriented Programming (OOP)** | **— all subcategories —** | **131** |
+| | OOP Concepts (Inheritance & Polymorphism) | 56 |
 | | Java Programming & Methods | 19 |
 | | Class Design & Object-Oriented Modeling | 11 |
 | | OOP Concepts (Inheritance, Polymorphism, Encapsulation) | 11 |
@@ -203,12 +203,12 @@ Total: **2889** questions.
 | | Full Stack & Backend Web Development | 7 |
 | | CSS & Styling (Inline, Internal, External) | 4 |
 | | Web Security & Browser Same-Origin Policy (Iframe) | 2 |
-| **AI & Machine Learning** | **— all subcategories —** | **69** |
+| **AI & Machine Learning** | **— all subcategories —** | **70** |
 | | Artificial Intelligence & Machine Learning | 23 |
 | | Artificial Intelligence & Expert Systems | 8 |
 | | Deep Learning & Neural Networks (ANN, CNN, RNN) | 8 |
 | | Machine Learning Paradigms (Supervised vs Unsupervised) | 6 |
-| | Model Evaluation & Datasets | 5 |
+| | Model Evaluation & Datasets | 6 |
 | | Generative AI & Explainable AI (XAI) | 5 |
 | | Supervised Learning (Decision Trees) | 4 |
 | | Advanced Machine Learning & Deep Learning (RL, DL, Federated Learning) | 3 |
@@ -257,18 +257,18 @@ Total: **2889** questions.
 
 ## General Questions
 
-Total: **569** questions.
+Total: **577** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
-| **General Knowledge** | **— all subcategories —** | **214** |
-| | Bangladesh Affairs | 114 |
-| | International Affairs | 70 |
-| | Everyday Science & Environment | 22 |
+| **General Knowledge** | **— all subcategories —** | **221** |
+| | Bangladesh Affairs | 117 |
+| | International Affairs | 73 |
+| | Everyday Science & Environment | 23 |
 | | Banking & ICT Abbreviations | 8 |
-| **Bangla** | **— all subcategories —** | **139** |
+| **Bangla** | **— all subcategories —** | **140** |
 | | বাংলা ব্যাকরণ ও সাহিত্য | 61 |
-| | Focus Writing | 41 |
+| | Focus Writing | 42 |
 | | Translation | 19 |
 | | পত্র লিখন | 7 |
 | | সারমর্ম / সারাংশ | 6 |
