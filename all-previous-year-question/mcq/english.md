@@ -1,10 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 5 subtopics · 286 questions
+**Table of Contents** — 5 subtopics · 290 questions
 
-- [English Grammar (168)](#english-grammar-168)
-  - [Prepositions (27)](#prepositions-27)
+- [English Grammar (170)](#english-grammar-170)
+  - [Prepositions (28)](#prepositions-28)
   - [Sentence Correction, Transformation & Structure (24)](#sentence-correction-transformation--structure-24)
-  - [Tenses, Verb Forms & Conditionals (23)](#tenses-verb-forms--conditionals-23)
+  - [Tenses, Verb Forms & Conditionals (24)](#tenses-verb-forms--conditionals-24)
   - [Idioms, Phrasal Verbs & Vocabulary Usage (22)](#idioms-phrasal-verbs--vocabulary-usage-22)
   - [Parts of Speech & Sentence Elements (19)](#parts-of-speech--sentence-elements-19)
   - [Articles & Determiners (13)](#articles--determiners-13)
@@ -13,7 +13,7 @@
   - [Narration (Direct & Indirect Speech) (9)](#narration-direct--indirect-speech-9)
   - [Word Formation (Noun, Verb & Adjective Derivatives) (5)](#word-formation-noun-verb--adjective-derivatives-5)
   - [Off-topic / Misplaced (3)](#off-topic--misplaced-3)
-- [Vocabulary, Synonyms & Antonyms (58)](#vocabulary-synonyms--antonyms-58)
+- [Vocabulary, Synonyms & Antonyms (60)](#vocabulary-synonyms--antonyms-60)
 - [Idioms & Phrases (26)](#idioms--phrases-26)
 - [English Literature (17)](#english-literature-17)
 - [Spelling (17)](#spelling-17)
@@ -22,9 +22,9 @@
 
 ---
 
-## English Grammar (168)
+## English Grammar (170)
 
-### Prepositions (27)
+### Prepositions (28)
 
 1. **Fill in the blank: The scientist looked _____ the microscope.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
 
@@ -198,6 +198,12 @@
    (c) by  
    (d) for
 
+28. **The compensation offered for the position should be _______ the level of responsibility involved.** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. commensurate with  
+   খ. indifferent to  
+   গ. contrary to  
+   ঘ. independent of
+
 ### Sentence Correction, Transformation & Structure (24)
 
 1. **Which underlined part of the following sentence is incorrect?** *[Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)]*  
@@ -344,7 +350,7 @@
    (c) what, to  
    (d) for, which
 
-### Tenses, Verb Forms & Conditionals (23)
+### Tenses, Verb Forms & Conditionals (24)
 
 1. **You should not _____ back with your teachers.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) talk  
@@ -477,6 +483,12 @@
    (b) had  
    (c) can  
    (d) has
+
+24. **Had the engineers _______ the warning signs earlier, the disruption could have been avoided.** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. Notice  
+   খ. noticed  
+   গ. Noticing  
+   ঘ. had noticed
 
 ### Idioms, Phrasal Verbs & Vocabulary Usage (22)
 
@@ -1060,7 +1072,7 @@
    (c) Create  
    (d) Isolation
 
-## Vocabulary, Synonyms & Antonyms (58)
+## Vocabulary, Synonyms & Antonyms (60)
 
 1. **What is the antonym of 'famous '?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. Opeque  
@@ -1404,6 +1416,18 @@
    (a) Look up from  
    (b) In the face of  
    (c) Barking on
+
+59. **The report was so "recondite" that even experienced readers struggled to understand it. What is the meaning of "recondite"?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. Simple  
+   খ. Obscure  
+   গ. Popular  
+   ঘ. Obvious
+
+60. **The new regulations were introduced to _______ the risk of accidents.** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. Amplify  
+   খ. mitigate  
+   গ. Provoke  
+   ঘ. Disregard
 
 ## Idioms & Phrases (26)
 

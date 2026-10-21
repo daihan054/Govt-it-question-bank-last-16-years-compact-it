@@ -1,30 +1,30 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 567 questions
+**Table of Contents** — 6 subtopics · 568 questions
 
-- [Everyday Science (206)](#everyday-science-206)
-  - [Everyday Science (Physics, Chemistry, Biology & Astronomy) (88)](#everyday-science-physics-chemistry-biology--astronomy-88)
+- [Everyday Science (201)](#everyday-science-201)
+  - [Everyday Science (Physics, Chemistry, Biology & Astronomy) (83)](#everyday-science-physics-chemistry-biology--astronomy-83)
   - [Off-topic / Misplaced — Computer Science & IT Questions (72)](#off-topic--misplaced--computer-science--it-questions-72)
   - [Off-topic / Misplaced — Bangla Language & Literature (14)](#off-topic--misplaced--bangla-language--literature-14)
   - [Off-topic / Misplaced — General Knowledge & Current Affairs (12)](#off-topic--misplaced--general-knowledge--current-affairs-12)
   - [Off-topic / Misplaced — Mathematics & Aptitude (10)](#off-topic--misplaced--mathematics--aptitude-10)
   - [Off-topic / Misplaced — English Language & Grammar (10)](#off-topic--misplaced--english-language--grammar-10)
-- [Bangladesh Affairs (171)](#bangladesh-affairs-171)
-  - [Bangladesh Affairs (169)](#bangladesh-affairs-169)
+- [Bangladesh Affairs (172)](#bangladesh-affairs-172)
+  - [Bangladesh Affairs (170)](#bangladesh-affairs-170)
   - [Off-topic / Misplaced (2)](#off-topic--misplaced-2)
-- [International Affairs (119)](#international-affairs-119)
-  - [International Affairs (112)](#international-affairs-112)
+- [International Affairs (121)](#international-affairs-121)
+  - [International Affairs (114)](#international-affairs-114)
   - [Off-topic / Misplaced (7)](#off-topic--misplaced-7)
-- [Geography & Environment (26)](#geography--environment-26)
-- [Power Sector & Energy (Bangladesh) (25)](#power-sector--energy-bangladesh-25)
+- [Geography & Environment (27)](#geography--environment-27)
+- [Power Sector & Energy (Bangladesh) (27)](#power-sector--energy-bangladesh-27)
 - [Sports (20)](#sports-20)
 
 <!-- TOC END -->
 
 ---
 
-## Everyday Science (206)
+## Everyday Science (201)
 
-### Everyday Science (Physics, Chemistry, Biology & Astronomy) (88)
+### Everyday Science (Physics, Chemistry, Biology & Astronomy) (83)
 
 1. **ফটোগ্রাফিক প্লেটে আবরণ থাকে-** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
    ক. সিলভার ব্রোমাইড  
@@ -1934,9 +1934,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: গ — An
    explanation: A proper noun used descriptively acts as a common noun. Since "Omar" begins with a vowel sound, it takes "An".
 
-## Bangladesh Affairs (171)
+## Bangladesh Affairs (172)
 
-### Bangladesh Affairs (169)
+### Bangladesh Affairs (170)
 
 1. **বাংলাদেশের মোট উপজেলা কতটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) 492  
@@ -3405,6 +3405,15 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: D — 1983  
    explanation: বাংলাদেশে স্বয়ংক্রিয় ডিজিটাল টেলেক্স সেবা ১৯৮৩ সালে চালু হয়। 
 
+170. **ইরিটম কী?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. একটি বাদ্যযন্ত্র  
+   খ. একটি প্রাচীন মুদ্রা  
+   গ. একটি নৃত্যশৈলী  
+   ঘ. একটি লোকজ উৎসব
+
+   answer: ক — একটি বাদ্যযন্ত্র  
+   explanation: বিকল্পগুলোর প্রেক্ষাপটে এটি ঐতিহ্যবাহী বাদ্যযন্ত্র নির্দেশ করে; তবে কৃষিবিজ্ঞানের দৃষ্টিতে বাংলাদেশ পরমাণু কৃষি গবেষণা ইনস্টিটিউট (বিনা) কর্তৃক তেজস্ক্রিয় মিউটেশন পদ্ধতিতে উদ্ভাবিত জনপ্রিয় উচ্চফলনশীল বোরো ধানের জাতকে 'ইরাটম-২৪' (বা ইরিটম) বলা হয়।
+
 ### Off-topic / Misplaced (2)
 
 1. **Which one is not correct?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
@@ -3425,9 +3434,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: B — বায়োইনফরমেটিক্স  
    explanation: বায়োইনফরমেটিক্স কম্পিউটার ও পরিসংখ্যান ব্যবহার করে DNA সিকোয়েন্স বিশ্লেষণ ও ম্যাপিং করে।
 
-## International Affairs (119)
+## International Affairs (121)
 
-### International Affairs (112)
+### International Affairs (114)
 
 1. **Who won Nobel Peace prize in 2024?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) David Baker  
@@ -4510,6 +4519,24 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: b — France  
    explanation: The 2024 Summer Olympics were held in Paris, France, a century after the city last hosted the Games.
 
+113. **The Republic গ্রন্থটি কার লেখা?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. Aristotle  
+   খ. Plato  
+   গ. Socrates  
+   ঘ. Homer
+
+   answer: খ — Plato  
+   explanation: 'The Republic' প্রাচীন গ্রিক দার্শনিক প্লেটোর (Plato) লেখা সুবিখ্যাত কালজয়ী রাষ্ট্রদর্শনমূলক গ্রন্থ (সংলাপ), যেখানে তিনি ন্যায়বিচার (Justice), আদর্শ রাষ্ট্রের স্বরূপ ও 'দার্শনিক রাজা'র (Philosopher King) শাসনতত্ত্ব তুলে ধরেন।
+
+114. **The Last Supper চিত্রকর্মটির শিল্পী কে?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. Pablo Picasso  
+   খ. Michelangelo  
+   গ. Leonardo da Vinci  
+   ঘ. Vincent van Gogh
+
+   answer: গ — Leonardo da Vinci  
+   explanation: 'The Last Supper' (শেষ নৈশভোজ) পঞ্চদশ শতাব্দীর শেষভাগে (১৪৯৫-১৪৯৮) ইতালির মিলানের সান্তা মারিয়া দেল্লে গ্রাৎসি গির্জার দেওয়ালে অঙ্কিত বিশ্ববিখ্যাত ম্যুরাল চিত্রকর্ম, যার চিত্রশিল্পী ইতালীয় রেনেসাঁসের মহান পুরোধা লিওনার্দো দা ভিঞ্চি।
+
 ### Off-topic / Misplaced (7)
 
 1. **গ) কোনো বিক্রেতাকে ৩.২৫ টাকা, ৪.৭৫ টাকা এবং ১১.৫০ টাকা একই ধরনের মুদ্রা দ্বারা পরিশোধ করতে গেলে সবচেয়ে বড় কত পয়সার মুদ্রার প্রয়োজন?** *[BARC Post: Programmer Exam Taker: BARC Time: 1 Hour; Date: 4 Oct, 2025 Full Marks: 40 [bitbox it book 162]]*  
@@ -4617,7 +4644,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: c — interface error  
    explanation: Integration testing combines modules to check that they pass data and call each other correctly across their interfaces.
 
-## Geography & Environment (26)
+## Geography & Environment (27)
 
 1. **Which connect the two Sea in Suez Canal?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) Arabian Sea and Mediterranean Sea  
@@ -4854,7 +4881,16 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: a — Coral Sea  
    explanation: The Great Barrier Reef lies in the Coral Sea off the coast of Queensland, Australia.
 
-## Power Sector & Energy (Bangladesh) (25)
+27. **Which strait separates the continents of Africa and Europe?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. Strait of Malacca  
+   খ. Strait of Gibraltar  
+   গ. Bering Strait  
+   ঘ. Strait of Hormuz
+
+   answer: খ — Strait of Gibraltar  
+   explanation: The Strait of Gibraltar (জিব্রাল্টার প্রণালী) connects the Atlantic Ocean to the Mediterranean Sea and separates the southern tip of Europe (Spain/Gibraltar) from northwestern Africa (Morocco), spanning roughly 14.3 km at its narrowest point.
+
+## Power Sector & Energy (Bangladesh) (27)
 
 1. **ইজিসিবি'র মোট বিদ্যুৎ ক্ষমতা প্রায় কত মেগাওয়াট (প্রায়)?** *[EGCB Sub-Assistant Engineer (ICT) 2022 compact it 63 (ET: BUET)]*  
    (ক) ৮৫০ মে: ও:  

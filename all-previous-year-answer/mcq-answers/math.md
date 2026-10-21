@@ -1,39 +1,39 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 191 questions
+**Table of Contents** — 15 subtopics · 196 questions
 
-- [Algebra (50)](#algebra-50)
-  - [Core Algebra & Equations (44)](#core-algebra--equations-44)
+- [Algebra (51)](#algebra-51)
+  - [Core Algebra & Equations (45)](#core-algebra--equations-45)
   - [Off-topic / Misplaced (CS, OS & Security) (6)](#off-topic--misplaced-cs-os--security-6)
 - [Geometry (27)](#geometry-27)
 - [Percentage, Profit & Loss (25)](#percentage-profit--loss-25)
   - [Percentage, Profit, Loss & Interest (22)](#percentage-profit-loss--interest-22)
   - [Off-topic / Misplaced (GK, Web & Security) (3)](#off-topic--misplaced-gk-web--security-3)
-- [Arithmetic & Number Series (17)](#arithmetic--number-series-17)
-- [Time, Work & Distance (11)](#time-work--distance-11)
-- [Analytical Reasoning (10)](#analytical-reasoning-10)
-  - [Analytical Reasoning Puzzles (4)](#analytical-reasoning-puzzles-4)
+- [Arithmetic & Number Series (16)](#arithmetic--number-series-16)
+- [Analytical Reasoning (13)](#analytical-reasoning-13)
+  - [Analytical Reasoning Puzzles (7)](#analytical-reasoning-puzzles-7)
   - [Off-topic / Misplaced (Computer Architecture & Testing) (6)](#off-topic--misplaced-computer-architecture--testing-6)
+- [Time, Work & Distance (11)](#time-work--distance-11)
 - [Time & Work (9)](#time--work-9)
-  - [Time & Work Rate Problems (4)](#time--work-rate-problems-4)
   - [Off-topic / Misplaced (Networking & GK) (5)](#off-topic--misplaced-networking--gk-5)
+  - [Time & Work Rate Problems (4)](#time--work-rate-problems-4)
 - [Set Theory (8)](#set-theory-8)
 - [Average & Age Problems (6)](#average--age-problems-6)
 - [Ratio & Proportion (6)](#ratio--proportion-6)
-- [Permutation & Combination (5)](#permutation--combination-5)
-- [Trigonometry (4)](#trigonometry-4)
-- [Probability & Statistics (4)](#probability--statistics-4)
-- [Speed, Time & Distance (4)](#speed-time--distance-4)
+- [Permutation & Combination (6)](#permutation--combination-6)
+- [Speed, Time & Distance (5)](#speed-time--distance-5)
 - [Basic Arithmetic (5)](#basic-arithmetic-5)
   - [Basic Arithmetic Problems (4)](#basic-arithmetic-problems-4)
   - [Off-topic / Misplaced (Bangla Vocabulary) (1)](#off-topic--misplaced-bangla-vocabulary-1)
+- [Trigonometry (4)](#trigonometry-4)
+- [Probability & Statistics (4)](#probability--statistics-4)
 
 <!-- TOC END -->
 
 ---
 
-## Algebra (50)
+## Algebra (51)
 
-### Core Algebra & Equations (44)
+### Core Algebra & Equations (45)
 
 1. **২০ মিটার দৈর্ঘ্যের একটি মেঝেতে কার্পেট বিছাতে ৭৫০০ টাকা খরচ হয়। যদি প্রস্থ ৪ মিটার কম হতো, তাহলে ৬০০০ টাকা খরচ হতো। মেঝেটির প্রস্থ কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
 
@@ -418,6 +418,15 @@
 
    answer: ক — ৩
    explanation: ধরি সংখ্যাটি x। x + ১৭ = ৬০/x => x² + ১৭x - ৬০ = ০। উৎপাদকে বিশ্লেষণ করলে (x+২০)(x-৩) = ০। সংখ্যাটি ধনাত্মক হওয়ায় x = ৩।
+
+45. **A group of ducks and goats is in a place. The total number of legs is 16 more than twice the total number of heads. How many goats are there?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. 4  
+   খ. 8  
+   গ. 12  
+   ঘ. 16
+
+   answer: খ — 8  
+   explanation: Let D be the number of ducks and G be the number of goats; the total number of heads is D + G and the total number of legs is 2D + 4G. Setting 2D + 4G = 2(D + G) + 16 simplifies directly to 2D + 4G = 2D + 2G + 16, which yields 2G = 16, giving G = 8 goats.
 
 ### Off-topic / Misplaced (CS, OS & Security) (6)
 
@@ -940,7 +949,7 @@
    answer: SQL ইনজেকশন হলো ইনপুট ফিল্ডে দূষিত SQL কোড ঢুকিয়ে কুয়েরির অর্থ বদলে দেওয়া  
    explanation: ব্যবহারকারীর ইনপুট সরাসরি কুয়েরিতে জোড়া লাগানো হলে ' OR '1'='1 জাতীয় ইনপুট শর্তকে সবসময় সত্য বানিয়ে দেয়, ফলে লগইন বাইপাস, গোপন তথ্য চুরি বা টেবিল মুছে ফেলা সম্ভব হয়; প্রতিকার হলো প্যারামিটারাইজড কুয়েরি ও ইনপুট ভ্যালিডেশন।
 
-## Arithmetic & Number Series (17)
+## Arithmetic & Number Series (16)
 
 1. **তিন ক্রমের ম্যাজিক বর্গে ম্যাজিক সংখ্যা কোনটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) ১২  
@@ -1084,6 +1093,173 @@
    answer: D — 16  
    explanation: a = 5, d = 3, শেষ পদ 50 হলে n = (50-5)/3 + 1 = 16।
 
+## Analytical Reasoning (13)
+
+### Analytical Reasoning Puzzles (7)
+
+1. **A went 5 meters to the north, then 3 meters to the east, and then 2 meters to the south. What is the distance from A's starting point to his final position?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
+   (a) 4.24 meters  
+   (b) 5.24 meters  
+   (c) 3.24 meters  
+   (d) 4 meters
+
+   answer: a — 4.24 meters  
+   explanation: 5 m north minus 2 m south leaves 3 m north plus 3 m east, so the straight distance is √(3²+3²) = √18 ≈ 4.24 m.
+
+2. **There are 8 balls, and one of them is heavier than the other 7, which are of the same weight. How many weighings are required to guarantee finding the heavier ball?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
+   (a) 1  
+   (b) 2  
+   (c) 3  
+   (d) 4
+
+   answer: b — 2  
+   explanation: Weigh 3 against 3; whichever side is heavier (or the remaining 2 if they balance) leaves at most 3 balls, and a second weighing of 1 against 1 finds the heavy one.
+
+3. **All birds have beaks, and all sparrows are birds, so all sparrows must have beaks. **Ans: Syllogism**** *[EGCB Assistant Engineer (ICT) 2022 compact it 72 (ET: BUET)]*
+
+**বিদ্যুৎ আবিষ্কার কততম শিল্প বিপ্লবের সূচনা সম্পর্কিত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
+   ক. ২য়
+   খ. ৩য়
+   গ. ৬ষ্ঠ
+   ঘ. ৪র্থ
+   answer: ক — ২য়
+   explanation: বিদ্যুৎ আবিষ্কার ২য় শিল্প বিপ্লবের (Second Industrial Revolution) অন্যতম প্রধান চালিকাশক্তি ছিল।
+
+**ম্যারাথন যেমন একটি দৌড়, ঠিক তেমনি শীতঘুমদাতা (hibernation) হলো-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. শীত
+   খ. গ্রীষ্ম
+   গ. ঘুম
+   ঘ. জেগে থাকা
+   answer: গ — ঘুম
+   explanation: ম্যারাথন হলো এক প্রকার দৌড়, আর হাইবারনেশন (hibernation) হলো শীতকালীন ঘুম (winter sleep)।
+
+**রামন বলছে 'অনূজের মা হলো আমার মায়ের একমাত্র মেয়ে' তাহলে রামনের সাথে অনূজের সম্পর্ক কি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক ভাই
+   খ ভাগিনা
+   গ বাবা
+   ঘ কোনটি নয়
+   answer: খ — ভাগিনা
+   explanation: রামনের মায়ের একমাত্র মেয়ে হলো রামনের বোন। রামনের বোন যদি অনূজের মা হয়, তবে রামন অনূজের মামা, এবং অনূজ রামনের ভাগিনা।
+
+**এই চিত্রটিতে মোট কতটি ত্রিভুজ আছে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. ২০
+   খ. ২০ এর অধিক
+   গ. ১৬
+   ঘ. ১৮
+   answer: [None/Missing]
+   explanation: চিত্রটি অনুপস্থিত থাকায় সঠিক উত্তর দেওয়া সম্ভব নয়।
+
+**নিচের সংখ্যার ধারাটিতে ভুল সংখ্যা খুঁজে বের করুন: ৮,১৩, ২১, ৩২, ৪৭, ৬৩, ৮৩** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. ৪৭
+   খ. ৬৩
+   গ. ৩২
+   ঘ. ৮৩
+   answer: ক — ৪৭
+   explanation: পার্থক্যগুলো হলো ৫, ৮, ১১, ১৪, ১৭, ২০ (৩ করে বাড়ছে)। ৩২ + ১৪ = ৪৬ হওয়ার কথা, কিন্তু আছে ৪৭।
+
+**একটি সারিতে ব্যক্তিদের মধ্যে, সাবিকের অবস্থান বাম দিক থেকে ২৬তম এবং ডান দিক থেকে ৩৫তম। তাহলে সারিতে মোট ছাত্রছাত্রীর সংখ্যা হবে:** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. ৩২
+   খ. ৪৬
+   গ. ৬০
+   ঘ. ৭২
+   answer: গ — ৬০
+   explanation: মোট ছাত্রছাত্রী = বাম থেকে অবস্থান + ডান থেকে অবস্থান - ১ = ২৬ + ৩৫ - ১ = ৬০ জন।
+
+   answer: Syllogism  
+   explanation: Two premises leading to a necessary conclusion about the subject is the classic form of a syllogism.
+
+4. **Which of the following resembles OATH: PROMISE? [ নিচের কোনটি OATH : PROMISE-এর মতো সম্পর্ক প্রকাশ করে? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 493]]*  
+   (a) Contract : Agreement  
+   (b) Deed : Attorney  
+   (c) Title : Estate  
+   (d) Job : Loyalty
+
+   answer: a — Contract : Agreement  
+   explanation: An oath is a formal kind of promise, just as a contract is a formal kind of agreement.
+
+5. **X is 40 meters to the southwest of Z. Y is 40 meters to the southeast of Z. In which direction is Y from X?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. North  
+   খ. South  
+   গ. East  
+   ঘ. West
+
+   answer: গ — East  
+   explanation: Taking Z as the origin (0, 0), southwest places X at equal distances south and west (-40/√2, -40/√2), while southeast places Y at equal distances south and east (+40/√2, -40/√2); since both points share the identical southern latitude, Y lies directly due east of X.
+
+6. **A's father's wife's mother has only one child, C. What is C's relationship to A?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. Father  
+   খ. Mother  
+   গ. Grandmother  
+   ঘ. Aunt
+
+   answer: খ — Mother  
+   explanation: A's father's wife is A's mother, and her mother is A's maternal grandmother; since the grandmother has only one child C, C must be A's mother herself.
+
+7. **A's father's wife's father has only one child, B. What is A's relationship to B?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. Son  
+   খ. Daughter  
+   গ. Nephew/Niece  
+   ঘ. Cousin
+
+   answer: ক — Son  
+   explanation: A's father's wife is A's mother, and her father is A's maternal grandfather; since the grandfather has only one child B, B is A's mother, making A the child (Son) of B.
+
+### Off-topic / Misplaced (Computer Architecture & Testing) (6)
+
+1. **Which of the following is an appropriate CPU operation associated with cache memory? [ Cache memory-এর সাথে সম্পর্কিত CPU-এর কোন অপারেশনটি সঠিক?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 213]]*  
+   (a) When a cache hit occurs, the CPU fetches data from ROM.  
+   (b) When a cache hit occurs, the CPU fetches data from main memory.  
+   (c) When a cache miss occurs, the CPU fetches data from cache memory.  
+   (d) When a cache miss occurs, the CPU fetches data from main memory.
+
+   answer: d — When a cache miss occurs, the CPU fetches data from main memory  
+   explanation: On a hit the data comes from cache; only on a miss does the CPU go out to the slower main memory.
+
+2. **Which of the following statements about SRAM and DRAM is correct? [ SRAM এবং DRAM সম্পর্কে নিচের কোন বক্তব্যটি সঠিক?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 214]]*  
+   (a) DRAM requires more power than SRAM  
+   (b) SRAM requires fewer transistors per bit than DRAM  
+   (c) SRAM does not need refreshing while DRAM does  
+   (d) SRAM stores data in capacitors while DRAM uses flip-flops
+
+   answer: c — SRAM does not need refreshing while DRAM does  
+   explanation: An SRAM cell is a latch that holds its value, while a DRAM cell stores charge on a capacitor that leaks and must be refreshed.
+
+3. **Which of the following statements about flash memory is correct? [ Flash memory সম্পর্কে নিচের কোন বক্তব্যটি সঠিক?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 215]]*  
+   (a) Its content can be erased electrically in blocks  
+   (b) It requires periodin rewriting of data.  
+   (c) It can be rewritten at high speed and used as CPU cache  
+   (d) Its entire content is erased by ultraviolet light
+
+   answer: a — Its content can be erased electrically in blocks  
+   explanation: Flash is electrically erasable a block at a time, which is what separates it from EPROM (erased by ultraviolet light).
+
+4. **বিদ্যুৎধারায় সবচেয়ে বেশি প্রচলিত ধাতু কোনটি?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
+   ক. হাইড্রোজেন  
+   খ. তামা  
+   গ. কার্বন ডাই-অক্সাইড  
+   ঘ. নাইট্রোজেন
+
+   answer: খ — তামা  
+   explanation: তামার পরিবাহিতা খুব বেশি ও দাম তুলনামূলক কম, তাই বিদ্যুৎ পরিবহনে এটিই সবচেয়ে বেশি ব্যবহৃত ধাতু।
+
+5. **Which of the following testing strategy is related to the boundary value analysis?[ নিচের কোন টেস্টিং কৌশলটি বাউন্ডারি ভ্যালু অ্যানালাইসিস (Boundary Value Analysis)-এর সাথে সম্পর্কিত? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 504]]*  
+   (a) White-box testing  
+   (b) Black box testing  
+   (c) Unit testing  
+   (d) None of these
+
+   answer: b — Black box testing  
+   explanation: Boundary value analysis picks inputs at the edges of valid ranges using only the specification, without seeing the code.
+
+6. **Data about data is also called—[ ডেটা সম্পর্কে ডেটা (Data about data)—কে কী বলা হয়? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 509]]*  
+   (a) Data store  
+   (b) Data bank  
+   (c) Meta Data  
+   (d) Warehouse
+
+   answer: c — Meta Data  
+   explanation: Metadata describes other data — its names, types, sizes and constraints.
+
 ## Time, Work & Distance (11)
 
 1. **A pipe can fill a tank in 4 hours, and another pipe can fill it in 6 hours. How much time will they take to fill the tank together?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
@@ -1185,147 +1361,50 @@
    answer: c — 38 sec  
    explanation: The train must cover 220 + 260 = 480 m at 45 km/h (12.5 m/s), which takes 480/12.5 = 38.4 seconds.
 
-## Analytical Reasoning (10)
-
-### Analytical Reasoning Puzzles (4)
-
-1. **A went 5 meters to the north, then 3 meters to the east, and then 2 meters to the south. What is the distance from A's starting point to his final position?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
-   (a) 4.24 meters  
-   (b) 5.24 meters  
-   (c) 3.24 meters  
-   (d) 4 meters
-
-   answer: a — 4.24 meters  
-   explanation: 5 m north minus 2 m south leaves 3 m north plus 3 m east, so the straight distance is √(3²+3²) = √18 ≈ 4.24 m.
-
-2. **There are 8 balls, and one of them is heavier than the other 7, which are of the same weight. How many weighings are required to guarantee finding the heavier ball?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
-   (a) 1  
-   (b) 2  
-   (c) 3  
-   (d) 4
-
-   answer: b — 2  
-   explanation: Weigh 3 against 3; whichever side is heavier (or the remaining 2 if they balance) leaves at most 3 balls, and a second weighing of 1 against 1 finds the heavy one.
-
-3. **All birds have beaks, and all sparrows are birds, so all sparrows must have beaks. **Ans: Syllogism**** *[EGCB Assistant Engineer (ICT) 2022 compact it 72 (ET: BUET)]*
-
-**বিদ্যুৎ আবিষ্কার কততম শিল্প বিপ্লবের সূচনা সম্পর্কিত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
-   ক. ২য়
-   খ. ৩য়
-   গ. ৬ষ্ঠ
-   ঘ. ৪র্থ
-   answer: ক — ২য়
-   explanation: বিদ্যুৎ আবিষ্কার ২য় শিল্প বিপ্লবের (Second Industrial Revolution) অন্যতম প্রধান চালিকাশক্তি ছিল।
-
-**ম্যারাথন যেমন একটি দৌড়, ঠিক তেমনি শীতঘুমদাতা (hibernation) হলো-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. শীত
-   খ. গ্রীষ্ম
-   গ. ঘুম
-   ঘ. জেগে থাকা
-   answer: গ — ঘুম
-   explanation: ম্যারাথন হলো এক প্রকার দৌড়, আর হাইবারনেশন (hibernation) হলো শীতকালীন ঘুম (winter sleep)।
-
-**রামন বলছে 'অনূজের মা হলো আমার মায়ের একমাত্র মেয়ে' তাহলে রামনের সাথে অনূজের সম্পর্ক কি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক ভাই
-   খ ভাগিনা
-   গ বাবা
-   ঘ কোনটি নয়
-   answer: খ — ভাগিনা
-   explanation: রামনের মায়ের একমাত্র মেয়ে হলো রামনের বোন। রামনের বোন যদি অনূজের মা হয়, তবে রামন অনূজের মামা, এবং অনূজ রামনের ভাগিনা।
-
-**এই চিত্রটিতে মোট কতটি ত্রিভুজ আছে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. ২০
-   খ. ২০ এর অধিক
-   গ. ১৬
-   ঘ. ১৮
-   answer: [None/Missing]
-   explanation: চিত্রটি অনুপস্থিত থাকায় সঠিক উত্তর দেওয়া সম্ভব নয়।
-
-**নিচের সংখ্যার ধারাটিতে ভুল সংখ্যা খুঁজে বের করুন: ৮,১৩, ২১, ৩২, ৪৭, ৬৩, ৮৩** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. ৪৭
-   খ. ৬৩
-   গ. ৩২
-   ঘ. ৮৩
-   answer: ক — ৪৭
-   explanation: পার্থক্যগুলো হলো ৫, ৮, ১১, ১৪, ১৭, ২০ (৩ করে বাড়ছে)। ৩২ + ১৪ = ৪৬ হওয়ার কথা, কিন্তু আছে ৪৭।
-
-**একটি সারিতে ব্যক্তিদের মধ্যে, সাবিকের অবস্থান বাম দিক থেকে ২৬তম এবং ডান দিক থেকে ৩৫তম। তাহলে সারিতে মোট ছাত্রছাত্রীর সংখ্যা হবে:** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. ৩২
-   খ. ৪৬
-   গ. ৬০
-   ঘ. ৭২
-   answer: গ — ৬০
-   explanation: মোট ছাত্রছাত্রী = বাম থেকে অবস্থান + ডান থেকে অবস্থান - ১ = ২৬ + ৩৫ - ১ = ৬০ জন।
-
-   answer: Syllogism  
-   explanation: Two premises leading to a necessary conclusion about the subject is the classic form of a syllogism.
-
-4. **Which of the following resembles OATH: PROMISE? [ নিচের কোনটি OATH : PROMISE-এর মতো সম্পর্ক প্রকাশ করে? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 493]]*  
-   (a) Contract : Agreement  
-   (b) Deed : Attorney  
-   (c) Title : Estate  
-   (d) Job : Loyalty
-
-   answer: a — Contract : Agreement  
-   explanation: An oath is a formal kind of promise, just as a contract is a formal kind of agreement.
-
-### Off-topic / Misplaced (Computer Architecture & Testing) (6)
-
-1. **Which of the following is an appropriate CPU operation associated with cache memory? [ Cache memory-এর সাথে সম্পর্কিত CPU-এর কোন অপারেশনটি সঠিক?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 213]]*  
-   (a) When a cache hit occurs, the CPU fetches data from ROM.  
-   (b) When a cache hit occurs, the CPU fetches data from main memory.  
-   (c) When a cache miss occurs, the CPU fetches data from cache memory.  
-   (d) When a cache miss occurs, the CPU fetches data from main memory.
-
-   answer: d — When a cache miss occurs, the CPU fetches data from main memory  
-   explanation: On a hit the data comes from cache; only on a miss does the CPU go out to the slower main memory.
-
-2. **Which of the following statements about SRAM and DRAM is correct? [ SRAM এবং DRAM সম্পর্কে নিচের কোন বক্তব্যটি সঠিক?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 214]]*  
-   (a) DRAM requires more power than SRAM  
-   (b) SRAM requires fewer transistors per bit than DRAM  
-   (c) SRAM does not need refreshing while DRAM does  
-   (d) SRAM stores data in capacitors while DRAM uses flip-flops
-
-   answer: c — SRAM does not need refreshing while DRAM does  
-   explanation: An SRAM cell is a latch that holds its value, while a DRAM cell stores charge on a capacitor that leaks and must be refreshed.
-
-3. **Which of the following statements about flash memory is correct? [ Flash memory সম্পর্কে নিচের কোন বক্তব্যটি সঠিক?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 215]]*  
-   (a) Its content can be erased electrically in blocks  
-   (b) It requires periodin rewriting of data.  
-   (c) It can be rewritten at high speed and used as CPU cache  
-   (d) Its entire content is erased by ultraviolet light
-
-   answer: a — Its content can be erased electrically in blocks  
-   explanation: Flash is electrically erasable a block at a time, which is what separates it from EPROM (erased by ultraviolet light).
-
-4. **বিদ্যুৎধারায় সবচেয়ে বেশি প্রচলিত ধাতু কোনটি?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
-   ক. হাইড্রোজেন  
-   খ. তামা  
-   গ. কার্বন ডাই-অক্সাইড  
-   ঘ. নাইট্রোজেন
-
-   answer: খ — তামা  
-   explanation: তামার পরিবাহিতা খুব বেশি ও দাম তুলনামূলক কম, তাই বিদ্যুৎ পরিবহনে এটিই সবচেয়ে বেশি ব্যবহৃত ধাতু।
-
-5. **Which of the following testing strategy is related to the boundary value analysis?[ নিচের কোন টেস্টিং কৌশলটি বাউন্ডারি ভ্যালু অ্যানালাইসিস (Boundary Value Analysis)-এর সাথে সম্পর্কিত? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 504]]*  
-   (a) White-box testing  
-   (b) Black box testing  
-   (c) Unit testing  
-   (d) None of these
-
-   answer: b — Black box testing  
-   explanation: Boundary value analysis picks inputs at the edges of valid ranges using only the specification, without seeing the code.
-
-6. **Data about data is also called—[ ডেটা সম্পর্কে ডেটা (Data about data)—কে কী বলা হয়? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 509]]*  
-   (a) Data store  
-   (b) Data bank  
-   (c) Meta Data  
-   (d) Warehouse
-
-   answer: c — Meta Data  
-   explanation: Metadata describes other data — its names, types, sizes and constraints.
-
 ## Time & Work (9)
+
+### Off-topic / Misplaced (Networking & GK) (5)
+
+1. **Which device operates at Layer 2 of OSI? [ কোন ডিভাইস OSI Layer 2-এ কাজ করে?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 218]]*  
+   (a) Switch  
+   (b) Hub  
+   (c) Router  
+   (d) Modem
+
+   answer: a — Switch  
+   explanation: A switch forwards frames using MAC addresses, which is the data link layer (layer 2).
+
+2. **Which operation does F1 key perform for all types of application? [ সব অ্যাপ্লিকেশনে F1 কী (key) দিয়ে কোন কাজ করা হয়? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 348]]*  
+   (A) Print screen  
+   (B) File open  
+   (C) Help  
+   (D) Save
+
+   answer: C — Help  
+   explanation: F1 is the standard Help key across Windows applications.
+
+3. **মুজিবনগর সরকারের অর্থমন্ত্রী কে ছিলেন?** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 448]]*  
+   ক) ফজলুর রহমান  
+   খ) ইউসুফ আলী  
+   গ) তাজউদ্দিন আহমেদ  
+   ঘ) মনসুর আলী
+
+   answer: ঘ — মনসুর আলী  
+   explanation: মুজিবনগর সরকারের অর্থ, বাণিজ্য ও শিল্পমন্ত্রী ছিলেন ক্যাপ্টেন এম মনসুর আলী।
+
+4. **DHCP কি এবং এর কাজ কি?** *[Petro bangla (Bangladesh Oil, Gas & Mineral Corporation) Post: Sub Assistant Enginner; Date: 07 June, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 475]]*
+
+   answer: DHCP হলো Dynamic Host Configuration Protocol, যা নেটওয়ার্কে যুক্ত হওয়া ডিভাইসকে স্বয়ংক্রিয়ভাবে আইপি ঠিকানা দেয়  
+   explanation: ক্লায়েন্ট DISCOVER ব্রডকাস্ট করলে সার্ভার OFFER পাঠায়, ক্লায়েন্ট REQUEST করে এবং সার্ভার ACK দিয়ে নির্দিষ্ট সময়ের জন্য আইপি, সাবনেট মাস্ক, গেটওয়ে ও DNS ঠিকানা লিজ দেয় — ফলে হাতে কনফিগার করার ঝামেলা ও ঠিকানা সংঘর্ষ দুই-ই এড়ানো যায়।
+
+5. **Bluetooth is a type of radio wave information transmission system that is good for about—[ ব্লুটুথ হলো রেডিও ওয়েভ ভিত্তিক তথ্য আদান-প্রদান ব্যবস্থা যা সাধারণত কত দূর পর্যন্ত কাজ করে? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 512]]*  
+   (a) 30 feet  
+   (b) 30 yards  
+   (c) 30 miles  
+   (d) 300 miles
+
+   answer: a — 30 feet  
+   explanation: Class 2 Bluetooth, used in phones and headsets, reaches about 10 metres — roughly 30 feet.
 
 ### Time & Work Rate Problems (4)
 
@@ -1372,49 +1451,6 @@
 
    answer: a — Tk. 18,000  
    explanation: Interest = P × 6% × 120/360 = 0.02P, so 0.02P = 360 and P = 18,000 taka.
-
-### Off-topic / Misplaced (Networking & GK) (5)
-
-1. **Which device operates at Layer 2 of OSI? [ কোন ডিভাইস OSI Layer 2-এ কাজ করে?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 218]]*  
-   (a) Switch  
-   (b) Hub  
-   (c) Router  
-   (d) Modem
-
-   answer: a — Switch  
-   explanation: A switch forwards frames using MAC addresses, which is the data link layer (layer 2).
-
-2. **Which operation does F1 key perform for all types of application? [ সব অ্যাপ্লিকেশনে F1 কী (key) দিয়ে কোন কাজ করা হয়? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 348]]*  
-   (A) Print screen  
-   (B) File open  
-   (C) Help  
-   (D) Save
-
-   answer: C — Help  
-   explanation: F1 is the standard Help key across Windows applications.
-
-3. **মুজিবনগর সরকারের অর্থমন্ত্রী কে ছিলেন?** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 448]]*  
-   ক) ফজলুর রহমান  
-   খ) ইউসুফ আলী  
-   গ) তাজউদ্দিন আহমেদ  
-   ঘ) মনসুর আলী
-
-   answer: ঘ — মনসুর আলী  
-   explanation: মুজিবনগর সরকারের অর্থ, বাণিজ্য ও শিল্পমন্ত্রী ছিলেন ক্যাপ্টেন এম মনসুর আলী।
-
-4. **DHCP কি এবং এর কাজ কি?** *[Petro bangla (Bangladesh Oil, Gas & Mineral Corporation) Post: Sub Assistant Enginner; Date: 07 June, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 475]]*
-
-   answer: DHCP হলো Dynamic Host Configuration Protocol, যা নেটওয়ার্কে যুক্ত হওয়া ডিভাইসকে স্বয়ংক্রিয়ভাবে আইপি ঠিকানা দেয়  
-   explanation: ক্লায়েন্ট DISCOVER ব্রডকাস্ট করলে সার্ভার OFFER পাঠায়, ক্লায়েন্ট REQUEST করে এবং সার্ভার ACK দিয়ে নির্দিষ্ট সময়ের জন্য আইপি, সাবনেট মাস্ক, গেটওয়ে ও DNS ঠিকানা লিজ দেয় — ফলে হাতে কনফিগার করার ঝামেলা ও ঠিকানা সংঘর্ষ দুই-ই এড়ানো যায়।
-
-5. **Bluetooth is a type of radio wave information transmission system that is good for about—[ ব্লুটুথ হলো রেডিও ওয়েভ ভিত্তিক তথ্য আদান-প্রদান ব্যবস্থা যা সাধারণত কত দূর পর্যন্ত কাজ করে? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 512]]*  
-   (a) 30 feet  
-   (b) 30 yards  
-   (c) 30 miles  
-   (d) 300 miles
-
-   answer: a — 30 feet  
-   explanation: Class 2 Bluetooth, used in phones and headsets, reaches about 10 metres — roughly 30 feet.
 
 ## Set Theory (8)
 
@@ -1603,8 +1639,7 @@
    answer: a — 78  
    explanation: The number of students is 224 - (1 + 1 + 30) = 192. The fraction of male students is 13/(13+19) = 13/32. So male students = 192 * (13/32) = 78.
 
-
-## Permutation & Combination (5)
+## Permutation & Combination (6)
 
 1. **In how many ways can a group of 5 men and 2 women be made out of a total of 7 men and 3 women?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 19 (ET: BIBM)]*  
    (a) 45  
@@ -1651,6 +1686,117 @@
 
    answer: D — 6  
    explanation: Choosing which 2 of the 4 positions hold the ones gives C(4,2) = 6 strings.
+
+6. **A meeting is attended by several people, and everyone shakes hands with everyone else exactly once. If the total number of handshakes is 36, how many people attended the meeting?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. 8  
+   খ. 9  
+   গ. 10  
+   ঘ. 12
+
+   answer: খ — 9  
+   explanation: When n people each shake hands once with every other person, the total number of handshakes is n(n - 1)/2; setting n(n - 1)/2 = 36 gives n(n - 1) = 72, which solves to n = 9 attendees.
+
+## Speed, Time & Distance (5)
+
+1. **সান্দ্রতা (Viscosity) কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*  
+   ক. তরলের প্রবাহের মসৃণতা  
+   খ. তরলের প্রবাহের আপেক্ষিক গতি  
+   গ. তরলের প্রবাহে বাধা দেওয়ার ধর্ম  
+   ঘ. সবকটি
+
+**একজন ব্যক্তি ১০ ঘণ্টায় একটি যাত্রা সম্পন্ন করেন। তিনি যাত্রার প্রথম অর্ধেক ২১ কি.মি./ঘণ্টা গতিতে এবং দ্বিতীয় অর্ধেক ২৪ কিমি./ঘণ্টা গতিতে অতিক্রম করেন। সম্পূর্ণ যাত্রার দৈর্ঘ্য কত কিমি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. ২২০ কি.মি.
+   খ. ২২৪ কি.মি.
+   গ. ২৩০ কি.মি.
+   ঘ. ২৩৪ কি.মি.
+   answer: খ — ২২৪ কি.মি.
+   explanation: ধরি মোট দূরত্ব D। (D/২)/২১ + (D/২)/২৪ = ১০ => D/৪২ + D/৪৮ = ১০ => D = ২২৪ কি.মি.।
+
+   answer: গ — তরলের প্রবাহে বাধা দেওয়ার ধর্ম  
+   explanation: সান্দ্রতা হলো তরলের স্তরগুলোর পারস্পরিক আপেক্ষিক গতিতে বাধা দেওয়ার ধর্ম — যত বেশি সান্দ্রতা, তরল তত ঘন ও ধীরে বয়।
+
+2. **a) নিম্নোক্ত মেমোরিগুলোকে গতির দ্রুততার ভিত্তিতে ক্রমানুসারে সাজিয়ে লিখুন।** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 450]]*
+
+   answer: Register > Cache > RAM > SSD > HDD > Magnetic tape  
+   explanation: প্রসেসরের যত কাছে, মেমোরি তত দ্রুত কিন্তু ব্যয়বহুল ও ছোট; দূরে গেলে ধীর কিন্তু সস্তা ও বড় হয়।
+
+3. **Considering computer memory speed, which one is correct order from highest to lowest?[ কম্পিউটার মেমোরির গতির দিক থেকে (speed) সর্বোচ্চ থেকে সর্বনিম্ন কোন ক্রমটি সঠিক? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 499]]*  
+   (a) RAM > Cache > SSD > HDD  
+   (b) Cache > RAM > SSD > HDD  
+   (c) RAM > SSD > Cache > HDD  
+   (d) Cache > RAM > HDD > SSD
+
+   answer: b — Cache > RAM > SSD > HDD  
+   explanation: Cache is fast SRAM next to the CPU, RAM is slower DRAM, the SSD has no moving parts, and the mechanical hard disk is slowest.
+
+4. **In a class definition with 10 methods, to make the class maximally cohesive number of connections required among the methods are—[ ১০টি মেথড বিশিষ্ট একটি ক্লাস সংজ্ঞায়, ক্লাসটিকে সর্বোচ্চ সংগতিপূর্ণ (Maximally Cohesive) করতে মেথডগুলোর মধ্যে কতটি সংযোগ প্রয়োজন? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 504]]*  
+   (a) 90  
+   (b) 100  
+   (c) 10  
+   (d) 45
+
+   answer: d — 45  
+   explanation: Maximum cohesion means every method connects to every other, giving n(n-1)/2 = 10 × 9 / 2 = 45 connections.
+
+5. **Between 7 and 8 o'clock, at what time will the hour and minute hands lie on the same straight line but point in opposite directions?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. 7 hours 5 minutes 27 seconds  
+   খ. 7 hours 10 minutes 55 seconds  
+   গ. 7 hours 16 minutes 22 seconds  
+   ঘ. 7 hours 21 minutes 49 seconds
+
+   answer: ক — 7 hours 5 minutes 27 seconds  
+   explanation: At 7 o'clock, the hour hand is at 210 degrees; for the two hands to be directly opposite (180 degrees apart), the minute hand must gain 210 - 180 = 30 degrees. With relative angular speed 5.5 degrees/min (11/2 deg/min), time = 30 / (11/2) = 60/11 = 5 5/11 minutes = 5 minutes 27.27 seconds past 7.
+
+## Basic Arithmetic (5)
+
+### Basic Arithmetic Problems (4)
+
+1. **তিন বছর আগে স্বামী, স্ত্রী ও তাদের সন্তানের গড় বয়স ছিল ২৭ বছর এবং পাঁচ বছর আগে স্ত্রী ও সন্তানের গড় বয়স ছিল ২০ বছর। স্বামীর বর্তমান বয়স কত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*  
+   ক. ৩৫ বছর  
+   খ. ৪০ বছর  
+   গ. ৫০ বছর  
+   ঘ. কোনটিই নয়
+
+   answer: খ — ৪০ বছর  
+   explanation: তিন বছর আগে তিনজনের বয়সের যোগফল ৮১, এখন ৮১ + ৯ = ৯০; পাঁচ বছর আগে স্ত্রী ও সন্তানের যোগফল ৪০, এখন ৫০ — তাই স্বামীর বয়স ৯০ - ৫০ = ৪০ বছর।
+
+2. **M is older than N but younger than O. If m, n and o are the ages of M, N and O respectively, then which of the following is true? [ M বয়সে N থেকে বড়, O থেকে ছোট। M, N, O-এর বয়স m, n, o। কোনটি সঠিক? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 497]]*  
+   (a) m > n > o  
+   (b) o > m > n  
+   (c) n > m > o  
+   (d) o > n > m
+
+   answer: b — o > m > n  
+   explanation: M is older than N and younger than O, so O is oldest and N youngest.
+
+3. **৪.০০৬ কে ০.০৪ দিয়ে ভাগ করলে ফলাফল হবে-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. ১.০০৯
+   খ. ১০.০৯
+   গ. ১০০.৯
+   ঘ. কোনোটিই নয়
+
+   answer: ঘ — কোনোটিই নয়
+   explanation: ৪.০০৬ কে ০.০৪ দিয়ে ভাগ করলে পাওয়া যায় ১০০.১৫। তাই সঠিক উত্তর কোনোটিই নয়।
+
+4. **১ বর্গ ইঞ্চি সমান কত বর্গ সেন্টিমিটার?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. ১
+   খ. ৪.৪৬
+   গ ৬.৪৫
+   ঘ ৫.৪৫
+
+   answer: গ — ৬.৪৫
+   explanation: ১ ইঞ্চি = ২.৫৪ সে.মি.। ১ বর্গ ইঞ্চি = ২.৫৪ × ২.৫৪ = ৬.৪৫১৬ বর্গ সে.মি.।
+
+### Off-topic / Misplaced (Bangla Vocabulary) (1)
+
+1. **যে স্বামীর স্ত্রী প্রবাসে থাকে তাকে কী বলে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 405]]*  
+   ক. প্রোষিতভর্তৃকা  
+   খ. প্রোষিতা  
+   গ. প্রবাসিনী  
+   ঘ. প্রোষিতপত্নীক
+
+   answer: ঘ — প্রোষিতপত্নীক  
+   explanation: যে স্বামীর স্ত্রী প্রবাসে থাকে তাকে প্রোষিতপত্নীক বলে; উল্টোটি (যে স্ত্রীর স্বামী প্রবাসে) হলো প্রোষিতভর্তৃকা।
 
 ## Trigonometry (4)
 
@@ -1724,96 +1870,3 @@
 
    answer: a — 2/3  
    explanation: Odd numbers are {1,3,5} and numbers below 4 are {1,2,3}; their union {1,2,3,5} has 4 of the 6 faces, so 4/6 = 2/3.
-
-## Speed, Time & Distance (4)
-
-1. **সান্দ্রতা (Viscosity) কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*  
-   ক. তরলের প্রবাহের মসৃণতা  
-   খ. তরলের প্রবাহের আপেক্ষিক গতি  
-   গ. তরলের প্রবাহে বাধা দেওয়ার ধর্ম  
-   ঘ. সবকটি
-
-**একজন ব্যক্তি ১০ ঘণ্টায় একটি যাত্রা সম্পন্ন করেন। তিনি যাত্রার প্রথম অর্ধেক ২১ কি.মি./ঘণ্টা গতিতে এবং দ্বিতীয় অর্ধেক ২৪ কিমি./ঘণ্টা গতিতে অতিক্রম করেন। সম্পূর্ণ যাত্রার দৈর্ঘ্য কত কিমি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. ২২০ কি.মি.
-   খ. ২২৪ কি.মি.
-   গ. ২৩০ কি.মি.
-   ঘ. ২৩৪ কি.মি.
-   answer: খ — ২২৪ কি.মি.
-   explanation: ধরি মোট দূরত্ব D। (D/২)/২১ + (D/২)/২৪ = ১০ => D/৪২ + D/৪৮ = ১০ => D = ২২৪ কি.মি.।
-
-   answer: গ — তরলের প্রবাহে বাধা দেওয়ার ধর্ম  
-   explanation: সান্দ্রতা হলো তরলের স্তরগুলোর পারস্পরিক আপেক্ষিক গতিতে বাধা দেওয়ার ধর্ম — যত বেশি সান্দ্রতা, তরল তত ঘন ও ধীরে বয়।
-
-2. **a) নিম্নোক্ত মেমোরিগুলোকে গতির দ্রুততার ভিত্তিতে ক্রমানুসারে সাজিয়ে লিখুন।** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 450]]*
-
-   answer: Register > Cache > RAM > SSD > HDD > Magnetic tape  
-   explanation: প্রসেসরের যত কাছে, মেমোরি তত দ্রুত কিন্তু ব্যয়বহুল ও ছোট; দূরে গেলে ধীর কিন্তু সস্তা ও বড় হয়।
-
-3. **Considering computer memory speed, which one is correct order from highest to lowest?[ কম্পিউটার মেমোরির গতির দিক থেকে (speed) সর্বোচ্চ থেকে সর্বনিম্ন কোন ক্রমটি সঠিক? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 499]]*  
-   (a) RAM > Cache > SSD > HDD  
-   (b) Cache > RAM > SSD > HDD  
-   (c) RAM > SSD > Cache > HDD  
-   (d) Cache > RAM > HDD > SSD
-
-   answer: b — Cache > RAM > SSD > HDD  
-   explanation: Cache is fast SRAM next to the CPU, RAM is slower DRAM, the SSD has no moving parts, and the mechanical hard disk is slowest.
-
-4. **In a class definition with 10 methods, to make the class maximally cohesive number of connections required among the methods are—[ ১০টি মেথড বিশিষ্ট একটি ক্লাস সংজ্ঞায়, ক্লাসটিকে সর্বোচ্চ সংগতিপূর্ণ (Maximally Cohesive) করতে মেথডগুলোর মধ্যে কতটি সংযোগ প্রয়োজন? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 504]]*  
-   (a) 90  
-   (b) 100  
-   (c) 10  
-   (d) 45
-
-   answer: d — 45  
-   explanation: Maximum cohesion means every method connects to every other, giving n(n-1)/2 = 10 × 9 / 2 = 45 connections.
-
-## Basic Arithmetic (5)
-
-### Basic Arithmetic Problems (4)
-
-1. **তিন বছর আগে স্বামী, স্ত্রী ও তাদের সন্তানের গড় বয়স ছিল ২৭ বছর এবং পাঁচ বছর আগে স্ত্রী ও সন্তানের গড় বয়স ছিল ২০ বছর। স্বামীর বর্তমান বয়স কত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*  
-   ক. ৩৫ বছর  
-   খ. ৪০ বছর  
-   গ. ৫০ বছর  
-   ঘ. কোনটিই নয়
-
-   answer: খ — ৪০ বছর  
-   explanation: তিন বছর আগে তিনজনের বয়সের যোগফল ৮১, এখন ৮১ + ৯ = ৯০; পাঁচ বছর আগে স্ত্রী ও সন্তানের যোগফল ৪০, এখন ৫০ — তাই স্বামীর বয়স ৯০ - ৫০ = ৪০ বছর।
-
-2. **M is older than N but younger than O. If m, n and o are the ages of M, N and O respectively, then which of the following is true? [ M বয়সে N থেকে বড়, O থেকে ছোট। M, N, O-এর বয়স m, n, o। কোনটি সঠিক? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 497]]*  
-   (a) m > n > o  
-   (b) o > m > n  
-   (c) n > m > o  
-   (d) o > n > m
-
-   answer: b — o > m > n  
-   explanation: M is older than N and younger than O, so O is oldest and N youngest.
-
-3. **৪.০০৬ কে ০.০৪ দিয়ে ভাগ করলে ফলাফল হবে-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. ১.০০৯
-   খ. ১০.০৯
-   গ. ১০০.৯
-   ঘ. কোনোটিই নয়
-
-   answer: ঘ — কোনোটিই নয়
-   explanation: ৪.০০৬ কে ০.০৪ দিয়ে ভাগ করলে পাওয়া যায় ১০০.১৫। তাই সঠিক উত্তর কোনোটিই নয়।
-
-4. **১ বর্গ ইঞ্চি সমান কত বর্গ সেন্টিমিটার?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. ১
-   খ. ৪.৪৬
-   গ ৬.৪৫
-   ঘ ৫.৪৫
-
-   answer: গ — ৬.৪৫
-   explanation: ১ ইঞ্চি = ২.৫৪ সে.মি.। ১ বর্গ ইঞ্চি = ২.৫৪ × ২.৫৪ = ৬.৪৫১৬ বর্গ সে.মি.।
-
-### Off-topic / Misplaced (Bangla Vocabulary) (1)
-
-1. **যে স্বামীর স্ত্রী প্রবাসে থাকে তাকে কী বলে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 405]]*  
-   ক. প্রোষিতভর্তৃকা  
-   খ. প্রোষিতা  
-   গ. প্রবাসিনী  
-   ঘ. প্রোষিতপত্নীক
-
-   answer: ঘ — প্রোষিতপত্নীক  
-   explanation: যে স্বামীর স্ত্রী প্রবাসে থাকে তাকে প্রোষিতপত্নীক বলে; উল্টোটি (যে স্ত্রীর স্বামী প্রবাসে) হলো প্রোষিতভর্তৃকা।

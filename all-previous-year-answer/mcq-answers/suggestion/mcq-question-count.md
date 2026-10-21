@@ -1,11 +1,11 @@
 # MCQ Question Count (Last 16 Years)
 
 Category and subcategory wise question count from every mcq paper in the [`mcq/`](../) folder.
-Sorted by count, highest first. Total **3039** questions.
+Sorted by count, highest first. Total **3099** questions.
 
 ## IT questions
 
-Total: **1702** questions.
+Total: **1742** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
@@ -23,8 +23,9 @@ Total: **1702** questions.
 | | Routing Protocols | 13 |
 | | Error Detection & Correction | 3 |
 | | Switching Techniques | 3 |
-| **Database** | **— all subcategories —** | **185** |
+| **Database** | **— all subcategories —** | **225** |
 | | SQL Commands & Queries | 52 |
+| | Model Test: BB AD (ICT) Exam Two — Database Management | 40 |
 | | DBMS Concepts & Architecture | 34 |
 | | Normalization | 16 |
 | | Transaction Management & ACID | 14 |
@@ -98,13 +99,6 @@ Total: **1702** questions.
 | | Deadlock | 6 |
 | | File Systems & Disk Management | 4 |
 | | Process Synchronization | 2 |
-| **Algorithm** | **— all subcategories —** | **70** |
-| | Sorting Algorithms | 20 |
-| | Searching Algorithms | 18 |
-| | Graph Algorithms | 13 |
-| | Algorithm Design Paradigms | 9 |
-| | Dynamic Programming & Greedy | 6 |
-| | Complexity & Analysis | 4 |
 | **Computer & Network Security** | **— all subcategories —** | **70** |
 | | Cyber Attacks & Threats | 20 |
 | | Cryptography | 17 |
@@ -114,6 +108,13 @@ Total: **1702** questions.
 | | Security Principles (CIA Triad) | 5 |
 | | Web Security Vulnerabilities | 4 |
 | | Email Security & Spam | 2 |
+| **Algorithm** | **— all subcategories —** | **70** |
+| | Sorting Algorithms | 20 |
+| | Searching Algorithms | 18 |
+| | Graph Algorithms | 13 |
+| | Algorithm Design Paradigms | 9 |
+| | Dynamic Programming & Greedy | 6 |
+| | Complexity & Analysis | 4 |
 | **Web Technology** | **— all subcategories —** | **49** |
 | | HTML, XML & Web Fundamentals | 15 |
 | | PHP & Server-Side | 9 |
@@ -157,46 +158,46 @@ Total: **1702** questions.
 
 ## General Questions
 
-Total: **1337** questions.
+Total: **1357** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
-| **General Knowledge** | **— all subcategories —** | **555** |
+| **General Knowledge** | **— all subcategories —** | **559** |
 | | Everyday Science | 194 |
-| | Bangladesh Affairs | 171 |
-| | International Affairs | 119 |
-| | Geography & Environment | 26 |
+| | Bangladesh Affairs | 172 |
+| | International Affairs | 121 |
+| | Geography & Environment | 27 |
 | | Power Sector & Energy (Bangladesh) | 25 |
 | | Sports | 20 |
-| **Bangla** | **— all subcategories —** | **310** |
-| | বাংলা ব্যাকরণ | 167 |
-| | বাংলা সাহিত্য | 113 |
-| | বাগধারা ও প্রবাদ | 13 |
+| **Bangla** | **— all subcategories —** | **316** |
+| | বাংলা ব্যাকরণ | 170 |
+| | বাংলা সাহিত্য | 114 |
+| | বাগধারা ও প্রবাদ | 15 |
 | | এক কথায় প্রকাশ | 5 |
 | | কারক ও বিভক্তি | 4 |
 | | সন্ধি ও বিচ্ছেদ | 3 |
 | | সমাস | 2 |
 | | বানান ও শুদ্ধিকরণ | 2 |
 | | বাংলা ভাষা বিষয়ক তথ্য | 1 |
-| **English** | **— all subcategories —** | **286** |
-| | English Grammar | 168 |
-| | Vocabulary, Synonyms & Antonyms | 58 |
+| **English** | **— all subcategories —** | **290** |
+| | English Grammar | 170 |
+| | Vocabulary, Synonyms & Antonyms | 60 |
 | | Idioms & Phrases | 26 |
 | | English Literature | 17 |
 | | Spelling | 17 |
-| **Math** | **— all subcategories —** | **186** |
-| | Algebra | 48 |
+| **Math** | **— all subcategories —** | **192** |
+| | Algebra | 49 |
 | | Geometry | 27 |
 | | Percentage, Profit & Loss | 25 |
 | | Arithmetic & Number Series | 16 |
+| | Analytical Reasoning | 13 |
 | | Time, Work & Distance | 11 |
-| | Analytical Reasoning | 10 |
 | | Time & Work | 9 |
 | | Set Theory | 8 |
 | | Average & Age Problems | 6 |
 | | Ratio & Proportion | 6 |
-| | Permutation & Combination | 5 |
+| | Permutation & Combination | 6 |
+| | Speed, Time & Distance | 5 |
 | | Trigonometry | 4 |
 | | Probability & Statistics | 4 |
-| | Speed, Time & Distance | 4 |
 | | Basic Arithmetic | 3 |

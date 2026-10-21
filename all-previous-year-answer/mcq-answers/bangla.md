@@ -1,18 +1,18 @@
 <!-- TOC START -->
-**Table of Contents** — 9 subtopics · 310 questions
+**Table of Contents** — 9 subtopics · 324 questions
 
-- [বাংলা ব্যাকরণ (167)](#বাংলা-ব্যাকরণ-167)
-  - [শব্দ গঠন, শ্রেণি ও উৎস (Word Formation, Classification & Origin) (39)](#শব্দ-গঠন-শ্রেণি-ও-উৎস-word-formation-classification--origin-39)
+- [বাংলা ব্যাকরণ (177)](#বাংলা-ব্যাকরণ-177)
+  - [শব্দ গঠন, শ্রেণি ও উৎস (Word Formation, Classification & Origin) (41)](#শব্দ-গঠন-শ্রেণি-ও-উৎস-word-formation-classification--origin-41)
   - [শব্দার্থ, সমার্থক ও বিপরীত শব্দ (Word Meaning, Synonyms & Antonyms) (29)](#শব্দার্থ-সমার্থক-ও-বিপরীত-শব্দ-word-meaning-synonyms--antonyms-29)
+  - [ধ্বনিতত্ত্ব ও ভাষার মৌলিক উপাদান (Phonetics & Language Fundamentals) (18)](#ধ্বনিতত্ত্ব-ও-ভাষার-মৌলিক-উপাদান-phonetics--language-fundamentals-18)
   - [বাক্য ও বাক্যতত্ত্ব (Sentence Structure & Syntax) (17)](#বাক্য-ও-বাক্যতত্ত্ব-sentence-structure--syntax-17)
-  - [ধ্বনিতত্ত্ব ও ভাষার মৌলিক উপাদান (Phonetics & Language Fundamentals) (17)](#ধ্বনিতত্ত্ব-ও-ভাষার-মৌলিক-উপাদান-phonetics--language-fundamentals-17)
+  - [Off-topic / Misplaced (17)](#off-topic--misplaced-17)
   - [বানান ও শুদ্ধিকরণ (16)](#বানান-ও-শুদ্ধিকরণ-16)
   - [সমাস (15)](#সমাস-15)
   - [সন্ধি ও বিচ্ছেদ (13)](#সন্ধি-ও-বিচ্ছেদ-13)
   - [কারক ও বিভক্তি (11)](#কারক-ও-বিভক্তি-11)
-  - [Off-topic / Misplaced (10)](#off-topic--misplaced-10)
-- [বাংলা সাহিত্য (113)](#বাংলা-সাহিত্য-113)
-- [বাগধারা ও প্রবাদ (13)](#বাগধারা-ও-প্রবাদ-13)
+- [বাংলা সাহিত্য (115)](#বাংলা-সাহিত্য-115)
+- [বাগধারা ও প্রবাদ (15)](#বাগধারা-ও-প্রবাদ-15)
 - [এক কথায় প্রকাশ (5)](#এক-কথায়-প্রকাশ-5)
 - [কারক ও বিভক্তি (4)](#কারক-ও-বিভক্তি-4)
 - [সন্ধি ও বিচ্ছেদ (3)](#সন্ধি-ও-বিচ্ছেদ-3)
@@ -24,9 +24,9 @@
 
 ---
 
-## বাংলা ব্যাকরণ (167)
+## বাংলা ব্যাকরণ (177)
 
-### শব্দ গঠন, শ্রেণি ও উৎস (Word Formation, Classification & Origin) (39)
+### শব্দ গঠন, শ্রেণি ও উৎস (Word Formation, Classification & Origin) (41)
 
 1. **'জলধি' কোন শব্দ?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) যৌগিক  
@@ -374,6 +374,24 @@
    answer: গ — ৩  
    explanation: অর্থ অনুসারে শব্দ তিন প্রকার — যৌগিক, রূঢ়ি ও যোগরূঢ়।
 
+40. **নিচের কোনটি মূল ভাষার অনুসরণে বহুবচন?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. সাহেবান  
+   খ. আলেমদল  
+   গ. শিক্ষকবৃন্দ  
+   ঘ. ছাত্ররা
+
+   answer: ক — সাহেবান  
+   explanation: ফারসি ভাষার নিয়ম অনুসারে শব্দের শেষে '-আন' প্রত্যয় যোগ করে বহুবচন গঠিত হয়, যেমন: 'সাহেব' থেকে 'সাহেবান' কিংবা 'দেওয়ান' থেকে 'দেওয়ানান'; অন্য অপশনগুলোতে বাংলা বা তৎসম সমষ্টিবাচক শব্দ বা বিভক্তি (দল, বৃন্দ, রা) ব্যবহৃত হয়েছে।
+
+41. **নিচের কোনটি দেশি শব্দ?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. লুঙ্গি  
+   খ. খোকা  
+   গ. সাবেক  
+   ঘ. সম্রাট
+
+   answer: খ — খোকা  
+   explanation: 'খোকা' প্রাচীন বাংলার অনার্য ও আদিম অধিবাসীদের ভাষা থেকে আগত খাঁটি দেশি শব্দ (যেমন: ডাব, কুলা, ঢেঁকি, খুকি); অপরপক্ষে 'লুঙ্গি' বর্মি (মিয়ানমার) শব্দ, 'সাবেক' আরবি শব্দ এবং 'সম্রাট' তৎসম (সংস্কৃত) শব্দ।
+
 ### শব্দার্থ, সমার্থক ও বিপরীত শব্দ (Word Meaning, Synonyms & Antonyms) (29)
 
 1. **‘Lyric’ শব্দের প্রতিশব্দ-** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 3 (ET: BUET)]*  
@@ -624,6 +642,169 @@
    answer: ঘ — খুব  
    explanation: এখানে 'ভারি' ওজন বোঝাচ্ছে না, বিশেষণের বিশেষণ হিসেবে 'খুব' অর্থে ব্যবহৃত হয়েছে।
 
+### ধ্বনিতত্ত্ব ও ভাষার মৌলিক উপাদান (Phonetics & Language Fundamentals) (18)
+
+1. **বড় থেকে বড্ড কোন ধরনের পরিবর্তন?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 3 (ET: BUET)]*  
+   ক. বিষমীভবন  
+   খ. সমীভবন  
+   গ. ব্যঞ্জন বিকৃতি  
+   ঘ. ব্যঞ্জনদ্বিত্ব
+
+   answer: ঘ — ব্যঞ্জনদ্বিত্ব  
+   explanation: 'বড়' থেকে 'বড্ড' হওয়ার সময় ড ধ্বনিটি দ্বিত্ব হয়েছে, একেই ব্যঞ্জনদ্বিত্ব বলে।
+
+2. **নিচের কোনটি বাগযন্ত্রের সাহায্যে উচ্চারিত হয়?** *[Combined Bank Officer (IT) 04.10.2024 compact it 9 (ET: BIBM)]*  
+   (a) শব্দ  
+   (b) বর্ণ  
+   (c) ধ্বনি  
+   (d) ভাষা
+
+   answer: c — ধ্বনি  
+   explanation: বাগযন্ত্রের সাহায্যে উচ্চারিত ক্ষুদ্রতম একককে ধ্বনি বলে; বর্ণ হলো তার লিখিত রূপ।
+
+3. **হ্ম কোন কোন বর্ণের সমন্বয়ে তৈরি?** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 31 (ET: BUET)]*  
+   **Ans:** হ্ + ম
+
+   answer: হ্ + ম  
+   explanation: হ্ম যুক্তবর্ণটি হ্ ও ম বর্ণের সমন্বয়ে গঠিত।
+
+4. **কোন দুটি মূল স্বরধ্বনি নয়?** *[Petrobangla; Assistant Engineer 16/12/2022 compact it 73 (ET: N/A)]*  
+   (a) ঐ, ঔ  
+   (b) আ, ও  
+   (c) ই, ও  
+   (d) ঐ, ঔ  
+   **Ans: d**
+
+   answer: d — ঐ, ঔ  
+   explanation: ঐ ও ঔ যৌগিক স্বরধ্বনি (দুটি স্বরের মিলিত রূপ), মূল স্বরধ্বনি নয়।
+
+5. **ভাষার মূল উপাদান কী?** *[BPSC Instructor 31.10.2022 compact it 67 (ET: N/A)]*  
+   (ক) বর্ণ  
+   (খ) ধ্বনি  
+   (গ) শব্দ  
+   (ঘ) বাক্য  
+   **উত্তর: খ**
+
+   answer: খ — ধ্বনি  
+   explanation: ধ্বনি হলো ভাষার ক্ষুদ্রতম একক; ধ্বনি থেকে শব্দ, শব্দ থেকে বাক্য গঠিত হয়।
+
+6. **ভাষার মূল উপকরণ কী?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*  
+   (ক) বর্ণ  
+   (খ) শব্দ  
+   (গ) ধ্বনি  
+   (ঘ) বাক্য
+
+   answer: খ — শব্দ  
+   explanation: ভাষার মূল উপকরণ শব্দ; ধ্বনি হলো ক্ষুদ্রতম একক আর বাক্য হলো ভাষার প্রকাশরূপ।
+
+7. **বাংলা বর্ণমালায় কয়টি ফলা?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 57 (ET: N/A)]*  
+   (ক) সাতটি  
+   (খ) ছয়টি  
+   (গ) পাঁচটি  
+   (ঘ) নয়টি
+
+   answer: খ — ছয়টি  
+   explanation: বাংলায় ফলা ছয়টি — য-ফলা, র-ফলা, ল-ফলা, ব-ফলা, ম-ফলা ও ন-ফলা।
+
+8. **ভাষার ক্ষুদ্রতম একক কোনটি?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 50 (ET: N/A)]*  
+   (ক) ধ্বনি  
+   (খ) শব্দ  
+   (গ) বর্ণ  
+   (ঘ) অক্ষর
+
+   answer: ক — ধ্বনি  
+   explanation: ধ্বনিই ভাষার ক্ষুদ্রতম একক, আর তার লিখিত রূপ বর্ণ।
+
+9. **কোন দুটি মূল স্বরধ্বনি নয়?** *[BCIC Assistant Programmer 2022 compact it 61 (ET: BUET)]*  
+   (ক) ঐ, অ  
+   (খ) আ, ঔ  
+   (গ) ই, ও  
+   (ঘ) ঐ, ঔ
+
+   answer: ঘ — ঐ, ঔ  
+   explanation: ঐ ও ঔ দুটি স্বরের মিলিত রূপ, তাই যৌগিক স্বরধ্বনি — মূল স্বরধ্বনি নয়।
+
+10. **'বন্ধন' শব্দের সঠিক অক্ষর বিন্যাস কোনটি?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 109 (ET: N/A)]*  
+   (a) ব+নদ্ধ+ন্  
+   (b) বন্+ধন্  
+   (c) ব+দ্ধ+ন্  
+   (d) বান্+ধন্
+
+   answer: b — বন্ + ধন্  
+   explanation: 'বন্ধন' শব্দটি বন্ ও ধন্ — এই দুই অক্ষরে ভাগ হয়।
+
+11. **প্রত্যেক ভাষারই তিনটি মৌলিক অংশ হলো?** *[Northern Electricity Supply Company Limited (NESCO) Assistant Engineer (ICT) 2021 compact it 137 (ET: BUET)]*  
+   ক) ধ্বনি, শব্দ, বাক্য  
+   খ) শব্দ, সন্ধি, সমাস  
+   গ) ধ্বনি, শব্দ, বর্ণ  
+   ঘ) অনুসর্গ, উপসর্গ, শব্দ
+
+   answer: ক — ধ্বনি, শব্দ, বাক্য  
+   explanation: ধ্বনি থেকে শব্দ, শব্দ থেকে বাক্য — এই তিনটিই ভাষার মৌলিক অংশ।
+
+12. **‘তীক্ষ্ণ’ শব্দের যুক্তব্যঞ্জনের সঠিক বিশ্লেষণ কোনটি?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 121 (ET: N/A)]*  
+   a. ক+ষঞ্চ  
+   b. ক্+ষ্ণ+ন  
+   c. ক্+ষ+ম  
+   d. ক্+হ+ণ
+
+   answer: b — ক্+ষ্ণ+ন  
+   explanation: 'তীক্ষ্ণ'-এর যুক্তবর্ণ ক্ষ্ণ ভাঙলে হয় ক্ + ষ্ + ণ; ছাপা বিকল্পগুলোর মধ্যে এটিই সেই গঠনের কাছাকাছি।
+
+13. **বাংলা স্বরধ্বনি কয়টি?** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*  
+   (ক) ৯টি  
+   (খ) ১১টি  
+   (গ) ৭টি  
+   (ঘ) ৫টি
+
+   answer: গ — ৭টি  
+   explanation: বাংলায় মৌলিক স্বরধ্বনি ৭টি — অ, আ, ই, উ, এ, ও, অ্যা; স্বরবর্ণ অবশ্য ১১টি। 
+
+14. **ভাষার ক্ষুদ্রতম একক হচ্ছে-** *[BPSC Senior Instructor (MEW) 2021 compact it 147 (ET: N/A)]*  
+   (ক) ধ্বনি  
+   (খ) বর্ণ  
+   (গ) শব্দ  
+   (ঘ) বাক্য
+
+   answer: ক — ধ্বনি  
+   explanation: ধ্বনি ভাষার ক্ষুদ্রতম একক, যার লিখিত রূপ বর্ণ।
+
+15. **দুটি ব্যঞ্জনবর্ণের পরস্পর পরিবর্তন কে বলে-** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 170 (ET: N/A)]*  
+   (a) স্বরসঙ্গতি  
+   (b) বিষমীভবন  
+   (c) ধ্বনি বিপর্যয়  
+   (d) ব্যঞ্জনবিকৃতি
+
+   answer: c — ধ্বনি বিপর্যয়  
+   explanation: শব্দের দুটি ব্যঞ্জনধ্বনি স্থান বদল করলে তাকে ধ্বনি বিপর্যয় বলে, যেমন রিকশা > রিসকা।
+
+16. **ব্রাহ্মণশব্দে ‘হ্ম’-এর বিশ্লেষিত রূপ-** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 170 (ET: N/A)]*  
+   (a) হ্+ম  
+   (b) ক্+ধ  
+   (c) ক্+ষ্+ম  
+   (d) ক্+ষ্+ণ
+
+   answer: a — হ্+ম  
+   explanation: 'ব্রাহ্মণ' শব্দের হ্ম যুক্তবর্ণ হ্ ও ম-এর মিলনে তৈরি।
+
+17. **নিচের কোনটি বাগযন্ত্রের সাহায্যে উচ্চারিত হয়?** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 492]]*  
+   (a) শব্দ  
+   (b) বর্ণ  
+   (c) ধ্বনি  
+   (d) ভাষা
+
+   answer: c — ধ্বনি  
+   explanation: বাগযন্ত্রের সাহায্যে উচ্চারিত ক্ষুদ্রতম একককে ধ্বনি বলে; বর্ণ তার লিখিত রূপ।
+
+18. **কোন বর্গীয় ধ্বনির আগে মূর্ধন্য ণ হয় না?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. ট-বর্গ  
+   খ. ত-বর্গ  
+   গ. প-বর্গ  
+   ঘ. ক-বর্গ
+
+   answer: খ — ত-বর্গ  
+   explanation: ণ-ত্ব বিধান অনুসারে ত-বর্গীয় বর্ণের (ত, থ, দ, ধ) সঙ্গে যুক্ত ব্যঞ্জনে কখনো মূর্ধন্য 'ণ' বসে না, সর্বদা দন্ত্য 'ন' হয় (যেমন: অন্ত, গ্রন্থ, বৃন্দ, পন্থ); বিপরীতে ট-বর্গীয় বর্ণের (ট, ঠ, ড, ঢ) পূর্বে সর্বদাই মূর্ধন্য 'ণ' যুক্ত হয় (যেমন: ঘণ্টা, কাণ্ড)।
+
 ### বাক্য ও বাক্যতত্ত্ব (Sentence Structure & Syntax) (17)
 
 1. **ইঙ্গিতময়, অর্থপূর্ণ, ভাবঘন বাক্যকে সম্প্রসারিত করার নাম কী?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
@@ -777,159 +958,156 @@
    answer: c — যোগ্যতা  
    explanation: প্রচলিত বাগ্‌ধারাটি 'আদা-জল খেয়ে লাগা'; 'কাঁচকলা' বসায় বাক্যের অর্থসংগতি বা যোগ্যতা নষ্ট হয়েছে।
 
-### ধ্বনিতত্ত্ব ও ভাষার মৌলিক উপাদান (Phonetics & Language Fundamentals) (17)
+### Off-topic / Misplaced (17)
 
-1. **বড় থেকে বড্ড কোন ধরনের পরিবর্তন?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 3 (ET: BUET)]*  
-   ক. বিষমীভবন  
-   খ. সমীভবন  
-   গ. ব্যঞ্জন বিকৃতি  
-   ঘ. ব্যঞ্জনদ্বিত্ব
+1. **'RAPIS' শব্দটি সাজালে হয়;** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
+   ক. মহাসাগর  
+   খ. শহর  
+   গ. দেশ  
+   ঘ. কোনটি নয়
 
-   answer: ঘ — ব্যঞ্জনদ্বিত্ব  
-   explanation: 'বড়' থেকে 'বড্ড' হওয়ার সময় ড ধ্বনিটি দ্বিত্ব হয়েছে, একেই ব্যঞ্জনদ্বিত্ব বলে।
+   answer: খ — শহর  
+   explanation: RAPIS অক্ষরগুলো সাজালে হয় PARIS, যা ফ্রান্সের রাজধানী শহর।
 
-2. **নিচের কোনটি বাগযন্ত্রের সাহায্যে উচ্চারিত হয়?** *[Combined Bank Officer (IT) 04.10.2024 compact it 9 (ET: BIBM)]*  
-   (a) শব্দ  
-   (b) বর্ণ  
-   (c) ধ্বনি  
-   (d) ভাষা
+2. **নিচের কোনটি সাধু রীতির বৈশিষ্ট্য নয়?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 170 (ET: N/A)]*  
+   (a) তৎসম শব্দবহুল  
+   (b) তদ্ভব শব্দবহুল  
+   (c) সংলাপের অনুপযোগী  
+   (d) শব্দবিন্যাস সুনির্দিষ্ট
 
-   answer: c — ধ্বনি  
-   explanation: বাগযন্ত্রের সাহায্যে উচ্চারিত ক্ষুদ্রতম একককে ধ্বনি বলে; বর্ণ হলো তার লিখিত রূপ।
+   answer: b — তদ্ভব শব্দবহুল  
+   explanation: সাধু রীতি তৎসম শব্দবহুল ও গুরুগম্ভীর; তদ্ভব ও চলিত শব্দের প্রাধান্য চলিত রীতির বৈশিষ্ট্য।
 
-3. **হ্ম কোন কোন বর্ণের সমন্বয়ে তৈরি?** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 31 (ET: BUET)]*  
-   **Ans:** হ্ + ম
+3. **কোনটি ফারসি শব্দ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
+   ক. মুসাফির
+   খ. তকদির
+   গ. পেরেশান
+   ঘ. মজলুম
 
-   answer: হ্ + ম  
-   explanation: হ্ম যুক্তবর্ণটি হ্ ও ম বর্ণের সমন্বয়ে গঠিত।
+   answer: গ — পেরেশান
+   explanation: 'পেরেশান' শব্দটি ফারসি। মুসাফির, তকদির ও মজলুম আরবি শব্দ।
 
-4. **কোন দুটি মূল স্বরধ্বনি নয়?** *[Petrobangla; Assistant Engineer 16/12/2022 compact it 73 (ET: N/A)]*  
-   (a) ঐ, ঔ  
-   (b) আ, ও  
-   (c) ই, ও  
-   (d) ঐ, ঔ  
-   **Ans: d**
+4. **নিচের কোন শব্দটি অন্যদের সঙ্গে সঙ্গতিপূর্ণ নয়?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. ত্রিভুজ
+   খ. বৃত্ত
+   গ. ডিম্বাকার
+   ঘ. গোলক
 
-   answer: d — ঐ, ঔ  
-   explanation: ঐ ও ঔ যৌগিক স্বরধ্বনি (দুটি স্বরের মিলিত রূপ), মূল স্বরধ্বনি নয়।
+   answer: ঘ — গোলক
+   explanation: ত্রিভুজ, বৃত্ত ও ডিম্বাকার হলো দ্বিমাত্রিক (2D) আকৃতি, কিন্তু গোলক ত্রিমাত্রিক (3D) বস্তু।
 
-5. **ভাষার মূল উপাদান কী?** *[BPSC Instructor 31.10.2022 compact it 67 (ET: N/A)]*  
-   (ক) বর্ণ  
-   (খ) ধ্বনি  
-   (গ) শব্দ  
-   (ঘ) বাক্য  
-   **উত্তর: খ**
+5. **সঙ্গতিপূর্ণ শব্দ দিয়ে শূন্যস্থান পূরণ করুন- কাপ : ঠোঁট :: পাখি : ...?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. ঘাস
+   খ. বন
+   গ. ঠোঁট
+   ঘ. ঝোপঝাড়
 
-   answer: খ — ধ্বনি  
-   explanation: ধ্বনি হলো ভাষার ক্ষুদ্রতম একক; ধ্বনি থেকে শব্দ, শব্দ থেকে বাক্য গঠিত হয়।
+   answer: গ — ঠোঁট
+   explanation: মানুষ কাপ থেকে ঠোঁট দিয়ে পান করে, তেমনি পাখির ঠোঁট (beak) হলো তার গ্রহণ করার অঙ্গ।
 
-6. **ভাষার মূল উপকরণ কী?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*  
-   (ক) বর্ণ  
-   (খ) শব্দ  
-   (গ) ধ্বনি  
-   (ঘ) বাক্য
+6. **সঙ্গতিপূর্ণ শব্দ দিয়ে শূন্যস্থান পূরণ কর- দ্বিপদ : চতুষ্পদ :: উটপাখি : ........?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. বিড়াল
+   খ. ক্যাঙ্গারু
+   গ. পেঙ্গুইন
+   ঘ. হাঁস
 
-   answer: খ — শব্দ  
-   explanation: ভাষার মূল উপকরণ শব্দ; ধ্বনি হলো ক্ষুদ্রতম একক আর বাক্য হলো ভাষার প্রকাশরূপ।
+   answer: ক — বিড়াল
+   explanation: উটপাখি হলো দ্বিপদ প্রাণীর উদাহরণ, তাই শূন্যস্থানে একটি চতুষ্পদ প্রাণীর উদাহরণ হিসেবে 'বিড়াল' বসবে।
 
-7. **বাংলা বর্ণমালায় কয়টি ফলা?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 57 (ET: N/A)]*  
-   (ক) সাতটি  
-   (খ) ছয়টি  
-   (গ) পাঁচটি  
-   (ঘ) নয়টি
+7. **নিচের বিকল্পগুলোর মধ্যে থেকে প্রদত্ত শব্দটির সমার্থক শব্দ বেছে নিন। 'Autopsy'** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. Diagnosis
+   খ. Rebuild
+   গ. Manufacture
+   ঘ. Postmortem
 
-   answer: খ — ছয়টি  
-   explanation: বাংলায় ফলা ছয়টি — য-ফলা, র-ফলা, ল-ফলা, ব-ফলা, ম-ফলা ও ন-ফলা।
+   answer: ঘ — Postmortem
+   explanation: Autopsy মানে ময়নাতদন্ত, যা Postmortem-এর সমার্থক।
 
-8. **ভাষার ক্ষুদ্রতম একক কোনটি?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 50 (ET: N/A)]*  
-   (ক) ধ্বনি  
-   (খ) শব্দ  
-   (গ) বর্ণ  
-   (ঘ) অক্ষর
+8. **নিচে প্রদত্ত শব্দটির সম্পূর্ণ বিপরীত অর্থ প্রকাশ করে এমন শব্দটি নির্বাচন করুন। 'FRAUDULENT'** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. Candid
+   খ. Direct
+   গ. Forthright
+   ঘ. Genuine
 
-   answer: ক — ধ্বনি  
-   explanation: ধ্বনিই ভাষার ক্ষুদ্রতম একক, আর তার লিখিত রূপ বর্ণ।
+   answer: ঘ — Genuine
+   explanation: Fraudulent মানে প্রতারণাপূর্ণ বা জাল, এর বিপরীত হলো Genuine বা খাঁটি।
 
-9. **কোন দুটি মূল স্বরধ্বনি নয়?** *[BCIC Assistant Programmer 2022 compact it 61 (ET: BUET)]*  
-   (ক) ঐ, অ  
-   (খ) আ, ঔ  
-   (গ) ই, ও  
-   (ঘ) ঐ, ঔ
+9. **নিচের শব্দজোড়াগুলোর মধ্যে কোনটি ভিন্ন ধরনের সম্পর্কযুক্ত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. Kind : Cruel
+   খ. Slow : Sluggish
+   গ. Stale : Fresh
+   ঘ. Truth : Lie
 
-   answer: ঘ — ঐ, ঔ  
-   explanation: ঐ ও ঔ দুটি স্বরের মিলিত রূপ, তাই যৌগিক স্বরধ্বনি — মূল স্বরধ্বনি নয়।
+   answer: খ — Slow : Sluggish
+   explanation: Kind:Cruel, Stale:Fresh, Truth:Lie বিপরীতার্থক জোড়া, কিন্তু Slow ও Sluggish সমার্থক।
 
-10. **'বন্ধন' শব্দের সঠিক অক্ষর বিন্যাস কোনটি?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 109 (ET: N/A)]*  
-   (a) ব+নদ্ধ+ন্  
-   (b) বন্+ধন্  
-   (c) ব+দ্ধ+ন্  
-   (d) বান্+ধন্
+3. **The poem 'Shadhinota Tumi' is written by— [ ‘স্বাধীনতা তুমি’ কবিতাটি কার লেখা? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 343]]*  
+   (a) Kazi Nazrul Islam  
+   (b) Ahmed Sofa  
+   (c) Shamsur Rahman  
+   (d) Rabindranath Tagore
 
-   answer: b — বন্ + ধন্  
-   explanation: 'বন্ধন' শব্দটি বন্ ও ধন্ — এই দুই অক্ষরে ভাগ হয়।
+   answer: c — Shamsur Rahman  
+   explanation: 'স্বাধীনতা তুমি' কবিতাটি শামসুর রাহমানের লেখা, তাঁর 'বন্দী শিবির থেকে' কাব্যগ্রন্থে সংকলিত।
 
-11. **প্রত্যেক ভাষারই তিনটি মৌলিক অংশ হলো?** *[Northern Electricity Supply Company Limited (NESCO) Assistant Engineer (ICT) 2021 compact it 137 (ET: BUET)]*  
-   ক) ধ্বনি, শব্দ, বাক্য  
-   খ) শব্দ, সন্ধি, সমাস  
-   গ) ধ্বনি, শব্দ, বর্ণ  
-   ঘ) অনুসর্গ, উপসর্গ, শব্দ
+4. **'কাঁদতে আসিনি ফাঁসির দাবি নিয়ে এসেছি' এই কবিতাটির রচয়িতা কে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 406]]*  
+   ক. জহির রায়হান  
+   খ. শামসুর রাহমান  
+   গ. মাহবুব-উল-আলম  
+   ঘ. সৈয়দ শামসুল হক
 
-   answer: ক — ধ্বনি, শব্দ, বাক্য  
-   explanation: ধ্বনি থেকে শব্দ, শব্দ থেকে বাক্য — এই তিনটিই ভাষার মৌলিক অংশ।
+   answer: গ — মাহবুব-উল-আলম  
+   explanation: ভাষা আন্দোলনের প্রথম কবিতা 'কাঁদতে আসিনি, ফাঁসির দাবি নিয়ে এসেছি' লিখেছেন মাহবুব উল আলম চৌধুরী।
 
-12. **‘তীক্ষ্ণ’ শব্দের যুক্তব্যঞ্জনের সঠিক বিশ্লেষণ কোনটি?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 121 (ET: N/A)]*  
-   a. ক+ষঞ্চ  
-   b. ক্+ষ্ণ+ন  
-   c. ক্+ষ+ম  
-   d. ক্+হ+ণ
+5. **ভাষাভাষী জনসংখ্যার দিক থেকে বাংলা পৃথিবীর কোন স্থানে অবস্থান করছে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 406]]*  
+   ক. সপ্তম  
+   খ. ষষ্ঠ  
+   গ. চতুর্থ  
+   ঘ. পঞ্চম
 
-   answer: b — ক্+ষ্ণ+ন  
-   explanation: 'তীক্ষ্ণ'-এর যুক্তবর্ণ ক্ষ্ণ ভাঙলে হয় ক্ + ষ্ + ণ; ছাপা বিকল্পগুলোর মধ্যে এটিই সেই গঠনের কাছাকাছি।
+   answer: ঘ — পঞ্চম  
+   explanation: মাতৃভাষীর সংখ্যার বিচারে বাংলা পৃথিবীতে পঞ্চম; মোট ভাষাভাষী ধরলে সাম্প্রতিক তালিকায় অবস্থান সপ্তম। 
 
-13. **বাংলা স্বরধ্বনি কয়টি?** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*  
-   (ক) ৯টি  
-   (খ) ১১টি  
-   (গ) ৭টি  
-   (ঘ) ৫টি
+6. **c) একটি Array তে সংখ্যক n পুর্নসংখ্যা রয়েছে, সেখান থেকে সর্বোচ্চবার রয়েছে এমন সংখ্যা বের করার জন্য পছন্দমত ভাষায় কোড লিখুন।** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 450-451]]*
 
-   answer: গ — ৭টি  
-   explanation: বাংলায় মৌলিক স্বরধ্বনি ৭টি — অ, আ, ই, উ, এ, ও, অ্যা; স্বরবর্ণ অবশ্য ১১টি। 
+   answer: হ্যাশম্যাপে গণনা রেখে সর্বোচ্চ গণনার সংখ্যাটি বের করা  
+   explanation: unordered_map<int,int> cnt; for(int x : a) cnt[x]++; তারপর cnt-এর উপর লুপ চালিয়ে সবচেয়ে বড় value-র key নিলেই উত্তর — সময় জটিলতা O(n)।
 
-14. **ভাষার ক্ষুদ্রতম একক হচ্ছে-** *[BPSC Senior Instructor (MEW) 2021 compact it 147 (ET: N/A)]*  
-   (ক) ধ্বনি  
-   (খ) বর্ণ  
-   (গ) শব্দ  
-   (ঘ) বাক্য
+7. **Which of the following is the opposite of the word INGENIOUS? [ INGENIOUS শব্দটির বিপরীত অর্থ কোনটি? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 493]]*  
+   (a) Crafty  
+   (b) Inane  
+   (c) Incompetent  
+   (d) Skillful
 
-   answer: ক — ধ্বনি  
-   explanation: ধ্বনি ভাষার ক্ষুদ্রতম একক, যার লিখিত রূপ বর্ণ।
+   answer: c — Incompetent  
+   explanation: Ingenious মানে উদ্ভাবনী ক্ষমতাসম্পন্ন ও দক্ষ, তাই তার বিপরীত অযোগ্য বা incompetent.
 
-15. **দুটি ব্যঞ্জনবর্ণের পরস্পর পরিবর্তন কে বলে-** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 170 (ET: N/A)]*  
-   (a) স্বরসঙ্গতি  
-   (b) বিষমীভবন  
-   (c) ধ্বনি বিপর্যয়  
-   (d) ব্যঞ্জনবিকৃতি
+8. **The synonym of ENIGMA is— [ ENIGMA শব্দটির সমার্থক শব্দ কোনটি? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 493]]*  
+   (a) Obstruction  
+   (b) Nonsense  
+   (c) Flaw  
+   (d) Puzzle
 
-   answer: c — ধ্বনি বিপর্যয়  
-   explanation: শব্দের দুটি ব্যঞ্জনধ্বনি স্থান বদল করলে তাকে ধ্বনি বিপর্যয় বলে, যেমন রিকশা > রিসকা।
+   answer: d — Puzzle  
+   explanation: Enigma মানে দুর্বোধ্য রহস্য বা ধাঁধা, যা puzzle-এর সমার্থক।
 
-16. **ব্রাহ্মণশব্দে ‘হ্ম’-এর বিশ্লেষিত রূপ-** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 170 (ET: N/A)]*  
-   (a) হ্+ম  
-   (b) ক্+ধ  
-   (c) ক্+ষ্+ম  
-   (d) ক্+ষ্+ণ
+9. **Pick appropriate word and complete the sentence: [ উপযুক্ত শব্দ বেছে নিয়ে বাক্যটি সম্পূর্ণ করো— ] ‘We asked him why he telephoned earlier.’** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 494]]*  
+   (a) did not  
+   (b) has not  
+   (c) had not  
+   (d) would not
 
-   answer: a — হ্+ম  
-   explanation: 'ব্রাহ্মণ' শব্দের হ্ম যুক্তবর্ণ হ্ ও ম-এর মিলনে তৈরি।
+   answer: c — had not  
+   explanation: মূল ক্রিয়া past tense-এ (asked) থাকায় তার আগের ঘটনা বোঝাতে past perfect 'had not telephoned' বসে।
 
-17. **নিচের কোনটি বাগযন্ত্রের সাহায্যে উচ্চারিত হয়?** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 492]]*  
-   (a) শব্দ  
-   (b) বর্ণ  
-   (c) ধ্বনি  
-   (d) ভাষা
+10. **Fill in the blank with right option: [ শূন্যস্থানে সঠিক শব্দ বসাও— ] ‘I am looking forward ___ you.’** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 494]]*  
+   (a) to seeing  
+   (b) seeing  
+   (c) to see  
+   (d) to have seen
 
-   answer: c — ধ্বনি  
-   explanation: বাগযন্ত্রের সাহায্যে উচ্চারিত ক্ষুদ্রতম একককে ধ্বনি বলে; বর্ণ তার লিখিত রূপ।
+   answer: a — to seeing  
+   explanation: 'look forward to'-এর to এখানে preposition, তাই তার পরে ক্রিয়ার -ing রূপ বসে।
 
 ### বানান ও শুদ্ধিকরণ (16)
 
@@ -1412,158 +1590,7 @@
    answer: b — অপাদানে সপ্তমী  
    explanation: যাকে ভয় করা হয় বা যা থেকে ভীত হওয়া বোঝায়, তা অপাদান কারক হয়। এখানে 'রাঘবে' (রাঘবকে) দেখে ভয়ের কথা বলা হয়েছে, আর 'এ' সপ্তমী বিভক্তি।
 
-### Off-topic / Misplaced (10)
-
-1. **'RAPIS' শব্দটি সাজালে হয়;** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
-   ক. মহাসাগর  
-   খ. শহর  
-   গ. দেশ  
-   ঘ. কোনটি নয়
-
-   answer: খ — শহর  
-   explanation: RAPIS অক্ষরগুলো সাজালে হয় PARIS, যা ফ্রান্সের রাজধানী শহর।
-
-2. **নিচের কোনটি সাধু রীতির বৈশিষ্ট্য নয়?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 170 (ET: N/A)]*  
-   (a) তৎসম শব্দবহুল  
-   (b) তদ্ভব শব্দবহুল  
-   (c) সংলাপের অনুপযোগী  
-   (d) শব্দবিন্যাস সুনির্দিষ্ট
-
-   answer: b — তদ্ভব শব্দবহুল  
-   explanation: সাধু রীতি তৎসম শব্দবহুল ও গুরুগম্ভীর; তদ্ভব ও চলিত শব্দের প্রাধান্য চলিত রীতির বৈশিষ্ট্য।
-
-3. **কোনটি ফারসি শব্দ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
-   ক. মুসাফির
-   খ. তকদির
-   গ. পেরেশান
-   ঘ. মজলুম
-
-   answer: গ — পেরেশান
-   explanation: 'পেরেশান' শব্দটি ফারসি। মুসাফির, তকদির ও মজলুম আরবি শব্দ।
-
-4. **নিচের কোন শব্দটি অন্যদের সঙ্গে সঙ্গতিপূর্ণ নয়?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. ত্রিভুজ
-   খ. বৃত্ত
-   গ. ডিম্বাকার
-   ঘ. গোলক
-
-   answer: ঘ — গোলক
-   explanation: ত্রিভুজ, বৃত্ত ও ডিম্বাকার হলো দ্বিমাত্রিক (2D) আকৃতি, কিন্তু গোলক ত্রিমাত্রিক (3D) বস্তু।
-
-5. **সঙ্গতিপূর্ণ শব্দ দিয়ে শূন্যস্থান পূরণ করুন- কাপ : ঠোঁট :: পাখি : ...?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. ঘাস
-   খ. বন
-   গ. ঠোঁট
-   ঘ. ঝোপঝাড়
-
-   answer: গ — ঠোঁট
-   explanation: মানুষ কাপ থেকে ঠোঁট দিয়ে পান করে, তেমনি পাখির ঠোঁট (beak) হলো তার গ্রহণ করার অঙ্গ।
-
-6. **সঙ্গতিপূর্ণ শব্দ দিয়ে শূন্যস্থান পূরণ কর- দ্বিপদ : চতুষ্পদ :: উটপাখি : ........?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. বিড়াল
-   খ. ক্যাঙ্গারু
-   গ. পেঙ্গুইন
-   ঘ. হাঁস
-
-   answer: ক — বিড়াল
-   explanation: উটপাখি হলো দ্বিপদ প্রাণীর উদাহরণ, তাই শূন্যস্থানে একটি চতুষ্পদ প্রাণীর উদাহরণ হিসেবে 'বিড়াল' বসবে।
-
-7. **নিচের বিকল্পগুলোর মধ্যে থেকে প্রদত্ত শব্দটির সমার্থক শব্দ বেছে নিন। 'Autopsy'** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. Diagnosis
-   খ. Rebuild
-   গ. Manufacture
-   ঘ. Postmortem
-
-   answer: ঘ — Postmortem
-   explanation: Autopsy মানে ময়নাতদন্ত, যা Postmortem-এর সমার্থক।
-
-8. **নিচে প্রদত্ত শব্দটির সম্পূর্ণ বিপরীত অর্থ প্রকাশ করে এমন শব্দটি নির্বাচন করুন। 'FRAUDULENT'** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. Candid
-   খ. Direct
-   গ. Forthright
-   ঘ. Genuine
-
-   answer: ঘ — Genuine
-   explanation: Fraudulent মানে প্রতারণাপূর্ণ বা জাল, এর বিপরীত হলো Genuine বা খাঁটি।
-
-9. **নিচের শব্দজোড়াগুলোর মধ্যে কোনটি ভিন্ন ধরনের সম্পর্কযুক্ত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. Kind : Cruel
-   খ. Slow : Sluggish
-   গ. Stale : Fresh
-   ঘ. Truth : Lie
-
-   answer: খ — Slow : Sluggish
-   explanation: Kind:Cruel, Stale:Fresh, Truth:Lie বিপরীতার্থক জোড়া, কিন্তু Slow ও Sluggish সমার্থক।
-
-3. **The poem 'Shadhinota Tumi' is written by— [ ‘স্বাধীনতা তুমি’ কবিতাটি কার লেখা? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 343]]*  
-   (a) Kazi Nazrul Islam  
-   (b) Ahmed Sofa  
-   (c) Shamsur Rahman  
-   (d) Rabindranath Tagore
-
-   answer: c — Shamsur Rahman  
-   explanation: 'স্বাধীনতা তুমি' কবিতাটি শামসুর রাহমানের লেখা, তাঁর 'বন্দী শিবির থেকে' কাব্যগ্রন্থে সংকলিত।
-
-4. **'কাঁদতে আসিনি ফাঁসির দাবি নিয়ে এসেছি' এই কবিতাটির রচয়িতা কে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 406]]*  
-   ক. জহির রায়হান  
-   খ. শামসুর রাহমান  
-   গ. মাহবুব-উল-আলম  
-   ঘ. সৈয়দ শামসুল হক
-
-   answer: গ — মাহবুব-উল-আলম  
-   explanation: ভাষা আন্দোলনের প্রথম কবিতা 'কাঁদতে আসিনি, ফাঁসির দাবি নিয়ে এসেছি' লিখেছেন মাহবুব উল আলম চৌধুরী।
-
-5. **ভাষাভাষী জনসংখ্যার দিক থেকে বাংলা পৃথিবীর কোন স্থানে অবস্থান করছে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 406]]*  
-   ক. সপ্তম  
-   খ. ষষ্ঠ  
-   গ. চতুর্থ  
-   ঘ. পঞ্চম
-
-   answer: ঘ — পঞ্চম  
-   explanation: মাতৃভাষীর সংখ্যার বিচারে বাংলা পৃথিবীতে পঞ্চম; মোট ভাষাভাষী ধরলে সাম্প্রতিক তালিকায় অবস্থান সপ্তম। 
-
-6. **c) একটি Array তে সংখ্যক n পুর্নসংখ্যা রয়েছে, সেখান থেকে সর্বোচ্চবার রয়েছে এমন সংখ্যা বের করার জন্য পছন্দমত ভাষায় কোড লিখুন।** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 450-451]]*
-
-   answer: হ্যাশম্যাপে গণনা রেখে সর্বোচ্চ গণনার সংখ্যাটি বের করা  
-   explanation: unordered_map<int,int> cnt; for(int x : a) cnt[x]++; তারপর cnt-এর উপর লুপ চালিয়ে সবচেয়ে বড় value-র key নিলেই উত্তর — সময় জটিলতা O(n)।
-
-7. **Which of the following is the opposite of the word INGENIOUS? [ INGENIOUS শব্দটির বিপরীত অর্থ কোনটি? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 493]]*  
-   (a) Crafty  
-   (b) Inane  
-   (c) Incompetent  
-   (d) Skillful
-
-   answer: c — Incompetent  
-   explanation: Ingenious মানে উদ্ভাবনী ক্ষমতাসম্পন্ন ও দক্ষ, তাই তার বিপরীত অযোগ্য বা incompetent.
-
-8. **The synonym of ENIGMA is— [ ENIGMA শব্দটির সমার্থক শব্দ কোনটি? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 493]]*  
-   (a) Obstruction  
-   (b) Nonsense  
-   (c) Flaw  
-   (d) Puzzle
-
-   answer: d — Puzzle  
-   explanation: Enigma মানে দুর্বোধ্য রহস্য বা ধাঁধা, যা puzzle-এর সমার্থক।
-
-9. **Pick appropriate word and complete the sentence: [ উপযুক্ত শব্দ বেছে নিয়ে বাক্যটি সম্পূর্ণ করো— ] ‘We asked him why he telephoned earlier.’** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 494]]*  
-   (a) did not  
-   (b) has not  
-   (c) had not  
-   (d) would not
-
-   answer: c — had not  
-   explanation: মূল ক্রিয়া past tense-এ (asked) থাকায় তার আগের ঘটনা বোঝাতে past perfect 'had not telephoned' বসে।
-
-10. **Fill in the blank with right option: [ শূন্যস্থানে সঠিক শব্দ বসাও— ] ‘I am looking forward ___ you.’** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 494]]*  
-   (a) to seeing  
-   (b) seeing  
-   (c) to see  
-   (d) to have seen
-
-   answer: a — to seeing  
-   explanation: 'look forward to'-এর to এখানে preposition, তাই তার পরে ক্রিয়ার -ing রূপ বসে।
-
-## বাংলা সাহিত্য (113)
+## বাংলা সাহিত্য (115)
 
 1. **মীর মশাররফ হোসেনের “বিষাদ সিন্ধু” একটি-** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 3 (ET: BUET)]*  
    ক. কাব্যগ্রন্থ  
@@ -2570,7 +2597,16 @@
    answer: ঘ — বিহারীলাল চক্রবর্তী  
    explanation: রবীন্দ্রনাথ বাংলা গীতিকবিতার প্রথম সার্থক কবি বিহারীলাল চক্রবর্তীকে 'ভোরের পাখি' বলেছেন।
 
-## বাগধারা ও প্রবাদ (13)
+114. **পালাগান কোথাকার সংস্কৃতি?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. সিলেট  
+   খ. ময়মনসিংহ  
+   গ. চট্টগ্রাম  
+   ঘ. রাজশাহী
+
+   answer: খ — ময়মনসিংহ  
+   explanation: পালাগান বৃহত্তর ময়মনসিংহ অঞ্চলের লোকসংস্কৃতির এক সমৃদ্ধ ধারা; ড. দীনেশচন্দ্র সেন কর্তৃক সংগৃহীত ও কলকাতা বিশ্ববিদ্যালয় থেকে প্রকাশিত কালজয়ী 'মৈমনসিংহ গীতিকা'র মহুয়া, মলুয়া ও চন্দ্রাবতী পালা এর উজ্জ্বলতম নিদর্শন।
+
+## বাগধারা ও প্রবাদ (15)
 
 1. **‘ইতর-বিশেষ’ বলতে বুঝায়-** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 3 (ET: BUET)]*  
    ক. দুর্বৃত্ত  
@@ -2683,6 +2719,24 @@
 
    answer: i. অর্থের কুপ্রভাব ii. সুসময়ের বন্ধু iii. অসম্ভব ঘটনা  
    explanation: টাকা মানুষকে বিপথে নেয় বলে 'তামার বিষ'; মাছি কেবল দুধ থাকলেই আসে; আর ব্যাঙের সর্দি হওয়া অসম্ভব বলে তা অলীক ব্যাপার বোঝায়।
+
+14. **'ভাড়েও ভবানী' বলতে কী বোঝায়?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. অত্যন্ত আনন্দিত  
+   খ. বিপদে পড়া  
+   গ. অলস ব্যক্তি  
+   ঘ. খুব সাহসী
+
+   answer: খ — বিপদে পড়া  
+   explanation: 'ভাঁড়ে ভবানী' বা 'ভাড়েও ভবানী' বাগধারাটির প্রচলিত অর্থ হলো নিঃস্ব অবস্থা, শূন্য ভাঁড়, সর্বস্বান্ত হওয়া বা কপর্দকহীন হয়ে চরম অর্থকষ্ট ও বিপদে পড়া।
+
+15. **'ডালভাত' কথাটি কোন অর্থে ব্যবহৃত হয়েছে?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. দুর্লভ বস্তু  
+   খ. সাধারণ ও সহজলভ্য বিষয়  
+   গ. বিলাসবহুল খাবার  
+   ঘ. বিশেষ উৎসবের খাবার
+
+   answer: খ — সাধারণ ও সহজলভ্য বিষয়  
+   explanation: বাংলা ভাষা ও প্রয়োগরীতিতে 'ডালভাত' কথাটি অতি সহজসাধ্য, সুলভ ও সাধারণ বিষয় অর্থে রূপকভাবে ব্যবহৃত হয় (যেমন: জটিল সমস্যার সমাধান কারো নিকট 'ডালভাত' মনে হওয়া)।
 
 ## এক কথায় প্রকাশ (5)
 

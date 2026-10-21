@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 555 questions
+**Table of Contents** — 6 subtopics · 559 questions
 
 - [Everyday Science (194)](#everyday-science-194)
   - [Everyday Science (Physics, Chemistry, Biology & Astronomy) (81)](#everyday-science-physics-chemistry-biology--astronomy-81)
@@ -8,13 +8,13 @@
   - [Off-topic / Misplaced — General Knowledge & Current Affairs (12)](#off-topic--misplaced--general-knowledge--current-affairs-12)
   - [Off-topic / Misplaced — Mathematics & Aptitude (10)](#off-topic--misplaced--mathematics--aptitude-10)
   - [Off-topic / Misplaced — English Language & Grammar (7)](#off-topic--misplaced--english-language--grammar-7)
-- [Bangladesh Affairs (171)](#bangladesh-affairs-171)
-  - [Bangladesh Affairs (169)](#bangladesh-affairs-169)
+- [Bangladesh Affairs (172)](#bangladesh-affairs-172)
+  - [Bangladesh Affairs (170)](#bangladesh-affairs-170)
   - [Off-topic / Misplaced (2)](#off-topic--misplaced-2)
-- [International Affairs (119)](#international-affairs-119)
-  - [International Affairs (112)](#international-affairs-112)
+- [International Affairs (121)](#international-affairs-121)
+  - [International Affairs (114)](#international-affairs-114)
   - [Off-topic / Misplaced (7)](#off-topic--misplaced-7)
-- [Geography & Environment (26)](#geography--environment-26)
+- [Geography & Environment (27)](#geography--environment-27)
 - [Power Sector & Energy (Bangladesh) (25)](#power-sector--energy-bangladesh-25)
 - [Sports (20)](#sports-20)
 
@@ -1366,9 +1366,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (c) remember  
    (d) standing
 
-## Bangladesh Affairs (171)
+## Bangladesh Affairs (172)
 
-### Bangladesh Affairs (169)
+### Bangladesh Affairs (170)
 
 1. **বাংলাদেশের মোট উপজেলা কতটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) 492  
@@ -2329,6 +2329,12 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    C. 1981  
    D. 1983
 
+170. **ইরিটম কী?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. একটি বাদ্যযন্ত্র  
+   খ. একটি প্রাচীন মুদ্রা  
+   গ. একটি নৃত্যশৈলী  
+   ঘ. একটি লোকজ উৎসব
+
 ### Off-topic / Misplaced (2)
 
 1. **Which one is not correct?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
@@ -2343,9 +2349,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    C. রোবটি  
    D. জেনেটিক্স
 
-## International Affairs (119)
+## International Affairs (121)
 
-### International Affairs (112)
+### International Affairs (114)
 
 1. **Who won Nobel Peace prize in 2024?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) David Baker  
@@ -3056,6 +3062,18 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (c) United Kingdom  
    (d) United States
 
+113. **The Republic গ্রন্থটি কার লেখা?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. Aristotle  
+   খ. Plato  
+   গ. Socrates  
+   ঘ. Homer
+
+114. **The Last Supper চিত্রকর্মটির শিল্পী কে?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. Pablo Picasso  
+   খ. Michelangelo  
+   গ. Leonardo da Vinci  
+   ঘ. Vincent van Gogh
+
 ### Off-topic / Misplaced (7)
 
 1. **গ) কোনো বিক্রেতাকে ৩.২৫ টাকা, ৪.৭৫ টাকা এবং ১১.৫০ টাকা একই ধরনের মুদ্রা দ্বারা পরিশোধ করতে গেলে সবচেয়ে বড় কত পয়সার মুদ্রার প্রয়োজন?** *[BARC Post: Programmer Exam Taker: BARC Time: 1 Hour; Date: 4 Oct, 2025 Full Marks: 40 [bitbox it book 162]]*  
@@ -3142,7 +3160,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (c) interface error  
    (d) coding error
 
-## Geography & Environment (26)
+## Geography & Environment (27)
 
 1. **Which connect the two Sea in Suez Canal?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) Arabian Sea and Mediterranean Sea  
@@ -3300,6 +3318,12 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (b) Black Sea  
    (c) Aral Sea  
    (d) Dead Sea
+
+27. **Which strait separates the continents of Africa and Europe?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. Strait of Malacca  
+   খ. Strait of Gibraltar  
+   গ. Bering Strait  
+   ঘ. Strait of Hormuz
 
 ## Power Sector & Energy (Bangladesh) (25)
 
