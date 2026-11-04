@@ -44,6 +44,37 @@ Every topic file (`written/*.md`, `mcq/*.md`) has the same shape:
 
 ---
 
+# RULE 0 — Writing answers in `all-previous-year-answer/written-answers/`
+
+**Before writing or editing ANY answer in `all-previous-year-answer/written-answers/`,
+read `prompts/written-answer-prompt.md` first.** That file is the full
+specification and it is not optional.
+
+Its master rule, in short — for **every single question**:
+
+1. **Search** the question on the internet and read **all** the GeeksforGeeks docs covering it.
+2. **Learn** the material before writing anything.
+3. **Write** in **very easy English**, in your own words, so a **first-year university
+   student understands it on one read**.
+
+- Never write from memory, even when the topic is familiar. Never copy GfG text.
+- Using a GfG image, or writing in a GfG-like tone, is **not** the same as reading GfG.
+- **Non-IT means exactly four files** — `gk.md`, `bangla.md`, `english.md`, `math.md` —
+  researched by web search. Every question in the other 20 files comes from GeeksforGeeks.
+- **If an IT question is not on GeeksforGeeks either, read the best article available
+  on the internet** and write from that. Search GfG first, always.
+- The answer must stay inside the question's boundary — more depth on the asked
+  thing, never more topics.
+- **No ```mermaid in these files.** Generic concept → a downloaded GfG image in
+  `written-answers/images/`; question-specific structure → a markdown table or an
+  ASCII figure.
+
+`prompts/written-answer-prompt.md` carries the rest: length targets, the answer
+format, the image rules, the hard invariants that protect RULE 1, and the
+verification checklist to run before committing.
+
+---
+
 # RULE 1 — Counts must always stay in sync
 
 **This is the rule that breaks most easily. Whenever a question is added, removed, or merged, four things must be updated together in the same commit.**
