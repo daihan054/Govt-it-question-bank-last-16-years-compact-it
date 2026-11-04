@@ -1,0 +1,133 @@
+# Elaborate written-answers — progress tracker
+
+Resume file for the looped task: elaborate every answer in
+`all-previous-year-answer/written-answers/` (24 files, 3,500 questions).
+
+**Plan:** `~/.claude/plans/write-in-detailed-plan-starry-stearns.md`
+**Baseline commit:** `238df65`
+
+## MASTER RULE — how every answer is written
+
+For **every single question**, in this order:
+
+1. **Search** the question on the internet and read **all** the GeeksforGeeks docs covering it.
+2. **Learn** the material before writing anything.
+3. **Write** in very easy English, in your own words, so a **first-year university
+   student understands it on one read**.
+
+- Never write from memory, even when the topic is familiar.
+- Never copy GfG text — read, understand, then write fresh.
+- Using a GfG image or a GfG-like tone is **not** the same as reading GfG.
+- **Non-IT = exactly four files** (`gk.md`, `bangla.md`, `english.md`, `math.md`) → web search.
+  Every question in the other 20 files → GeeksforGeeks.
+- **If an IT question is not on GfG either, read the best article on the internet**
+  and write from that. Search GfG first, always.
+
+## Status
+
+| | |
+|---|---|
+| Files done | **1 / 24** |
+| Questions elaborated | **69 / 3500** |
+| Mermaid blocks removed | **7 / 259** |
+| Images in `written-answers/images/` | **17** |
+
+## How to resume
+
+1. Find the first row below whose status is not `done`.
+2. If a row is `doing`, read its **Resume at** column — that is the `##` section
+   where work stopped. Everything above it in that file is already elaborated.
+3. Follow the MASTER RULE per question, then verify, then
+   `git commit -m "<chapter>.md" -m "Committed by Daihan"` and `git push`.
+4. Update this file in the same commit.
+
+## Invariants that must not break
+
+- Question lines stay **byte-identical** — only answer bodies change.
+- Never write a line matching `^\d+\.\s` at column 0 inside an answer.
+- **Close every code fence at the same indentation it was opened at.** An
+  indented fence closed at column 0 silently corrupts the question count
+  (this happened once in `ai-and-ml.md` and was caught by the verifier).
+- Headings, heading counts, section order and the TOC block are untouched.
+- Zero ```mermaid when a file is done. Generic concept → downloaded GfG image;
+  question-specific structure → markdown table or ASCII figure.
+- Images downloaded locally to `written-answers/images/`, referenced as
+  `images/<name>-gfg.webp`. No `https://` image sources.
+- Commit message: `<chapter>.md` + body `Committed by Daihan`. **No AI attribution.**
+
+## File queue
+
+| # | Wave | File | Q | Mermaid | Status | Resume at |
+|---|---|---|---:|---:|---|---|
+| 1 | 0 | ai-and-ml.md | 70 | 7 | **done** | — |
+| 2 | 1 | database.md | 312 | 30 | **next** | |
+| 3 | 1 | computer-fundamental.md | 208 | 10 | todo | |
+| 4 | 1 | operating-system.md | 217 | 14 | todo | |
+| 5 | 2 | c-programming.md | 303 | 18 | todo | |
+| 6 | 2 | computer-networks.md | 565 | 25 | todo | |
+| 7 | 3 | software-engineering.md | 158 | 71 | todo | |
+| 8 | 3 | computer-network-security.md | 205 | 38 | todo | |
+| 9 | 3 | algorithm.md | 146 | 4 | todo | |
+| 10 | 3 | cloud-computing.md | 39 | 8 | todo | |
+| 11 | 3 | compiler-and-toc.md | 26 | 6 | todo | |
+| 12 | 3 | programming-languages.md | 13 | 0 | todo | |
+| 13 | 4 | data-structure.md | 103 | 0 | todo | |
+| 14 | 4 | dld.md | 158 | 2 | todo | |
+| 15 | 4 | electrical-and-electronics.md | 41 | 3 | todo | |
+| 16 | 4 | image-processing.md | 7 | 2 | todo | |
+| 17 | 4 | microprocessor-and-computer-architecture.md | 141 | 6 | todo | |
+| 18 | 4 | oop.md | 131 | 2 | todo | |
+| 19 | 4 | web-technology.md | 79 | 13 | todo | |
+| 20 | 4 | ms-office.md | 1 | 0 | todo | |
+| 21 | 5 | gk.md | 221 | 0 | todo | |
+| 22 | 5 | math.md | 100 | 0 | todo | |
+| 23 | 5 | english.md | 116 | 0 | todo | |
+| 24 | 5 | bangla.md | 140 | 0 | todo | |
+
+## Per-file results
+
+| File | Q | median words | thin (<150w) | mermaid | images |
+|---|---:|---|---|---|---:|
+| ai-and-ml.md | 70 | 173 → **420** | 26 → **1** | 7 → **0** | 17 |
+
+Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
+GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
+Engineering · OWASP Top 10 · What is Information Security · Types of Machine
+Learning · Activation Functions · Supervised vs Unsupervised vs Reinforcement ·
+Graph Isomorphism · Partnership · Combinations · Probability Formulas · Test Case ·
+Flowcharts · Stock Buy Sell · External Sorting · SQL Trigger · What is AI · Agents
+in AI · PEAS · Knowledge Representation · Expert Systems · Turing Test · Evolution
+of AI · ANN and its Applications · Perceptron · LSTM · ML vs DL · Intro to Deep
+Learning · ANN vs BNN · Data Mining · Metrics for ML Model · Training vs Testing vs
+Validation · Decision Tree · Generative AI · Underfitting and Overfitting ·
+Informed vs Uninformed Search · K-Means · Alpha-Beta Pruning · Apriori · Ensemble Methods.
+
+Not on GfG, so read from the best source available (per the master rule):
+QPSK / BER-vs-Eb/N0 curves, federated learning, Wi-Fi WPA3 detail, and the
+non-IT strays (Deep Blue, Android, Vitamin D, Bangladesh screen-time and TVET data).
+
+The one remaining thin answer is question 4 of *Machine Learning Concepts* —
+`AI related Question [সম্পূর্ণ প্রশ্ন সংগ্রহ করা সম্ভব হয়নি]`. The question text itself
+was never captured, so it has no answer and cannot be given one.
+
+## Verification used
+
+**Do NOT run the `CLAUDE.md` reference TOC script on these answer files.** It emits a
+flat table and only understands `##` headings; these files use the RULE 1b nested
+bullet TOC with `###` sub-topics, so it would destroy the TOC. Use the scratchpad
+checker instead, which asserts: question lines byte-identical to baseline · question
+count unchanged · zero mermaid · every `images/...` path resolves and no remote image
+sources · no `^\d+\.\s` at column 0 inside an answer · code fences balanced ·
+heading counts equal real counts · every TOC anchor resolves · TOC order == body
+order · top-level counts descending.
+
+## Notes / deferred items
+
+- `compiler-and-toc.md` is count-desynced between the question bank `(0)` and the
+  answer bank `(1)`. Pre-existing RULE 1 violation — fix in its own commit.
+- `CLAUDE.md` line 198 still requires syncing to
+  `all-theories-with-previous-questions-attached/`, deleted in commit `1813478`.
+  Stale rule — strike separately.
+- Cosmetic defects in question lines (7 missing `**` in computer-networks.md,
+  ~90 missing `*[tag]*`, nested-`**` in some database.md questions) are left alone —
+  touching them breaks question-line byte-identity.
