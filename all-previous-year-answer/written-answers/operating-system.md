@@ -3652,70 +3652,254 @@ Answer: (Answered in English, as required for IT topics.) Several commands creat
     (c) Terminate a running process.
     (d) Display the first 10 lines of a text file.
 
-    Answer: (a) Search a word or pattern in a file
-    ```bash
-       grep "word" file.txt
-       grep -i "word" file.txt      # ignore case
-       grep -n "word" file.txt      # show line numbers
-    ```
-    (b) Change ownership
-    ```bash
-       sudo chown user file.txt             # change owner
-       sudo chown user:group file.txt       # owner and group
-       sudo chown -R user:group mydir       # directory and everything inside
-    ```
-    (c) Terminate a process
-    ```bash
-       ps aux | grep firefox     # find the PID
-       kill 1234                 # ask politely (SIGTERM)
-       kill -9 1234              # force kill (SIGKILL)
-       pkill firefox             # kill by name
-    ```
-    (d) First 10 lines of a file
-    ```bash
-       head file.txt             # default is 10 lines
-       head -n 10 file.txt       # same, written explicitly
-    ```
+   Answer:
 
+   **(a) Search for a word or pattern in a text file**
+   ```bash
+      grep "word" file.txt              # basic search
+      grep -i "word" file.txt           # ignore upper/lower case
+      grep -n "word" file.txt           # show line numbers
+      grep -c "word" file.txt           # just COUNT the matches
+      grep -v "word" file.txt           # INVERT - lines NOT containing it
+      grep -r "word" /home/user/        # search recursively in a folder
+      grep -w "cat" file.txt            # whole WORD only, not "category"
+   ```
+   ```
+      $ grep -n "error" server.log
+      42:2026-01-10 ERROR connection refused
+      97:2026-01-10 error timeout on port 80
+   ```
+   - `grep` = **G**lobally search a **R**egular **E**xpression and **P**rint. The name comes from the old `ed` editor command `g/re/p`.
+
+   **(b) Change the ownership of a file or directory**
+   ```bash
+      sudo chown rahim file.txt              # change the OWNER
+      sudo chown rahim:accounts file.txt     # owner AND group together
+      sudo chown :accounts file.txt          # only the GROUP (note the colon)
+      sudo chown -R rahim:accounts /var/www  # recursively, whole tree
+   ```
+   ```
+      $ ls -l file.txt
+      -rw-r--r--  1 rahim accounts 2048 Jan 10 10:30 file.txt
+                    ^^^^^ ^^^^^^^^
+                    owner  group
+   ```
+   - Only **root** (or a user with `sudo`) may give a file away to someone else. An ordinary user cannot change ownership even of their own file, because that could be used to escape disk quotas.
+
+   **(c) Terminate a running process**
+   ```bash
+      ps aux | grep firefox        # find the process ID (PID)
+      kill 1234                    # ask it politely (SIGTERM, signal 15)
+      kill -9 1234                 # FORCE it (SIGKILL, signal 9)
+      killall firefox              # kill every process with that NAME
+      pkill -f "python script.py"  # kill by matching the full command line
+   ```
+   ```
+      kill     sends SIGTERM - the process can clean up and exit nicely
+      kill -9  sends SIGKILL - the kernel kills it instantly; it gets
+               NO chance to save anything
+
+      Always try plain kill FIRST. Use -9 only if that fails.
+   ```
+
+   **(d) Display the first 10 lines of a text file**
+   ```bash
+      head file.txt                # first 10 lines - 10 is the default
+      head -10 file.txt            # the same, stated explicitly
+      head -n 10 file.txt          # the portable form
+      head -5 file.txt             # first 5 lines
+      head -c 100 file.txt         # first 100 BYTES instead of lines
+   ```
+   - The opposite command is `tail`:
+   ```bash
+      tail file.txt                # LAST 10 lines
+      tail -f server.log           # FOLLOW - keep printing as the file grows
+   ```
+
+   Points to note
+   - `head` and `tail` are most useful **piped together** with other commands: `head -10 data.txt | wc -w` counts the words in the first ten lines.
+   - `kill` does not always kill. It sends a **signal**; a well-written program catches `SIGTERM`, saves its work and exits. Only `SIGKILL (-9)` cannot be caught.
 
 49. **Explain what the command chmod 750 means in terms of permissions.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
-    Answer: In Linux, the command `chmod 750` sets read, write, and execute permissions on a file or directory using octal permission notation.
+   Answer: `chmod 750` sets the permissions to **`rwxr-x---`** — full access for the owner, read and execute for the group, and **nothing at all** for everybody else.
 
-    - Permission Breakdown by Role:
-      7 (Owner/User): 4 (read) + 2 (write) + 1 (execute) = `rwx`. The file owner has full read, write, and execute permissions.
-      5 (Group): 4 (read) + 0 (no write) + 1 (execute) = `r-x`. Group members can read and execute the file, but cannot modify it.
-      0 (Others): 0 (no permissions) = `---`. All other users have no access whatsoever.
-    - Symbolic Representation: `-rwxr-x---`.
+   Breaking the three digits down
+   ```
+      chmod  7 5 0  filename
+             | | |
+             | | +--- OTHERS : 0
+             | +----- GROUP  : 5
+             +------- OWNER  : 7
+   ```
+
+   The octal values
+   ```
+      r (read)    = 4
+      w (write)   = 2
+      x (execute) = 1
+
+      7 = 4 + 2 + 1  =  rwx
+      5 = 4 + 0 + 1  =  r-x
+      0 = 0 + 0 + 0  =  ---
+   ```
+
+   | Class | Digit | Permission | What they can do |
+   |---|---|---|---|
+   | **Owner (user)** | **7** | `rwx` | Read, modify and run the file |
+   | **Group** | **5** | `r-x` | Read and run it, but **not change** it |
+   | **Others** | **0** | `---` | **Nothing** — cannot even read it |
+
+   What `ls -l` shows afterwards
+   ```
+      $ chmod 750 report.sh
+      $ ls -l report.sh
+      -rwxr-x---  1 rahim accounts 2048 Jan 10 10:30 report.sh
+       ^^^ ^^^ ^^^
+       |   |   +--- others : ---  (nothing)
+       |   +------- group  : r-x
+       +----------- owner  : rwx
+      ^
+      file type : - ordinary file, d directory, l symbolic link
+   ```
+
+   When 750 is the right choice
+   - A **team script**: the owner maintains it, the team may run it, and nobody outside the team can even look at it. This is the standard permission for scripts holding business logic that should not be public.
+
+   What the bits mean on a **directory** — different and important
+   ```
+      On a DIRECTORY the three bits mean:
+
+         r = list the names inside it
+         w = create or delete files inside it
+         x = ENTER it (cd into it) and access files by name
+
+      So 750 on a directory means:
+         owner  : can list, create, delete and enter
+         group  : can list and enter, but NOT create or delete
+         others : cannot even cd into it
+   ```
+
+   Common modes worth memorising
+
+   | Mode | Symbolic | Typical use |
+   |---|---|---|
+   | **777** | `rwxrwxrwx` | Everyone can do everything — **a security risk, avoid it** |
+   | **755** | `rwxr-xr-x` | Public script or web directory — all may run, only owner may edit |
+   | **750** | `rwxr-x---` | Team-only script |
+   | **700** | `rwx------` | Completely private |
+   | **644** | `rw-r--r--` | Ordinary document — all may read, only owner may write |
+   | **600** | `rw-------` | Private file, e.g. an SSH private key |
+
+   Points to note
+   - The same thing can be written symbolically: `chmod u=rwx,g=rx,o= filename`. The numeric form is shorter, which is why it is used more.
+   - **Never use 777.** It lets any user on the system modify or replace your file, and on a web server it is a classic route to a site being defaced.
 
 50. **Write the Linux command to set owner permission to r-w-x, group permission to r-x, and others to no permission.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
-    Answer: The command is:
-    ```bash
-    chmod 750 <filename>
-    ```
+   Answer: The required permissions are **owner `rwx`, group `r-x`, others `---`**, which is numerically **750**.
+   ```bash
+      chmod 750 filename
+   ```
 
-    Alternative using symbolic notation:
-    ```bash
-    chmod u=rwx,g=rx,o= <filename>
-    ```
+   How the number is worked out
+   ```
+      r = 4 ,  w = 2 ,  x = 1
 
-    - Calculation:
-      Owner (u): r (4) + w (2) + x (1) = 7
-      Group (g): r (4) + - (0) + x (1) = 5
-      Others (o): - (0) + - (0) + - (0) = 0
+      OWNER  : r-w-x  =  4 + 2 + 1  =  7
+      GROUP  : r - x  =  4 + 0 + 1  =  5
+      OTHERS : no permission        =  0
+
+      ->  chmod 750 filename
+   ```
+
+   | Class | Required | Octal digit |
+   |---|---|---|
+   | **Owner** | read, write, execute | **7** |
+   | **Group** | read, execute | **5** |
+   | **Others** | nothing | **0** |
+
+   The same thing in symbolic form
+   ```bash
+      chmod u=rwx,g=rx,o= filename
+   ```
+   ```
+      u = user (owner) ,  g = group ,  o = others ,  a = all
+      =  sets exactly these permissions
+      +  adds , - removes
+   ```
+
+   Verifying the result
+   ```
+      $ chmod 750 filename
+      $ ls -l filename
+      -rwxr-x---  1 rahim accounts 2048 Jan 10 10:30 filename
+       ^^^ ^^^ ^^^
+       |   |   +--- others : ---
+       |   +------- group  : r-x
+       +----------- owner  : rwx
+   ```
+
+   Applying it to a whole directory tree
+   ```bash
+      chmod -R 750 myfolder        # -R = recursive, everything inside too
+   ```
+
+   Points to note
+   - Write the three digits in the fixed order **owner, group, others**. Reversing them is the usual mistake — `chmod 057` would give *others* full access and the owner almost none.
+   - On a **directory**, `x` does not mean "run"; it means "enter" (`cd` into it). A directory with `r` but no `x` lets you see the names inside but not open any of them.
 
 51. **What is the function/meaning of the command chown root:admin filename.sh?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
-    Answer: The `chown root:admin filename.sh` command changes both the user ownership and the group ownership of the file `filename.sh`.
+   Answer: `chown root:admin filename.sh` changes the **owner** of `filename.sh` to the user **root** and its **group** to **admin**, in a single operation.
 
-    - Components:
-      `chown`: Linux utility used to change file owner and group.
-      `root`: Sets the user owner of the file to the `root` superuser.
-      `:` (colon): Separates the new user owner from the new group owner.
-      `admin`: Sets the group owner of the file to the `admin` group.
-      `filename.sh`: Target script file whose ownership attributes are being updated.
-    - Administrative Requirement: Executing this command requires root privileges (e.g. `sudo chown root:admin filename.sh`).
+   Reading the command
+   ```
+      chown   root  :  admin   filename.sh
+        |       |       |          |
+        |       |       |          +--- the file to change
+        |       |       +-------------- the new GROUP
+        |       +---------------------- the new OWNER (user)
+        +------------------------------ "change owner"
+   ```
+
+   Before and after
+   ```
+      $ ls -l filename.sh
+      -rwxr-xr--  1  rahim  staff  512  Jan 10 10:30  filename.sh
+                     ^^^^^  ^^^^^
+                     owner  group
+
+      $ sudo chown root:admin filename.sh
+
+      $ ls -l filename.sh
+      -rwxr-xr--  1  root   admin  512  Jan 10 10:30  filename.sh
+                     ^^^^   ^^^^^
+                     owner  group
+   ```
+
+   The variations of the same command
+
+   | Command | Effect |
+   |---|---|
+   | `chown root file` | Change **owner only** |
+   | `chown :admin file` | Change **group only** (note the leading colon) |
+   | `chown root:admin file` | Change **both** at once |
+   | `chown root: file` | Change the owner, and set the group to root's **default group** |
+   | `chown -R root:admin dir/` | **Recursive** — the directory and everything inside it |
+   | `chown --reference=a.txt b.txt` | Copy a.txt's owner and group onto b.txt |
+
+   Who is allowed to run it
+   - **Only `root`, or a user running it through `sudo`.** An ordinary user cannot give a file away, even one they own — otherwise disk quotas could be dodged by handing large files to someone else.
+
+   Why this particular command is used
+   - Setting the owner to **root** means only the system administrator can modify the script.
+   - Setting the group to **admin** means everyone in the admin group can still read and run it, if the permission bits allow.
+   - Together with `chmod 750`, this is the standard way to lock down an administrative script: root owns and edits it, admins run it, nobody else can touch it.
+
+   Points to note
+   - **`chown` changes WHO owns the file; `chmod` changes WHAT they are allowed to do.** The two are always used together, and confusing them is a common exam error.
+   - A related command is **`chgrp admin filename.sh`**, which changes only the group. `chown :admin` does exactly the same thing.
 
 52. **A high traffic web application suddenly begins failing with database connection timeouts under peak load. At the same time, the underlying Linux OS kernel hosting the database reports "too many open files" error and network socket exhaustion. Explain the root cause of this failure at the linux os kernel level.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
@@ -3733,13 +3917,61 @@ Answer: (Answered in English, as required for IT topics.) Several commands creat
 
 53. **State the exact administrative activity performed by running the command chmod 755 script.sh on a linux target file.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
-    Answer: The command `chmod 755 script.sh` changes the access permissions of the target file `script.sh` to `-rwxr-xr-x`.
+   Answer: `chmod 755 script.sh` sets the permissions to **`rwxr-xr-x`** — the owner can read, write and execute the script, while the group and everyone else can read and execute it but **not modify** it.
 
-    - Exact Administrative Permissions Assigned:
-      - Owner (User = 7): Granted Read, Write, and Execute (`rwx`) permissions. The owner can view, modify, and run the script as an executable.
-      - Group (Group = 5): Granted Read and Execute (`r-x`) permissions. Members of the file's assigned group can view and run the script, but cannot modify or delete its contents.
-      - Others (World = 5): Granted Read and Execute (`r-x`) permissions. All other system users can view and run the script, but cannot modify it.
-    - Use Case: This is the standard permission scheme used for public executable scripts and system binaries in Linux.
+   Breaking the digits down
+   ```
+      chmod  7 5 5  script.sh
+             | | |
+             | | +--- OTHERS : 5 = r-x
+             | +----- GROUP  : 5 = r-x
+             +------- OWNER  : 7 = rwx
+
+      r = 4 , w = 2 , x = 1
+
+      7 = 4+2+1 = rwx
+      5 = 4+0+1 = r-x
+   ```
+
+   | Class | Digit | Permission | What they may do |
+   |---|---|---|---|
+   | **Owner** | 7 | `rwx` | Read, **edit**, and run the script |
+   | **Group** | 5 | `r-x` | Read and run it — cannot edit |
+   | **Others** | 5 | `r-x` | Read and run it — cannot edit |
+
+   **The administrative activity being performed**
+   - The command **makes the script executable by everyone while keeping write access to the owner alone**.
+   - In practice this is the step an administrator takes to **deploy a script for general use**: any user on the system can now run `./script.sh`, but only the owner can change what it does.
+
+   Before and after
+   ```
+      $ ls -l script.sh
+      -rw-r--r--  1 rahim staff 1024 Jan 10 10:30 script.sh
+       ^^^^^^^^^   not executable - running it gives "Permission denied"
+
+      $ chmod 755 script.sh
+
+      $ ls -l script.sh
+      -rwxr-xr-x  1 rahim staff 1024 Jan 10 10:30 script.sh
+       ^^^^^^^^^   now executable by everyone
+
+      $ ./script.sh
+      (it runs)
+   ```
+
+   Why 755 and not 777
+   ```
+      755 = rwxr-xr-x    others can RUN it, but not CHANGE it     SAFE
+      777 = rwxrwxrwx    ANY user can rewrite the script          DANGEROUS
+
+      With 777, any user could replace the script's contents with
+      malicious commands, which would then run with the privileges
+      of whoever executes it. 755 is the correct deployment mode.
+   ```
+
+   Points to note
+   - **755 is the standard permission for executable scripts and for web directories**; **644** (`rw-r--r--`) is the standard for ordinary data files, which should never be executable.
+   - A quick alternative when you only want to add the execute bit without disturbing the rest is `chmod +x script.sh`. The numeric form is used when you want to set all nine bits explicitly.
 
 ## CPU Scheduling Algorithms (27)
 
@@ -5496,17 +5728,34 @@ Answer: `Scheduling` is what makes multiprogramming work: it decides which of th
     - Its purposes are to reduce the degree of multiprogramming when memory is short, to relieve `thrashing`, and to improve the process mix.
 
     How the three fit together
-    ```mermaid
-    flowchart LR
-        N[NEW] -->|Long-term scheduler| R[READY]
-        R -->|Short-term scheduler| RUN[RUNNING]
-        RUN -->|quantum expires| R
-        RUN -->|I/O request| W[WAITING]
-        W -->|I/O completes| R
-        RUN --> T[TERMINATED]
-        R -->|Medium-term: swap out| S[SUSPENDED READY]
-        S -->|swap in| R
-        W -->|swap out| SW[SUSPENDED WAITING]
+    ```
+          +-----+   long-term scheduler    +-------+
+          | NEW |------------------------->| READY |<-----------------+
+          +-----+   (admission)            +-------+                  |
+                                            |     ^                   |
+                 short-term scheduler       |     | quantum expires   | I/O
+                 (dispatch)                 v     |                   | completes
+                                          +-----------+               |
+                                          |  RUNNING  |               |
+                                          +-----------+               |
+                                            |       |                 |
+                                       exit |       | I/O request     |
+                                            v       v                 |
+                                   +------------+  +-----------+      |
+                                   | TERMINATED |  |  WAITING  |------+
+                                   +------------+  +-----------+
+                                          ^              |
+             medium-term scheduler        | swap in      | swap out
+             (the SWAPPER)                |              v
+                                   +------------------+  +---------------------+
+                                   | SUSPENDED READY  |  | SUSPENDED WAITING   |
+                                   +------------------+  +---------------------+
+
+          Which scheduler causes which arrow:
+
+             LONG-TERM   : NEW -> READY            (how many jobs are admitted)
+             SHORT-TERM  : READY -> RUNNING        (who runs next, right now)
+             MEDIUM-TERM : READY/WAITING <-> SUSPENDED   (swapping)
     ```
 
     Comparison
@@ -5842,15 +6091,42 @@ Answer:
 
 1. **Difference Between Firmware and OS.** *[BEPRC Assistant Programmer 08.08.2026 (ET: N/A)]*
 
-   Answer:
+   Answer: Both are software, but `firmware` is the small permanent program built into a hardware device, while the `operating system` is the large program that runs the whole computer.
 
    | Point | Firmware | Operating System |
    |---|---|---|
-   | Storage | Stored in non-volatile memory (ROM/flash) on the device itself | Stored on disk, loaded into RAM at boot |
-   | Purpose | Low-level control of specific hardware (e.g., BIOS, router firmware) | General-purpose management of all hardware and software resources |
-   | Update frequency | Rarely updated | Regularly updated with patches and new versions |
-   | Complexity | Small, simple, hardware-specific | Large, complex, supports many applications |
-   | Example | BIOS/UEFI, a printer's internal software | Windows, Linux, macOS |
+   | What it is | Software **permanently written into a hardware chip** | The main software that manages the whole computer |
+   | Where it is stored | `ROM` / flash chip on the device itself | Hard disk or SSD |
+   | Size | Very small — kilobytes to a few megabytes | Very large — gigabytes |
+   | Job | Controls **one specific device** | Manages **all** hardware and software |
+   | Who it talks to | The hardware directly | Hardware (through drivers) and the user |
+   | Changing it | Rarely — needs a "firmware update" / flashing | Updated often |
+   | Runs when | Immediately at power-on, **before** the OS | After firmware hands over control |
+   | Can the device work without it? | **No** | A simple device can; a computer cannot do much |
+   | Examples | `BIOS`/`UEFI`, router firmware, TV remote, washing machine controller, SSD controller | Windows, Linux, macOS, Android, iOS |
+
+   How they work together
+   ```
+      Power on
+         |
+         v
+      FIRMWARE (BIOS/UEFI on the motherboard)
+         - tests the hardware (POST)
+         - finds the boot device
+         |
+         v
+      OPERATING SYSTEM (Windows / Linux) loads from disk
+         - takes over all hardware
+         - runs your applications
+   ```
+
+   The simplest way to think about it
+   - Firmware is the **"instinct"** of a device — fixed, small, always there, and it knows only that one device.
+   - The operating system is the **"manager"** — big, replaceable, and it coordinates everything.
+
+   Points to note
+   - A washing machine, a TV remote and a calculator have **firmware but no operating system**. A smartphone has **both** — firmware in its chips, plus Android or iOS on top.
+   - Firmware is often called the bridge between hardware and software, because it is the only software that is physically part of the hardware.
 
 2. **Define: Socket, Kernel, Process, Program, Multiprogramming, Context Switching; Explain Preemptive Priority Scheduling algorithm with illustration; Explain LRU and NRU Page Replacement algorithm.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 302 (ET: BIBM)]*
 
@@ -5875,248 +6151,1146 @@ Answer:
 
 3. **Explain how can multiprogramming be achieved on a uniprocessor system?** *[BGDCL Assistant Manager (CSE) 15.03.2024 compact it 379 (ET: BUET)]*
 
-   Answer: Multiprogramming on a single CPU is achieved by keeping several processes in memory simultaneously and rapidly switching the CPU between them, so it always has a ready process to execute.
+   Answer: On a uniprocessor system only **one** process can actually use the CPU at any instant. Multiprogramming works by making sure that whenever the running process **stops to wait for I/O**, the CPU immediately picks up another process instead of sitting idle.
 
-   - When the running process needs to wait (e.g., for I/O), the OS immediately switches the CPU to another ready process instead of leaving it idle.
-   - A timer interrupt also periodically forces a switch, so no single process can monopolise the CPU (this becomes time-sharing/multitasking).
-   - The illusion of "simultaneous" execution comes purely from this fast switching (context switching), even though only one instruction from one process actually executes at any given instant on a uniprocessor.
+   The key idea — I/O is enormously slower than the CPU
+   ```
+      One CPU instruction : about 1 nanosecond
+      One disk read       : about 10 milliseconds
+
+      A disk read takes roughly 10,000,000 times longer.
+
+      So while one process waits for the disk, the CPU could
+      have run MILLIONS of instructions for somebody else.
+   ```
+
+   How it is achieved — step by step
+   ```
+      1. Several programs are loaded into main memory together
+      2. The CPU starts running Process A
+      3. Process A asks for input from the disk  ->  it must WAIT
+      4. The OS immediately saves A's state (CONTEXT SWITCH)
+         and gives the CPU to Process B
+      5. B runs until it too needs I/O, or finishes
+      6. When A's disk read completes, A returns to the READY queue
+      7. The cycle repeats
+   ```
+
+   Without and with multiprogramming
+   ```
+      WITHOUT (single programming):
+
+         A runs |-------- A waits for I/O --------| A runs |
+         CPU:   [ busy ] [       IDLE, wasted     ] [ busy ]
+
+      WITH multiprogramming:
+
+         A runs |-------- A waits for I/O --------| A runs |
+         B:              [ B runs ] [ B waits ]
+         C:                         [ C runs  ]
+         CPU:   [ busy ] [  busy  ] [  busy   ] [ busy ]
+   ```
+
+   What the operating system must provide for this to work
+
+   | Requirement | Why |
+   |---|---|
+   | **Memory management** | Several programs must sit in memory at once, each protected from the others |
+   | **CPU scheduling** | Something must decide *which* ready process runs next |
+   | **Context switching** | The CPU's registers and program counter must be saved and restored |
+   | **Interrupt handling** | The I/O device must be able to signal that it has finished |
+   | **Protection** | One program must not be able to read or damage another's memory |
+
+   Points to note
+   - Multiprogramming gives **no true parallelism** on a uniprocessor — only one process executes at a time. What it removes is **idle CPU time**, which raises `throughput` and CPU utilisation.
+   - It is different from **multitasking**: multiprogramming switches when a process *blocks* for I/O; multitasking switches on a **time slice** so that interactive users get fast response.
 
 4. **Write the difference between shell and kernel?** *[Bangladesh Oil Gas Mineral Corporation (PetroBangla) Assistant Manager (CSE/IT) 31.06.2024 compact it 1454 (ET: BUET)]*
 
-   Answer:
+   Answer: The `kernel` is the **core** of the operating system that talks directly to the hardware; the `shell` is the **outer layer** that lets a user type commands and have them carried out.
 
    | Point | Shell | Kernel |
    |---|---|---|
-   | Role | A command-line interpreter — the user interface to the OS | The core of the OS, managing hardware, memory, processes |
-   | Privilege | Runs in user mode | Runs in privileged (kernel) mode |
-   | Interaction | Takes user commands and translates them into system calls | Executes system calls and directly controls hardware |
-   | Examples | Bash, Zsh, PowerShell | Linux kernel, Windows NT kernel |
-   | Replaceable | Yes, a user can switch shells easily | No, replacing it means replacing the OS itself |
+   | What it is | A **command interpreter** — the user interface to the OS | The **core** of the operating system |
+   | Position | Outer layer, between the user and the kernel | Innermost layer, between the OS and the hardware |
+   | Mode it runs in | **User mode** | **Kernel mode** (privileged) |
+   | Main job | Takes the user's command, interprets it, asks the kernel to do it | Manages CPU, memory, devices, files and processes |
+   | Hardware access | **No direct access** — must go through the kernel | **Direct access** |
+   | Can it be replaced? | **Yes** — bash, zsh, fish, PowerShell | **No** — replacing it means changing the OS |
+   | How many can run? | Many at once | **One** per running system |
+   | Examples | `bash`, `sh`, `ksh`, `csh`, `zsh`, Command Prompt, PowerShell | Linux kernel, Windows NT kernel, XNU (macOS) |
+
+   How a command travels
+   ```
+      You type :  ls -l
+
+         +----------------------------------+
+         |            USER                  |
+         +----------------------------------+
+                      |  types the command
+                      v
+         +----------------------------------+
+         |   SHELL  (bash)                  |   interprets it,
+         |   - parses "ls" and the flag "-l"|   finds the program
+         +----------------------------------+
+                      |  system call
+                      v
+         +----------------------------------+
+         |   KERNEL                         |   actually reads the
+         |   - opens the directory          |   directory from disk
+         |   - reads the file entries       |
+         +----------------------------------+
+                      |
+                      v
+         +----------------------------------+
+         |   HARDWARE  (disk)               |
+         +----------------------------------+
+
+      The result travels back up the same path and the shell
+      prints it on your screen.
+   ```
+
+   Points to note
+   - The simplest one-line answer: **the shell is the interface, the kernel is the engine**. The shell cannot do anything by itself — every real action is a `system call` into the kernel.
+   - A shell is an ordinary program in user mode. If it crashes you just open another one; if the **kernel** crashes the whole machine stops (a kernel panic or blue screen).
 
 5. **DOS কী? অপারেটিং সিস্টেমের কাজ ও প্রকারভেদ ব্যাখ্যা করুন।** *[18th NTRCA Assistant Teacher (ICT) 12.07.2024 compact it 407 (ET: N/A)]*
 
-   Answer:
+   Answer: `DOS` মানে **Disk Operating System** — একটি পুরোনো, একক-ব্যবহারকারী, একক-কাজের অপারেটিং সিস্টেম যেখানে সব কাজ **কমান্ড টাইপ করে** করতে হতো।
 
-   DOS (Disk Operating System) — an early single-user, single-tasking, command-line operating system (e.g., MS-DOS) that managed disk-based file storage and ran one program at a time.
+   DOS সম্পর্কে
+   - নামের অর্থ — যে অপারেটিং সিস্টেম **ডিস্ক** (ফ্লপি/হার্ড ডিস্ক) থেকে চালু হয় ও ডিস্কের ফাইল ব্যবস্থাপনা করে।
+   - সবচেয়ে পরিচিত সংস্করণ **MS-DOS** (Microsoft, ১৯৮১) — প্রথম IBM PC-তে ব্যবহৃত হয়।
+   - এতে কোনো **গ্রাফিক্যাল ইন্টারফেস (GUI)** ছিল না, শুধু `C:\>` প্রম্পটে কমান্ড লিখতে হতো।
+   - একবারে **একটিমাত্র প্রোগ্রাম** চলত (single-tasking) এবং **একজন ব্যবহারকারী** (single-user)।
+   ```
+      C:\> DIR          - ফাইলের তালিকা দেখায়
+      C:\> COPY a.txt b.txt   - ফাইল কপি
+      C:\> DEL a.txt    - ফাইল মুছে ফেলা
+      C:\> MD newdir    - নতুন ফোল্ডার তৈরি
+      C:\> CD newdir    - ফোল্ডারে ঢোকা
+      C:\> FORMAT A:    - ডিস্ক ফরম্যাট
+   ```
 
-   Functions of an operating system
-   - Process management, memory management, file management, device (I/O) management, and security/access control.
+   **অপারেটিং সিস্টেমের কাজ**
 
-   Types of operating system
-   - Batch OS — processes jobs in batches with no user interaction during execution.
-   - Time-sharing OS — rapidly switches the CPU among multiple interactive users, giving each the illusion of a dedicated system.
-   - Distributed OS — manages a group of independent computers as a single coherent system.
-   - Real-time OS — guarantees a response within a strict, predictable time limit (hard or soft real-time).
-   - Network OS — manages data, users and security across a network of computers.
-   - Mobile OS — designed for smartphones/tablets (Android, iOS).
+   | কাজ | কী করে |
+   |---|---|
+   | **প্রসেস ব্যবস্থাপনা** | প্রোগ্রাম চালু করা, থামানো, CPU বণ্টন করা (scheduling) |
+   | **মেমরি ব্যবস্থাপনা** | কোন প্রোগ্রাম কতটুকু RAM পাবে তা ঠিক করা ও ফেরত নেওয়া |
+   | **ফাইল ব্যবস্থাপনা** | ফাইল তৈরি, সংরক্ষণ, মুছে ফেলা, ফোল্ডার কাঠামো রাখা |
+   | **ডিভাইস ব্যবস্থাপনা** | কীবোর্ড, মাউস, প্রিন্টার, ডিস্ক নিয়ন্ত্রণ (ড্রাইভারের মাধ্যমে) |
+   | **নিরাপত্তা ও সুরক্ষা** | পাসওয়ার্ড, অনুমতি, এক প্রোগ্রামকে অন্যের মেমরি স্পর্শ করতে না দেওয়া |
+   | **ব্যবহারকারী ইন্টারফেস** | CLI বা GUI দিয়ে ব্যবহারকারীর সাথে যোগাযোগ |
+   | **হিসাব রাখা (job accounting)** | কোন ব্যবহারকারী কতটুকু সম্পদ ব্যবহার করল তার হিসাব |
+
+   **অপারেটিং সিস্টেমের প্রকারভেদ**
+
+   | প্রকার | বৈশিষ্ট্য | উদাহরণ |
+   |---|---|---|
+   | **ব্যাচ (Batch)** | একই ধরনের কাজ একসাথে জমিয়ে পরপর চালানো, ব্যবহারকারীর সাথে কোনো যোগাযোগ নেই | পুরোনো মেইনফ্রেম, বেতন হিসাব |
+   | **মাল্টিপ্রোগ্রামিং** | একাধিক প্রোগ্রাম মেমরিতে থাকে, একটি I/O-র জন্য অপেক্ষা করলে CPU অন্যটিকে দেয় | ব্যাংকিং সিস্টেম |
+   | **টাইম-শেয়ারিং / মাল্টিটাস্কিং** | প্রতিটি কাজ নির্দিষ্ট সময়খণ্ড (quantum) পায়, তাই সব একসাথে চলছে মনে হয় | UNIX, Windows |
+   | **মাল্টিপ্রসেসিং** | একাধিক CPU একসাথে কাজ করে — সত্যিকারের সমান্তরাল প্রক্রিয়াকরণ | Linux, macOS |
+   | **রিয়েল-টাইম (RTOS)** | নির্দিষ্ট সময়সীমার মধ্যে অবশ্যই সাড়া দিতে হয় | এয়ারব্যাগ, চিকিৎসা যন্ত্র, রোবট |
+   | **ডিস্ট্রিবিউটেড** | নেটওয়ার্কে যুক্ত বহু কম্পিউটার একটি সিস্টেমের মতো কাজ করে | LOCUS, Amoeba |
+   | **নেটওয়ার্ক** | কেন্দ্রীয় সার্ভার ব্যবহারকারী, ফাইল ও প্রিন্টার ব্যবস্থাপনা করে | Windows Server |
+   | **মোবাইল** | স্পর্শ-ভিত্তিক ইন্টারফেস, কম ব্যাটারি খরচ | Android, iOS |
+
+   Points to note
+   - DOS ছিল **single-user, single-tasking, CLI-ভিত্তিক** — এই তিনটি শব্দই এর পরিচয়।
+   - উইন্ডোজের প্রাথমিক সংস্করণগুলো (Windows 3.1, 95, 98) আসলে **MS-DOS-এর উপর বসানো** একটি গ্রাফিক্যাল স্তর ছিল। Windows NT থেকে DOS-নির্ভরতা শেষ হয়।
 
 6. **Write down the difference between Multitasking and Multiprocessing.** *[DESCO Sub-Assistant Engineer 20.05.2023 compact it 581 (ET: DESCO)]*
 
-   Answer:
+   Answer: Both let a computer do several things, but **multitasking uses one CPU and switches between tasks very fast**, while **multiprocessing uses two or more CPUs that genuinely run at the same time**.
 
    | Point | Multitasking | Multiprocessing |
    |---|---|---|
-   | Definition | Running multiple tasks/processes concurrently on one CPU via time-sharing | Using two or more CPUs/cores within one system to run tasks truly in parallel |
-   | Hardware | Works with a single processor | Requires multiple processors or cores |
-   | True parallelism | No — only one instruction runs at any instant | Yes — instructions from different processes run at the same instant on different cores |
-   | Speed | Limited by one CPU's speed | Higher throughput possible from parallel execution |
+   | Number of CPUs | **One** | **Two or more** |
+   | Execution | Tasks **take turns** — only one runs at any instant | Tasks run **truly in parallel** |
+   | How it feels | *Appears* simultaneous because switching is so fast | Genuinely simultaneous |
+   | Mechanism | Time slice (`quantum`) + context switching | Each process gets its own processor |
+   | Speed gain | None in raw computing — only better CPU use | **Real** speed gain |
+   | Cost | Cheap — needs only software support | Expensive — needs extra hardware |
+   | If one CPU fails | Everything stops | The others **keep working** (fault tolerance) |
+   | Main purpose | Share one CPU fairly, keep the system responsive | Increase speed and reliability |
+   | Example | Writing in Word while music plays, on a single-core PC | A server with 2 physical processors; a modern multi-core PC |
+
+   The difference drawn out
+   ```
+      MULTITASKING (one CPU, time slices)
+
+         CPU : [A][B][C][A][B][C][A][B][C] ...
+                ^  switching so fast it LOOKS parallel
+
+      MULTIPROCESSING (two CPUs, real parallelism)
+
+         CPU1: [======== A ========]
+         CPU2: [======== B ========]
+                ^  A and B really do run at the same moment
+   ```
+
+   Points to note
+   - Modern computers do **both**. A 4-core PC runs 4 processes truly in parallel (multiprocessing) and time-slices the other 200 processes across those 4 cores (multitasking).
+   - Two kinds of multiprocessing are worth naming: **SMP** (Symmetric — all CPUs are equal and share one OS copy) and **AMP** (Asymmetric — one master CPU controls the others).
 
 7. **(b) What is the difference between micro kernel and macro kernel in the context of OS?** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 490 (ET: N/A)]*
 
-   Answer:
+   Answer: The difference is **how much of the operating system runs inside the kernel**.
 
-   | Point | Microkernel | Monolithic (Macro) kernel |
+   - In a `monolithic` (macro) kernel, **everything** — drivers, file system, memory manager, network stack — runs together in kernel space.
+   - In a `microkernel`, only the **bare minimum** stays in kernel space; everything else is moved out into ordinary user-space servers.
+
+   | Point | Microkernel | Monolithic (macro) kernel |
    |---|---|---|
-   | Design | Only essential services (IPC, basic scheduling, memory) run in kernel space; everything else runs as user-space servers | Most OS services (file system, device drivers, networking) run inside the kernel itself |
+   | What runs in kernel space | Only basic process management, inter-process communication and minimal hardware control | **All** OS services together |
+   | Where drivers and file systems run | **User space** | **Kernel space** |
    | Size | Small | Large |
-   | Reliability | A crashing service does not crash the kernel | A bug in any kernel component can crash the whole system |
-   | Performance | Slower, due to more inter-process communication between services | Faster, since everything runs in the same address space |
-   | Examples | Minix, QNX, seL4 | Linux, traditional Unix, older Windows kernels |
+   | Speed | **Slower** — services exchange messages, which adds overhead | **Faster** — parts call each other directly |
+   | Reliability | **High** — a failing component is isolated and does not bring the system down | Lower — one failing component can crash the whole system |
+   | Extensibility | **Easier** to extend and port | Harder |
+   | Design | More complex to design, simpler to maintain | Simpler to design, harder to debug |
+   | IPC mechanism | Message queues | Signals and sockets |
+   | Examples | MINIX, QNX, Symbian, L4; macOS is built on the Mach microkernel | **Linux**, Unix, MS-DOS, Windows 95 |
+
+   The structural difference
+   ```
+      MONOLITHIC KERNEL                  MICROKERNEL
+
+      +-----------------------+          +-----------------------+
+      |      user programs    |          | user programs | file  |
+      +-----------------------+          |               |system|
+      | scheduler  file system|          |  drivers | network    |
+      | memory mgr  drivers   |  KERNEL  +-----------------------+
+      | network stack   IPC   |  SPACE   |  IPC | basic sched |  | KERNEL
+      +-----------------------+          +-----------------------+ SPACE
+      |       hardware        |          |       hardware        |
+
+      Everything in kernel space        Only the minimum in kernel space
+      -> fast, but one bug can          -> safe, but messages between
+         crash everything                  servers cost time
+   ```
+
+   Points to note
+   - The trade-off in one line: **monolithic buys speed at the cost of safety; microkernel buys safety at the cost of speed.**
+   - Linux is **monolithic but modular** — drivers can be loaded and unloaded at run time as `kernel modules`, which gives some of the flexibility of a microkernel while keeping the speed. Windows and macOS are usually called **hybrid** kernels for the same reason.
 
 8. **অথবা, (ক) Blocking এবং Buffering OS এর পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 610 (ET: N/A)]*
 
-   Answer:
+   Answer: দুটি সম্পূর্ণ আলাদা ধারণা — **Blocking** হলো একটি প্রসেসের **অপেক্ষায় আটকে যাওয়া**, আর **Buffering** হলো তথ্য সাময়িকভাবে **জমিয়ে রাখার** কৌশল।
 
-   | Point | Blocking I/O | Buffering |
+   | বিষয় | Blocking | Buffering |
    |---|---|---|
-   | What it is | The calling process is suspended until the I/O operation completes | A temporary memory area used to hold data while it is being transferred between a device and a process |
-   | Purpose | Simplifies program logic — wait until data is ready | Smooths out speed differences between a fast CPU and a slower device, and reduces the number of actual I/O operations |
-   | Effect on CPU | CPU is idle (or switched to another process) while blocked | CPU can keep working while data accumulates in the buffer |
+   | কী | প্রসেসটি কোনো ঘটনার (যেমন I/O শেষ হওয়া) অপেক্ষায় **থেমে যায়** | তথ্য মূল গন্তব্যে যাওয়ার আগে **অস্থায়ী মেমরিতে জমা** হয় |
+   | উদ্দেশ্য | প্রয়োজনীয় সম্পদ না পেলে প্রসেসকে অপেক্ষা করানো | গতির পার্থক্য সামাল দেওয়া, CPU-কে অপেক্ষা থেকে বাঁচানো |
+   | প্রসেসের অবস্থা | `Running` → `Blocked/Waiting` অবস্থায় চলে যায় | প্রসেসের অবস্থা বদলায় না |
+   | CPU-র উপর প্রভাব | CPU অন্য প্রসেসকে দেওয়া হয় | CPU কাজ চালিয়ে যেতে পারে |
+   | কোথায় ঘটে | প্রসেস ব্যবস্থাপনায় | I/O ব্যবস্থাপনায় |
+   | উদাহরণ | `scanf()` ডাকলে ব্যবহারকারী টাইপ না করা পর্যন্ত প্রসেস অপেক্ষা করে | কীবোর্ড বাফার, প্রিন্টার স্পুল, ভিডিও স্ট্রিমিংয়ের বাফার |
+
+   Blocking কীভাবে কাজ করে
+   ```
+      Process A : "আমার ডিস্ক থেকে তথ্য দরকার"
+                       |
+                       v
+         OS : A-কে Blocked অবস্থায় পাঠাও, CPU B-কে দাও
+                       |
+             ডিস্ক পড়া শেষ (interrupt)
+                       |
+                       v
+         OS : A-কে আবার Ready সারিতে আনো
+   ```
+
+   Buffering কীভাবে কাজ করে
+   ```
+      দ্রুত CPU                বাফার             ধীর প্রিন্টার
+      +--------+          +------------+        +----------+
+      |  CPU   | =====>   |  buffer    | -----> | Printer  |
+      | দ্রুত   |  দ্রুত     | (RAM)      | ধীরে    |          |
+      +--------+          +------------+        +----------+
+
+      CPU পুরো ফাইল বাফারে ফেলে দিয়েই অন্য কাজে চলে যায়।
+      প্রিন্টার নিজের গতিতে বাফার থেকে নিয়ে ছাপে।
+   ```
+
+   Points to note
+   - সহজে মনে রাখার সূত্র — **Blocking থামায় (প্রসেসকে), Buffering জমায় (তথ্যকে)**।
+   - এ দুটির সাথে আরও দুটি সম্পর্কিত শব্দ আছে: **Spooling** (বাফারিংয়েরই একটি রূপ, কিন্তু ডিস্কে জমা হয় — যেমন প্রিন্ট কিউ) এবং **Caching** (সবচেয়ে বেশি ব্যবহৃত তথ্যের দ্রুত কপি রাখা)।
 
 9. **(গ) Real Time System বলতে কী বোঝায় ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 625 (ET: N/A)]*
 
-   Answer: A real-time system is one in which correctness depends not only on the logical result of a computation but also on the time at which the result is produced — a late answer can be as wrong as an incorrect one.
+   Answer: **Real Time System** হলো এমন সিস্টেম, যেখানে কাজটি শুধু **সঠিক** হলেই চলবে না — **নির্দিষ্ট সময়সীমার (deadline) মধ্যেই** হতে হবে।
 
-   - Hard real-time — missing a deadline causes total system failure (e.g., an aircraft flight-control system, a pacemaker).
-   - Soft real-time — missing a deadline degrades quality but the system still functions (e.g., video streaming, online gaming).
+   মূল ধারণা
+   - সাধারণ কম্পিউটারে দেরিতে উত্তর এলে বিরক্তি লাগে। রিয়েল-টাইম সিস্টেমে দেরিতে আসা উত্তর **ভুল উত্তরের সমান**, কারণ ততক্ষণে ঘটনাটি ঘটে গেছে।
+   ```
+      একটি গাড়ির এয়ারব্যাগ ব্যবস্থা :
+         সংঘর্ষ সনাক্ত  ->  এয়ারব্যাগ খোলা
+
+         ২০ মিলিসেকেন্ডে খুললে  ->  জীবন বাঁচে
+         ২০০ মিলিসেকেন্ডে খুললে ->  হিসাব ঠিক, কিন্তু কোনো লাভ নেই
+   ```
+
+   **দুই প্রকার রিয়েল-টাইম সিস্টেম**
+
+   | প্রকার | সময়সীমা ভাঙলে | উদাহরণ |
+   |---|---|---|
+   | **হার্ড রিয়েল-টাইম** | **সম্পূর্ণ ব্যর্থতা** — ভয়াবহ ক্ষতি হতে পারে | এয়ারব্যাগ, প্যারাশুট নিয়ন্ত্রণ, পারমাণবিক চুল্লি, পেসমেকার, ক্ষেপণাস্ত্র নির্দেশনা |
+   | **সফট রিয়েল-টাইম** | মান কমে, কিন্তু সিস্টেম কাজ করতে থাকে | ভিডিও স্ট্রিমিং, অনলাইন গেম, ভিডিও কল, রিজার্ভেশন সিস্টেম |
+
+   বৈশিষ্ট্যগুলো
+   - **নির্ধারিত আচরণ (deterministic)** — একই ইনপুটে সব সময় একই সময়ে একই ফল।
+   - **দ্রুত প্রতিক্রিয়া** এবং খুব কম `interrupt latency`।
+   - **অগ্রাধিকার-ভিত্তিক preemptive শিডিউলিং** — জরুরি কাজ সঙ্গে সঙ্গে চলমান কাজকে সরিয়ে দিতে পারে।
+   - **হার্ড রিয়েল-টাইমে ভার্চুয়াল মেমরি ব্যবহার করা হয় না**, কারণ পেজ ফল্ট কখন হবে তা আগে থেকে বলা যায় না — সময় অনিশ্চিত হয়ে পড়ে।
+   - একসাথে অল্প কিছু কাজ চলে, এবং অ্যালগরিদম জটিল।
+
+   উদাহরণ RTOS
+   - **VxWorks, QNX, FreeRTOS, RTLinux** — এগুলো চিকিৎসা যন্ত্র, গাড়ি, রোবট ও মহাকাশযানে ব্যবহৃত হয়।
+
+   Points to note
+   - সবচেয়ে বড় ভুল ধারণা: রিয়েল-টাইম মানে **দ্রুত** নয়, মানে **সময়ের নিশ্চয়তা (predictable)**। একটি ধীর কিন্তু সব সময় ঠিক ১০০ মিলিসেকেন্ডে সাড়া দেওয়া সিস্টেম রিয়েল-টাইম; একটি খুব দ্রুত কিন্তু মাঝে মাঝে ১ সেকেন্ড নেওয়া সিস্টেম রিয়েল-টাইম নয়।
+   - সাধারণ Windows বা Linux রিয়েল-টাইম নয়, কারণ এরা সময়ের কোনো **নিশ্চয়তা** দেয় না।
 
 10. **Explain context switching in Operating System.** *[MGMCL Assistant Manager (ICT) 20.05.2022 compact it 649 (ET: BUET)]*
 
-    Answer: Context switching is the mechanism of saving the CPU state (registers, program counter, stack pointer) of the currently running process into its PCB, and loading the saved state of another process, so execution can switch between processes.
+   Answer: `Context switching` হলো সেই প্রক্রিয়া, যেখানে অপারেটিং সিস্টেম চলমান একটি প্রসেসের **সম্পূর্ণ অবস্থা সংরক্ষণ করে** এবং অন্য একটি প্রসেসের **সংরক্ষিত অবস্থা ফিরিয়ে এনে** CPU তাকে দিয়ে দেয়।
 
-    - Triggered by: a timer interrupt (time slice expiry), a higher-priority process becoming ready, or the running process blocking for I/O.
-    - It is pure overhead — no useful instruction executes during the switch itself — so an OS tries to minimise both the frequency and cost of context switches.
+   কেন দরকার
+   - একটি CPU একবারে একটিমাত্র প্রসেস চালাতে পারে। তাই একাধিক প্রসেস চালানোর একমাত্র উপায় হলো দ্রুত অদলবদল করা — আর অদলবদলের সময় আগের প্রসেসটি **ঠিক যেখানে ছিল সেখান থেকেই** যেন আবার শুরু করতে পারে, সেটি নিশ্চিত করাই context switching-এর কাজ।
+
+   "Context" বলতে কী বোঝায় — যা যা সংরক্ষণ করতে হয়
+   ```
+      - Program Counter (PC)   : পরবর্তী কোন নির্দেশ চলবে
+      - CPU registers          : সব রেজিস্টারের বর্তমান মান
+      - Stack Pointer          : স্ট্যাকের অবস্থান
+      - Process state          : Running / Ready / Blocked
+      - Memory management info : পেজ টেবিল, বেস ও লিমিট রেজিস্টার
+      - Open files, I/O status, accounting information
+
+      এই সবকিছু জমা হয় প্রসেসের PCB (Process Control Block)-এ
+   ```
+
+   ধাপে ধাপে
+   ```
+      1. কোনো ঘটনা ঘটে  - টাইমার শেষ, interrupt, অথবা I/O-র জন্য অপেক্ষা
+      2. CPU কার্নেল মোডে যায়
+      3. চলমান প্রসেস P1-এর সম্পূর্ণ context তার PCB-তে সংরক্ষিত হয়
+      4. P1-কে Ready বা Blocked কিউতে পাঠানো হয়
+      5. শিডিউলার পরবর্তী প্রসেস P2 বেছে নেয়
+      6. P2-র PCB থেকে তার context পুনরুদ্ধার করা হয়
+      7. CPU P2 চালাতে শুরু করে - ঠিক যেখানে সে থেমেছিল সেখান থেকে
+   ```
+
+   উদাহরণ
+   - আপনি গান শুনতে শুনতে টাইপ করছেন। মিউজিক প্লেয়ার ও ওয়ার্ড প্রসেসর সেকেন্ডে বহুবার অদলবদল হচ্ছে — প্রতিবারই একটি context switch। এত দ্রুত হয় যে আপনার কাছে দুটোই একসাথে চলছে মনে হয়।
+
+   কখন ঘটে
+
+   | কারণ | ব্যাখ্যা |
+   |---|---|
+   | টাইম স্লাইস শেষ | মাল্টিটাস্কিংয়ে প্রতিটি প্রসেসের নির্দিষ্ট quantum ফুরালে |
+   | I/O অনুরোধ | প্রসেসটি Blocked হয়ে যায়, CPU খালি হয় |
+   | Interrupt | হার্ডওয়্যার সাড়া চায় |
+   | উচ্চতর অগ্রাধিকারের প্রসেস | preemptive শিডিউলিংয়ে |
+   | System call | কার্নেলের সেবা দরকার হলে |
+
+   Points to note
+   - **Context switching সম্পূর্ণ overhead** — এই সময়টুকুতে CPU কোনো ব্যবহারকারীর কাজই করে না, শুধু হিসাব রাখে। তাই এটি যত কম হয় তত ভালো।
+   - **থ্রেডের context switch প্রসেসের চেয়ে অনেক দ্রুত**, কারণ একই প্রসেসের থ্রেডগুলো একই মেমরি স্পেস ব্যবহার করে — পেজ টেবিল বদলাতে হয় না।
 
 11. **Which Operating system is considered as an Open source?** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
 
-    Answer: Linux (and its many distributions such as Ubuntu, Fedora, Debian) is the most well-known open-source operating system; its full source code is freely available for anyone to study, modify and redistribute under the GNU GPL license.
+   Answer: **Linux** — the best-known open-source operating system.
+
+   What "open source" means
+   - The **source code is public**. Anyone can read it, change it, and redistribute it, usually under a licence such as the **GPL** (General Public License).
+   - It is normally free of cost, but the real point is **freedom to modify**, not price.
+
+   About Linux
+   - The **kernel** was written by **Linus Torvalds** in **1991** and released under the GPL.
+   - A complete usable system combines that kernel with GNU tools, which is why it is sometimes called **GNU/Linux**.
+   - A ready-made package of kernel + tools + installer is called a **distribution**: **Ubuntu, Fedora, Debian, CentOS, Red Hat, Linux Mint, Kali**.
+   - Its mascot is **Tux**, the penguin.
+
+   Open source vs proprietary
+
+   | Point | Open source | Proprietary (closed source) |
+   |---|---|---|
+   | Source code | **Public** | Secret |
+   | Cost | Usually free | Paid licence |
+   | Modification | Allowed by anyone | Not allowed |
+   | Who develops it | A worldwide community | One company |
+   | Security fixes | Many eyes find bugs; fixes can come quickly | Depends on the vendor |
+   | Support | Community forums, or paid commercial support | Official vendor support |
+   | Examples | **Linux**, Android (AOSP), FreeBSD, Ubuntu | **Windows**, macOS, iOS |
+
+   Other open-source software worth naming
+   - **Apache** and **Nginx** (web servers), **MySQL** and **PostgreSQL** (databases), **Firefox** (browser), **LibreOffice**, **GIMP**, **Python**, **VLC**.
+
+   Points to note
+   - **Android** is a tricky case. Its base, the **Android Open Source Project (AOSP)**, is open source and built on the Linux kernel — but Google's own apps and Play Services on top of it are proprietary. In an exam, "Linux" is always the safe answer.
+   - Linux runs the overwhelming majority of the world's **web servers, supercomputers and cloud infrastructure**, even though its share of desktop PCs is small.
 
 12. **What is kernel? Write down the objectives of kernel.** *[SPCB Sub-Assistant Programmer 2022 compact it 740 (ET: N/A)]*
 
-    Answer: The kernel is the core component of an operating system, running in privileged mode with direct control over the CPU, memory and all hardware devices.
+   Answer: The `kernel` is the **core program of the operating system** — the part that is always in memory and that has **direct control of the hardware**.
 
-    Objectives of the kernel
-    - Manage and schedule processes, deciding which one runs on the CPU and when.
-    - Manage memory allocation between processes and provide virtual memory.
-    - Provide a controlled interface (system calls) for applications to request services safely.
-    - Manage devices through drivers, abstracting hardware details from applications.
-    - Enforce protection and security between processes and users.
+   What makes the kernel special
+   - It runs in **kernel mode** (privileged mode), where every CPU instruction is allowed. Ordinary programs run in **user mode** and must ask the kernel, through a `system call`, whenever they need hardware.
+   - It is loaded first when the computer boots and stays in memory until shutdown.
+
+   **Objectives / functions of the kernel**
+
+   | Objective | What it does |
+   |---|---|
+   | **Process management** | Creates, schedules, suspends and terminates processes; performs context switching |
+   | **Memory management** | Allocates and frees RAM, handles paging and virtual memory, keeps each process's memory separate |
+   | **Device management** | Controls all hardware through device drivers; handles interrupts |
+   | **File management** | Creates, reads, writes and deletes files; maintains the directory structure |
+   | **System calls / API** | Provides the controlled doorway through which user programs request kernel services |
+   | **Resource allocation** | Decides which process gets the CPU, memory and devices, and when |
+   | **Protection and security** | Stops one process reading or damaging another's memory; enforces permissions |
+   | **Inter-process communication** | Lets processes exchange data safely — pipes, message queues, shared memory, signals |
+
+   Where the kernel sits
+   ```
+      +-------------------------------------+
+      |      USER APPLICATIONS              |  user mode
+      |      (browser, editor, games)       |
+      +-------------------------------------+
+      |      SHELL / system libraries       |
+      +-------------------------------------+
+                  |  system calls
+                  v
+      +-------------------------------------+
+      |            KERNEL                   |  kernel mode
+      |  scheduler | memory mgr | drivers   |  (privileged)
+      |  file system | IPC | interrupts     |
+      +-------------------------------------+
+      |            HARDWARE                 |
+      +-------------------------------------+
+   ```
+
+   Types of kernel
+   - **Monolithic** — everything in kernel space; fast but one bug can crash all (Linux, Unix).
+   - **Microkernel** — only the minimum in kernel space; safe but slower (MINIX, QNX).
+   - **Hybrid** — a mix of both (Windows NT, macOS XNU).
+
+   Points to note
+   - The kernel is **not** the whole operating system. The OS = kernel + shell + system utilities + libraries. Saying "Linux is an operating system" is loose; strictly, **Linux is a kernel**, and Ubuntu is an operating system built around it.
+   - A crash inside the kernel stops the entire machine — a **kernel panic** on Linux, a **blue screen** on Windows — because there is no higher authority left to recover.
 
 13. **IBM প্রতিষ্ঠান কর্তৃক কোন Operating System প্রস্তুত করা হয়?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
 
-    Answer: IBM developed OS/2 (jointly with Microsoft initially, later solely by IBM), as well as z/OS and AIX for its mainframe and server hardware.
+   Answer: IBM-এর তৈরি সবচেয়ে পরিচিত অপারেটিং সিস্টেম **PC-DOS**, এবং এর পরবর্তী উত্তরসূরি **OS/2**।
+
+   IBM-এর অপারেটিং সিস্টেমগুলো
+
+   | অপারেটিং সিস্টেম | সাল | পরিচয় |
+   |---|---|---|
+   | **PC-DOS** | ১৯৮১ | প্রথম IBM PC-র জন্য। Microsoft-এর তৈরি MS-DOS-এরই IBM সংস্করণ |
+   | **OS/2** | ১৯৮৭ | IBM ও Microsoft মিলে শুরু করে, পরে IBM একাই চালায়। DOS-এর চেয়ে উন্নত — মাল্টিটাস্কিং ও GUI ছিল |
+   | **AIX** | ১৯৮৬ | IBM-এর নিজস্ব **UNIX** সংস্করণ, সার্ভার ও ওয়ার্কস্টেশনের জন্য |
+   | **z/OS** | ২০০০ | IBM মেইনফ্রেমের অপারেটিং সিস্টেম, ব্যাংক ও বড় প্রতিষ্ঠানে ব্যবহৃত |
+   | **OS/400 (IBM i)** | ১৯৮৮ | AS/400 মিনিকম্পিউটারের জন্য |
+
+   প্রেক্ষাপট
+   - ১৯৮১ সালে IBM তাদের প্রথম PC বাজারে আনে। অপারেটিং সিস্টেমটি তারা Microsoft-এর কাছ থেকে নেয়; IBM-এর কাছে এটি বিক্রি হতো **PC-DOS** নামে, আর Microsoft নিজে একই জিনিস **MS-DOS** নামে অন্য নির্মাতাদের কাছে বিক্রি করত। এই চুক্তিটিই Microsoft-কে বিশ্বের বৃহত্তম সফটওয়্যার কোম্পানি বানিয়ে দেয়।
+   - **OS/2** প্রযুক্তিগতভাবে Windows-এর চেয়ে এগিয়ে ছিল, কিন্তু Windows 3.1 ও Windows 95-এর জনপ্রিয়তার কাছে বাজারে হেরে যায়।
+
+   Points to note
+   - প্রশ্নে যদি একটি নাম চাওয়া হয় — **OS/2** লিখুন, কারণ এটিই সম্পূর্ণভাবে IBM-এর নিজস্ব। **PC-DOS** লিখলে পাশে এক লাইনে উল্লেখ করুন যে মূল কোড Microsoft-এর।
+   - মেইনফ্রেম প্রসঙ্গে প্রশ্ন হলে উত্তর **z/OS**; UNIX প্রসঙ্গে হলে **AIX**।
 
 14. **Explain: Kernel, Cache, Virtual Memory and RAID.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 872-873 (ET: N/A)]*
 
-    Answer:
+   Answer:
 
-    - Kernel — the core of the OS that manages the CPU, memory and hardware directly, running in privileged mode.
-    - Cache — a small, fast memory layer between CPU and RAM that stores recently/frequently used data to speed up access.
-    - Virtual Memory — a technique that gives each process a large, private address space, backed by disk when physical RAM is insufficient.
-    - RAID (Redundant Array of Independent Disks) — combines multiple physical disks into one logical unit to improve performance (striping), reliability (mirroring/parity), or both.
+   **১. Kernel**
+   - অপারেটিং সিস্টেমের **মূল অংশ**, যা সরাসরি হার্ডওয়্যার নিয়ন্ত্রণ করে। এটি **kernel mode**-এ চলে, যেখানে সব ধরনের নির্দেশ চালানোর অনুমতি আছে।
+   - কাজ — প্রসেস ব্যবস্থাপনা, মেমরি ব্যবস্থাপনা, ডিভাইস ড্রাইভার, ফাইল সিস্টেম ও system call সরবরাহ।
+   - প্রকার — **Monolithic** (Linux), **Microkernel** (QNX), **Hybrid** (Windows NT)।
+
+   **২. Cache**
+   - CPU ও মূল মেমরির (RAM) মাঝখানে বসানো একটি **খুব দ্রুত কিন্তু ছোট** মেমরি, যা সম্প্রতি ও ঘনঘন ব্যবহৃত তথ্য ধরে রাখে।
+   - এটি `SRAM` দিয়ে তৈরি — RAM-এর `DRAM`-এর চেয়ে অনেক দ্রুত, কিন্তু অনেক বেশি দামি।
+   ```
+      CPU যা চায় তা cache-এ পাওয়া গেলে   ->  CACHE HIT   (দ্রুত)
+      না পাওয়া গেলে RAM থেকে আনতে হয়      ->  CACHE MISS  (ধীর)
+
+      স্তরগুলো :  L1 (সবচেয়ে ছোট ও দ্রুত, CPU কোরের ভেতরে)
+                  L2 (মাঝারি)
+                  L3 (বড়, সব কোর ভাগাভাগি করে)
+   ```
+
+   **৩. Virtual Memory**
+   - একটি কৌশল যেখানে **হার্ড ডিস্কের একটি অংশকে বাড়তি RAM হিসেবে ব্যবহার করা হয়**, ফলে RAM-এর চেয়ে বড় প্রোগ্রামও চালানো যায়।
+   - প্রোগ্রামের যে অংশটুকু এই মুহূর্তে দরকার, কেবল সেটুকুই RAM-এ আনা হয় — একে বলে **demand paging**। বাকিটা ডিস্কের `swap` এলাকায় থাকে।
+   - দরকারি পেজ RAM-এ না থাকলে যে ঘটনা ঘটে তার নাম **page fault**।
+   - উইন্ডোজে এর নাম **pagefile**, লিনাক্সে **swap partition**।
+
+   **৪. RAID**
+   - **Redundant Array of Independent Disks** — একাধিক ডিস্ককে একত্র করে একটি ইউনিট হিসেবে ব্যবহার করা, যাতে **গতি বাড়ে, নিরাপত্তা বাড়ে, অথবা দুটোই**।
+
+   | স্তর | পদ্ধতি | সুবিধা |
+   |---|---|---|
+   | RAID 0 | Striping | সবচেয়ে দ্রুত, কিন্তু কোনো সুরক্ষা নেই |
+   | RAID 1 | Mirroring | পূর্ণ নকল — সর্বোচ্চ নিরাপত্তা |
+   | RAID 5 | Striping + বণ্টিত parity | ১টি ডিস্ক নষ্ট হলেও চলে |
+   | RAID 6 | দ্বিগুণ parity | ২টি ডিস্ক নষ্ট হলেও চলে |
+   | RAID 10 | Mirror + Stripe | দ্রুত ও নিরাপদ, ৪টি ডিস্ক লাগে |
+
+   Points to note
+   - **Cache ও Virtual Memory-র ধারণা একই, দিক উল্টো** — cache ধীর RAM-এর সামনে দ্রুত মেমরি বসায়; virtual memory দামি RAM-এর পেছনে সস্তা ডিস্ক বসায়।
+   - **RAID কোনো ব্যাকআপ নয়** — ভুলে ফাইল মুছলে RAID সব ডিস্ক থেকেই মুছে দেবে। এটি কেবল **হার্ডওয়্যার নষ্ট হওয়া** থেকে বাঁচায়।
 
 15. **(a) Briefly describe the function that measure the efficiency of an operating system.** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1025 (ET: N/A)]*
 
-    Answer: The efficiency of an OS is typically measured through:
+   Answer: The efficiency of an operating system is judged by a set of **scheduling and performance measures**. The main ones are below.
 
-    - CPU utilisation — the percentage of time the CPU is actively doing useful work, not idle.
-    - Throughput — the number of processes completed per unit time.
-    - Turnaround time — the total time from a process's submission to its completion.
-    - Waiting time — the total time a process spends in the ready queue.
-    - Response time — the time from submitting a request to the first response being produced (important for interactive systems).
+   | Measure | What it means | Want it |
+   |---|---|---|
+   | **CPU utilisation** | The percentage of time the CPU is doing useful work rather than sitting idle | **High** (ideally 40–90%) |
+   | **Throughput** | The number of processes completed per unit of time | **High** |
+   | **Turnaround time** | Total time from a process arriving to it finishing = waiting + execution + I/O | **Low** |
+   | **Waiting time** | The total time a process spends sitting in the ready queue | **Low** |
+   | **Response time** | Time from submitting a request to the **first** response appearing (not the full answer) | **Low** |
+   | **Fairness** | Every process eventually gets the CPU; nobody is starved | **High** |
+   | **Reliability** | The system keeps running correctly without crashing | **High** |
+
+   The formulas
+   ```
+      Turnaround Time = Completion Time - Arrival Time
+
+      Waiting Time    = Turnaround Time - Burst Time
+
+      Response Time   = First time on CPU - Arrival Time
+
+      Throughput      = number of processes completed / total time
+
+      CPU utilisation = (busy time / total time) x 100 %
+   ```
+
+   A worked example
+   ```
+      Process P1 : arrives at 0, needs 5 units of CPU,
+                   first gets the CPU at 2, finishes at 9
+
+         Turnaround = 9 - 0 = 9
+         Waiting    = 9 - 5 = 4
+         Response   = 2 - 0 = 2
+   ```
+
+   Why these measures pull against each other
+   - Pushing **CPU utilisation to 100%** usually makes **response time worse**, because the ready queue grows long.
+   - **Throughput** favours running short jobs first, but that can **starve** long jobs, which destroys fairness.
+   - A **batch system** optimises throughput and CPU utilisation; an **interactive system** optimises response time; a **real-time system** optimises meeting deadlines. No single scheduler is best for all three.
+
+   Points to note
+   - Do not confuse **response time** with **turnaround time**. Response time is how long before you see *something*; turnaround time is how long before the job is *finished*. For an interactive user, response time matters far more.
+   - Memory measures also count towards OS efficiency — the **page-fault rate**, the amount of **fragmentation**, and how much RAM the OS itself consumes (its `overhead`).
 
 16. **What is the difference between micro kernel and macro kernel? What are the sub components of I/O manager in Windows NT?** *[Bangladesh Bank Assistant Maintenance Engineer 2019 compact it 1052-1053 (ET: BUET)]*
 
-    Answer: (Microkernel vs monolithic kernel — same distinction as Q7 above.)
+   Answer:
 
-    Windows NT I/O Manager sub-components
-    - Device drivers — control specific hardware devices.
-    - File system drivers — handle NTFS, FAT and other file system formats.
-    - Cache manager — caches file data to speed up repeated I/O.
-    - Network drivers/redirectors — handle network file access.
-    - Plug and Play manager and Power manager — closely cooperate with I/O manager for device detection and power states. <!-- verify -->
+   **Part 1 — Microkernel vs macro (monolithic) kernel**
+
+   | Point | Microkernel | Monolithic (macro) kernel |
+   |---|---|---|
+   | What runs in kernel space | Only the minimum — basic process management, IPC, minimal hardware control | **All** OS services together |
+   | Drivers and file systems | Run in **user space** | Run in **kernel space** |
+   | Size | Small | Large |
+   | Speed | Slower — message passing adds overhead | Faster — direct calls |
+   | Reliability | **High** — a failed component is isolated | Lower — one failure can crash everything |
+   | Extensibility | Easier to extend and port | Harder |
+   | IPC | Message queues | Signals and sockets |
+   | Examples | MINIX, QNX, Symbian, L4 | **Linux**, Unix, MS-DOS |
+
+   **Part 2 — Sub-components of the I/O Manager in Windows**
+
+   The Windows `I/O Manager` is the part of the Windows Executive that handles all input and output. It works by turning every request into an **IRP** (I/O Request Packet) and passing it down a stack of drivers.
+
+   | Sub-component | What it does |
+   |---|---|
+   | **Cache Manager** | Keeps recently used file data in memory so repeated reads do not touch the disk |
+   | **File System Drivers** | Implement the file systems — `NTFS`, `FAT32`, `exFAT`, CDFS |
+   | **Network Redirectors / Servers** | Make files on another machine look like local files |
+   | **Device Drivers** | Control the actual hardware — disk, keyboard, printer, network card |
+   | **Plug and Play (PnP) Manager** | Detects new hardware, assigns resources, loads the right driver |
+   | **Power Manager** | Handles sleep, hibernate and power states for devices |
+   | **WDM / WMI routines** | Let administrators manage and monitor drivers |
+
+   How a read request travels
+   ```
+      Application calls ReadFile()
+             |
+             v
+      I/O Manager  ->  builds an IRP (I/O Request Packet)
+             |
+             v
+      File System Driver (NTFS)  ->  works out which disk blocks
+             |
+             v
+      Device Driver (disk)  ->  issues the hardware command
+             |
+             v
+      HARDWARE  ->  data comes back up the same stack
+   ```
+
+   Points to note
+   - The one-line summary for part 1: **monolithic = fast but fragile; microkernel = safe but slower.**
+   - Windows is usually called a **hybrid kernel** — microkernel in design but with drivers and graphics kept in kernel space for speed, so it is neither purely one nor the other.
 
 17. **What is operating System? What are the main components of operating System?** *[Bangladesh Competition Commission Programmer 2019 compact it 1059 (ET: DU)]*
 
-    Answer: An operating system is system software that manages computer hardware and software resources and provides common services for application programs, acting as an intermediary between the user/applications and the hardware.
+   Answer: An **operating system** is the system software that acts as an **intermediary between the computer hardware and the user**, managing all the machine's resources and providing a controlled environment in which programs can run.
 
-    Main components
-    - Process management, Memory management, File system management, I/O (device) management, Security and access control, and the User interface (CLI/GUI).
+   ![Block diagram of an operating system sitting between the hardware at the bottom and the users and application programs at the top, showing that every application reaches the hardware only through the operating system](images/os-diagram-gfg.webp)
+
+   *The operating system is the only layer that touches the hardware. Applications never do — they ask the OS, and the OS does it for them. That single rule is what makes protection and resource sharing possible. (Diagram: GeeksforGeeks, "Introduction of Operating System".)*
+
+   **Main components of an operating system**
+
+   | Component | What it manages |
+   |---|---|
+   | **Process management** | Creating, scheduling, suspending and killing processes; context switching; handling deadlock |
+   | **Memory management** | Allocating and freeing RAM, paging, segmentation, virtual memory, keeping processes apart |
+   | **File management** | Creating, reading, writing and deleting files; directory structure; permissions |
+   | **Device (I/O) management** | Device drivers, buffering, spooling, interrupt handling |
+   | **Secondary storage management** | Free-space tracking, storage allocation, disk scheduling |
+   | **Security and protection** | Authentication, access control, isolating one process from another |
+   | **Command interpreter (shell)** | Takes the user's commands and has the kernel carry them out |
+   | **Networking** | Communication between machines |
+
+   The two parts everyone must be able to name
+   - **Kernel** — the core, running in privileged mode, in direct control of the hardware.
+   - **Shell** — the outer layer, the interface through which the user talks to the kernel.
+
+   Points to note
+   - Examples: **Windows, Linux, macOS, Unix, Android, iOS**.
+   - A simple way to state its purpose in an exam: the OS exists to make the hardware **convenient** to use and to make resource use **efficient**. Convenience is for the user, efficiency is for the machine.
 
 18. **(গ) Operating System-এর সংগঠন সহ কাজ উল্লেখ করুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1067-1068 (ET: N/A)]*
 
-    Answer: An OS is organised in layers (or modules): the kernel at the core (process, memory, device management), system call interface above it, and utility programs/shell/GUI as the outermost layer that users interact with directly.
+   Answer:
 
-    Main functions: process scheduling, memory allocation, file storage and retrieval, device/I/O control, security enforcement, and providing the user interface.
+   **অপারেটিং সিস্টেমের সংগঠন (Organisation / Structure)**
+
+   ![Block diagram of an operating system sitting between the hardware at the bottom and the users and application programs at the top, showing that every application reaches the hardware only through the operating system](images/os-diagram-gfg.webp)
+
+   *নিচে হার্ডওয়্যার, তার উপর অপারেটিং সিস্টেম, সবার উপরে ব্যবহারকারী ও অ্যাপ্লিকেশন। কোনো অ্যাপ্লিকেশন সরাসরি হার্ডওয়্যার স্পর্শ করতে পারে না — সব অনুরোধ অপারেটিং সিস্টেমের মধ্য দিয়ে যায়। (Diagram: GeeksforGeeks, "Introduction of Operating System".)*
+
+   স্তরগুলো
+   ```
+      +-------------------------------------+
+      |  ব্যবহারকারী ও অ্যাপ্লিকেশন প্রোগ্রাম    |   user mode
+      +-------------------------------------+
+      |  Shell / সিস্টেম লাইব্রেরি             |
+      +-------------------------------------+
+                  |  system call
+                  v
+      +-------------------------------------+
+      |            KERNEL                   |   kernel mode
+      |  শিডিউলার | মেমরি ম্যানেজার | ড্রাইভার |
+      |  ফাইল সিস্টেম | IPC | interrupt       |
+      +-------------------------------------+
+      |            HARDWARE                 |
+      +-------------------------------------+
+   ```
+
+   **অপারেটিং সিস্টেমের কাজ**
+
+   | কাজ | বিবরণ |
+   |---|---|
+   | **প্রসেস ব্যবস্থাপনা** | প্রসেস তৈরি, শিডিউল, থামানো ও শেষ করা; context switching |
+   | **মেমরি ব্যবস্থাপনা** | কোন প্রসেস কতটুকু RAM পাবে তা বণ্টন ও ফেরত নেওয়া; পেজিং ও ভার্চুয়াল মেমরি |
+   | **ফাইল ব্যবস্থাপনা** | ফাইল তৈরি, পড়া, লেখা, মোছা; ডিরেক্টরি কাঠামো ও অনুমতি |
+   | **ডিভাইস ব্যবস্থাপনা** | ড্রাইভারের মাধ্যমে কীবোর্ড, মাউস, প্রিন্টার, ডিস্ক নিয়ন্ত্রণ; buffering ও spooling |
+   | **নিরাপত্তা ও সুরক্ষা** | পাসওয়ার্ড, অনুমতি; এক প্রসেসকে অন্যের মেমরি স্পর্শ করতে না দেওয়া |
+   | **সম্পদ বণ্টন** | CPU, মেমরি ও ডিভাইস কাকে কখন দেওয়া হবে তা নির্ধারণ |
+   | **ব্যবহারকারী ইন্টারফেস** | CLI (shell) বা GUI |
+   | **হিসাব রাখা** | কোন ব্যবহারকারী কতটুকু সম্পদ ব্যবহার করল |
+
+   **সংগঠনের ধরনগুলো**
+
+   | কাঠামো | বৈশিষ্ট্য | উদাহরণ |
+   |---|---|---|
+   | **Monolithic** | সব সেবা একসাথে কার্নেলে | Linux, Unix |
+   | **Layered** | স্তরে স্তরে সাজানো, প্রতিটি স্তর নিচেরটির উপর নির্ভরশীল | THE OS |
+   | **Microkernel** | কার্নেলে শুধু ন্যূনতম, বাকিটা user space-এ | QNX, MINIX |
+   | **Modular** | মূলত monolithic, কিন্তু মডিউল চলাকালে লোড/আনলোড করা যায় | আধুনিক Linux |
+   | **Hybrid** | দুটোর মিশ্রণ | Windows NT, macOS |
+
+   Points to note
+   - **Kernel = ইঞ্জিন, Shell = ইন্টারফেস** — এই দুটি নাম উত্তরে অবশ্যই থাকা চাই।
+   - অপারেটিং সিস্টেমের দুটি মূল উদ্দেশ্য — ব্যবহারকারীর জন্য **সুবিধা (convenience)** এবং যন্ত্রের জন্য **দক্ষতা (efficiency)**।
 
 19. **(খ) Time shearing operating system and Real time operating system-এর মধ্যে পার্থক্য লিখুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1072 (ET: N/A)]*
 
-    Answer:
+   Answer: দুটোই একাধিক কাজ সামলায়, কিন্তু লক্ষ্য সম্পূর্ণ আলাদা — **টাইম-শেয়ারিং চায় সবার জন্য ন্যায্য ভাগ, রিয়েল-টাইম চায় নির্দিষ্ট সময়সীমা রক্ষা**।
 
-    | Point | Time-sharing OS | Real-time OS |
-    |---|---|---|
-    | Goal | Fair, responsive service to many interactive users | Guaranteed response within a strict deadline |
-    | Scheduling | Round robin / priority, fairness-oriented | Deadline-driven (e.g., rate-monotonic, EDF) |
-    | Missing a deadline | Just feels slow, no failure | Can be a system failure (hard real-time) |
-    | Example | A multi-user Unix server | Flight control system, pacemaker |
+   | বিষয় | Time-sharing OS | Real-time OS (RTOS) |
+   |---|---|---|
+   | মূল লক্ষ্য | প্রতিটি ব্যবহারকারী/কাজকে **ন্যায্য ভাগ** ও দ্রুত সাড়া দেওয়া | প্রতিটি কাজ **নির্দিষ্ট সময়সীমার (deadline) মধ্যে** শেষ করা |
+   | সময়ের নিশ্চয়তা | **নেই** — গড়ে দ্রুত, কিন্তু গ্যারান্টি নেই | **আছে** — সময় নির্ধারিত ও পূর্বানুমেয় (deterministic) |
+   | শিডিউলিং | Round Robin, নির্দিষ্ট time quantum | **অগ্রাধিকার-ভিত্তিক** preemptive |
+   | দেরি হলে | ব্যবহারকারীর বিরক্তি, কিন্তু ক্ষতি নেই | **সিস্টেম ব্যর্থ** — ভয়াবহ ক্ষতি হতে পারে |
+   | ভার্চুয়াল মেমরি | ব্যবহার করে | হার্ড রিয়েল-টাইমে **করে না** (পেজ ফল্টের সময় অনিশ্চিত) |
+   | একসাথে কাজ | অনেক ব্যবহারকারী ও অনেক কাজ | তুলনামূলক অল্প কিন্তু জরুরি কাজ |
+   | কার্নেল | সাধারণ | ছোট, দ্রুত, কম `interrupt latency` |
+   | উদাহরণ | UNIX, Linux, Windows, IBM VM/CMS | VxWorks, QNX, FreeRTOS, RTLinux |
+   | প্রয়োগ | অফিস, সার্ভার, ব্যক্তিগত কম্পিউটার | এয়ারব্যাগ, পেসমেকার, রোবট, ক্ষেপণাস্ত্র, শিল্পকারখানা |
+
+   পার্থক্যটি একটি উদাহরণে
+   ```
+      TIME-SHARING :
+         ৫০ জন ব্যবহারকারী একই সার্ভারে কাজ করছেন।
+         প্রত্যেকে পালা করে ১০ মিলিসেকেন্ড করে CPU পান।
+         কারও কাজ ১ সেকেন্ড দেরি হলে তিনি শুধু বিরক্ত হন।
+
+      REAL-TIME :
+         গাড়ির এয়ারব্যাগ নিয়ন্ত্রক।
+         সংঘর্ষ সনাক্তের ২০ মিলিসেকেন্ডের মধ্যে এয়ারব্যাগ খুলতেই হবে।
+         ১ সেকেন্ড দেরি হলে কাজটি সম্পূর্ণ ব্যর্থ।
+   ```
+
+   Points to note
+   - সবচেয়ে বড় ভুল ধারণা — **রিয়েল-টাইম মানে দ্রুত নয়, মানে সময়ের নিশ্চয়তা**। একটি RTOS গড়ে Windows-এর চেয়ে ধীরও হতে পারে, কিন্তু তার সর্বোচ্চ সময় নির্ধারিত।
+   - রিয়েল-টাইম দুই রকম — **হার্ড** (সময়সীমা ভাঙলে সম্পূর্ণ ব্যর্থতা) ও **সফট** (মান কমে, কিন্তু চলতে থাকে, যেমন ভিডিও স্ট্রিমিং)।
 
 20. **(ক) মাল্টি প্রোগ্রামিং অপারেটিং সিস্টেম কী? সচিত্র বর্ণনা করুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1092 (ET: N/A)]*
 
-    Answer: A multiprogramming operating system keeps several jobs in memory at once, running one on the CPU while the others wait, so that whenever the running job blocks for I/O, the CPU immediately switches to another ready job instead of sitting idle.
+   Answer: **মাল্টিপ্রোগ্রামিং অপারেটিং সিস্টেম** হলো এমন সিস্টেম, যেখানে **একাধিক প্রোগ্রাম একসাথে মূল মেমরিতে রাখা হয়**, এবং একটি প্রোগ্রাম I/O-র জন্য অপেক্ষা করতে শুরু করলে CPU সঙ্গে সঙ্গে অন্য একটি প্রোগ্রাম চালাতে শুরু করে।
 
-    ```mermaid
-    flowchart TD
-        M[Main Memory] --> J1[Job 1]
-        M --> J2[Job 2]
-        M --> J3[Job 3]
-        J1 -.CPU switches among ready jobs.-> CPU[(CPU)]
-        J2 -.-> CPU
-        J3 -.-> CPU
-    ```
-    - This maximises CPU utilisation, since there is almost always some job ready to use the CPU while others are doing I/O.
+   কেন এটি দরকার
+   ```
+      একটি CPU নির্দেশ  : প্রায় ১ ন্যানোসেকেন্ড
+      একটি ডিস্ক পড়া    : প্রায় ১০ মিলিসেকেন্ড
+
+      অর্থাৎ ডিস্ক পড়তে CPU-র চেয়ে প্রায় ১ কোটি গুণ বেশি সময় লাগে।
+      এই পুরো সময়টা CPU বসে থাকলে বিপুল অপচয় হয়।
+   ```
+
+   সচিত্র বর্ণনা
+   ```
+      মূল মেমরি (RAM)
+      +-----------------------------+
+      |  অপারেটিং সিস্টেম            |
+      +-----------------------------+
+      |  প্রোগ্রাম A                  |  <-- তিনটিই একসাথে
+      +-----------------------------+      মেমরিতে আছে
+      |  প্রোগ্রাম B                  |
+      +-----------------------------+
+      |  প্রোগ্রাম C                  |
+      +-----------------------------+
+      |  খালি জায়গা                  |
+      +-----------------------------+
+
+
+      সময়ের সাথে CPU কী করছে :
+
+      মাল্টিপ্রোগ্রামিং ছাড়া :
+         A চলে |------ A ডিস্কের অপেক্ষায় ------| A চলে |
+         CPU :  [ব্যস্ত] [      অলস, অপচয়        ] [ব্যস্ত]
+
+      মাল্টিপ্রোগ্রামিং সহ :
+         A :   [চলে ] [--- অপেক্ষা ---]      [চলে]
+         B :          [চলে] [-- অপেক্ষা --]
+         C :                [ চলে ]
+         CPU : [ব্যস্ত][ব্যস্ত][ ব্যস্ত ]      [ব্যস্ত]
+                        ^ CPU কখনো অলস থাকছে না
+   ```
+
+   কাজের ধাপ
+   ```
+      1. একাধিক প্রোগ্রাম একসাথে মেমরিতে লোড হয়
+      2. CPU প্রোগ্রাম A চালায়
+      3. A-র I/O দরকার হয়  ->  A Blocked অবস্থায় যায়
+      4. OS context switch করে CPU-কে B-র হাতে দেয়
+      5. A-র I/O শেষ হলে A আবার Ready সারিতে ফেরে
+      6. এভাবে CPU কখনো অলস থাকে না
+   ```
+
+   সুবিধা ও অসুবিধা
+
+   | সুবিধা | অসুবিধা |
+   |---|---|
+   | CPU-র ব্যবহার অনেক বেড়ে যায় | মেমরি ব্যবস্থাপনা জটিল হয় |
+   | Throughput (একক সময়ে শেষ হওয়া কাজের সংখ্যা) বাড়ে | CPU শিডিউলিং দরকার হয় |
+   | সম্পদের দক্ষ ভাগাভাগি | বেশি RAM লাগে |
+   | অপেক্ষার সময় কমে | এক প্রোগ্রাম থেকে অন্যটিকে সুরক্ষা দিতে হয় |
+
+   Points to note
+   - মাল্টিপ্রোগ্রামিংয়ে **সত্যিকারের সমান্তরাল কাজ হয় না** — একটি CPU-তে একবারে একটিই প্রোগ্রাম চলে। যা দূর হয় তা হলো **CPU-র অলস সময়**।
+   - **মাল্টিপ্রোগ্রামিং বনাম মাল্টিটাস্কিং**: মাল্টিপ্রোগ্রামিং প্রসেস বদলায় যখন সে **I/O-র জন্য আটকে যায়**; মাল্টিটাস্কিং বদলায় **নির্দিষ্ট সময়খণ্ড (quantum) শেষ হলে**, যাতে ব্যবহারকারী দ্রুত সাড়া পান। উদাহরণ — ব্যাংকিং সিস্টেম, রেলওয়ে সার্ভার।
 
 21. **Discuss the Operating System architecture and how it works?** *[BINA Assistant Programmer 2019 compact it 1155 (ET: IBA)]*
 
-    Answer: A typical OS architecture is layered: hardware at the bottom, the kernel directly above it (process, memory, device and file management), then the system-call interface, and finally shells/GUIs and user applications at the top.
+   Answer: An operating system is built in **layers**, each one hiding the messy detail of the layer below it. Applications sit at the top, hardware at the bottom, and the kernel is the privileged layer in between.
 
-    How it works
-    - Applications request services through system calls, which trap into the kernel.
-    - The kernel performs the privileged operation (e.g., reading a file, allocating memory) and returns control to the application.
-    - The scheduler continuously decides which process gets the CPU, and the memory manager keeps each process's data safely isolated, giving the appearance of many programs running smoothly and securely together.
+   ![Block diagram of an operating system sitting between the hardware at the bottom and the users and application programs at the top, showing that every application reaches the hardware only through the operating system](images/os-diagram-gfg.webp)
+
+   *Everything an application wants from the hardware must pass through the operating system. That single rule is what lets the OS enforce protection, share resources fairly, and present the same simple interface no matter what hardware is underneath. (Diagram: GeeksforGeeks, "Introduction of Operating System".)*
+
+   The architecture in detail
+   ```
+      +---------------------------------------------+
+      |   USER APPLICATIONS                         |  user mode
+      |   browser, editor, games, your program      |  (restricted)
+      +---------------------------------------------+
+      |   SHELL  /  GUI  /  system libraries        |
+      +---------------------------------------------+
+                    |  SYSTEM CALL  (the only doorway)
+                    v
+      +---------------------------------------------+
+      |   KERNEL                                    |  kernel mode
+      |   +------------+ +----------------------+   |  (privileged)
+      |   | Scheduler  | | Memory manager       |   |
+      |   +------------+ +----------------------+   |
+      |   | File system| | Device drivers / IPC |   |
+      |   +------------+ +----------------------+   |
+      +---------------------------------------------+
+      |   HARDWARE                                  |
+      |   CPU | RAM | disk | keyboard | network      |
+      +---------------------------------------------+
+   ```
+
+   How it works — the journey of one request
+   ```
+      1. Your program calls  printf("hello")
+      2. The C library turns it into the system call  write()
+      3. The CPU switches from USER MODE to KERNEL MODE (a trap)
+      4. The kernel checks you are allowed to do this
+      5. The kernel's device driver sends the characters to the screen
+      6. The CPU switches back to USER MODE
+      7. Your program continues on the next line
+   ```
+
+   Why two modes exist
+   - **User mode** — restricted. A program here cannot touch hardware, cannot read another process's memory, and cannot run privileged instructions. If it tries, the hardware raises an exception and the OS kills it.
+   - **Kernel mode** — unrestricted. Everything is allowed, which is why only the kernel is permitted to run here.
+   - This split is the entire basis of operating-system protection: a buggy or hostile program simply **cannot** reach the hardware without asking.
+
+   The common architectures
+
+   | Structure | Idea | Example |
+   |---|---|---|
+   | **Monolithic** | All services together in kernel space — fast, fragile | Linux, Unix |
+   | **Layered** | Strict layers, each using only the one below | THE OS |
+   | **Microkernel** | Minimum in the kernel, services in user space — safe, slower | QNX, MINIX |
+   | **Modular** | Monolithic, but modules load and unload at run time | Modern Linux |
+   | **Hybrid** | A mix of monolithic and microkernel | Windows NT, macOS |
+
+   Points to note
+   - The **system call** is the heart of the design. It is the only controlled doorway from user mode into kernel mode, and every file read, every network packet and every pixel drawn passes through one.
+   - Describing the architecture well in an exam means naming three things: the **layers**, the **two modes**, and the **system call** that joins them.
 
 22. **Difference between Multiprocessing and Multitasking.** *[Palli Sanchay Bank Assistant Database Administrator 2018 compact it 1169 (ET: N/A)]*
 
-    Answer: (Same distinction as Q6 above.)
+   Answer: **Multitasking uses one CPU and switches between tasks so fast that they seem simultaneous; multiprocessing uses two or more CPUs that really do run at the same time.**
 
-    - Multitasking runs many tasks concurrently on a single CPU via rapid switching; multiprocessing uses multiple physical CPUs/cores to run tasks truly simultaneously, giving genuine parallelism and higher throughput.
+   | Point | Multiprocessing | Multitasking |
+   |---|---|---|
+   | Number of CPUs | **Two or more** | **One** |
+   | Execution | **Truly parallel** | Interleaved — only one runs at any instant |
+   | Mechanism | Each process gets its own processor | Time slice (`quantum`) + context switching |
+   | Speed gain | **Real** — work genuinely finishes faster | None in raw computing; only less idle CPU time |
+   | Cost | Expensive — extra hardware needed | Cheap — software only |
+   | If one CPU fails | Others keep working (**fault tolerance**) | Everything stops |
+   | Purpose | Speed, performance and reliability | Share one CPU fairly, stay responsive |
+   | Example | A dual-processor server; a multi-core PC running 4 threads at once | Typing in Word while music plays, on a single-core PC |
+
+   Drawn out
+   ```
+      MULTIPROCESSING (two CPUs)
+
+         CPU1: [========== Process A ==========]
+         CPU2: [========== Process B ==========]
+               ^ A and B execute at the SAME MOMENT
+
+      MULTITASKING (one CPU)
+
+         CPU : [A][B][A][B][A][B][A][B] ...
+               ^ only one at a time, but switched so fast
+                 that it LOOKS simultaneous
+   ```
+
+   Points to note
+   - Every modern computer does **both at once**: a 4-core machine runs 4 things in genuine parallel (multiprocessing) and time-slices its other 200 processes across those 4 cores (multitasking).
+   - Two flavours of multiprocessing are worth naming — **SMP** (symmetric: all CPUs equal, one shared OS) and **AMP** (asymmetric: a master CPU directs the others).
 
 23. **Difference between Multitasking and Multiprogramming.** *[NWPGCL Assistant Engineer (CSE) 2018 compact it 1213 (ET: N/A)]*
 
-    Answer:
+   Answer: Multiprogramming and multitasking both keep several programs in memory on **one CPU**. The difference is **when the CPU switches**.
 
-    | Point | Multiprogramming | Multitasking |
-    |---|---|---|
-    | Goal | Maximise CPU utilisation by never leaving it idle | Give the illusion of several programs running at once, for user responsiveness |
-    | Switching trigger | Mainly when a job blocks for I/O | Also uses a timer, switching even if a job has not blocked, for fairness |
-    | User interaction | Originally batch-oriented, no interactivity | Interactive, time-shared among users/tasks |
-    | Relationship | The foundational concept | An evolution/refinement of multiprogramming with time-slicing for responsiveness |
+   - **Multiprogramming** switches only when the running process **blocks**, usually for I/O. Its aim is to stop the CPU sitting idle.
+   - **Multitasking** switches when a short **time slice** runs out, whether the process blocked or not. Its aim is to keep every task responsive.
+
+   | Point | Multiprogramming | Multitasking (time-sharing) |
+   |---|---|---|
+   | Number of CPUs | One | One |
+   | **When it switches** | When the running process **waits for I/O** | When its **time quantum** expires |
+   | Switching is | Non-preemptive by nature — the process gives up the CPU | **Preemptive** — the OS takes the CPU away |
+   | Main goal | Maximise **CPU utilisation** and throughput | Minimise **response time**, stay interactive |
+   | User interaction | Little or none | Direct and constant |
+   | A long job can | Hold the CPU for a long time | Never hold it beyond one quantum |
+   | Context switches | Fewer | Many more |
+   | Typical use | Batch and background systems — banking, billing | Interactive systems — Windows, Linux desktops |
+
+   Seen on a timeline
+   ```
+      MULTIPROGRAMMING - switch only on I/O
+
+         A : [===== runs long =====][waits I/O]
+         B :                        [===== runs =====]
+                                    ^ B had to wait for A to block
+
+      MULTITASKING - switch every quantum
+
+         A : [A][  ][A][  ][A][  ]
+         B : [  ][B][  ][B][  ][B]
+              ^ fixed slices, so B never waits long
+   ```
+
+   Points to note
+   - **Multitasking is multiprogramming plus a timer.** Every multitasking system is a multiprogramming system; the extra ingredient is the hardware timer interrupt that forces the switch.
+   - Keep three terms apart: **multiprogramming** (one CPU, switch on block), **multitasking** (one CPU, switch on quantum), **multiprocessing** (many CPUs, true parallelism).
 
 24. **Explain the functionalities of operating system.** *[ICT Ministry Assistant Programmer 2017 compact it 1239-1240 (ET: N/A)]*
 
-    Answer: Core functionalities of an operating system:
+   Answer: The operating system's job is to **manage every resource of the computer** and to give programs a simple, safe environment in which to run.
 
-    - Process management — creating, scheduling and terminating processes, and providing synchronisation.
-    - Memory management — allocating and tracking memory, and implementing virtual memory.
-    - File system management — organising, storing, naming and protecting files on storage devices.
-    - Device/I/O management — controlling hardware devices through drivers and buffering/spooling.
-    - Security and protection — authenticating users and controlling access to resources.
-    - User interface — providing a CLI or GUI so users and programs can interact with the system.
+   ![Diagram showing the main functions of an operating system — process management, memory management, file management, device management, security and user interface — arranged around the operating system at the centre](images/os-functions-gfg.webp)
+
+   *Each function manages one class of resource. Together they are the whole job of an operating system: decide who gets what, and make sure nobody can take what is not theirs. (Diagram: GeeksforGeeks, "Functions of Operating System".)*
+
+   | Function | What the OS actually does |
+   |---|---|
+   | **Process management** | Creates, schedules, suspends and terminates processes; performs context switching; handles deadlock and synchronisation |
+   | **Memory management** | Decides which process gets which part of RAM and when; allocates and frees it; runs paging and virtual memory; keeps processes apart |
+   | **File management** | Creates, reads, writes, renames and deletes files; maintains the directory tree; enforces permissions |
+   | **Device (I/O) management** | Controls all hardware through drivers; handles buffering, caching, spooling and interrupts |
+   | **Secondary storage management** | Tracks free space, allocates blocks, schedules disk access |
+   | **Security and protection** | Passwords and authentication, access control, stopping one process reading another's memory |
+   | **Resource allocation** | Decides which process gets the CPU, memory and devices, and in what order |
+   | **Job accounting** | Records how much CPU time, memory and disk each user or job consumed |
+   | **Error detection** | Watches for hardware faults and program errors and takes corrective action |
+   | **User interface** | Provides the `CLI` (shell) or `GUI` through which the user works |
+   | **Networking** | Lets the machine communicate with others |
+
+   The two goals behind all of it
+   ```
+      CONVENIENCE : make the hardware easy to use
+                    (you save a "file"; you never think
+                     about disk sectors and head positions)
+
+      EFFICIENCY  : make resource use optimal
+                    (CPU never idle, RAM never wasted,
+                     disk accesses minimised)
+   ```
+
+   Points to note
+   - A useful way to remember the list: the OS is a **manager of four things — processor, memory, devices, files** — plus **security** and a **user interface** wrapped around them.
+   - The OS is itself a program, but a privileged one: it runs in **kernel mode**, where it is the only software allowed to touch the hardware directly.
 
 ## Deadlock & Resource Allocation (23)
 
 1. **What is Deadlock? Given a scenery and find out the process is face deadlock sitiation?** *[IFIC Bank Officer IT 2025 compact it 1448 (ET: IFIC)]*
 
-   Answer: A deadlock is a state where a set of processes are each waiting for a resource held by another process in the same set, so none of them can ever proceed — they wait forever in a circular chain.
+   Answer: A `deadlock` is a state in which a set of processes are **each waiting for a resource held by another process in the same set**, so none of them can ever move forward. They wait forever.
 
-   Example scenario
-   - Process P1 holds resource R1 and requests R2.
-   - Process P2 holds resource R2 and requests R1.
-   - Neither can proceed: P1 waits for R2 (held by P2), and P2 waits for R1 (held by P1) — a circular wait, so both processes are deadlocked.
-   - This can be detected by drawing a Resource Allocation Graph: a cycle `P1 -> R2 -> P2 -> R1 -> P1` confirms the deadlock.
+   The everyday picture
+   ```
+      Two cars meet on a one-lane bridge, facing each other.
+
+      Car A cannot pass until Car B reverses.
+      Car B cannot pass until Car A reverses.
+      Neither reverses.
+
+      Nothing moves, ever. That is a deadlock.
+   ```
+
+   **A scenario — work out whether these processes are deadlocked**
+   ```
+      Time 1 : P1 requests R1   ->  free, so P1 is given R1
+      Time 2 : P2 requests R2   ->  free, so P2 is given R2
+      Time 3 : P1 requests R2   ->  held by P2, so P1 WAITS
+      Time 4 : P2 requests R1   ->  held by P1, so P2 WAITS
+   ```
+
+   Drawing the Resource Allocation Graph
+   ```
+         P1 ---- requests ----> R2
+         ^                       |
+         |                   assigned to
+      assigned to                |
+         |                       v
+         R1 <--- requests ---- P2
+
+      Follow the arrows:  P1 -> R2 -> P2 -> R1 -> P1
+
+      That is a CYCLE, and with single-instance resources
+      a cycle means DEADLOCK.
+   ```
+
+   **Verdict: yes, P1 and P2 are deadlocked.** P1 cannot continue until P2 releases R2, and P2 cannot continue until P1 releases R1. Neither will ever release, because neither can finish.
+
+   Checking the four conditions against this scenario
+
+   | Condition | Present here? |
+   |---|---|
+   | **Mutual exclusion** | Yes — R1 and R2 can be held by only one process at a time |
+   | **Hold and wait** | Yes — P1 holds R1 while waiting for R2 |
+   | **No preemption** | Yes — the OS cannot forcibly take R1 away from P1 |
+   | **Circular wait** | Yes — P1 → P2 → P1 |
+
+   All four hold at once, which is exactly what deadlock requires.
+
+   Points to note
+   - A **cycle** in a resource allocation graph proves deadlock **only when every resource has a single instance**. With multiple instances a cycle is necessary but not sufficient — you must check further with the Banker's Algorithm or the detection matrices.
+   - Deadlock is not the same as `starvation`. In deadlock nobody can ever proceed; in starvation the system runs fine but one unlucky low-priority process keeps being passed over.
 
 2. **The four conditions that are necessary for a resource deadlock to occur are mutual exclusion, hold and wait, no preemption and circular wait. Give an example to show that these conditions are not sufficient for a resource deadlock to occur.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1364 (ET: BUET)]*
 
-   Answer: All four conditions are necessary, but they only describe a "waits-for" cycle among requests — an actual deadlock also depends on the specific instance counts and requests, so the same four conditions can sometimes be present without an unresolvable deadlock. <!-- verify -->
+   Answer: The four conditions — **mutual exclusion, hold and wait, no preemption and circular wait** — must **all hold at the same time** for a deadlock to occur. Remove any one of them and deadlock becomes impossible. That is exactly the idea behind **deadlock prevention**.
 
-   - Example: two processes each hold one instance of a resource type that has 2 total instances, and each requests one more instance of the SAME type. If the resource type has multiple identical instances and none becomes free, this looks like the four conditions hold, but if one process's request could still be satisfied from a free instance elsewhere in the system, the "cycle" in the graph does not always guarantee deadlock unless every resource type involved has only the exact number of instances that makes the cycle unbreakable.
-   - The precise textbook counterexample: in a resource-allocation graph with multiple instances per resource type, a cycle is necessary but not sufficient for deadlock — if some instances of the resources in the cycle are still available elsewhere, the waiting processes may still be satisfied and the system escapes deadlock even though a cycle exists.
+   | # | Condition | What it means | How to break it |
+   |---|---|---|---|
+   | 1 | **Mutual exclusion** | At least one resource can be used by only **one** process at a time | Make resources **sharable** where possible (a read-only file can be shared). Use **spooling** — e.g. no process owns the printer; everyone writes to a queue |
+   | 2 | **Hold and wait** | A process holds at least one resource while waiting for another | Require a process to **request everything at once**, before it starts. Or require it to **release all it holds** before asking for more |
+   | 3 | **No preemption** | A resource cannot be forcibly taken away; it is released only voluntarily | Allow **preemption** — if a process asks for something unavailable, make it release everything it already holds and try again later |
+   | 4 | **Circular wait** | A closed chain exists: P1 waits for P2, P2 waits for P3, …, Pn waits for P1 | Impose a **total ordering** on resources and require that every process request them in **increasing order** only |
+
+   Why ordering kills circular wait — the clearest of the four
+   ```
+      Number the resources :  R1 < R2 < R3
+
+      Rule : a process may only request a HIGHER-numbered
+             resource than the highest it already holds.
+
+      Now a cycle is impossible. To close a circle, somewhere
+      a process would have to hold R3 and ask for R1 - which
+      the rule forbids.
+   ```
+
+   Which ones are practical in a real system
+
+   | Condition | Can it realistically be removed? |
+   |---|---|
+   | Mutual exclusion | **Usually not.** A printer or a write lock simply cannot be shared |
+   | Hold and wait | Possible, but wasteful — a process reserves resources it may not need for hours, and it can starve waiting for everything to be free at once |
+   | No preemption | Possible for things whose state can be saved (CPU, memory) — **not** for a printer halfway through a page |
+   | **Circular wait** | **Yes, and this is the one real systems actually use.** Ordering locks is standard practice in operating systems and databases |
+
+   Points to note
+   - The four conditions are **necessary and sufficient together**: all four → deadlock is possible; any one missing → deadlock is impossible.
+   - Prevention is only one of four strategies. The others are **avoidance** (Banker's Algorithm — grant a request only if the system stays in a safe state), **detection and recovery** (let it happen, find the cycle, then kill a process or preempt a resource), and **ignorance** (the "ostrich algorithm" — assume it is rare and just reboot; this is what Windows and Linux actually do).
 
 3. **(a) Define operating system. Why resource allocation graph used for deadlock detection?** *[Cadet College (Combined) Lecturer ICT 11.05.2025 compact it 1446 (ET: N/A)]*
 
    Answer:
 
-   - Operating system: system software that manages a computer's hardware and software resources and provides common services (process, memory, file and device management) for application programs.
-   - Why a Resource Allocation Graph (RAG) is used: it visually represents which process holds which resource and which process is requesting which resource, using process nodes, resource nodes, assignment edges and request edges. If the graph contains a cycle (and each resource type has only one instance), that cycle proves a deadlock exists, making detection systematic instead of manual reasoning about every process.
+   **Part 1 — Definition of an operating system**
+   - An `operating system` is the system software that acts as an **intermediary between the computer hardware and the user**. It manages all the machine's resources — CPU, memory, files and devices — and provides a controlled, convenient environment in which programs can run.
+   - Examples: Windows, Linux, macOS, Unix, Android, iOS.
+
+   **Part 2 — Why a Resource Allocation Graph is used for deadlock detection**
+
+   A `Resource Allocation Graph` (RAG) turns the whole allocation state of the system into a **picture**, so that deadlock becomes a simple question: *is there a cycle?*
+
+   ![Resource allocation graph showing processes drawn as circles and resources drawn as squares, with request edges pointing from a process to a resource it is waiting for and assignment edges pointing from a resource to the process currently holding it](images/resource-allocation-graph.webp)
+
+   *Follow the arrows. A request edge points from a process to what it wants; an assignment edge points from a resource back to whoever holds it. If you can follow the arrows and return to where you started, the processes in that loop are each waiting on one another. (Diagram: GeeksforGeeks, "Resource Allocation Graph (RAG) in Operating System".)*
+
+   What the graph is made of
+
+   | Element | Drawn as | Meaning |
+   |---|---|---|
+   | **Process** | A **circle** | A running process |
+   | **Resource** | A **square** (with a dot per instance) | A resource type |
+   | **Request edge** | Arrow **process → resource** | The process is **waiting** for it |
+   | **Assignment edge** | Arrow **resource → process** | The process currently **holds** it |
+
+   Why it works for detection
+   ```
+      Deadlock means circular wait.
+      Circular wait means: following "who waits for whom"
+      brings you back to where you started.
+      In a graph, that is exactly a CYCLE.
+
+      So:  detect deadlock  ==  detect a cycle
+   ```
+
+   The rule, stated carefully
+
+   | Situation | Conclusion |
+   |---|---|
+   | **No cycle** | **No deadlock** — guaranteed, in every case |
+   | Cycle, and every resource has a **single instance** | **Deadlock, definitely.** A cycle is necessary *and* sufficient |
+   | Cycle, but resources have **multiple instances** | **Deadlock is possible but not certain.** A cycle is necessary but not sufficient — check further with allocation and request matrices |
+
+   Why multiple instances change things
+   ```
+      If resource R has 2 instances and one of them is held by
+      a process OUTSIDE the cycle, that process may finish and
+      release its instance - which frees somebody in the cycle
+      and the loop breaks on its own.
+
+      With only 1 instance there is no such escape.
+   ```
+
+   Points to note
+   - The RAG is used for **detection**, not prevention. The system lets allocation happen, then periodically checks the graph for a cycle.
+   - It is also a very effective teaching and exam tool, because it converts an abstract waiting relationship into something you can literally trace with a finger.
 
 4. **What is Deadlock? Write Conditions for Deadlock and also write Deadlock.** *[BUET Assistant Programmer 21.06.2025 compact it 1434 (ET: BUET)]*
 
-   Answer: A deadlock is a situation where a group of processes are permanently blocked, each waiting for a resource that is held by another process in the same group.
+   Answer:
 
-   The four necessary conditions (Coffman conditions)
-   - Mutual exclusion — at least one resource must be non-shareable.
-   - Hold and wait — a process holds a resource while waiting for another.
-   - No preemption — a resource cannot be forcibly taken away.
-   - Circular wait — a closed chain of processes, each waiting for a resource held by the next.
+   **What is deadlock**
+   - A `deadlock` is a state in which a set of processes are each waiting for a resource held by another process in the same set, so **none of them can ever proceed**.
+
+   **The four necessary conditions**
+
+   | # | Condition | Meaning |
+   |---|---|---|
+   | 1 | **Mutual exclusion** | At least one resource is non-sharable — only one process can use it at a time |
+   | 2 | **Hold and wait** | A process is holding at least one resource while waiting to acquire another |
+   | 3 | **No preemption** | A resource cannot be forcibly taken from a process; it must be released voluntarily |
+   | 4 | **Circular wait** | A closed chain of processes exists, each waiting for a resource held by the next |
+
+   All four must hold **simultaneously**. Break any one and deadlock cannot occur.
+
+   **Deadlock handling — the four strategies**
+
+   | Strategy | Idea | Cost |
+   |---|---|---|
+   | **1. Prevention** | Design the system so that at least one of the four conditions can **never** happen | Low resource utilisation; restrictive |
+   | **2. Avoidance** | Allow the conditions, but grant a request **only if the system stays in a safe state** — the **Banker's Algorithm** | Needs to know every process's maximum need in advance; heavy computation |
+   | **3. Detection and recovery** | Let deadlock happen, detect it with a graph or matrix check, then recover | Recovery means killing processes or preempting resources — work is lost |
+   | **4. Ignorance (Ostrich Algorithm)** | Assume deadlock is rare; do nothing, and let the user reboot | Zero overhead — which is why **Windows and Linux actually do this** |
+
+   The Banker's Algorithm in one idea
+   ```
+      Before granting a request, pretend you granted it.
+      Then ask: "is there still some order in which ALL
+      processes can finish?"
+
+         Yes -> the state is SAFE   -> grant the request
+         No  -> the state is UNSAFE -> make the process wait
+   ```
+
+   Recovery methods, once deadlock is detected
+   - **Process termination** — kill all deadlocked processes, or kill them one at a time until the cycle breaks.
+   - **Resource preemption** — take a resource from one process and give it to another, then **roll back** the victim to a safe checkpoint.
+   - Choosing the victim uses cost factors: how long it has run, how much it has left, how many resources it holds, and whether it can be rolled back safely.
+
+   Points to note
+   - An **unsafe state is not the same as a deadlock**. Unsafe means deadlock *might* happen; the system may still get lucky. Avoidance is conservative — it refuses to enter an unsafe state at all.
+   - The one condition real systems actually attack is **circular wait**, by requiring locks to be taken in a fixed global order. The other three are too expensive or impossible to remove.
 
 5. **Banker's Algorithm: 5 processes P_0 through P_4; 3 resource types A (10 instances), B (5 instances), and C (7 instances). (a) Need matrix (b) Safe state or Unsafe. Snapshot at time T_0.** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1321 (ET: DU)]*
 
@@ -6145,144 +7319,963 @@ Answer:
 
 6. **(a) Explain Circular wait deadlock.** *[Titas Gas Assistant Engineer (CSE) 24.05.2024 compact it 415 (ET: BUET)]*
 
-   Answer: Circular wait is one of the four necessary conditions for deadlock: a set of processes `{P0, P1, ..., Pn}` exists such that P0 is waiting for a resource held by P1, P1 is waiting for a resource held by P2, and so on, until Pn is waiting for a resource held by P0 — closing the loop.
+   Answer: `Circular wait` is the fourth necessary condition for deadlock. It means a **closed chain of processes exists, where each process is waiting for a resource held by the next one in the chain** — and the last one is waiting on the first.
 
-   - Because every process in the cycle is waiting for the next one, and none will ever release its held resource, the entire cycle is permanently stuck.
-   - It can be broken by imposing a total ordering on resource types and requiring every process to request resources only in increasing order — this makes a circular chain of waits mathematically impossible.
+   The formal statement
+   ```
+      There exists a set of waiting processes {P0, P1, ..., Pn}
+      such that
+
+         P0 is waiting for a resource held by P1
+         P1 is waiting for a resource held by P2
+         ...
+         Pn is waiting for a resource held by P0
+
+      The chain closes on itself, so nobody at the front of the
+      queue can ever move.
+   ```
+
+   A picture with three processes
+   ```
+              holds R1              holds R2
+         P1 ----------+        P2 ----------+
+          ^           |         ^           |
+          |           v         |           v
+          |          waits      |          waits
+          |         for R2      |         for R3
+          |           |         |           |
+          +-----------+---------+-----------+
+                           |
+                           v
+                      P3 holds R3, waits for R1
+
+      Trace it :  P1 -> P2 -> P3 -> P1       A CLOSED LOOP
+   ```
+
+   The everyday picture
+   ```
+      Four cars arrive at a four-way crossing at the same
+      moment, and each one moves forward just far enough to
+      block the car on its left.
+
+      Every driver is waiting for the car in front to move.
+      The car in front is waiting for the car in front of IT.
+      The chain closes. Nobody can move. - Gridlock.
+   ```
+
+   **How circular wait is broken — resource ordering**
+
+   This is the condition real systems actually attack, because it is the only one that can be removed cheaply.
+   ```
+      Step 1 : Give every resource type a number
+                  R1 = 1,  R2 = 2,  R3 = 3
+
+      Step 2 : Rule - a process may request a resource only if
+               its number is HIGHER than the highest it already
+               holds.
+
+      Now trace what a cycle would need :
+         somebody in the loop must hold a high-numbered
+         resource and request a LOWER-numbered one.
+         The rule forbids exactly that.
+         -> a cycle can never form.
+   ```
+
+   Worked example of the rule in action
+   ```
+      WITHOUT ordering (deadlock):
+         P1 : lock(A) then lock(B)
+         P2 : lock(B) then lock(A)       <- opposite order
+         Result : P1 holds A wants B, P2 holds B wants A. Stuck.
+
+      WITH ordering (A < B, both must take A first):
+         P1 : lock(A) then lock(B)
+         P2 : lock(A) then lock(B)       <- same order
+         Result : whoever gets A first finishes; the other
+                  simply waits for A and never holds B. Safe.
+   ```
+
+   Points to note
+   - Circular wait **implies** hold-and-wait, but the reverse is not true. A process can hold and wait without any circle forming, and then there is no deadlock.
+   - In a resource allocation graph, circular wait is literally a **cycle**. With single-instance resources a cycle proves deadlock; with multiple instances it only makes deadlock possible.
+   - This ordering rule is standard advice in real programming: **always acquire your mutexes in the same global order**. It is the single most effective way to avoid deadlock in multithreaded code.
 
 7. **Give the necessary conditions for deadlock to occur. Is it possible to have deadlock involving only a single process? Explain your answer.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 422 (ET: BIBM)]*
 
-   Answer: The four necessary conditions are mutual exclusion, hold and wait, no preemption, and circular wait (as listed above).
+   Answer:
 
-   Can a single process deadlock?
-   - No, in the standard resource-deadlock model. Circular wait requires at least two processes forming a cycle; a single process cannot wait on a resource it itself is holding under normal request/allocation rules (most systems disallow a process from requesting a resource it already holds again in a way that would self-block).
-   - The only exception is a self-imposed logical deadlock, such as a single-threaded program trying to acquire a lock it already holds (without reentrant locking support) — this is sometimes called self-deadlock, but it is not the classical multi-process resource deadlock defined by the four Coffman conditions. <!-- verify -->
+   **Part 1 — The four necessary conditions**
+
+   | # | Condition | Meaning |
+   |---|---|---|
+   | 1 | **Mutual exclusion** | At least one resource is non-sharable — only one process may use it at a time |
+   | 2 | **Hold and wait** | A process holds at least one resource while waiting for another |
+   | 3 | **No preemption** | A resource cannot be forcibly taken away; it is released only voluntarily |
+   | 4 | **Circular wait** | A closed chain of waiting processes exists |
+
+   All four must hold **at the same time**.
+
+   **Part 2 — Is deadlock possible with only a single process?**
+
+   **No — not under the standard definition.** The reason is the **circular wait** condition.
+   ```
+      Circular wait requires a CHAIN of processes:
+         P0 waits for P1, P1 waits for P2, ... Pn waits for P0
+
+      With only one process there is no second process for it
+      to wait on, so no chain can close.
+      -> circular wait is impossible
+      -> deadlock (by the four-condition definition) is impossible
+   ```
+
+   The case people raise, and why it is not deadlock
+   ```
+      A single process locks a non-reentrant mutex twice:
+
+         lock(M);
+         lock(M);     <- blocks forever, waiting for ITSELF
+
+      The process is permanently stuck, and this is a real bug
+      called SELF-DEADLOCK or RECURSIVE DEADLOCK.
+   ```
+   - Some textbooks treat this as a **degenerate circular wait of length one** — a cycle `P → M → P` in the resource allocation graph — and so call it deadlock.
+   - Most textbooks, and the standard exam answer, say **no**: deadlock is defined over a *set* of processes, and a set of one cannot form a circular wait.
+
+   How to answer it in an exam
+   ```
+      "No. Circular wait requires at least two processes, so a
+       single process cannot deadlock under the standard
+       four-condition definition.
+
+       The one exception sometimes cited is self-deadlock,
+       where a process locks a non-reentrant resource it
+       already holds - a cycle of length one. It is a genuine
+       bug, but it is not deadlock in the classical sense."
+   ```
+   Writing both halves is the safest answer, because it shows you know the definition *and* the edge case.
+
+   Points to note
+   - The practical fix for self-deadlock is a **reentrant (recursive) mutex**, which lets the same thread lock it more than once and keeps a count.
+   - Deadlock always needs **at least two processes and at least two resources**. With one resource, a process either gets it or waits — no cycle can form.
 
 8. **Deadlock এর চারটি শর্ত লিখ।** *[BTCL - JAM ( Technical) 05.04.2024 compact it 381 (ET: BUET)]*
 
-   Answer: The four necessary conditions for deadlock: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait.
+   Answer: Deadlock-এর চারটি শর্ত — এই চারটিই **একসাথে** সত্য হলে তবেই deadlock ঘটতে পারে।
+
+   | # | শর্ত | অর্থ |
+   |---|---|---|
+   | ১ | **Mutual Exclusion** (পারস্পরিক বর্জন) | অন্তত একটি সম্পদ এমন, যা **একবারে একটিমাত্র** প্রসেস ব্যবহার করতে পারে — ভাগাভাগি করা যায় না |
+   | ২ | **Hold and Wait** (ধরে রেখে অপেক্ষা) | একটি প্রসেস অন্তত একটি সম্পদ **ধরে রেখে** আরেকটি সম্পদের জন্য **অপেক্ষা** করছে |
+   | ৩ | **No Preemption** (জোর করে কেড়ে নেওয়া যায় না) | কোনো প্রসেসের কাছ থেকে সম্পদ **জোর করে নেওয়া যায় না**; সে নিজে ছাড়লে তবেই ছাড়বে |
+   | ৪ | **Circular Wait** (চক্রাকার অপেক্ষা) | প্রসেসগুলোর একটি **বদ্ধ শৃঙ্খল** তৈরি হয় — P1 অপেক্ষা করে P2-র জন্য, P2 অপেক্ষা করে P3-র জন্য, … শেষেরটি অপেক্ষা করে P1-র জন্য |
+
+   উদাহরণ দিয়ে চারটিই দেখা
+   ```
+      P1 প্রিন্টার ধরে আছে, স্ক্যানার চায়
+      P2 স্ক্যানার ধরে আছে, প্রিন্টার চায়
+
+      1. Mutual exclusion : প্রিন্টার একসাথে দুজন ব্যবহার করতে পারে না  ✓
+      2. Hold and wait    : P1 প্রিন্টার ধরে রেখে স্ক্যানারের অপেক্ষায়     ✓
+      3. No preemption    : OS জোর করে P1-র কাছ থেকে প্রিন্টার নিতে পারে না ✓
+      4. Circular wait    : P1 -> P2 -> P1                              ✓
+
+      চারটিই সত্য  ->  DEADLOCK
+   ```
+
+   প্রতিটি শর্ত ভাঙার উপায় (Deadlock Prevention)
+
+   | শর্ত | কীভাবে ভাঙা যায় | বাস্তবে সম্ভব? |
+   |---|---|---|
+   | Mutual exclusion | সম্পদকে ভাগযোগ্য করা, spooling ব্যবহার | **সাধারণত না** — প্রিন্টার ভাগ করা যায় না |
+   | Hold and wait | শুরুতেই সব সম্পদ একসাথে চাইতে বাধ্য করা | সম্ভব, কিন্তু অপচয়ী |
+   | No preemption | জোর করে সম্পদ কেড়ে নেওয়ার অনুমতি দেওয়া | CPU ও মেমরির জন্য সম্ভব, প্রিন্টারের জন্য নয় |
+   | **Circular wait** | সম্পদগুলোকে ক্রমিক নম্বর দিয়ে **ক্রমবর্ধমান ক্রমে** চাইতে বাধ্য করা | **হ্যাঁ — বাস্তবে এটিই ব্যবহৃত হয়** |
+
+   Points to note
+   - মনে রাখার সহজ সূত্র: **M-H-N-C** — Mutual exclusion, Hold and wait, No preemption, Circular wait।
+   - চারটির **যেকোনো একটি** না থাকলেই deadlock অসম্ভব। এই নীতির উপরই দাঁড়িয়ে আছে deadlock prevention।
 
 9. **What is deadlock? Draw its diagram.** *[BKSP Assistant Programmer 13.07.2024 compact it 1457 (ET: N/A)]*
 
-   Answer: A deadlock is a permanent blocking state where each process in a set is waiting for a resource held by another process in the same set.
+   Answer: A `deadlock` is a permanent blocking state in which **each process in a set is waiting for a resource held by another process in the same set**, so none of them can ever proceed.
 
-   ```mermaid
-   flowchart LR
-       P1((P1)) -->|holds| R1[R1]
-       R1 -->|requested by| P2((P2))
-       P2 -->|holds| R2[R2]
-       R2 -->|requested by| P1
+   **Diagram — the Resource Allocation Graph**
    ```
-   - This is a Resource Allocation Graph. The cycle `P1 -> R1 -> P2 -> R2 -> P1` shows P1 and P2 are deadlocked, each waiting on a resource held by the other.
+      Circles = processes        Squares = resources
+
+           +------------------- requests ------------------+
+           |                                               |
+           v                                               |
+        +-----+                                        +-------+
+        | R1  |                                        |  P1   |
+        +-----+                                        +-------+
+           |                                               ^
+           |                                               |
+        assigned to                                     assigned to
+           |                                               |
+           v                                               |
+        +-------+                                      +-----+
+        |  P2   | -------------- requests ------------> | R2  |
+        +-------+                                      +-----+
+
+      Trace the arrows :
+
+         P1 --requests--> R2 --assigned to--> P2
+         P2 --requests--> R1 --assigned to--> P1
+
+      -> back to P1. That is a CYCLE, so P1 and P2 are deadlocked.
+   ```
+
+   The same thing drawn more compactly
+   ```
+         P1  ----- wants ----->  R2
+          ^                       |
+          |                    held by
+       held by                    |
+          |                       v
+         R1  <---- wants -----   P2
+   ```
+
+   What the diagram tells us
+
+   | Element | Symbol | Meaning |
+   |---|---|---|
+   | Process | Circle | A running process |
+   | Resource | Square | A resource type |
+   | **Request edge** | Arrow process → resource | The process is **waiting** for it |
+   | **Assignment edge** | Arrow resource → process | The process currently **holds** it |
+   | **Cycle** | A closed loop of arrows | Circular wait — deadlock (for single-instance resources) |
+
+   Reading the rule correctly
+   - **No cycle → no deadlock**, always.
+   - **Cycle + single-instance resources → deadlock, certainly.**
+   - **Cycle + multiple-instance resources → deadlock is possible but not certain**, because a process outside the loop holding a spare instance may finish and release it, breaking the loop on its own.
+
+   Points to note
+   - This two-process, two-resource picture is the **minimum possible deadlock**. You need at least two processes and two resources; one of either cannot form a cycle.
+   - Deadlock requires all four conditions at once — mutual exclusion, hold and wait, no preemption, and the circular wait that the cycle above makes visible.
 
 10. **(ক) Deadlock কী? Deadlock Handling করার বিভিন্ন উপায়সমূহ আলোচনা করুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 413 (ET: N/A)]*
 
-    Answer: A deadlock is a permanent stalemate among a set of processes, each holding a resource needed by another process in the set, none able to proceed.
+   Answer:
 
-    Ways to handle deadlock
-    - Prevention — design the system so at least one of the four necessary conditions can never hold (e.g., request all resources at once, or impose a resource ordering to rule out circular wait).
-    - Avoidance — grant a resource request only if it leaves the system in a safe state, using an algorithm like the Banker's Algorithm.
-    - Detection and recovery — allow deadlocks to happen, periodically run a detection algorithm (cycle check in the resource-allocation graph), and recover by process termination or resource preemption.
-    - Ignore the problem — the "ostrich algorithm", used by many general-purpose OSes (like Unix/Windows) since deadlocks are rare enough that the cost of prevention/avoidance is not worth it.
+   **Deadlock কী**
+   - `Deadlock` হলো এমন একটি অবস্থা, যেখানে একদল প্রসেসের **প্রত্যেকে সেই দলেরই অন্য একটি প্রসেসের দখলে থাকা সম্পদের জন্য অপেক্ষা করছে** — ফলে কেউই আর কখনো এগোতে পারে না।
+   ```
+      P1 প্রিন্টার ধরে আছে, স্ক্যানার চায়
+      P2 স্ক্যানার ধরে আছে, প্রিন্টার চায়
+      -> দুজনেই চিরকাল অপেক্ষা করবে
+   ```
+
+   **Deadlock Handling-এর চারটি উপায়**
+
+   | উপায় | মূল ধারণা | খরচ/সীমাবদ্ধতা |
+   |---|---|---|
+   | **১. Prevention (প্রতিরোধ)** | চারটি শর্তের অন্তত একটি যেন **কখনোই** না ঘটে, এমনভাবে সিস্টেম ডিজাইন করা | সম্পদের ব্যবহার কমে যায়, নিয়ম কড়া হয় |
+   | **২. Avoidance (এড়ানো)** | শর্তগুলো থাকতে দেওয়া, কিন্তু অনুরোধ মঞ্জুর করা **কেবল তখনই যখন সিস্টেম safe state-এ থাকে** — **Banker's Algorithm** | প্রতিটি প্রসেসের সর্বোচ্চ চাহিদা আগে থেকে জানতে হয়; হিসাব ভারী |
+   | **৩. Detection & Recovery (সনাক্ত ও উদ্ধার)** | deadlock ঘটতে দেওয়া, তারপর গ্রাফ বা ম্যাট্রিক্স দিয়ে সনাক্ত করে উদ্ধার করা | উদ্ধারে প্রসেস মারতে হয় — কাজ নষ্ট হয় |
+   | **৪. Ignorance (উপেক্ষা)** | "Ostrich Algorithm" — ধরে নেওয়া deadlock বিরল, কিছুই না করা | কোনো overhead নেই — **Windows ও Linux বাস্তবে এটিই করে** |
+
+   **১. Prevention — চারটি শর্তের একটি ভাঙা**
+
+   | শর্ত | ভাঙার উপায় | বাস্তবে সম্ভব? |
+   |---|---|---|
+   | Mutual exclusion | সম্পদ ভাগযোগ্য করা, spooling | সাধারণত না |
+   | Hold and wait | শুরুতেই সব সম্পদ একসাথে চাওয়া | সম্ভব, কিন্তু অপচয়ী |
+   | No preemption | জোর করে কেড়ে নেওয়ার অনুমতি | CPU/মেমরিতে সম্ভব, প্রিন্টারে নয় |
+   | **Circular wait** | সম্পদে ক্রমিক নম্বর দিয়ে ক্রমবর্ধমান ক্রমে চাওয়া বাধ্যতামূলক করা | **হ্যাঁ, বাস্তবে এটিই ব্যবহৃত** |
+
+   **২. Avoidance — Banker's Algorithm**
+   ```
+      অনুরোধ মঞ্জুর করার আগে ভান করুন মঞ্জুর করে দিয়েছেন।
+      তারপর প্রশ্ন করুন :
+         "এখনো কি এমন কোনো ক্রম আছে, যেখানে সব প্রসেস
+          একে একে শেষ করতে পারবে?"
+
+         হ্যাঁ  ->  SAFE state   ->  অনুরোধ মঞ্জুর করুন
+         না   ->  UNSAFE state ->  প্রসেসকে অপেক্ষা করান
+   ```
+
+   **৩. Detection & Recovery**
+   - **সনাক্তকরণ** — Resource Allocation Graph-এ চক্র (cycle) খোঁজা, অথবা একাধিক ইনস্ট্যান্স থাকলে detection matrix চালানো।
+   - **উদ্ধার দুই উপায়ে**:
+     - **Process termination** — সব deadlocked প্রসেস মেরে ফেলা, অথবা একটি একটি করে মারা যতক্ষণ না চক্র ভাঙে।
+     - **Resource preemption** — একটি প্রসেসের কাছ থেকে সম্পদ কেড়ে নিয়ে অন্যকে দেওয়া, এবং ভুক্তভোগী প্রসেসকে নিরাপদ checkpoint-এ **rollback** করা।
+   - কাকে "শিকার" (victim) বানানো হবে তা ঠিক হয় — কত সময় চলেছে, আর কতটুকু বাকি, কতগুলো সম্পদ ধরে আছে, rollback করা যাবে কিনা — এসব বিবেচনা করে।
+
+   Points to note
+   - **Unsafe state আর deadlock এক নয়।** Unsafe মানে deadlock *হতে পারে*; হয়তো হবে না। Avoidance সতর্ক — সে unsafe state-এ ঢুকতেই দেয় না।
+   - বাস্তবে সাধারণ অপারেটিং সিস্টেম deadlock নিয়ে মাথা ঘামায় না (উপায় ৪), কিন্তু **ডেটাবেস সিস্টেম অবশ্যই ঘামায়** — তারা নিয়মিত deadlock সনাক্ত করে একটি লেনদেন বাতিল (rollback) করে দেয়।
 
 11. **What are the four necessary condition of deadlock in an operating system?** *[Milk Vita Assistant Manager (CSE/MIS) 2023 compact it 472 (ET: N/A)]*
 
-    Answer: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait — all four must hold simultaneously for a deadlock to occur.
+   Answer: The four necessary conditions are **mutual exclusion, hold and wait, no preemption and circular wait**. All four must hold **at the same time** for deadlock to occur.
+
+   | # | Condition | Meaning | Example |
+   |---|---|---|---|
+   | 1 | **Mutual exclusion** | At least one resource is non-sharable — only one process can use it at a time | A printer cannot print two documents at once |
+   | 2 | **Hold and wait** | A process holds at least one resource while waiting to acquire another | P1 holds the printer and waits for the scanner |
+   | 3 | **No preemption** | A resource cannot be forcibly taken from a process; it must be released voluntarily | The OS cannot snatch the printer back mid-page |
+   | 4 | **Circular wait** | A closed chain exists: P1 waits for P2, P2 waits for P3, …, Pn waits for P1 | P1 → P2 → P1 |
+
+   All four shown together in one scenario
+   ```
+      P1 holds the PRINTER, wants the SCANNER
+      P2 holds the SCANNER, wants the PRINTER
+
+      1. Mutual exclusion : neither device can be shared       ✓
+      2. Hold and wait    : P1 holds one while waiting for the other ✓
+      3. No preemption    : the OS cannot take either back     ✓
+      4. Circular wait    : P1 -> P2 -> P1                     ✓
+
+      All four hold  ->  DEADLOCK
+   ```
+
+   Why "necessary" matters
+   ```
+      All four present  ->  deadlock is POSSIBLE
+      Any one missing   ->  deadlock is IMPOSSIBLE
+
+      This is exactly the basis of deadlock PREVENTION:
+      design the system so one condition can never occur.
+   ```
+
+   A memory aid
+   ```
+      M - Mutual exclusion
+      H - Hold and wait
+      N - No preemption
+      C - Circular wait
+
+      "MHNC"  -  or remember the printer/scanner story,
+                 which contains all four at once.
+   ```
+
+   Points to note
+   - Strictly, the four conditions are **necessary**, and together with the right request pattern they are **sufficient** — which is why some papers say "necessary and sufficient conditions". Both wordings appear in exams; the list of four is the same either way.
+   - The only one that real systems remove cheaply is **circular wait**, by numbering resources and requiring them to be requested in increasing order.
 
 12. **(a) What is deadlock in operating system (OS)? What are the four necessary and sufficient conditions behind deadlock?** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 490 (ET: N/A)]*
 
-    Answer: A deadlock in an OS is a state in which two or more processes are each waiting indefinitely for an event (typically resource release) that can only be triggered by one of the other waiting processes, so none of them ever proceeds.
+   Answer:
 
-    - The four conditions (Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait) are necessary — deadlock cannot occur unless all four hold. As shown earlier (Q2), they are not always strictly sufficient when multiple instances of a resource exist, but for single-instance resource types, all four holding together does guarantee deadlock.
+   **Part 1 — What is deadlock?**
+   - A `deadlock` in an operating system is a state where a set of processes are **each waiting for a resource held by another process in the same set**, so none of them can ever proceed. They remain blocked permanently.
+   ```
+      P1 holds R1 and requests R2
+      P2 holds R2 and requests R1
+
+      Neither will release what it holds, because neither can
+      finish. Both wait forever.
+   ```
+
+   **Part 2 — The four necessary and sufficient conditions**
+
+   | # | Condition | Meaning | Why it matters |
+   |---|---|---|---|
+   | 1 | **Mutual exclusion** | At least one resource can be used by only one process at a time | If everything were sharable, nobody would ever have to wait |
+   | 2 | **Hold and wait** | A process holds a resource while waiting for another | If a process held nothing while waiting, its wait would block nobody else |
+   | 3 | **No preemption** | A resource cannot be forcibly taken away | If the OS could snatch resources back, it could always break a jam |
+   | 4 | **Circular wait** | A closed chain of waiting processes exists | Without a closed loop, somebody at the end of the chain can always finish |
+
+   Why all four are needed **together**
+   ```
+      All four hold simultaneously  ->  deadlock CAN occur
+      Any single one is absent      ->  deadlock CANNOT occur
+
+      This is the whole basis of deadlock PREVENTION -
+      attack one condition and the problem disappears.
+   ```
+
+   Breaking each one in practice
+
+   | Condition | How to break it | Realistic? |
+   |---|---|---|
+   | Mutual exclusion | Make resources sharable; use **spooling** so no process owns the printer | Usually **not** possible |
+   | Hold and wait | Require all resources to be requested at once, before starting | Possible but wasteful, and can starve a process |
+   | No preemption | Make a blocked process release everything it holds and retry later | Works for CPU and memory, not for a printer mid-page |
+   | **Circular wait** | Number the resources; require requests in **increasing order** only | **Yes — this is what real systems use** |
+
+   Points to note
+   - Different textbooks say "necessary" and "necessary and sufficient". The safest exam answer names the four, says they must hold **simultaneously**, and adds that removing any one prevents deadlock.
+   - Keep deadlock separate from **starvation**: in deadlock nobody in the set can ever proceed; in starvation the system runs normally but one low-priority process is repeatedly passed over. Starvation can be fixed by **ageing**; deadlock cannot.
 
 13. **(b) A system has P processes each needing a maximum of m resources and a total of r resources available. Which conditions must hold to make the system deadlock free?** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 492 (ET: N/A)]*
 
-    Answer: A sufficient condition for deadlock freedom in this simple model:
+   Answer: The system is **guaranteed deadlock-free** when
 
-    - `r ≥ P × (m − 1) + 1`
-    - Reasoning: if every process can hold at most `(m − 1)` resources without being able to complete, then even in the worst case (every process holds `m−1` resources and is blocked waiting for one more), the system needs `P × (m−1)` resources tied up. One additional resource `(+1)` guarantees that at least one process can always get its final resource, complete, and release everything it holds — breaking any potential circular wait.
+   ```
+      r  >=  P x (m - 1) + 1
+   ```
+
+   where `P` = number of processes, `m` = maximum resources any one process needs, and `r` = total resources available.
+
+   **Why this works — the worst case argument**
+   ```
+      Think of the WORST possible situation the system can
+      reach without anybody finishing:
+
+      Every one of the P processes has grabbed (m - 1)
+      resources - that is, one short of what it needs.
+      Nobody can finish. Everybody waits.
+
+      Resources tied up in that worst case :
+
+            P x (m - 1)
+
+      Now add just ONE more resource to the system.
+      That spare resource must go to SOME process.
+      Whoever gets it now holds m resources - its full
+      maximum - so it CAN finish.
+
+      When it finishes it releases all m of its resources,
+      which frees the next process, and so on down the line.
+
+      -> Deadlock is impossible.
+      -> Minimum safe total :   r = P x (m - 1) + 1
+   ```
+
+   **A worked example**
+   ```
+      P = 3 processes,  m = 4 resources needed by each
+
+      Condition :  r >= 3 x (4 - 1) + 1 = 3 x 3 + 1 = 10
+
+      Check with r = 9 (one short) :
+         P1 holds 3, P2 holds 3, P3 holds 3   -> all 9 used
+         Each needs a 4th. None is free. DEADLOCK.
+
+      Check with r = 10 :
+         P1 holds 3, P2 holds 3, P3 holds 3   -> 9 used
+         1 resource still free -> give it to P1
+         P1 now has 4, finishes, releases all 4
+         -> 5 free, P2 finishes, then P3.  SAFE.
+   ```
+
+   **The general form, when processes need different amounts**
+
+   If process `Pi` has maximum need `Si`, the sufficient condition becomes
+   ```
+      Sum of all Si   <   m + n
+
+      equivalently     Sum of Si  <=  m + n - 1
+
+      where m = total resource units, n = number of processes
+   ```
+   - The reasoning is identical: it guarantees that at least one process can always reach its full maximum, finish, and release everything.
+
+   Points to note
+   - This is a **sufficient** condition, not a necessary one. A system with fewer resources may still avoid deadlock if the processes happen to request politely — but with `r ≥ P(m−1)+1` it is **guaranteed** safe no matter what order requests arrive in.
+   - The logic is the same one behind the **Banker's Algorithm**: make sure at least one process can always be fully satisfied, so the system can always unwind itself.
 
 14. **Name and define characteristics properties of the Deadlock situation in a computer system.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 677 (ET: N/A)]*
 
-    Answer: The characteristic properties are the four necessary (Coffman) conditions:
+   Answer: The characteristic properties of a deadlock situation are the **four necessary conditions**. A system is in deadlock only when all four are present **at the same time**.
 
-    - Mutual Exclusion — a resource can be held by only one process at a time.
-    - Hold and Wait — a process holding at least one resource is waiting to acquire additional resources held by others.
-    - No Preemption — a resource can be released only voluntarily by the process holding it.
-    - Circular Wait — a closed chain of two or more processes, each waiting for a resource held by the next member of the chain.
+   | # | Property | Definition |
+   |---|---|---|
+   | 1 | **Mutual exclusion** | At least one resource is held in a non-sharable mode — only one process may use it at a time, and any other process must wait |
+   | 2 | **Hold and wait** | A process is holding at least one resource and is simultaneously waiting to acquire additional resources held by others |
+   | 3 | **No preemption** | Resources cannot be forcibly removed from a process; they are released only voluntarily, after the process has finished with them |
+   | 4 | **Circular wait** | A set of waiting processes {P0, P1, …, Pn} exists such that P0 waits for a resource held by P1, P1 for one held by P2, …, and Pn for one held by P0 |
+
+   All four shown in one example
+   ```
+      P1 holds the PRINTER and requests the SCANNER
+      P2 holds the SCANNER and requests the PRINTER
+
+      Mutual exclusion : neither device is sharable          ✓
+      Hold and wait    : each holds one while wanting another ✓
+      No preemption    : the OS cannot take either back       ✓
+      Circular wait    : P1 -> P2 -> P1                       ✓
+
+      -> DEADLOCK
+   ```
+
+   Two further observable properties of a deadlocked system
+   - **It is permanent.** Unlike an ordinary wait, a deadlock never resolves itself. No amount of waiting helps, because the event each process waits for can never happen.
+   - **It spreads.** Any process that later requests a resource held by a deadlocked process joins the deadlock, so the blocked set grows over time.
+
+   Deadlock compared with its two look-alikes
+
+   | | Deadlock | Starvation | Livelock |
+   |---|---|---|---|
+   | Can the process ever proceed? | **Never** | Eventually, perhaps | Never, but it is not blocked |
+   | Is the process blocked? | Yes, blocked | Ready, but never scheduled | **Running**, but making no progress |
+   | Cause | Circular wait | Unfair priority scheduling | Processes politely yielding to each other forever |
+   | Cure | Prevention, avoidance, detection | **Ageing** (slowly raise priority) | Randomised back-off |
+
+   Points to note
+   - Remember the four as **M-H-N-C**: Mutual exclusion, Hold and wait, No preemption, Circular wait.
+   - The practical consequence of "all four, simultaneously" is **deadlock prevention** — remove any one condition by design and deadlock becomes impossible. The one real systems remove is circular wait, by numbering resources and requiring requests in increasing order.
 
 15. **(b) What are the conditions for deadlock situations? Explain briefly.** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (CSE) 13.09.2022 compact it 688 (ET: N/A)]*
 
-    Answer: (Same four conditions, briefly explained.)
+   Answer: Four conditions must hold **simultaneously** for a deadlock to occur.
 
-    - Mutual exclusion: at least one resource type must be non-shareable.
-    - Hold and wait: processes keep already-granted resources while requesting more.
-    - No preemption: resources can only be released voluntarily.
-    - Circular wait: a cyclic chain of processes each waiting on the next.
-    - All four together create a permanent standstill with no process able to make progress.
+   | # | Condition | Brief explanation |
+   |---|---|---|
+   | 1 | **Mutual exclusion** | At least one resource is non-sharable. Only one process can use it at a time; everyone else waits. *(A printer cannot print two jobs at once.)* |
+   | 2 | **Hold and wait** | A process keeps the resources it already has while asking for more. *(P1 holds the printer and waits for the scanner.)* |
+   | 3 | **No preemption** | A resource cannot be snatched back. The holding process must give it up voluntarily. *(The OS cannot take the printer mid-page.)* |
+   | 4 | **Circular wait** | A closed chain of waiting processes exists. *(P1 waits on P2, P2 waits on P1.)* |
+
+   Put together
+   ```
+      P1 holds PRINTER, wants SCANNER
+      P2 holds SCANNER, wants PRINTER
+
+      1 ✓ neither is sharable
+      2 ✓ each holds one while wanting the other
+      3 ✓ neither can be taken back
+      4 ✓ P1 -> P2 -> P1
+
+      -> all four at once -> DEADLOCK
+   ```
+
+   The key rule
+   ```
+      All four present  ->  deadlock is possible
+      Any one absent    ->  deadlock is IMPOSSIBLE
+   ```
+   This is the whole idea behind **deadlock prevention**: make sure, by design, that one of the four can never occur.
+
+   Which one is actually removed in practice
+   - **Circular wait**, by giving every resource a number and requiring that a process may only request resources in **increasing order**. A cycle would need somebody to hold a high number and request a lower one, which the rule forbids.
+   - The other three are too costly or impossible: a printer cannot be made sharable, demanding all resources up front wastes them, and a half-printed page cannot be preempted.
+
+   Points to note
+   - Remember them as **M-H-N-C** — Mutual exclusion, Hold and wait, No preemption, Circular wait.
+   - "Acquire your locks in the same global order" is this exact rule applied to real multithreaded programming, and it is the single most effective deadlock cure a programmer has.
 
 16. **Banker's Algorithm: 5 processes P_0 through P_4; 3 resource types A (10 instances), B (5 instances), and C (7 instances). Snapshot at time T_0. Check that Request ≤ Available. Executing safety algorithm shows that sequence ⟨P_1, P_3, P_4, P_0, P_2⟩ satisfies safety requirement.** *[RAKUB Maintenance Engineer (PO) 05.10.2021 compact it 855 (ET: N/A)]*
 
-    Answer: Using the same standard snapshot as Q5 above (Available = (3,3,2), Need computed as Max − Allocation), the alternative sequence given in the question can also be verified as safe.
+   Answer: *(The snapshot numbers were not printed with the question, so the standard textbook snapshot — the same one used in Q5 above — is used to verify the sequence the question gives.)*
 
-    - P1: Need(1,2,2) ≤ (3,3,2)? Yes → Available becomes (5,3,2).
-    - P3: Need(0,1,1) ≤ (5,3,2)? Yes → Available becomes (7,4,3).
-    - P4: Need(4,3,1) ≤ (7,4,3)? Yes → Available becomes (7,4,5).
-    - P0: Need(7,4,3) ≤ (7,4,5)? Yes → Available becomes (7,5,5).
-    - P2: Need(6,0,0) ≤ (7,5,5)? Yes.
+   **The snapshot at time T₀**
 
-    - The sequence `<P1, P3, P4, P0, P2>` does indeed satisfy the safety requirement — every process's Need is covered by Available at its turn, confirming the system is in a safe state. Note that a system can have more than one valid safe sequence; this and the `<P1,P3,P0,P2,P4>` sequence from Q5 are both valid.
+   | Process | Allocation (A B C) | Max (A B C) | **Need = Max − Allocation** |
+   |---|---|---|---|
+   | P0 | 0 1 0 | 7 5 3 | **7 4 3** |
+   | P1 | 2 0 0 | 3 2 2 | **1 2 2** |
+   | P2 | 3 0 2 | 9 0 2 | **6 0 0** |
+   | P3 | 2 1 1 | 2 2 2 | **0 1 1** |
+   | P4 | 0 0 2 | 4 3 3 | **4 3 1** |
+
+   ```
+      Total resources : A = 10 , B = 5 , C = 7
+      Total allocated : A = 7  , B = 2 , C = 5
+      ---------------------------------------------
+      AVAILABLE       : A = 3  , B = 3 , C = 2
+   ```
+
+   **Step 1 — check that Request ≤ Available**
+
+   Before the safety algorithm runs at all, the Banker's Algorithm makes two checks on any incoming request:
+   ```
+      1. Request_i <= Need_i       (is the process asking for more
+                                    than it ever declared it would?)
+                                    If not -> ERROR, the process lied.
+
+      2. Request_i <= Available    (are the resources there right now?)
+                                    If not -> the process must WAIT.
+
+      Only if BOTH pass does the system pretend to grant it and run
+      the SAFETY ALGORITHM.
+   ```
+
+   **Step 2 — verify the sequence ⟨P1, P3, P4, P0, P2⟩**
+
+   | Step | Process | Need | Available before | Need ≤ Available? | Available after it releases |
+   |---|---|---|---|---|---|
+   | 1 | **P1** | 1 2 2 | **3 3 2** | ✓ Yes | 3+2, 3+0, 2+0 = **5 3 2** |
+   | 2 | **P3** | 0 1 1 | **5 3 2** | ✓ Yes | 5+2, 3+1, 2+1 = **7 4 3** |
+   | 3 | **P4** | 4 3 1 | **7 4 3** | ✓ Yes | 7+0, 4+0, 3+2 = **7 4 5** |
+   | 4 | **P0** | 7 4 3 | **7 4 5** | ✓ Yes | 7+0, 4+1, 5+0 = **7 5 5** |
+   | 5 | **P2** | 6 0 0 | **7 5 5** | ✓ Yes | 7+3, 5+0, 5+2 = **10 5 7** |
+
+   ```
+      Every process's Need was covered by Available at its turn,
+      and at the end Available returns to the full total (10, 5, 7).
+
+      ->  the sequence <P1, P3, P4, P0, P2> IS a safe sequence
+      ->  the system is in a SAFE STATE
+   ```
+
+   Note the release step
+   ```
+      When a process finishes it gives back everything it HELD -
+      its ALLOCATION row, not its Need row.
+
+      P1 held (2,0,0), so Available 3,3,2  ->  5,3,2
+   ```
+   Forgetting this and adding the Need instead is the commonest mistake in this question.
+
+   **A system can have more than one safe sequence**
+   - Q5 found `⟨P1, P3, P0, P2, P4⟩` and this question gives `⟨P1, P3, P4, P0, P2⟩`. **Both are valid.** The safety algorithm only has to find **one** safe sequence; it does not matter which.
+
+   Points to note
+   - **Safe state ≠ no deadlock is possible ever.** It means *there exists an order in which every process can finish*. An **unsafe** state is not a deadlock either — it merely means the system can no longer guarantee a way out, so the Banker's Algorithm refuses to enter it.
+   - The algorithm's limitation is that **every process must declare its maximum need in advance**, which is unrealistic for most real programs. That is why real operating systems do not use it, while database and resource-allocation systems sometimes do.
 
 17. **(a) What is Artificial Intelligence (AI)? What are the necessary conditions for a deadlock in an operating system?** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 890 (ET: N/A)]*
 
-    Answer:
+   Answer:
 
-    - Artificial Intelligence (AI): the branch of computer science concerned with building systems that can perform tasks normally requiring human intelligence, such as learning, reasoning and decision-making.
-    - Necessary conditions for deadlock: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait.
+   **Part 1 — What is Artificial Intelligence?**
+   - `Artificial Intelligence` (AI) is the branch of computer science that builds machines able to perform tasks that normally require **human intelligence** — learning from experience, reasoning, understanding language, recognising images and making decisions.
+   - Main sub-fields: **Machine Learning** (learning patterns from data), **Deep Learning** (neural networks with many layers), **Natural Language Processing**, **Computer Vision**, **Robotics** and **Expert Systems**.
+   - Examples: ChatGPT, Google Translate, face unlock, self-driving cars, spam filters, recommendation systems.
+   - Types by capability: **Narrow AI** (good at one task — all AI today), **General AI** (human-level across all tasks — not yet achieved), **Super AI** (beyond human — hypothetical).
+
+   **Part 2 — The four necessary conditions for deadlock**
+
+   | # | Condition | Meaning |
+   |---|---|---|
+   | 1 | **Mutual exclusion** | At least one resource is non-sharable — only one process may use it at a time |
+   | 2 | **Hold and wait** | A process holds at least one resource while waiting to acquire another |
+   | 3 | **No preemption** | A resource cannot be forcibly taken; it is released only voluntarily |
+   | 4 | **Circular wait** | A closed chain of waiting processes exists — P1 waits on P2, P2 on P3, …, Pn on P1 |
+
+   All four together
+   ```
+      P1 holds R1 and wants R2
+      P2 holds R2 and wants R1
+
+      Mutual exclusion ✓   Hold and wait ✓
+      No preemption   ✓   Circular wait ✓   ->  DEADLOCK
+   ```
+
+   The rule to state in the exam
+   ```
+      All four must hold SIMULTANEOUSLY.
+      Remove any one and deadlock becomes impossible.
+   ```
+
+   Points to note
+   - *(The two parts of this question are unrelated — the paper combined an AI definition with an OS question. Answer each briefly and separately; do not try to connect them.)*
+   - For deadlock, remember **M-H-N-C**. For AI, the safest one-line definition is "machines performing tasks that normally require human intelligence".
 
 18. **What is Deadlock? Explain two situations where deadlock condition occurs.** *[Janata Bank Assistant System Administrator 2021 compact it 938 (ET: N/A)]*
 
-    Answer: A deadlock is a state where a set of processes are blocked forever, each holding a resource needed by another process in the same set.
+   Answer:
 
-    Two example situations
-    - Two processes each hold one of two printers and each request the other's printer — neither can proceed (classic circular wait).
-    - Two database transactions each lock a different row and then try to update the row locked by the other, both waiting indefinitely for the other's lock to be released.
+   **What is deadlock**
+   - A `deadlock` is a state in which a set of processes are each waiting for a resource held by another process in the same set, so **none of them can ever proceed**.
+
+   **Situation 1 — Two processes, two resources (the classic case)**
+   ```
+      Process P1 : lock(Printer)  ...  then asks for Scanner
+      Process P2 : lock(Scanner)  ...  then asks for Printer
+
+      Timeline :
+         t1 : P1 gets the Printer
+         t2 : P2 gets the Scanner
+         t3 : P1 asks for the Scanner  ->  blocked, P2 has it
+         t4 : P2 asks for the Printer  ->  blocked, P1 has it
+
+      Neither will release, because neither can finish.
+      Circular wait :  P1 -> P2 -> P1
+   ```
+   - This is the commonest real-world deadlock, and it is caused by the two processes taking the **same two locks in opposite order**.
+
+   **Situation 2 — Database transactions on two rows**
+   ```
+      Transaction T1 : UPDATE accounts SET bal=bal-500 WHERE id=1;
+                       UPDATE accounts SET bal=bal+500 WHERE id=2;
+
+      Transaction T2 : UPDATE accounts SET bal=bal-200 WHERE id=2;
+                       UPDATE accounts SET bal=bal+200 WHERE id=1;
+
+      T1 locks row 1, then wants row 2.
+      T2 locks row 2, then wants row 1.
+
+      -> Both wait forever.
+   ```
+   - Databases handle this differently from operating systems: a DBMS **detects** the cycle and automatically **rolls back** one transaction (the "victim"), so the other can proceed. The application just sees a "deadlock detected, transaction aborted" error and retries.
+
+   **A third situation worth knowing — the dining philosophers**
+   ```
+      Five philosophers sit around a table with five chopsticks,
+      one between each pair. Each needs BOTH neighbouring
+      chopsticks to eat.
+
+      If every philosopher picks up the chopstick on their left
+      at the same moment, each holds one and waits for the one
+      on their right - which their neighbour is holding.
+
+      -> a perfect circular wait among five processes.
+   ```
+
+   How both situations are cured
+   - **Order the resources.** If both P1 and P2 are required to take the printer *before* the scanner, no cycle can form — whoever gets the printer first simply finishes.
+   - In databases, the same rule applies: **always update rows in a fixed order** (for example, by ascending primary key).
+
+   Points to note
+   - Every one of these examples is really the same bug: **two parties acquiring the same two resources in opposite order**. Spotting that pattern is enough to spot deadlock in real code.
+   - Ordinary operating systems usually ignore deadlock and let the user reboot. **Databases cannot** — they detect it and roll back, because losing a transaction is far better than freezing the bank.
 
 19. **A, B two resources. Two processes (P1 and P2) share these resources. When a process request for a resources, if that resource is free then it will be allocated with that resources. If the resources are not free then the process will halt. Now the scenario is:** *[DPDC ( Technical part) JAM (ICT) 2020 compact it 973 (ET: BUET)]*
 
-    Answer: The exact request sequence was not printed with the question, so the standard two-process, two-resource deadlock scenario is shown.
+   Answer: *(The exact request sequence was not printed with the question, so the standard two-process, two-resource scenario that this question describes is worked through below.)*
 
-    - P1 requests and is granted A; P2 requests and is granted B.
-    - P1 then requests B (held by P2) and halts, waiting.
-    - P2 then requests A (held by P1) and halts, waiting.
-    - Neither process can proceed: P1 waits for B, held by P2, which is waiting for A, held by P1 — a circular wait, so P1 and P2 are deadlocked.
+   The rules given in the question
+   ```
+      - A process requests a resource
+      - If the resource is FREE    -> it is allocated
+      - If the resource is NOT free -> the process HALTS and waits
+      - Resources A and B are shared by P1 and P2
+   ```
+
+   **The deadlock sequence**
+   ```
+      Time   Event                                  Result
+      ----   ------------------------------------   ---------------------
+      t1     P1 requests A                          A is free  -> granted
+      t2     P2 requests B                          B is free  -> granted
+      t3     P1 requests B                          B held by P2 -> P1 HALTS
+      t4     P2 requests A                          A held by P1 -> P2 HALTS
+
+      Now:  P1 holds A, waiting for B
+            P2 holds B, waiting for A
+
+      Neither can continue, and neither will release what it
+      holds, because releasing only happens when a process
+      finishes.  ->  DEADLOCK
+   ```
+
+   The resource allocation graph
+   ```
+         P1 ---- wants ----> B
+          ^                  |
+          |               held by
+       held by               |
+          |                  v
+          A <--- wants ---- P2
+
+      Cycle :  P1 -> B -> P2 -> A -> P1     ->  deadlock confirmed
+   ```
+
+   **A sequence that does NOT deadlock, for comparison**
+   ```
+      t1     P1 requests A      -> granted
+      t2     P1 requests B      -> granted   (P1 now has both)
+      t3     P2 requests A      -> held by P1, P2 waits
+      t4     P1 finishes, releases A and B
+      t5     P2 gets A, then B, and finishes
+
+      P2 waited, but it was never stuck - P1 could always
+      finish. This is a WAIT, not a deadlock.
+   ```
+   - The lesson: **waiting is not deadlock**. Deadlock only exists when the wait can never end.
+
+   How to prevent it here
+   - **Order the resources**: require every process to request **A before B**. Then P2 can never hold B while wanting A, so the cycle cannot form.
+   - Or **request both at once**: a process gets A and B together or neither, which removes hold-and-wait.
+
+   Points to note
+   - Checking for deadlock is mechanical: write down who **holds** what and who **wants** what, draw the arrows, and look for a closed loop.
+   - With single-instance resources like A and B here, **a cycle is proof of deadlock** — no further checking is needed.
 
 20. **What is Operating Systems Deadlock? কীভাবে Deadlock দূর করা যায়?** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1019 (ET: N/A)]*
 
-    Answer: A deadlock is a state where a group of processes are permanently blocked because each is waiting for a resource held by another member of the same group.
+   Answer:
 
-    Removing/handling a deadlock
-    - Process termination — kill one or more processes in the cycle (abort all at once, or abort one at a time until the cycle breaks).
-    - Resource preemption — forcibly take a resource from one process and give it to another, then roll the victim process back to a safe checkpoint.
-    - Prevention/avoidance beforehand — stop deadlocks from ever forming, using techniques such as the Banker's Algorithm or resource ordering.
+   **Deadlock কী**
+   - অপারেটিং সিস্টেমে `deadlock` হলো এমন অবস্থা, যেখানে একদল প্রসেসের প্রত্যেকে সেই দলেরই অন্য একটি প্রসেসের দখলে থাকা সম্পদের অপেক্ষায় আটকে আছে — কেউই আর কখনো এগোতে পারে না।
+   ```
+      P1 প্রিন্টার ধরে আছে, স্ক্যানার চায়
+      P2 স্ক্যানার ধরে আছে, প্রিন্টার চায়
+      -> দুজনেই চিরকাল অপেক্ষা করবে
+   ```
+   - এর জন্য চারটি শর্ত **একসাথে** থাকতে হয় — Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait।
+
+   **কীভাবে Deadlock দূর করা যায়**
+
+   **১. Prevention — চারটি শর্তের একটি ভেঙে দেওয়া**
+
+   | শর্ত | ভাঙার উপায় |
+   |---|---|
+   | Mutual exclusion | সম্পদকে ভাগযোগ্য করা; প্রিন্টারের জন্য **spooling** — কেউ প্রিন্টার দখল করে না, সবাই কিউতে লেখে |
+   | Hold and wait | প্রসেস শুরুর আগেই **সব সম্পদ একসাথে** চাইতে বাধ্য করা, অথবা নতুন কিছু চাওয়ার আগে হাতে থাকা সব ছেড়ে দিতে বাধ্য করা |
+   | No preemption | কোনো প্রসেস আটকে গেলে তার হাতের সব সম্পদ **জোর করে নিয়ে নেওয়া**, পরে আবার চেষ্টা করতে দেওয়া |
+   | **Circular wait** | সম্পদগুলোকে **ক্রমিক নম্বর** দিয়ে কেবল **ক্রমবর্ধমান ক্রমে** চাইতে বাধ্য করা — বাস্তবে এটিই ব্যবহৃত হয় |
+
+   **২. Avoidance — Banker's Algorithm**
+   ```
+      প্রতিটি অনুরোধের আগে ভান করুন মঞ্জুর করেছেন, তারপর দেখুন
+      সব প্রসেস শেষ করার মতো কোনো নিরাপদ ক্রম (safe sequence)
+      এখনো আছে কিনা।
+
+         আছে   ->  SAFE   ->  মঞ্জুর করুন
+         নেই   ->  UNSAFE ->  অপেক্ষা করান
+   ```
+
+   **৩. Detection & Recovery**
+   - **সনাক্তকরণ** — Resource Allocation Graph-এ **চক্র (cycle)** খোঁজা; একাধিক ইনস্ট্যান্স থাকলে detection matrix চালানো।
+   - **উদ্ধার**:
+     - **Process termination** — সব deadlocked প্রসেস মেরে ফেলা, অথবা একটি একটি করে মারা যতক্ষণ না চক্র ভাঙে।
+     - **Resource preemption** — একটি প্রসেস থেকে সম্পদ কেড়ে নিয়ে অন্যকে দেওয়া, এবং ভুক্তভোগীকে নিরাপদ checkpoint-এ **rollback** করা।
+
+   **৪. Ignorance (Ostrich Algorithm)**
+   - ধরে নেওয়া হয় deadlock খুব বিরল, তাই কিছুই করা হয় না — হলে ব্যবহারকারী রিবুট করবেন। কোনো overhead নেই বলেই **Windows ও Linux বাস্তবে এটিই করে**।
+
+   Points to note
+   - সবচেয়ে ব্যবহারিক সমাধান **circular wait ভাঙা** — অর্থাৎ সব প্রোগ্রামকে একই নির্দিষ্ট ক্রমে lock নিতে বাধ্য করা। মাল্টিথ্রেডেড প্রোগ্রামিংয়ে এটিই সবচেয়ে কার্যকর পরামর্শ।
+   - **ডেটাবেস কখনো deadlock উপেক্ষা করে না** — তারা চক্র সনাক্ত করে একটি লেনদেন স্বয়ংক্রিয়ভাবে rollback করে দেয়, কারণ ব্যাংকের সিস্টেম জমে যাওয়ার চেয়ে একটি লেনদেন বাতিল করা অনেক ভালো।
 
 21. **(d) Define Deadlock. Write down the necessary conditions for deadlock.** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1026 (ET: N/A)]*
 
-    Answer: A deadlock is a situation in which two or more processes are unable to proceed because each is waiting for a resource that is held by another process in the same set, resulting in a permanent standstill.
+   Answer:
 
-    - Necessary conditions: Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait.
+   **Definition**
+   - A `deadlock` is a state in which a set of processes are **each waiting for a resource held by another process in the same set**, so none of them can ever proceed. The waiting is permanent, because the event each one waits for can never happen.
+
+   **The four necessary conditions**
+
+   | # | Condition | Meaning |
+   |---|---|---|
+   | 1 | **Mutual exclusion** | At least one resource is non-sharable — only one process may use it at a time |
+   | 2 | **Hold and wait** | A process holds at least one resource while waiting to acquire another |
+   | 3 | **No preemption** | A resource cannot be forcibly taken from a process; it is released only voluntarily |
+   | 4 | **Circular wait** | A closed chain of waiting processes exists: P0 waits on P1, P1 on P2, …, Pn on P0 |
+
+   All four must hold **at the same time**.
+
+   One example containing all four
+   ```
+      P1 holds the PRINTER and requests the SCANNER
+      P2 holds the SCANNER and requests the PRINTER
+
+      1 ✓ neither device is sharable
+      2 ✓ each holds one while waiting for the other
+      3 ✓ the OS cannot take either back
+      4 ✓ P1 -> P2 -> P1
+
+      -> DEADLOCK
+   ```
+
+   The consequence worth stating
+   ```
+      All four present  ->  deadlock is possible
+      Any one missing   ->  deadlock is IMPOSSIBLE
+
+      This is exactly the basis of deadlock PREVENTION.
+   ```
+
+   Points to note
+   - Remember the four as **M-H-N-C**.
+   - The one condition real systems remove is **circular wait**, by numbering resources and requiring every process to request them in **increasing order**. A cycle would need somebody to hold a high number and ask for a lower one, which the rule forbids.
 
 22. **Four condition of deadlock in Operating System. Suppose, n processes, P_1, P_2...P_n share m identical resource units which can be reserved and released one at a time. The maximum resources request of process P_i is S_i, where S_i>0. Which one is sufficient condition for ensuring that deadlock doesn't occur?** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1036 (ET: BUET)]*
 
-    Answer: The four conditions are Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait.
+   Answer:
 
-    Sufficient condition for this scenario
-    - The system is guaranteed deadlock-free if: `Σ S_i ≤ m + n − 1` for `i = 1` to `n`.
-    - Reasoning: this ensures that at least one process can always be fully satisfied even if every other process has requested one less than its maximum — that process can finish, release its resources, and let the rest proceed in turn, exactly the logic behind the Banker's Algorithm's safety check.
+   **Part 1 — The four conditions of deadlock**
+
+   | # | Condition | Meaning |
+   |---|---|---|
+   | 1 | **Mutual exclusion** | At least one resource is non-sharable |
+   | 2 | **Hold and wait** | A process holds a resource while waiting for another |
+   | 3 | **No preemption** | A resource cannot be forcibly taken away |
+   | 4 | **Circular wait** | A closed chain of waiting processes exists |
+
+   **Part 2 — The sufficient condition for this scenario**
+
+   Given `n` processes `P1 … Pn` sharing `m` identical resource units, where process `Pi` has maximum need `Si > 0`, the system is **guaranteed deadlock-free** when
+
+   ```
+      S1 + S2 + ... + Sn   <   m + n
+
+      equivalently         Sum of Si   <=   m + n - 1
+   ```
+
+   **Why this works**
+   ```
+      Think of the worst case the system can reach with
+      nobody able to finish:
+
+      Every process Pi holds (Si - 1) units - one short of
+      what it needs. Nobody can complete.
+
+      Units tied up in that worst case :
+
+         Sum of (Si - 1)  =  Sum of Si  -  n
+
+      For this deadlocked state to be REACHABLE, the system
+      must actually have that many units:
+
+         m  >=  Sum of Si  -  n
+
+      So deadlock becomes IMPOSSIBLE exactly when
+
+         m  <  Sum of Si  -  n   is FALSE
+         i.e. when   Sum of Si  <  m + n
+
+      Then at least one process must receive its full Si,
+      finish, and release everything - which unblocks the
+      next, and so on.
+   ```
+
+   **A worked example**
+   ```
+      n = 3 processes,  S1 = S2 = S3 = 4,  so Sum of Si = 12
+
+      Condition :  12 < m + 3   ->   m > 9   ->   m >= 10
+
+      Check m = 9 (one short) :
+         P1 holds 3, P2 holds 3, P3 holds 3  -> all 9 used
+         each needs a 4th, none is free      -> DEADLOCK
+
+      Check m = 10 :
+         P1 holds 3, P2 holds 3, P3 holds 3  -> 9 used
+         1 unit still free -> give it to P1
+         P1 reaches 4, finishes, releases all 4
+         -> 5 free, P2 finishes, then P3.      SAFE
+   ```
+
+   The special case when every process needs the same amount
+   ```
+      If every Si = m_max, the formula reduces to the familiar
+
+         r  >=  n x (m_max - 1) + 1
+
+      which is the same statement written the other way round.
+   ```
+
+   Points to note
+   - This is a **sufficient** condition, not a necessary one. A system with fewer units may still avoid deadlock if requests happen to arrive in a lucky order — but above the threshold it is **guaranteed** safe for every possible order.
+   - The reasoning is the same one behind the **Banker's Algorithm**: as long as at least one process can always be fully satisfied, the system can always unwind itself.
 
 23. **(b) What are the conditions for a deadlock situation?** *[BPSC Assistant Programmer (CSE) 2019 compact it 1130 (ET: N/A)]*
 
-    Answer: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait — all four must be true simultaneously for a deadlock to exist.
+   Answer: Four conditions must hold **simultaneously** for a deadlock to occur.
+
+   | # | Condition | Meaning | Everyday example |
+   |---|---|---|---|
+   | 1 | **Mutual exclusion** | At least one resource is non-sharable — only one process may use it at a time | A printer cannot print two jobs at once |
+   | 2 | **Hold and wait** | A process holds resources it already has while requesting more | P1 holds the printer and waits for the scanner |
+   | 3 | **No preemption** | A resource cannot be snatched back; the holder must release it voluntarily | The OS cannot take the printer back mid-page |
+   | 4 | **Circular wait** | A closed chain of waiting processes exists | P1 waits on P2, and P2 waits on P1 |
+
+   The complete picture in one scenario
+   ```
+      P1 holds the PRINTER, wants the SCANNER
+      P2 holds the SCANNER, wants the PRINTER
+
+      1 ✓  2 ✓  3 ✓  4 ✓   ->  all four at once  ->  DEADLOCK
+   ```
+
+   The rule that matters
+   ```
+      All four present  ->  deadlock is possible
+      Any one absent    ->  deadlock is IMPOSSIBLE
+   ```
+   This is the foundation of **deadlock prevention** — remove one condition by design and the problem cannot arise.
+
+   Points to note
+   - Memory aid: **M-H-N-C** — Mutual exclusion, Hold and wait, No preemption, Circular wait.
+   - In practice only **circular wait** is removed, by numbering resources and requiring requests in increasing order. Mutual exclusion usually cannot be removed, requesting everything up front wastes resources, and a half-finished print job cannot be preempted.
 
 ## Memory Management & Paging (18)
 
@@ -6783,6 +8776,10 @@ Answer: (Answered in English, as required for IT topics.) Difference between pag
 10. **(খ) Operating System-এর Memory hierarchy সচিত্র বর্ণনা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 611 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) What the memory hierarchy is
+
+    ![Memory hierarchy pyramid showing registers at the narrow top, then cache, then main memory, then secondary storage such as disks, and magnetic tape at the wide base, with speed and cost per bit falling and capacity rising as you move down](images/memory-hierarchy-gfg.webp)
+
+    *Read the pyramid top to bottom: capacity and access time both **increase**, while cost per bit and frequency of access both **decrease**. The whole design exists to give the CPU something close to register speed at something close to disk cost. (Diagram: GeeksforGeeks, "Memory Hierarchy Design and its Characteristics".)*
     - The `memory hierarchy` arranges storage in levels. Going down the pyramid the memory gets `larger and cheaper but slower`; going up it gets `faster but smaller and costlier`. The aim is to give the CPU the speed of the top level at close to the cost of the bottom level.
 
     Diagram
@@ -6919,6 +8916,10 @@ Answer: (Answered in English, as required for IT topics.) Difference between int
 12. **(a) What is demand paging?** *[BITAC Assistant Maintenance Engineer (ICT) 2021 compact it 821 (ET: BUET)]*
 
 Answer: What demand paging is
+
+    ![Diagram of paging showing a process's logical memory divided into fixed-size pages, physical memory divided into frames of the same size, and a page table mapping each page number to the frame that currently holds it](images/paging-working.webp)
+
+    *Any page can sit in any free frame — they do not have to be next to each other. That single freedom is what removes external fragmentation and makes demand paging possible. (Diagram: GeeksforGeeks, "Paging in Operating System".)*
     - `Demand paging` is a way of implementing virtual memory in which a page is brought into RAM `only when it is actually referenced`, not when the process starts. It is `lazy loading` — nothing is fetched until it is needed.
     ```
        Without demand paging : load the WHOLE program into RAM, then run.
@@ -6933,17 +8934,51 @@ Answer: What demand paging is
             valid = 1  ->  the page is in a frame  -> access proceeds
             valid = 0  ->  the page is on disk     -> PAGE FAULT
     ```
-    ```mermaid
-    flowchart TD
-        A[Process references a page] --> B{Valid bit = 1?}
-        B -->|Yes| C[Access the frame - done]
-        B -->|No| D[Page fault - trap to OS]
-        D --> E{Free frame available?}
-        E -->|No| F[Replace a victim, write back if dirty]
-        E -->|Yes| G[Read the page from disk]
-        F --> G
-        G --> H[Update page table, valid bit = 1]
-        H --> I[Restart the instruction]
+    ```
+          Process references a page
+                    |
+                    v
+             +----------------+
+             | Valid bit = 1 ?|
+             +----------------+
+                |          |
+            YES |          | NO
+                v          v
+          +-----------+  +--------------------------+
+          | Access the|  | PAGE FAULT - trap to OS  |
+          | frame     |  +--------------------------+
+          | (done)    |              |
+          +-----------+              v
+                           +--------------------+
+                           | Free frame         |
+                           | available ?        |
+                           +--------------------+
+                              |             |
+                          YES |             | NO
+                              |             v
+                              |   +-----------------------------+
+                              |   | Choose a VICTIM page.       |
+                              |   | If it is DIRTY, write it    |
+                              |   | back to disk first.         |
+                              |   +-----------------------------+
+                              |             |
+                              v             v
+                           +--------------------------------+
+                           | Read the required page from    |
+                           | disk into the frame            |   <- slowest step
+                           +--------------------------------+
+                                         |
+                                         v
+                           +--------------------------------+
+                           | Update the page table,         |
+                           | set valid bit = 1              |
+                           +--------------------------------+
+                                         |
+                                         v
+                           +--------------------------------+
+                           | RESTART the faulting           |
+                           | instruction - now it succeeds  |
+                           +--------------------------------+
     ```
     ```
        The page fault is serviced in this order :
@@ -7077,15 +9112,28 @@ Answer: (Answered in English, as required for IT topics.) What swapping is
     - `Swap in`: the image is read back into RAM (not necessarily to the same addresses, which is why run-time relocation is needed) and the process becomes `ready` again.
     - It is carried out by the `medium-term scheduler`, also called the `swapper`.
 
-    ```mermaid
-    stateDiagram-v2
-        [*] --> Ready
-        Ready --> Running: dispatch
-        Running --> Ready: time slice over
-        Running --> Blocked: I/O request
-        Blocked --> Ready: I/O done
-        Ready --> Suspended: swap out
-        Suspended --> Ready: swap in
+    ```
+                         +-----------+
+                         |   READY   |<------------------+
+                         +-----------+                   |
+                           |       ^                     |
+                 dispatch  |       | time slice over     | I/O done
+                           v       |                     |
+                         +-----------+                   |
+                         |  RUNNING  |                   |
+                         +-----------+                   |
+                               |                         |
+                               | I/O request             |
+                               v                         |
+                         +-----------+                   |
+                         |  BLOCKED  |-------------------+
+                         +-----------+
+
+                     swap out |    ^ swap in
+                              v    |        (medium-term scheduler)
+                         +---------------+
+                         |   SUSPENDED   |
+                         +---------------+
     ```
 
     Where swapping is used
@@ -7116,6 +9164,10 @@ Answer: (Answered in English, as required for IT topics.) What swapping is
 15. **(a) What do you mean by page table for memory management? Explain with example.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1129 (ET: N/A)]*
 
 Answer: What a page table is
+
+    ![Diagram of address translation showing a logical address split into a page number and an offset, the page number being looked up in the page table to find a frame number, and the frame number combined with the offset to form the physical address, with a Translation Look-aside Buffer caching recent translations](images/page-table-tlb.webp)
+
+    *The offset passes through untouched; only the page number is translated. The TLB sits in front of the page table so that a repeated translation costs no extra memory access at all. (Diagram: GeeksforGeeks, "Paging in Operating System".)*
     - A `page table` is the data structure the operating system keeps `for each process` to record which `frame` of physical memory holds each of its `pages`. It is the map the MMU uses to turn a virtual address into a physical one.
     ```
        One entry per virtual page. The entry holds :
@@ -7301,26 +9353,76 @@ Answer:
 
 2. **Explain the concept of thrashing in an operating system, describing how it occurs in a demand-paged virtual memory system and how it impacts CPU utilization and overall system performance.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1422 (ET: E-Zone)]*
 
-   Answer: Thrashing is a state where the system spends most of its time swapping pages in and out of memory rather than executing actual process instructions, causing throughput to collapse.
+   Answer: `Thrashing` is a state in which the system spends **most of its time swapping pages between memory and disk instead of executing instructions**. The CPU looks busy, the disk looks busy, and almost no useful work gets done.
 
-   How it occurs
-   - Too many processes are allowed to run concurrently (high degree of multiprogramming), and the combined working set of all active processes exceeds available physical frames.
-   - Each process keeps causing page faults for pages that were just evicted to make room for another process's pages.
+   **How it occurs in a demand-paged system**
 
-   Impact
-   - CPU utilisation actually drops, because most processes are stuck waiting for page-in I/O rather than running.
-   - The OS scheduler, seeing low CPU utilisation, mistakenly admits even more processes to "keep the CPU busy" — this makes the problem worse, not better, causing a feedback spiral.
-   - Overall throughput approaches zero even though the CPU and disk are both extremely busy (with paging overhead, not useful work).
+   The cause is **locality**. A `locality` is the small group of pages a program is actively using at any moment — its `working set`. Demand paging works well only while each process's working set fits in the frames it has been given.
+   ```
+      1. Too many processes are admitted
+         (high degree of multiprogramming)
+                      |
+                      v
+      2. Each process gets FEWER FRAMES than its working set
+                      |
+                      v
+      3. Every process faults constantly - the page it needs
+         was just evicted to make room for somebody else
+                      |
+                      v
+      4. Processes spend their time BLOCKED on disk I/O,
+         not running
+                      |
+                      v
+      5. CPU utilisation DROPS
+                      |
+                      v
+      6. The scheduler sees idle CPU and thinks
+         "I should admit MORE processes"
+                      |
+                      +---> back to step 1,  WORSE each time
+   ```
+   That feedback loop at step 6 is what makes thrashing so destructive — the system's own attempt to fix the problem is what deepens it.
 
-   ```mermaid
-   flowchart LR
-       A[More processes admitted] --> B[Less memory per process]
-       B --> C[More page faults]
-       C --> D[CPU idles waiting for disk]
-       D --> A
+   **Impact on CPU utilisation and performance**
+   ```
+      CPU
+      utilisation
+         ^
+     100%|           ______
+         |          /      \
+         |         /        \         <-- the cliff
+         |        /          \
+         |       /            \_____________
+         |      /                 thrashing
+         +-----------------------------------> degree of
+                                                multiprogramming
+
+      Up to a point, more processes = better CPU use.
+      Past the peak, CPU utilisation COLLAPSES.
    ```
 
-   Fixes: the working-set model (give each process enough frames for its active working set) and page-fault-frequency control (suspend a process if its fault rate is too high).
+   | Effect | What happens |
+   |---|---|
+   | **CPU utilisation** | Falls sharply — processes are blocked on disk, not running |
+   | **Throughput** | Approaches zero |
+   | **Response time** | Becomes enormous; the system appears frozen |
+   | **Disk activity** | Extremely high — but it is all paging, not useful I/O |
+   | **Page fault rate** | Very high and rising |
+
+   **How thrashing is handled**
+
+   | Technique | How it works |
+   |---|---|
+   | **Working Set Model** | Track each process's working set `WSSᵢ` — the pages it used in the last Δ references. Let `D = Σ WSSᵢ`. If `D > m` (available frames), thrashing occurs; if `D ≤ m`, it does not. Give each process enough frames to hold its working set, and suspend processes if the total does not fit |
+   | **Page Fault Frequency (PFF)** | Set an upper and a lower fault-rate limit per process. Fault rate above the upper limit → **give it more frames**. Below the lower limit → **take frames away**. If no free frames remain, **suspend** some processes |
+   | **Reduce the degree of multiprogramming** | Swap whole processes out to disk so the remaining ones each get enough frames |
+   | **Add more RAM** | The direct hardware fix |
+   | **Use a better replacement algorithm** | LRU beats FIFO at keeping the working set resident |
+
+   Points to note
+   - Thrashing is **not a hardware fault**. The machine is working perfectly; it is simply overloaded past the point where demand paging can cope.
+   - The telltale sign on a real computer is the hard disk running constantly while everything feels frozen — the system is paging, not computing. Closing a few applications usually fixes it immediately, which is exactly "reducing the degree of multiprogramming" by hand.
 
 3. **a) Write about notes on i) Virtual memory, and ii) Cache memory.** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1343 (ET: N/A)]*
 
@@ -7338,34 +9440,163 @@ Answer:
 
 4. **Consider a reference string 4,7,6,1,2,7,2 the number of frames in the memory is 3. Using page Replacement Algorithm (LRU), find the number of page fault.** *[BPDB Assistant Engineer (CSE) 10.05.2024 compact it 391 (ET: BUET)]*
 
-   Answer: 6 page faults.
+   Answer: **6 page faults.**
 
+   Given
    ```
-   Ref:    4  7  6  1  2  7  2
-   Fault:  F  F  F  F  F  F  .
+      Reference string : 4, 7, 6, 1, 2, 7, 2
+      Frames           : 3   (initially empty)
+      Algorithm        : LRU - evict the page that has gone
+                         UNUSED for the longest time
    ```
-   - Steps 1-6 are all faults because each new page (4, 7, 6, 1, 2, 7) has not been seen recently enough to still be in the 3 frames — by the time 7 is referenced again at step 6, it was already evicted (LRU order after step 4 is `[7,6,1]`, then step 5 evicts LRU=7 to load 2, giving `[6,1,2]`).
-   - Step 7 (2) is a hit, since 2 was just loaded at step 5 and is still the most recently used.
+
+   Step by step
+
+   | Step | Ref | Frames after | Hit/Fault | Which page was evicted and why |
+   |---|---|---|---|---|
+   | 1 | **4** | 4, –, – | **Fault** | Frame was empty |
+   | 2 | **7** | 4, 7, – | **Fault** | Frame was empty |
+   | 3 | **6** | 4, 7, 6 | **Fault** | Frame was empty — frames now full |
+   | 4 | **1** | 7, 6, 1 | **Fault** | Evict **4** — it was used longest ago (step 1) |
+   | 5 | **2** | 6, 1, 2 | **Fault** | Evict **7** — least recently used (step 2) |
+   | 6 | **7** | 1, 2, 7 | **Fault** | Evict **6** — least recently used (step 3) |
+   | 7 | **2** | 1, 2, 7 | **Hit** | 2 is still resident, loaded at step 5 |
+
+   Working it on paper
+   ```
+      Ref  :  4   7   6   1   2   7   2
+      -----------------------------------
+      F1   :  4   4   4   7   6   1   1
+      F2   :  -   7   7   6   1   2   2
+      F3   :  -   -   6   1   2   7   7
+      -----------------------------------
+      Result: F   F   F   F   F   F   H
+
+      Page faults = 6      Hits = 1
+   ```
+
+   Why page 7 faults again at step 6
+   - After step 4 the recency order (oldest first) was `7, 6, 1`. At step 5 the least recently used was **7**, so 7 was thrown out to make room for 2. One step later the program asks for 7 again — but it has just been evicted, so it must be read back from disk.
+   - This is a common pattern and the reason LRU is not perfect: it looks only at the **past**, never the future.
+
+   The same string under other algorithms, for comparison
+
+   | Algorithm | Faults |
+   |---|---|
+   | **LRU** | **6** |
+   | FIFO | 6 (same here, because little reuse occurs) |
+   | Optimal | 5 — at step 5 it would evict **6**, which is never used again, keeping 7 resident |
+
+   Points to note
+   - Always write out the **frame table row by row**. Most marks in these questions are lost to arithmetic slips, not to misunderstanding the algorithm.
+   - **The first references into empty frames always count as faults.** Forgetting this is the commonest error — the answer here is 6, not 3.
 
 5. **Why virtual memory needed?** *[Dhaka Mass Transit Company Limited (DMTCL) Assistant Engineer (ICT) 27.01.2023 compact it 477 (ET: N/A)]*
 
-   Answer:
+   Answer: Virtual memory is needed because **programs are bigger than RAM, and there are more of them than RAM can hold at once**. It lets the computer pretend it has far more memory than it physically does, by keeping on disk whatever is not needed right now.
 
-   - Lets programs larger than physical RAM run, by keeping only actively used pages in memory.
-   - Enables multiprogramming — many processes can be partially resident at once, increasing CPU utilisation.
-   - Provides memory protection and isolation, since each process has its own virtual address space, unaware of others.
-   - Simplifies programming, since a programmer does not need to manage overlays or manual memory swapping.
-   - Allows efficient sharing of memory (e.g., shared libraries mapped into multiple processes' address spaces).
+   The five reasons, in order of importance
+
+   | # | Reason | Explanation |
+   |---|---|---|
+   | 1 | **Run programs larger than physical RAM** | A 4 GB program can run on a 2 GB machine, because only the parts currently in use are kept in RAM |
+   | 2 | **Run more programs at once** | Each process needs only its active pages in memory, so many processes fit together. This raises the degree of multiprogramming and CPU utilisation |
+   | 3 | **Process isolation and protection** | Every process gets its own private address space. Process A literally cannot name an address belonging to process B |
+   | 4 | **Easier programming** | The programmer writes code as if memory were one large continuous block, and never has to manage overlays by hand |
+   | 5 | **Less external fragmentation** | Memory is handed out in fixed-size pages, so the awkward gaps left by variable-size allocation disappear |
+
+   How it works — demand paging
+   ```
+      A program's address space is cut into fixed-size PAGES.
+      Physical RAM is cut into FRAMES of the same size.
+
+      Only the pages actually being used are loaded into frames.
+      Everything else waits on disk in the SWAP area.
+
+         Virtual memory (program's view)     Physical RAM
+         +----------+                        +----------+
+         | page 0   | ---------------------> | frame 3  |
+         | page 1   |      on disk           +----------+
+         | page 2   | ---------------------> | frame 0  |
+         | page 3   |      on disk           +----------+
+         | page 4   | ---------------------> | frame 7  |
+         +----------+                        +----------+
+
+      When the program touches a page that is NOT in RAM,
+      the hardware raises a PAGE FAULT, and the OS fetches
+      that page from disk into a free frame.
+   ```
+
+   The cost — and why it is still worth it
+
+   | Advantage | Disadvantage |
+   |---|---|
+   | Programs larger than RAM can run | Disk is **thousands of times slower** than RAM |
+   | More programs run at once | Too much paging causes **thrashing** |
+   | Processes are isolated from each other | The OS becomes more complex |
+   | No need to buy more RAM immediately | Risk of data loss if power fails mid-transfer |
+
+   Points to note
+   - On Windows the disk area used is the **pagefile**; on Linux it is the **swap partition** or swap file. Both are the same idea.
+   - **Hard real-time systems deliberately switch virtual memory off.** A page fault takes an unpredictable amount of time, and unpredictable timing is exactly what a real-time system cannot tolerate.
 
 6. **Consider page reference string 1, 3, 0, 3, 5, 6, 3 with 3 page frames. Find the number of page faults.** *[Combined Bank Assistant Programmer 09.06.2023 compact it 493 (ET: N/A)]*
 
-   Answer: 6 page faults, using FIFO (the standard default algorithm when none is specified). <!-- verify -->
+   Answer: **6 page faults using FIFO** (and **5** using LRU — the question does not say which algorithm, so both are worked below).
+
+   Given
+   ```
+      Reference string : 1, 3, 0, 3, 5, 6, 3
+      Frames           : 3   (initially empty)
+   ```
+
+   **(a) FIFO — evict the page that arrived first**
+
+   | Step | Ref | Frames after | Hit/Fault | Evicted |
+   |---|---|---|---|---|
+   | 1 | **1** | 1, –, – | Fault | — |
+   | 2 | **3** | 1, 3, – | Fault | — |
+   | 3 | **0** | 1, 3, 0 | Fault | — (frames now full) |
+   | 4 | **3** | 1, 3, 0 | **Hit** | — |
+   | 5 | **5** | 3, 0, 5 | Fault | **1** (oldest arrival) |
+   | 6 | **6** | 0, 5, 6 | Fault | **3** (next oldest) |
+   | 7 | **3** | 5, 6, 3 | Fault | **0** (next oldest) |
 
    ```
-   Ref:    1  3  0  3  5  6  3
-   Fault:  F  F  F  .  F  F  F
+      Ref  :  1   3   0   3   5   6   3
+      -----------------------------------
+      F1   :  1   1   1   1   3   0   5
+      F2   :  -   3   3   3   0   5   6
+      F3   :  -   -   0   0   5   6   3
+      -----------------------------------
+      Result: F   F   F   H   F   F   F
+
+      FIFO page faults = 6
    ```
-   - Frames fill as `[1,3,0]`. Step 4 (3) is a hit. Step 5 (5) evicts the oldest (1) → `[3,0,5]`. Step 6 (6) evicts oldest (3) → `[0,5,6]`. Step 7 (3) is now a fault since 3 was evicted → evicts oldest (0) → `[5,6,3]`.
+
+   **(b) LRU — evict the page unused for the longest time**
+
+   | Step | Ref | Frames after | Hit/Fault | Evicted |
+   |---|---|---|---|---|
+   | 1 | **1** | 1, –, – | Fault | — |
+   | 2 | **3** | 1, 3, – | Fault | — |
+   | 3 | **0** | 1, 3, 0 | Fault | — |
+   | 4 | **3** | 1, 3, 0 | **Hit** | — (3 becomes most recent) |
+   | 5 | **5** | 3, 0, 5 | Fault | **1** (used at step 1, longest ago) |
+   | 6 | **6** | 3, 5, 6 | Fault | **0** (used at step 3) |
+   | 7 | **3** | 3, 5, 6 | **Hit** | — (3 was refreshed at step 4) |
+
+   ```
+      LRU page faults = 5
+   ```
+
+   Why LRU does better here
+   - At step 6 FIFO throws out page **3** simply because it arrived early — even though 3 had just been used at step 4. LRU keeps it, and is rewarded with a hit at step 7.
+   - This is exactly the weakness FIFO is known for: **it ignores how recently a page was actually used.**
+
+   Points to note
+   - If the algorithm is not stated, **FIFO is the usual default**, but write both and say which you assumed — that protects the mark either way.
+   - FIFO also suffers from **Bélády's anomaly**: adding more frames can sometimes *increase* the number of faults. LRU and Optimal never do this, because they are `stack algorithms`.
 
 7. **Difference between physical memory and virtual memory, also describe the advantages and disadvantages of virtual memory.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 553 (ET: BIBM)]*
 
@@ -7392,241 +9623,1279 @@ Answer:
 
    Answer:
 
-   - Paging — a memory management scheme that divides both physical memory (into frames) and a process's logical address space (into pages) of the same fixed size, so a process's pages can be scattered non-contiguously across available frames, eliminating external fragmentation.
-   - Thrashing — a state where the system spends most of its time swapping pages in and out rather than executing processes, because the combined active working sets of all processes exceed available physical memory.
+   **Paging**
+   - `Paging` is a memory-management scheme that cuts a process's logical memory into fixed-size blocks called **pages**, and physical memory into blocks of the same size called **frames**. Any page can be loaded into any free frame.
+   ```
+      Logical address  =  [ page number | offset ]
+      Physical address =  [ frame number| offset ]
+
+      The PAGE TABLE maps each page number to a frame number.
+   ```
+   - **Why it matters:** a process no longer needs one big continuous block of memory. That removes `external fragmentation` completely, and it is what makes virtual memory possible.
+   - **The cost:** `internal fragmentation` — the last page of a process is usually not completely full, so a little space in that final frame is wasted.
+
+   **Thrashing**
+   - `Thrashing` is a state where the system spends **more time swapping pages in and out than executing instructions**. Useful work almost stops.
+   ```
+      Too many processes admitted
+             -> each gets fewer frames than its working set
+             -> constant page faults
+             -> processes blocked on disk, not running
+             -> CPU utilisation DROPS
+             -> scheduler admits MORE processes to fill the idle CPU
+             -> the problem gets WORSE
+   ```
+   - The last step is what makes thrashing so damaging: the system's own correction deepens the problem.
+
+   How the two relate
+
+   | | Paging | Thrashing |
+   |---|---|---|
+   | What it is | A **technique** the OS uses | A **problem** that technique can run into |
+   | Good or bad | Good — it makes virtual memory work | Bad — performance collapses |
+   | Cause | Designed in deliberately | Over-commitment of memory |
+   | Measured by | Page table size, fragmentation | **Page fault rate**, CPU utilisation |
+
+   Fixing thrashing
+
+   | Technique | How it works |
+   |---|---|
+   | **Working Set Model** | Give each process enough frames to hold the pages it used in the last Δ references. If the total demand exceeds the available frames, suspend some processes |
+   | **Page Fault Frequency (PFF)** | Watch each process's fault rate. Too high → give it more frames. Too low → take some away. No frames left → suspend a process |
+   | Reduce multiprogramming | Swap whole processes out so the rest get enough memory |
+   | Add RAM | The direct hardware fix |
+
+   Points to note
+   - The spelling in the question, "trashing", is a very common slip — the correct term is **thrashing**, from the sound of a hard disk thrashing back and forth.
+   - A simple way to recognise thrashing on a real machine: the disk light is on constantly while the screen is frozen. The CPU is not overloaded; **memory** is.
 
 9. **What is page fault in computing systems? What does it occur?** *[BICIC Assistant Programmer 2022 compact it 632 (ET: BUET)]*
 
-   Answer: A page fault is a hardware trap raised by the MMU when a process references a page that is marked "not present" in its page table — i.e., the page is not currently loaded in physical memory.
+   Answer: A `page fault` is a **trap raised by the hardware (the MMU) when a process accesses a page that is not currently in a physical RAM frame**. It is not an error — it is the normal mechanism by which demand paging brings pages in.
 
-   - On a page fault, the OS: finds a free frame (or evicts a page using a replacement algorithm), loads the required page from disk into that frame, updates the page table, and then restarts the instruction that caused the fault.
-   - It occurs whenever a program accesses a page that has never been loaded yet, or one that was previously swapped out to make room for another page.
+   When it occurs
+   ```
+      Process accesses a virtual address
+                |
+                v
+      The MMU looks the page up in the PAGE TABLE
+                |
+         +------+------+
+         |             |
+      present bit    present bit
+         = 1            = 0
+         |             |
+         v             v
+      Access       PAGE FAULT
+      proceeds     -> the OS takes over
+      normally
+   ```
+
+   **The exact steps the OS takes**
+
+   | # | Step | What happens |
+   |---|---|---|
+   | 1 | **Trap to the kernel** | The CPU switches to kernel mode and saves the program counter, registers and processor state |
+   | 2 | **Validate the access** | Does this address really belong to the process? If not → **segmentation fault**, and the process is killed |
+   | 3 | **Locate the page** | Find it on disk — in the swap area, the page file, or the executable itself |
+   | 4 | **Allocate a frame** | Use a free frame if one exists. Otherwise run a **page replacement algorithm** to pick a victim. If the victim is **dirty** (modified), write it back to disk first |
+   | 5 | **Disk I/O** | Read the required page from disk into the frame. **This is by far the slowest step** |
+   | 6 | **Update the page table** | Write in the frame number and set the **present bit to 1** |
+   | 7 | **Restart the instruction** | Restore the saved state and re-execute the faulting instruction — this time it succeeds |
+
+   **Minor versus major page fault**
+
+   | | Minor (soft) fault | Major (hard) fault |
+   |---|---|---|
+   | Is the page in RAM? | **Yes**, but the page table lacks the mapping | **No** — it must be fetched from disk |
+   | Disk access needed? | **No** | **Yes** |
+   | Speed | Very fast — just fix the mapping | Slow — the process waits for disk I/O |
+   | Typical cause | Shared library already loaded by another process; a page on the free list | First touch of a page; a page that was swapped out |
+
+   Why page faults are expensive
+   ```
+      RAM access  : about 100 nanoseconds
+      Disk access : about 10 milliseconds
+
+      A major page fault is roughly 100,000 times slower
+      than a normal memory access.
+
+      Effective Access Time  =  (1 - p) x m  +  p x s
+
+         p = page fault rate
+         m = memory access time
+         s = page fault service time
+
+      Even a fault rate of 1 in 1000 can double the average
+      access time - which is why the fault rate must be kept
+      extremely low.
+   ```
+
+   Points to note
+   - A page fault is **normal and expected**; a segmentation fault is an **error**. The first means "fetch it from disk"; the second means "you have no right to that address".
+   - If the page fault rate stays very high, the system enters **thrashing**, where it does almost nothing but page in and out.
 
 10. **Write short note on Virtual Memory and Cache memory.** *[SPCB Sub-Assistant Programmer 2022 compact it 738 (ET: N/A)]*
 
-    Answer: (Same content as Q3 above — Virtual memory extends the illusion of large address space using disk-backed paging; Cache memory is a small, very fast SRAM layer between CPU and RAM that speeds up repeated memory access by exploiting locality of reference.)
+   Answer:
+
+   **Virtual Memory**
+   - A memory-management technique in which **part of the hard disk is used as an extension of RAM**, so programs can be larger than the physical memory and more of them can run at once.
+   - Each process is given its own large, continuous-looking **virtual address space**. The `MMU` (Memory Management Unit) translates virtual addresses to physical ones using a **page table**.
+   - Only the pages actually in use are kept in RAM — this is called **demand paging**. The rest wait on disk in the `swap` area (Windows: *pagefile*; Linux: *swap partition*).
+   - Touching a page that is not in RAM raises a **page fault**, and the OS fetches it from disk.
+   - Too much of this causes **thrashing**, where the system swaps more than it computes.
+
+   | Advantages | Disadvantages |
+   |---|---|
+   | Programs bigger than RAM can run | Disk is thousands of times slower than RAM |
+   | More programs run at once | Risk of thrashing |
+   | Processes are isolated from one another | Makes the OS more complex |
+   | Removes external fragmentation | Data loss risk if power fails mid-transfer |
+
+   **Cache Memory**
+   - A **very fast but small** memory placed between the CPU and main memory, holding the data and instructions that have been used most recently and most often.
+   - Built from `SRAM`, which is far faster than the `DRAM` used for main memory — and far more expensive, which is why there is so little of it.
+   ```
+      CPU wants data
+          |
+          +--> found in cache ?  YES -> CACHE HIT   (fast)
+          |
+          +--> NO  -> CACHE MISS -> fetch from RAM  (slow)
+                      and copy it into the cache
+
+      Levels :  L1  - smallest and fastest, inside each CPU core
+                L2  - medium
+                L3  - largest, shared by all cores
+   ```
+   - It works because of the **principle of locality**: programs tend to reuse the same data (temporal locality) and data stored near it (spatial locality).
+
+   **The relationship between the two — worth stating in an exam**
+   ```
+      Both exist to bridge a SPEED GAP, but in opposite directions:
+
+      CACHE          : puts a small FAST memory in FRONT of
+                       slower RAM          (speed problem)
+
+      VIRTUAL MEMORY : puts a large SLOW disk BEHIND
+                       expensive RAM       (capacity problem)
+   ```
+
+   Where they sit in the hierarchy
+   ```
+      Registers   <- fastest, smallest, costliest
+      Cache  L1 / L2 / L3
+      Main memory (RAM)
+      Virtual memory (disk swap)
+      Secondary storage (HDD / SSD)   <- slowest, largest, cheapest
+   ```
+
+   Points to note
+   - Cache is managed entirely by **hardware** and is invisible to the programmer. Virtual memory is managed by the **operating system**, with hardware help from the MMU.
+   - Both rely on the same underlying idea — **locality of reference**. Without it, neither would work.
 
 11. **(ii) Virtual Memory এর প্রয়োজনীয়তা কি ব্যাখ্যা করুন।** *[BPSC Assistant Programmer (Ministry of Commerce) 2021 compact it 786 (ET: N/A)]*
 
-    Answer: Virtual memory is needed so that:
-    - Programs larger than physical RAM can still execute, since only the actively used pages need to be resident.
-    - Multiple processes can run together (multiprogramming) without each one demanding its full memory footprint be present at once.
-    - Each process gets an isolated, protected address space, preventing one process from corrupting another's memory.
-    - Memory allocation becomes simpler and more flexible, since pages need not be contiguous in physical memory.
+   Answer: ভার্চুয়াল মেমরির প্রয়োজন মূলত দুটি কারণে — **প্রোগ্রামগুলো RAM-এর চেয়ে বড়**, এবং **একসাথে এত প্রোগ্রাম চালাতে হয় যে সবগুলো RAM-এ আঁটে না**।
+
+   কারণগুলো বিস্তারিত
+
+   | # | প্রয়োজনীয়তা | ব্যাখ্যা |
+   |---|---|---|
+   | ১ | **RAM-এর চেয়ে বড় প্রোগ্রাম চালানো** | ২ গিগাবাইট RAM-এর মেশিনে ৪ গিগাবাইটের প্রোগ্রাম চলতে পারে, কারণ যে অংশটুকু এই মুহূর্তে দরকার কেবল সেটুকুই RAM-এ থাকে |
+   | ২ | **একসাথে বেশি প্রোগ্রাম চালানো** | প্রতিটি প্রসেসের শুধু সক্রিয় পেজগুলো RAM-এ লাগে, তাই অনেক প্রসেস একসাথে আঁটে — ফলে CPU-র ব্যবহার বাড়ে |
+   | ৩ | **প্রসেসগুলোকে আলাদা রাখা (isolation)** | প্রতিটি প্রসেস নিজস্ব ঠিকানা-জগৎ পায়; এক প্রসেস অন্যের মেমরির ঠিকানা উচ্চারণই করতে পারে না |
+   | ৪ | **প্রোগ্রামিং সহজ করা** | প্রোগ্রামার ধরে নিতে পারেন মেমরি একটিমাত্র বিশাল অবিচ্ছিন্ন ব্লক; হাতে করে overlay সামলাতে হয় না |
+   | ৫ | **External fragmentation দূর করা** | মেমরি নির্দিষ্ট মাপের পেজে ভাগ করে দেওয়া হয়, তাই এলোমেলো ফাঁকা জায়গার সমস্যা থাকে না |
+
+   কীভাবে কাজ করে — Demand Paging
+   ```
+      প্রোগ্রামের মেমরি  ->  নির্দিষ্ট মাপের PAGE-এ ভাগ
+      ভৌত RAM          ->  একই মাপের FRAME-এ ভাগ
+
+      শুধু ব্যবহৃত পেজগুলোই RAM-এ আনা হয়।
+      বাকিটা ডিস্কের swap এলাকায় থাকে।
+
+      যে পেজ RAM-এ নেই তাকে স্পর্শ করলে  ->  PAGE FAULT
+      তখন OS সেই পেজ ডিস্ক থেকে এনে একটি ফ্রেমে বসায়।
+   ```
+
+   সুবিধা ও অসুবিধা
+
+   | সুবিধা | অসুবিধা |
+   |---|---|
+   | RAM-এর চেয়ে বড় প্রোগ্রাম চলে | ডিস্ক RAM-এর চেয়ে হাজার গুণ ধীর |
+   | একসাথে বেশি প্রোগ্রাম চলে | বেশি পেজিং হলে **thrashing** হয় |
+   | প্রসেসগুলো পরস্পর থেকে সুরক্ষিত | অপারেটিং সিস্টেম জটিল হয় |
+   | অবিলম্বে বেশি RAM কেনার দরকার পড়ে না | স্থানান্তরের সময় বিদ্যুৎ গেলে তথ্য হারানোর ঝুঁকি |
+
+   Points to note
+   - উইন্ডোজে এর নাম **pagefile**, লিনাক্সে **swap partition** — দুটোই একই ধারণা।
+   - **হার্ড রিয়েল-টাইম সিস্টেমে ভার্চুয়াল মেমরি ইচ্ছে করেই বন্ধ রাখা হয়**, কারণ page fault কখন কত সময় নেবে তা আগে থেকে বলা যায় না — আর সময়ের অনিশ্চয়তাই রিয়েল-টাইম সিস্টেমের সবচেয়ে বড় শত্রু।
 
 12. **A system uses 3 page frames for storing process pages in main memory. It uses the Least Recently Used (LRU) page replacement policy. Assume that all the page frames are initially empty. What is the total number of page faults that will occur while processing the page reference string given below? 4, 7, 6, 1, 7, 6, 1, 2, 7, 2.** *[BPDB Assistant Engineer (CSE) 2021 compact it 817 (ET: BUET)]*
 
-    Answer: 6 page faults.
+   Answer: **6 page faults.**
 
-    ```
-    Ref:    4  7  6  1  7  6  1  2  7  2
-    Fault:  F  F  F  F  .  .  .  F  F  .
-    ```
-    - After the first three distinct pages (4, 7, 6) fill the frames, page 1 causes a fault and evicts the LRU page (4). Pages 7, 6, 1 are then each reused (hits) in steps 5-7, keeping the recency order refreshed.
-    - Page 2 (step 8) is new, so it faults and evicts the current LRU (7). Page 7 (step 9) is then a fault again since it was just evicted, evicting the new LRU (6). Page 2 (step 10) is a hit, since it was just loaded.
+   Given
+   ```
+      Reference string : 4, 7, 6, 1, 7, 6, 1, 2, 7, 2
+      Frames           : 3   (initially empty)
+      Algorithm        : LRU - evict the page unused for
+                         the longest time
+   ```
+
+   Step by step
+
+   | Step | Ref | Frames after | Hit/Fault | Evicted and why |
+   |---|---|---|---|---|
+   | 1 | **4** | 4, –, – | **Fault** | Frame empty |
+   | 2 | **7** | 4, 7, – | **Fault** | Frame empty |
+   | 3 | **6** | 4, 7, 6 | **Fault** | Frame empty — now full |
+   | 4 | **1** | 7, 6, 1 | **Fault** | Evict **4**, used longest ago (step 1) |
+   | 5 | **7** | 7, 6, 1 | **Hit** | 7 refreshed |
+   | 6 | **6** | 7, 6, 1 | **Hit** | 6 refreshed |
+   | 7 | **1** | 7, 6, 1 | **Hit** | 1 refreshed |
+   | 8 | **2** | 6, 1, 2 | **Fault** | Evict **7** — of {7,6,1} it was used earliest (step 5) |
+   | 9 | **7** | 1, 2, 7 | **Fault** | Evict **6** — used at step 6, now the oldest |
+   | 10 | **2** | 1, 2, 7 | **Hit** | 2 loaded at step 8, still resident |
+
+   Worked on paper
+   ```
+      Ref  :  4   7   6   1   7   6   1   2   7   2
+      --------------------------------------------------
+      F1   :  4   4   4   7   7   7   7   6   1   1
+      F2   :  -   7   7   6   6   6   6   1   2   2
+      F3   :  -   -   6   1   1   1   1   2   7   7
+      --------------------------------------------------
+      Result: F   F   F   F   H   H   H   F   F   H
+
+      Page faults = 6      Hits = 4
+   ```
+
+   The step that decides the answer — step 8
+   - After step 7 all three pages 7, 6 and 1 are resident. Their **last use** times are: 7 at step 5, 6 at step 6, 1 at step 7.
+   - The least recently used is therefore **7**, so 7 is evicted — and one step later the program asks for 7 again, causing another fault.
+   - Tracking **last-use order**, not arrival order, is the whole of LRU. Getting this one step wrong changes the final answer.
+
+   Points to note
+   - Always keep a running **recency list** beside the frame table. Writing "order: 7, 6, 1 (oldest → newest)" at each step makes step 8 obvious and prevents the usual mistake of evicting by arrival time (which would be FIFO).
+   - The first three references into empty frames **always count as faults**, so the answer is 6, not 3.
 
 13. **Briefly explain the concept of ‘Thrashing’ in terms of OS.** *[Titas Gas Assistant Engineer (CSE) 2021 compact it 822 (ET: BUET)]*
 
-    Answer: Thrashing is excessive paging activity where a process (or the whole system) spends more time swapping pages between RAM and disk than doing useful computation, typically caused by too many processes competing for too little physical memory relative to their working-set needs. It is fixed by giving each process enough frames for its working set, or by reducing the degree of multiprogramming.
+   Answer: `Thrashing` is a state in which the operating system spends **more time swapping pages between memory and disk than actually executing processes**. The machine is extremely busy but gets almost nothing done.
+
+   How it happens
+   ```
+      1. Too many processes are admitted
+         (the degree of multiprogramming is too high)
+                 |
+                 v
+      2. Each process gets FEWER FRAMES than its working set
+                 |
+                 v
+      3. Constant page faults - the page needed now was just
+         evicted to make room for somebody else
+                 |
+                 v
+      4. Processes sit BLOCKED waiting for disk, not running
+                 |
+                 v
+      5. CPU utilisation DROPS
+                 |
+                 v
+      6. The scheduler sees an idle CPU and admits MORE
+         processes to "keep it busy"
+                 |
+                 +----> back to step 1, and worse each time
+   ```
+   Step 6 is what makes thrashing so damaging — **the system's own attempt to fix it makes it worse**.
+
+   What it looks like
+
+   | Symptom | Why |
+   |---|---|
+   | CPU utilisation collapses | Processes are blocked on disk, not computing |
+   | Disk runs constantly | All that I/O is paging, not useful work |
+   | Response time becomes enormous | Every memory access may need a disk read |
+   | Page fault rate very high | The working sets do not fit |
+
+   How it is handled
+
+   | Technique | How it works |
+   |---|---|
+   | **Working Set Model** | Track `WSSᵢ`, the pages each process used in its last Δ references. If `Σ WSSᵢ > m` (available frames), thrashing occurs — so suspend processes until it fits |
+   | **Page Fault Frequency (PFF)** | Set an upper and lower fault-rate bound per process. Above the upper bound → give it more frames; below the lower bound → take some away; no frames left → suspend a process |
+   | Reduce multiprogramming | Swap whole processes out so the remaining ones get enough frames |
+   | Add more RAM | The direct hardware fix |
+
+   Points to note
+   - The name comes from the sound of an old hard disk **thrashing** back and forth between distant tracks.
+   - On a real computer the sign is unmistakable: the disk light stays on while the screen is frozen. Closing a few applications fixes it at once — which is simply "reducing the degree of multiprogramming" done by hand.
 
 14. **(a) What do you mean by virtual memory?** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 895 (ET: N/A)]*
 
-    Answer: Virtual memory is a memory management technique that separates a program's logical (virtual) address space from physical memory, letting the OS run a program even when it is larger than available RAM, by keeping only the currently needed pages resident and the rest on disk, brought in on demand via page faults.
+   Answer: `Virtual memory` is a memory-management technique in which **part of the hard disk is used as if it were extra RAM**, so that a program can run even when it is larger than the physical memory installed in the machine.
+
+   The core idea
+   - Every process is given its own large, continuous-looking **virtual address space**. It never sees real physical addresses.
+   - The `MMU` (Memory Management Unit), built into the CPU, translates each **virtual address** into a **physical address** using the process's **page table**.
+   - Only the pages actually being used are kept in RAM — this is **demand paging**. Everything else waits on disk in the `swap` area.
+   ```
+      Program's view (virtual)          Reality (physical)
+      +-----------------+               +-----------------+
+      | page 0          |-------------->| frame 3         |
+      | page 1          |   on disk     +-----------------+
+      | page 2          |-------------->| frame 0         |
+      | page 3          |   on disk     +-----------------+
+      | page 4          |-------------->| frame 7         |
+      +-----------------+               +-----------------+
+
+      The program believes it has all 5 pages in memory.
+      In fact only 3 are - the OS fetches the others when
+      they are touched (a PAGE FAULT).
+   ```
+
+   Why it is used
+
+   | Benefit | Explanation |
+   |---|---|
+   | Run programs **larger than RAM** | Only the active portion needs to be resident |
+   | Run **more programs at once** | Each needs only its working set in memory |
+   | **Isolation** | Each process has its own address space; it cannot name another's memory |
+   | **Simpler programming** | Memory looks like one continuous block |
+   | **No external fragmentation** | Memory is allocated in fixed-size pages |
+
+   The cost
+
+   | Problem | Why |
+   |---|---|
+   | Slower when paging | Disk is thousands of times slower than RAM |
+   | **Thrashing** | If too much paging is needed, the system swaps more than it computes |
+   | More complex OS | Page tables, replacement algorithms, fault handling |
+
+   Points to note
+   - On Windows the disk area is the **pagefile**; on Linux it is the **swap partition** or swap file.
+   - **Virtual memory is not the same as "more RAM".** It is an *illusion* of more memory. Everything in it still has to pass through real RAM to be used — the disk just holds what is not needed at this moment.
 
 15. **A system uses 8 page frames to store process pages in main memory. It uses the minimum page replacement policy. Assume that all page frames are initially blank. 64 separate pages were inserted and then the pages were inserted in reverse order. How many pages will be miss?** *[SGFL Assistant General Engineer 2021 compact it 936 (ET: BUET)]*
 
-    Answer: The exact wording is ambiguous (it is unclear whether "minimum" means Optimal replacement, and whether "inserted in reverse order" means the very same 64 pages are referenced a second time from page 64 down to page 1), so the concept is explained rather than one fixed number.
+   Answer: **120 page misses** — 64 in the forward pass and 56 in the reverse pass.
 
-    - First pass (pages 1 to 64, forward, 8 frames): every one of the 64 references is a page fault, since each page is completely new and none of them repeats within this pass. That gives 64 faults in the first pass, ending with frames holding pages 57-64.
-    - Second pass (pages 64 down to 1, reverse order): page 64 is still resident (a hit), but from page 63 downward the working set of 64 distinct pages is far larger than the 8 available frames, so almost every subsequent reference is again a fault, because a page needed now was pushed out long ago to make room for later pages. In the worst case nearly all of the remaining 63 references also fault.
-    - Overall lesson: when the number of distinct pages actively cycled through (64) vastly exceeds the number of frames (8), the system is in a thrashing-like state and the fault rate approaches 100%, regardless of which replacement algorithm (FIFO, LRU or Optimal) is used — none of them can do much better when the working set simply does not fit. <!-- verify -->
+   *(The question's phrase "minimum page replacement policy" is almost certainly `LRU` — the policy that minimises faults among implementable algorithms. The LRU working is given below, and the Optimal reading is noted at the end.)*
+
+   Given
+   ```
+      Frames        : 8   (initially blank)
+      First pass    : pages 1, 2, 3, ..., 64   (forward)
+      Second pass   : pages 64, 63, 62, ..., 1 (reverse)
+      Policy        : LRU
+   ```
+
+   **Pass 1 — forward, pages 1 to 64**
+   ```
+      Every page is referenced for the FIRST time, and no page
+      repeats within the pass.
+
+      -> all 64 references are faults
+
+      After the pass, the 8 frames hold the last 8 pages:
+
+         frames : 57, 58, 59, 60, 61, 62, 63, 64
+         LRU order (oldest -> newest) : 57, 58, ..., 64
+
+      Faults so far = 64
+   ```
+
+   **Pass 2 — reverse, pages 64 down to 1**
+   ```
+      Ref 64 -> resident           HIT
+      Ref 63 -> resident           HIT
+      Ref 62 -> resident           HIT
+      ...
+      Ref 57 -> resident           HIT      (8 hits in total)
+
+      Ref 56 -> NOT resident       FAULT
+                evict LRU = 64 (referenced first in this pass,
+                so it is now the oldest of the eight)
+
+      Ref 55 -> FAULT, evict 63
+      Ref 54 -> FAULT, evict 62
+      ...
+      Ref  1 -> FAULT
+
+      Faults in pass 2 = 56   (pages 56 down to 1)
+      Hits   in pass 2 =  8   (pages 64 down to 57)
+   ```
+
+   **Total**
+   ```
+      Pass 1 :  64 faults
+      Pass 2 :  56 faults
+      --------------------
+      TOTAL  : 120 page misses
+   ```
+
+   The general formula
+   ```
+      With n distinct pages, f frames, one forward pass
+      followed by one reverse pass under LRU:
+
+         total misses  =  n  +  (n - f)
+
+      Here :   64 + (64 - 8)  =  64 + 56  =  120
+   ```
+
+   Why the reverse pass is so bad
+   - LRU evicts the page used **longest ago**. In a reverse scan the page used longest ago is exactly the page you are about to need next. LRU therefore throws out precisely the wrong page every single time.
+   - This is the classic worst case for LRU, and it is why a sequential scan through data much larger than memory performs so poorly.
+
+   Points to note
+   - Reading "minimum" as **Optimal** instead would give far fewer faults, because Optimal looks ahead and would keep pages 1–8 resident during the forward pass. In an exam, state the assumption you made — the LRU reading with the clean `n + (n − f)` formula is the expected answer.
+   - The lesson: when the set of pages being cycled through is much larger than the number of frames, **almost every reference faults**, and the system is on the edge of thrashing.
 
 16. **(খ) Virtual Memory বলতে কী বোঝায়? এর কার্যপদ্ধতি সংক্ষেপে বর্ণনা করুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1093 (ET: N/A)]*
 
-    Answer: Virtual memory is a technique that gives each process the illusion of a large, private, contiguous address space, independent of how much physical RAM is actually installed.
+   Answer: **Virtual Memory** হলো এমন একটি কৌশল, যেখানে **হার্ড ডিস্কের একটি অংশকে বাড়তি RAM হিসেবে ব্যবহার করা হয়** — ফলে RAM-এর চেয়ে বড় প্রোগ্রামও চালানো যায়, এবং একসাথে অনেক বেশি প্রোগ্রাম চলতে পারে।
 
-    How it works
-    - A process's address space is divided into fixed-size pages; physical memory is divided into same-sized frames.
-    - A per-process page table maps virtual page numbers to physical frame numbers, with a "valid/invalid" bit marking whether the page is currently in RAM.
-    - When the CPU references a page marked invalid, the MMU raises a page fault; the OS loads the page from disk into a free (or newly freed) frame, updates the page table, and resumes the instruction.
-    - A page replacement algorithm (FIFO, LRU, Optimal, etc.) decides which page to evict when no free frame is available.
+   মূল ধারণা
+   - প্রতিটি প্রসেস নিজের জন্য একটি বড়, অবিচ্ছিন্ন দেখতে **virtual address space** পায়। সে কখনো আসল ভৌত ঠিকানা দেখে না।
+   - CPU-র ভেতরের `MMU` (Memory Management Unit) প্রতিটি virtual address-কে **page table** ব্যবহার করে physical address-এ রূপান্তর করে।
+
+   **কার্যপদ্ধতি — Demand Paging**
+   ```
+      প্রোগ্রামের মেমরি  ->  নির্দিষ্ট মাপের PAGE-এ ভাগ করা হয়
+      ভৌত RAM          ->  একই মাপের FRAME-এ ভাগ করা হয়
+
+      প্রোগ্রামের দৃষ্টিতে              বাস্তবে
+      +-----------------+            +-----------------+
+      | page 0          |----------->| frame 3         |
+      | page 1          |  ডিস্কে      +-----------------+
+      | page 2          |----------->| frame 0         |
+      | page 3          |  ডিস্কে      +-----------------+
+      | page 4          |----------->| frame 7         |
+      +-----------------+            +-----------------+
+
+      প্রোগ্রাম ভাবছে পাঁচটি পেজই মেমরিতে আছে।
+      আসলে আছে তিনটি - বাকিগুলো দরকার হলে OS ডিস্ক থেকে আনে।
+   ```
+
+   ধাপে ধাপে কী ঘটে
+   ```
+      ১. প্রোগ্রাম একটি virtual address স্পর্শ করল
+      ২. MMU page table দেখল
+      ৩. পেজটি RAM-এ আছে ?
+            হ্যাঁ -> সরাসরি পড়া হলো
+            না   -> PAGE FAULT
+      ৪. OS দায়িত্ব নিল, ডিস্কে পেজটি খুঁজল
+      ৫. একটি খালি ফ্রেম নিল; খালি না থাকলে
+         page replacement algorithm দিয়ে একটি পেজ সরাল
+      ৬. ডিস্ক থেকে পেজটি ফ্রেমে আনল (সবচেয়ে ধীর ধাপ)
+      ৭. Page table হালনাগাদ করল, present bit = 1
+      ৮. থেমে যাওয়া নির্দেশটি আবার চালানো হলো - এবার সফল
+   ```
+
+   সুবিধা ও অসুবিধা
+
+   | সুবিধা | অসুবিধা |
+   |---|---|
+   | RAM-এর চেয়ে বড় প্রোগ্রাম চলে | ডিস্ক RAM-এর চেয়ে হাজার গুণ ধীর |
+   | একসাথে বেশি প্রোগ্রাম চলে | বেশি পেজিং হলে **thrashing** হয় |
+   | প্রতিটি প্রসেস পরস্পর থেকে সুরক্ষিত | OS জটিল হয়ে যায় |
+   | External fragmentation থাকে না | স্থানান্তরের সময় বিদ্যুৎ গেলে ঝুঁকি |
+
+   Points to note
+   - উইন্ডোজে এই ডিস্ক-এলাকার নাম **pagefile**, লিনাক্সে **swap partition**।
+   - **Virtual memory মানে "বেশি RAM" নয়** — এটি বেশি মেমরি থাকার একটি **বিভ্রম**। ব্যবহার করতে হলে তথ্যকে শেষ পর্যন্ত আসল RAM-এ আসতেই হয়; ডিস্ক কেবল এই মুহূর্তে অপ্রয়োজনীয় অংশটুকু ধরে রাখে।
 
 ## Process Management & Process States (12)
 
 1. **(b) What is process? Describe different states of a process.** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1352 (ET: N/A)]*
 
-   Answer: A process is a program in execution — it includes the program's code, its current activity (program counter, registers), and the resources (memory, open files) it is using.
+   Answer: A `process` is a **program in execution** — a program is a passive file sitting on disk, and a process is that program actually running, with its own memory, registers and program counter.
 
-   ```mermaid
-   stateDiagram-v2
-       [*] --> New
-       New --> Ready: admitted
-       Ready --> Running: scheduler dispatch
-       Running --> Ready: interrupt / time slice expired
-       Running --> Waiting: I/O or event wait
-       Waiting --> Ready: I/O or event completed
-       Running --> Terminated: exit
-       Terminated --> [*]
-   ```
-   - New — the process is being created.
-   - Ready — the process is loaded in memory, waiting only for the CPU.
-   - Running — instructions are actively being executed.
-   - Waiting (Blocked) — the process is waiting for an I/O operation or event to complete.
-   - Terminated — the process has finished execution and is being removed.
+   ![Process state diagram showing a process moving from new to ready, ready to running when the scheduler dispatches it, running back to ready on interrupt, running to waiting when it needs I/O, waiting back to ready when the I/O completes, and running to terminated when it finishes](images/process-states-gfg.webp)
+
+   *Follow the arrows: a process may loop between ready, running and waiting hundreds of times, but it enters **new** only once and leaves through **terminated** only once. (Diagram: GeeksforGeeks, "States of a Process in Operating Systems".)*
+
+   **The states of a process**
+
+   | State | What it means |
+   |---|---|
+   | **New** | The process is being created. Its program is still in secondary storage and the OS is preparing its `PCB` |
+   | **Ready** | It is in main memory and waiting in the **ready queue** for its turn on the CPU. It has everything it needs except the CPU |
+   | **Running** | The CPU is executing its instructions. On a single-core machine only **one** process can be here at a time |
+   | **Waiting / Blocked** | It cannot continue until some event happens — an I/O completion, user input, or a locked resource becoming free |
+   | **Terminated** | It has finished or been killed. The OS deletes its PCB and frees its resources |
+   | **Suspended Ready** | A ready process has been swapped out to disk because memory was short. It returns to **Ready** when brought back |
+   | **Suspended Wait** | A blocked process has been swapped out to disk. It returns to **Waiting** when brought back |
+
+   **The transitions and what causes each**
+
+   | Transition | Cause |
+   |---|---|
+   | New → Ready | Resources allocated and the process is loaded into main memory |
+   | Ready → Running | The **scheduler** picks it and gives it the CPU (`dispatch`) |
+   | Running → Ready | **Preemption** — its time slice ended, or a higher-priority process arrived |
+   | Running → Waiting | It requested I/O or a resource that is not yet available |
+   | Waiting → Ready | The awaited event completed |
+   | Running → Terminated | It finished normally, or was killed |
+   | Waiting → Terminated | It was aborted while waiting |
+
+   Points to note
+   - **New** and **Terminated** happen exactly **once** each. Ready, Running and Waiting can repeat any number of times.
+   - **Ready and Waiting are not the same.** A ready process needs only the CPU; a waiting process needs something else entirely, and giving it the CPU would be useless.
+   - Swapping between main memory and disk is handled by the **medium-term scheduler**, and that is what creates the two suspended states.
 
 2. **(c) Define context switch with proper example.** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1352 (ET: N/A)]*
 
-   Answer: A context switch is the process of saving the state (registers, program counter, memory maps) of the currently running process and loading the saved state of another process, so the CPU can switch from one process to another.
+   Answer: A `context switch` is the act of **saving the complete state of one process and restoring the saved state of another**, so that the CPU can move from running one to running the other.
 
-   - Example: Process A is running and a timer interrupt occurs (its time slice ends). The OS saves A's CPU registers and program counter into A's PCB, then loads process B's saved registers and program counter from B's PCB, and B resumes exactly where it left off.
-   - Context switches are pure overhead — no useful work is done during the switch itself — so frequent switching (as with a very short time quantum) reduces overall system throughput.
+   What "context" means — everything that must be saved
+   ```
+      - Program Counter (PC)    : which instruction comes next
+      - CPU registers           : every register's current value
+      - Stack Pointer           : where the stack currently is
+      - Process state           : Running / Ready / Blocked
+      - Memory management info  : page table, base and limit registers
+      - Open files and I/O status
+      - Accounting information
+
+      All of this is written into the process's PCB
+      (Process Control Block).
+   ```
+
+   The steps
+   ```
+      1. Something triggers the switch - timer, interrupt,
+         I/O request or a higher-priority process arriving
+      2. The CPU switches to kernel mode
+      3. Process P1's full context is SAVED into P1's PCB
+      4. P1 is moved to the Ready or Blocked queue
+      5. The scheduler selects the next process, P2
+      6. P2's context is RESTORED from P2's PCB
+      7. The CPU resumes P2 exactly where it had stopped
+   ```
+
+   **A proper example**
+   ```
+      You are typing in a word processor while music plays.
+
+      t = 0 ms   Word processor is RUNNING.
+                 It is at instruction 4521, registers hold
+                 the half-typed word "operat".
+
+      t = 10 ms  The timer interrupt fires - quantum over.
+
+                 SAVE : PC = 4522, registers, stack pointer,
+                        page table -> written into Word's PCB
+                 Word moves to the READY queue.
+
+                 LOAD : the music player's PCB is read back.
+                        PC = 8830, its registers restored.
+                 The music player starts RUNNING from exactly
+                 where it had left off - mid-way through
+                 decoding an audio frame.
+
+      t = 20 ms  The timer fires again, and the reverse happens.
+
+      To you, both appear to run at once. In reality the CPU
+      is switching about 100 times a second.
+   ```
+
+   When a context switch happens
+
+   | Trigger | Explanation |
+   |---|---|
+   | Time slice expires | In multitasking, each process gets a fixed `quantum` |
+   | I/O request | The process blocks, so the CPU would otherwise sit idle |
+   | Interrupt | Hardware needs attention |
+   | Higher-priority process arrives | Under preemptive scheduling |
+   | System call | The process asks the kernel for a service |
+
+   Points to note
+   - A context switch is **pure overhead** — during it the CPU does no useful user work, only bookkeeping. A very small time quantum gives smooth response but wastes time switching; a large one is efficient but feels sluggish.
+   - **Switching between threads of the same process is much cheaper** than switching between processes, because the threads share one address space, so the page table and memory mappings do not have to change.
 
 3. **(খ) Process কী? বিভিন্ন ধরনের Process state এর কাজ বর্ণনা করুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 414 (ET: N/A)]*
 
-   Answer: A process is an instance of a program currently being executed, along with its associated resources (memory, CPU registers, open files).
+   Answer: `Process` হলো **চলমান অবস্থায় থাকা একটি প্রোগ্রাম** — প্রোগ্রাম ডিস্কে পড়ে থাকা নিষ্ক্রিয় একটি ফাইল, আর প্রসেস হলো সেই প্রোগ্রামটিই যখন নিজের মেমরি, রেজিস্টার ও প্রোগ্রাম কাউন্টার নিয়ে সত্যিই চলছে।
 
-   Process states and their role
-   - New — the OS is setting up the process (allocating a PCB and initial resources).
-   - Ready — the process is fully set up and only waiting for CPU time.
-   - Running — the process's instructions are being executed by the CPU.
-   - Waiting — the process cannot proceed until an I/O operation or event finishes.
-   - Terminated — execution is complete; the OS reclaims its resources.
+   ![Process state diagram showing a process moving from new to ready, ready to running when the scheduler dispatches it, running back to ready on interrupt, running to waiting when it needs I/O, waiting back to ready when the I/O completes, and running to terminated when it finishes](images/process-states-gfg.webp)
+
+   *তীরগুলো অনুসরণ করুন — একটি প্রসেস ready, running ও waiting-এর মধ্যে বহুবার ঘোরাফেরা করতে পারে, কিন্তু **new**-তে ঢোকে একবার আর **terminated** দিয়ে বেরোয় একবার। (Diagram: GeeksforGeeks, "States of a Process in Operating Systems".)*
+
+   **প্রতিটি Process State-এর কাজ**
+
+   | অবস্থা | কাজ / অর্থ |
+   |---|---|
+   | **New** | প্রসেসটি তৈরি হচ্ছে। প্রোগ্রাম এখনো সেকেন্ডারি স্টোরেজে, আর OS তার `PCB` প্রস্তুত করছে |
+   | **Ready** | মূল মেমরিতে আছে এবং **ready queue**-তে CPU-র অপেক্ষায়। CPU ছাড়া তার আর কিছুই লাগে না |
+   | **Running** | CPU এখন তার নির্দেশ চালাচ্ছে। এক কোরে একবারে **একটিমাত্র** প্রসেস এই অবস্থায় থাকতে পারে |
+   | **Waiting / Blocked** | কোনো ঘটনার অপেক্ষায় আটকে আছে — I/O শেষ হওয়া, ব্যবহারকারীর ইনপুট, বা কোনো সম্পদ মুক্ত হওয়া |
+   | **Terminated** | কাজ শেষ বা বন্ধ করে দেওয়া হয়েছে। OS তার PCB মুছে সম্পদ ফেরত নেয় |
+   | **Suspended Ready** | মেমরির অভাবে একটি ready প্রসেসকে ডিস্কে সরিয়ে রাখা হয়েছে। ফিরিয়ে আনলে আবার Ready হয় |
+   | **Suspended Wait** | একটি blocked প্রসেসকে ডিস্কে সরানো হয়েছে। ফিরিয়ে আনলে আবার Waiting হয় |
+
+   **অবস্থা পরিবর্তনের কারণ**
+
+   | পরিবর্তন | কারণ |
+   |---|---|
+   | New → Ready | সম্পদ বরাদ্দ হলো, প্রসেস মেমরিতে এলো |
+   | Ready → Running | **শিডিউলার** তাকে বেছে CPU দিল (`dispatch`) |
+   | Running → Ready | **Preemption** — সময়খণ্ড শেষ, বা উচ্চতর অগ্রাধিকারের প্রসেস এলো |
+   | Running → Waiting | I/O বা কোনো সম্পদ চাইল যা এখনো পাওয়া যাচ্ছে না |
+   | Waiting → Ready | যে ঘটনার অপেক্ষা ছিল তা সম্পন্ন হলো |
+   | Running → Terminated | স্বাভাবিকভাবে শেষ হলো, বা মেরে ফেলা হলো |
+
+   Points to note
+   - **New ও Terminated ঠিক একবার করে** ঘটে। Ready, Running ও Waiting যতবার খুশি ঘুরতে পারে।
+   - **Ready আর Waiting এক নয়** — ready প্রসেসের শুধু CPU দরকার; waiting প্রসেসের অন্য কিছু দরকার, তাকে CPU দিলেও কোনো লাভ নেই। পরীক্ষায় এটিই সবচেয়ে বেশি জিজ্ঞাসিত পার্থক্য।
+   - মেমরি ও ডিস্কের মধ্যে অদলবদল করে **medium-term scheduler**, আর সেখান থেকেই suspended অবস্থা দুটি আসে।
 
 4. **Explain the process state.** *[EGCB Sub-Divisional Engineer (ICT) 28.01.2023 compact it 563 (ET: BUET)]*
 
-   Answer: As a process executes, it moves through a sequence of states, tracked by the OS in the process's PCB.
+   Answer: A process moves through a fixed set of **states** during its life. The operating system records the current state in the process's `PCB` and moves it from one queue to another as the state changes.
 
-   - New → Ready: the process is admitted once enough memory/resources are available.
-   - Ready → Running: the scheduler picks the process to run on the CPU.
-   - Running → Waiting: the process requests I/O or waits for an event.
-   - Waiting → Ready: the awaited event completes, so the process can run again once scheduled.
-   - Running → Terminated: the process finishes or is killed.
-   - Only one process can be in the Running state per CPU core at any instant; many processes can be Ready or Waiting at once.
+   ![Process state diagram showing a process moving from new to ready, ready to running when the scheduler dispatches it, running back to ready on interrupt, running to waiting when it needs I/O, waiting back to ready when the I/O completes, and running to terminated when it finishes](images/process-states-gfg.webp)
+
+   *The loop in the middle — ready → running → waiting → ready — is where a process spends nearly all its life. New and terminated are visited once each. (Diagram: GeeksforGeeks, "States of a Process in Operating Systems".)*
+
+   **The five main states**
+
+   | State | Meaning | Where the process is |
+   |---|---|---|
+   | **New** | Being created; its PCB is being set up | Secondary storage |
+   | **Ready** | Has everything except the CPU | Main memory, in the **ready queue** |
+   | **Running** | Instructions are being executed right now | On the CPU |
+   | **Waiting / Blocked** | Waiting for an event such as I/O | Main memory, in a **device queue** |
+   | **Terminated** | Finished or killed; PCB deleted | Removed |
+
+   **Two extra states used when memory runs short**
+
+   | State | Meaning |
+   |---|---|
+   | **Suspended Ready** | A ready process swapped out to disk; returns to Ready when swapped back in |
+   | **Suspended Wait** | A blocked process swapped out to disk; returns to Waiting when swapped back in |
+
+   **Transitions in detail**
+   ```
+      New -> Ready      : admitted; memory allocated, PCB ready
+      Ready -> Running  : DISPATCH - the scheduler picks it
+      Running -> Ready  : PREEMPTION - quantum expired, or a
+                          higher-priority process arrived
+      Running -> Waiting: the process requested I/O or a
+                          resource that is not available
+      Waiting -> Ready  : the awaited event has completed
+      Running -> Terminated : finished, or killed
+      Waiting -> Terminated : aborted while waiting
+   ```
+
+   A life story, concretely
+   ```
+      You double-click a text editor.
+
+      NEW       : the OS reads the file, builds a PCB
+      READY     : it joins the queue, waiting for a CPU slot
+      RUNNING   : the CPU executes it, the window appears
+      WAITING   : you have not typed anything yet - it waits
+                  for keyboard input
+      READY     : you press a key; the event completed
+      RUNNING   : it processes your keystroke
+      ... this loop repeats for hours ...
+      TERMINATED: you close the window
+   ```
+
+   Points to note
+   - The single most important distinction: **Ready means "give me the CPU and I will run"; Waiting means "the CPU is useless to me right now".** Giving the CPU to a waiting process would waste it entirely.
+   - Only one process per CPU core can be in **Running** at any instant. Everything else is ready, waiting or suspended.
 
 5. **(ক) Process কী? একটি Process এর বিভিন্ন ধাপগুলো লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 623 (ET: N/A)]*
 
-   Answer: A process is a program loaded into memory and being executed, distinct from the program itself (which is just passive code on disk).
+   Answer: `Process` হলো **চলমান অবস্থায় থাকা একটি প্রোগ্রাম**। ডিস্কে পড়ে থাকা প্রোগ্রাম নিষ্ক্রিয়; সেটি মেমরিতে এসে চলতে শুরু করলেই তাকে প্রসেস বলা হয়।
 
-   Stages (states) of a process: New, Ready, Running, Waiting, Terminated — the same five-state model described above, tracked and transitioned by the OS scheduler as the process runs, blocks on I/O, and eventually finishes.
+   প্রোগ্রাম বনাম প্রসেস
+
+   | বিষয় | Program | Process |
+   |---|---|---|
+   | প্রকৃতি | নিষ্ক্রিয় (passive) | সক্রিয় (active) |
+   | অবস্থান | ডিস্কে একটি ফাইল | মূল মেমরিতে |
+   | জীবনকাল | স্থায়ী | অস্থায়ী — শেষ হলে মুছে যায় |
+   | সংখ্যা | একটি প্রোগ্রাম থেকে **অনেকগুলো** প্রসেস চলতে পারে | প্রতিটি আলাদা |
+   | উদাহরণ | `chrome.exe` ফাইলটি | Chrome-এর খোলা প্রতিটি ট্যাব |
+
+   **একটি Process-এর বিভিন্ন ধাপ (States)**
+
+   ![Process state diagram showing a process moving from new to ready, ready to running when the scheduler dispatches it, running back to ready on interrupt, running to waiting when it needs I/O, waiting back to ready when the I/O completes, and running to terminated when it finishes](images/process-states-gfg.webp)
+
+   *মাঝের চক্রটি — ready → running → waiting → ready — এখানেই প্রসেস তার প্রায় পুরো জীবন কাটায়। (Diagram: GeeksforGeeks, "States of a Process in Operating Systems".)*
+
+   | # | ধাপ | অর্থ |
+   |---|---|---|
+   | ১ | **New** | প্রসেসটি তৈরি হচ্ছে; OS তার `PCB` বানাচ্ছে |
+   | ২ | **Ready** | মেমরিতে এসে গেছে, শুধু CPU-র অপেক্ষায় ready queue-তে আছে |
+   | ৩ | **Running** | CPU এখন এর নির্দেশ চালাচ্ছে |
+   | ৪ | **Waiting / Blocked** | কোনো ঘটনার (I/O, ইনপুট) অপেক্ষায় আটকে আছে |
+   | ৫ | **Terminated** | কাজ শেষ; PCB মুছে সম্পদ ফেরত নেওয়া হয়েছে |
+
+   অতিরিক্ত দুটি ধাপ (মেমরি কম পড়লে)
+   - **Suspended Ready** — ready প্রসেসকে ডিস্কে সরিয়ে রাখা হয়েছে।
+   - **Suspended Wait** — blocked প্রসেসকে ডিস্কে সরিয়ে রাখা হয়েছে।
+
+   ধাপে ধাপে উদাহরণ
+   ```
+      টেক্সট এডিটরে ডাবল-ক্লিক করলেন
+
+      New        : OS ফাইল পড়ে PCB তৈরি করল
+      Ready      : কিউতে দাঁড়িয়ে CPU-র অপেক্ষা
+      Running    : CPU চালাল, জানালা খুলল
+      Waiting    : আপনি এখনো কিছু টাইপ করেননি - কীবোর্ডের অপেক্ষা
+      Ready      : আপনি একটি কী চাপলেন - ঘটনা সম্পন্ন
+      Running    : কীস্ট্রোক প্রক্রিয়া করল
+      ... এই চক্র ঘণ্টার পর ঘণ্টা চলে ...
+      Terminated : জানালা বন্ধ করলেন
+   ```
+
+   Points to note
+   - **New ও Terminated একবার করেই** ঘটে; বাকি তিনটি অবস্থা যতবার খুশি ঘুরতে পারে।
+   - **Ready মানে "CPU দিন, আমি চলব"; Waiting মানে "এখন CPU দিলেও আমার কোনো কাজে লাগবে না"** — এই পার্থক্যটিই পরীক্ষায় সবচেয়ে বেশি আসে।
 
 6. **অথবা, (ক) Process Control Block (PCB) কী? এটি একটি Process সংক্রান্ত যে যে তথ্য রাখে সেগুলো লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 624 (ET: N/A)]*
 
-   Answer: A Process Control Block (PCB) is a data structure the OS maintains for every process, storing all the information needed to manage and later resume that process.
+   Answer: `Process Control Block` (PCB) হলো প্রতিটি প্রসেসের জন্য অপারেটিং সিস্টেমের রাখা একটি **তথ্যভাণ্ডার (data structure)**, যেখানে সেই প্রসেস সম্পর্কে সব জরুরি তথ্য থাকে। একে প্রসেসের **"পরিচয়পত্র ও ব্যক্তিগত ফাইল"** বলা যায়।
 
-   Information stored in a PCB
-   - Process ID (PID) and process state (New, Ready, Running, Waiting, Terminated).
-   - Program counter — the address of the next instruction to execute.
-   - CPU registers — their saved values when the process is not running.
-   - CPU scheduling information — priority, pointers to scheduling queues.
-   - Memory management information — base/limit registers, page tables.
-   - Accounting information — CPU time used, time limits, process ID of parent.
-   - I/O status information — list of open files and allocated I/O devices.
+   কেন দরকার
+   - CPU যখন এক প্রসেস থেকে অন্যটিতে যায় (`context switch`), তখন আগের প্রসেসটি ঠিক কোথায় ছিল তা মনে রাখতে হয়। সেই সব তথ্য PCB-তেই জমা থাকে, তাই প্রসেসটি পরে **ঠিক সেখান থেকেই** আবার শুরু করতে পারে।
+
+   **PCB যে যে তথ্য রাখে**
+
+   | # | তথ্য | বিবরণ |
+   |---|---|---|
+   | ১ | **Process ID (PID)** | প্রসেসের অনন্য শনাক্তকারী নম্বর |
+   | ২ | **Process State** | বর্তমান অবস্থা — New / Ready / Running / Waiting / Terminated |
+   | ৩ | **Program Counter (PC)** | পরবর্তী কোন নির্দেশটি চালাতে হবে তার ঠিকানা |
+   | ৪ | **CPU Registers** | সব রেজিস্টার ও স্ট্যাক পয়েন্টারের সংরক্ষিত মান |
+   | ৫ | **Scheduling Information** | অগ্রাধিকার (priority), কোন কিউতে আছে, রিয়েল-টাইম হলে deadline |
+   | ৬ | **Memory Management Information** | পেজ টেবিল, বেস ও লিমিট রেজিস্টার, সেগমেন্ট টেবিল |
+   | ৭ | **Resource Allocation** | কোন কোন মেমরি, ফাইল ও I/O ডিভাইস এই প্রসেসকে দেওয়া হয়েছে |
+   | ৮ | **Interrupt Details** | প্রসেসটি কী কী interrupt তৈরি করেছে এবং OS কীভাবে সামলেছে |
+   | ৯ | **IPC Data** | শেয়ার্ড মেমরি, পাইপ বা মেসেজ কিউ-র ফ্ল্যাগ ও পয়েন্টার |
+   | ১০ | **Synchronization Data** | lock সংক্রান্ত তথ্য — deadlock ও race condition সামলানোর জন্য |
+   | ১১ | **Security Data** | ব্যবহারকারী আইডি, গ্রুপ আইডি, অনুমতি |
+   | ১২ | **Parent PID** | কোন প্রসেস একে তৈরি করেছে |
+
+   PCB দেখতে যেমন
+   ```
+      +---------------------------------------+
+      |  Process ID            : 2451         |
+      +---------------------------------------+
+      |  Process State         : Running      |
+      +---------------------------------------+
+      |  Program Counter       : 0x0040A12C   |
+      +---------------------------------------+
+      |  CPU Registers         : AX, BX, SP…  |
+      +---------------------------------------+
+      |  Priority / Scheduling : 7            |
+      +---------------------------------------+
+      |  Memory : page table pointer, limits  |
+      +---------------------------------------+
+      |  Open files, I/O devices              |
+      +---------------------------------------+
+      |  Security : UID, GID, permissions     |
+      +---------------------------------------+
+      |  Parent PID            : 2104         |
+      +---------------------------------------+
+   ```
+
+   Process Table
+   - সব প্রসেসের PCB-গুলো একসাথে রাখা হয় **Process Table**-এ। এটি মূলত একটি তালিকা, যেখানে প্রতিটি `PID`-র বিপরীতে তার PCB-র ঠিকানা থাকে।
+
+   Points to note
+   - **PCB তৈরি হয় New অবস্থায়, আর মুছে যায় Terminated অবস্থায়** — অর্থাৎ PCB-র আয়ু আর প্রসেসের আয়ু এক।
+   - প্রতিটি **থ্রেডের** আলাদা PCB থাকে না; থ্রেডের থাকে ছোট একটি `TCB` (Thread Control Block), কারণ একই প্রসেসের থ্রেডগুলো PCB ও মেমরি স্পেস ভাগাভাগি করে। এ কারণেই থ্রেডের context switch অনেক দ্রুত।
 
 7. **Write down the name of four information stored in PCB (Process Control Block).** *[RPGCL Assistant Manager (ICT) 2022 compact it 653 (ET: BUET)]*
 
-   Answer: Four pieces of information stored in a PCB:
+   Answer: Four pieces of information stored in a `PCB` (Process Control Block):
 
-   - Process ID and process state.
-   - Program counter (address of the next instruction).
-   - CPU registers (saved values for context switching).
-   - Memory management information (base/limit registers or page table pointers).
+   | # | Information | What it holds |
+   |---|---|---|
+   | 1 | **Process ID (PID)** | The unique number identifying this process |
+   | 2 | **Process state** | New, Ready, Running, Waiting or Terminated |
+   | 3 | **Program Counter (PC)** | The address of the next instruction to execute |
+   | 4 | **CPU registers** | The saved values of all registers and the stack pointer |
+
+   Why these four in particular
+   ```
+      When the CPU is taken away from a process, the OS must
+      be able to put it back EXACTLY where it was.
+
+      PID            -> which process is this?
+      State          -> what was it doing?
+      Program Counter-> which instruction comes next?
+      Registers      -> what were its working values?
+
+      Without these four, the process could never be resumed.
+   ```
+
+   The full list, for completeness
+   - **Scheduling information** — priority, which queue it is in, deadlines for real-time processes.
+   - **Memory management information** — page table pointer, base and limit registers, segment table.
+   - **Resource allocation** — open files, allocated I/O devices, memory blocks.
+   - **IPC data** — shared memory, pipes and message queue pointers.
+   - **Synchronization data** — lock information, used to handle deadlock and race conditions.
+   - **Security data** — user ID, group ID, permissions.
+   - **Parent PID** — which process created this one.
+   - **Interrupt details** — interrupts the process raised and how the OS handled them.
+
+   Points to note
+   - All the PCBs together form the **Process Table**, which maps each `PID` to its PCB.
+   - The PCB is created in the **New** state and deleted in the **Terminated** state — its life is exactly the process's life.
+   - Threads do **not** each get a full PCB. A thread gets a small `TCB` (Thread Control Block), because all threads in a process share one PCB and one address space. That is why switching threads is much faster than switching processes.
 
 8. **Operating System এর Process state diagram অঙ্কন করুন?** *[DESCO Sub-Assistant Engineer (CSE) 16.09.2022 compact it 698 (ET: DPI)]*
 
    Answer:
 
-   ```mermaid
-   stateDiagram-v2
-       [*] --> New
-       New --> Ready
-       Ready --> Running
-       Running --> Ready
-       Running --> Waiting
-       Waiting --> Ready
-       Running --> Terminated
-       Terminated --> [*]
+   **Process State Diagram**
    ```
-   - Running → Ready happens on a timer interrupt or preemption; Running → Waiting happens on an I/O request; Waiting → Ready happens once the I/O completes.
+                     +-----------+
+                     |    NEW    |
+                     +-----------+
+                           |
+                           |  admitted
+                           v
+         +-----------------------------------+
+         |              READY                |<---------+
+         +-----------------------------------+          |
+                   |                    ^               |
+      scheduler    |                    |  interrupt /  |
+      dispatch     |                    |  quantum over |
+                   v                    |               |
+         +-----------------------------------+          |
+         |             RUNNING               |          |
+         +-----------------------------------+          |
+            |                        |                  |
+            | exit                   | I/O or event      | I/O or event
+            |                        | wait              | completed
+            v                        v                  |
+      +-------------+         +-----------------+        |
+      | TERMINATED  |         | WAITING/BLOCKED |--------+
+      +-------------+         +-----------------+
+   ```
+
+   **প্রতিটি অবস্থার অর্থ**
+
+   | অবস্থা | অর্থ |
+   |---|---|
+   | **New** | প্রসেসটি তৈরি হচ্ছে; OS তার PCB বানাচ্ছে |
+   | **Ready** | মেমরিতে আছে, শুধু CPU-র অপেক্ষায় |
+   | **Running** | CPU এখন এর নির্দেশ চালাচ্ছে |
+   | **Waiting / Blocked** | কোনো ঘটনার (I/O) অপেক্ষায় আটকে আছে |
+   | **Terminated** | কাজ শেষ, PCB মুছে ফেলা হয়েছে |
+
+   **তীরগুলোর কারণ**
+
+   | পরিবর্তন | কারণ |
+   |---|---|
+   | New → Ready | admitted — সম্পদ বরাদ্দ হলো, প্রসেস মেমরিতে এলো |
+   | Ready → Running | dispatch — শিডিউলার তাকে CPU দিল |
+   | Running → Ready | interrupt / সময়খণ্ড শেষ / উচ্চতর অগ্রাধিকারের প্রসেস এলো |
+   | Running → Waiting | I/O বা কোনো ঘটনার জন্য অপেক্ষা করতে হচ্ছে |
+   | Waiting → Ready | অপেক্ষিত ঘটনা সম্পন্ন হলো |
+   | Running → Terminated | exit — কাজ শেষ |
+
+   Points to note
+   - ছবিতে অবশ্যই **পাঁচটি অবস্থা ও ছয়টি তীর** থাকতে হবে, এবং প্রতিটি তীরের পাশে **কারণ** লেখা থাকতে হবে — শুধু বাক্স আঁকলে নম্বর কাটা যায়।
+   - **Waiting → Running** বলে কোনো তীর **নেই**। blocked প্রসেস আগে Ready-তে ফিরবে, তারপর শিডিউলার তাকে বেছে নিলে Running হবে। এটিই সবচেয়ে সাধারণ ভুল।
+   - মেমরি কম পড়লে আরও দুটি অবস্থা যোগ হয় — **Suspended Ready** ও **Suspended Wait**, যেখানে প্রসেসকে ডিস্কে সরিয়ে রাখা হয়।
 
 9. **(i) Operating System এর Process State Transition Diagram আঁকুন ও ব্যাখ্যা করুন।** *[BPSC Assistant Programmer (Ministry of Commerce) 2021 compact it 786 (ET: N/A)]*
 
    Answer:
 
-   ```mermaid
-   stateDiagram-v2
-       [*] --> New
-       New --> Ready: admit
-       Ready --> Running: dispatch
-       Running --> Ready: interrupt
-       Running --> Waiting: I/O or event wait
-       Waiting --> Ready: I/O or event completion
-       Running --> Terminated: exit
-       Terminated --> [*]
+   ![Process state diagram showing a process moving from new to ready, ready to running when the scheduler dispatches it, running back to ready on interrupt, running to waiting when it needs I/O, waiting back to ready when the I/O completes, and running to terminated when it finishes](images/process-states-gfg.webp)
+
+   *মাঝের চক্রটি — ready → running → waiting → ready — এখানেই প্রসেস তার প্রায় পুরো জীবন কাটায়। new ও terminated অবস্থায় সে একবার করেই যায়। (Diagram: GeeksforGeeks, "States of a Process in Operating Systems".)*
+
+   একই ছবি লেখার আকারে
    ```
-   - `admit`: the process is loaded into memory and joins the ready queue.
-   - `dispatch`: the short-term scheduler selects it to run on the CPU.
-   - `interrupt`: the CPU is taken away (time slice expiry or a higher-priority process arrives), returning it to Ready.
-   - `I/O or event wait`: the process cannot continue and moves to Waiting until its request is satisfied.
-   - `exit`: the process finishes and is Terminated, and its resources are reclaimed.
+                     +-----------+
+                     |    NEW    |
+                     +-----------+
+                           | admitted
+                           v
+         +-----------------------------------+
+         |              READY                |<---------+
+         +-----------------------------------+          |
+                   | dispatch           ^               |
+                   v                    | interrupt     | I/O
+         +-----------------------------------+          | completed
+         |             RUNNING               |          |
+         +-----------------------------------+          |
+            | exit                   | I/O wait         |
+            v                        v                  |
+      +-------------+         +-----------------+       |
+      | TERMINATED  |         | WAITING/BLOCKED |-------+
+      +-------------+         +-----------------+
+   ```
+
+   **ব্যাখ্যা — প্রতিটি অবস্থা**
+
+   | অবস্থা | কী ঘটছে |
+   |---|---|
+   | **New** | প্রসেসটি তৈরি হচ্ছে। প্রোগ্রাম এখনো সেকেন্ডারি স্টোরেজে, OS তার `PCB` প্রস্তুত করছে |
+   | **Ready** | মূল মেমরিতে এসে **ready queue**-তে দাঁড়িয়েছে। CPU ছাড়া আর কিছুই লাগে না |
+   | **Running** | CPU এখন এর নির্দেশ চালাচ্ছে। এক কোরে একবারে একটিমাত্র প্রসেস |
+   | **Waiting / Blocked** | I/O, ইনপুট বা কোনো সম্পদের অপেক্ষায় আটকে আছে |
+   | **Terminated** | কাজ শেষ বা বন্ধ; PCB মুছে সম্পদ ফেরত নেওয়া হয়েছে |
+
+   **ব্যাখ্যা — প্রতিটি পরিবর্তন**
+
+   | পরিবর্তন | কারণ |
+   |---|---|
+   | New → Ready | **admitted** — সম্পদ বরাদ্দ হলো, প্রসেস মেমরিতে এলো |
+   | Ready → Running | **dispatch** — শিডিউলার একে বেছে CPU দিল |
+   | Running → Ready | **preemption** — সময়খণ্ড শেষ, বা উচ্চতর অগ্রাধিকারের প্রসেস এলো |
+   | Running → Waiting | I/O বা কোনো সম্পদ চাইল যা এখনো প্রস্তুত নয় |
+   | Waiting → Ready | অপেক্ষিত ঘটনা সম্পন্ন হলো |
+   | Running → Terminated | **exit** — স্বাভাবিকভাবে শেষ হলো বা মেরে ফেলা হলো |
+
+   বাস্তব উদাহরণ
+   ```
+      টেক্সট এডিটর চালু করলেন  ->  New
+      কিউতে দাঁড়াল            ->  Ready
+      জানালা খুলল             ->  Running
+      আপনি টাইপ করছেন না      ->  Waiting (কীবোর্ডের অপেক্ষা)
+      একটি কী চাপলেন          ->  Ready
+      কীস্ট্রোক প্রক্রিয়া করল   ->  Running
+      জানালা বন্ধ করলেন       ->  Terminated
+   ```
+
+   Points to note
+   - **Waiting → Running বলে কোনো তীর নেই।** blocked প্রসেস সব সময় আগে **Ready**-তে ফেরে, তারপর শিডিউলার বেছে নিলে Running হয়।
+   - **New ও Terminated ঠিক একবার করে** ঘটে; বাকি তিনটি যতবার খুশি ঘুরতে পারে।
+   - মেমরি কম পড়লে **Suspended Ready** ও **Suspended Wait** নামে আরও দুটি অবস্থা যোগ হয়, যা সামলায় **medium-term scheduler**।
 
 10. **Operating System এর ক্ষেত্রে নিম্নোক্ত Process State গুলো ব্যবহার করে State Diagram অংকন করুন। [New, ready, Wait, Run, Terminated]** *[NWPGCL Assistant Manager(ICT) 2020 compact it 1040 (ET: DPI)]*
 
-    Answer:
+   Answer: প্রশ্নে দেওয়া চারটি অবস্থা — **New, Ready, Waiting, Terminated** — এবং এদের সংযোগকারী **Running** অবস্থা নিয়ে সম্পূর্ণ State Diagram নিচে দেওয়া হলো।
 
-    ```mermaid
-    stateDiagram-v2
-        [*] --> New
-        New --> Ready
-        Ready --> Run
-        Run --> Ready
-        Run --> Wait
-        Wait --> Ready
-        Run --> Terminated
-        Terminated --> [*]
-    ```
-    - Same five-state model: New (being created), Ready (waiting for CPU), Run (executing), Wait (blocked on I/O/event), Terminated (finished).
+   **State Diagram**
+   ```
+                     +-----------+
+                     |    NEW    |
+                     +-----------+
+                           |
+                           |  admitted
+                           v
+         +-----------------------------------+
+         |              READY                |<---------+
+         +-----------------------------------+          |
+                   |                    ^               |
+       dispatch    |                    |  interrupt /  |  I/O
+                   |                    |  quantum over |  completed
+                   v                    |               |
+         +-----------------------------------+          |
+         |             RUNNING               |          |
+         +-----------------------------------+          |
+            |                        |                  |
+            | exit                   | I/O wait         |
+            v                        v                  |
+      +-------------+         +-----------------+       |
+      | TERMINATED  |         |     WAITING     |-------+
+      +-------------+         +-----------------+
+   ```
+
+   **প্রতিটি অবস্থা**
+
+   | অবস্থা | অর্থ |
+   |---|---|
+   | **New** | প্রসেসটি তৈরি হচ্ছে; OS তার `PCB` প্রস্তুত করছে |
+   | **Ready** | মূল মেমরিতে আছে, **ready queue**-তে CPU-র অপেক্ষায় |
+   | **Running** | CPU এখন এর নির্দেশ চালাচ্ছে |
+   | **Waiting** | I/O বা কোনো ঘটনার অপেক্ষায় আটকে আছে |
+   | **Terminated** | কাজ শেষ; PCB মুছে সম্পদ ফেরত নেওয়া হয়েছে |
+
+   **প্রতিটি তীর ও তার কারণ**
+
+   | # | পরিবর্তন | কারণ |
+   |---|---|---|
+   | ১ | New → Ready | **admitted** — সম্পদ বরাদ্দ, প্রসেস মেমরিতে এলো |
+   | ২ | Ready → Running | **dispatch** — শিডিউলার তাকে CPU দিল |
+   | ৩ | Running → Ready | **interrupt** — সময়খণ্ড শেষ বা উচ্চ অগ্রাধিকারের প্রসেস এলো |
+   | ৪ | Running → Waiting | **I/O wait** — I/O বা কোনো সম্পদ চাইল |
+   | ৫ | Waiting → Ready | **I/O completed** — অপেক্ষিত ঘটনা সম্পন্ন হলো |
+   | ৬ | Running → Terminated | **exit** — কাজ শেষ বা মেরে ফেলা হলো |
+
+   Points to note
+   - **Waiting → Running বলে কোনো সরাসরি তীর নেই।** blocked প্রসেস আগে **Ready** হবে, তারপর শিডিউলার বেছে নিলে Running হবে — এটিই এই ছবির সবচেয়ে সাধারণ ভুল।
+   - ছবিতে **পাঁচটি বাক্স ও ছয়টি লেবেলযুক্ত তীর** থাকলে পূর্ণ নম্বর পাওয়া যায়। শুধু বাক্স আঁকলে নয় — প্রতিটি তীরের পাশে কারণ লিখতে হবে।
+   - **New ও Terminated একবার করেই** ঘটে; মাঝের তিনটি অবস্থা বহুবার ঘোরে।
 
 11. **(c) What are the difference between process and threads?** *[BPSC Assistant Programmer (CSE) 2019 compact it 1130 (ET: N/A)]*
 
-    Answer:
+   Answer: A `process` is a running program with its **own isolated memory**. A `thread` is a smaller unit of execution **inside** a process that **shares** that process's memory and resources.
 
-    | Point | Process | Thread |
-    |---|---|---|
-    | Definition | An independent program in execution | A lightweight unit of execution within a process |
-    | Memory | Has its own separate address space | Shares the address space of its parent process |
-    | Creation cost | Expensive (new memory space, PCB) | Cheap (shares most resources with siblings) |
-    | Communication | Needs IPC (pipes, sockets, shared memory) | Can communicate directly via shared memory |
-    | Crash effect | One process crashing does not affect others | One thread crashing can crash the whole process |
-    | Context switch | Slower (full memory map switch) | Faster (only registers and stack switch) |
+   ![Diagram comparing a single-threaded process with a multi-threaded process, showing that the threads inside one process share the same code, data and open files while each thread keeps its own registers and its own stack](images/threads-process-gfg.png)
+
+   *The important detail is what is shared and what is not. Code, data and open files are shared by every thread in the process; the registers and the stack are private to each thread. That single fact explains almost every difference below. (Diagram: GeeksforGeeks, "Difference Between Process and Thread".)*
+
+   | Aspect | Process | Thread |
+   |---|---|---|
+   | Definition | An active program managed by the OS | An execution unit **within** a process |
+   | Memory | Has its **own** address space | **Shares** its process's address space |
+   | Creation cost | **Higher** — the OS must set up separate resources | **Lower** — it reuses the process's resources |
+   | Context switching | **Slower** (page tables must change) | **Faster** (same address space) |
+   | Weight | **Heavyweight** | **Lightweight** |
+   | Independence | Isolated — one process crashing does not affect others | Dependent — a crash can bring down the whole process |
+   | Communication | Needs `IPC` — pipes, message queues, shared memory. Slower | Direct, through shared memory. Much faster |
+   | Data sharing | Not shared by default | Shared by default |
+   | Control structure | Own `PCB`, own stack, own address space | Shares the PCB and address space; has its own `TCB` and **own stack** |
+   | Identifier | Process ID (`PID`) | Thread ID (`TID`) |
+
+   What threads share and what they keep private
+   ```
+      SHARED by all threads of one process:
+         - code section
+         - data section (global variables)
+         - open files and other OS resources
+         - heap memory
+
+      PRIVATE to each thread:
+         - program counter
+         - CPU registers
+         - its own STACK
+         - thread ID
+   ```
+
+   The consequence of sharing — both sides
+   - **Good:** threads communicate instantly through shared variables, with no system call needed. Creating one is cheap. Switching between them is fast.
+   - **Bad:** because they share memory, two threads writing the same variable cause a `race condition`, which must be prevented with locks, mutexes or semaphores. And one thread crashing takes the whole process with it.
+
+   A concrete example
+   ```
+      A web browser is ONE process with MANY threads:
+
+         thread 1 : draws the page
+         thread 2 : downloads images
+         thread 3 : runs JavaScript
+         thread 4 : listens for your clicks
+
+      They share the same page data, so they must coordinate.
+      If one crashes, the tab dies - but the other tabs,
+      which are separate PROCESSES, survive.
+   ```
+
+   Points to note
+   - The one-line summary: **a process is isolation, a thread is sharing.** Everything else follows from that.
+   - Both have their own program counter, registers and stack. What a thread does **not** get is its own address space — and that is the whole difference.
 
 12. **(b) What are the difference between process and thread?** *[BPSC Assistant Programmer (ICT) 2019 compact it 1139 (ET: N/A)]*
 
-    Answer: (Same distinction as above.)
+   Answer: A `process` is a running program with its **own isolated memory**. A `thread` is a unit of execution **inside** a process that **shares** that process's memory.
 
-    - A process is a self-contained, independent execution unit with its own memory space; a thread is a lighter execution unit that lives inside a process and shares that process's memory and resources with its sibling threads.
-    - Multiple threads within one process can run concurrently and communicate cheaply through shared variables, whereas separate processes are isolated and need explicit inter-process communication (IPC) to exchange data.
+   | Aspect | Process | Thread |
+   |---|---|---|
+   | Memory | Own address space | **Shares** the process's address space |
+   | Weight | Heavyweight | **Lightweight** |
+   | Creation cost | High | **Low** |
+   | Context switching | Slow — page tables must be swapped | **Fast** — same address space |
+   | Independence | Isolated; one crashing does not affect others | Dependent; one crashing kills the whole process |
+   | Communication | Needs `IPC` (pipes, message queues, shared memory) — slow | Direct through shared memory — fast |
+   | Data sharing | Not shared by default | Shared by default |
+   | Control block | Own `PCB` | Shares the PCB; has its own `TCB` |
+   | Identifier | `PID` | `TID` |
+
+   Shared versus private
+   ```
+      SHARED by all threads of a process:
+         code, global data, open files, heap
+
+      PRIVATE to each thread:
+         program counter, registers, its own STACK, thread ID
+   ```
+
+   Why the trade-off exists
+   - **Threads are fast because they share.** No system call is needed for two threads to exchange data — they simply read the same variable.
+   - **Threads are dangerous because they share.** Two threads writing the same variable at once causes a `race condition`, which must be prevented with a mutex, lock or semaphore. Processes never have this problem, because their memory is separate.
+
+   A real example
+   ```
+      Chrome runs each TAB as a separate PROCESS,
+      so one broken page cannot crash the whole browser.
+
+      Inside one tab, it runs many THREADS - rendering,
+      downloading, JavaScript - because they must share the
+      page's data and need to be fast.
+   ```
+
+   Points to note
+   - The one-line answer: **a process means isolation; a thread means sharing.** Every other difference follows from that.
+   - A thread is sometimes called a **lightweight process (LWP)**, because it has its own execution context but none of the memory overhead.
 
 ## Concurrency, Threads & Synchronization (12)
 
 1. **Multi-threaded processing and distributed computing have become essential.** *[Combined Bank Officer (IT) 03.01.2026 debug it (ET: N/A)]*
 
-   Answer: Multi-threaded processing lets a single program run several parts of its work concurrently within one process, sharing memory, which makes far better use of modern multi-core CPUs. Distributed computing spreads work across multiple independent machines connected by a network, letting a system scale beyond what a single machine can do and stay available even if one machine fails.
+   Answer: Multi-threaded processing and distributed computing have become essential because **a single CPU core stopped getting faster**, while the amount of work we ask computers to do kept growing. The only way left to go faster is to do **many things at once**.
 
-   - Together they are essential today because workloads (web services, big-data processing, real-time applications) have grown far beyond what a single-threaded program on a single machine can handle within an acceptable time.
+   **Why multi-threaded processing became essential**
+
+   | Reason | Explanation |
+   |---|---|
+   | **Clock speeds stopped rising** | Processors stopped getting much faster around 2005 because of heat and power limits. Manufacturers added **more cores** instead. A single-threaded program uses only **one** of them, so it wastes most of a modern CPU |
+   | **Responsiveness** | A program can keep its interface alive on one thread while doing slow work on another. Without this, every long operation would freeze the window |
+   | **Resource sharing** | Threads of a process share the same memory, so they exchange data instantly with no `IPC` overhead |
+   | **Economy** | Creating a thread is far cheaper than creating a process, and switching between threads is far faster |
+   | **Scalability** | On a multi-core machine, threads can genuinely run in **parallel**, so the work really does finish sooner |
+
+   ```
+      One core at 3 GHz      ->  one thread, limited speed
+      Eight cores at 3 GHz   ->  eight threads at once
+
+      A single-threaded program on an 8-core machine
+      uses 12.5% of the available power.
+   ```
+
+   **Why distributed computing became essential**
+
+   | Reason | Explanation |
+   |---|---|
+   | **Scale beyond one machine** | No single computer can serve a billion users or store the whole internet. Work must be spread across thousands of machines |
+   | **Fault tolerance** | If one machine fails, the others continue. A single server is a single point of failure |
+   | **Geographic spread** | Users in Dhaka should be served from a nearby data centre, not one in California |
+   | **Cost** | Many cheap commodity machines cost far less than one enormous supercomputer |
+   | **Elasticity** | Cloud systems add machines during peak hours and release them afterwards |
+
+   How the two fit together
+   ```
+      DISTRIBUTED COMPUTING : many MACHINES, connected by a network
+                              communicate by MESSAGES
+
+      MULTITHREADING        : many THREADS, inside one machine
+                              communicate by SHARED MEMORY
+
+      A real system uses both:
+         a cluster of 100 servers (distributed),
+         each running 16 threads (multithreaded).
+   ```
+
+   Real examples
+   - **Google Search** — a query is split across thousands of machines, each of which uses many threads, and the partial results are merged in milliseconds.
+   - **A web browser** — each tab is a separate process; inside a tab, threads handle rendering, downloading and JavaScript at the same time.
+   - **Hadoop / MapReduce and Spark** — the standard frameworks for distributing a large computation over a cluster.
+
+   Points to note
+   - The price of both is **coordination**. Threads need locks and mutexes to avoid `race conditions`; distributed systems need consensus protocols and must cope with network failure and partial failure.
+   - **Amdahl's Law** sets the limit: if 10% of a program must run sequentially, then even with infinite processors it can never be more than **10 times** faster. Parallelism helps only the part that can actually be parallelised.
 
 2. **What is Multithreading programming? Why Multithreading used in programming?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 296 (ET: BIBM)]*
 
-   Answer: Multithreading is a programming technique where a single process runs multiple threads concurrently, with all threads sharing the same memory space and resources.
+   Answer: `Multithreading programming` is writing a program so that it has **several threads of execution running inside one process**, each doing part of the work, while they all share the same memory and resources.
 
-   Why it is used
-   - Better CPU utilisation — one thread can do I/O-bound work (waiting) while another does CPU-bound work.
-   - Improved responsiveness — a GUI application stays responsive to the user while a background thread does heavy processing.
-   - Resource sharing — threads of the same process share memory directly, avoiding the overhead of inter-process communication.
-   - Economy — creating and switching between threads is much cheaper than creating and switching between full processes.
+   What a thread is
+   - A `thread` is **a single sequence stream within a process** — sometimes called a `lightweight process`.
+   - All threads in a process **share** the code, the global data and the open files; each thread keeps its **own program counter, registers and stack**.
+
+   **Why multithreading is used**
+
+   | Reason | Explanation |
+   |---|---|
+   | **Improved performance** | On a multi-core CPU, threads run in genuine parallel, so the work finishes sooner |
+   | **Increased responsiveness** | One thread can keep the interface alive while another does slow work. Without this, every long task would freeze the window |
+   | **Concurrency** | Several activities can proceed at the same time within one application |
+   | **Better CPU utilisation** | A single-threaded program on an 8-core machine uses only one core — 12.5% of the available power |
+   | **Efficient resource sharing** | Threads share memory, so they exchange data instantly, with **no system call and no IPC overhead** |
+   | **Economy** | Creating a thread is far cheaper than creating a process, and switching between threads is much faster |
+
+   A concrete example
+   ```
+      A word processor as ONE process with FOUR threads:
+
+         thread 1 : accepts your keystrokes          (must stay responsive)
+         thread 2 : checks spelling in the background
+         thread 3 : auto-saves every few minutes
+         thread 4 : repaginates the document
+
+      Single-threaded, the program would freeze every time
+      it auto-saved or repaginated. With threads, you keep typing.
+   ```
+
+   **Types of thread**
+
+   | | User-level threads (ULT) | Kernel-level threads (KLT) |
+   |---|---|---|
+   | Managed by | A **library in user space** | The **OS kernel** |
+   | Kernel knows about them? | **No** | **Yes** |
+   | Switching speed | **Fast** — no system call needed | Slower |
+   | If one thread blocks | **The whole process blocks** | Only that thread blocks |
+   | Multi-core use | Cannot use multiple cores properly | **True parallelism** across cores |
+   | Implementation | Simple | More complex |
+
+   The price of sharing
+   - Because threads share memory, two threads writing the same variable at once cause a **race condition**. This must be prevented with a `mutex`, `lock` or `semaphore`.
+   - Careless locking leads to **deadlock**. A thread crash can bring down the **entire process**, since there is no memory isolation between threads.
+
+   Points to note
+   - The simplest statement for an exam: **a process means isolation; a thread means sharing.** Every advantage and every danger of multithreading follows from that one fact.
+   - Common examples — a web server giving each client request its own thread, a browser rendering while downloading, and a game drawing graphics on one thread while computing physics on another.
 
 3. **What is Multithreading System?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1460 (ET: N/A)]*
 
-   Answer: A multithreading system is an operating system or programming environment that allows a single process to be divided into multiple threads of execution, which run concurrently and share the process's memory and resources, improving parallelism and responsiveness compared to a strictly single-threaded system.
+   Answer: A `multithreading system` is one in which a **single process contains several threads of execution**, all running inside the same memory space and sharing the process's resources, while each thread has its own program counter, registers and stack.
+
+   What a thread is
+   - A `thread` is **a single sequence stream within a process**, often called a `lightweight process`.
+
+   What is shared and what is private
+   ```
+      SHARED by every thread of the process:
+         - the code section
+         - global data
+         - open files and other OS resources
+         - the heap
+
+      PRIVATE to each thread:
+         - program counter
+         - CPU registers
+         - its own STACK
+         - thread ID
+   ```
+
+   Single-threaded versus multithreaded
+   ```
+      SINGLE-THREADED PROCESS        MULTITHREADED PROCESS
+
+      +-------------------+          +-------------------------+
+      | code | data | files|         | code | data | files      |
+      +-------------------+          +-------------------------+
+      | registers | stack |          | reg|reg|reg | st|st|st   |
+      +-------------------+          +-------------------------+
+      |     one thread    |          | thread1 thread2 thread3  |
+      +-------------------+          +-------------------------+
+
+      Code, data and files are shared.
+      Registers and stacks are duplicated, one set per thread.
+   ```
+
+   Why such a system is used
+
+   | Benefit | Explanation |
+   |---|---|
+   | **Responsiveness** | One thread keeps the interface alive while another does slow work |
+   | **Resource sharing** | Threads share memory, so data exchange needs no `IPC` |
+   | **Economy** | Creating and switching threads is far cheaper than for processes |
+   | **Scalability** | On a multi-core CPU, threads run in true parallel |
+
+   Two kinds of thread
+   - **User-level threads** — managed by a library in user space. Fast to switch, but if one blocks, the **whole process** blocks, and they cannot properly use multiple cores.
+   - **Kernel-level threads** — scheduled by the OS itself. Slower to switch, but one thread blocking does not stop the others, and they achieve **real parallelism**.
+
+   Points to note
+   - Examples of multithreaded systems everyone has used: a **web server** giving each client its own thread, a **browser** rendering while downloading, and a **word processor** spell-checking while you type.
+   - The danger of sharing is the **race condition** — two threads writing the same variable at once. It must be prevented with a mutex, lock or semaphore, and careless locking then creates the risk of **deadlock**.
 
 4. **What is the output of the following code?** *[BAERA Assistant Engineer (CSE) 2023 compact it 574 (ET: BUET)]*
    ```c
@@ -7655,78 +10924,298 @@ Answer:
    - The outer loop runs 4 times. On each iteration `fork()` creates a new child process; the child gets `pid == 0` and immediately prints the current value of `i` and exits.
    - Because each child is created before `i` is incremented in that same iteration, the values printed are exactly `0, 1, 2, 3` — one per child.
    - The parent process does not print anything; it only calls `fork()` 4 times and then `wait()`s for all 4 children to finish.
-   - The order `0, 1, 2, 3` is the most likely output since children tend to be scheduled soon after creation, but the OS scheduler does not strictly guarantee this order — it is possible (though less common) to see them printed out of order. <!-- verify -->
+   - The order `0, 1, 2, 3` is the most likely output since children tend to be scheduled soon after creation, but the OS scheduler does not strictly guarantee this order — it is possible (though less common) to see them printed out of order.
 
 5. **অথবা, (ক) Thread এর সংজ্ঞা দিন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 619 (ET: N/A)]*
 
-   Answer: A thread is the smallest unit of CPU execution within a process — a lightweight sub-process that has its own program counter, register set and stack, but shares the code, data and other resources of the process it belongs to with its sibling threads.
+   Answer: `Thread` হলো একটি প্রসেসের ভেতরের **একটিমাত্র সম্পাদন-ধারা (single sequence stream within a process)** — একে **lightweight process**-ও বলা হয়।
+
+   মূল সংজ্ঞাটি ভেঙে বললে
+   - একটি প্রসেসে এক বা একাধিক থ্রেড থাকতে পারে।
+   - একই প্রসেসের সব থ্রেড **কোড, গ্লোবাল ডেটা, খোলা ফাইল ও হিপ মেমরি ভাগাভাগি করে**।
+   - কিন্তু প্রতিটি থ্রেডের **নিজস্ব প্রোগ্রাম কাউন্টার, রেজিস্টার ও স্ট্যাক** থাকে।
+   ```
+      ভাগাভাগি করে  :  code, global data, open files, heap
+      নিজস্ব থাকে   :  program counter, registers, STACK, thread ID
+   ```
+
+   প্রসেস বনাম থ্রেড
+
+   | বিষয় | Process | Thread |
+   |---|---|---|
+   | মেমরি | **নিজস্ব** ঠিকানা-জগৎ | প্রসেসের ঠিকানা-জগৎ **ভাগাভাগি** করে |
+   | ওজন | ভারী (heavyweight) | **হালকা (lightweight)** |
+   | তৈরির খরচ | বেশি | **কম** |
+   | Context switch | ধীর | **দ্রুত** |
+   | একটি ক্র্যাশ করলে | অন্যদের কিছু হয় না | **পুরো প্রসেস মারা যায়** |
+   | যোগাযোগ | `IPC` লাগে — ধীর | শেয়ার্ড মেমরি — দ্রুত |
+   | নিয়ন্ত্রণ ব্লক | নিজস্ব `PCB` | নিজস্ব `TCB`, PCB ভাগাভাগি |
+
+   সহজ উদাহরণ
+   ```
+      একটি ওয়ার্ড প্রসেসর = একটি PROCESS
+
+         thread 1 : আপনার টাইপ করা গ্রহণ করে
+         thread 2 : পেছনে বানান পরীক্ষা করে
+         thread 3 : প্রতি কয়েক মিনিটে auto-save করে
+
+      তিনটিই একই ডকুমেন্ট (shared data) নিয়ে কাজ করছে,
+      কিন্তু প্রত্যেকের নিজের কাজের জায়গা (stack) আলাদা।
+   ```
+
+   থ্রেডের দুটি প্রকার
+   - **User-level thread** — user space-এর লাইব্রেরি পরিচালনা করে। কার্নেল জানেই না। দ্রুত, কিন্তু একটি থ্রেড ব্লক হলে **পুরো প্রসেস ব্লক** হয়ে যায়।
+   - **Kernel-level thread** — কার্নেল নিজে শিডিউল করে। ধীর, কিন্তু একটি ব্লক হলে বাকিরা চলতে থাকে এবং **সত্যিকারের সমান্তরাল** কাজ হয়।
+
+   Points to note
+   - এক লাইনে সারকথা — **প্রসেস মানে পৃথকীকরণ (isolation), থ্রেড মানে ভাগাভাগি (sharing)**।
+   - ভাগাভাগির বিপদ হলো **race condition** — দুটি থ্রেড একই চলকে একসাথে লিখলে ফল অনির্দিষ্ট হয়ে যায়। এটি ঠেকাতে `mutex`, `lock` বা `semaphore` ব্যবহার করতে হয়।
 
 6. **Write down the thread life cycle.** *[BDCCL Assistant Manager (Cyber Security) 14.10.2022 compact it 755 (ET: N/A)]*
 
-   Answer:
+   Answer: A thread passes through a fixed set of states during its life, in the same way a process does.
 
-   ```mermaid
-   stateDiagram-v2
-       [*] --> New
-       New --> Runnable: start()
-       Runnable --> Running: scheduler picks it
-       Running --> Runnable: yield / time slice ends
-       Running --> Blocked: waiting for I/O, lock or signal
-       Blocked --> Runnable: event received
-       Running --> Terminated: run completes
-       Terminated --> [*]
+   ![Thread life cycle diagram showing a thread moving from new to runnable when it is started, from runnable to running when the scheduler selects it, into a waiting, timed-waiting or blocked state when it must pause, back to runnable when it is ready again, and finally to terminated when the thread finishes](images/thread-lifecycle-gfg.png)
+
+   *A thread spends its whole life looping between runnable, running and the blocked states. **New** and **terminated** are visited exactly once each. (Diagram: GeeksforGeeks, "Lifecycle and States of a Thread".)*
+
+   **The states**
+
+   | State | What it means |
+   |---|---|
+   | **New** | The thread object has been created but has not yet been started. It holds no system resources yet |
+   | **Runnable / Ready** | It has been started and is ready to run, waiting in the queue for the scheduler to give it the CPU |
+   | **Running** | The CPU is actually executing this thread's instructions |
+   | **Waiting / Blocked** | It has paused — waiting for a lock, for I/O, or for another thread to signal it. It is **not** competing for the CPU |
+   | **Timed Waiting** | The same, but with a time limit — it will wake up by itself when the time expires (`sleep`, timed `wait`) |
+   | **Terminated / Dead** | Its work has finished, or it was stopped. It cannot be started again |
+
+   **The transitions**
    ```
-   - New — the thread object is created but `start()` has not been called yet.
-   - Runnable — the thread is eligible to run and waiting for the CPU.
-   - Running — the thread is currently executing.
-   - Blocked/Waiting — the thread is paused, waiting on I/O, a lock, or a signal from another thread.
-   - Terminated (Dead) — the thread has finished executing.
+      New        -> Runnable    : start() is called
+      Runnable   -> Running     : the scheduler dispatches it
+      Running    -> Runnable    : its time slice expired, or it yielded
+      Running    -> Waiting     : it needs a lock, I/O, or waits on a signal
+      Waiting    -> Runnable    : the lock was released, I/O finished,
+                                  or another thread notified it
+      Running    -> Terminated  : its work finished, or it was killed
+   ```
+
+   Written as a diagram
+   ```
+                     +-----------+
+                     |    NEW    |
+                     +-----------+
+                           | start()
+                           v
+         +-----------------------------------+
+         |            RUNNABLE               |<---------+
+         +-----------------------------------+          |
+                   | dispatch           ^               |
+                   v                    | time slice    | lock freed /
+         +-----------------------------------+          | I/O done /
+         |            RUNNING                |          | notified
+         +-----------------------------------+          |
+            | finished               | needs lock       |
+            |                        | or I/O           |
+            v                        v                  |
+      +-------------+       +---------------------+     |
+      | TERMINATED  |       | WAITING / BLOCKED   |-----+
+      +-------------+       +---------------------+
+   ```
+
+   Points to note
+   - There is **no direct arrow from Waiting to Running.** A thread that is unblocked always returns to **Runnable** first, and only then can the scheduler pick it. This is the most commonly lost mark on this question.
+   - A terminated thread **cannot be restarted**. To run the same work again you must create a new thread object.
+   - The states mirror the process states almost exactly, because a thread is simply a lighter unit of the same kind of scheduling.
 
 7. **What is Multi-threading and multi-tasking? Difference between Multi-threading and Multi-tasking?** *[RAKUB Maintenance Engineer (PO) 05.10.2021 compact it 854 (ET: N/A)]*
 
    Answer:
 
-   - Multitasking — the OS runs multiple independent processes concurrently by rapidly switching the CPU between them.
-   - Multithreading — a single process runs multiple threads concurrently, all sharing that one process's memory space.
+   **Multithreading** is running several **threads inside one process**, all sharing the same memory, so that one application can do several things at once.
 
-   | Point | Multitasking | Multithreading |
+   **Multitasking** is running several **separate processes** on one CPU, which takes turns between them so quickly that they appear to run simultaneously.
+
+   | Point | Multithreading | Multitasking |
    |---|---|---|
-   | Unit of execution | Whole processes | Threads within one process |
-   | Memory | Each process has its own address space | All threads share the same address space |
-   | Communication | Needs IPC | Direct via shared memory |
-   | Overhead | Higher (separate memory, context switch) | Lower (lightweight context switch) |
-   | Example | Running a browser and a music player at once | A browser using separate threads for rendering, networking and UI |
+   | Unit involved | **Threads** within one process | **Processes** (separate programs) |
+   | Memory | Threads **share** one address space | Each process has its **own** address space |
+   | Scope | Inside **one** application | Across **many** applications |
+   | Creation cost | **Low** — lightweight | **High** — heavyweight |
+   | Context switch | **Fast** (no page table change) | **Slow** (page tables must be swapped) |
+   | Communication | Direct, through shared memory | Needs `IPC` — pipes, message queues |
+   | If one fails | The **whole process** can crash | Other processes are unaffected |
+   | Purpose | Make **one** application faster and more responsive | Let the user run **many** applications at once |
+   | Example | A browser rendering, downloading and running JavaScript at the same time | Word, a browser and a music player all running together |
+
+   Seen side by side
+   ```
+      MULTITASKING - many PROCESSES, each isolated
+
+         +-----------+  +-----------+  +-----------+
+         |   Word    |  |  Browser  |  |   Music   |
+         | own memory|  | own memory|  | own memory|
+         +-----------+  +-----------+  +-----------+
+                \            |             /
+                 \           |            /
+                  +----> one CPU, time-sliced <----+
+
+      MULTITHREADING - many THREADS, one shared memory
+
+         +---------------------------------------+
+         |            ONE PROCESS                |
+         |   +--------+ +--------+ +--------+    |
+         |   |thread 1| |thread 2| |thread 3|    |
+         |   +--------+ +--------+ +--------+    |
+         |   shared code, data and open files    |
+         +---------------------------------------+
+   ```
+
+   How they work together
+   - They are **not alternatives**. A real computer does both at once: multitasking runs Word, Chrome and Spotify together, and *inside* Chrome, multithreading runs the renderer, the downloader and the JavaScript engine together.
+
+   Points to note
+   - The one-line distinction: **multitasking is between programs; multithreading is inside one program.**
+   - Because threads share memory, multithreading is fast but risks **race conditions**, which need locks. Processes never have that problem, because their memory is separate — that safety is exactly what makes multitasking slower.
 
 8. **(c) What is thread? Give some benefits of multi-threaded programming.** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 889-890 (ET: N/A)]*
 
-   Answer: A thread is a lightweight, independently schedulable sequence of execution within a process, sharing that process's code and memory with its sibling threads.
+   Answer:
 
-   Benefits of multithreaded programming
-   - Responsiveness — the application can keep responding to input even while some threads perform long operations.
-   - Resource sharing — threads share memory, avoiding the cost of inter-process communication.
-   - Economy — thread creation and context switching cost far less than for full processes.
-   - Scalability — on a multi-core/multiprocessor system, different threads can run truly in parallel on different cores, increasing throughput.
+   **What a thread is**
+   - A `thread` is **a single sequence stream within a process** — the smallest unit the operating system can schedule. It is often called a `lightweight process`.
+   - Threads of the same process **share** the code, the global data and the open files, but each has its **own program counter, registers and stack**.
+
+   ![Diagram comparing a single-threaded process with a multi-threaded process, showing that the threads inside one process share the same code, data and open files while each thread keeps its own registers and its own stack](images/threads-process-gfg.png)
+
+   *What is duplicated is only the registers and the stack — one set per thread. The code, data and files are shared by all of them, and that single fact explains every benefit and every danger below. (Diagram: GeeksforGeeks, "Difference Between Process and Thread".)*
+
+   **Benefits of multithreaded programming**
+
+   | Benefit | Explanation |
+   |---|---|
+   | **Responsiveness** | One thread can keep the interface alive while another does slow work. A single-threaded program freezes during every long operation |
+   | **Resource sharing** | Threads share memory by default, so exchanging data needs **no system call and no IPC** — it is simply reading the same variable |
+   | **Economy** | Creating a thread is far cheaper than creating a process, and switching between threads is much faster, because the address space does not change |
+   | **Scalability (multi-core use)** | On a multi-core CPU, threads run in **genuine parallel**. A single-threaded program on an 8-core machine uses only 12.5% of the available power |
+   | **Improved performance** | Work that can be split finishes sooner |
+   | **Concurrency** | Several activities proceed together inside one application |
+
+   A concrete example
+   ```
+      A web server receiving 500 requests per second:
+
+      SINGLE-THREADED : handle request 1 completely,
+                        then request 2, then request 3 ...
+                        -> while reading a file from disk, it
+                           serves nobody at all
+
+      MULTITHREADED   : one thread per request
+                        -> while one thread waits for disk,
+                           the others keep serving
+   ```
+
+   The cost of these benefits
+   - Threads share memory, so two threads writing the same variable at once cause a **race condition**. Preventing it needs `mutexes`, `locks` or `semaphores`, and careless locking then introduces the risk of **deadlock**.
+   - Because there is no memory isolation, **one thread crashing can bring down the whole process**.
+
+   Points to note
+   - The one-line summary: **a process means isolation, a thread means sharing.** Every advantage and every danger follows from that.
+   - Chrome shows the trade-off clearly: it uses **separate processes per tab** so one broken page cannot kill the browser, and **threads inside each tab** because those parts must share the page's data and be fast.
 
 9. **(d) Differentiate between thread and process.** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 891 (ET: N/A)]*
 
-   Answer: (Same distinction as Q11 in Process Management above.)
+   Answer: A `process` is a running program with its **own isolated memory**; a `thread` is a unit of execution **inside** a process that **shares** that memory.
 
    | Point | Process | Thread |
    |---|---|---|
-   | Address space | Own, independent | Shared with sibling threads |
-   | Creation/switch cost | Heavier | Lighter |
-   | Communication | Requires IPC | Direct via shared memory |
-   | Isolation | Fully isolated from other processes | Threads of the same process can affect each other |
+   | Definition | An active program managed by the OS | A single sequence stream **within** a process |
+   | Memory | Own address space | **Shares** the process's address space |
+   | Weight | **Heavyweight** | **Lightweight** |
+   | Creation cost | High — the OS must set up separate resources | Low — it reuses the process's resources |
+   | Context switch | **Slow** — page tables must be swapped | **Fast** — the address space does not change |
+   | Independence | Isolated; one crashing does not affect others | Dependent; one crashing kills the whole process |
+   | Communication | Needs `IPC` — pipes, message queues, shared memory. Slow | Direct through shared memory. Fast |
+   | Data sharing | Not shared by default | Shared by default |
+   | Control block | Own `PCB` | Shares the PCB; has its own `TCB` |
+   | Identifier | `PID` | `TID` |
+
+   What is shared and what is private
+   ```
+      SHARED by all threads of one process:
+         code section, global data, open files, heap
+
+      PRIVATE to each thread:
+         program counter, registers, its own STACK, thread ID
+   ```
+
+   Why the trade-off exists
+   - **Threads are fast because they share.** Two threads exchange data by reading the same variable — no system call needed.
+   - **Threads are dangerous because they share.** Two threads writing the same variable at once cause a `race condition`, which must be prevented with a mutex or semaphore. Processes never have this problem, and that safety is exactly what makes them slower.
+
+   A real example
+   ```
+      Chrome runs each TAB as a separate PROCESS,
+      so one broken page cannot crash the whole browser.
+
+      Inside one tab it runs many THREADS - rendering,
+      downloading, JavaScript - because those parts must
+      share the page's data and must be fast.
+   ```
+
+   Points to note
+   - The one-line answer: **a process means isolation; a thread means sharing.** Every other difference follows from that.
+   - Both have their own program counter, registers and stack. What a thread does **not** get is its own address space — and that is the entire difference.
 
 10. **What is multitasking and multithreading? What are the advantage threads over process?** *[Bangladesh Competition Commission Programmer 2019 compact it 1060 (ET: DU)]*
 
-    Answer: Multitasking runs several independent processes concurrently; multithreading runs several threads concurrently within a single process, sharing its memory.
+   Answer:
 
-    Advantages of threads over processes
-    - Much faster to create and terminate, since no new address space needs to be set up.
-    - Much faster context switch, since the memory map does not need to change.
-    - Threads communicate directly through shared memory, with no need for IPC mechanisms.
-    - Lower overall memory consumption, since threads share code and data segments instead of duplicating them.
+   **Multitasking** is running several **separate processes** on one CPU, switching between them so quickly that they appear to run at the same time.
+
+   **Multithreading** is running several **threads inside one process**, all sharing the same memory, so that one application can do several things at once.
+
+   | Point | Multitasking | Multithreading |
+   |---|---|---|
+   | Unit | Processes (separate programs) | Threads inside one process |
+   | Memory | Each has its **own** address space | All **share** one address space |
+   | Scope | Across many applications | Inside one application |
+   | Switch cost | High | **Low** |
+   | Communication | Needs `IPC` | Direct, through shared memory |
+   | If one fails | Others are unaffected | The whole process can crash |
+   | Example | Word, Chrome and Spotify running together | Chrome rendering, downloading and running JavaScript at once |
+
+   **Advantages of threads over processes**
+
+   | Advantage | Why |
+   |---|---|
+   | **Cheaper to create** | A thread reuses the process's memory, open files and resources. A process needs a whole new address space |
+   | **Faster context switching** | Switching threads does not change the page table or memory mappings; switching processes does |
+   | **Easy and fast communication** | Threads simply read the same variable. Processes need `IPC` — pipes, message queues or shared memory — which means system calls |
+   | **Resource sharing by default** | Code, global data and open files are shared with no extra work |
+   | **Better responsiveness** | One thread keeps the user interface alive while another does slow work |
+   | **Lower memory use** | Ten threads need one copy of the code and data; ten processes need ten |
+   | **Better multi-core use** | Threads of one application can be spread across cores and genuinely run in parallel |
+
+   Seen in numbers
+   ```
+      Creating a process : expensive - new address space,
+                           new page table, copy of resources
+      Creating a thread  : cheap     - just a new stack and
+                           a small Thread Control Block
+
+      Switching processes: slow  - page tables and TLB must change
+      Switching threads  : fast  - same address space, nothing to flush
+   ```
+
+   The price of those advantages
+   - Shared memory means **race conditions** — two threads writing the same variable at once. Locks, mutexes or semaphores are required, and careless locking leads to **deadlock**.
+   - There is **no isolation**: one thread crashing brings down every thread in the process.
+
+   Points to note
+   - This is exactly why Chrome uses **both**: separate **processes** per tab for safety, and many **threads** inside each tab for speed.
+   - The one-line summary: **threads are cheap and fast because they share; processes are safe but expensive because they do not.**
 
 11. **Define thread cancellation, target thread. Enumerate the different RAID level.** *[Sonali & Janata Bank Officer (IT/ICT) 2019 compact it 1106-1107 (ET: AUST)]*
 
@@ -7765,76 +11254,411 @@ Answer:
 
 1. **NTFS stands for __________?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1462 (ET: N/A)]*
 
-   Answer: NTFS stands for New Technology File System — Microsoft's default file system for Windows since Windows NT, supporting large files, permissions, journaling and encryption.
+   Answer: `NTFS` stands for **New Technology File System**.
+
+   What it is
+   - Microsoft's default file system for Windows since **Windows NT (1993)**, and still the standard for Windows system drives today. It replaced the older `FAT` family.
+
+   What NTFS provides
+
+   | Feature | What it means |
+   |---|---|
+   | **Journaling** | Changes are logged before they are written. If power fails, the file system can recover quickly instead of being corrupted |
+   | **File permissions (ACLs)** | Each file and folder has an access control list saying exactly which users may read, write or execute it |
+   | **Encryption (EFS)** | Individual files and folders can be encrypted so other users cannot read them |
+   | **Compression** | Files can be stored compressed, transparently to applications |
+   | **Large files and volumes** | Supports files far larger than 4 GB, and very large partitions |
+   | **Disk quotas** | Limits how much space each user may consume |
+   | **Hard links and sparse files** | Advanced features FAT32 never had |
+
+   NTFS compared with FAT32 and exFAT
+
+   | Point | FAT32 | exFAT | **NTFS** |
+   |---|---|---|---|
+   | Maximum file size | **4 GB** | Very large | **Very large** |
+   | Journaling | No | No | **Yes** |
+   | Permissions | No | No | **Yes** |
+   | Encryption | No | No | **Yes** |
+   | Compatibility | Everywhere | Most devices | Windows (read-only on macOS) |
+   | Typical use | USB sticks, old devices | Large USB drives, SD cards | **Windows system drive** |
+
+   Points to note
+   - The 4 GB limit is why a large film or disk image cannot be copied to a FAT32 USB stick — the file is simply too big for the format. Formatting the stick as exFAT or NTFS fixes it.
+   - Modern alternatives: **ReFS** on Windows Server, and **ext4**, **XFS** or **Btrfs** on Linux.
 
 2. **(খ) Unix file system এর প্রকারভেদ বর্ণনা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 610 (ET: N/A)]*
 
-   Answer: Unix organises files under a single-rooted hierarchical tree (`/`), and supports several file system types mounted at different points in that tree.
+   Answer: Unix সব ফাইল ও ডিরেক্টরিকে একটি **একক মূল (`/`) থেকে শুরু হওয়া গাছের মতো কাঠামোয়** সাজায়। সেই গাছের বিভিন্ন জায়গায় বিভিন্ন ধরনের ফাইল সিস্টেম `mount` করা যায়।
 
-   Common Unix file system types
-   - Regular file systems — `ext2/ext3/ext4` (Linux), `UFS` (BSD/Solaris), storing ordinary files and directories on disk.
-   - Journaling file systems — `ext3/ext4`, `XFS`, `JFS` — log changes before applying them, so recovery after a crash is fast and safe.
-   - Network file systems — `NFS`, letting a remote directory be mounted and used as if it were local.
-   - Special/virtual file systems — `/proc` (exposes kernel and process information as files), `/dev` (device files), `tmpfs` (RAM-based, temporary).
-   - Every file system type is treated uniformly through the Virtual File System (VFS) layer, which is why Unix commands work the same regardless of the underlying file system.
+   **Unix/Linux ফাইল সিস্টেমের প্রকারভেদ**
+
+   | প্রকার | উদাহরণ | বৈশিষ্ট্য |
+   |---|---|---|
+   | **সাধারণ ডিস্ক ফাইল সিস্টেম** | `ext2`, `UFS` | সাধারণ ফাইল ও ডিরেক্টরি ডিস্কে রাখে। ext2-তে journaling নেই (১৯৯৩) |
+   | **Journaling ফাইল সিস্টেম** | `ext3` (১৯৯৯), `ext4` (২০০৬), `XFS`, `JFS` | লেখার আগে পরিবর্তনগুলো একটি **journal**-এ লিখে রাখে, তাই হঠাৎ বিদ্যুৎ গেলেও দ্রুত ও নিরাপদে পুনরুদ্ধার হয় |
+   | **আধুনিক উন্নত ফাইল সিস্টেম** | `Btrfs` (২০০৭), `ZFS` | snapshot, drive pooling, checksum ও self-healing সুবিধা দেয় |
+   | **নেটওয়ার্ক ফাইল সিস্টেম** | `NFS`, `CIFS/SMB` | দূরের কম্পিউটারের ডিরেক্টরিকে স্থানীয় ডিরেক্টরির মতো ব্যবহার করতে দেয় |
+   | **বিশেষ / ভার্চুয়াল ফাইল সিস্টেম** | `/proc`, `/sys`, `/dev`, `tmpfs` | ডিস্কে কিছু থাকে না; কার্নেলের তথ্য বা ডিভাইসকে ফাইলের রূপে দেখায়। `tmpfs` থাকে RAM-এ |
+
+   প্রধান কয়েকটির তুলনা
+
+   | ফাইল সিস্টেম | সাল | Journaling | বিশেষত্ব |
+   |---|---|---|---|
+   | **ext2** | ১৯৯৩ | **নেই** | সরল, কিন্তু ক্র্যাশের পর পুনরুদ্ধার ধীর |
+   | **ext3** | ১৯৯৯ | **আছে** | online resizing, বড় ডিরেক্টরির জন্য HTree indexing |
+   | **ext4** | ২০০৬ | **আছে** | extents, delayed allocation; অধিকাংশ লিনাক্সের ডিফল্ট |
+   | **XFS** | ২০০১ (Linux-এ) | **আছে** | ৬৪-বিট, snapshot, online defragmentation; বড় স্টোরেজে ভালো |
+   | **Btrfs** | ২০০৭ | **আছে** | snapshot, data scrubbing, self-healing, checksum |
+
+   **সব ধরনের ফাইল সিস্টেম একইভাবে কাজ করে কেন**
+   ```
+                    ব্যবহারকারীর প্রোগ্রাম
+                           |
+                           v
+                +----------------------+
+                |  VFS                 |  Virtual File System
+                |  (অভিন্ন ইন্টারফেস)    |
+                +----------------------+
+                   |      |      |
+                   v      v      v
+                ext4    XFS    NFS    /proc
+
+      VFS স্তরের কারণেই `ls`, `cp`, `cat` ইত্যাদি কমান্ড
+      নিচে কোন ফাইল সিস্টেম আছে তা না জেনেই কাজ করতে পারে।
+   ```
+
+   Unix ডিরেক্টরি কাঠামো
+   ```
+      /          মূল (root) - সবকিছুর শুরু
+      /bin       অত্যাবশ্যক কমান্ড
+      /etc       সিস্টেমের কনফিগারেশন ফাইল
+      /home      ব্যবহারকারীদের ব্যক্তিগত ফোল্ডার
+      /var       পরিবর্তনশীল তথ্য - লগ, মেইল, স্পুল
+      /usr       ব্যবহারকারীর প্রোগ্রাম ও লাইব্রেরি
+      /tmp       অস্থায়ী ফাইল
+      /dev       ডিভাইস ফাইল
+      /proc      কার্নেল ও প্রসেসের তথ্য (ভার্চুয়াল)
+   ```
+
+   Points to note
+   - Unix-এ একটি বিখ্যাত নীতি — **"everything is a file"**। কীবোর্ড, প্রিন্টার, এমনকি চলমান প্রসেসও ফাইলের মতো করে পড়া-লেখা করা যায়।
+   - উইন্ডোজে প্রতিটি ড্রাইভের আলাদা অক্ষর থাকে (`C:`, `D:`), কিন্তু Unix-এ সব কিছু **একটিমাত্র গাছে** যুক্ত হয় `mount` করে — এটিই দুই ব্যবস্থার মৌলিক পার্থক্য।
 
 3. **কোন ড্রাইভে ‘My Document’ রাখা হয় এবং NTFS কী?** *[BPSC Computer Operator 2021 compact it 780 (ET: N/A)]*
 
-   Answer: "My Documents" is stored by default on the `C:` drive (the system/boot drive), under the user's profile folder.
+   Answer:
 
-   - NTFS (New Technology File System) is Microsoft's modern file system, supporting file permissions, encryption, compression, journaling (crash recovery) and files larger than 4 GB, unlike the older FAT32.
+   **প্রথম অংশ — "My Documents" কোন ড্রাইভে থাকে**
+   - ডিফল্টভাবে **`C:` ড্রাইভে**, অর্থাৎ যে ড্রাইভে উইন্ডোজ ইনস্টল করা আছে (system/boot drive)।
+   - সম্পূর্ণ পথ: `C:\Users\<username>\Documents`
+   ```
+      C:\
+       +-- Windows\          অপারেটিং সিস্টেম
+       +-- Program Files\    ইনস্টল করা সফটওয়্যার
+       +-- Users\
+            +-- rahim\
+                 +-- Documents\    <- "My Documents"
+                 +-- Downloads\
+                 +-- Desktop\
+                 +-- Pictures\
+   ```
+   - চাইলে এই ফোল্ডারটিকে অন্য ড্রাইভে সরানো যায় (Properties → Location → Move) — অনেকে `D:` ড্রাইভে সরিয়ে রাখেন, যাতে উইন্ডোজ পুনরায় ইনস্টল করলেও ব্যক্তিগত ফাইল নষ্ট না হয়।
+
+   **দ্বিতীয় অংশ — NTFS কী**
+   - `NTFS` = **New Technology File System** — উইন্ডোজের আধুনিক ফাইল সিস্টেম, যা Windows NT (১৯৯৩) থেকে ব্যবহৃত হয়ে আসছে এবং আজও উইন্ডোজের সিস্টেম ড্রাইভের মানদণ্ড।
+
+   NTFS যা দেয়
+
+   | বৈশিষ্ট্য | অর্থ |
+   |---|---|
+   | **Journaling** | লেখার আগে পরিবর্তন লগে রাখে — হঠাৎ বিদ্যুৎ গেলেও ফাইল সিস্টেম নষ্ট হয় না |
+   | **ফাইল পারমিশন (ACL)** | কোন ব্যবহারকারী কোন ফাইল পড়তে/লিখতে পারবে তা নির্দিষ্ট করা যায় |
+   | **এনক্রিপশন (EFS)** | আলাদা ফাইল বা ফোল্ডার এনক্রিপ্ট করা যায় |
+   | **কম্প্রেশন** | ফাইল সংকুচিত করে রাখা যায় |
+   | **বড় ফাইল** | ৪ গিগাবাইটের চেয়ে অনেক বড় ফাইল রাখা যায় |
+   | **ডিস্ক কোটা** | প্রতিটি ব্যবহারকারী কতটুকু জায়গা নিতে পারবে তা বেঁধে দেওয়া যায় |
+
+   NTFS বনাম FAT32
+
+   | বিষয় | FAT32 | **NTFS** |
+   |---|---|---|
+   | সর্বোচ্চ ফাইল আকার | **৪ গিগাবাইট** | কার্যত সীমাহীন |
+   | Journaling | নেই | **আছে** |
+   | পারমিশন | নেই | **আছে** |
+   | এনক্রিপশন | নেই | **আছে** |
+   | ব্যবহার | পুরোনো USB ড্রাইভ, ক্যামেরা | **উইন্ডোজের সিস্টেম ড্রাইভ** |
+
+   Points to note
+   - এই ৪ গিগাবাইটের সীমার কারণেই একটি বড় সিনেমা বা ISO ফাইল FAT32 পেনড্রাইভে কপি হয় না। ড্রাইভটিকে **exFAT** বা **NTFS**-এ ফরম্যাট করলেই সমস্যা মিটে যায়।
+   - লিনাক্সের সমতুল্য ফাইল সিস্টেম **ext4**, আর আধুনিক উইন্ডোজ সার্ভারে **ReFS** ব্যবহৃত হয়।
 
 4. **A file system with 300 GB uses a file descriptor with 8 direct block address, 1 indirect block address and 1 doubly indirect block address. The size of each disk block is 128 Bytes and the size of each disk block address is 8 Bytes. The maximum possible file size in this file system.** *[BAUST Assistant Programmer 2021 compact it 917 (ET: N/A)]*
 
-   Answer:
+   Answer: **Maximum file size = 35,840 bytes ≈ 35 KB.**
 
-   Given: block size = 128 bytes, address size = 8 bytes, so one block holds `128 / 8 = 16` addresses.
+   Given
+   ```
+      Block size           = 128 bytes
+      Block address size   = 8 bytes
+      Direct addresses     = 8
+      Single indirect      = 1
+      Double indirect      = 1
+   ```
 
-   - Direct blocks: `8 × 128 = 1024` bytes.
-   - Single indirect block: it points to 16 data blocks → `16 × 128 = 2048` bytes.
-   - Doubly indirect block: it points to 16 indirect blocks, each pointing to 16 data blocks → `16 × 16 × 128 = 32,768` bytes.
+   **Step 1 — how many addresses fit in one block?**
+   ```
+      addresses per block = block size / address size
+                          = 128 / 8
+                          = 16 addresses
+   ```
+   This single number drives the whole calculation.
 
-   Maximum file size
-   - `= 1024 + 2048 + 32768 = 35,840 bytes` (≈ 35 KB). <!-- verify -->
+   **Step 2 — the three parts**
+
+   | Part | Working | Data blocks reached | Bytes |
+   |---|---|---|---|
+   | **8 direct** | 8 blocks directly | 8 | 8 × 128 = **1,024** |
+   | **1 single indirect** | points to 1 block of 16 addresses | 16 | 16 × 128 = **2,048** |
+   | **1 double indirect** | points to 16 indirect blocks, each with 16 addresses | 16 × 16 = 256 | 256 × 128 = **32,768** |
+
+   **Step 3 — add them**
+   ```
+      Direct          :      1,024 bytes
+      Single indirect :      2,048 bytes
+      Double indirect :     32,768 bytes
+      ------------------------------------
+      MAXIMUM FILE SIZE :   35,840 bytes   (= 35 KB)
+   ```
+
+   How the indirect levels actually work
+   ```
+      DIRECT (8 of them)
+         inode -> data block           8 blocks
+
+      SINGLE INDIRECT (1)
+         inode -> index block -> 16 data blocks
+
+      DOUBLE INDIRECT (1)
+         inode -> index block -> 16 index blocks
+                                   |
+                                   each -> 16 data blocks
+                                = 256 data blocks
+   ```
+
+   The general formula
+   ```
+      Let  n = addresses per block = block size / address size
+
+      Max size = ( D  +  n  +  n^2  +  n^3 ) x block size
+
+         D   = number of direct pointers
+         n   = from the single   indirect block
+         n^2 = from the double   indirect block
+         n^3 = from the triple   indirect block (if present)
+
+      Here :  ( 8 + 16 + 256 ) x 128  =  280 x 128  =  35,840 bytes
+   ```
+
+   Points to note
+   - The **300 GB disk size is a red herring**. The question asks for the largest file the *addressing scheme* can describe, not how much the disk holds. The answer would be the same on a 1 TB disk.
+   - Always compute **addresses per block** first. Nearly every mistake in this type of question comes from skipping that step or from mixing up blocks with bytes.
 
 5. **(খ) Direct or Random Access File-প্রক্রিয়াকরণ চিত্রসহ বর্ণনা করুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1095 (ET: N/A)]*
 
-   Answer: A direct (random) access file lets a program read or write any record immediately, by computing its address, without reading through the records that come before it.
+   Answer: **Direct (Random) Access File** এমন একটি ফাইল, যেখানে প্রোগ্রাম **যেকোনো রেকর্ড সরাসরি পড়তে বা লিখতে পারে** — তার আগের রেকর্ডগুলো পড়ার দরকার হয় না। রেকর্ডের ঠিকানা হিসাব করে সরাসরি সেখানে পৌঁছানো যায়।
 
-   ```mermaid
-   flowchart LR
-       A[Record key] --> B[Address calculation<br/>e.g. key x record size]
-       B --> C[(Direct disk access<br/>at computed offset)]
-       C --> D[Record read/written]
+   **চিত্রসহ প্রক্রিয়াকরণ**
    ```
-   - This works because disks are random-access hardware, unlike tape, which only supports sequential access.
-   - Best suited for applications needing fast lookup of a specific record, such as a bank account file indexed by account number.
+      ধাপ ১              ধাপ ২                    ধাপ ৩
+      +-----------+   +---------------------+   +------------------+
+      | Record    |-->| ঠিকানা হিসাব          |-->| ডিস্কে সরাসরি      |
+      | key / নম্বর |   | offset =            |   | সেই offset-এ যাও  |
+      | (যেমন ৫)   |   |   (key-1) x          |   |                  |
+      +-----------+   |   record size        |   +------------------+
+                      +---------------------+            |
+                                                         v
+                                                +------------------+
+                                                | রেকর্ড পড়া/লেখা   |
+                                                +------------------+
+
+
+      ডিস্কে ফাইলটি দেখতে এরকম :
+
+      +--------+--------+--------+--------+--------+
+      | রেকর্ড ১ | রেকর্ড ২ | রেকর্ড ৩ | রেকর্ড ৪ | রেকর্ড ৫ |
+      +--------+--------+--------+--------+--------+
+      0        50       100      150      200      offset (বাইট)
+                                          ^
+                                          |
+                        রেকর্ড ৫ চাই? offset = (5-1) x 50 = 200
+                        সরাসরি ২০০ বাইটে লাফ দাও - মাঝেরগুলো
+                        স্পর্শ করার দরকারই নেই।
+   ```
+
+   কেন সম্ভব
+   - ডিস্ক একটি **random-access যন্ত্র** — হেড যেকোনো ট্র্যাকে সরাসরি যেতে পারে। টেপ (tape) তা পারে না, তাই টেপে কেবল sequential access সম্ভব।
+
+   **তিনটি প্রধান file access পদ্ধতির তুলনা**
+
+   | পদ্ধতি | কীভাবে কাজ করে | সুবিধা | অসুবিধা |
+   |---|---|---|---|
+   | **Sequential** | শুরু থেকে একটির পর একটি রেকর্ড পড়া; পয়েন্টার নিজে এগোয় | সরল; সংরক্ষণের ক্রম মেনে চলে; নষ্ট হওয়ার ঝুঁকি কম | নির্দিষ্ট রেকর্ড খোঁজা ধীর; মাঝখানে ঢোকানো কঠিন |
+   | **Direct / Random** | ব্লক নম্বর বা হিসাব করা offset দিয়ে সরাসরি পৌঁছানো | **তাৎক্ষণিক প্রবেশ**; গড় access সময় কম | বাস্তবায়ন জটিল; ঠিকানার জন্য বাড়তি জায়গা লাগে |
+   | **Indexed Sequential** | একটি index (বইয়ের সূচিপত্রের মতো) দেখে তারপর সরাসরি ব্লকে যাওয়া | দ্রুত খোঁজা; sequential ও random দুটোই সমর্থন করে | index রাখতে জায়গা লাগে; প্রতিবার তথ্য ও index দুটোই হালনাগাদ করতে হয় |
+
+   কোথায় ব্যবহৃত হয়
+   - **ব্যাংক হিসাব ফাইল** — হিসাব নম্বর দিয়েই সরাসরি রেকর্ডে পৌঁছানো যায়।
+   - **এয়ারলাইন রিজার্ভেশন**, **ডেটাবেস**, **অনলাইন লেনদেন** — যেখানেই একটি নির্দিষ্ট রেকর্ড সঙ্গে সঙ্গে দরকার।
+
+   Points to note
+   - Direct access কাজ করে সবচেয়ে ভালো যখন সব রেকর্ড **সমান মাপের (fixed-length)** হয়, কারণ তখনই `offset = (key − 1) × record size` সূত্রটি খাটে। রেকর্ড অসমান হলে একটি **index** লাগে — আর সেখান থেকেই Indexed Sequential পদ্ধতির জন্ম।
+   - পরীক্ষায় তিনটি পদ্ধতির নাম একসাথে মনে রাখুন — **Sequential, Direct/Random, Indexed Sequential**।
 
 6. **(a) An I/O system with a simple disk gets an average 50 I/O requests per second and average time for a disk to serve an I/O request is 10ms. Calculate the utilization of I/O system.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1134-1136 (ET: N/A)]*
 
-   Answer:
+   Answer: **The I/O system is 50% utilised.**
 
-   Given: arrival rate `λ = 50` requests/second, service time = 10 ms = 0.01 s per request, so service rate `μ = 1 / 0.01 = 100` requests/second.
+   Given
+   ```
+      Arrival rate       : 50 I/O requests per second
+      Average service time : 10 ms per request  =  0.01 second
+   ```
 
-   Utilisation formula
-   - `Utilisation (ρ) = λ / μ`
-   - `= 50 / 100 = 0.5`
+   **Step 1 — convert service time into a service rate**
+   ```
+      If one request takes 0.01 second, then in one second the
+      disk can serve:
 
-   Final answer
-   - The I/O system is `50%` utilised — on average, the disk is busy serving requests half of the time.
+         service rate (mu) = 1 / 0.01 = 100 requests per second
+   ```
+
+   **Step 2 — apply the utilisation formula**
+   ```
+      Utilisation (rho) = arrival rate / service rate
+                        = lambda / mu
+
+                        = 50 / 100
+
+                        = 0.5   =   50 %
+   ```
+
+   **Answer: utilisation = 0.5, that is 50%.**
+
+   What that actually means
+   ```
+      In every second, the disk spends:
+
+         50 requests x 10 ms = 500 ms  BUSY serving
+         the remaining        500 ms  IDLE
+
+      -> busy half the time, idle half the time.
+   ```
+
+   | Quantity | Symbol | Value |
+   |---|---|---|
+   | Arrival rate | λ | 50 requests/sec |
+   | Service time | — | 10 ms = 0.01 s |
+   | Service rate | μ | 100 requests/sec |
+   | **Utilisation** | **ρ = λ/μ** | **0.5 = 50%** |
+
+   Why utilisation must stay below 1
+   ```
+      rho < 1  :  the disk can keep up; the queue stays bounded
+      rho = 1  :  the disk is saturated; the queue grows without limit
+      rho > 1  :  requests arrive faster than they can be served -
+                  the queue grows forever and the system collapses
+
+      This is why systems are sized for about 50-70% utilisation,
+      not 95%. Near saturation, waiting time rises sharply even
+      for a tiny increase in load.
+   ```
+
+   The related queueing results (M/M/1)
+   ```
+      Average number in the system : L  = rho / (1 - rho)
+                                        = 0.5 / 0.5 = 1 request
+
+      Average time in the system   : W  = 1 / (mu - lambda)
+                                        = 1 / (100 - 50)
+                                        = 0.02 s = 20 ms
+
+      Note that W (20 ms) is TWICE the service time (10 ms) -
+      half of it is service, half is waiting in the queue,
+      even at only 50% utilisation.
+   ```
+
+   Points to note
+   - Always **convert service time into a service rate first**. Dividing 50 by 10 directly gives 5, which is meaningless — the units must match before dividing.
+   - Utilisation is a **ratio with no unit**, usually written as a decimal or a percentage. If a calculation gives a value greater than 1, the system is overloaded, not 150% efficient.
 
 7. **Explain inode data structures in Linux OS.** *[Agrani Bank Ltd. Senior Officer (IT) 2017 compact it 1220-1221 (ET: N/A)]*
 
-   Answer: An inode (index node) is a data structure that stores all the metadata about a file in a Linux file system — everything except the file's name and its actual data.
+   Answer: An `inode` (index node) is the data structure Unix and Linux use to store **everything about a file except its name and its contents**. Every file and directory has exactly one inode.
 
-   Information stored in an inode
-   - File type (regular file, directory, symlink, etc.) and permissions (read/write/execute for owner, group, others).
-   - Owner (UID) and group (GID).
-   - File size, timestamps (last accessed, modified, and inode-changed).
-   - Link count (how many directory entries point to this inode).
-   - Pointers to the data blocks holding the file's actual content — direct, single indirect, double indirect and (on some systems) triple indirect pointers, exactly the structure used to compute maximum file size.
+   Why it exists
+   - The file system needs somewhere to record who owns a file, how big it is, who may read it, and **where on the disk its data blocks are**. That record is the inode.
+   - Inodes are created when the file system is formatted, and their number is fixed. **The number of inodes caps how many files the file system can hold**, no matter how much free space remains.
 
-   - The file name itself is stored only in the directory entry, which maps a name to an inode number; this is why a "hard link" (another name pointing to the same inode) does not duplicate the file's data.
+   **What an inode stores**
+
+   | Field | What it holds |
+   |---|---|
+   | **File type** | Regular file, directory, symbolic link, device file |
+   | **Permissions** | The `rwx` bits for owner, group and others |
+   | **Owner UID** | The numeric user ID of the owner |
+   | **Group GID** | The numeric group ID |
+   | **File size** | In bytes |
+   | **Timestamps** | `atime` (last access), `mtime` (last data modification), `ctime` (last inode change) |
+   | **Link count** | How many directory entries point to this inode |
+   | **Block pointers** | Direct, single indirect, double indirect and triple indirect pointers to the data blocks |
+
+   **What an inode does NOT store**
+   ```
+      - The FILE NAME       -> kept in the DIRECTORY entry,
+                               which maps  name -> inode number
+
+      - The FILE CONTENTS   -> kept in the DATA BLOCKS that the
+                               pointers refer to
+   ```
+   This separation is what makes **hard links** possible: two different names in two different directories can point to the same inode number, and the file has one set of data with a link count of 2.
+
+   **How the block pointers reach large files**
+   ```
+      DIRECT (usually 12)
+         inode -> data block                      small files
+
+      SINGLE INDIRECT
+         inode -> index block -> data blocks
+
+      DOUBLE INDIRECT
+         inode -> index block -> index blocks -> data blocks
+
+      TRIPLE INDIRECT
+         inode -> index -> index -> index -> data blocks
+                                                 largest files
+   ```
+   - Small files are reached entirely through the direct pointers, which is fast — one disk read gets you the data. Only very large files pay the cost of the extra indirection levels.
+
+   Seeing inodes in practice
+   ```bash
+      ls -i file.txt        # show the inode number
+      stat file.txt         # show every inode field
+      df -i                 # how many inodes are used and free
+   ```
+   ```
+      $ ls -i file.txt
+      1835012 file.txt
+
+      $ stat file.txt
+        File: file.txt
+        Size: 2048       Blocks: 8      IO Block: 4096   regular file
+      Device: 801h/2049d Inode: 1835012 Links: 1
+      Access: (0644/-rw-r--r--)  Uid: ( 1000/ rahim)  Gid: ( 1000/ rahim)
+   ```
+
+   Points to note
+   - A disk can report **"No space left on device"** while `df` shows free space — because the **inodes** have run out, not the blocks. This happens on servers that create millions of tiny files, and `df -i` is the command that diagnoses it.
+   - The **superblock** holds the file system's own metadata — where the inode table is, and which inodes and blocks are free. It sits at a fixed location and is usually replicated, because losing it would make the whole file system unreadable.
 
 ## OS Concepts & Process Management (7)
 
@@ -7857,16 +11681,26 @@ Answer: What a process is
    - Two runs of the same program are `two different processes` — same code, separate memory and separate PCBs.
 
    The process states
-   ```mermaid
-   stateDiagram-v2
-       [*] --> New
-       New --> Ready: admitted
-       Ready --> Running: dispatch
-       Running --> Ready: interrupt / time slice over
-       Running --> Waiting: I/O or event wait
-       Waiting --> Ready: I/O or event done
-       Running --> Terminated: exit
-       Terminated --> [*]
+   ```
+                        +-----------+
+                        |    NEW    |
+                        +-----------+
+                              | admitted
+                              v
+            +-----------------------------------+
+            |              READY                |<---------+
+            +-----------------------------------+          |
+                      | dispatch           ^               |
+                      v                    | interrupt /   | I/O or
+            +-----------------------------------+          | event done
+            |             RUNNING               |          |
+            +-----------------------------------+          |
+               | exit                   | I/O or           |
+               |                        | event wait       |
+               v                        v                  |
+         +-------------+         +-----------------+       |
+         | TERMINATED  |         |     WAITING     |-------+
+         +-------------+         +-----------------+
    ```
    ```
       NEW        The process is being created. Its PCB is being set up
@@ -7904,63 +11738,216 @@ Answer: What a process is
 
 2. **Why is multithreading used in programming? Explain the advantages of using multithreads in software development.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 354]]*
 
-Answer:
-    Multithreading is an execution model allowing multiple lightweight execution paths (threads) within a single process to run concurrently, sharing code, data, and OS resources.
+   Answer: `Multithreading` is running several **threads inside one process**, all sharing the same memory and resources, so that one application can do several things at the same time.
 
-    Key Advantages of Multithreading:
-    - Enhanced Responsiveness: In GUI/web applications, background operations (e.g., file upload, database sync) run on worker threads, keeping the user interface smooth and responsive.
-    - Parallelism on Multi-Core CPUs: Utilizes modern multi-core hardware architectures by executing independent compute-heavy tasks simultaneously.
-    - Resource Sharing & Economy: Threads share common memory space and address segments, eliminating the heavy memory overhead of spawning separate processes.
-    - Low Context Switching Overhead: Thread context switching is significantly faster than process context switching since memory translation maps do not need swapping.
-    - Higher Throughput: Enables web servers (e.g., Netty, Nginx, Tomcat) to handle thousands of concurrent client requests efficiently.
+   **Why it is used in programming**
+
+   | Reason | Explanation |
+   |---|---|
+   | **Responsiveness** | Slow work goes on a background thread while the interface thread keeps answering the user. Without this, a program freezes during every long operation |
+   | **Use of multi-core CPUs** | A single-threaded program on an 8-core machine uses **one** core — 12.5% of the available power. Threads spread the work across all of them |
+   | **Resource sharing** | Threads share memory by default, so they exchange data by reading the same variable — **no system call, no IPC** |
+   | **Economy** | Creating a thread is far cheaper than creating a process, and switching between threads is much faster because the address space does not change |
+   | **Scalability** | Add cores, and a well-threaded program gets faster without being rewritten |
+   | **Concurrency** | Several activities proceed together inside one application |
+
+   **Advantages in software development**
+
+   **1. Responsive user interfaces**
+   ```
+      SINGLE-THREADED : click "Export" -> the whole window freezes
+                        for 30 seconds while the file is written
+
+      MULTITHREADED   : click "Export" -> a worker thread writes
+                        the file while the UI thread keeps drawing
+                        a progress bar and accepting clicks
+   ```
+
+   **2. Higher throughput on servers**
+   - A web server gives each incoming request its own thread. While one thread waits for a database reply, the others keep serving. A single-threaded server would serve nobody during that wait.
+
+   **3. Cheaper than multiple processes**
+
+   | | Process | Thread |
+   |---|---|---|
+   | Creation cost | High — new address space, new page table | **Low** — just a stack and a small `TCB` |
+   | Context switch | Slow — page tables and TLB must change | **Fast** — same address space |
+   | Communication | Needs `IPC` — a system call | **Direct** — shared memory |
+   | Memory for 10 of them | 10 copies of code and data | **One** copy, shared |
+
+   **4. Natural fit for real problems**
+   - A game draws graphics on one thread, computes physics on another, and plays audio on a third. A browser renders, downloads and runs JavaScript at the same time. These are genuinely independent activities, so threads express them directly.
+
+   **The costs, which a developer must plan for**
+   - **Race conditions** — two threads writing the same variable at once produce an unpredictable result. Shared data must be protected with a `mutex`, `lock` or `semaphore`.
+   - **Deadlock** — careless locking makes two threads wait on each other forever. The standard cure is to always acquire locks in the same global order.
+   - **No isolation** — one thread crashing brings down the **whole process**, because there is no memory barrier between them.
+   - **Harder to debug** — a bug that depends on timing may appear once in a thousand runs.
+
+   Points to note
+   - The one-line summary: **threads are fast because they share memory, and dangerous for exactly the same reason.**
+   - Chrome shows how real software balances this: **separate processes per tab** for safety, and **many threads inside each tab** for speed.
 
 3. **What are the five states of a process in an operating system?** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 439]]*
 
-Answer:
-    The five lifecycle states of a process in an Operating System are:
+   Answer: The five states of a process are **New, Ready, Running, Waiting (Blocked) and Terminated**.
 
-    ```
-    [New] ---> [Ready] <=======> [Running] ---> [Terminated]
-                 ^                  |
-                 |                  v
-                 +----- [Waiting] <-+
-    ```
+   ![Process state diagram showing a process moving from new to ready, ready to running when the scheduler dispatches it, running back to ready on interrupt, running to waiting when it needs I/O, waiting back to ready when the I/O completes, and running to terminated when it finishes](images/process-states-gfg.webp)
 
-    - 1. New: The initial state when a program is being loaded into memory and created as a process.
-    - 2. Ready: The process is loaded in main memory and waiting in the ready queue to be assigned CPU time by the scheduler.
-    - 3. Running: The process instructions are actively being executed by the CPU.
-    - 4. Waiting (Blocked): The process cannot execute until an external event (such as I/O completion or signal receipt) occurs.
-    - 5. Terminated: The process has finished execution, and the OS reclaims its allocated memory and resources.
+   *The loop between ready, running and waiting is where a process spends nearly all of its life. New and terminated are visited exactly once each. (Diagram: GeeksforGeeks, "States of a Process in Operating Systems".)*
+
+   | # | State | What it means | Where the process is |
+   |---|---|---|---|
+   | 1 | **New** | The process is being created; the OS is building its `PCB` | Secondary storage |
+   | 2 | **Ready** | It has everything it needs **except the CPU**, and is waiting its turn | Main memory, in the **ready queue** |
+   | 3 | **Running** | The CPU is executing its instructions right now | On the CPU |
+   | 4 | **Waiting / Blocked** | It cannot continue until some event happens — I/O, user input, a resource becoming free | Main memory, in a **device queue** |
+   | 5 | **Terminated** | It has finished or been killed; the PCB is deleted and resources are freed | Removed |
+
+   The transitions between them
+   ```
+      New      -> Ready       : admitted; memory allocated, PCB ready
+      Ready    -> Running     : DISPATCH - the scheduler picks it
+      Running  -> Ready       : PREEMPTION - quantum expired, or a
+                                higher-priority process arrived
+      Running  -> Waiting     : it requested I/O or an unavailable resource
+      Waiting  -> Ready       : the awaited event has completed
+      Running  -> Terminated  : it finished, or was killed
+   ```
+
+   A life story, concretely
+   ```
+      You double-click a text editor.
+
+      NEW        : the OS reads the file and builds a PCB
+      READY      : it joins the queue, waiting for a CPU slot
+      RUNNING    : the CPU executes it; the window appears
+      WAITING    : you have not typed anything - it waits for the keyboard
+      READY      : you press a key; the event has completed
+      RUNNING    : it processes your keystroke
+      ... this loop repeats for hours ...
+      TERMINATED : you close the window
+   ```
+
+   Points to note
+   - **There is no direct Waiting → Running arrow.** An unblocked process always returns to **Ready** first; only then can the scheduler choose it. This is the most commonly lost mark on this question.
+   - **Ready means "give me the CPU and I will run"; Waiting means "the CPU is useless to me right now".** Giving the CPU to a waiting process would waste it entirely.
+   - Two extra states appear when memory is short — **Suspended Ready** and **Suspended Wait** — where the process is swapped out to disk by the **medium-term scheduler**.
 
 ### Hardware & Microprocessor Comparisons (3)
 
 1. **Write advantages of Microcontroller over Microprocessor. (05)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 313]]*
 
-Answer:
-    A Microcontroller integrates the CPU, RAM, ROM, timers, and I/O ports onto a single integrated circuit, whereas a Microprocessor contains only the CPU core and requires external chips.
+   Answer: A **microcontroller** puts the CPU, RAM, ROM, timers and I/O ports **all on one chip**. A **microprocessor** contains only the CPU core and needs external chips for everything else.
 
-    Advantages of Microcontroller over Microprocessor:
-    - 1. Compact Footprint & Low Cost: Single-chip integration eliminates external memory and bus routing, drastically reducing manufacturing cost and PCB board size.
-    - 2. Low Power Consumption: Operates on milliwatts, making it ideal for battery-powered embedded devices and IoT sensors.
-    - 3. Dedicated Real-Time Control: Optimized for specific control tasks with built-in ADC, PWM, and hardware interrupt pins.
-    - 4. High Reliability: Fewer external components mean lower vulnerability to electrical noise, loose connections, and hardware faults.
-    - 5. Simplified Circuit Design: Minimal external support components required.
+   ```
+      MICROPROCESSOR                      MICROCONTROLLER
+
+      +----------+                        +-------------------------+
+      |   CPU    |                        |  CPU | RAM | ROM        |
+      +----------+                        |  Timers | I/O | ADC     |
+       |   |   |                          |  Serial ports           |
+       v   v   v                          +-------------------------+
+      RAM ROM I/O   (separate chips)       everything on ONE chip
+      on the motherboard
+   ```
+
+   **Advantages of a microcontroller over a microprocessor**
+
+   | # | Advantage | Why |
+   |---|---|---|
+   | 1 | **Smaller and cheaper** | One chip replaces four or five. No external memory bus to route, so the circuit board is far smaller and manufacturing costs much less |
+   | 2 | **Very low power consumption** | It runs on milliwatts, and has sleep modes. This is what makes battery-powered devices and IoT sensors possible at all |
+   | 3 | **Built for real-time control** | On-chip timers, counters, interrupts, `ADC` and `PWM` give fast, predictable response — exactly what control applications need |
+   | 4 | **Faster internal access** | Memory is on the same chip, so there is no external bus delay between CPU and RAM |
+   | 5 | **Simpler design** | Fewer components means fewer connections, fewer solder joints, and therefore **higher reliability** |
+   | 6 | **Ready-made peripherals** | `UART`, `SPI`, `I2C`, ADC and PWM are already inside, so no extra interface chips are needed |
+
+   The full comparison
+
+   | Point | Microprocessor | Microcontroller |
+   |---|---|---|
+   | Contains | **Only the CPU** | CPU + RAM + ROM + timers + I/O |
+   | External chips needed | **Yes** — RAM, ROM, I/O | **No** |
+   | Cost | Higher (system cost) | **Lower** |
+   | Power | Watts | **Milliwatts** |
+   | Memory | Large, external, expandable | Small, internal, fixed |
+   | Processing power | **Much higher** | Lower |
+   | Designed for | **General-purpose** computing | **One dedicated task** |
+   | Operating system | Needs one (Windows, Linux) | Often none, or a small RTOS |
+   | Examples | Intel Core i7, AMD Ryzen, ARM Cortex-A | **8051**, PIC, AVR (Arduino), ARM Cortex-M, ESP32 |
+   | Used in | PCs, laptops, servers, smartphones | Washing machines, microwaves, cars, remote controls, IoT sensors |
+
+   Points to note
+   - A microcontroller is sometimes called a **"computer on a chip"** or a **single-chip computer** — that phrase alone captures the whole advantage.
+   - The trade-off runs the other way too: a microcontroller cannot run a browser or a database. **Choose a microcontroller for a dedicated control task; choose a microprocessor for general computing.**
 
 2. **Computer A has a 2 GHz processor and takes 250 picoseconds to execute a single instruction, while Computer B has a 2.5 GHz processor and takes 500 picoseconds per instruction. Which computer is faster?** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 437]]*
 
-Answer:
-    Execution speed is strictly determined by the actual execution time per instruction, not raw clock frequency alone:
+   Answer: **Computer A is faster**, by a factor of 2.
 
-    - Computer A:
-      - Execution Time per Instruction ($T_A$) = $250\text{ picoseconds} = 250 \times 10^{-12}\text{ seconds}$.
-    - Computer B:
-      - Execution Time per Instruction ($T_B$) = $500\text{ picoseconds} = 500 \times 10^{-12}\text{ seconds}$.
+   The key insight
+   - **Clock frequency alone does not decide speed.** What matters is the **actual time taken per instruction**, and the question gives that directly for both machines.
 
-    Comparison:
-    $$\text{Speedup Ratio} = \frac{T_B}{T_A} = \frac{500\text{ ps}}{250\text{ ps}} = 2.0$$
+   Given
+   ```
+      Computer A : 2.0 GHz processor , 250 picoseconds per instruction
+      Computer B : 2.5 GHz processor , 500 picoseconds per instruction
 
-    Conclusion:
-    - Computer A is 2 times faster than Computer B because it requires only half the time ($250\text{ ps}$ vs $500\text{ ps}$) to execute each instruction.
+      1 picosecond = 10^-12 seconds
+   ```
+
+   **Comparison by time per instruction — lower is better**
+   ```
+      Computer A : 250 ps per instruction
+      Computer B : 500 ps per instruction
+
+      Speedup = T_B / T_A = 500 / 250 = 2
+
+      ->  Computer A is TWICE as fast as Computer B
+   ```
+
+   **Comparison by instructions per second — higher is better**
+   ```
+      Computer A : 1 / (250 x 10^-12) = 4 x 10^9  = 4 billion instr/sec
+      Computer B : 1 / (500 x 10^-12) = 2 x 10^9  = 2 billion instr/sec
+
+      Same conclusion : A executes twice as many instructions per second.
+   ```
+
+   | | Computer A | Computer B |
+   |---|---|---|
+   | Clock frequency | 2.0 GHz | 2.5 GHz (**higher**) |
+   | Time per instruction | **250 ps** | 500 ps |
+   | Instructions per second | **4 billion** | 2 billion |
+   | **Verdict** | **Faster** | Slower |
+
+   **Why the higher clock speed loses**
+   ```
+      Clock period of A = 1 / 2.0 GHz = 500 ps
+      Clock period of B = 1 / 2.5 GHz = 400 ps
+
+      Cycles per instruction (CPI):
+         A : 250 ps / 500 ps = 0.5 cycles   (a superscalar CPU can
+                                             finish 2 instructions
+                                             per cycle)
+         B : 500 ps / 400 ps = 1.25 cycles
+
+      A does more work PER CYCLE, which more than cancels out
+      B's faster clock.
+   ```
+
+   The equation behind it all
+   ```
+      CPU time = Instruction Count  x  CPI  x  Clock cycle time
+
+      A high clock rate lowers the LAST term, but a high CPI
+      raises the MIDDLE one. Only the product matters.
+   ```
+
+   Points to note
+   - This is called the **"megahertz myth"** — judging a processor by its clock speed alone. It is why a 3 GHz modern CPU easily beats a 3.8 GHz CPU from ten years ago: architecture, pipelining and cache changed the CPI, not the clock.
+   - When a question gives you **time per instruction directly**, use it. Do not be distracted by the clock frequency — it is there precisely to mislead.
 
 3. **Differentiate between 32-bit and 64-bit microprocessors. Difference between core i3, i5, i7. Please write down the configuration of the latest laptop.** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 513-514]]*
 
@@ -7994,21 +11981,66 @@ Answer:
 
 1. **What are the major challenges faced by software engineers during software development? Explain with examples how these challenges affect the development process and how they can be mitigated.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 356]]*
 
-Answer:
-    Major Software Engineering Challenges:
+   Answer: Software engineering is difficult less because of code than because of **people, changing requirements and time pressure**. The major challenges are below, each with its effect and how it is reduced.
 
-    - 1. Scope Creep & Volatile Requirements:
-      - Impact: Continuous unplanned feature additions cause deadline breaches and budget overruns.
-      - Mitigation: Adopt Agile/Scrum methodologies with iterative sprint planning and clear change-control boards (CCB).
-    - 2. Technical Debt & Legacy Code Integration:
-      - Impact: Quick, poorly documented code patches increase maintenance cost and cause regression bugs.
-      - Mitigation: Enforce automated CI/CD unit testing, strict peer code reviews, and regular refactoring cycles.
-    - 3. Security Vulnerabilities:
-      - Impact: Security flaws (SQLi, XSS, broken access) lead to data breaches and regulatory penalties.
-      - Mitigation: Implement DevSecOps practices, static/dynamic code analysis (SAST/DAST), and automated dependency vulnerability scanners.
-    - 4. System Scalability & Concurrency Bottlenecks:
-      - Impact: Application crashes under sudden peak user traffic.
-      - Mitigation: Utilize microservices architecture, horizontal container autoscaling, database connection pooling, and Redis distributed caching.
+   **1. Changing requirements and scope creep**
+   - **The challenge:** Customers rarely know exactly what they want at the start, and they keep adding features after development has begun.
+   - **Effect on the process:** Deadlines slip, budgets overrun, and code written for the old requirement has to be thrown away. *Example — a bank asks for a loan module, then halfway through adds Islamic-banking rules, which changes the whole interest calculation.*
+   - **Mitigation:** Use **iterative methods** (Agile, Scrum) so requirements are revisited every sprint; set up a **Change Control Board** so every change is costed and approved; freeze the requirements for each sprint even if not for the project.
+
+   **2. Poor or incomplete requirements gathering**
+   - **The challenge:** Stakeholders describe the process they *think* they follow, not the one they actually follow.
+   - **Effect:** The team builds the wrong thing correctly — the most expensive kind of failure, because it is only discovered at delivery.
+   - **Mitigation:** Combine **interviews, observation, document analysis and prototyping**; show a working mock-up early; write an **SRS** and have the customer sign it off.
+
+   **3. Technical debt and legacy code**
+   - **The challenge:** Quick fixes made under deadline pressure accumulate into code nobody dares to change.
+   - **Effect:** Every new feature takes longer than the last; bugs reappear; new developers take months to become productive.
+   - **Mitigation:** Allocate time each sprint to **refactoring**; enforce **code review**; build an automated test suite so changes can be made safely.
+
+   **4. Unrealistic schedules and estimation**
+   - **The challenge:** Estimates are made by people who want the contract, under pressure to sound competitive.
+   - **Effect:** Overtime, exhausted developers, skipped testing, and a buggy release. **Brooks's Law** applies: *adding people to a late project makes it later*, because the new people must be trained by the people already behind.
+   - **Mitigation:** Estimate from **historical data** rather than optimism; use **function points** or **COCOMO**; break work into small pieces that can be measured; keep a buffer.
+
+   **5. Communication and coordination**
+   - **The challenge:** Developers, testers, designers, management and the customer all use different vocabulary, and large or distributed teams multiply the problem.
+   - **Effect:** Features built twice, interfaces that do not fit together, and misunderstandings found only during integration.
+   - **Mitigation:** Daily stand-ups, a **single source of truth** for documents, clearly defined interfaces agreed up front, and a shared issue tracker.
+
+   **6. Testing and quality assurance**
+   - **The challenge:** Exhaustive testing is impossible, and testing is the first thing cut when the schedule slips.
+   - **Effect:** Defects reach production, where fixing them costs far more than it would have during development.
+   - **Mitigation:** **Automated unit tests**, continuous integration, test-driven development, and code coverage targets.
+
+   **7. Security**
+   - **The challenge:** Security is treated as something to add at the end rather than designed in.
+   - **Effect:** SQL injection, exposed credentials, data breaches — and a breach costs far more than the whole project.
+   - **Mitigation:** Threat modelling during design, secure coding standards, dependency scanning, penetration testing before release.
+
+   **8. Maintenance**
+   - **The challenge:** Most of a system's cost comes **after** it is delivered, not before.
+   - **Effect:** A badly documented system becomes impossible to hand over when the original developers leave.
+   - **Mitigation:** Clear documentation, readable code, meaningful commit messages, and designing for change from the start.
+
+   How these costs compound
+   ```
+      The cost of fixing a defect rises sharply with how late it
+      is found:
+
+         found during REQUIREMENTS  ->  1x
+         found during DESIGN        ->  5x
+         found during CODING        ->  10x
+         found during TESTING       ->  50x
+         found in PRODUCTION        ->  100x or more
+
+      This single fact is why early requirements work, code
+      review and automated testing pay for themselves.
+   ```
+
+   Points to note
+   - The common thread in almost all of these is **communication**, not technology. Most failed projects fail because the right people did not agree on the right thing early enough.
+   - Classic reading on this is Fred Brooks's *The Mythical Man-Month*, which is where Brooks's Law and the "no silver bullet" argument come from.
 
 ## CPU Scheduling (6)
 
@@ -8096,16 +12128,63 @@ Answer:
 
    Answer:
 
-   Gantt chart (quantum = 2)
+   Given
    ```
-   | P1(0-2) | P2(2-4) | P3(4-6) | P1(6-8) | P2(8-10) | P3(10-11) | P1(11-12) | P2(12-13) |
+      Process   AT   BT          Round Robin, quantum = 2
+        P1       0    5
+        P2       1    4
+        P3       2    2
    ```
 
-   | Process | CT | TAT (CT-AT) | WT (TAT-BT) | Response Time (first run start - AT) |
-   |---|---|---|---|---|
-   | P1 | 12 | 12 | 7 | 0 |
-   | P2 | 13 | 12 | 8 | 1 |
-   | P3 | 11 | 9 | 7 | 2 |
+   **Working out the Gantt chart**
+   ```
+      t=0   Queue: [P1]          P1 runs 0-2, 3 units left
+            (P2 arrives at t=1, P3 arrives at t=2)
+      t=2   P1's quantum is over. Queue order: P2, P3 arrived
+            BEFORE P1 was put back, so P1 goes to the END.
+            Queue: [P2, P3, P1]
+            P2 runs 2-4, 2 units left   ->  Queue: [P3, P1, P2]
+      t=4   P3 runs 4-6, needs only 2   ->  P3 FINISHES at 6
+            Queue: [P1, P2]
+      t=6   P1 runs 6-8, 1 unit left    ->  Queue: [P2, P1]
+      t=8   P2 runs 8-10, needs only 2  ->  P2 FINISHES at 10
+            Queue: [P1]
+      t=10  P1 runs 10-11               ->  P1 FINISHES at 11
+   ```
+
+   **Gantt chart**
+   ```
+   | P1 | P2 | P3 | P1 | P2 | P1 |
+   0    2    4    6    8    10   11
+   ```
+
+   **Results**
+
+   | Process | AT | BT | CT | TAT = CT − AT | WT = TAT − BT | RT = first start − AT |
+   |---|---|---|---|---|---|---|
+   | **P1** | 0 | 5 | **11** | 11 − 0 = **11** | 11 − 5 = **6** | 0 − 0 = **0** |
+   | **P2** | 1 | 4 | **10** | 10 − 1 = **9** | 9 − 4 = **5** | 2 − 1 = **1** |
+   | **P3** | 2 | 2 | **6** | 6 − 2 = **4** | 4 − 2 = **2** | 4 − 2 = **2** |
+
+   Averages
+   ```
+      Average turnaround time = (11 + 9 + 4) / 3 = 24 / 3 = 8.00
+      Average waiting time    = ( 6 + 5 + 2) / 3 = 13 / 3 = 4.33
+      Average response time   = ( 0 + 1 + 2) / 3 =  3 / 3 = 1.00
+   ```
+
+   The formulas
+   ```
+      Completion Time (CT) : when the process finishes
+      Turnaround Time      : TAT = CT - AT
+      Waiting Time         : WT  = TAT - BT
+      Response Time        : RT  = time it FIRST got the CPU - AT
+   ```
+
+   Points to note
+   - The whole question turns on **queue order at a preemption**. When a running process is preempted, any process that arrived *during* its slice joins the queue **before** it. Getting this wrong is the usual source of error.
+   - **P3 finishes at t = 6, not later** — its burst time is only 2, so one quantum completes it. Never give a process a second slice after its remaining time has reached zero.
+   - **Response time differs from waiting time.** Round Robin's strength is a low *response* time (every process is touched early), even though its *waiting* time is worse than SJF.
 
 4. **There are 3 tasks P1, P2, and P3. Apply the round-robin scheduling algorithm with quantum size-20 to schedule the tasks in a single core machine. Calculate the turnaround time for each task.** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1338 (ET: N/A)]*
 
@@ -8117,16 +12196,61 @@ Answer:
 
    Answer:
 
-   Gantt chart (quantum = 20)
+   Given
    ```
-   | P1(0-20) | P2(20-40) | P3(40-60) | P1(60-80) | P2(80-100) |
+      Task   Arrival (ms)   Duration (ms)      Round Robin, quantum = 20
+       P1         0              40
+       P2         5              40
+       P3        10              20
    ```
 
-   | Task | Completion Time | Turnaround Time (CT-AT) |
-   |---|---|---|
-   | P1 | 80 | 80 |
-   | P2 | 100 | 95 |
-   | P3 | 60 | 50 |
+   **Working out the Gantt chart**
+   ```
+      t=0    Queue: [P1]             P1 runs 0-20, 20 ms left
+             (P2 arrives t=5, P3 arrives t=10 - both join the queue
+              while P1 is still running)
+      t=20   P1's quantum ends. Queue: [P2, P3, P1]
+             P2 runs 20-40, 20 ms left   ->  Queue: [P3, P1, P2]
+      t=40   P3 runs 40-60, needs only 20  ->  P3 FINISHES at 60
+             Queue: [P1, P2]
+      t=60   P1 runs 60-80, 0 left         ->  P1 FINISHES at 80
+             Queue: [P2]
+      t=80   P2 runs 80-100                ->  P2 FINISHES at 100
+   ```
+
+   **Gantt chart**
+   ```
+   |  P1  |  P2  |  P3  |  P1  |  P2  |
+   0     20     40     60     80    100
+   ```
+
+   **Turnaround time for each task**
+
+   | Task | AT | Duration | CT | **TAT = CT − AT** |
+   |---|---|---|---|---|
+   | **P1** | 0 | 40 | 80 | 80 − 0 = **80 ms** |
+   | **P2** | 5 | 40 | 100 | 100 − 5 = **95 ms** |
+   | **P3** | 10 | 20 | 60 | 60 − 10 = **50 ms** |
+
+   ```
+      Average turnaround time = (80 + 95 + 50) / 3 = 225 / 3 = 75 ms
+   ```
+
+   Waiting times, for completeness
+   ```
+      WT = TAT - Burst Time
+
+         P1 : 80 - 40 = 40 ms
+         P2 : 95 - 40 = 55 ms
+         P3 : 50 - 20 = 30 ms
+
+      Average waiting time = (40 + 55 + 30) / 3 = 41.67 ms
+   ```
+
+   Points to note
+   - **P3 finishes in one quantum** because its duration (20 ms) exactly equals the quantum. It is never scheduled again.
+   - Queue order is the whole of Round Robin. A process preempted at time *t* goes to the **back** of the queue, **behind** anything that arrived while it was running.
+   - The **quantum size** decides everything: a very large quantum turns Round Robin into **FCFS**; a very small one gives smooth response but wastes time in **context switches**.
 
 5. **Calculate the average waiting time.** *[BCIC Assistant Programmer 14.02.2025 compact it 1328 (ET: BUET)]*
 
@@ -8136,82 +12260,362 @@ Answer:
    | P2 | 3 |
    | P3 | 6 |
 
-   Answer: Since no scheduling algorithm is stated, the FCFS order (P1, P2, P3) is used, since that is the default assumption when a table gives only burst times in a fixed order.
+   Answer: The question gives only burst times in a fixed order and names no algorithm, so **FCFS** (First Come First Served) is used — the standard default. **SJF** is worked out afterwards for comparison.
 
-   | Process | BT | Completion Time | Waiting Time (CT-BT) |
+   Given
+   ```
+      Process   Burst Time
+        P1          21
+        P2           3
+        P3           6
+   ```
+
+   **(a) FCFS — served in the given order P1, P2, P3**
+
+   Gantt chart
+   ```
+   |      P1      |  P2  |   P3   |
+   0             21     24       30
+   ```
+
+   | Process | BT | CT | WT = CT − BT |
    |---|---|---|---|
-   | P1 | 21 | 21 | 0 |
-   | P2 | 3 | 24 | 21 |
-   | P3 | 6 | 30 | 24 |
+   | **P1** | 21 | 21 | 21 − 21 = **0** |
+   | **P2** | 3 | 24 | 24 − 3 = **21** |
+   | **P3** | 6 | 30 | 30 − 6 = **24** |
 
-   - Average waiting time = (0 + 21 + 24) / 3 = 45 / 3 = 15 ms
-   - Note: SJF (shortest job first) would give a much better average — ordering as P2(3), P3(6), P1(21) gives waiting times 0, 3, 9, averaging just 4 ms. <!-- verify -->
+   ```
+      Average waiting time = (0 + 21 + 24) / 3  =  45 / 3  =  15 ms
+   ```
+
+   **(b) SJF — shortest job first, for comparison**
+
+   Order becomes P2 (3), P3 (6), P1 (21).
+   ```
+   |  P2  |   P3   |      P1      |
+   0      3        9             30
+   ```
+
+   | Process | BT | CT | WT |
+   |---|---|---|---|
+   | **P2** | 3 | 3 | **0** |
+   | **P3** | 6 | 9 | **3** |
+   | **P1** | 21 | 30 | **9** |
+
+   ```
+      Average waiting time = (0 + 3 + 9) / 3  =  12 / 3  =  4 ms
+   ```
+
+   **The comparison — and why it matters**
+   ```
+      FCFS : 15 ms average waiting time
+      SJF  :  4 ms average waiting time     - nearly 4x better
+   ```
+   - FCFS suffers from the **convoy effect**: one long job (P1, 21 ms) arrives first and makes every short job behind it wait. SJF puts the short jobs first, so their waiting time collapses, and the long job's own waiting time rises only a little.
+   - **SJF is provably optimal** for minimum average waiting time — no other non-preemptive algorithm can beat it. Its drawback is that burst times must be known in advance, and long jobs can **starve** if short ones keep arriving.
+
+   The formulas
+   ```
+      Completion Time (CT) : when the process finishes
+      Turnaround Time      : TAT = CT - AT      (here AT = 0 for all)
+      Waiting Time         : WT  = TAT - BT  =  CT - BT
+   ```
+
+   Points to note
+   - Always **state the algorithm you assumed** when the question does not say. Writing "FCFS assumed" and then showing SJF as well earns full marks whichever was intended.
+   - With all arrival times zero, `WT = CT − BT` directly, which saves a step.
 
 6. **(খ) CPU Scheduling কী? যে যে কারণে CPU Scheduling করতে হয় সেগুলো লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 624 (ET: N/A)]*
 
-   Answer: CPU scheduling is the mechanism the operating system uses to decide which of the ready processes gets the CPU next, whenever the CPU becomes idle.
+   Answer: `CPU Scheduling` হলো সেই পদ্ধতি, যার মাধ্যমে অপারেটিং সিস্টেম ঠিক করে — **ready অবস্থায় থাকা প্রসেসগুলোর মধ্যে কোনটি এখন CPU পাবে**।
 
-   Why CPU scheduling is needed
-   - Multiprogramming keeps several processes in memory at once, but only one CPU (or core) can run an instruction at a time, so a decision procedure is required.
-   - It maximises CPU utilisation by never leaving the CPU idle while a process is ready to run.
-   - It improves throughput (jobs completed per unit time) and reduces average waiting and turnaround time.
-   - It ensures fairness, so no process is starved of CPU time indefinitely.
-   - It supports priority handling, letting more urgent processes (e.g., an interactive task) run ahead of less urgent ones.
+   কেন এটি দরকার হয়
+   - মাল্টিপ্রোগ্রামিংয়ে একাধিক প্রসেস একসাথে মেমরিতে থাকে, কিন্তু **একটি CPU (বা কোর) একবারে একটিমাত্র নির্দেশ** চালাতে পারে। তাই কাকে দেওয়া হবে সেই সিদ্ধান্ত নেওয়ার একটি নিয়ম লাগে — সেটিই CPU scheduling।
+
+   **যে যে কারণে CPU Scheduling করতে হয়**
+
+   | # | কারণ | ব্যাখ্যা |
+   |---|---|---|
+   | ১ | **CPU-র ব্যবহার সর্বাধিক করা** | ready প্রসেস থাকতে CPU যেন এক মুহূর্তও অলস না থাকে। বাস্তবে লক্ষ্য ৪০–৯০% ব্যবহার |
+   | ২ | **Throughput বাড়ানো** | একক সময়ে যত বেশি সম্ভব প্রসেস শেষ করা |
+   | ৩ | **Turnaround time কমানো** | প্রসেস আসা থেকে শেষ হওয়া পর্যন্ত মোট সময় কমানো |
+   | ৪ | **Waiting time কমানো** | ready queue-তে বসে থাকার সময় কমানো |
+   | ৫ | **Response time কমানো** | ব্যবহারকারী অনুরোধ করার পর **প্রথম সাড়া** পেতে যত সময় লাগে — ইন্টারঅ্যাকটিভ সিস্টেমে এটিই সবচেয়ে গুরুত্বপূর্ণ |
+   | ৬ | **ন্যায্যতা (fairness)** | কোনো প্রসেস যেন অনির্দিষ্টকাল বঞ্চিত (starved) না হয় |
+   | ৭ | **অগ্রাধিকার রক্ষা** | জরুরি ও রিয়েল-টাইম কাজ যেন সময়মতো CPU পায় |
+
+   কখন শিডিউলিংয়ের সিদ্ধান্ত নিতে হয়
+   ```
+      ১. Running  ->  Waiting   (প্রসেস I/O চাইল)
+      ২. Running  ->  Ready     (সময়খণ্ড শেষ, বা interrupt)
+      ৩. Waiting  ->  Ready     (I/O শেষ হলো)
+      ৪. Running  ->  Terminated (প্রসেস শেষ হলো)
+
+      ১ ও ৪ নম্বরে CPU এমনিতেই খালি হয়ে যায় - তাই non-preemptive
+      শিডিউলিংয়েও সিদ্ধান্ত নিতে হয়।
+
+      ২ ও ৩ নম্বরে CPU জোর করে কেড়ে নিতে হয় - এটিই preemptive।
+   ```
+
+   **প্রধান অ্যালগরিদমগুলো**
+
+   | অ্যালগরিদম | ধরন | কীভাবে কাজ করে | দুর্বলতা |
+   |---|---|---|---|
+   | **FCFS** | Non-preemptive | যে আগে আসে সে আগে পায় | গড় অপেক্ষা বেশি; **convoy effect** |
+   | **SJF** | Non-preemptive | সবচেয়ে ছোট burst time আগে | burst time আগে জানতে হয়; **starvation** |
+   | **SRTF** | Preemptive | সবচেয়ে কম অবশিষ্ট সময় আগে | জটিল; starvation |
+   | **Priority** | দুটোই হতে পারে | সর্বোচ্চ অগ্রাধিকার আগে | কম অগ্রাধিকারের **starvation** |
+   | **Round Robin** | Preemptive | প্রত্যেকে পালা করে নির্দিষ্ট quantum পায় | quantum-এর আকারের উপর কর্মক্ষমতা নির্ভরশীল |
+
+   সূত্রগুলো
+   ```
+      Turnaround Time (TAT) = Completion Time - Arrival Time
+      Waiting Time (WT)     = Turnaround Time - Burst Time
+      Response Time (RT)    = প্রথমবার CPU পাওয়ার সময় - Arrival Time
+   ```
+
+   Points to note
+   - লক্ষ্যগুলো পরস্পরবিরোধী — CPU ব্যবহার ১০০% করতে চাইলে response time খারাপ হয়; throughput বাড়াতে ছোট কাজ আগে দিলে বড় কাজ starve করে। তাই **কোনো একটি অ্যালগরিদম সব ক্ষেত্রে সেরা নয়**।
+   - **Starvation-এর সমাধান হলো `ageing`** — যে প্রসেস যত বেশিক্ষণ অপেক্ষা করছে, তার অগ্রাধিকার ধীরে ধীরে বাড়িয়ে দেওয়া।
 
 ## Windows & System Administration (5)
 
 1. **How to check the IP address in the Windows Command Prompt?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
 
-   Answer: Open Command Prompt and run:
+   Answer: Open Command Prompt (`Win + R`, type `cmd`, press Enter) and run:
    ```
-   ipconfig
+      ipconfig
    ```
-   - This shows the IPv4/IPv6 address, subnet mask and default gateway of every network adapter.
-   - `ipconfig /all` gives additional details such as the MAC address and DNS servers.
+
+   What it shows
+   ```
+      C:\> ipconfig
+
+      Windows IP Configuration
+
+      Ethernet adapter Ethernet:
+         Connection-specific DNS Suffix  . : local
+         IPv4 Address. . . . . . . . . . . : 192.168.1.15
+         Subnet Mask . . . . . . . . . . . : 255.255.255.0
+         Default Gateway . . . . . . . . . : 192.168.1.1
+   ```
+   - For **every** network adapter it lists the IPv4 and IPv6 address, the subnet mask and the default gateway.
+
+   The useful variations
+
+   | Command | What it does |
+   |---|---|
+   | `ipconfig` | Basic address information for every adapter |
+   | **`ipconfig /all`** | Everything — **MAC address**, DNS servers, DHCP server, lease times |
+   | `ipconfig /release` | Give up the current DHCP address |
+   | `ipconfig /renew` | Ask the DHCP server for a new address |
+   | `ipconfig /flushdns` | Clear the DNS cache — the standard fix when a site resolves to the wrong address |
+   | `ipconfig /displaydns` | Show what is currently in the DNS cache |
+
+   Finding the **public** IP address instead
+   - `ipconfig` shows the **private** address your router gave you (`192.168.x.x`, `10.x.x.x`). That is not the address the internet sees.
+   ```
+      C:\> curl ifconfig.me
+      103.230.104.22          <- the PUBLIC address, after NAT
+   ```
+
+   The equivalent commands elsewhere
+
+   | System | Command |
+   |---|---|
+   | **Windows** | `ipconfig` |
+   | **Linux (modern)** | `ip addr show` or `ip a` |
+   | Linux (older) | `ifconfig` |
+   | macOS | `ifconfig` or `ipconfig getifaddr en0` |
+
+   Points to note
+   - A very common exam trap: **`ipconfig` is Windows, `ifconfig` is Unix.** The two names differ by a single letter and are easy to swap by mistake.
+   - `ipconfig /all` is the one to remember, because it is the only form that shows the **MAC (physical) address**.
 
 2. **Assume that an office has three departments and each department has 50 to 70 employees who are using computers with Windows operating systems... (a) What is Active Directory? Do you need an Active Directory for such an office? If yes, briefly explain its use under this circumstance.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 323 (ET: BIBM)]*
 
-   Answer: Active Directory (AD) is Microsoft's directory service that centrally stores and manages information about users, computers and other resources on a Windows network, and controls who can access what.
+   Answer: **Active Directory (AD)** is Microsoft's **directory service** — a central database that stores information about every user, computer, printer and group on a Windows network, and controls who is allowed to access what.
 
-   Is it needed here? Yes.
-   - With 150-210 employees across three departments sharing computers, Active Directory lets a single sign-on identity follow each employee to whichever computer they log into within their department.
-   - It centrally manages user accounts, passwords and group policies, instead of configuring each of the ~200 machines individually.
-   - It stores each user's files on the server (via roaming profiles / folder redirection), so a user gets the same files and settings from any authorised computer, exactly as described in the scenario.
-   - It lets the administrator organise users into department-based Organisational Units (OUs) and apply different access rules and policies per department.
+   - It runs on a Windows Server machine called a **domain controller (DC)**, and it uses `LDAP` for lookups and `Kerberos` for authentication.
+
+   **Is Active Directory needed for this office? — Yes.**
+
+   The office has three departments with **150 to 210 employees**. Without AD, every one of those ~200 computers would be an island: each with its own local accounts, its own passwords, and its own settings to configure by hand.
+
+   | Problem without AD | How AD solves it |
+   |---|---|
+   | An employee needs a separate account on every machine they use | **Single sign-on** — one identity works on every computer in the domain |
+   | Resetting a forgotten password means visiting the machine | Reset once, centrally, on the domain controller |
+   | Security settings must be configured on ~200 machines individually | **Group Policy** pushes settings to every machine automatically |
+   | An employee's files live only on the one PC they used | **Roaming profiles / folder redirection** keep files on the server, so the same files appear on any authorised computer |
+   | When someone leaves, their account must be removed from every machine | Disable one account centrally and all access stops at once |
+   | Departments need different access rules | **Organisational Units (OUs)** — one per department, each with its own policies |
+
+   How it would be organised here
+   ```
+      Domain : office.local
+         |
+         +-- OU : Accounts Department
+         |      +-- users, computers, shared folder permissions
+         |
+         +-- OU : Sales Department
+         |      +-- users, computers, its own Group Policy
+         |
+         +-- OU : IT Department
+                +-- users, computers, administrative rights
+   ```
+   - Each `OU` can be given its own Group Policy — for example, the Accounts department's machines might block USB storage, while the IT department's do not.
+
+   What a user experiences
+   ```
+      Employee sits at ANY computer in their department
+            |
+            v
+      Logs in with their single domain username and password
+            |
+            v
+      The domain controller authenticates them (Kerberos)
+            |
+            v
+      Their own desktop, documents and mapped drives appear,
+      exactly as on the machine they used yesterday
+   ```
+
+   Points to note
+   - The alternative, a **Workgroup**, is peer-to-peer and has no central control. It is fine for about ten computers; at 200 it becomes unmanageable, which is precisely why this office needs a domain.
+   - AD also provides **DNS integration**, **certificate services**, and a central place to publish shared printers and folders — so it is usually the backbone of the whole office network, not just a login system.
 
 3. **Describe the booting process in windows system.** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 565 (ET: N/A)]*
 
-   Answer:
+   Answer: The Windows boot process runs through a fixed sequence, from the moment the power button is pressed to the appearance of the desktop. Nothing of Windows itself is in memory until well into the sequence — everything before that is firmware doing its work.
 
-   ```mermaid
-   flowchart TD
-       A[Power on] --> B[POST - Power-On Self-Test]
-       B --> C[BIOS/UEFI loads boot device]
-       C --> D[Bootloader: Windows Boot Manager]
-       D --> E[winload.exe loads kernel<br/>ntoskrnl.exe]
-       E --> F[Kernel initialises drivers<br/>and subsystems]
-       F --> G[Session Manager starts<br/>Winlogon]
-       G --> H[User logs in<br/>Desktop loads]
+   ![Block diagram of the boot process showing power on, the CPU executing the BIOS or UEFI firmware, the Power-On Self-Test checking the hardware, the firmware locating the boot device, the bootloader being loaded from disk, and the bootloader loading the operating system kernel into RAM](images/boot-process-gfg.webp)
+
+   *Read it from the top down. Everything above the bootloader step is firmware on the motherboard; only at the last step does the operating system itself begin to run. That is why a machine with a failed hard disk still reaches a BIOS screen. (Diagram: GeeksforGeeks, "Basic Input/Output System (BIOS)".)*
+
+   **The steps in detail**
+
+   | # | Step | What happens |
+   |---|---|---|
+   | 1 | **Power on** | The PSU stabilises its voltages and sends the **"Power Good"** signal. Until it arrives, the CPU is held in reset |
+   | 2 | **CPU starts the firmware** | The CPU jumps to the **reset vector**, a fixed address that points into the BIOS/UEFI chip. This firmware is the first code ever executed |
+   | 3 | **POST** | The *Power-On Self-Test* checks CPU, RAM, keyboard, display and storage. A failure gives **beep codes** or an error, and the boot stops |
+   | 4 | **Find the boot device** | The firmware reads its settings from **CMOS** and tries each device in the configured boot order |
+   | 5 | **Load the bootloader** | On a BIOS/MBR system, sector 0 (the **MBR**) is read into RAM. On a UEFI/GPT system, the firmware reads the **EFI System Partition** directly |
+   | 6 | **Windows Boot Manager** (`bootmgr`) | It reads the **BCD** (Boot Configuration Data) store and shows the boot menu if more than one OS is installed |
+   | 7 | **`winload.exe`** | The Windows OS loader loads the kernel, **`ntoskrnl.exe`**, and the hardware abstraction layer `hal.dll` into RAM |
+   | 8 | **Kernel initialisation** | The kernel starts, loads the boot-start **device drivers**, and initialises the Executive subsystems |
+   | 9 | **Session Manager** (`smss.exe`) | Creates the paging file, initialises the registry, and starts the Windows subsystem |
+   | 10 | **`winlogon.exe`** | The logon screen appears; `lsass.exe` authenticates the user |
+   | 11 | **Desktop loads** | `userinit.exe` runs, the shell `explorer.exe` starts, startup programs launch |
+
+   Compressed into one line
    ```
-   - POST checks hardware (RAM, keyboard, disks) before anything else runs.
-   - BIOS/UEFI hands control to the boot manager on the boot disk, which locates and starts the Windows kernel.
-   - The kernel loads device drivers and system services, and finally the login screen (Winlogon) appears, after which the user's desktop session starts.
+      Power -> POST -> BIOS/UEFI -> Boot Manager -> winload.exe
+            -> ntoskrnl.exe (kernel) -> smss.exe -> winlogon.exe
+            -> explorer.exe (desktop)
+   ```
+
+   **BIOS versus UEFI boot**
+
+   | Point | BIOS (legacy) | UEFI |
+   |---|---|---|
+   | Partition scheme | **MBR** | **GPT** |
+   | Disk size limit | 2 TB | Far beyond 2 TB |
+   | Where the loader lives | Sector 0 of the disk | The **EFI System Partition** |
+   | Speed | Slower | **Faster** |
+   | Security | None | **Secure Boot** — refuses unsigned bootloaders |
+
+   Points to note
+   - The order **POST → bootloader → kernel → login** is the part examiners actually test. Learn that chain first, and fill in the file names afterwards.
+   - A boot that stops **before** the Windows logo is a firmware or hardware problem; one that stops **after** it is a driver or operating-system problem. Knowing where the handover happens is how the fault is located.
 
 4. **১৯. বর্তমানে উইন্ডোজ অপারেটিং সিস্টেম এর কত তম ভার্সন বাজারজাত করা হয়েছে?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
 
-   Answer: As of the exam's timeframe, Windows 11 was the latest released major version (Windows follows Windows 10, then Windows 11; there is no "Windows 9"). <!-- verify -->
+   Answer: বর্তমানে বাজারজাত করা উইন্ডোজের সর্বশেষ প্রধান সংস্করণ **Windows 11** (২০২১ সালে প্রকাশিত)।
+
+   প্রধান সংস্করণগুলোর ধারাবাহিকতা
+
+   | সংস্করণ | সাল |
+   |---|---|
+   | Windows 95 | ১৯৯৫ |
+   | Windows 98 | ১৯৯৮ |
+   | Windows XP | ২০০১ |
+   | Windows Vista | ২০০৭ |
+   | Windows 7 | ২০০৯ |
+   | Windows 8 / 8.1 | ২০১২ / ২০১৩ |
+   | Windows 10 | ২০১৫ |
+   | **Windows 11** | **২০২১** |
+
+   **"Windows 9" নেই কেন**
+   - Microsoft Windows 8.1-এর পর সরাসরি **Windows 10** নামকরণ করে; Windows 9 নামে কোনো সংস্করণ কখনো প্রকাশিত হয়নি।
+   - প্রচলিত ব্যাখ্যা — বহু পুরোনো সফটওয়্যার সংস্করণ যাচাই করত `if version.startsWith("Windows 9")` দিয়ে, যা Windows 95 ও 98-কে বোঝাত। "Windows 9" নাম দিলে সেই সব প্রোগ্রাম ভুল করত। তবে Microsoft আনুষ্ঠানিকভাবে কারণটি কখনো নিশ্চিত করেনি।
+
+   Windows 11-এর উল্লেখযোগ্য দিক
+   - কেন্দ্রস্থ করা Start মেনু ও টাস্কবার, গোলাকার কোণের নতুন নকশা।
+   - **TPM 2.0** ও **Secure Boot** বাধ্যতামূলক — এ কারণেই বহু পুরোনো কম্পিউটারে এটি ইনস্টল করা যায় না।
+   - Snap Layouts, Android অ্যাপ সমর্থন, এবং Copilot (AI সহকারী)।
+
+   Points to note
+   - *(এটি একটি সময়-নির্ভর প্রশ্ন। উত্তর দেওয়ার সময় সালসহ লিখুন — যেমন "Windows 11 (২০২১)" — তাহলে পরে নতুন সংস্করণ এলেও উত্তরটি স্পষ্ট থাকে।)*
+   - সার্ভারের জন্য আলাদা ধারা আছে — **Windows Server 2016, 2019, 2022** — এগুলো ডেস্কটপ সংস্করণের সাথে গুলিয়ে ফেলবেন না।
 
 5. **What is main difference between Domain and Workgroup?** *[Bangladesh Bank Assistant Programmer 2016 compact it 1265 (ET: N/A)]*
 
-   Answer:
+   Answer: A `Workgroup` is a **peer-to-peer** arrangement where every computer manages itself. A `Domain` is a **client-server** arrangement where a central server — the **domain controller** running **Active Directory** — manages all of them.
 
    | Point | Workgroup | Domain |
    |---|---|---|
-   | Management | Decentralised — each computer manages its own accounts | Centralised — a domain controller manages all accounts |
-   | Scale | Suited to a small number of computers (peer-to-peer) | Suited to large networks (hundreds/thousands of computers) |
-   | Login | Separate account needed on every computer | Single sign-on works across every domain computer |
-   | Security policy | Set individually per machine | Set centrally and applied to all machines via Group Policy |
-   | Administration | No central admin required | Requires a Windows Server running Active Directory |
+   | **Management** | **Decentralised** — each computer keeps its own accounts | **Centralised** — a domain controller holds all accounts |
+   | **Model** | Peer-to-peer | Client-server |
+   | **Scale** | Small — practical up to about 10–20 computers | Large — hundreds or thousands |
+   | **Login** | A separate account is needed on **every** computer | **Single sign-on** works on every computer in the domain |
+   | **Security policy** | Set by hand, machine by machine | Set **once** centrally and pushed by **Group Policy** |
+   | **Server required?** | **No** | **Yes** — Windows Server with Active Directory |
+   | **Administrator** | Each user administers their own machine | A central administrator controls everything |
+   | **Location** | All machines must be on the same local network | Machines can be anywhere, including across sites |
+   | **Password changes** | Must be changed on each machine separately | Changed once, applies everywhere |
+   | **Typical use** | Home or a very small office | Company, bank, university, government office |
+
+   The structural difference
+   ```
+      WORKGROUP (peer-to-peer)
+
+         PC1 <----> PC2 <----> PC3 <----> PC4
+         each holds its own user accounts
+         no machine is in charge
+
+      DOMAIN (client-server)
+
+                  +------------------------+
+                  |  DOMAIN CONTROLLER     |
+                  |  (Active Directory)    |
+                  |  all accounts, all     |
+                  |  policies live here    |
+                  +------------------------+
+                    /       |       |     \
+                 PC1      PC2     PC3    PC4
+                 every machine authenticates here
+   ```
+
+   Why the difference matters in practice
+   ```
+      An office of 200 computers using a WORKGROUP:
+         - 200 machines x each user needing an account
+         - a password reset means walking to the machine
+         - a security setting must be applied 200 times
+         - an employee leaving means cleaning 200 machines
+
+      The same office as a DOMAIN:
+         - one account per employee, works everywhere
+         - reset once, centrally
+         - one Group Policy reaches all 200 machines
+         - disable one account and all access stops
+   ```
+
+   Points to note
+   - The practical rule of thumb: **under about 10 computers, a workgroup is fine; above that, a domain pays for itself.** The cost of a domain is a Windows Server licence and an administrator; the cost of a workgroup is repeated manual work that grows with every machine.
+   - A third option exists on modern Windows — **Azure AD / Microsoft Entra ID**, which gives domain-style central management from the cloud without an on-site server.
 
 ## Process Synchronization & Concurrency (4)
 
@@ -8247,12 +12651,80 @@ Answer:
 
 3. **(গ) Process Synchronization এর ক্ষেত্রে Race condition ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 624 (ET: N/A)]*
 
-   Answer: A race condition occurs when two or more processes/threads access and manipulate shared data concurrently, and the final outcome depends on the unpredictable order (timing) in which their instructions execute.
+   Answer: `Race condition` হলো এমন একটি পরিস্থিতি, যেখানে দুই বা ততোধিক প্রসেস বা থ্রেড **একই শেয়ার্ড তথ্যে একসাথে হাত দেয়**, এবং শেষ ফলাফল নির্ভর করে তাদের নির্দেশগুলো ঠিক **কোন ক্রমে চলল** তার উপর — যা আগে থেকে বলা যায় না।
 
-   Example
-   - Two processes both execute `count = count + 1` on a shared variable `count = 5`.
-   - Both read `count` as 5 before either writes back, so both compute 6 and write 6 — one increment is lost, and the final value should have been 7.
-   - Solution: protect the shared variable's read-modify-write sequence as a critical section using a mutex or semaphore, so only one process executes it at a time.
+   নামটি কেন "race"
+   - দুটি প্রসেস যেন একটি দৌড় প্রতিযোগিতায় নেমেছে। কে আগে পৌঁছাবে তা অনিশ্চিত, আর ফলাফল সেই অনিশ্চিত ক্রমের উপরই নির্ভর করে। **একই প্রোগ্রাম একই ইনপুটে কখনো সঠিক, কখনো ভুল ফল দেয়** — এ কারণেই এই ত্রুটি ধরা সবচেয়ে কঠিন।
+
+   **ক্লাসিক উদাহরণ**
+   ```
+      শেয়ার্ড চলক :  count = 5
+      দুটি প্রসেস P1 ও P2 দুজনেই চালায় :  count = count + 1
+
+      সঠিক ফল হওয়া উচিত : 7
+
+      কিন্তু "count = count + 1" আসলে তিনটি ধাপ :
+            ১. রেজিস্টারে count পড়ো
+            ২. রেজিস্টারে ১ যোগ করো
+            ৩. রেজিস্টার থেকে count-এ লেখো
+   ```
+
+   যা আসলে ঘটতে পারে
+   ```
+      সময়   P1                        P2                  count
+      ----  ------------------------  ------------------  -----
+       t1   পড়ল count (= 5)                                 5
+       t2                             পড়ল count (= 5)       5
+       t3   হিসাব করল 5 + 1 = 6                              5
+       t4                             হিসাব করল 5 + 1 = 6    5
+       t5   লিখল 6                                           6
+       t6                             লিখল 6                 6
+
+      চূড়ান্ত ফল : 6   (হওয়া উচিত ছিল 7)
+      একটি increment সম্পূর্ণ হারিয়ে গেল - LOST UPDATE
+   ```
+
+   বাস্তব উদাহরণ — ব্যাংক হিসাব
+   ```
+      হিসাবে আছে ১০,০০০ টাকা।
+      স্বামী ATM থেকে ৫,০০০ তুলছেন, স্ত্রী একই সময়ে ৫,০০০ তুলছেন।
+
+      দুটি লেনদেনই ব্যালেন্স পড়ল ১০,০০০
+      দুটিই হিসাব করল ১০,০০০ - ৫,০০০ = ৫,০০০
+      দুটিই লিখল ৫,০০০
+
+      ব্যাংক ১০,০০০ টাকা দিল, কিন্তু হিসাব দেখাচ্ছে ৫,০০০ কাটা হয়েছে।
+   ```
+
+   **সমাধান — Critical Section ও Mutual Exclusion**
+   - যে কোড অংশটি শেয়ার্ড তথ্য স্পর্শ করে তাকে বলা হয় **critical section**। নিয়ম একটাই — **একবারে একটিমাত্র প্রসেস সেখানে ঢুকতে পারবে**।
+   ```
+                 entry section      <- অনুমতি চাও (lock)
+                 -----------------
+                 CRITICAL SECTION   <- শেয়ার্ড তথ্যে কাজ
+                 -----------------
+                 exit section       <- অনুমতি ছাড়ো (unlock)
+                 remainder section
+   ```
+
+   | সমাধান | কীভাবে কাজ করে |
+   |---|---|
+   | **Mutex / Lock** | একটিমাত্র চাবি। যে পাবে সে ঢুকবে, বাকিরা অপেক্ষা করবে |
+   | **Semaphore** | একটি গণনাকারী; `wait()` ও `signal()` দিয়ে প্রবেশ নিয়ন্ত্রণ |
+   | **Monitor** | উচ্চস্তরের গঠন, যেখানে mutual exclusion স্বয়ংক্রিয়ভাবে নিশ্চিত হয় |
+   | **Atomic operation** | হার্ডওয়্যারের `test-and-set` বা `compare-and-swap` — পুরো কাজটি একটিমাত্র অবিভাজ্য ধাপে হয় |
+
+   সঠিক সমাধানের তিনটি শর্ত
+   ```
+      ১. Mutual Exclusion  : একবারে একজনই critical section-এ
+      ২. Progress          : কেউ ভেতরে না থাকলে অপেক্ষমাণদের মধ্য থেকে
+                             একজন অবশ্যই ঢুকতে পারবে
+      ৩. Bounded Waiting   : কাউকে অনির্দিষ্টকাল অপেক্ষা করানো যাবে না
+   ```
+
+   Points to note
+   - Race condition-এর সবচেয়ে বিপজ্জনক দিক হলো এটি **মাঝে মাঝে ঘটে**। পরীক্ষায় হাজারবার চালিয়ে ধরা না-ও পড়তে পারে, কিন্তু উৎপাদনে ভারী লোডে ঘটে যায়।
+   - অতিরিক্ত lock ব্যবহার করলে আবার **deadlock**-এর ঝুঁকি তৈরি হয়। তাই নিয়ম — **যতটুকু দরকার ততটুকুই lock করুন, এবং সব জায়গায় একই ক্রমে lock নিন**।
 
 4. **(ক) Critical Section Problem কী? ইহা কীভাবে সমাধান করা যায়?** *[Software Assistant Programmer 13.10.2022 compact it 710 (ET: N/A)]*
 
@@ -8288,13 +12760,47 @@ Answer:
 
 2. **What are the four necessary conditions for a deadlock to occur?** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 439]]*
 
-Answer:
-    According to Coffman (1971), a deadlock can occur if and only if all four of the following conditions hold simultaneously in a system:
+   Answer: According to **Coffman (1971)**, a deadlock can occur **if and only if all four** of the following conditions hold **simultaneously**.
 
-    - 1. Mutual Exclusion: At least one resource must be held in a non-shareable mode (only one process can use the resource at any given time).
-    - 2. Hold and Wait: A process must currently be holding at least one resource and simultaneously waiting to acquire additional resources held by other processes.
-    - 3. No Preemption: Resources cannot be forcibly confiscated from a process; a resource can only be released voluntarily by the holding process after it completes its task.
-    - 4. Circular Wait: A closed chain of processes $\{P_0, P_1, \dots, P_n\}$ exists such that $P_0$ is waiting for a resource held by $P_1$, $P_1$ is waiting for $P_2$, and $P_n$ is waiting for a resource held by $P_0$.
+   | # | Condition | Meaning | Everyday example |
+   |---|---|---|---|
+   | 1 | **Mutual Exclusion** | At least one resource is held in a non-sharable mode — only one process may use it at a time | A printer cannot print two documents at once |
+   | 2 | **Hold and Wait** | A process is holding at least one resource while waiting to acquire others held by different processes | P1 holds the printer and waits for the scanner |
+   | 3 | **No Preemption** | A resource cannot be forcibly taken from a process; it is released only voluntarily by the holder | The OS cannot snatch the printer back mid-page |
+   | 4 | **Circular Wait** | A closed chain of processes exists: P0 waits on P1, P1 on P2, …, Pn on P0 | P1 → P2 → P1 |
+
+   All four shown together in one scenario
+   ```
+      P1 holds the PRINTER and wants the SCANNER
+      P2 holds the SCANNER and wants the PRINTER
+
+      1 ✓ neither device is sharable
+      2 ✓ each holds one while waiting for the other
+      3 ✓ the OS cannot take either back
+      4 ✓ P1 -> P2 -> P1
+
+      All four at once  ->  DEADLOCK
+   ```
+
+   The rule that follows
+   ```
+      All four present  ->  deadlock is POSSIBLE
+      Any one missing   ->  deadlock is IMPOSSIBLE
+   ```
+   This is the entire basis of **deadlock prevention** — design the system so that one of the four can never occur.
+
+   Which one is actually removed in practice
+
+   | Condition | How it could be broken | Realistic? |
+   |---|---|---|
+   | Mutual exclusion | Make resources sharable; use **spooling** for printers | **Usually not** |
+   | Hold and wait | Demand all resources at once, before starting | Possible but wasteful; can starve a process |
+   | No preemption | Make a blocked process release everything and retry | Works for CPU and memory, not for a printer mid-page |
+   | **Circular wait** | Number the resources; require requests in **increasing order** | **Yes — this is what real systems use** |
+
+   Points to note
+   - Memory aid: **M-H-N-C** — Mutual exclusion, Hold and wait, No preemption, Circular wait.
+   - "Always acquire your locks in the same global order" is exactly this rule applied to real multithreaded programming, and it is the single most effective deadlock cure a programmer has.
 
 ## Linux, Shell & System Commands (1)
 
