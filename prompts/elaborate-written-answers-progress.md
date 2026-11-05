@@ -27,10 +27,10 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **3 / 24** |
-| Questions elaborated | **589 / 3500** |
-| Mermaid blocks removed | **47 / 259** |
-| Images in `written-answers/images/` | **37** |
+| Files done | **4 / 24** |
+| Questions elaborated | **806 / 3500** |
+| Mermaid blocks removed | **61 / 259** |
+| Images in `written-answers/images/` | **46** |
 
 ## How to resume
 
@@ -62,8 +62,8 @@ For **every single question**, in this order:
 | 1 | 0 | ai-and-ml.md | 70 | 7 | **done** | — |
 | 2 | 1 | database.md | 312 | 30 | **done** | — |
 | 3 | 1 | computer-fundamental.md | 208 | 10 | **done** | — |
-| 4 | 1 | operating-system.md | 217 | 14 | **next** | |
-| 5 | 2 | c-programming.md | 303 | 18 | todo | |
+| 4 | 1 | operating-system.md | 217 | 14 | **done** | — |
+| 5 | 2 | c-programming.md | 303 | 18 | **next** | |
 | 6 | 2 | computer-networks.md | 565 | 25 | todo | |
 | 7 | 3 | software-engineering.md | 158 | 71 | todo | |
 | 8 | 3 | computer-network-security.md | 205 | 38 | todo | |
@@ -91,6 +91,7 @@ For **every single question**, in this order:
 | ai-and-ml.md | 70 | 173 → **420** | 26 → **1** | 7 → **0** | 17 |
 | database.md | 312 | 132 → **365** | 172 → **0** | 30 → **0** | 34 |
 | computer-fundamental.md | 208 | 150 → **265** | 104 → **1** | 10 → **0** | 3 |
+| operating-system.md | 217 | 119 → **406** | 143 → **0** | 14 → **0** | 9 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -112,6 +113,26 @@ vs TRUNCATE · Horizontal and Vertical Scaling · Indexing in Databases · B-Tre
 SQL Trigger · SQL Join · ACID Properties · Data Warehousing · What is Big Data ·
 Distributed Database System · SQL vs NoSQL · SQL vs NoSQL vs NewSQL · CHAR vs VARCHAR ·
 Introduction to JDBC · Metadata in DBMS · Data Independence · Strong and Weak Entity.
+
+GfG pages read for `operating-system.md`: Introduction of Operating System · Types of
+Operating Systems · Introduction of Deadlock · Resource Allocation Graph (RAG) ·
+Microkernel vs Monolithic Kernel · States of a Process · Process Table and PCB ·
+Virtual Memory · Techniques to Handle Thrashing · Page Fault Handling · LRU Page
+Replacement · Paging in Operating System · Demand Paging · Swapping · Memory Hierarchy
+Design · CPU Scheduling · Difference Between Process and Thread · Multitasking vs
+Multithreading vs Multiprocessing · Thread in Operating System · chmod · chown ·
+crontab · useradd · File Access Methods · inode · Linux File System · Types of Network
+Topology.
+
+Images: 9 GfG diagrams copied from `hand-note/images/` (os-diagram, os-functions,
+process-states, resource-allocation-graph, threads-process, thread-lifecycle,
+boot-process, memory-hierarchy, page-table-tlb, paging-working). All 14 mermaid blocks
+replaced — generic concepts by GfG images, question-specific state and flow diagrams by
+ASCII figures.
+
+One correctness fix made while elaborating: `## CPU Scheduling (6)` question 3 (round
+robin, quantum 2) had the wrong Gantt chart and completion times — it gave P3 a second
+slice after its 2-unit burst was already finished. Corrected to CT 11/10/6.
 
 GfG pages read for `computer-fundamental.md`: TCP/IP Model · CSMA · Generations of
 Computer · RAID · IoT · XML Basics · DHCP · Paging in Operating System · Static vs
