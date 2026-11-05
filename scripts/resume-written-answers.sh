@@ -11,13 +11,16 @@ set -u
 
 REPO="/Users/daihan/Documents/Learning projects/Govt-it-question-bank-last-16-years-compact-it"
 CLAUDE="/Users/daihan/.local/bin/claude"
-STATE="$REPO/scripts/.resume-state"
-LOCK="$REPO/scripts/.resume-lock"
-LOGDIR="$REPO/scripts/resume-logs"
+# State and logs live OUTSIDE the repo: macOS protects ~/Documents (TCC), and a
+# scheduled job that cannot write there would fail silently with no trace.
+HOME_DIR="${HOME:-/Users/daihan}"
+RUNDIR="$HOME_DIR/.claude-resume"
+STATE="$RUNDIR/state"
+LOCK="$RUNDIR/lock"
+LOGDIR="$RUNDIR/logs"
 TRACKER="prompts/elaborate-written-answers-progress.md"
 
 mkdir -p "$LOGDIR"
-cd "$REPO" || exit 1
 
 now=$(date +%s)
 stamp=$(date '+%Y-%m-%d %H:%M:%S')
@@ -25,9 +28,14 @@ log="$LOGDIR/run-$(date '+%Y%m%d-%H%M%S').log"
 
 note() { echo "[$stamp] $*" >> "$LOGDIR/driver.log"; }
 
+if ! cd "$REPO" 2>/dev/null; then
+  note "cannot enter $REPO - if this job runs from cron/launchd, grant Full Disk Access to it"
+  exit 1
+fi
+
 # ---- 0. kill switch -------------------------------------------------------
-if [ -f "$REPO/scripts/.resume-off" ]; then
-  note "paused by scripts/.resume-off"; exit 0
+if [ -f "$RUNDIR/off" ]; then
+  note "paused by $RUNDIR/off"; exit 0
 fi
 
 # ---- 1. one run at a time -------------------------------------------------
