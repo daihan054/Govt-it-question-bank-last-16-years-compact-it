@@ -27,9 +27,9 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **4 / 24** |
-| Questions elaborated | **806 / 3500** |
-| Mermaid blocks removed | **61 / 259** |
+| Files done | **5 / 24** |
+| Questions elaborated | **1109 / 3500** |
+| Mermaid blocks removed | **79 / 259** |
 | Images in `written-answers/images/` | **46** |
 
 ## How to resume
@@ -63,8 +63,8 @@ For **every single question**, in this order:
 | 2 | 1 | database.md | 312 | 30 | **done** | — |
 | 3 | 1 | computer-fundamental.md | 208 | 10 | **done** | — |
 | 4 | 1 | operating-system.md | 217 | 14 | **done** | — |
-| 5 | 2 | c-programming.md | 303 | 18 | **next** | |
-| 6 | 2 | computer-networks.md | 565 | 25 | todo | |
+| 5 | 2 | c-programming.md | 303 | 18 | **done** | — |
+| 6 | 2 | computer-networks.md | 565 | 25 | **next** | |
 | 7 | 3 | software-engineering.md | 158 | 71 | todo | |
 | 8 | 3 | computer-network-security.md | 205 | 38 | todo | |
 | 9 | 3 | algorithm.md | 146 | 4 | todo | |
@@ -92,6 +92,7 @@ For **every single question**, in this order:
 | database.md | 312 | 132 → **365** | 172 → **0** | 30 → **0** | 34 |
 | computer-fundamental.md | 208 | 150 → **265** | 104 → **1** | 10 → **0** | 3 |
 | operating-system.md | 217 | 119 → **406** | 143 → **0** | 14 → **0** | 9 |
+| c-programming.md | 303 | 90 → **305** | 130 → **0** | 18 → **0** | 0 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -113,6 +114,28 @@ vs TRUNCATE · Horizontal and Vertical Scaling · Indexing in Databases · B-Tre
 SQL Trigger · SQL Join · ACID Properties · Data Warehousing · What is Big Data ·
 Distributed Database System · SQL vs NoSQL · SQL vs NoSQL vs NewSQL · CHAR vs VARCHAR ·
 Introduction to JDBC · Metadata in DBMS · Data Independence · Strong and Weak Entity.
+
+GfG pages read for `c-programming.md`: C Program to Check Whether a Number is Prime ·
+Program for Factorial of a Number · C Program for Fibonacci Numbers · C Program to Find
+Largest Element in an Array · Program for Sum of the Digits of a Given Number · Program
+for GCD or HCF of Two Numbers · Selection Sort Algorithm · C Program to Reverse a Number
+· Introduction to Recursion · C Functions.
+
+All 18 mermaid flowcharts became **ASCII flowcharts** — a flowchart of a specific exam
+question's own logic is question-specific, so no stock image can stand in for it. Zero
+images were needed for this file.
+
+Pattern used for every program answer: logic in plain words → code → **dry-run table** →
+sample input/output → complexity → common pitfalls and variations.
+
+Tool fix made during this file: `splice.py` was treating a `#include` at column 0 inside
+a fenced code block as a markdown heading, which silently truncated the section and left
+most answers untouched. The script is now fence-aware for section boundaries, question
+lines, and `Answer:` labels.
+
+Two completeness fixes: `## Output Tracing & Control Flow (57)` questions 4, 5 and 14
+each print two or three code fragments, but the existing answers covered only one of
+them. All fragments are now answered.
 
 GfG pages read for `operating-system.md`: Introduction of Operating System · Types of
 Operating Systems · Introduction of Deadlock · Resource Allocation Graph (RAG) ·
