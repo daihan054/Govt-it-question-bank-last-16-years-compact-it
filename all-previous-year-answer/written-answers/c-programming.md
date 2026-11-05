@@ -22,78 +22,205 @@
 
 1. **Write a C program to check the number in EVEN or ODD.** *[BCC CA Monitoring System Project 2021 compact it 830 (ET: N/A)], [BEPRC Assistant Programmer 08.08.2026 (ET: N/A)]*
 
-Answer:
+   Answer:
+
+   The logic
+   - A number is **even** if dividing it by 2 leaves remainder 0, and **odd** otherwise. In C the remainder operator is `%`.
 
    ```c
-   #include <stdio.h>
+      #include <stdio.h>
 
-   int main(void) {
-       int n;
-       printf("Enter a number: ");
-       scanf("%d", &n);
+      int main(void) {
+          int n;
+          printf("Enter a number: ");
+          scanf("%d", &n);
 
-       if (n % 2 == 0)
-           printf("%d is EVEN\n", n);
-       else
-           printf("%d is ODD\n", n);
-       return 0;
-   }
+          if (n % 2 == 0)
+              printf("%d is EVEN\n", n);
+          else
+              printf("%d is ODD\n", n);
+
+          return 0;
+      }
    ```
 
-   - Logic: a number is even when it leaves remainder 0 on division by 2.
-   - The bitwise form `if (n & 1)` is faster and also works for negative numbers, where `n % 2` can return −1 in C.
+   Sample runs
+   ```
+      Enter a number: 8
+      8 is EVEN
+
+      Enter a number: 15
+      15 is ODD
+
+      Enter a number: 0
+      0 is EVEN        (0 % 2 == 0, and 0 is indeed even)
+   ```
+
+   How `%` behaves
+
+   | n | n % 2 | Result |
+   |---|---|---|
+   | 8 | 0 | EVEN |
+   | 15 | 1 | ODD |
+   | 0 | 0 | EVEN |
+   | −7 | **−1** in C | the `== 0` test still works correctly |
+
+   The bitwise alternative
+   ```c
+      if (n & 1)
+          printf("ODD\n");
+      else
+          printf("EVEN\n");
+   ```
+   ```
+      Every odd number has its LAST BIT set to 1 :
+
+          8 = 1000  ->  last bit 0  ->  even
+         15 = 1111  ->  last bit 1  ->  odd
+
+      `n & 1` keeps only that last bit, so it is 1 for odd
+      and 0 for even.
+   ```
+   - This is faster than `%` (a single AND instruction instead of a division) and it is **safer for negative numbers**: `-7 % 2` gives `-1` in C, so a careless test like `if (n % 2 == 1)` would wrongly call −7 even. `if (n & 1)` has no such problem.
+
+   Points to note
+   - Write `if (n % 2 == 0)`, **not** `if (n % 2 == 1)`. The first works for negatives; the second does not.
+   - Time complexity **O(1)** — one division, no loop.
 
 2. **Write a C/Java program to determine if a given year is a leap year nor not.** *[DPDC Junior Assistant Manager (JAM) 27.06.2025 compact it 1440 (ET: BUET)]*
 
-Answer:
+   Answer:
 
-   ```c
-   #include <stdio.h>
-
-   int main(void) {
-       int year;
-       printf("Enter a year: ");
-       scanf("%d", &year);
-
-       if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
-           printf("%d is a Leap Year\n", year);
-       else
-           printf("%d is not a Leap Year\n", year);
-       return 0;
-   }
+   The leap year rule, in order
+   ```
+      1. Divisible by 4       ->  leap year,  EXCEPT
+      2. Divisible by 100     ->  NOT a leap year,  EXCEPT
+      3. Divisible by 400     ->  leap year after all
+   ```
+   Written as one condition:
+   ```
+      (year % 4 == 0  AND  year % 100 != 0)   OR   (year % 400 == 0)
    ```
 
-   Leap year rule
-   - Divisible by 4 → leap year, except
-   - Divisible by 100 → not a leap year, except
-   - Divisible by 400 → leap year again.
-   - So 2024 is leap, 1900 is not (divisible by 100 but not 400), and 2000 is leap (divisible by 400).
+   ```c
+      #include <stdio.h>
+
+      int main(void) {
+          int year;
+          printf("Enter a year: ");
+          scanf("%d", &year);
+
+          if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+              printf("%d is a Leap Year\n", year);
+          else
+              printf("%d is NOT a Leap Year\n", year);
+
+          return 0;
+      }
+   ```
+
+   Tracing the four important cases
+
+   | Year | ÷4? | ÷100? | ÷400? | Verdict | Why |
+   |---|---|---|---|---|---|
+   | **2024** | Yes | No | — | **Leap** | Divisible by 4, not a century year |
+   | **2023** | No | — | — | Not leap | Fails the first test |
+   | **1900** | Yes | **Yes** | No | **Not leap** | A century year **not** divisible by 400 |
+   | **2000** | Yes | Yes | **Yes** | **Leap** | A century year **that is** divisible by 400 |
+
+   Why the rule is so odd
+   ```
+      A real year is 365.2422 days, not 365.25.
+
+      Adding one day every 4 years over-corrects slightly.
+      Skipping the century years removes too much.
+      Adding back every 400th year gets it almost exact.
+
+      Result: the calendar drifts by only about 1 day in 3,300 years.
+   ```
+
+   The same logic as a function
+   ```c
+      int isLeap(int year) {
+          if (year % 400 == 0) return 1;
+          if (year % 100 == 0) return 0;
+          return (year % 4 == 0);
+      }
+   ```
+   - This version reads top-down in the same order as the rule, which many find clearer than the single compound condition.
+
+   Points to note
+   - **1900 and 2100 are not leap years; 2000 and 2400 are.** Examiners choose these exact years to test whether you remembered the 100/400 part.
+   - Time complexity **O(1)**.
 
 3. **Write a structured program (in C or Python) that takes an integer input n and prints the sum of all even numbers from 1 to n.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1423 (ET: E-Zone)]*
 
-Answer:
+   Answer:
+
+   The logic
+   - Start at 2 (the first even number) and step forward by **2** each time, adding each value to a running total. Stepping by 2 means no `if` test is needed at all.
 
    ```c
-   #include <stdio.h>
+      #include <stdio.h>
 
-   int sumOfEven(int n) {
-       int i, sum = 0;
-       for (i = 2; i <= n; i += 2)      // step by 2, so only even numbers
-           sum += i;
-       return sum;
-   }
+      int sumOfEven(int n) {
+          int i, sum = 0;
+          for (i = 2; i <= n; i += 2)      /* only even values of i */
+              sum += i;
+          return sum;
+      }
 
-   int main(void) {
-       int n;
-       printf("Enter n: ");
-       scanf("%d", &n);
-       printf("Sum of even numbers from 1 to %d = %d\n", n, sumOfEven(n));
-       return 0;
-   }
+      int main(void) {
+          int n;
+          printf("Enter n: ");
+          scanf("%d", &n);
+          printf("Sum of even numbers from 1 to %d = %d\n", n, sumOfEven(n));
+          return 0;
+      }
    ```
 
-   - For `n = 10` the output is `2 + 4 + 6 + 8 + 10 = 30`.
-   - Time complexity `O(n)`. The direct formula `k(k+1)` where `k = n/2` gives the same answer in `O(1)`.
+   Dry run for `n = 10`
+
+   | Step | i | sum before | sum after |
+   |---|---|---|---|
+   | 1 | 2 | 0 | **2** |
+   | 2 | 4 | 2 | **6** |
+   | 3 | 6 | 6 | **12** |
+   | 4 | 8 | 12 | **20** |
+   | 5 | 10 | 20 | **30** |
+   | — | 12 | loop ends (12 > 10) | **30** |
+
+   ```
+      Enter n: 10
+      Sum of even numbers from 1 to 10 = 30
+   ```
+
+   The alternative with an `if` test
+   ```c
+      for (i = 1; i <= n; i++)
+          if (i % 2 == 0)
+              sum += i;
+   ```
+   - This works, but it examines **every** number and throws half of them away. The `i += 2` version does half the work.
+
+   The O(1) closed form
+   ```
+      Even numbers up to n :  2 + 4 + 6 + ... + 2k   where k = n / 2
+
+      = 2 x (1 + 2 + 3 + ... + k)
+      = 2 x k(k+1)/2
+      = k(k+1)
+
+      For n = 10 :  k = 5 ,  sum = 5 x 6 = 30   ✓
+   ```
+   ```c
+      int k = n / 2;
+      sum = k * (k + 1);        /* O(1) - no loop at all */
+   ```
+
+   Points to note
+   - Three solutions with three complexities: `if` test **O(n)**, step-by-2 **O(n)** but half the iterations, closed formula **O(1)**. Mentioning the formula shows you understand the mathematics, not just the loop.
+   - The equivalent for **odd** numbers up to n is `k²` where `k = (n + 1) / 2`.
 
 4. **(a) Difference between a while loop and do-while loop.** *[Cadet College (Combined) Lecturer ICT 11.05.2025 compact it 1446 (ET: N/A)]*
 
@@ -123,31 +250,86 @@ Answer:
 4
 ```
 
-   Answer: The number is read as a string of digits. Row `i` prints digits from position `i` to the end, so each row drops one digit from the left.
+   Answer: Reading the number **as a string** makes this easy — row `i` simply prints the digits from position `i` to the end, so each row drops one digit from the left.
 
-   ```c
-   #include <stdio.h>
-   #include <string.h>
+   Reading the pattern
+   ```
+      input 1234
 
-   int main(void) {
-       char num[20];
-       int i, j, len;
+      row 0 :  1 2 3 4      start at digit 0
+      row 1 :    2 3 4      start at digit 1
+      row 2 :      3 4      start at digit 2
+      row 3 :        4      start at digit 3
 
-       printf("Enter an integer: ");
-       scanf("%s", num);
-       len = strlen(num);
-
-       for (i = 0; i < len; i++) {          // row i starts at digit i
-           for (j = i; j < len; j++)
-               printf("%c ", num[j]);
-           printf("\n");
-       }
-       return 0;
-   }
+      RULE : row i prints digits from index i to len-1
    ```
 
-   - For input `1234` the outer loop runs 4 times and the inner loop prints digits `i` to 3, giving exactly the required pattern.
-   - Time complexity `O(d²)` where `d` is the number of digits.
+   ```c
+      #include <stdio.h>
+      #include <string.h>
+
+      int main(void) {
+          char num[20];
+          int i, j, len;
+
+          printf("Enter an integer: ");
+          scanf("%s", num);              /* read it as a STRING */
+          len = strlen(num);
+
+          for (i = 0; i < len; i++) {          /* row i starts at digit i */
+              for (j = i; j < len; j++)
+                  printf("%c ", num[j]);
+              printf("\n");
+          }
+          return 0;
+      }
+   ```
+
+   Tracing the loops for `1234`
+
+   | i | j runs from … to | Characters printed |
+   |---|---|---|
+   | 0 | 0 → 3 | `1 2 3 4` |
+   | 1 | 1 → 3 | `2 3 4` |
+   | 2 | 2 → 3 | `3 4` |
+   | 3 | 3 → 3 | `4` |
+
+   ```
+      Enter an integer: 1234
+      1 2 3 4
+      2 3 4
+      3 4
+      4
+   ```
+
+   **Why read it as a string**
+   ```
+      As a NUMBER, getting digit i out means dividing and
+      taking remainders - fiddly, and the digits come out
+      backwards.
+
+      As a STRING, num[i] IS digit i. The whole problem
+      reduces to "print from index i onwards".
+   ```
+
+   If the digits must line up under each other instead
+   ```c
+      for (i = 0; i < len; i++) {
+          for (j = 0; j < i; j++) printf("  ");   /* leading spaces */
+          for (j = i; j < len; j++) printf("%c ", num[j]);
+          printf("\n");
+      }
+   ```
+   ```
+      1 2 3 4
+        2 3 4
+          3 4
+            4
+   ```
+
+   Points to note
+   - Complexity: the characters printed total `n + (n−1) + … + 1 = n(n+1)/2`, so **O(n²)** in the number of digits.
+   - `%c` prints a **character**. Using `%d` on `num[j]` would print the ASCII code (49 for '1'), not the digit.
 
 6. **a) Suppose you are working with an array of size 10. It contains all the numbers from 1 to 10 exactly once in a random order. But accidentally, one of the numbers in the array got replaced by a zero (0). Write a C/C++ programme using functions, to restore the lost number.** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1343 (ET: N/A)]*
 
@@ -187,177 +369,444 @@ Answer: The sum of 1 to 10 is fixed at 55. Whatever is missing equals 55 minus t
 
 7. **Find biggest elements in an array of 10 components.** *[BCC Assistant Programmer 18.10.2025 compact it 1442 (ET: BCC)]*
 
-Answer:
+   Answer:
 
-   ```c
-   #include <stdio.h>
-
-   int main(void) {
-       int a[10], i, max;
-
-       printf("Enter 10 elements: ");
-       for (i = 0; i < 10; i++) scanf("%d", &a[i]);
-
-       max = a[0];                       // assume the first is largest
-       for (i = 1; i < 10; i++)
-           if (a[i] > max) max = a[i];
-
-       printf("Largest element = %d\n", max);
-       return 0;
-   }
+   The algorithm
+   ```
+      1. Assume the FIRST element is the largest.
+      2. Walk through the rest of the array.
+      3. Whenever an element beats the current maximum, replace it.
+      4. After one full pass, max holds the largest value.
    ```
 
-   - Start with `max = a[0]` rather than 0, otherwise an array of all negative numbers would give a wrong answer.
-   - Time complexity `O(n)` with `n − 1` comparisons, space `O(1)`.
+   ```c
+      #include <stdio.h>
+
+      int main(void) {
+          int a[10], i, max;
+
+          printf("Enter 10 elements: ");
+          for (i = 0; i < 10; i++)
+              scanf("%d", &a[i]);
+
+          max = a[0];                      /* assume the first is largest */
+          for (i = 1; i < 10; i++)
+              if (a[i] > max)
+                  max = a[i];
+
+          printf("Largest element = %d\n", max);
+          return 0;
+      }
+   ```
+
+   Dry run on `{5, 2, 7, 6, 1, 9, 3, 8, 4, 0}`
+
+   | i | a[i] | a[i] > max? | max after |
+   |---|---|---|---|
+   | init | — | — | **5** |
+   | 1 | 2 | No | 5 |
+   | 2 | 7 | **Yes** | **7** |
+   | 3 | 6 | No | 7 |
+   | 4 | 1 | No | 7 |
+   | 5 | 9 | **Yes** | **9** |
+   | 6 | 3 | No | 9 |
+   | 7 | 8 | No | 9 |
+   | 8 | 4 | No | 9 |
+   | 9 | 0 | No | **9** |
+
+   ```
+      Largest element = 9
+   ```
+
+   **Why `max = a[0]` and not `max = 0`**
+   ```
+      Array : {-3, -8, -1, -20}      all negative
+
+      Starting with max = 0 :
+         no element is greater than 0, so max stays 0
+         -> answer 0, which is NOT EVEN IN THE ARRAY.   WRONG
+
+      Starting with max = a[0] = -3 :
+         -1 beats -3, so max = -1
+         -> answer -1.   CORRECT
+   ```
+   This is the single most common mistake in this program.
+
+   Complexity
+   ```
+      Comparisons : n - 1 = 9
+      Time        : O(n)   - each element examined once
+      Space       : O(1)   - only max and i
+   ```
+   - **O(n) is optimal.** You cannot find the largest element without looking at every one of them at least once.
+
+   Points to note
+   - For the **second largest**, keep two variables and update carefully: if an element beats `max`, the old `max` becomes `second`; otherwise, if it beats `second` and differs from `max`, it becomes `second`.
+   - Sorting the array first would also work, but that costs **O(n log n)** to answer a question that needs only **O(n)**.
 
 8. **Write a C program that accepts 10 elements in an array and finds the maximum elements from the array.** *[BBA Assistant Programmer 12.07.2025 compact it 1433 (ET: BUET)]*
 
-Answer:
+   Answer:
+
+   The same scan, written as a reusable function so `main` stays short.
 
    ```c
-   #include <stdio.h>
+      #include <stdio.h>
 
-   int findMax(int a[], int n) {
-       int i, max = a[0];
-       for (i = 1; i < n; i++)
-           if (a[i] > max)
-               max = a[i];
-       return max;
-   }
+      int findMax(int a[], int n) {
+          int i, max = a[0];               /* assume the first is largest */
+          for (i = 1; i < n; i++)
+              if (a[i] > max)
+                  max = a[i];
+          return max;
+      }
 
-   int main(void) {
-       int a[10], i;
-       printf("Enter 10 elements: ");
-       for (i = 0; i < 10; i++) scanf("%d", &a[i]);
-       printf("Maximum element = %d\n", findMax(a, 10));
-       return 0;
-   }
+      int main(void) {
+          int a[10], i;
+
+          printf("Enter 10 elements: ");
+          for (i = 0; i < 10; i++)
+              scanf("%d", &a[i]);
+
+          printf("Maximum element = %d\n", findMax(a, 10));
+          return 0;
+      }
    ```
 
-   - The scan compares each element with the running maximum and updates it when a larger value appears.
-   - Time `O(n)`, space `O(1)`.
+   Sample run
+   ```
+      Enter 10 elements: 23 7 91 45 12 68 3 55 80 19
+      Maximum element = 91
+   ```
+
+   Dry run on the first few elements
+
+   | i | a[i] | a[i] > max? | max after |
+   |---|---|---|---|
+   | init | — | — | **23** |
+   | 1 | 7 | No | 23 |
+   | 2 | 91 | **Yes** | **91** |
+   | 3 | 45 | No | 91 |
+   | … | … | none beat 91 | **91** |
+
+   **Why the function takes `n` as a separate parameter**
+   ```
+      int findMax(int a[], int n)
+                      ^
+            In C an array parameter DECAYS into a pointer.
+            Inside the function, sizeof(a) is the size of a
+            POINTER (8 bytes), not the size of the array.
+
+      So the function CANNOT work out the length by itself -
+      the caller must pass it. Forgetting this is one of the
+      classic C bugs.
+   ```
+
+   Complexity
+   ```
+      Time  : O(n)   - one pass, n - 1 comparisons
+      Space : O(1)   - only max and i
+   ```
+
+   Points to note
+   - Initialise `max` to **`a[0]`, never to 0**. With an all-negative array, starting at 0 returns 0 — a value not even present in the array.
+   - The function assumes `n ≥ 1`. A defensive version would check that first, since `a[0]` on an empty array is undefined behaviour.
 
 9. **Write a function to find minimum number from an array, return minimum value as argument.** *[Bangladesh Satellite Company Limited Assistant Engineer (CSE) 23.08.2025 compact it 1430 (ET: BUET)]*
 
-Answer: To return the value "as an argument", the function writes the result into a pointer parameter instead of using a return value.
+   Answer: The question says *"return minimum value as argument"* — so the result is written back through a **pointer parameter** instead of being returned by `return`.
 
    ```c
-   #include <stdio.h>
+      #include <stdio.h>
 
-   void findMin(int a[], int n, int *min) {
-       int i;
-       *min = a[0];
-       for (i = 1; i < n; i++)
-           if (a[i] < *min)
-               *min = a[i];              // written back through the pointer
-   }
+      void findMin(int a[], int n, int *min) {
+          int i;
+          *min = a[0];                     /* assume the first is smallest */
+          for (i = 1; i < n; i++)
+              if (a[i] < *min)
+                  *min = a[i];             /* written back through the pointer */
+      }
 
-   int main(void) {
-       int a[] = {45, 12, 78, 3, 56};
-       int result;
+      int main(void) {
+          int a[] = {45, 12, 78, 3, 56};
+          int result;
 
-       findMin(a, 5, &result);           // address of result is passed
-       printf("Minimum element = %d\n", result);
-       return 0;
-   }
+          findMin(a, 5, &result);           /* pass the ADDRESS of result */
+          printf("Minimum element = %d\n", result);
+          return 0;
+      }
    ```
 
-   - `&result` passes the address, so the function updates the caller's variable directly. This is call by reference.
-   - Output for the sample array: `Minimum element = 3`.
-   - Time `O(n)`, space `O(1)`.
+   ```
+      Minimum element = 3
+   ```
+
+   **How the pointer parameter works**
+   ```
+      main                            findMin
+      +------------------+            +--------------------+
+      | result  [ ? ]    |<-----------| int *min           |
+      |   at address 1000|   &result  |   holds 1000       |
+      +------------------+            +--------------------+
+
+      `*min = a[0]`  writes INTO main's `result` variable,
+      because min points at it.
+
+      Without the pointer, the function would only change its
+      own local copy and main would never see the answer.
+   ```
+
+   Dry run on `{45, 12, 78, 3, 56}`
+
+   | i | a[i] | a[i] < *min? | *min after |
+   |---|---|---|---|
+   | init | — | — | **45** |
+   | 1 | 12 | **Yes** | **12** |
+   | 2 | 78 | No | 12 |
+   | 3 | 3 | **Yes** | **3** |
+   | 4 | 56 | No | **3** |
+
+   The simpler version, returning the value normally
+   ```c
+      int findMin(int a[], int n) {
+          int i, min = a[0];
+          for (i = 1; i < n; i++)
+              if (a[i] < min) min = a[i];
+          return min;
+      }
+      /* called as:  result = findMin(a, 5);  */
+   ```
+   - Use the **pointer form** when a function must return **more than one** value — for example, finding the minimum **and** its index at the same time.
+
+   Complexity
+   ```
+      Time  : O(n)   -  n - 1 comparisons
+      Space : O(1)
+   ```
+
+   Points to note
+   - Initialise with `a[0]`, not with 0 or a large constant. Starting at 0 breaks on an all-positive array; starting at `a[0]` is always correct.
+   - C passes **everything by value**. The only way a function can change a caller's variable is to be given its **address** — that is exactly what `&result` and `int *min` do here.
 
 10. **Write a C/Java program to check Armstrong number or not.** *[BREB Assistant General Manager (IT) 2021 compact it 934 (ET: N/A)], [BREB Assistant Programmer (AP) 21.02.2025 compact it 1334 (ET: N/A)]*
 
-Answer: A number is an Armstrong number when the sum of its digits, each raised to the power of the digit count, equals the number itself. For example `153 = 1³ + 5³ + 3³`.
+   Answer: A number is an **Armstrong number** (also called a narcissistic number) when the sum of its digits, **each raised to the power of the number of digits**, equals the number itself.
+   ```
+      153  has 3 digits  ->  1^3 + 5^3 + 3^3  =  1 + 125 + 27  =  153   ✓
+      9474 has 4 digits  ->  9^4 + 4^4 + 7^4 + 4^4  =  9474            ✓
+      123  has 3 digits  ->  1 + 8 + 27 = 36  !=  123                  ✗
+   ```
 
-    ```c
-    #include <stdio.h>
-    #include <math.h>
+   ```c
+      #include <stdio.h>
+      #include <math.h>
 
-    int main(void) {
-        int n, temp, digit, digits = 0, sum = 0;
+      int main(void) {
+          int n, temp, digit, digits = 0, sum = 0;
 
-        printf("Enter a number: ");
-        scanf("%d", &n);
+          printf("Enter a number: ");
+          scanf("%d", &n);
 
-        temp = n;
-        while (temp != 0) { digits++; temp /= 10; }   // count the digits
+          /* PASS 1 : count how many digits */
+          temp = n;
+          while (temp != 0) { digits++; temp /= 10; }
 
-        temp = n;
-        while (temp != 0) {
-            digit = temp % 10;
-            sum += (int)pow(digit, digits);
-            temp /= 10;
-        }
+          /* PASS 2 : add each digit raised to that power */
+          temp = n;
+          while (temp != 0) {
+              digit = temp % 10;
+              sum += (int)pow(digit, digits);
+              temp /= 10;
+          }
 
-        if (sum == n) printf("%d is an Armstrong number\n", n);
-        else          printf("%d is not an Armstrong number\n", n);
-        return 0;
-    }
-    ```
+          if (sum == n) printf("%d IS an Armstrong number\n", n);
+          else          printf("%d is NOT an Armstrong number\n", n);
 
-    - For 153: digits = 3, sum = `1 + 125 + 27 = 153`, so it is an Armstrong number.
-    - Other examples: 370, 371, 407, and 1634 (a 4-digit one).
-    - Time complexity `O(d)` where `d` is the number of digits.
+          return 0;
+      }
+   ```
+
+   Dry run for `n = 153`
+   ```
+      PASS 1 - count digits
+         153 -> 15 -> 1 -> 0      digits = 3
+
+      PASS 2 - sum of digit^3
+   ```
+
+   | temp | digit | digit³ | sum |
+   |---|---|---|---|
+   | 153 | 3 | 27 | 27 |
+   | 15 | 5 | 125 | 152 |
+   | 1 | 1 | 1 | **153** |
+
+   ```
+      sum (153) == n (153)  ->  Armstrong number
+   ```
+
+   **Why two passes are needed**
+   ```
+      The exponent is the DIGIT COUNT, and you cannot know
+      the digit count until you have been through the number
+      once. So pass 1 counts, pass 2 computes.
+
+      Note that `n` itself must be saved - both passes destroy
+      the copy they work on by dividing it down to 0.
+   ```
+
+   The Armstrong numbers worth knowing
+   ```
+      1 digit  :  1 2 3 4 5 6 7 8 9     (trivially, d^1 = d)
+      3 digits :  153 , 370 , 371 , 407
+      4 digits :  1634 , 8208 , 9474
+   ```
+
+   Points to note
+   - Use an integer power loop instead of `pow()` if you want to be exact — `pow()` returns a `double` and can give 124.99999 where 125 is meant, which then truncates to 124.
+   - Compile with **`-lm`** when using `math.h`: `gcc prog.c -lm`.
+   - Complexity: **O(d log d)** where d is the digit count — two short passes plus the power computation.
 
 11. **Write a program from the following series: $e^x = 1 + \frac{x}{1} + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots$** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 316 (ET: N/A)]*
 
-Answer: Each term is built from the previous one by multiplying with `x/i`, so no separate power or factorial calculation is needed.
+   Answer: This is the **Taylor series for `e^x`**. The key trick is that each term can be built from the previous one, so no power or factorial has to be computed separately.
 
-    ```c
-    #include <stdio.h>
+   The recurrence
+   ```
+      term(0) = 1
+      term(1) = x/1!      = term(0) x (x/1)
+      term(2) = x^2/2!    = term(1) x (x/2)
+      term(3) = x^3/3!    = term(2) x (x/3)
+      ...
+      term(i) = term(i-1) x (x / i)
+   ```
+   ```
+      Why it works :
 
-    int main(void) {
-        float x, term = 1.0, sum = 1.0;   // first term is 1
-        int i, n;
+         term(i)     x^i / i!        x^i      (i-1)!      x
+         --------  = -----------  =  ------ x -------  =  ---
+         term(i-1)   x^(i-1)/(i-1)!  x^(i-1)    i!         i
+   ```
 
-        printf("Enter value of x and number of terms n: ");
-        scanf("%f %d", &x, &n);
+   ```c
+      #include <stdio.h>
 
-        for (i = 1; i < n; i++) {
-            term = term * x / i;          // term(i) = term(i-1) * x / i
-            sum += term;
-        }
+      int main(void) {
+          float x, term = 1.0, sum = 1.0;   /* the first term is 1 */
+          int i, n;
 
-        printf("e^%.2f = %.4f\n", x, sum);
-        return 0;
-    }
-    ```
+          printf("Enter value of x and number of terms n: ");
+          scanf("%f %d", &x, &n);
 
-    - Why the recurrence works: term `i` is `xⁱ/i!` and term `i−1` is `x^(i−1)/(i−1)!`, so their ratio is exactly `x/i`.
-    - This avoids computing large factorials, which would overflow quickly.
-    - Time complexity `O(n)`.
+          for (i = 1; i < n; i++) {
+              term = term * x / i;          /* term(i) = term(i-1) * x / i */
+              sum += term;
+          }
+
+          printf("e^%.2f = %.4f\n", x, sum);
+          return 0;
+      }
+   ```
+
+   Dry run for `x = 1, n = 6`
+
+   | i | term = term × x/i | term | sum |
+   |---|---|---|---|
+   | init | — | 1.0000 | **1.0000** |
+   | 1 | 1 × 1/1 | 1.0000 | 2.0000 |
+   | 2 | 1 × 1/2 | 0.5000 | 2.5000 |
+   | 3 | 0.5 × 1/3 | 0.1667 | 2.6667 |
+   | 4 | 0.1667 × 1/4 | 0.0417 | 2.7083 |
+   | 5 | 0.0417 × 1/5 | 0.0083 | **2.7167** |
+
+   ```
+      True value of e = 2.71828...
+      6 terms already give 2.7167 - accurate to 3 decimal places.
+   ```
+
+   **Why not compute `pow(x,i) / factorial(i)` directly?**
+   ```
+      - factorial(i) OVERFLOWS quickly : 13! already exceeds int
+      - pow() and factorial() each cost a loop, so the program
+        becomes O(n^2) instead of O(n)
+      - the recurrence keeps every intermediate value small
+        and needs just ONE multiply and ONE divide per term
+   ```
+
+   Points to note
+   - Complexity: **O(n)** time, **O(1)** space — one pass, two variables.
+   - The same recurrence idea solves every factorial series in these papers: `sin x`, `cos x`, `e^x`. Work out `term(i)/term(i−1)` once and the program writes itself.
 
 12. **Write a C program to find sum of: $X - \frac{X^3}{3!} + \frac{X^5}{5!} - \frac{X^7}{7!} \dots N$** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 397 (ET: BUET)]*
 
-Answer: This is the Taylor series for `sin(x)`. Each term is obtained from the previous one by multiplying with `−x²/((2i)(2i+1))`.
+   Answer: This is the **Taylor series for `sin(x)`** (with x in radians). Only odd powers appear, and the signs alternate.
+   ```
+      sin x  =  x  -  x^3/3!  +  x^5/5!  -  x^7/7!  + ...
+   ```
 
-    ```c
-    #include <stdio.h>
+   The recurrence
+   ```
+      term(0) = x
 
-    int main(void) {
-        float x, term, sum;
-        int i, n;
+      Going from one term to the next, the power rises by 2,
+      the factorial gains two more factors, and the sign flips:
 
-        printf("Enter value of x (radian) and number of terms n: ");
-        scanf("%f %d", &x, &n);
+         term(i)                  -x^2
+         --------  =  ---------------------------
+         term(i-1)      (2i) x (2i + 1)
 
-        term = x;            // first term is x
-        sum  = x;
+      So :  term = -term * x * x / ((2*i) * (2*i + 1))
+   ```
 
-        for (i = 1; i < n; i++) {
-            term = -term * x * x / ((2 * i) * (2 * i + 1));
-            sum += term;
-        }
+   ```c
+      #include <stdio.h>
 
-        printf("Sum of the series = %.5f\n", sum);
-        return 0;
-    }
-    ```
+      int main(void) {
+          float x, term, sum;
+          int i, n;
 
-    - The minus sign in the recurrence produces the alternating `+ − + −` pattern automatically.
-    - Denominator step: from `3!` to `5!` the extra factors are `4 × 5`, which is `(2i)(2i+1)` for `i = 2`.
-    - Time complexity `O(n)`.
+          printf("Enter value of x (in radians) and number of terms n: ");
+          scanf("%f %d", &x, &n);
+
+          term = x;            /* the first term is x */
+          sum  = x;
+
+          for (i = 1; i < n; i++) {
+              term = -term * x * x / ((2 * i) * (2 * i + 1));
+              sum += term;
+          }
+
+          printf("Sum of the series = %.5f\n", sum);
+          return 0;
+      }
+   ```
+
+   Dry run for `x = 1.0, n = 5`
+
+   | i | multiplier | term | sum |
+   |---|---|---|---|
+   | init | — | **1.00000** | 1.00000 |
+   | 1 | −1/(2×3) = −1/6 | −0.16667 | 0.83333 |
+   | 2 | −1/(4×5) = −1/20 | +0.00833 | 0.84167 |
+   | 3 | −1/(6×7) = −1/42 | −0.00020 | 0.84147 |
+   | 4 | −1/(8×9) = −1/72 | +0.0000028 | **0.84147** |
+
+   ```
+      sin(1 radian) = 0.841471...
+      Five terms already match to five decimal places.
+   ```
+
+   Checking the denominators
+   ```
+      i = 1 : (2x1)(2x1+1) = 2 x 3 =  6   ->  3!/1!  ✓
+      i = 2 : (2x2)(2x2+1) = 4 x 5 = 20   ->  5!/3!  ✓
+      i = 3 : (2x3)(2x3+1) = 6 x 7 = 42   ->  7!/5!  ✓
+   ```
+
+   Points to note
+   - **x must be in radians**, not degrees. To use degrees, convert first: `x = deg * 3.14159265 / 180;`
+   - The `-term` in the recurrence is what creates the alternating `+ − + −` pattern. Writing `term * x * x` without the minus gives `sinh(x)` instead.
+   - The companion series is **cos x = 1 − x²/2! + x⁴/4! − …**, whose recurrence is `term = -term * x * x / ((2*i - 1) * (2*i))` starting from `term = 1`.
+   - Complexity: **O(n)** time, **O(1)** space.
 
 13. **Salary Range and Tax Calculation are given:**
 
@@ -415,33 +864,85 @@ Answer: This is the Taylor series for `sin(x)`. Each term is obtained from the p
 
 14. **Write a C program find prime number 1 to n.** *[NSDA Assistant Maintenance Engineer 11.05.2024 compact it 384 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   What a prime number is
+   - A number greater than 1 whose only divisors are **1 and itself**. So 2, 3, 5, 7, 11 … are prime; 1 is **not** prime (it has only one divisor), and 4, 6, 8 … are composite.
 
-    int isPrime(int num) {
-        int i;
-        if (num < 2) return 0;
-        for (i = 2; i * i <= num; i++)    // check only up to sqrt(num)
-            if (num % i == 0) return 0;
-        return 1;
-    }
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n, i;
-        printf("Enter n: ");
-        scanf("%d", &n);
+      int isPrime(int num) {
+          int i;
+          if (num < 2) return 0;              /* 0 and 1 are not prime */
+          for (i = 2; i * i <= num; i++)      /* check only up to sqrt(num) */
+              if (num % i == 0)
+                  return 0;                   /* found a divisor -> not prime */
+          return 1;
+      }
 
-        printf("Prime numbers from 1 to %d: ", n);
-        for (i = 2; i <= n; i++)
-            if (isPrime(i)) printf("%d ", i);
-        return 0;
-    }
-    ```
+      int main(void) {
+          int n, i;
+          printf("Enter n: ");
+          scanf("%d", &n);
 
-    - Why `i * i <= num` is enough: if `num` has a divisor larger than its square root, the matching co-divisor must be smaller than the square root and would already have been found.
-    - Time complexity `O(n√n)`. The Sieve of Eratosthenes does the same job in `O(n log log n)`.
+          printf("Prime numbers from 1 to %d: ", n);
+          for (i = 2; i <= n; i++)
+              if (isPrime(i))
+                  printf("%d ", i);
+          printf("\n");
+          return 0;
+      }
+   ```
+
+   ```
+      Enter n: 30
+      Prime numbers from 1 to 30: 2 3 5 7 11 13 17 19 23 29
+   ```
+
+   **Why `i * i <= num` is enough — the key idea**
+   ```
+      Suppose num = a x b.
+
+      If BOTH a and b were greater than sqrt(num), then
+         a x b  >  sqrt(num) x sqrt(num)  =  num
+      which is impossible.
+
+      So at least ONE factor is always <= sqrt(num).
+      Checking up to sqrt(num) therefore finds a factor if one exists.
+
+      Example :  36 = 1x36, 2x18, 3x12, 4x9, 6x6, 9x4, 12x3, 18x2, 36x1
+                                            ^
+                              after 6 = sqrt(36) the pairs just repeat
+   ```
+   - This takes the work from **O(n)** per number down to **O(√n)** — for n = 1,000,000 that is 1,000 checks instead of a million.
+
+   Dry run of `isPrime(29)`
+
+   | i | i × i | i×i ≤ 29? | 29 % i | Divisor found? |
+   |---|---|---|---|---|
+   | 2 | 4 | Yes | 1 | No |
+   | 3 | 9 | Yes | 2 | No |
+   | 4 | 16 | Yes | 1 | No |
+   | 5 | 25 | Yes | 4 | No |
+   | 6 | 36 | **No** → loop ends | — | **29 is PRIME** |
+
+   A faster version — skip even divisors
+   ```c
+      int isPrime(int num) {
+          if (num < 2)      return 0;
+          if (num == 2)     return 1;
+          if (num % 2 == 0) return 0;         /* reject all other evens */
+          for (int i = 3; i * i <= num; i += 2)   /* test only ODD divisors */
+              if (num % i == 0) return 0;
+          return 1;
+      }
+   ```
+   - This halves the number of candidates tested.
+
+   Points to note
+   - **Write `i * i <= num`, not `i <= sqrt(num)`.** Calling `sqrt()` every iteration is slower and brings floating-point rounding into an integer problem.
+   - Complexity: **O(n√n)** for the whole 1-to-n loop. For large n the **Sieve of Eratosthenes** is far better at **O(n log log n)** — it marks multiples instead of testing each number.
 
 15. **Write a program in any language to find the sum of rows and columns of a m \times n matrix, where m and n is taken input from the user. Give the output in the following format:**
    **Sample Input matrix:**
@@ -552,32 +1053,71 @@ Answer:
 
 17. **Write a Program Prime number print from 1 to n.** *[Combined Bank Assistant Programmer 09.02.2024 compact it 294 (ET: BIBM)]*
 
-Answer:
+   Answer: The same task as a single program, with the primality test written inline using a flag instead of a separate function.
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n, i, j, isPrime;
+      int main(void) {
+          int n, i, j, isPrime;
 
-        printf("Enter n: ");
-        scanf("%d", &n);
+          printf("Enter n: ");
+          scanf("%d", &n);
 
-        printf("Prime numbers from 1 to %d:\n", n);
-        for (i = 2; i <= n; i++) {
-            isPrime = 1;
-            for (j = 2; j * j <= i; j++) {
-                if (i % j == 0) { isPrime = 0; break; }
-            }
-            if (isPrime) printf("%d ", i);
-        }
-        return 0;
-    }
-    ```
+          printf("Prime numbers from 1 to %d:\n", n);
+          for (i = 2; i <= n; i++) {            /* start at 2 */
+              isPrime = 1;                      /* assume prime */
+              for (j = 2; j * j <= i; j++) {
+                  if (i % j == 0) {
+                      isPrime = 0;              /* found a divisor */
+                      break;                    /* stop checking */
+                  }
+              }
+              if (isPrime)
+                  printf("%d ", i);
+          }
+          printf("\n");
+          return 0;
+      }
+   ```
 
-    - The loop starts at 2 because 0 and 1 are not prime by definition.
-    - `break` exits as soon as one divisor is found, so composite numbers are rejected quickly.
-    - Time complexity `O(n√n)`.
+   ```
+      Enter n: 20
+      Prime numbers from 1 to 20:
+      2 3 5 7 11 13 17 19
+   ```
+
+   The two details that matter
+
+   | Detail | Why |
+   |---|---|
+   | Outer loop starts at **2** | 0 and 1 are **not prime** by definition. 1 has only one divisor, not two |
+   | `break` after a divisor is found | Once a single divisor exists the number is settled. Without `break` the loop keeps testing pointlessly — correct, but slower |
+   | `j * j <= i` | Only divisors up to √i need checking (see below) |
+
+   Dry run of the inner loop for `i = 9` and `i = 11`
+   ```
+      i = 9 :
+         j = 2 : 2x2=4 <= 9 , 9 % 2 = 1 , continue
+         j = 3 : 3x3=9 <= 9 , 9 % 3 = 0 -> isPrime = 0 , BREAK
+         -> 9 is NOT prime
+
+      i = 11 :
+         j = 2 : 4 <= 11 , 11 % 2 = 1 , continue
+         j = 3 : 9 <= 11 , 11 % 3 = 2 , continue
+         j = 4 : 16 > 11 -> loop ends with isPrime still 1
+         -> 11 IS prime
+   ```
+
+   Why √i is the right limit
+   ```
+      If i = a x b and both a, b > sqrt(i), then a x b > i -
+      impossible. So one factor is always <= sqrt(i).
+   ```
+
+   Points to note
+   - The `flag` pattern — set it to 1, clear it inside the loop, test it after — is the standard C idiom for "did anything happen in that loop?" and appears in dozens of exam programs.
+   - Complexity: **O(n√n)**. For large n use the **Sieve of Eratosthenes**, which is **O(n log log n)**.
 
 18. **Write a Program Floyds triangle n=5**
 ```text
@@ -589,94 +1129,214 @@ Answer:
 ```
 *[Combined Bank Assistant Programmer 09.02.2024 compact it 295 (ET: BIBM)]*
 
-    Answer: Row `i` holds `i` characters, and the values alternate between 1 and 0. Looking at the pattern, the digit at row `i`, column `j` is 1 when `(i + j)` is even and 0 when it is odd.
+   Answer: Each row `i` holds `i` characters, and the digits alternate between 1 and 0.
 
-    ```c
-    #include <stdio.h>
+   Finding the rule
+   ```
+      row 1 :  1
+      row 2 :  0 1
+      row 3 :  1 0 1
+      row 4 :  0 1 0 1
+      row 5 :  1 0 1 0 1
 
-    int main(void) {
-        int n = 5, i, j;
+      Look at position (row i, column j) :
 
-        for (i = 1; i <= n; i++) {
-            for (j = 1; j <= i; j++)
-                printf("%d", (i + j) % 2 == 0 ? 1 : 0);
-            printf("\n");
-        }
-        return 0;
-    }
-    ```
+         i=3, j=1 -> 1    (3+1 = 4, even)
+         i=3, j=2 -> 0    (3+2 = 5, odd)
+         i=3, j=3 -> 1    (3+3 = 6, even)
 
-    Output
-    ```
-    1
-    01
-    101
-    0101
-    10101
-    ```
+      RULE :  print 1 when (i + j) is EVEN , 0 when ODD
+   ```
 
-    - Check row 3: `(3+1)=4` even → 1, `(3+2)=5` odd → 0, `(3+3)=6` even → 1, giving `101`.
-    - Time complexity `O(n²)`, since the total characters printed are `1 + 2 + ... + n`.
+   ```c
+      #include <stdio.h>
+
+      int main(void) {
+          int n = 5, i, j;
+
+          for (i = 1; i <= n; i++) {          /* row */
+              for (j = 1; j <= i; j++)        /* i characters in row i */
+                  printf("%d", (i + j) % 2 == 0 ? 1 : 0);
+              printf("\n");
+          }
+          return 0;
+      }
+   ```
+
+   Output
+   ```
+      1
+      01
+      101
+      0101
+      10101
+   ```
+
+   Checking each row against the rule
+
+   | Row i | j values | (i+j) | Printed |
+   |---|---|---|---|
+   | 1 | 1 | 2 (even) | `1` |
+   | 2 | 1, 2 | 3, 4 | `01` |
+   | 3 | 1, 2, 3 | 4, 5, 6 | `101` |
+   | 4 | 1, 2, 3, 4 | 5, 6, 7, 8 | `0101` |
+   | 5 | 1 … 5 | 6, 7, 8, 9, 10 | `10101` |
+
+   The same pattern written another way
+   ```c
+      int val = 1;
+      for (i = 1; i <= n; i++) {
+          val = (i % 2 == 1) ? 1 : 0;      /* odd rows start with 1 */
+          for (j = 1; j <= i; j++) {
+              printf("%d", val);
+              val = !val;                   /* flip for the next column */
+          }
+          printf("\n");
+      }
+   ```
+
+   Points to note
+   - The real **Floyd's triangle** normally prints consecutive natural numbers (1 / 2 3 / 4 5 6 / …). The pattern asked for here is the **binary** variant, so follow the printed sample rather than the textbook definition — the sample always wins.
+   - Complexity: the total characters printed are `1+2+…+n = n(n+1)/2`, so the program is **O(n²)**.
+   - **Every pattern question is solved the same way**: write down the row and column indices beside the characters, and look for the arithmetic rule connecting them.
 
 19. **Write a C Program Find sum of the series: 1+2+4+7+11+..........+N** *[Combined Bank Assistant Programmer 09.02.2024 compact it 295 (ET: BIBM)]*
 
-Answer: The differences between consecutive terms are 1, 2, 3, 4, ... so each term is the previous term plus the term index.
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   Finding the rule
+   ```
+      Series :  1   2   4   7   11  16  ...
+                 \  /  \  /  \  /  \  /
+      Differences: 1    2    3    4    5
 
-    int main(void) {
-        int n, i, term = 1, sum = 0;
+      Each term is the PREVIOUS TERM + the term index.
 
-        printf("Enter number of terms: ");
-        scanf("%d", &n);
+         term(1) = 1
+         term(i) = term(i-1) + (i-1)
+   ```
 
-        printf("Series: ");
-        for (i = 1; i <= n; i++) {
-            printf("%d ", term);
-            sum += term;
-            term += i;                   // next term = current + i
-        }
+   ```c
+      #include <stdio.h>
 
-        printf("\nSum = %d\n", sum);
-        return 0;
-    }
-    ```
+      int main(void) {
+          int n, i, term = 1, sum = 0;
 
-    - For `n = 6` the terms are `1, 2, 4, 7, 11, 16` and the sum is `41`.
-    - The general term is `1 + i(i−1)/2`, so a closed-form solution is also possible.
-    - Time complexity `O(n)`.
+          printf("Enter number of terms: ");
+          scanf("%d", &n);
+
+          printf("Series: ");
+          for (i = 1; i <= n; i++) {
+              printf("%d ", term);
+              sum += term;
+              term += i;                    /* next term = current + i */
+          }
+
+          printf("\nSum = %d\n", sum);
+          return 0;
+      }
+   ```
+
+   Dry run for `n = 6`
+
+   | i | term printed | sum after | term becomes |
+   |---|---|---|---|
+   | 1 | **1** | 1 | 1 + 1 = 2 |
+   | 2 | **2** | 3 | 2 + 2 = 4 |
+   | 3 | **4** | 7 | 4 + 3 = 7 |
+   | 4 | **7** | 14 | 7 + 4 = 11 |
+   | 5 | **11** | 25 | 11 + 5 = 16 |
+   | 6 | **16** | **41** | — |
+
+   ```
+      Enter number of terms: 6
+      Series: 1 2 4 7 11 16
+      Sum = 41
+   ```
+
+   The closed form
+   ```
+      term(i) = 1 + (1 + 2 + ... + (i-1))
+              = 1 + (i-1)i/2
+
+      Check :  i = 5  ->  1 + (4 x 5)/2  =  1 + 10  =  11   ✓
+
+      These numbers are called the CENTRAL POLYGONAL NUMBERS
+      (the "lazy caterer's sequence") - the greatest number of
+      pieces a pancake can be cut into with i-1 straight cuts.
+   ```
+
+   Points to note
+   - For any series question, **write the differences underneath first**. If the differences are constant it is arithmetic; if they grow by 1 each time (as here) the term is quadratic; if they multiply it is geometric.
+   - Complexity: **O(n)** time, **O(1)** space.
 
 20. **Write a function which receives an array of integers as parameter and print the numbers divisible by 3 in the array.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 428 (ET: BIBM)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    void printDivisibleByThree(int arr[], int n) {
-        int i, found = 0;
-        printf("Numbers divisible by 3: ");
-        for (i = 0; i < n; i++) {
-            if (arr[i] % 3 == 0) {
-                printf("%d ", arr[i]);
-                found = 1;
-            }
-        }
-        if (!found) printf("None");
-        printf("\n");
-    }
+      void printDivisibleByThree(int arr[], int n) {
+          int i, found = 0;
 
-    int main(void) {
-        int arr[] = {12, 7, 9, 20, 33, 5, 18};
-        printDivisibleByThree(arr, 7);
-        return 0;
-    }
-    ```
+          printf("Numbers divisible by 3: ");
+          for (i = 0; i < n; i++) {
+              if (arr[i] % 3 == 0) {
+                  printf("%d ", arr[i]);
+                  found = 1;
+              }
+          }
+          if (!found)
+              printf("None");
+          printf("\n");
+      }
 
-    - Output for the sample array: `12 9 33 18`.
-    - In C an array parameter decays into a pointer, so the size `n` must be passed separately.
-    - Time complexity `O(n)`, space `O(1)`.
+      int main(void) {
+          int arr[] = {12, 7, 9, 20, 33, 5, 18};
+          int n = sizeof(arr) / sizeof(arr[0]);
+
+          printDivisibleByThree(arr, n);
+          return 0;
+      }
+   ```
+
+   Dry run on `{12, 7, 9, 20, 33, 5, 18}`
+
+   | i | arr[i] | arr[i] % 3 | Divisible? | Printed |
+   |---|---|---|---|---|
+   | 0 | 12 | 0 | **Yes** | `12` |
+   | 1 | 7 | 1 | No | — |
+   | 2 | 9 | 0 | **Yes** | `9` |
+   | 3 | 20 | 2 | No | — |
+   | 4 | 33 | 0 | **Yes** | `33` |
+   | 5 | 5 | 2 | No | — |
+   | 6 | 18 | 0 | **Yes** | `18` |
+
+   ```
+      Numbers divisible by 3: 12 9 33 18
+   ```
+
+   **Why `n` must be passed separately**
+   ```
+      void printDivisibleByThree(int arr[], int n)
+                                     ^
+      In C an array parameter DECAYS into a pointer.
+      Inside the function, sizeof(arr) gives the size of a
+      POINTER (8 bytes), not the array.
+
+      So this would be WRONG inside the function :
+            int n = sizeof(arr) / sizeof(arr[0]);   /* gives 2, not 7 */
+
+      It works only in main(), where arr is a real array.
+   ```
+
+   The `found` flag
+   - Without it, an array containing no multiples of 3 would print just the label and nothing else, which looks like a bug. The flag lets the function print `None` instead — a small touch that makes the output honest.
+
+   Points to note
+   - Complexity: **O(n)** time, **O(1)** space — one pass over the array.
+   - `0 % 3 == 0`, so **zero counts as divisible by 3**. If the question means positive multiples only, add `arr[i] != 0` to the test.
 
 21. **Write a C program: ax^2+bx+c=0** *[BPDB Assistant Engineer (CSE) 10.05.2024 compact it 390 (ET: BUET)]*
 
@@ -720,45 +1380,109 @@ Answer: The roots come from the quadratic formula `x = (−b ± √(b² − 4ac)
 
 22. **Write a program that take a number as input and output should be sum of digits of that number using python/C also draw its flow chart.** *[BKSP Assistant Programmer 13.07.2024 compact it 1457 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   The logic
+   ```
+      Repeatedly take the LAST digit with  n % 10 ,
+      add it to the total, then REMOVE it with  n / 10 .
+      Stop when n becomes 0.
+   ```
 
-    int main(void) {
-        int n, digit, sum = 0;
+   ```c
+      #include <stdio.h>
 
-        printf("Enter a number: ");
-        scanf("%d", &n);
+      int main(void) {
+          int n, digit, sum = 0;
 
-        while (n != 0) {
-            digit = n % 10;              // take the last digit
-            sum += digit;
-            n = n / 10;                  // remove the last digit
-        }
+          printf("Enter a number: ");
+          scanf("%d", &n);
 
-        printf("Sum of digits = %d\n", sum);
-        return 0;
-    }
-    ```
+          while (n != 0) {
+              digit = n % 10;              /* take the last digit   */
+              sum += digit;                /* add it to the total   */
+              n = n / 10;                  /* remove the last digit */
+          }
 
-    Flowchart
+          printf("Sum of digits = %d\n", sum);
+          return 0;
+      }
+   ```
 
-    ```mermaid
-    flowchart TD
-        A([Start]) --> B[/Read n/]
-        B --> C[sum = 0]
-        C --> D{n != 0 ?}
-        D -->|Yes| E[digit = n % 10]
-        E --> F[sum = sum + digit]
-        F --> G[n = n / 10]
-        G --> D
-        D -->|No| H[/Print sum/]
-        H --> I([Stop])
-    ```
+   Dry run for `n = 1234`
 
-    - For input `1234` the loop extracts 4, 3, 2, 1 and gives `sum = 10`.
-    - Time complexity `O(d)` where `d` is the number of digits.
+   | Pass | n | digit = n % 10 | sum | n = n / 10 |
+   |---|---|---|---|---|
+   | 1 | 1234 | **4** | 4 | 123 |
+   | 2 | 123 | **3** | 7 | 12 |
+   | 3 | 12 | **2** | 9 | 1 |
+   | 4 | 1 | **1** | **10** | 0 → loop ends |
+
+   ```
+      Enter a number: 1234
+      Sum of digits = 10
+   ```
+
+   **Flowchart**
+   ```
+                 +-----------+
+                 |   START   |
+                 +-----------+
+                       |
+                       v
+               /----------------/
+              /   Read  n      /
+             /----------------/
+                       |
+                       v
+                 +-----------+
+                 |  sum = 0  |
+                 +-----------+
+                       |
+                       v
+                  .-----------.
+                 /  n != 0 ?   \
+                 \             /---- No ----+
+                  '-----------'             |
+                       | Yes                |
+                       v                    |
+                 +---------------+          |
+                 | digit = n % 10|          |
+                 +---------------+          |
+                       |                    |
+                       v                    |
+                 +-------------------+      |
+                 | sum = sum + digit |      |
+                 +-------------------+      |
+                       |                    |
+                       v                    |
+                 +---------------+          |
+                 |   n = n / 10  |          |
+                 +---------------+          |
+                       |                    |
+                       +--------------------|--> back to the test
+                                            |
+                                            v
+                                     /----------------/
+                                    /  Print  sum    /
+                                   /----------------/
+                                            |
+                                            v
+                                      +-----------+
+                                      |   STOP    |
+                                      +-----------+
+   ```
+
+   Handling negative input
+   ```c
+      if (n < 0) n = -n;        /* otherwise the loop never runs,
+                                   because n != 0 is true but
+                                   n % 10 is negative in C */
+   ```
+
+   Points to note
+   - Complexity: the loop runs once per digit, so it is **O(log₁₀ n)** — about 10 passes even for a number in the billions.
+   - A related exam question asks for the **digital root** — keep summing until a single digit remains. There is a shortcut: for `n > 0` the digital root is `1 + (n − 1) % 9`.
 
 23. **Find the output from the following: take input and looks the output:**
    **Suppose Input: 6789; Output: 9876** *[BGDCL Assistant Manager (CSE) 15.03.2024 compact it 379 (ET: BUET)]*
@@ -807,15 +1531,64 @@ int main() {
 }
 ```
 
-   Answer: Output is `30`.
+   Answer: The output is **`30`**.
 
-   Step-by-step
-   - `a[2]` is the element at index 2 of array `a`, which is `2`.
-   - The expression becomes `b[2]`.
-   - `b[2]` is the element at index 2 of array `b`, which is `30`.
-   - `printf` prints `30` with no newline.
+   The program
+   ```c
+      int a[] = {0, 1, 2, 3, 4};
+      int b[] = {10, 20, 30, 40, 50};
+      printf("%d", b[a[2]]);
+   ```
 
-   - This is array indexing with a nested subscript — the inner subscript is evaluated first and its value is used as the index for the outer array.
+   Working from the inside out
+   ```
+      Step 1 :  a[2]
+                index :  0  1  2  3  4
+                a     :  0  1 [2] 3  4
+                -> a[2] = 2
+
+      Step 2 :  the expression becomes  b[2]
+
+      Step 3 :  b[2]
+                index :   0   1   2   3   4
+                b     : 10  20 [30] 40  50
+                -> b[2] = 30
+
+      Step 4 :  printf prints  30   (with NO newline, since
+                the format string has no \n)
+   ```
+
+   The two arrays side by side
+
+   | index | a[index] | b[index] |
+   |---|---|---|
+   | 0 | 0 | 10 |
+   | 1 | 1 | 20 |
+   | **2** | **2** | **30** |
+   | 3 | 3 | 40 |
+   | 4 | 4 | 50 |
+
+   **What is being tested here**
+   - A **nested subscript**. The inner `a[2]` is evaluated **first**, and its *value* becomes the index for the outer array. It is exactly the same as writing:
+   ```c
+      int idx = a[2];     /* idx = 2  */
+      printf("%d", b[idx]);
+   ```
+
+   A variation to watch for
+   ```
+      If a[] were {4, 3, 2, 1, 0} instead, then
+         a[2] = 2  ->  b[2] = 30     (same answer by coincidence)
+
+      But a[0] would be 4  ->  b[4] = 50 , not 10.
+
+      Always evaluate the INNER subscript first and write down
+      its value before touching the outer array.
+   ```
+
+   Points to note
+   - Because the format string is `"%d"` with no `\n`, the shell prompt will appear on the same line as the output. Examiners sometimes ask about this detail too.
+   - Array indices in C start at **0**, so `b[2]` is the **third** element, not the second. Mixing this up is the most common error in output-tracing questions.
 
 25. **Given a code with a variable value "a=85" and finds its output a=85**
 ```c
@@ -876,63 +1649,156 @@ Answer: A data type tells the compiler what kind of value a variable holds and h
 
 27. **(খ) একটি ধনাত্মক পূর্ণ সংখ্যার Factorial নির্ণয়ের C program লিখুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 408 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   Factorial-এর সংজ্ঞা
+   ```
+      n!  =  n x (n-1) x (n-2) x ... x 2 x 1
 
-    unsigned long long factorial(int n) {
-        int i;
-        unsigned long long fact = 1;
-        for (i = 2; i <= n; i++)
-            fact *= i;
-        return fact;
-    }
+      5!  =  5 x 4 x 3 x 2 x 1  =  120
+      0!  =  1    (সংজ্ঞা অনুযায়ী - এটি মনে রাখা জরুরি)
+   ```
 
-    int main(void) {
-        int n;
-        printf("Enter a positive integer: ");
-        scanf("%d", &n);
+   ```c
+      #include <stdio.h>
 
-        if (n < 0) printf("Factorial is not defined for negative numbers\n");
-        else       printf("Factorial of %d = %llu\n", n, factorial(n));
-        return 0;
-    }
-    ```
+      unsigned long long factorial(int n) {
+          int i;
+          unsigned long long fact = 1;       /* 1 দিয়ে শুরু, 0 দিয়ে নয় */
+          for (i = 2; i <= n; i++)
+              fact *= i;
+          return fact;
+      }
 
-    - `n! = n × (n−1) × ... × 2 × 1`, and by definition `0! = 1`, which the loop handles because it simply does not run.
-    - `unsigned long long` is used because factorials grow very fast — `21!` already overflows a 64-bit integer.
-    - Time complexity `O(n)`. The recursive form `n * factorial(n-1)` is shorter but uses `O(n)` stack space.
+      int main(void) {
+          int n;
+          printf("Enter a positive integer: ");
+          scanf("%d", &n);
+
+          if (n < 0)
+              printf("Factorial is not defined for negative numbers\n");
+          else
+              printf("Factorial of %d = %llu\n", n, factorial(n));
+
+          return 0;
+      }
+   ```
+
+   Dry run — `n = 5`
+
+   | ধাপ | i | fact = fact × i | fact |
+   |---|---|---|---|
+   | শুরু | — | — | **1** |
+   | ১ | 2 | 1 × 2 | 2 |
+   | ২ | 3 | 2 × 3 | 6 |
+   | ৩ | 4 | 6 × 4 | 24 |
+   | ৪ | 5 | 24 × 5 | **120** |
+
+   ```
+      Enter a positive integer: 5
+      Factorial of 5 = 120
+   ```
+
+   Recursive সংস্করণ
+   ```c
+      unsigned long long factorial(int n) {
+          if (n == 0 || n == 1) return 1;       /* base case */
+          return n * factorial(n - 1);          /* n! = n x (n-1)! */
+      }
+   ```
+   ```
+      factorial(4)
+         -> 4 x factorial(3)
+         -> 4 x (3 x factorial(2))
+         -> 4 x (3 x (2 x factorial(1)))
+         -> 4 x (3 x (2 x 1))  =  24
+   ```
+
+   **Overflow — সবচেয়ে গুরুত্বপূর্ণ সতর্কতা**
+
+   | ধরন | সর্বোচ্চ নিরাপদ n | কারণ |
+   |---|---|---|
+   | `int` (32-bit) | **12** | 12! = 479,001,600 আঁটে; 13! = 6,227,020,800 আঁটে না |
+   | `long long` (64-bit) | **20** | 20! = 2,432,902,008,176,640,000 আঁটে; 21! আঁটে না |
+   | `unsigned long long` | **20** | একই সীমা |
+
+   - এর চেয়ে বড় factorial বের করতে হলে **big-integer** পদ্ধতি লাগে — অ্যারেতে অঙ্ক ধরে রেখে হাতে গুণ করার মতো।
+
+   Points to note
+   - `fact` অবশ্যই **1 দিয়ে শুরু** করতে হবে। 0 দিয়ে শুরু করলে সব গুণফল 0 হয়ে যাবে।
+   - লুপ `i = 2` থেকে শুরু করলেই চলে, কারণ 1 দিয়ে গুণ করে কিছু বদলায় না — আর এতে `n = 0` ও `n = 1` দুটোতেই লুপ চলে না, ফলে উত্তর ঠিক **1** থাকে।
+   - জটিলতা: iterative **O(n)** সময়, **O(1)** জায়গা। Recursive **O(n)** সময় কিন্তু **O(n)** জায়গা (call stack)।
 
 28. **Write a program swap two numbers without using 3rd variable.** *[WZPGCL Assistant Engineer (CSE) 27.05.2023 compact it 501 (ET: N/A)]*
 
-Answer:
+   Answer: Two numbers can be exchanged **without a temporary variable** using arithmetic.
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int a, b;
-        printf("Enter two numbers: ");
-        scanf("%d %d", &a, &b);
-        printf("Before swap: a = %d, b = %d\n", a, b);
+      int main(void) {
+          int a, b;
 
-        a = a + b;        // a holds the sum
-        b = a - b;        // b becomes the old a
-        a = a - b;        // a becomes the old b
+          printf("Enter two numbers: ");
+          scanf("%d %d", &a, &b);
+          printf("Before swap: a = %d, b = %d\n", a, b);
 
-        printf("After swap:  a = %d, b = %d\n", a, b);
-        return 0;
-    }
-    ```
+          a = a + b;        /* a now holds the SUM          */
+          b = a - b;        /* sum - old b  =  old a        */
+          a = a - b;        /* sum - old a  =  old b        */
 
-    Dry run with `a = 5, b = 3`
-    - `a = 5 + 3 = 8`
-    - `b = 8 − 3 = 5` (old a)
-    - `a = 8 − 5 = 3` (old b)
+          printf("After swap:  a = %d, b = %d\n", a, b);
+          return 0;
+      }
+   ```
 
-    - Alternative using XOR, which cannot overflow: `a = a ^ b; b = a ^ b; a = a ^ b;`
-    - Caution: both methods fail if the same variable is passed twice (`swap(&x, &x)`), because the value becomes 0. The arithmetic version can also overflow for very large values.
+   Dry run for `a = 5, b = 3`
+
+   | Statement | Calculation | a | b |
+   |---|---|---|---|
+   | start | — | **5** | **3** |
+   | `a = a + b` | 5 + 3 = 8 | **8** | 3 |
+   | `b = a - b` | 8 − 3 = 5 | 8 | **5** ← old a |
+   | `a = a - b` | 8 − 5 = 3 | **3** ← old b | 5 |
+
+   ```
+      Before swap: a = 5, b = 3
+      After swap:  a = 3, b = 5
+   ```
+
+   **Method 2 — the XOR swap**
+   ```c
+      a = a ^ b;
+      b = a ^ b;
+      a = a ^ b;
+   ```
+   ```
+      XOR works because  x ^ x = 0  and  x ^ 0 = x .
+
+      a = 5 = 0101 , b = 3 = 0011
+
+      a = 0101 ^ 0011 = 0110  (6)
+      b = 0110 ^ 0011 = 0101  (5)   <- old a
+      a = 0110 ^ 0101 = 0011  (3)   <- old b
+   ```
+   - No risk of overflow, but it works only on integers.
+
+   **Method 3 — the one-liner**
+   ```c
+      a = a + b - (b = a);      /* clever, but UNDEFINED BEHAVIOUR in C */
+   ```
+   - Avoid this. Modifying and reading `b` without a sequence point between them is undefined; different compilers give different answers.
+
+   **The dangers of the arithmetic method**
+
+   | Problem | What happens | Example |
+   |---|---|---|
+   | **Overflow** | `a + b` may exceed the range of `int` | a = b = 2,000,000,000 |
+   | **Same variable** | `swap(&x, &x)` sets x to 0 | a=a+a, b=a-b=0, a=a-0=0 |
+
+   Points to note
+   - In real code, **use a temporary variable**. It is clearer, has no overflow risk, and modern compilers produce identical machine code. The no-third-variable trick is an exam exercise, not good practice.
+   - The safest no-temp method is **XOR**, because it cannot overflow — but it still fails if both arguments are the same variable.
 
 29. **Find the output from this code-** *[Sylhet Gas Field Limited (SGFL) Assistant Engineer (IT) 2023 compact it 590 (ET: BUET)]*
 ```c
@@ -994,89 +1860,250 @@ int main() {
 
 30. **Write a program for following sequence and analyze complexity of the program** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 522 (ET: MIST)]*
 
-Answer: The sequence was not printed with the question, so the Fibonacci sequence is used to show both the program and the complexity analysis.
+   Answer: *(The sequence was not printed with the question. The **Fibonacci sequence** is used below, since it is the one these papers almost always intend, and the complexity analysis the question asks for is given for all three ways of computing it.)*
 
-    ```c
-    #include <stdio.h>
+   The Fibonacci sequence
+   ```
+      F(0) = 0 ,  F(1) = 1
+      F(n) = F(n-1) + F(n-2)     for n >= 2
 
-    int main(void) {
-        int n, i;
-        long long a = 0, b = 1, next;
+      0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, ...
+   ```
 
-        printf("Enter number of terms: ");
-        scanf("%d", &n);
+   **Program — the iterative version**
+   ```c
+      #include <stdio.h>
 
-        printf("Sequence: %lld %lld ", a, b);
-        for (i = 3; i <= n; i++) {
-            next = a + b;
-            printf("%lld ", next);
-            a = b;
-            b = next;
-        }
-        return 0;
-    }
-    ```
+      int main(void) {
+          int n, i;
+          long long a = 0, b = 1, next;
 
-    Complexity analysis
-    - The loop runs `n − 2` times and each iteration does constant work, so time complexity is `O(n)`.
-    - Only three variables are stored regardless of `n`, so space complexity is `O(1)`.
-    - The naive recursive version `fib(n) = fib(n-1) + fib(n-2)` would cost `O(2ⁿ)` time and `O(n)` stack space, because it recomputes the same terms repeatedly.
+          printf("Enter number of terms: ");
+          scanf("%d", &n);
+
+          printf("Sequence: ");
+          for (i = 0; i < n; i++) {
+              printf("%lld ", a);
+              next = a + b;
+              a = b;
+              b = next;
+          }
+          printf("\n");
+          return 0;
+      }
+   ```
+   ```
+      Enter number of terms: 10
+      Sequence: 0 1 1 2 3 5 8 13 21 34
+   ```
+
+   Dry run for the first five terms
+
+   | i | printed a | next = a+b | a becomes | b becomes |
+   |---|---|---|---|---|
+   | 0 | **0** | 0+1 = 1 | 1 | 1 |
+   | 1 | **1** | 1+1 = 2 | 1 | 2 |
+   | 2 | **1** | 1+2 = 3 | 2 | 3 |
+   | 3 | **2** | 2+3 = 5 | 3 | 5 |
+   | 4 | **3** | 3+5 = 8 | 5 | 8 |
+
+   **Complexity analysis — the part the question is really asking for**
+
+   | Method | Time | Space | Why |
+   |---|---|---|---|
+   | **Iterative** (above) | **O(n)** | **O(1)** | One loop, two variables |
+   | **Naive recursion** | **O(2ⁿ)** | O(n) | Each call spawns two more; the same values are recomputed thousands of times |
+   | **Memoised recursion / DP** | **O(n)** | O(n) | Each value computed once and stored |
+   | Matrix power / Binet | O(log n) | O(1) | Advanced |
+
+   Why naive recursion is so bad
+   ```c
+      int fib(int n) {
+          if (n <= 1) return n;
+          return fib(n-1) + fib(n-2);     /* exponential! */
+      }
+   ```
+   ```
+      fib(5)
+         fib(4)                    fib(3)
+         fib(3)   fib(2)        fib(2)  fib(1)
+       fib(2) fib(1) ...      ...
+
+      fib(3) is computed TWICE, fib(2) THREE times.
+      For n = 50 this makes over 2 billion calls and takes minutes.
+      The iterative version answers the same question instantly.
+   ```
+
+   Points to note
+   - Use `long long`. Fibonacci grows fast — **F(47) already overflows a 32-bit `int`**.
+   - The general method for analysing a loop program: **count how many times the innermost statement runs**. One loop to n is O(n); a loop inside a loop is O(n²); halving each time is O(log n).
 
 31. **Write a C/C++ program to count the prime number up to N.** *[Sheikh Kamal IT Training & Incubation Center Assistant Programmer/Instructor 04.08.2023 compact it 599 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n, i, j, count = 0, isPrime;
+      int main(void) {
+          int n, i, j, count = 0, isPrime;
 
-        printf("Enter N: ");
-        scanf("%d", &n);
+          printf("Enter N: ");
+          scanf("%d", &n);
 
-        for (i = 2; i <= n; i++) {
-            isPrime = 1;
-            for (j = 2; j * j <= i; j++)
-                if (i % j == 0) { isPrime = 0; break; }
-            if (isPrime) count++;
-        }
+          for (i = 2; i <= n; i++) {             /* 0 and 1 are not prime */
+              isPrime = 1;
+              for (j = 2; j * j <= i; j++)
+                  if (i % j == 0) { isPrime = 0; break; }
+              if (isPrime) count++;
+          }
 
-        printf("Total prime numbers up to %d = %d\n", n, count);
-        return 0;
-    }
-    ```
+          printf("Total prime numbers up to %d = %d\n", n, count);
+          return 0;
+      }
+   ```
 
-    - For `n = 20` the count is 8, namely 2, 3, 5, 7, 11, 13, 17, 19.
-    - Time complexity `O(n√n)`. Using a sieve instead brings it down to `O(n log log n)`, which matters when `n` is large.
+   ```
+      Enter N: 20
+      Total prime numbers up to 20 = 8
+      (they are 2, 3, 5, 7, 11, 13, 17, 19)
+   ```
+
+   Useful counts to know
+
+   | Up to N | Number of primes |
+   |---|---|
+   | 10 | 4 |
+   | 20 | **8** |
+   | 50 | 15 |
+   | **100** | **25** |
+   | 1,000 | 168 |
+
+   **The faster way — the Sieve of Eratosthenes**
+
+   Instead of testing each number, **mark off the multiples** of each prime.
+   ```c
+      #include <stdio.h>
+      #include <string.h>
+
+      int main(void) {
+          int n, i, j, count = 0;
+          printf("Enter N: ");
+          scanf("%d", &n);
+
+          char prime[1000001];
+          memset(prime, 1, sizeof(prime));   /* assume all are prime */
+          prime[0] = prime[1] = 0;
+
+          for (i = 2; (long long)i * i <= n; i++)
+              if (prime[i])
+                  for (j = i * i; j <= n; j += i)   /* cross out multiples */
+                      prime[j] = 0;
+
+          for (i = 2; i <= n; i++)
+              if (prime[i]) count++;
+
+          printf("Total primes up to %d = %d\n", n, count);
+          return 0;
+      }
+   ```
+   ```
+      How the sieve works for N = 20 :
+
+         start : 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+         cross multiples of 2 :  4 6 8 10 12 14 16 18 20
+         cross multiples of 3 :  9 15        (6,12,18 already gone)
+         4 is already crossed, 5x5 = 25 > 20 so stop
+
+         left standing : 2 3 5 7 11 13 17 19   ->  8 primes
+   ```
+
+   Comparing the two methods
+
+   | Method | Time | Best for |
+   |---|---|---|
+   | Trial division per number | **O(n√n)** | Small N, or testing **one** number |
+   | **Sieve of Eratosthenes** | **O(n log log n)** | Counting or listing **all** primes up to N |
+   | | | Needs O(n) memory |
+
+   Points to note
+   - `j = i * i` rather than `j = 2 * i` in the sieve: every smaller multiple of `i` has already been crossed out by a smaller prime, so starting at `i²` saves work.
+   - For N up to a few thousand, trial division is perfectly fine and is what examiners expect. Mentioning the sieve shows you know the better algorithm exists.
 
 32. **Write a C/C++ program for check out a leap year program.** *[Sheikh Kamal IT Training & Incubation Center Assistant Programmer/Instructor 04.08.2023 compact it 599 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   The rule, in order
+   ```
+      1. Divisible by 400  ->  LEAP
+      2. else divisible by 100  ->  NOT leap
+      3. else divisible by 4    ->  LEAP
+      4. otherwise              ->  NOT leap
+   ```
 
-    int isLeapYear(int year) {
-        if (year % 400 == 0) return 1;      // divisible by 400 -> leap
-        if (year % 100 == 0) return 0;      // divisible by 100 only -> not leap
-        if (year % 4 == 0)   return 1;      // divisible by 4 -> leap
-        return 0;
-    }
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int year;
-        printf("Enter a year: ");
-        scanf("%d", &year);
+      int isLeapYear(int year) {
+          if (year % 400 == 0) return 1;      /* divisible by 400 -> leap      */
+          if (year % 100 == 0) return 0;      /* century, not by 400 -> not    */
+          if (year % 4   == 0) return 1;      /* divisible by 4 -> leap        */
+          return 0;
+      }
 
-        if (isLeapYear(year)) printf("%d is a Leap Year\n", year);
-        else                  printf("%d is not a Leap Year\n", year);
-        return 0;
-    }
-    ```
+      int main(void) {
+          int year;
+          printf("Enter a year: ");
+          scanf("%d", &year);
 
-    - Checking 400 first, then 100, then 4 keeps the rules in the right priority order without needing compound conditions.
-    - Test cases: 2024 leap, 2023 not leap, 1900 not leap, 2000 leap.
+          if (isLeapYear(year))
+              printf("%d is a Leap Year\n", year);
+          else
+              printf("%d is NOT a Leap Year\n", year);
+
+          return 0;
+      }
+   ```
+
+   Tracing the four cases that matter
+
+   | Year | %400 | %100 | %4 | Returns at | Verdict |
+   |---|---|---|---|---|---|
+   | **2000** | 0 | — | — | line 1 | **Leap** |
+   | **1900** | ≠0 | **0** | — | line 2 | **Not leap** |
+   | **2024** | ≠0 | ≠0 | **0** | line 3 | **Leap** |
+   | **2023** | ≠0 | ≠0 | ≠0 | line 4 | **Not leap** |
+
+   The equivalent single condition
+   ```c
+      if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+   ```
+   - Both forms are correct. The **step-by-step version is easier to read**, because it follows the rule in the same order a person would say it out loud.
+
+   **The order of the three `if`s is critical**
+   ```
+      If you test  % 4  FIRST, then 1900 returns LEAP immediately
+      and the %100 rule never gets a chance to run.
+
+      The tests must go from the MOST specific (400) to the
+      LEAST specific (4).
+   ```
+
+   Why the rule exists
+   ```
+      A solar year is 365.2422 days, not 365.25.
+
+      +1 day every 4 years      -> slightly too much
+      skip the century years    -> slightly too little
+      add back every 400th year -> almost exact
+
+      Drift : about 1 day in 3,300 years.
+   ```
+
+   Points to note
+   - The years examiners pick are **1900 (not leap)** and **2000 (leap)** — the two that separate people who memorised the rule from people who only remember "divisible by 4".
+   - Complexity: **O(1)** — three divisions, no loop.
 
 33. **Write a Program:** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 506 (ET: N/A)]*
    a) **Sample Output:**
@@ -1204,53 +2231,136 @@ return 0;
 
 35. **Write a program find prime number between 1 to 100?** *[NPCBL Executive Trainee (Software) 26.05.2023 compact it 499 (ET: IBA)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int i, j, isPrime;
+      int main(void) {
+          int i, j, isPrime;
 
-        printf("Prime numbers between 1 and 100:\n");
-        for (i = 2; i <= 100; i++) {
-            isPrime = 1;
-            for (j = 2; j * j <= i; j++)
-                if (i % j == 0) { isPrime = 0; break; }
-            if (isPrime) printf("%d ", i);
-        }
-        return 0;
-    }
-    ```
+          printf("Prime numbers between 1 and 100:\n");
+          for (i = 2; i <= 100; i++) {         /* start at 2 */
+              isPrime = 1;
+              for (j = 2; j * j <= i; j++)
+                  if (i % j == 0) { isPrime = 0; break; }
+              if (isPrime)
+                  printf("%d ", i);
+          }
+          printf("\n");
+          return 0;
+      }
+   ```
 
-    Output
-    ```
-    2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97
-    ```
+   Output
+   ```
+      Prime numbers between 1 and 100:
+      2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97
+   ```
 
-    - There are 25 prime numbers between 1 and 100.
-    - The loop starts at 2 because 1 is not prime — a prime must have exactly two distinct divisors.
+   **There are exactly 25 primes below 100** — a number worth memorising, because MCQs ask for it directly.
+
+   The 25 primes, grouped for easy recall
+   ```
+      1-10   :  2  3  5  7            (4 primes)
+      11-20  : 11 13 17 19            (4)
+      21-30  : 23 29                  (2)
+      31-40  : 31 37                  (2)
+      41-50  : 41 43 47               (3)
+      51-60  : 53 59                  (2)
+      61-70  : 61 67                  (2)
+      71-80  : 71 73 79               (3)
+      81-90  : 83 89                  (2)
+      91-100 : 97                     (1)
+                                      ---
+                                       25
+   ```
+
+   Why the loop starts at 2
+   - **1 is not prime.** A prime must have *exactly two* distinct divisors; 1 has only one. (And 2 is the only **even** prime.)
+
+   Why `j * j <= i` is enough
+   ```
+      If i = a x b with both a, b > sqrt(i), then a x b > i -
+      impossible. So one factor is always <= sqrt(i), and
+      checking that far is enough.
+
+      For i = 97 the loop only tests j = 2..9, because 10x10 > 97.
+   ```
+
+   Points to note
+   - Complexity: **O(n√n)**, which for n = 100 is trivial. For much larger limits the **Sieve of Eratosthenes** is the right tool.
+   - A common trap: writing `for (i = 1; ...)` makes the program print 1 as prime, which is wrong.
 
 36. **Write a C program sum of 1 to 100.** *[Mongla Port Authority Assistant Programmer 2023 compact it 571 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   **Method 1 — the loop**
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int i, sum = 0;
+      int main(void) {
+          int i, sum = 0;
 
-        for (i = 1; i <= 100; i++)
-            sum += i;
+          for (i = 1; i <= 100; i++)
+              sum += i;
 
-        printf("Sum of 1 to 100 = %d\n", sum);
-        return 0;
-    }
-    ```
+          printf("Sum of 1 to 100 = %d\n", sum);
+          return 0;
+      }
+   ```
+   ```
+      Sum of 1 to 100 = 5050
+   ```
 
-    - Output: `Sum of 1 to 100 = 5050`.
-    - The same result comes from the formula `n(n+1)/2 = 100 × 101 / 2 = 5050`, which runs in `O(1)` instead of `O(n)`.
+   Dry run of the first and last few steps
+
+   | i | sum before | sum after |
+   |---|---|---|
+   | 1 | 0 | 1 |
+   | 2 | 1 | 3 |
+   | 3 | 3 | 6 |
+   | … | … | … |
+   | 99 | 4950 | 4950 + 99 = 5049 |
+   | 100 | 5049 | **5050** |
+
+   **Method 2 — the formula, O(1)**
+   ```
+      Sum of 1 to n  =  n(n + 1) / 2
+
+      For n = 100 :  100 x 101 / 2  =  10100 / 2  =  5050
+   ```
+   ```c
+      int n = 100;
+      int sum = n * (n + 1) / 2;       /* no loop at all */
+   ```
+
+   Where the formula comes from — Gauss's trick
+   ```
+      Write the series forwards and backwards and add:
+
+          1 +   2 +   3 + ... +  98 +  99 + 100
+        100 +  99 +  98 + ... +   3 +   2 +   1
+        ---------------------------------------
+        101 + 101 + 101 + ... + 101 + 101 + 101
+
+      That is 100 pairs, each summing to 101.
+
+          2 x sum = 100 x 101
+              sum = 100 x 101 / 2 = 5050
+   ```
+
+   Comparison
+
+   | Method | Time | Steps for n = 100 | Steps for n = 1,000,000 |
+   |---|---|---|---|
+   | Loop | **O(n)** | 100 | 1,000,000 |
+   | Formula | **O(1)** | **1** | **1** |
+
+   Points to note
+   - The story goes that Carl Friedrich Gauss worked this out as a schoolboy when his teacher set the class to add 1 to 100 as busywork.
+   - Related formulas worth knowing: sum of squares `n(n+1)(2n+1)/6`, sum of cubes `[n(n+1)/2]²`, sum of the first n odd numbers `n²`.
 
 37. **Write a Program:** *[DESCO Assistant Engineer 20.05.2023 compact it 579 (ET: DESCO)]*
    **a) Sample Output:**
@@ -1264,37 +2374,86 @@ Answer:
 
    Answer:
 
-   (a) Number triangle of 4 rows
-   ```c
-   #include <stdio.h>
+   **(a) The number triangle**
 
-   int main(void) {
-       int n = 4, i, j;
-       for (i = 1; i <= n; i++) {
-           for (j = 1; j <= i; j++)
-               printf("%d ", j);
-           printf("\n");
-       }
-       return 0;
-   }
+   Reading the pattern
+   ```
+      row 1 :  1              1 number
+      row 2 :  1 2            2 numbers
+      row 3 :  1 2 3          3 numbers
+      row 4 :  1 2 3 4        4 numbers
+
+      RULE : row i prints 1 up to i
+   ```
+   ```c
+      #include <stdio.h>
+
+      int main(void) {
+          int n = 4, i, j;
+
+          for (i = 1; i <= n; i++) {        /* row number        */
+              for (j = 1; j <= i; j++)      /* print 1 .. i      */
+                  printf("%d ", j);
+              printf("\n");
+          }
+          return 0;
+      }
+   ```
+   ```
+      1
+      1 2
+      1 2 3
+      1 2 3 4
    ```
 
-   (b) Array of five fruit names — an array of string pointers
+   | i | j runs | Line |
+   |---|---|---|
+   | 1 | 1 | `1` |
+   | 2 | 1, 2 | `1 2` |
+   | 3 | 1, 2, 3 | `1 2 3` |
+   | 4 | 1 … 4 | `1 2 3 4` |
+
+   **(b) An array of five fruit names**
+
+   An array of **string pointers** — each element points to a string literal.
    ```c
-   #include <stdio.h>
+      #include <stdio.h>
 
-   int main(void) {
-       char *fruits[5] = {"Mango", "Banana", "Jackfruit", "Litchi", "Guava"};
-       int i;
+      int main(void) {
+          char *fruits[5] = {"Mango", "Banana", "Jackfruit", "Litchi", "Guava"};
+          int i;
 
-       printf("List of fruits:\n");
-       for (i = 0; i < 5; i++)
-           printf("%d. %s\n", i + 1, fruits[i]);
-       return 0;
-   }
+          printf("Five fruits:\n");
+          for (i = 0; i < 5; i++)
+              printf("%d. %s\n", i + 1, fruits[i]);
+
+          return 0;
+      }
+   ```
+   ```
+      Five fruits:
+      1. Mango
+      2. Banana
+      3. Jackfruit
+      4. Litchi
+      5. Guava
    ```
 
-   - `char *fruits[5]` is an array of five pointers, each pointing to a string literal. A 2-D form `char fruits[5][20]` would also work and allows the strings to be modified.
+   **The other way — a 2-D character array**
+   ```c
+      char fruits[5][20] = {"Mango", "Banana", "Jackfruit", "Litchi", "Guava"};
+   ```
+
+   | | `char *fruits[5]` | `char fruits[5][20]` |
+   |---|---|---|
+   | Memory | Five pointers to string literals | A fixed 5 × 20 block = 100 bytes |
+   | Can the text be changed? | **No** — string literals are read-only | **Yes** |
+   | Can a name be reassigned? | **Yes** — `fruits[0] = "Papaya";` | No — must use `strcpy` |
+   | Length limit | None | 19 characters + the `\0` |
+
+   Points to note
+   - `%s` prints a whole string; `%c` prints one character. Mixing them up is a common slip.
+   - Writing `fruits[0][0] = 'P';` with the **pointer** version is undefined behaviour and usually crashes, because string literals live in read-only memory.
 
 38. **Write a program in any language that takes two matrices A and B as inputs ensure your code handles matrices of different dimensions—**
    **A) Find matrices C that is multiplication A and B.**
@@ -1363,29 +2522,75 @@ Answer:
 
 39. **Write a function to find the smallest element from an array.** *[Combined Bank Assistant Programmer 09.06.2023 compact it 492 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int findSmallest(int a[], int n) {
-        int i, min = a[0];               // start with the first element
-        for (i = 1; i < n; i++)
-            if (a[i] < min)
-                min = a[i];
-        return min;
-    }
+      int findSmallest(int a[], int n) {
+          int i, min = a[0];              /* start with the FIRST element */
+          for (i = 1; i < n; i++)
+              if (a[i] < min)
+                  min = a[i];
+          return min;
+      }
 
-    int main(void) {
-        int a[] = {45, 12, 78, 3, 56, 91};
-        printf("Smallest element = %d\n", findSmallest(a, 6));
-        return 0;
-    }
-    ```
+      int main(void) {
+          int a[] = {45, 12, 78, 3, 56, 91};
+          int n = sizeof(a) / sizeof(a[0]);
 
-    - Output: `Smallest element = 3`.
-    - Initialising `min` to `a[0]` rather than to a large constant keeps the function correct for any range of values.
-    - Time `O(n)` with `n − 1` comparisons, space `O(1)`.
+          printf("Smallest element = %d\n", findSmallest(a, n));
+          return 0;
+      }
+   ```
+
+   ```
+      Smallest element = 3
+   ```
+
+   Dry run on `{45, 12, 78, 3, 56, 91}`
+
+   | i | a[i] | a[i] < min? | min after |
+   |---|---|---|---|
+   | init | — | — | **45** |
+   | 1 | 12 | **Yes** | **12** |
+   | 2 | 78 | No | 12 |
+   | 3 | 3 | **Yes** | **3** |
+   | 4 | 56 | No | 3 |
+   | 5 | 91 | No | **3** |
+
+   **Why `min = a[0]` and not a large constant**
+   ```
+      Some people write :   int min = 999999;
+
+      That breaks the moment the array contains a value larger
+      than 999999 - the function then returns 999999, which is
+      not even in the array.
+
+      Starting with a[0] is ALWAYS correct, whatever the values,
+      because a[0] is guaranteed to be a real element.
+   ```
+
+   Complexity
+   ```
+      Comparisons : n - 1
+      Time        : O(n)   - optimal; you must see every element
+      Space       : O(1)
+   ```
+
+   Finding the minimum **and** its position
+   ```c
+      void findMinAndIndex(int a[], int n, int *min, int *pos) {
+          *min = a[0];  *pos = 0;
+          for (int i = 1; i < n; i++)
+              if (a[i] < *min) { *min = a[i]; *pos = i; }
+      }
+   ```
+   - When a function must return **two** values, pointers are the C way to do it.
+
+   Points to note
+   - The function needs `n` as a separate parameter because an **array parameter decays into a pointer** in C — inside the function, `sizeof(a)` gives the size of a pointer, not of the array.
+   - The same loop with `>` instead of `<` finds the **largest** element.
 
 40. **Suppose you have an array. The array contains elements from 0 to 10. This array also contains 0. To replace these 0s, write a program in C/C++ language.** *[BTCL Assistant Manager (Technical) 2023 compact it 593 (ET: BUET)]*
 
@@ -1472,63 +2677,156 @@ Answer: The array should hold 1 to 10 once each, but some entries were replaced 
 ```
 *[BIWTA Assistant Engineer (CSE) 24.02.2023 compact it 457 (ET: BUET)]*
 
-    Answer: Row `i` has `2i − 1` characters, and the digits alternate starting from 0. So the character at column `j` is 0 when `j` is odd and 1 when `j` is even.
+   Answer: Each row grows by two characters, and the digits alternate between 0 and 1 starting with 0.
 
-    ```c
-    #include <stdio.h>
+   Reading the pattern
+   ```
+      row 1 :  0              1 character   = 2(1) - 1
+      row 2 :  010            3 characters  = 2(2) - 1
+      row 3 :  01010          5 characters  = 2(3) - 1
 
-    int main(void) {
-        int n = 3, i, j;
+      RULE : row i has (2i - 1) characters.
+             Column j is 0 when j is ODD, 1 when j is EVEN.
+   ```
 
-        for (i = 1; i <= n; i++) {
-            for (j = 1; j <= 2 * i - 1; j++)
-                printf("%d", j % 2 == 1 ? 0 : 1);
-            printf("\n");
-        }
-        return 0;
-    }
-    ```
+   ```c
+      #include <stdio.h>
 
-    Output
-    ```
-    0
-    010
-    01010
-    ```
+      int main(void) {
+          int n = 3, i, j;
 
-    - Row 1 has 1 character, row 2 has 3, row 3 has 5 — the odd numbers, which is `2i − 1`.
-    - Time complexity `O(n²)`.
+          for (i = 1; i <= n; i++) {
+              for (j = 1; j <= 2 * i - 1; j++)          /* 1, 3, 5 chars */
+                  printf("%d", j % 2 == 1 ? 0 : 1);     /* odd j -> 0    */
+              printf("\n");
+          }
+          return 0;
+      }
+   ```
+
+   Output
+   ```
+      0
+      010
+      01010
+   ```
+
+   Checking each row
+
+   | Row i | 2i − 1 | j values | j odd/even | Printed |
+   |---|---|---|---|---|
+   | 1 | 1 | 1 | odd | `0` |
+   | 2 | 3 | 1, 2, 3 | odd, even, odd | `010` |
+   | 3 | 5 | 1 … 5 | o,e,o,e,o | `01010` |
+
+   The same thing with a toggling variable
+   ```c
+      for (i = 1; i <= n; i++) {
+          int val = 0;                      /* every row starts with 0 */
+          for (j = 1; j <= 2 * i - 1; j++) {
+              printf("%d", val);
+              val = !val;                   /* flip for the next column */
+          }
+          printf("\n");
+      }
+   ```
+
+   **Compare with the other common alternating pattern**
+   ```
+      THIS question :  depends on j only       ->  0 / 010 / 01010
+         printf("%d", j % 2 == 1 ? 0 : 1);
+
+      Floyd-style   :  depends on (i + j)      ->  1 / 01 / 101 / 0101
+         printf("%d", (i + j) % 2 == 0 ? 1 : 0);
+
+      The difference is whether the starting digit changes
+      from row to row. Here it does not - every row starts at 0.
+   ```
+
+   Points to note
+   - Complexity: the characters printed total `1 + 3 + 5 + … + (2n−1) = n²`, so **O(n²)**.
+   - **The method for every pattern**: write the row index beside each line, count the characters per row (that gives the inner loop's limit), then work out what decides each character (that gives what goes inside).
 
 43. **Write a C code that show factorial of a number.** *[BITAC Assistant Programmer 27.10.2023 compact it 561 (ET: BUTEX)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   What factorial means
+   ```
+      n!  =  n x (n-1) x (n-2) x ... x 2 x 1
 
-    int main(void) {
-        int n, i;
-        unsigned long long fact = 1;
+      5!  =  5 x 4 x 3 x 2 x 1  =  120
+      0!  =  1   (by definition)
+   ```
 
-        printf("Enter a number: ");
-        scanf("%d", &n);
+   ```c
+      #include <stdio.h>
 
-        if (n < 0) {
-            printf("Factorial is not defined for negative numbers\n");
-            return 0;
-        }
+      int main(void) {
+          int n, i;
+          unsigned long long fact = 1;       /* must start at 1, not 0 */
 
-        for (i = 1; i <= n; i++)
-            fact *= i;
+          printf("Enter a number: ");
+          scanf("%d", &n);
 
-        printf("Factorial of %d = %llu\n", n, fact);
-        return 0;
-    }
-    ```
+          if (n < 0) {
+              printf("Factorial is not defined for negative numbers\n");
+              return 0;
+          }
 
-    - For `n = 5` the output is `120`, since `5! = 5 × 4 × 3 × 2 × 1`.
-    - `fact` starts at 1 so that `0!` correctly gives 1 without any special case.
-    - Time `O(n)`, space `O(1)`.
+          for (i = 1; i <= n; i++)
+              fact *= i;
+
+          printf("Factorial of %d = %llu\n", n, fact);
+          return 0;
+      }
+   ```
+
+   Dry run for `n = 5`
+
+   | i | fact = fact × i | fact |
+   |---|---|---|
+   | start | — | **1** |
+   | 1 | 1 × 1 | 1 |
+   | 2 | 1 × 2 | 2 |
+   | 3 | 2 × 3 | 6 |
+   | 4 | 6 × 4 | 24 |
+   | 5 | 24 × 5 | **120** |
+
+   ```
+      Enter a number: 5
+      Factorial of 5 = 120
+   ```
+   ```
+      Enter a number: 0
+      Factorial of 0 = 1       <- the loop never runs, so fact stays 1.
+                                  This is WHY fact must start at 1.
+   ```
+
+   The recursive version
+   ```c
+      unsigned long long factorial(int n) {
+          if (n == 0 || n == 1) return 1;      /* base case */
+          return n * factorial(n - 1);         /* n! = n x (n-1)! */
+      }
+   ```
+
+   | | Iterative | Recursive |
+   |---|---|---|
+   | Time | O(n) | O(n) |
+   | Space | **O(1)** | **O(n)** — one stack frame per call |
+   | Risk | None | Stack overflow for very large n |
+
+   **Overflow limits — the most important practical point**
+
+   | Type | Largest safe n | Reason |
+   |---|---|---|
+   | `int` (32-bit) | **12** | 13! = 6,227,020,800 does not fit |
+   | `long long` (64-bit) | **20** | 21! does not fit |
+
+   Points to note
+   - Always use `unsigned long long` and print it with **`%llu`**. Using `%d` with a `long long` prints garbage.
+   - `0! = 1` is not a quirk — it is what makes formulas like `nCr = n! / (r!(n−r)!)` work when r = 0.
 
 44. **Write a C Program to delete duplicate element from array.** *[BEPZA Programmer 03.11.2023 compact it 561 (ET: N/A)]*
 
@@ -1571,238 +2869,608 @@ Answer:
 
 45. **Given two integers A and B as input write a program to compute the least common multiple of A and B.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 436 (ET: BIBM)]*
 
-Answer: The relation `LCM(a,b) × GCD(a,b) = a × b` gives the fastest route — find the GCD by Euclid's algorithm, then divide.
+   Answer: The fastest route to the **LCM** is through the **GCD**, using the identity
+   ```
+      LCM(a, b)  x  GCD(a, b)  =  a x b
 
-    ```c
-    #include <stdio.h>
+      ->  LCM(a, b)  =  (a x b) / GCD(a, b)
+   ```
 
-    int gcd(int a, int b) {
-        while (b != 0) {                 // Euclid's algorithm
-            int temp = b;
-            b = a % b;
-            a = temp;
-        }
-        return a;
-    }
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int a, b, result;
+      int gcd(int a, int b) {
+          while (b != 0) {                 /* Euclid's algorithm */
+              int temp = b;
+              b = a % b;
+              a = temp;
+          }
+          return a;
+      }
 
-        printf("Enter two integers: ");
-        scanf("%d %d", &a, &b);
+      int main(void) {
+          int a, b;
+          long long lcm;
 
-        result = (a / gcd(a, b)) * b;    // divide first to avoid overflow
+          printf("Enter two integers: ");
+          scanf("%d %d", &a, &b);
 
-        printf("LCM of %d and %d = %d\n", a, b, result);
-        return 0;
-    }
-    ```
+          lcm = (long long)(a / gcd(a, b)) * b;   /* divide FIRST */
 
-    Example with `a = 12, b = 18`
-    - `gcd(12,18)`: `18 % 12 = 6`, `12 % 6 = 0` → GCD = 6
-    - `LCM = (12 / 6) × 18 = 2 × 18 = 36`
+          printf("GCD = %d\n", gcd(a, b));
+          printf("LCM = %lld\n", lcm);
+          return 0;
+      }
+   ```
 
-    - Dividing before multiplying (`a / gcd * b` rather than `a * b / gcd`) avoids overflow when `a` and `b` are large.
-    - Time complexity `O(log(min(a,b)))` for the GCD.
+   Worked example — `a = 12, b = 18`
+   ```
+      GCD by Euclid :
+         gcd(12, 18) -> gcd(18, 12) -> gcd(12, 6) -> gcd(6, 0) = 6
+
+      LCM = 12 x 18 / 6 = 216 / 6 = 36
+
+      Check : 36 is divisible by 12 (3x) and by 18 (2x),
+              and no smaller number is.    ✓
+   ```
+
+   The Euclid loop, step by step
+
+   | Pass | a | b | a % b | next a | next b |
+   |---|---|---|---|---|---|
+   | 1 | 12 | 18 | 12 | 18 | 12 |
+   | 2 | 18 | 12 | 6 | 12 | 6 |
+   | 3 | 12 | 6 | 0 | 6 | **0** → stop |
+
+   **Why divide before multiplying**
+   ```
+      WRONG :  lcm = (a * b) / gcd(a, b);
+
+               a * b is computed FIRST. For a = b = 100000 that
+               is 10^10, which OVERFLOWS a 32-bit int before the
+               division ever happens.
+
+      RIGHT :  lcm = (a / gcd(a, b)) * b;
+
+               a / gcd is always exact (gcd divides a), and the
+               intermediate value stays small.
+   ```
+
+   The naive alternative, for comparison
+   ```c
+      int lcm = (a > b) ? a : b;
+      while (1) {
+          if (lcm % a == 0 && lcm % b == 0) break;
+          lcm++;
+      }
+   ```
+   - Correct, but it may loop millions of times. The GCD method is **O(log min(a,b))**.
+
+   Points to note
+   - The identity `LCM × GCD = a × b` holds for **two** numbers only. For three or more, apply it pairwise: `lcm(a,b,c) = lcm(lcm(a,b), c)`.
+   - If either number is 0, LCM is undefined (and the code would divide by zero), so a defensive version checks for that first.
 
 46. **(খ) এমন একটি C program লিখুন যা একটি array তৈরি করে কতগুলো ডেটা রাখবে, তারপর ফলাফল হিসেবে ডেটাগুলোকে বিপরীত দিক থেকে print করবে।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 600 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int a[100], n, i;
+      int main(void) {
+          int a[100], n, i;
 
-        printf("How many elements? ");
-        scanf("%d", &n);
+          printf("How many elements? ");
+          scanf("%d", &n);
 
-        printf("Enter %d elements: ", n);
-        for (i = 0; i < n; i++)
-            scanf("%d", &a[i]);
+          printf("Enter %d elements: ", n);
+          for (i = 0; i < n; i++)
+              scanf("%d", &a[i]);
 
-        printf("Elements in reverse order: ");
-        for (i = n - 1; i >= 0; i--)     // start at the last index
-            printf("%d ", a[i]);
+          printf("Elements in reverse order: ");
+          for (i = n - 1; i >= 0; i--)        /* start at the LAST index */
+              printf("%d ", a[i]);
+          printf("\n");
 
-        return 0;
-    }
-    ```
+          return 0;
+      }
+   ```
 
-    - For input `10 20 30 40 50` the output is `50 40 30 20 10`.
-    - Only the printing order is reversed here; the array itself is unchanged. To actually reverse the stored array, swap `a[i]` with `a[n-1-i]` for `i` from 0 to `n/2`.
-    - Time `O(n)`, space `O(1)` beyond the array.
+   ```
+      How many elements? 5
+      Enter 5 elements: 10 20 30 40 50
+      Elements in reverse order: 50 40 30 20 10
+   ```
+
+   **কেন `i = n - 1` থেকে শুরু**
+   ```
+      C-তে array index 0 থেকে শুরু হয় :
+
+         a[0]  a[1]  a[2]  a[3]  a[4]
+          10    20    30    40    50
+                                   ^
+                      শেষ উপাদানের index = n - 1 = 4 , n নয়
+
+      `a[n]` লিখলে array-র সীমার বাইরে চলে যাবে - এটি
+      undefined behaviour, এবং C কোনো সতর্কবার্তাও দেবে না।
+   ```
+
+   Dry run — n = 5
+
+   | i | a[i] | ছাপা হলো |
+   |---|---|---|
+   | 4 | 50 | `50` |
+   | 3 | 40 | `40` |
+   | 2 | 30 | `30` |
+   | 1 | 20 | `20` |
+   | 0 | 10 | `10` |
+   | −1 | — | লুপ শেষ |
+
+   **Array-টিকে সত্যিই উল্টে দিতে চাইলে** (শুধু উল্টো করে ছাপা নয়)
+   ```c
+      int start = 0, end = n - 1, temp;
+      while (start < end) {
+          temp     = a[start];
+          a[start] = a[end];
+          a[end]   = temp;
+          start++;
+          end--;
+      }
+      /* এখন a নিজেই উল্টে গেছে */
+   ```
+   - দুই প্রান্ত থেকে এগিয়ে এসে অদলবদল করা হয়, তাই মাত্র **n/2** বার swap লাগে। সব উপাদান ঘুরিয়ে দিলে array আবার আগের অবস্থায় ফিরে যেত।
+
+   Points to note
+   - জটিলতা: **O(n)** সময়, **O(1)** জায়গা।
+   - এখানে array-র আকার 100 ধরা হয়েছে। ব্যবহারকারী 100-এর বেশি দিলে **buffer overflow** হবে, তাই বাস্তব প্রোগ্রামে `if (n > 100) ...` যাচাই বা `malloc()` ব্যবহার করা উচিত।
 
 47. **(খ) প্রথম দশটি Fibonacci number প্রদর্শনের জন্য একটি C program লিখুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 601 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   Fibonacci-র নিয়ম
+   ```
+      F(0) = 0 ,  F(1) = 1
+      F(n) = F(n-1) + F(n-2)
 
-    int main(void) {
-        int i, first = 0, second = 1, next;
+      অর্থাৎ প্রতিটি সংখ্যা তার আগের দুটি সংখ্যার যোগফল।
+   ```
 
-        printf("First 10 Fibonacci numbers:\n");
-        printf("%d %d ", first, second);
+   ```c
+      #include <stdio.h>
 
-        for (i = 3; i <= 10; i++) {
-            next = first + second;
-            printf("%d ", next);
-            first = second;
-            second = next;
-        }
-        return 0;
-    }
-    ```
+      int main(void) {
+          int i, first = 0, second = 1, next;
 
-    Output
-    ```
-    0 1 1 2 3 5 8 13 21 34
-    ```
+          printf("First 10 Fibonacci numbers:\n");
+          printf("%d %d ", first, second);      /* প্রথম দুটি আলাদাভাবে */
 
-    - Each term after the first two is the sum of the previous two: `F(n) = F(n−1) + F(n−2)`.
-    - Time `O(n)`, space `O(1)`. The recursive version would cost `O(2ⁿ)` because it recomputes the same terms.
+          for (i = 3; i <= 10; i++) {
+              next = first + second;
+              printf("%d ", next);
+              first  = second;                  /* এক ধাপ এগোও */
+              second = next;
+          }
+          printf("\n");
+          return 0;
+      }
+   ```
+
+   Output
+   ```
+      First 10 Fibonacci numbers:
+      0 1 1 2 3 5 8 13 21 34
+   ```
+
+   Dry run
+
+   | i | next = first + second | ছাপা হলো | first | second |
+   |---|---|---|---|---|
+   | শুরু | — | 0, 1 | 0 | 1 |
+   | 3 | 0 + 1 = 1 | **1** | 1 | 1 |
+   | 4 | 1 + 1 = 2 | **2** | 1 | 2 |
+   | 5 | 1 + 2 = 3 | **3** | 2 | 3 |
+   | 6 | 2 + 3 = 5 | **5** | 3 | 5 |
+   | 7 | 3 + 5 = 8 | **8** | 5 | 8 |
+   | 8 | 5 + 8 = 13 | **13** | 8 | 13 |
+   | 9 | 8 + 13 = 21 | **21** | 13 | 21 |
+   | 10 | 13 + 21 = 34 | **34** | 21 | 34 |
+
+   আরও পরিচ্ছন্ন একটি সংস্করণ
+   ```c
+      long long a = 0, b = 1, next;
+      for (int i = 0; i < 10; i++) {
+          printf("%lld ", a);
+          next = a + b;
+          a = b;
+          b = next;
+      }
+   ```
+   - এখানে প্রথম দুটি সংখ্যা আলাদা করে ছাপতে হয় না — লুপই সব সামলায়।
+
+   Recursive সংস্করণ ও তার সমস্যা
+   ```c
+      int fib(int n) {
+          if (n <= 1) return n;
+          return fib(n-1) + fib(n-2);
+      }
+   ```
+   ```
+      এটি সহজ দেখায়, কিন্তু জটিলতা O(2^n) -
+      একই মান বারবার হিসাব হয়।
+
+      fib(5) গণনায় fib(3) দুবার, fib(2) তিনবার হিসাব হয়।
+      n = 50 হলে ২০০ কোটিরও বেশি কল লাগে - মিনিটের পর মিনিট।
+
+      Iterative সংস্করণ O(n) - সঙ্গে সঙ্গে উত্তর দেয়।
+   ```
+
+   Points to note
+   - Fibonacci খুব দ্রুত বড় হয় — **F(47) ৩২-বিট `int`-এ আর আঁটে না**। তাই `long long` ব্যবহার করা নিরাপদ।
+   - পরপর দুটি Fibonacci সংখ্যার অনুপাত **সোনালি অনুপাত (golden ratio) ≈ 1.618**-এর দিকে এগোয়।
 
 48. **Write a C program: x - \frac{x^3}{3} + \frac{x^5}{5} - \dots** *[MGMCL Assistant Manager (ICT) 20.05.2022 compact it 650 (ET: BUET)]*
 
-Answer: This is the arctan (Gregory-Leibniz) series. The denominators are odd numbers, not factorials, and the signs alternate.
+   Answer: This is the **arctan series** (the Gregory–Leibniz series). The denominators are **odd numbers**, not factorials, and the signs alternate.
+   ```
+      arctan(x)  =  x  -  x^3/3  +  x^5/5  -  x^7/7  + ...
+                          ^^^^^      ^^^^^
+                       denominator is 3, not 3!
+   ```
 
-    ```c
-    #include <stdio.h>
-    #include <math.h>
+   ```c
+      #include <stdio.h>
+      #include <math.h>
 
-    int main(void) {
-        float x, sum = 0;
-        int i, n, sign = 1, power = 1;
+      int main(void) {
+          float x, sum = 0;
+          int i, n, sign = 1, power = 1;
 
-        printf("Enter x and number of terms n: ");
-        scanf("%f %d", &x, &n);
+          printf("Enter x and number of terms n: ");
+          scanf("%f %d", &x, &n);
 
-        for (i = 1; i <= n; i++) {
-            sum += sign * pow(x, power) / power;
-            sign = -sign;                // flip the sign each term
-            power += 2;                  // 1, 3, 5, 7, ...
-        }
+          for (i = 1; i <= n; i++) {
+              sum += sign * pow(x, power) / power;
+              sign  = -sign;                /* flip + / -          */
+              power += 2;                   /* 1, 3, 5, 7, ...     */
+          }
 
-        printf("Sum of the series = %.5f\n", sum);
-        return 0;
-    }
-    ```
+          printf("Sum of the series = %.6f\n", sum);
+          return 0;
+      }
+   ```
 
-    - Term `i` is `± x^(2i−1) / (2i−1)`, so `power` advances by 2 and `sign` flips every pass.
-    - For `x = 1` this series converges to `π/4`, though very slowly.
-    - Time complexity `O(n)`.
+   Dry run for `x = 1, n = 5`
+
+   | i | sign | power | term = sign · x^p / p | sum |
+   |---|---|---|---|---|
+   | 1 | + | 1 | +1/1 = +1.00000 | **1.00000** |
+   | 2 | − | 3 | −1/3 = −0.33333 | 0.66667 |
+   | 3 | + | 5 | +1/5 = +0.20000 | 0.86667 |
+   | 4 | − | 7 | −1/7 = −0.14286 | 0.72381 |
+   | 5 | + | 9 | +1/9 = +0.11111 | **0.83492** |
+
+   ```
+      True value of arctan(1) = pi/4 = 0.785398...
+   ```
+
+   **A famous use — computing π**
+   ```
+      arctan(1) = pi / 4
+
+      So :  pi = 4 x (1 - 1/3 + 1/5 - 1/7 + 1/9 - ...)
+
+      But this converges VERY slowly - about 500 terms are
+      needed for just 2 correct decimal places. It is famous
+      for its elegance, not its speed.
+   ```
+
+   Avoiding `pow()` with a recurrence
+   ```c
+      float term = x, x2 = x * x;
+      sum = 0;
+      for (i = 1; i <= n; i++) {
+          sum += sign * term / (2 * i - 1);
+          term *= x2;                     /* x^1 -> x^3 -> x^5 ... */
+          sign = -sign;
+      }
+   ```
+   - This replaces a `pow()` call per term with one multiplication, making the program **O(n)** instead of O(n log n), and it avoids `pow()`'s rounding error.
+
+   Points to note
+   - **Do not confuse this with the `sin x` series**, which looks similar but has **factorials** in the denominators: `x − x³/3! + x⁵/5! − …`. Here it is just 3, 5, 7.
+   - The series only converges for **|x| ≤ 1**. For larger x it diverges and the program returns nonsense.
+   - Compile with **`-lm`** when using `math.h`.
 
 49. **C program to find sum of odd numbers from 1 to n.** *[NSDA Assistant Programmer Date: 04-03-2022 compact it 656 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   The logic
+   - Start at 1 (the first odd number) and step by **2**, so every value visited is odd. No `if` test is needed.
 
-    int main(void) {
-        int n, i, sum = 0;
+   ```c
+      #include <stdio.h>
 
-        printf("Enter n: ");
-        scanf("%d", &n);
+      int main(void) {
+          int n, i, sum = 0;
 
-        for (i = 1; i <= n; i += 2)      // step by 2 to hit only odd numbers
-            sum += i;
+          printf("Enter n: ");
+          scanf("%d", &n);
 
-        printf("Sum of odd numbers from 1 to %d = %d\n", n, sum);
-        return 0;
-    }
-    ```
+          for (i = 1; i <= n; i += 2)      /* 1, 3, 5, 7, ... */
+              sum += i;
 
-    - For `n = 10` the sum is `1 + 3 + 5 + 7 + 9 = 25`.
-    - Interesting property: the sum of the first `k` odd numbers is exactly `k²`, so for `n = 10` there are 5 odd numbers and the sum is `5² = 25`.
-    - Time `O(n/2) = O(n)`, space `O(1)`.
+          printf("Sum of odd numbers from 1 to %d = %d\n", n, sum);
+          return 0;
+      }
+   ```
+
+   Dry run for `n = 10`
+
+   | Step | i | sum before | sum after |
+   |---|---|---|---|
+   | 1 | 1 | 0 | **1** |
+   | 2 | 3 | 1 | **4** |
+   | 3 | 5 | 4 | **9** |
+   | 4 | 7 | 9 | **16** |
+   | 5 | 9 | 16 | **25** |
+   | — | 11 | loop ends (11 > 10) | **25** |
+
+   ```
+      Enter n: 10
+      Sum of odd numbers from 1 to 10 = 25
+   ```
+
+   **A beautiful property — the answer is always a perfect square**
+   ```
+      1                   = 1  = 1^2
+      1 + 3               = 4  = 2^2
+      1 + 3 + 5           = 9  = 3^2
+      1 + 3 + 5 + 7       = 16 = 4^2
+      1 + 3 + 5 + 7 + 9   = 25 = 5^2
+
+      The sum of the first k odd numbers is exactly  k^2.
+   ```
+   Seen as a picture:
+   ```
+      * . . . .      Each new odd number adds an L-shaped
+      * * . . .      border to a square, turning a k x k
+      * * * . .      square into a (k+1) x (k+1) square.
+      * * * * .      The added border has 2k + 1 cells -
+      * * * * *      which is the next odd number.
+   ```
+
+   So the whole program collapses to **O(1)**
+   ```c
+      int k = (n + 1) / 2;        /* how many odd numbers up to n */
+      sum = k * k;
+   ```
+   ```
+      n = 10 :  k = 5 ,  sum = 25   ✓
+      n = 9  :  k = 5 ,  sum = 25   ✓  (same, since 10 is even)
+   ```
+
+   Points to note
+   - The companion result for **even** numbers up to n is `k(k+1)` where `k = n/2`.
+   - Writing the closed formula alongside the loop shows you understand the mathematics, which earns more than the loop alone.
 
 50. **Determine whwther a given number is prime or not?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 682 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   What makes a number prime
+   - It must be **greater than 1** and divisible **only by 1 and itself**. So 1 is not prime, 2 is the only even prime, and 4, 6, 8, 9 … are composite.
 
-    int main(void) {
-        int n, i, isPrime = 1;
+   ```c
+      #include <stdio.h>
 
-        printf("Enter a number: ");
-        scanf("%d", &n);
+      int main(void) {
+          int n, i, isPrime = 1;
 
-        if (n < 2) isPrime = 0;
-        else
-            for (i = 2; i * i <= n; i++)
-                if (n % i == 0) { isPrime = 0; break; }
+          printf("Enter a number: ");
+          scanf("%d", &n);
 
-        if (isPrime) printf("%d is a prime number\n", n);
-        else         printf("%d is not a prime number\n", n);
-        return 0;
-    }
-    ```
+          if (n < 2)
+              isPrime = 0;                     /* 0, 1 and negatives are not prime */
+          else
+              for (i = 2; i * i <= n; i++)     /* test up to sqrt(n) */
+                  if (n % i == 0) { isPrime = 0; break; }
 
-    - A prime number is greater than 1 and divisible only by 1 and itself.
-    - Checking divisors up to `√n` is enough, because a factor larger than `√n` must pair with one smaller than `√n`, which would already have been found.
-    - Time complexity `O(√n)`, space `O(1)`.
+          if (isPrime) printf("%d is a prime number\n", n);
+          else         printf("%d is NOT a prime number\n", n);
+
+          return 0;
+      }
+   ```
+
+   Dry run for `n = 29`
+
+   | i | i × i | i×i ≤ 29? | 29 % i | Action |
+   |---|---|---|---|---|
+   | 2 | 4 | Yes | 1 | continue |
+   | 3 | 9 | Yes | 2 | continue |
+   | 4 | 16 | Yes | 1 | continue |
+   | 5 | 25 | Yes | 4 | continue |
+   | 6 | 36 | **No** | — | loop ends → **PRIME** |
+
+   Dry run for `n = 91` (a number that *looks* prime)
+
+   | i | 91 % i | Action |
+   |---|---|---|
+   | 2 | 1 | continue |
+   | 3 | 1 | continue |
+   | 4 | 3 | continue |
+   | 5 | 1 | continue |
+   | 6 | 1 | continue |
+   | **7** | **0** | **divisor found → NOT prime** (91 = 7 × 13) |
+
+   **Why testing up to √n is enough**
+   ```
+      If n = a x b and BOTH a > sqrt(n) and b > sqrt(n),
+      then a x b > n - which is impossible.
+
+      So at least one factor is always <= sqrt(n).
+
+      For n = 10000, that means testing 100 numbers instead
+      of 10000 - a hundredfold saving.
+   ```
+
+   An even faster version
+   ```c
+      if (n < 2)      return 0;
+      if (n == 2)     return 1;
+      if (n % 2 == 0) return 0;              /* all other evens rejected */
+      for (int i = 3; i * i <= n; i += 2)    /* only ODD divisors */
+          if (n % i == 0) return 0;
+      return 1;
+   ```
+
+   Points to note
+   - Use **`i * i <= n`**, not `i <= sqrt(n)`. Calling `sqrt()` every iteration is slower and mixes floating-point rounding into an integer problem.
+   - Complexity: **O(√n)** time, **O(1)** space.
 
 51. **Find the most significant number in an array of N elements.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 683 (ET: N/A)]*
 
-Answer: "Most significant" here means the largest value in the array.
+   Answer: "Most significant" here means the **largest value** in the array.
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int a[100], n, i, max;
+      int main(void) {
+          int a[100], n, i, max;
 
-        printf("Enter number of elements: ");
-        scanf("%d", &n);
-        printf("Enter %d elements: ", n);
-        for (i = 0; i < n; i++) scanf("%d", &a[i]);
+          printf("Enter number of elements: ");
+          scanf("%d", &n);
 
-        max = a[0];
-        for (i = 1; i < n; i++)
-            if (a[i] > max) max = a[i];
+          printf("Enter %d elements: ", n);
+          for (i = 0; i < n; i++)
+              scanf("%d", &a[i]);
 
-        printf("Largest (most significant) element = %d\n", max);
-        return 0;
-    }
-    ```
+          max = a[0];                      /* assume the first is largest */
+          for (i = 1; i < n; i++)
+              if (a[i] > max)
+                  max = a[i];
 
-    - Time complexity `O(n)` with `n − 1` comparisons, which is the theoretical minimum for finding a maximum.
-    - If "most significant digit" of a number is meant instead, repeatedly divide the number by 10 until it falls below 10; the remaining value is that digit.
+          printf("Largest (most significant) element = %d\n", max);
+          return 0;
+      }
+   ```
+
+   Sample run
+   ```
+      Enter number of elements: 6
+      Enter 6 elements: 34 7 92 15 68 23
+      Largest (most significant) element = 92
+   ```
+
+   Dry run
+
+   | i | a[i] | a[i] > max? | max after |
+   |---|---|---|---|
+   | init | — | — | **34** |
+   | 1 | 7 | No | 34 |
+   | 2 | 92 | **Yes** | **92** |
+   | 3 | 15 | No | 92 |
+   | 4 | 68 | No | 92 |
+   | 5 | 23 | No | **92** |
+
+   **Why `max = a[0]` and not `max = 0`**
+   ```
+      Array of all negative numbers : {-5, -2, -9}
+
+         max = 0  ->  nothing beats 0, so the answer is 0,
+                      a value NOT IN THE ARRAY.     WRONG
+         max = a[0] = -5  ->  -2 beats it, answer -2.  CORRECT
+   ```
+
+   Complexity
+   ```
+      Comparisons : n - 1
+      Time        : O(n)   - and this is OPTIMAL. You cannot name
+                             the largest element without looking
+                             at every one of them.
+      Space       : O(1)
+   ```
+
+   Points to note
+   - If the question had meant the **most significant digit** of a number instead, the method is different — keep dividing by 10 until a single digit remains: `while (n >= 10) n /= 10;`. Read the wording carefully.
+   - Sorting the array and taking the last element also works, but costs **O(n log n)** to answer a question that needs only **O(n)**.
 
 52. **Determine even or odd numbers.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 684 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   The test
+   - `n % 2` gives the remainder on division by 2. A remainder of **0 means even**, anything else means **odd**.
 
-    int main(void) {
-        int n, i;
+   **(a) For a single number**
+   ```c
+      #include <stdio.h>
 
-        printf("Enter n: ");
-        scanf("%d", &n);
+      int main(void) {
+          int n;
+          printf("Enter a number: ");
+          scanf("%d", &n);
 
-        printf("Even numbers: ");
-        for (i = 1; i <= n; i++)
-            if (i % 2 == 0) printf("%d ", i);
+          if (n % 2 == 0)
+              printf("%d is EVEN\n", n);
+          else
+              printf("%d is ODD\n", n);
 
-        printf("\nOdd numbers: ");
-        for (i = 1; i <= n; i++)
-            if (i % 2 != 0) printf("%d ", i);
+          return 0;
+      }
+   ```
 
-        return 0;
-    }
-    ```
+   **(b) Separating all numbers from 1 to n**
+   ```c
+      #include <stdio.h>
 
-    - For a single number, `if (n % 2 == 0)` decides it directly.
-    - The modulus operator `%` returns the remainder, so a remainder of 0 on division by 2 means even.
-    - Time complexity `O(n)`.
+      int main(void) {
+          int n, i;
+          printf("Enter n: ");
+          scanf("%d", &n);
+
+          printf("Even numbers: ");
+          for (i = 2; i <= n; i += 2)       /* step by 2 - no test needed */
+              printf("%d ", i);
+
+          printf("\nOdd numbers:  ");
+          for (i = 1; i <= n; i += 2)
+              printf("%d ", i);
+          printf("\n");
+
+          return 0;
+      }
+   ```
+
+   ```
+      Enter n: 10
+      Even numbers: 2 4 6 8 10
+      Odd numbers:  1 3 5 7 9
+   ```
+
+   Two ways to write the loop
+
+   | Method | Code | Work done |
+   |---|---|---|
+   | Test every number | `for (i=1;i<=n;i++) if (i%2==0) ...` | n iterations, half wasted |
+   | **Step by 2** | `for (i=2;i<=n;i+=2) ...` | **n/2** iterations, none wasted |
+
+   The bitwise alternative
+   ```
+      Every odd number has its LAST BIT set to 1 :
+
+          8 = 1000  ->  last bit 0  ->  even
+         15 = 1111  ->  last bit 1  ->  odd
+
+      if (n & 1)   ->  odd
+   ```
+   - This is faster than `%` and **safer with negatives**: in C, `-7 % 2` is `-1`, so a test written as `if (n % 2 == 1)` would wrongly call −7 even. `n & 1` never has that problem.
+
+   Points to note
+   - Always write the test as **`if (n % 2 == 0)`** (checking for even), not `if (n % 2 == 1)`.
+   - Complexity: **O(1)** for a single number, **O(n)** for the range.
 
 53. **Print the following matrix using for loop.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 682 (ET: N/A)]*
 ```text
@@ -1813,68 +3481,141 @@ Answer:
 55555
 ```
 
-    Answer: Row `i` prints the digit `i` exactly `i` times.
+   Answer: Row `i` prints the **digit `i`**, exactly **`i` times**.
 
-    ```c
-    #include <stdio.h>
+   Reading the pattern
+   ```
+      row 1 :  1          1 character,  the digit 1
+      row 2 :  22         2 characters, the digit 2
+      row 3 :  333        3 characters, the digit 3
+      row 4 :  4444       4 characters, the digit 4
+      row 5 :  55555      5 characters, the digit 5
 
-    int main(void) {
-        int n = 5, i, j;
+      RULE :  row i  ->  print i , i times
+   ```
 
-        for (i = 1; i <= n; i++) {
-            for (j = 1; j <= i; j++)
-                printf("%d", i);         // print the row number, not j
-            printf("\n");
-        }
-        return 0;
-    }
-    ```
+   ```c
+      #include <stdio.h>
 
-    Output
-    ```
-    1
-    22
-    333
-    4444
-    55555
-    ```
+      int main(void) {
+          int n = 5, i, j;
 
-    - The key detail is that the inner loop prints `i` (the row number) and not `j` — printing `j` would give `1`, `12`, `123` instead.
-    - Time complexity `O(n²)`.
+          for (i = 1; i <= n; i++) {          /* row number    */
+              for (j = 1; j <= i; j++)        /* i characters  */
+                  printf("%d", i);            /* print i, NOT j */
+              printf("\n");
+          }
+          return 0;
+      }
+   ```
+
+   Output
+   ```
+      1
+      22
+      333
+      4444
+      55555
+   ```
+
+   Tracing the loops
+
+   | i (row) | j runs | printed each time | Line |
+   |---|---|---|---|
+   | 1 | 1 | `1` | `1` |
+   | 2 | 1, 2 | `2` | `22` |
+   | 3 | 1, 2, 3 | `3` | `333` |
+   | 4 | 1 … 4 | `4` | `4444` |
+   | 5 | 1 … 5 | `5` | `55555` |
+
+   **The one line that decides the pattern**
+   ```
+      printf("%d", i);    ->   1 / 22 / 333 / 4444    (this question)
+      printf("%d", j);    ->   1 / 12 / 123 / 1234    (a different pattern)
+
+      The inner loop CONTROLS HOW MANY characters;
+      what is printed inside it decides WHICH character.
+   ```
+
+   Three variations of the same two loops
+
+   | Printed inside | Result |
+   |---|---|
+   | `printf("%d", i)` | `1 / 22 / 333 / 4444` |
+   | `printf("%d", j)` | `1 / 12 / 123 / 1234` |
+   | `printf("*")` | `* / ** / *** / ****` |
+
+   Points to note
+   - Complexity: the total characters printed are `1+2+…+n = n(n+1)/2`, so **O(n²)**.
+   - **The method for every pattern question**: write the row index beside each line, count the characters per row, then ask what is printed in each position. Those two answers give you the two loops.
 
 54. **ইউজার হতে 10 টি integer data input করে যে data গুলো 5 দ্বারা বিভাজ্য তাদের গড় মান নির্ণয় এর একটি program লিখুন।** *[DESCO Sub-Assistant Engineer (CSE) 16.09.2022 compact it 698 (ET: DPI)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int a[10], i, sum = 0, count = 0;
+      int main(void) {
+          int a[10], i, sum = 0, count = 0;
+          float average;
 
-        printf("Enter 10 integers: ");
-        for (i = 0; i < 10; i++)
-            scanf("%d", &a[i]);
+          printf("Enter 10 integers: ");
+          for (i = 0; i < 10; i++)
+              scanf("%d", &a[i]);
 
-        for (i = 0; i < 10; i++) {
-            if (a[i] % 5 == 0) {         // divisible by 5
-                sum += a[i];
-                count++;
-            }
-        }
+          for (i = 0; i < 10; i++) {
+              if (a[i] % 5 == 0) {         /* ৫ দ্বারা বিভাজ্য */
+                  sum   += a[i];
+                  count++;
+              }
+          }
 
-        if (count == 0)
-            printf("No number is divisible by 5\n");
-        else
-            printf("Count = %d, Sum = %d, Average = %.2f\n",
-                   count, sum, (float)sum / count);
-        return 0;
-    }
-    ```
+          if (count == 0)
+              printf("No number is divisible by 5\n");
+          else {
+              average = (float)sum / count;      /* cast অপরিহার্য */
+              printf("Count = %d, Sum = %d\n", count, sum);
+              printf("Average = %.2f\n", average);
+          }
+          return 0;
+      }
+   ```
 
-    - The `count == 0` check prevents division by zero when no input is divisible by 5.
-    - The cast `(float)sum` is needed, otherwise integer division would truncate the average.
-    - Time `O(n)`, space `O(n)` for the array.
+   Dry run — ইনপুট `10 7 25 3 40 11 15 8 50 9`
+
+   | i | a[i] | a[i] % 5 | বিভাজ্য? | sum | count |
+   |---|---|---|---|---|---|
+   | 0 | 10 | 0 | ✓ | 10 | 1 |
+   | 1 | 7 | 2 | ✗ | 10 | 1 |
+   | 2 | 25 | 0 | ✓ | 35 | 2 |
+   | 3 | 3 | 3 | ✗ | 35 | 2 |
+   | 4 | 40 | 0 | ✓ | 75 | 3 |
+   | 5 | 11 | 1 | ✗ | 75 | 3 |
+   | 6 | 15 | 0 | ✓ | 90 | 4 |
+   | 7 | 8 | 3 | ✗ | 90 | 4 |
+   | 8 | 50 | 0 | ✓ | 140 | 5 |
+   | 9 | 9 | 4 | ✗ | **140** | **5** |
+
+   ```
+      Average = 140 / 5 = 28.00
+   ```
+
+   **দুটি জিনিস না করলে প্রোগ্রাম ভুল হবে**
+   ```
+      ১. count == 0 পরীক্ষা
+         কোনো সংখ্যাই ৫ দ্বারা বিভাজ্য না হলে sum/count মানে
+         শূন্য দিয়ে ভাগ - প্রোগ্রাম ক্র্যাশ করবে বা `inf`/`nan` দেবে।
+
+      ২. (float) cast
+         sum ও count দুটোই int, তাই cast ছাড়া C INTEGER DIVISION
+         করবে।  142 / 5 = 28  (28.4 নয়) - দশমিক অংশ হারিয়ে যাবে।
+   ```
+
+   Points to note
+   - **`0 % 5 == 0`**, তাই শূন্যও ৫ দ্বারা বিভাজ্য হিসেবে গণ্য হবে। প্রশ্নে কেবল ধনাত্মক গুণিতক চাইলে `a[i] != 0` শর্তটিও যোগ করুন।
+   - আসলে array রাখার দরকারই নেই — input নেওয়ার সময়েই যোগ করে ফেলা যায়, তখন জায়গা **O(1)** হয়ে যায়। array রাখা হয়েছে কেবল প্রশ্নের ভাষা অনুসরণ করতে।
+   - জটিলতা: **O(n)** সময়।
 
 55. **Write a function in C/C++ that return kth largest number of an array. The function has three parameters array_name, size, k.** *[EGCB Assistant Engineer (CSE) 2022 compact it 714 (ET: BUET)]*
 
@@ -1910,374 +3651,888 @@ Answer: Sort the array in descending order and return the element at index `k �
 
 56. **Write a C/C++ program to find out the prime from 1 to N.** *[Telephone Shilpa Sangstha Ltd. (TSS) Assistant Programmer 2022 compact it 718 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n, i, j, isPrime;
+      int main(void) {
+          int n, i, j, isPrime;
 
-        printf("Enter N: ");
-        scanf("%d", &n);
+          printf("Enter N: ");
+          scanf("%d", &n);
 
-        printf("Prime numbers from 1 to %d:\n", n);
-        for (i = 2; i <= n; i++) {
-            isPrime = 1;
-            for (j = 2; j * j <= i; j++)
-                if (i % j == 0) { isPrime = 0; break; }
-            if (isPrime) printf("%d ", i);
-        }
-        return 0;
-    }
-    ```
+          printf("Prime numbers from 1 to %d:\n", n);
+          for (i = 2; i <= n; i++) {          /* 0 and 1 are not prime */
+              isPrime = 1;                    /* assume prime */
+              for (j = 2; j * j <= i; j++)
+                  if (i % j == 0) {
+                      isPrime = 0;
+                      break;                  /* one divisor settles it */
+                  }
+              if (isPrime)
+                  printf("%d ", i);
+          }
+          printf("\n");
+          return 0;
+      }
+   ```
 
-    - For `N = 30` the output is `2 3 5 7 11 13 17 19 23 29`.
-    - `break` stops the inner loop at the first divisor found, so composites are rejected quickly.
-    - Time complexity `O(n√n)`, space `O(1)`.
+   ```
+      Enter N: 30
+      Prime numbers from 1 to 30:
+      2 3 5 7 11 13 17 19 23 29
+   ```
+
+   Why each piece is there
+
+   | Piece | Reason |
+   |---|---|
+   | `i = 2` | 0 and 1 are **not prime**; a prime needs exactly two distinct divisors |
+   | `isPrime = 1` | The flag starts as "assume prime" and is cleared only if a divisor turns up |
+   | `j * j <= i` | A factor larger than √i always pairs with one smaller than √i, so checking to √i is enough |
+   | `break` | Once one divisor is found the answer is settled. Without `break` the loop still works, but wastes time |
+
+   Tracing two numbers
+   ```
+      i = 15 :
+         j = 2 : 15 % 2 = 1 , continue
+         j = 3 : 15 % 3 = 0 -> isPrime = 0 , BREAK
+         -> not prime
+
+      i = 17 :
+         j = 2 : 17 % 2 = 1
+         j = 3 : 17 % 3 = 2
+         j = 4 : 4x4 = 16 <= 17 , 17 % 4 = 1
+         j = 5 : 5x5 = 25 > 17 -> loop ends, isPrime still 1
+         -> PRIME
+   ```
+
+   Points to note
+   - Complexity: **O(n√n)**. Each of the n numbers costs up to √n divisions.
+   - For large N the **Sieve of Eratosthenes** is far better at **O(n log log n)** — instead of testing each number, it starts with all numbers marked prime and crosses out the multiples of each prime it finds.
+   - There are **25 primes below 100** and **168 below 1000** — figures worth remembering for MCQs.
 
 57. **Write a C/C++ program to find the reverse number of a number.** *[CAAB Programmer 2022 compact it 721 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   The logic
+   ```
+      Take the last digit of n , append it to rev , drop it from n.
 
-    int main(void) {
-        int n, digit, rev = 0;
+         digit = n % 10          take the last digit
+         rev   = rev * 10 + digit    shift rev left, put digit at the end
+         n     = n / 10          remove the last digit
+   ```
 
-        printf("Enter a number: ");
-        scanf("%d", &n);
+   ```c
+      #include <stdio.h>
 
-        while (n != 0) {
-            digit = n % 10;              // last digit
-            rev = rev * 10 + digit;      // shift rev left, append the digit
-            n /= 10;                     // drop the last digit
-        }
+      int main(void) {
+          int n, digit, rev = 0;
 
-        printf("Reversed number = %d\n", rev);
-        return 0;
-    }
-    ```
+          printf("Enter a number: ");
+          scanf("%d", &n);
 
-    - For input `12345` the output is `54321`.
-    - `rev * 10` shifts the existing digits one place left, making room for the new digit at the units place.
-    - Time complexity `O(d)` where `d` is the number of digits.
+          while (n != 0) {
+              digit = n % 10;              /* last digit            */
+              rev = rev * 10 + digit;      /* shift left and append */
+              n /= 10;                     /* drop the last digit   */
+          }
+
+          printf("Reversed number = %d\n", rev);
+          return 0;
+      }
+   ```
+
+   Dry run for `n = 12345`
+
+   | Pass | n | digit = n % 10 | rev = rev×10 + digit | n = n/10 |
+   |---|---|---|---|---|
+   | start | 12345 | — | **0** | — |
+   | 1 | 12345 | 5 | 0×10 + 5 = **5** | 1234 |
+   | 2 | 1234 | 4 | 5×10 + 4 = **54** | 123 |
+   | 3 | 123 | 3 | 54×10 + 3 = **543** | 12 |
+   | 4 | 12 | 2 | 543×10 + 2 = **5432** | 1 |
+   | 5 | 1 | 1 | 5432×10 + 1 = **54321** | 0 → stop |
+
+   ```
+      Enter a number: 12345
+      Reversed number = 54321
+   ```
+
+   **Why `rev * 10` is the whole trick**
+   ```
+      Multiplying by 10 shifts every existing digit one place to
+      the LEFT, leaving a zero in the units place for the new digit.
+
+         rev = 54      ->  rev * 10 = 540  ->  + 3  =  543
+                                       ^              ^
+                                   empty slot     new digit
+   ```
+
+   Two things to watch
+
+   | Issue | What happens | Fix |
+   |---|---|---|
+   | **Negative input** | `n != 0` is true but `n % 10` is negative in C, giving a wrong result | `if (n < 0) { sign = -1; n = -n; }` then multiply back at the end |
+   | **Overflow** | Reversing 2,147,483,647 overflows `int` | Use `long long`, or check `rev > INT_MAX/10` before each multiply |
+   | **Trailing zeros** | 1200 reverses to 21, not 0021 | Expected — leading zeros have no meaning in a number |
+
+   Points to note
+   - Complexity: **O(d)** where d is the number of digits — about 10 passes even for a value in the billions.
+   - The same loop answers the **palindrome** question: reverse the number and compare with the original. `121` reversed is `121`, so it is a palindrome.
 
 58. **Write a C/C++ program to find the HCF.** *[CAAB Programmer 2022 compact it 721 (ET: N/A)]*
 
-Answer: HCF (Highest Common Factor) is the same as GCD. Euclid's algorithm is the standard method.
+   Answer: `HCF` (Highest Common Factor) এবং `GCD` (Greatest Common Divisor) একই জিনিসের দুটি নাম। সবচেয়ে কার্যকর পদ্ধতি **Euclid's algorithm**।
 
-    ```c
-    #include <stdio.h>
+   The rule
+   ```
+      gcd(a, b) = gcd(b, a mod b)      and      gcd(a, 0) = a
 
-    int hcf(int a, int b) {
-        while (b != 0) {
-            int remainder = a % b;
-            a = b;
-            b = remainder;
-        }
-        return a;                        // when b becomes 0, a is the HCF
-    }
+      Why : any number dividing both a and b also divides
+            (a mod b), so the common divisors never change -
+            but the numbers shrink very fast.
+   ```
 
-    int main(void) {
-        int a, b;
-        printf("Enter two numbers: ");
-        scanf("%d %d", &a, &b);
-        printf("HCF of %d and %d = %d\n", a, b, hcf(a, b));
-        return 0;
-    }
-    ```
+   ```c
+      #include <stdio.h>
 
-    Dry run with `a = 48, b = 18`
-    - `48 % 18 = 12` → a = 18, b = 12
-    - `18 % 12 = 6` → a = 12, b = 6
-    - `12 % 6 = 0` → a = 6, b = 0 → stop
-    - HCF = `6`
+      int hcf(int a, int b) {
+          while (b != 0) {
+              int remainder = a % b;
+              a = b;
+              b = remainder;
+          }
+          return a;                     /* when b hits 0, a is the HCF */
+      }
 
-    - Euclid's rule works because `gcd(a, b) = gcd(b, a % b)`.
-    - Time complexity `O(log(min(a,b)))`, far faster than testing every divisor.
+      int main(void) {
+          int a, b;
+          printf("Enter two numbers: ");
+          scanf("%d %d", &a, &b);
+          printf("HCF of %d and %d = %d\n", a, b, hcf(a, b));
+          return 0;
+      }
+   ```
+
+   Dry run for `a = 48, b = 18`
+
+   | Pass | a | b | remainder = a % b | new a | new b |
+   |---|---|---|---|---|---|
+   | 1 | 48 | 18 | **12** | 18 | 12 |
+   | 2 | 18 | 12 | **6** | 12 | 6 |
+   | 3 | 12 | 6 | **0** | 6 | **0** → stop |
+
+   ```
+      Enter two numbers: 48 18
+      HCF of 48 and 18 = 6
+   ```
+
+   The recursive one-liner
+   ```c
+      int hcf(int a, int b) {
+          return (b == 0) ? a : hcf(b, a % b);
+      }
+   ```
+
+   Comparing the methods
+
+   | Method | How | Steps for a = 48, b = 18 |
+   |---|---|---|
+   | Naive | Try every number from 18 downwards | up to 18 |
+   | Euclid by subtraction | Repeatedly subtract the smaller | 5 |
+   | **Euclid by modulo** | `gcd(b, a % b)` | **3** |
+
+   - For large numbers the gap is dramatic: with a near a million, the naive loop may take a million steps while Euclid takes about **30**.
+
+   LCM comes free
+   ```
+      LCM(a, b) = (a x b) / HCF(a, b)
+
+      LCM(48, 18) = 864 / 6 = 144
+   ```
+
+   Points to note
+   - Complexity: **O(log min(a, b))**.
+   - The function works whichever order the arguments arrive in. `hcf(18, 48)` simply wastes one pass turning itself into `hcf(48, 18)`.
 
 59. **Write a C/C++ program to find the sum of digits.** *[CAAB Assistant Programmer (AP) 2022 compact it 725 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   The logic
+   ```
+      Repeatedly take the last digit with  n % 10 ,
+      add it to the total, then remove it with  n / 10 .
+      Stop when n reaches 0.
+   ```
 
-    int main(void) {
-        int n, sum = 0;
+   ```c
+      #include <stdio.h>
 
-        printf("Enter a number: ");
-        scanf("%d", &n);
+      int main(void) {
+          int n, sum = 0;
 
-        if (n < 0) n = -n;               // handle negative input
+          printf("Enter a number: ");
+          scanf("%d", &n);
 
-        while (n != 0) {
-            sum += n % 10;               // add the last digit
-            n /= 10;                     // remove it
-        }
+          if (n < 0) n = -n;               /* handle negative input */
 
-        printf("Sum of digits = %d\n", sum);
-        return 0;
-    }
-    ```
+          while (n != 0) {
+              sum += n % 10;               /* add the last digit    */
+              n /= 10;                     /* remove it             */
+          }
 
-    - For `n = 4567` the sum is `4 + 5 + 6 + 7 = 22`.
-    - Time complexity `O(d)`, space `O(1)`.
+          printf("Sum of digits = %d\n", sum);
+          return 0;
+      }
+   ```
+
+   Dry run for `n = 4567`
+
+   | Pass | n | n % 10 | sum | n = n / 10 |
+   |---|---|---|---|---|
+   | 1 | 4567 | **7** | 7 | 456 |
+   | 2 | 456 | **6** | 13 | 45 |
+   | 3 | 45 | **5** | 18 | 4 |
+   | 4 | 4 | **4** | **22** | 0 → stop |
+
+   ```
+      Enter a number: 4567
+      Sum of digits = 22
+   ```
+
+   **Why the negative check matters**
+   ```
+      In C,  -4567 % 10  gives  -7 , not 7.
+
+      Without `if (n < 0) n = -n;` the program would return -22
+      for input -4567. Taking the absolute value first fixes it.
+   ```
+
+   The recursive version
+   ```c
+      int sumDigits(int n) {
+          if (n == 0) return 0;
+          return (n % 10) + sumDigits(n / 10);
+      }
+   ```
+   ```
+      sumDigits(4567)
+         = 7 + sumDigits(456)
+         = 7 + 6 + sumDigits(45)
+         = 7 + 6 + 5 + sumDigits(4)
+         = 7 + 6 + 5 + 4 + sumDigits(0)
+         = 22
+   ```
+
+   Points to note
+   - Complexity: **O(d)** time where d is the digit count, **O(1)** space for the loop (the recursive version uses **O(d)** stack).
+   - A follow-up often asked is the **digital root** — keep summing until one digit remains (4567 → 22 → 4). There is a shortcut: for `n > 0` the digital root is **`1 + (n − 1) % 9`**.
 
 60. **Write a program to find this is Leap year or not, using function.** *[BKSP Assistant Programmer 03.12.2022 compact it 729 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int isLeapYear(int year) {
-        if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
-            return 1;                    // leap year
-        return 0;
-    }
+      int isLeapYear(int year) {
+          if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+              return 1;                    /* leap year     */
+          return 0;                        /* not a leap year */
+      }
 
-    int main(void) {
-        int year;
+      int main(void) {
+          int year;
 
-        printf("Enter a year: ");
-        scanf("%d", &year);
+          printf("Enter a year: ");
+          scanf("%d", &year);
 
-        if (isLeapYear(year))
-            printf("%d is a Leap Year\n", year);
-        else
-            printf("%d is not a Leap Year\n", year);
-        return 0;
-    }
-    ```
+          if (isLeapYear(year))
+              printf("%d is a Leap Year\n", year);
+          else
+              printf("%d is NOT a Leap Year\n", year);
 
-    - The whole rule sits in one condition: divisible by 4 but not by 100, OR divisible by 400.
-    - Putting it in a separate function makes it reusable — a date-validation routine can call `isLeapYear()` to decide whether February has 29 days.
-    - Time complexity `O(1)`.
+          return 0;
+      }
+   ```
+
+   Reading the condition
+   ```
+      ( year % 4 == 0  AND  year % 100 != 0 )   OR   ( year % 400 == 0 )
+        \________________________________/            \______________/
+         divisible by 4 but NOT a century year          century year
+         -> ordinary leap year                          divisible by 400
+                                                        -> still a leap year
+   ```
+
+   Testing the four cases
+
+   | Year | `%4==0` | `%100!=0` | Left side | `%400==0` | Result |
+   |---|---|---|---|---|---|
+   | **2024** | T | T | **T** | F | **Leap** |
+   | **2023** | F | — | F | F | Not leap |
+   | **1900** | T | **F** | F | **F** | **Not leap** |
+   | **2000** | T | F | F | **T** | **Leap** |
+
+   **Why putting it in a function is the right design**
+   ```
+      - The logic is written ONCE and tested ONCE.
+      - main() reads like plain English : if (isLeapYear(year)) ...
+      - The function can be reused by any other program that needs
+        it - for example, a routine that counts the days in February.
+   ```
+
+   A use for the function
+   ```c
+      int daysInFebruary(int year) {
+          return isLeapYear(year) ? 29 : 28;
+      }
+   ```
+
+   Points to note
+   - Returning **1 for true and 0 for false** is the standard C convention, because C has no built-in boolean type in its older standards. In C99 and later you may `#include <stdbool.h>` and return `true` / `false`.
+   - Complexity: **O(1)** — at most three divisions.
+   - **1900 is not a leap year, 2000 is.** These are the two years examiners use to test whether the 100/400 rules were remembered.
 
 61. **Write a C program using array, here N is the number of total students. Take the input and find the average marks. Find out the students who got the above marks or low marks according to average marks.** *[BOF Assistant Programmer 2022 compact it 732 (ET: MIST)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int marks[100], n, i, sum = 0;
-        float average;
+      int main(void) {
+          int marks[100], n, i, sum = 0;
+          float average;
 
-        printf("Enter number of students: ");
-        scanf("%d", &n);
+          printf("Enter number of students: ");
+          scanf("%d", &n);
 
-        printf("Enter marks of %d students: ", n);
-        for (i = 0; i < n; i++) {
-            scanf("%d", &marks[i]);
-            sum += marks[i];
-        }
+          printf("Enter marks of %d students: ", n);
+          for (i = 0; i < n; i++) {
+              scanf("%d", &marks[i]);
+              sum += marks[i];
+          }
 
-        average = (float)sum / n;
-        printf("Average marks = %.2f\n", average);
+          average = (float)sum / n;        /* cast is essential */
+          printf("\nAverage marks = %.2f\n\n", average);
 
-        printf("\nStudents above average:\n");
-        for (i = 0; i < n; i++)
-            if (marks[i] > average)
-                printf("Student %d: %d\n", i + 1, marks[i]);
+          printf("Students ABOVE average:\n");
+          for (i = 0; i < n; i++)
+              if (marks[i] > average)
+                  printf("  Student %d : %d\n", i + 1, marks[i]);
 
-        printf("\nStudents below average:\n");
-        for (i = 0; i < n; i++)
-            if (marks[i] < average)
-                printf("Student %d: %d\n", i + 1, marks[i]);
+          printf("\nStudents BELOW average:\n");
+          for (i = 0; i < n; i++)
+              if (marks[i] < average)
+                  printf("  Student %d : %d\n", i + 1, marks[i]);
 
-        return 0;
-    }
-    ```
+          printf("\nStudents exactly ON the average:\n");
+          for (i = 0; i < n; i++)
+              if (marks[i] == average)
+                  printf("  Student %d : %d\n", i + 1, marks[i]);
 
-    - The average must be computed before the comparison loops, so two passes over the array are needed.
-    - `(float)sum / n` prevents integer division from truncating the average.
-    - Students exactly equal to the average appear in neither list, which is the correct reading of "above" and "below".
-    - Time `O(n)`, space `O(n)`.
+          return 0;
+      }
+   ```
+
+   Worked example — 5 students with marks `75 60 85 50 90`
+   ```
+      sum     = 75 + 60 + 85 + 50 + 90 = 360
+      average = 360 / 5 = 72.00
+   ```
+
+   | Student | Marks | vs 72.00 | Group |
+   |---|---|---|---|
+   | 1 | 75 | above | **Above** |
+   | 2 | 60 | below | Below |
+   | 3 | 85 | above | **Above** |
+   | 4 | 50 | below | Below |
+   | 5 | 90 | above | **Above** |
+
+   ```
+      Average marks = 72.00
+
+      Students ABOVE average:
+        Student 1 : 75
+        Student 3 : 85
+        Student 5 : 90
+
+      Students BELOW average:
+        Student 2 : 60
+        Student 4 : 50
+   ```
+
+   **Why the array is genuinely needed here**
+   ```
+      The average cannot be known until EVERY mark has been read.
+      But the comparison needs every mark AGAIN, after the average
+      is known.
+
+      So the marks must be STORED - this is one of the few simple
+      programs where an array is unavoidable, unlike a plain
+      "find the sum" program.
+   ```
+
+   The two details that decide correctness
+   - **`(float)sum / n`** — without the cast, C does integer division and `360/7` would give 51 instead of 51.43.
+   - **The third group.** A student exactly on the average is neither above nor below. Printing only two lists silently loses them.
+
+   Points to note
+   - Complexity: **O(n)** time (three passes, still linear), **O(n)** space for the array.
+   - `i + 1` is printed because array indices start at 0 while students are numbered from 1.
 
 62. **Write down a function int reverse (int n) that takes a positive integer as input parameter and returns the reverse of the given integer. For example, if input integer N=2579, then reversed output is= 9752** *[BDCCL Assistant Manager (Cloud) 14.10.2022 compact it 748 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int reverse(int n) {
-        int rev = 0;
-        while (n != 0) {
-            rev = rev * 10 + (n % 10);   // append the last digit of n to rev
-            n /= 10;
-        }
-        return rev;
-    }
+      int reverse(int n) {
+          int rev = 0;
+          while (n != 0) {
+              rev = rev * 10 + (n % 10);   /* append n's last digit to rev */
+              n /= 10;                     /* drop that digit from n       */
+          }
+          return rev;
+      }
 
-    int main(void) {
-        printf("%d\n", reverse(2579));   // 9752
-        return 0;
-    }
-    ```
+      int main(void) {
+          printf("reverse(2579) = %d\n", reverse(2579));   /* 9752 */
+          printf("reverse(1200) = %d\n", reverse(1200));   /* 21   */
+          printf("reverse(7)    = %d\n", reverse(7));      /* 7    */
+          return 0;
+      }
+   ```
 
-    Dry run for `n = 2579`
+   Dry run for `n = 2579`
 
-    | Step | n | n % 10 | rev |
-    |---|---|---|---|
-    | 1 | 2579 | 9 | 0×10 + 9 = 9 |
-    | 2 | 257 | 7 | 9×10 + 7 = 97 |
-    | 3 | 25 | 5 | 97×10 + 5 = 975 |
-    | 4 | 2 | 2 | 975×10 + 2 = 9752 |
+   | Pass | n | n % 10 | rev = rev×10 + digit | n = n/10 |
+   |---|---|---|---|---|
+   | start | 2579 | — | **0** | — |
+   | 1 | 2579 | 9 | 0×10 + 9 = **9** | 257 |
+   | 2 | 257 | 7 | 9×10 + 7 = **97** | 25 |
+   | 3 | 25 | 5 | 97×10 + 5 = **975** | 2 |
+   | 4 | 2 | 2 | 975×10 + 2 = **9752** | 0 → stop |
 
-    - Returns `9752`. Time complexity `O(d)`, space `O(1)`.
-    - For very large inputs the reversed value can overflow `int`; using `long long` avoids that.
+   ```
+      reverse(2579) = 9752      ✓  matches the question
+   ```
+
+   **The two operations that do all the work**
+   ```
+      rev * 10   shifts every digit in rev one place LEFT,
+                 opening an empty units slot
+
+      + (n % 10) drops the new digit into that slot
+
+         rev = 97   ->  970  ->  970 + 5  =  975
+                        ^                ^
+                   empty slot       new digit
+   ```
+
+   Edge cases
+
+   | Input | Output | Why |
+   |---|---|---|
+   | 2579 | 9752 | the normal case |
+   | 1200 | **21** | trailing zeros become leading zeros, which have no meaning in a number |
+   | 7 | 7 | single digit — one pass |
+   | 0 | 0 | the loop never runs, `rev` stays 0 |
+   | −2579 | **−9752** with a sign fix; wrong without one | in C, `-2579 % 10` is `-9` |
+
+   Handling negatives properly
+   ```c
+      int reverse(int n) {
+          int sign = (n < 0) ? -1 : 1;
+          int rev = 0;
+          n = (n < 0) ? -n : n;
+          while (n != 0) { rev = rev * 10 + n % 10; n /= 10; }
+          return sign * rev;
+      }
+   ```
+
+   Points to note
+   - The question says *"takes a positive integer"*, so the simple version is what is being asked for — but mentioning the sign and the overflow cases shows a complete understanding.
+   - **Overflow:** reversing 2,147,483,647 does not fit in an `int`. A safe version uses `long long` or checks `rev > INT_MAX / 10` before each multiplication.
+   - Complexity: **O(d)** time, **O(1)** space, where d is the number of digits.
 
 63. **Consider int num[20][4] holds the marks of four class test(CT) of a class of 20 students. Write a program to find out the sum of best three CT marks for each student.** *[BDCCL Assistant Manager (Cloud) 14.10.2022 compact it 748 (ET: N/A)]*
 
-Answer: The best three out of four is simply the total of all four minus the lowest one.
+   Answer: The **best three out of four** is simply the total of all four **minus the lowest one** — no sorting is needed.
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int num[20][4], i, j, total, min;
+      int main(void) {
+          int num[20][4], i, j, total, min;
 
-        printf("Enter marks of 20 students (4 CTs each):\n");
-        for (i = 0; i < 20; i++)
-            for (j = 0; j < 4; j++)
-                scanf("%d", &num[i][j]);
+          printf("Enter marks of 20 students (4 CTs each):\n");
+          for (i = 0; i < 20; i++)
+              for (j = 0; j < 4; j++)
+                  scanf("%d", &num[i][j]);
 
-        for (i = 0; i < 20; i++) {
-            total = 0;
-            min = num[i][0];
-            for (j = 0; j < 4; j++) {
-                total += num[i][j];
-                if (num[i][j] < min) min = num[i][j];   // lowest CT of this student
-            }
-            printf("Student %d: best three total = %d\n", i + 1, total - min);
-        }
-        return 0;
-    }
-    ```
+          for (i = 0; i < 20; i++) {
+              total = 0;
+              min   = num[i][0];
+              for (j = 0; j < 4; j++) {
+                  total += num[i][j];
+                  if (num[i][j] < min)
+                      min = num[i][j];          /* this student's lowest CT */
+              }
+              printf("Student %2d: best three total = %d\n", i + 1, total - min);
+          }
+          return 0;
+      }
+   ```
 
-    - Example: marks 15, 18, 12, 20 give total 65 and minimum 12, so the best-three total is 53.
-    - Sorting each row and adding the top three would also work, but dropping the minimum is `O(4)` per student instead of `O(4 log 4)`.
-    - Time complexity `O(20 × 4)`, space `O(20 × 4)`.
+   Worked example for one student
+
+   | CT 1 | CT 2 | CT 3 | CT 4 | Total | Lowest | Best three |
+   |---|---|---|---|---|---|---|
+   | 15 | 18 | 12 | 20 | 65 | **12** | 65 − 12 = **53** |
+   | 20 | 20 | 20 | 20 | 80 | 20 | **60** |
+   | 5 | 25 | 25 | 25 | 80 | **5** | **75** |
+
+   **Why "total minus the minimum" is enough**
+   ```
+      The best three are ALL FOUR except the worst one.
+
+         best three  =  (sum of all four)  -  (the smallest)
+
+      This needs ONE pass per student. Sorting the four marks
+      and adding the top three would also work, but costs more
+      for no benefit.
+   ```
+
+   **Why `min` starts at `num[i][0]` and is reset inside the outer loop**
+   ```
+      - Starting at 0 would break if a student scored only
+        positive marks : min would stay 0 and nothing would
+        be subtracted.
+
+      - `total = 0; min = num[i][0];` MUST sit inside the outer
+        loop. Leaving them outside would carry one student's
+        running total into the next student's - a very common bug.
+   ```
+
+   Reading a 2-D array
+   ```
+      num[20][4]
+
+         num[i][j]  ->  student i , class test j
+         i runs 0..19   (20 students)
+         j runs 0..3    (4 CTs)
+
+      The outer loop walks the students, the inner loop walks
+      that student's four marks.
+   ```
+
+   Points to note
+   - Complexity: **O(n × m)** = 20 × 4 = 80 operations — linear in the number of marks, which is optimal.
+   - To drop the **two** lowest instead, you would need the two smallest values — keep `min1` and `min2` and subtract both, still in one pass.
 
 64. **(ক) নিচের সিরিজ টি ক্যালকুলেটর এবং প্রিন্ট করার জন্য একটি C Program লিখুন। 1 + 2 + 3 + \dots + 100** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 776 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int i, sum = 0;
+      int main(void) {
+          int i, sum = 0;
 
-        for (i = 1; i <= 100; i++) {
-            printf("%d", i);
-            if (i < 100) printf(" + ");
-            sum += i;
-        }
+          for (i = 1; i <= 100; i++) {
+              printf("%d", i);
+              if (i < 100) printf(" + ");   /* no " + " after the last term */
+              sum += i;
+          }
 
-        printf("\nSum = %d\n", sum);
-        return 0;
-    }
-    ```
+          printf("\nSum = %d\n", sum);
+          return 0;
+      }
+   ```
 
-    - Output ends with `Sum = 5050`.
-    - Cross-check with the formula `n(n+1)/2 = 100 × 101 / 2 = 5050`.
-    - The `if (i < 100)` guard stops a trailing `+` from being printed after the last term.
+   Output
+   ```
+      1 + 2 + 3 + 4 + ... + 99 + 100
+      Sum = 5050
+   ```
+
+   কীভাবে কাজ করে
+
+   | ধাপ | i | ছাপা হলো | sum |
+   |---|---|---|---|
+   | ১ | 1 | `1 + ` | 1 |
+   | ২ | 2 | `2 + ` | 3 |
+   | ৩ | 3 | `3 + ` | 6 |
+   | … | … | … | … |
+   | ৯৯ | 99 | `99 + ` | 4950 |
+   | ১০০ | 100 | `100` (` + ` ছাড়া) | **5050** |
+
+   **`if (i < 100)` কেন দরকার**
+   ```
+      এটি না দিলে শেষে একটি বাড়তি " + " ছাপা হবে :
+         1 + 2 + 3 + ... + 100 +
+                                ^ অর্থহীন
+   ```
+
+   সূত্র দিয়ে মিলিয়ে দেখা — O(1) সমাধান
+   ```
+      1 থেকে n পর্যন্ত যোগফল  =  n(n + 1) / 2
+
+      n = 100  ->  100 x 101 / 2  =  10100 / 2  =  5050   ✓
+   ```
+   ```c
+      int n = 100;
+      int sum = n * (n + 1) / 2;       /* কোনো লুপ ছাড়াই */
+   ```
+
+   সূত্রটি কোথা থেকে এলো — Gauss-এর কৌশল
+   ```
+      সিরিজটি সোজা ও উল্টো করে লিখে যোগ করুন :
+
+          1 +   2 +   3 + ... +  99 + 100
+        100 +  99 +  98 + ... +   2 +   1
+        -------------------------------------
+        101 + 101 + 101 + ... + 101 + 101
+
+      ১০০টি জোড়া, প্রতিটির যোগফল ১০১
+
+         2 x sum = 100 x 101
+             sum = 5050
+   ```
+
+   Points to note
+   - লুপ **O(n)**, সূত্র **O(1)**। উত্তরে দুটোই লিখলে বোঝা যায় আপনি কেবল লুপ নয়, গণিতটিও বোঝেন।
+   - সম্পর্কিত সূত্র: বর্গের যোগফল `n(n+1)(2n+1)/6`, ঘনের যোগফল `[n(n+1)/2]²`, প্রথম n-টি বিজোড় সংখ্যার যোগফল `n²`।
 
 65. **(খ) তোমার ক্লাসের ছাত্রদের তালিকা Sort করার জন্য একটি C Program লিখ।** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 776 (ET: N/A)]*
 
-Answer: Student names are strings, so `strcmp` is used for comparison and `strcpy` for swapping.
+   Answer: Student names are strings, so they must be compared with **`strcmp()`** and swapped with **`strcpy()`** — `<` and `=` do not work on C strings.
 
-    ```c
-    #include <stdio.h>
-    #include <string.h>
+   ```c
+      #include <stdio.h>
+      #include <string.h>
 
-    int main(void) {
-        char names[50][30], temp[30];
-        int n, i, j;
+      int main(void) {
+          char names[50][30], temp[30];
+          int n, i, j;
 
-        printf("How many students? ");
-        scanf("%d", &n);
+          printf("How many students? ");
+          scanf("%d", &n);
 
-        printf("Enter %d names:\n", n);
-        for (i = 0; i < n; i++)
-            scanf("%s", names[i]);
+          printf("Enter %d names:\n", n);
+          for (i = 0; i < n; i++)
+              scanf("%s", names[i]);
 
-        for (i = 0; i < n - 1; i++)               // bubble sort on strings
-            for (j = 0; j < n - 1 - i; j++)
-                if (strcmp(names[j], names[j + 1]) > 0) {
-                    strcpy(temp, names[j]);
-                    strcpy(names[j], names[j + 1]);
-                    strcpy(names[j + 1], temp);
-                }
+          for (i = 0; i < n - 1; i++)                 /* bubble sort */
+              for (j = 0; j < n - 1 - i; j++)
+                  if (strcmp(names[j], names[j + 1]) > 0) {
+                      strcpy(temp,        names[j]);
+                      strcpy(names[j],    names[j + 1]);
+                      strcpy(names[j + 1], temp);
+                  }
 
-        printf("\nSorted list:\n");
-        for (i = 0; i < n; i++)
-            printf("%d. %s\n", i + 1, names[i]);
-        return 0;
-    }
-    ```
+          printf("\nSorted list:\n");
+          for (i = 0; i < n; i++)
+              printf("%d. %s\n", i + 1, names[i]);
 
-    - `strcmp(a, b)` returns a positive value when `a` comes after `b` alphabetically, which is exactly the swap condition.
-    - Strings cannot be assigned with `=` in C, which is why `strcpy` is needed for the swap.
-    - Time complexity `O(n² × L)` where `L` is the average name length.
+          return 0;
+      }
+   ```
+
+   Sample run
+   ```
+      How many students? 5
+      Enter 5 names:
+      Rahim Karim Abdul Zahid Mamun
+
+      Sorted list:
+      1. Abdul
+      2. Karim
+      3. Mamun
+      4. Rahim
+      5. Zahid
+   ```
+
+   **What `strcmp()` returns**
+   ```
+      strcmp(a, b) <  0    ->  a comes BEFORE b
+      strcmp(a, b) == 0    ->  identical
+      strcmp(a, b) >  0    ->  a comes AFTER b
+
+      It compares character by character by ASCII value and
+      stops at the first difference.
+
+         strcmp("Abdul", "Karim")  ->  negative  ('A' < 'K')
+         strcmp("Rahim", "Rah")    ->  positive  (longer)
+   ```
+
+   **Why `=` cannot be used to swap**
+   ```c
+      char a[30] = "Karim", b[30];
+
+      b = a;            /* COMPILE ERROR - arrays cannot be assigned */
+      strcpy(b, a);     /* correct - copies character by character  */
+   ```
+
+   One trap worth knowing
+   ```
+      ASCII puts EVERY uppercase letter before EVERY lowercase one :
+
+         'A' = 65 ... 'Z' = 90 ,  'a' = 97 ... 'z' = 122
+
+      So "Zahid" sorts BEFORE "abdul".
+
+      For a true alphabetical sort regardless of case, compare
+      with strcasecmp() (POSIX) or lowercase copies.
+   ```
+
+   Points to note
+   - Complexity: **O(n² × L)**, where L is the name length — `strcmp` and `strcpy` are themselves O(L).
+   - `char names[50][30]` fixes a 29-character limit per name (plus the `'\0'`). Longer input overflows the array; `fgets` with a length limit is the safe way to read names that may contain spaces.
 
 66. **(b) Write a program in C/C++/Java to identify the largest number of given 3 numbers.** *[BPSC Workshop Maintenance Engineer (CSE) 2021 compact it 791 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int a, b, c, max;
+      int main(void) {
+          int a, b, c, max;
 
-        printf("Enter three numbers: ");
-        scanf("%d %d %d", &a, &b, &c);
+          printf("Enter three numbers: ");
+          scanf("%d %d %d", &a, &b, &c);
 
-        max = a;
-        if (b > max) max = b;
-        if (c > max) max = c;
+          max = a;                     /* assume the first is the largest */
+          if (b > max) max = b;
+          if (c > max) max = c;
 
-        printf("Largest number = %d\n", max);
-        return 0;
-    }
-    ```
+          printf("Largest number = %d\n", max);
+          return 0;
+      }
+   ```
 
-    - The running-maximum approach scales to any count of numbers, unlike a nested `if (a > b && a > c)` chain which grows unwieldy.
-    - Only 2 comparisons are needed for 3 numbers, which is the minimum possible.
+   Dry run for `a = 15, b = 42, c = 8`
+
+   | Step | Test | Result | max |
+   |---|---|---|---|
+   | init | — | — | **15** |
+   | 1 | `42 > 15 ?` | Yes | **42** |
+   | 2 | `8 > 42 ?` | No | **42** |
+
+   ```
+      Enter three numbers: 15 42 8
+      Largest number = 42
+   ```
+
+   **Why the running-maximum style is better than a nested `if`**
+   ```
+      Nested-if version :
+
+         if (a > b && a > c)       printf("%d", a);
+         else if (b > a && b > c)  printf("%d", b);
+         else                      printf("%d", c);
+
+      It works for 3 numbers, but for 4 numbers it needs
+      4 branches with 3 conditions each, and for 10 numbers
+      it is unwritable.
+
+      The running-maximum version grows by just ONE LINE
+      per extra number - and becomes a simple loop for an array.
+   ```
+
+   The same idea scaled up to an array
+   ```c
+      int max = a[0];
+      for (int i = 1; i < n; i++)
+          if (a[i] > max) max = a[i];
+   ```
+
+   The ternary one-liner
+   ```c
+      int max = (a > b) ? ((a > c) ? a : c) : ((b > c) ? b : c);
+   ```
+   - Shorter, but much harder to read — and impossible to extend. The three-line version is the better answer in an exam.
+
+   Points to note
+   - Complexity: **O(1)** here (two comparisons), **O(n)** for the array version.
+   - A careless `if (a > b > c)` is **always wrong** in C. It parses as `(a > b) > c`, which compares 0 or 1 against c.
 
 67. **(b) Write down a program in C language that will find the maximum of four integer gives as inputs.** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 804 (ET: N/A)]*
 
-Answer:
+   Answer: Putting the four integers in an array lets the same loop handle any number of inputs.
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int a[4], i, max;
+      int main(void) {
+          int a[4], i, max;
 
-        printf("Enter four integers: ");
-        for (i = 0; i < 4; i++)
-            scanf("%d", &a[i]);
+          printf("Enter four integers: ");
+          for (i = 0; i < 4; i++)
+              scanf("%d", &a[i]);
 
-        max = a[0];
-        for (i = 1; i < 4; i++)
-            if (a[i] > max) max = a[i];
+          max = a[0];                     /* assume the first is largest */
+          for (i = 1; i < 4; i++)
+              if (a[i] > max)
+                  max = a[i];
 
-        printf("Maximum = %d\n", max);
-        return 0;
-    }
-    ```
+          printf("Maximum = %d\n", max);
+          return 0;
+      }
+   ```
 
-    - Using an array plus a loop keeps the code the same size whether there are 4 numbers or 400.
-    - Time `O(n)` with `n − 1` comparisons.
+   Dry run for input `23 7 91 45`
+
+   | i | a[i] | a[i] > max? | max after |
+   |---|---|---|---|
+   | init | — | — | **23** |
+   | 1 | 7 | No | 23 |
+   | 2 | 91 | **Yes** | **91** |
+   | 3 | 45 | No | **91** |
+
+   ```
+      Enter four integers: 23 7 91 45
+      Maximum = 91
+   ```
+
+   **Why the array version is the right design**
+   ```
+      Without an array, four separate variables need :
+
+         max = a;
+         if (b > max) max = b;
+         if (c > max) max = c;
+         if (d > max) max = d;
+
+      That is one extra line for every extra number.
+      With the array, changing 4 to 100 means changing ONE
+      number in two places - the code itself does not grow.
+   ```
+
+   The version without an array, for comparison
+   ```c
+      int a, b, c, d, max;
+      scanf("%d %d %d %d", &a, &b, &c, &d);
+      max = a;
+      if (b > max) max = b;
+      if (c > max) max = c;
+      if (d > max) max = d;
+   ```
+   - Both are correct; the array version is the one that scales.
+
+   Points to note
+   - Complexity: **O(n)** with **n − 1 = 3** comparisons, space **O(1)**.
+   - Initialise `max` with **`a[0]`, never with 0** — otherwise an all-negative input returns 0, a value not present among the inputs.
 
 68. **We are given an array of integers and a range, we need to find whether the subarray which falls in this range has values in the form of a mountain or not. All values of the subarray are said to be in the form of a mountain if either all values are increasing or decreasing or first increasing and then decreasing. Write a C/C++ Program that shows input is a Mountain sequence or Not Mountain sequence.** *[6 Banks & Financial Institutions Assistant Programmer 2021 compact it 833 (ET: N/A)]*
 
@@ -2312,35 +4567,83 @@ Answer: Walk up while values increase, then walk down while they decrease. If th
 
 69. **Write a programme in C/C++/Java what finds sum of digits of a number until sum becomes single digit, simple input/output is: Input: 12345 Output: 6** *[RAKUB Programmer (PO) 12.10.2021 compact it 844 (ET: N/A)], [Sonali Bank Ltd. Officer IT 2021 compact it 908 (ET: N/A)]*
 
-Answer: This value is called the digital root. Keep summing the digits until a single digit remains.
+   Answer: The value asked for is called the **digital root** — keep adding the digits until only one digit is left.
+   ```
+      12345  ->  1+2+3+4+5 = 15  ->  1+5 = 6      Answer : 6
+   ```
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int digitalRoot(int n) {
-        while (n > 9) {                  // repeat until one digit is left
-            int sum = 0;
-            while (n != 0) {
-                sum += n % 10;
-                n /= 10;
-            }
-            n = sum;
-        }
-        return n;
-    }
+      int digitalRoot(int n) {
+          while (n > 9) {                   /* repeat while more than 1 digit */
+              int sum = 0;
+              while (n != 0) {
+                  sum += n % 10;            /* add the last digit */
+                  n /= 10;                  /* remove it          */
+              }
+              n = sum;                      /* start again on the sum */
+          }
+          return n;
+      }
 
-    int main(void) {
-        printf("%d\n", digitalRoot(12345));   // 6
-        return 0;
-    }
-    ```
+      int main(void) {
+          int n;
+          printf("Enter a number: ");
+          scanf("%d", &n);
+          printf("Digital root = %d\n", digitalRoot(n));
+          return 0;
+      }
+   ```
 
-    Trace for 12345
-    - Pass 1: `1 + 2 + 3 + 4 + 5 = 15`
-    - Pass 2: `1 + 5 = 6` → single digit, stop.
-    - Output: `6`
+   Dry run for `n = 12345`
 
-    - Shortcut formula: `digitalRoot(n) = 1 + (n − 1) % 9` for `n > 0`, which gives the answer in `O(1)`. For 12345: `1 + 12344 % 9 = 1 + 5 = 6`.
+   | Round | n at start | digits added | sum | n becomes |
+   |---|---|---|---|---|
+   | 1 | 12345 | 5+4+3+2+1 | **15** | 15 |
+   | 2 | 15 | 5+1 | **6** | 6 |
+   | — | 6 | `6 > 9` is false | — | **stop, answer 6** |
+
+   ```
+      Enter a number: 12345
+      Digital root = 6
+   ```
+
+   **The O(1) shortcut — no loop at all**
+   ```
+      For any n > 0 :
+
+         digital root  =  1 + (n - 1) % 9
+
+      Check :  n = 12345
+               1 + (12344 % 9)  =  1 + 5  =  6     ✓
+
+      Why it works : 10 leaves remainder 1 when divided by 9,
+      so a number and its digit sum always leave the SAME
+      remainder mod 9. Repeated digit-summing therefore
+      converges to that remainder - except that a multiple
+      of 9 gives 9 rather than 0, which the "1 + (n-1)%9"
+      form handles automatically.
+   ```
+   ```c
+      int digitalRoot(int n) {
+          if (n == 0) return 0;
+          return 1 + (n - 1) % 9;        /* O(1) */
+      }
+   ```
+
+   A few checks
+
+   | n | Long way | Formula `1 + (n−1)%9` |
+   |---|---|---|
+   | 12345 | 15 → 6 | 1 + 5 = **6** ✓ |
+   | 99 | 18 → 9 | 1 + 8 = **9** ✓ |
+   | 100 | 1 | 1 + 0 = **1** ✓ |
+   | 9 | 9 | 1 + 8 = **9** ✓ |
+
+   Points to note
+   - The loop version is **O(log n)** per round and converges in two or three rounds; the formula is **O(1)**.
+   - The digital root is the basis of **casting out nines**, an old way of checking arithmetic by hand.
 
 70. **Pattern this print using C++ program-** *[PGCB Assistant Engineer (CSE) 30.09.2021 compact it 862 (ET: BUET)]*
 ```text
@@ -2351,288 +4654,746 @@ Answer: This value is called the digital root. Keep summing the digits until a s
 1
 ```
 
-    Answer: This is an inverted number triangle — row `i` prints 1 up to `n − i + 1`.
+   Answer: This is an **inverted number triangle** — the rows get shorter from top to bottom.
 
-    ```cpp
-    #include <iostream>
-    using namespace std;
+   Reading the pattern
+   ```
+      row 1 :  1 2 3 4 5      5 numbers
+      row 2 :  1 2 3 4        4 numbers
+      row 3 :  1 2 3          3 numbers
+      row 4 :  1 2            2 numbers
+      row 5 :  1              1 number
 
-    int main() {
-        int n = 5;
-        for (int i = n; i >= 1; i--) {       // row length shrinks from n to 1
-            for (int j = 1; j <= i; j++)
-                cout << j << " ";
-            cout << endl;
-        }
-        return 0;
-    }
-    ```
+      Each row always STARTS at 1; only the length changes,
+      shrinking from n down to 1.
+   ```
 
-    - The outer loop counts down, so each row is one element shorter than the one above.
-    - The inner loop always starts at 1, which is why every row begins with 1.
-    - Time complexity `O(n²)`.
+   ```cpp
+      #include <iostream>
+      using namespace std;
+
+      int main() {
+          int n = 5;
+
+          for (int i = n; i >= 1; i--) {       /* row length: 5,4,3,2,1 */
+              for (int j = 1; j <= i; j++)     /* always start at 1     */
+                  cout << j << " ";
+              cout << endl;
+          }
+          return 0;
+      }
+   ```
+
+   Output
+   ```
+      1 2 3 4 5
+      1 2 3 4
+      1 2 3
+      1 2
+      1
+   ```
+
+   Tracing the loops
+
+   | Outer i | Inner j runs | Line printed |
+   |---|---|---|
+   | 5 | 1 2 3 4 5 | `1 2 3 4 5` |
+   | 4 | 1 2 3 4 | `1 2 3 4` |
+   | 3 | 1 2 3 | `1 2 3` |
+   | 2 | 1 2 | `1 2` |
+   | 1 | 1 | `1` |
+
+   **The one change that inverts a triangle**
+   ```
+      NORMAL triangle   :  for (i = 1; i <= n; i++)     1 / 12 / 123 / 1234
+      INVERTED triangle :  for (i = n; i >= 1; i--)     1234 / 123 / 12 / 1
+
+      The inner loop is identical in both. Only the OUTER
+      loop's direction changes.
+   ```
+
+   The same program in C
+   ```c
+      #include <stdio.h>
+      int main(void) {
+          int n = 5;
+          for (int i = n; i >= 1; i--) {
+              for (int j = 1; j <= i; j++) printf("%d ", j);
+              printf("\n");
+          }
+          return 0;
+      }
+   ```
+
+   Points to note
+   - Complexity: the total numbers printed are `n + (n−1) + … + 1 = n(n+1)/2`, so **O(n²)**.
+   - **Every pattern question is solved the same way**: write the row number beside each line, count the items per row, then work out what is printed at each position. Those two facts give you the two loops.
 
 71. **(a) Write down a function in C Programming language, that will take an n\times n matrix as parameter and the dimension n as another parameter, then compute the sum of main diagonal elements of the matrix.** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 884 (ET: N/A)]*
 
-Answer: On the main diagonal the row index equals the column index, so a single loop is enough.
+   Answer: On the **main diagonal** of a square matrix the row index equals the column index, so one single loop is enough — there is no need to visit every element.
 
-    ```c
-    #include <stdio.h>
-    #define MAX 20
+   ```c
+      #include <stdio.h>
+      #define MAX 20
 
-    int diagonalSum(int matrix[][MAX], int n) {
-        int i, sum = 0;
-        for (i = 0; i < n; i++)
-            sum += matrix[i][i];         // row index == column index
-        return sum;
-    }
+      int diagonalSum(int matrix[][MAX], int n) {
+          int i, sum = 0;
+          for (i = 0; i < n; i++)
+              sum += matrix[i][i];         /* row index == column index */
+          return sum;
+      }
 
-    int main(void) {
-        int matrix[MAX][MAX], n, i, j;
+      int main(void) {
+          int matrix[MAX][MAX], n, i, j;
 
-        printf("Enter n: ");
-        scanf("%d", &n);
-        printf("Enter matrix elements:\n");
-        for (i = 0; i < n; i++)
-            for (j = 0; j < n; j++)
-                scanf("%d", &matrix[i][j]);
+          printf("Enter the order n: ");
+          scanf("%d", &n);
 
-        printf("Sum of main diagonal = %d\n", diagonalSum(matrix, n));
-        return 0;
-    }
-    ```
+          printf("Enter %d x %d elements:\n", n, n);
+          for (i = 0; i < n; i++)
+              for (j = 0; j < n; j++)
+                  scanf("%d", &matrix[i][j]);
 
-    - Example: for `{{1,2,3},{4,5,6},{7,8,9}}` the diagonal is `1, 5, 9` and the sum is `15`.
-    - In C the second dimension of a 2-D array parameter must be a fixed constant, which is why `MAX` is used.
-    - Time complexity `O(n)` — only `n` cells are touched, not `n²`.
+          printf("Sum of main diagonal = %d\n", diagonalSum(matrix, n));
+          return 0;
+      }
+   ```
+
+   Which elements the loop touches
+   ```
+      n = 4
+
+               col0  col1  col2  col3
+      row0    [ 1 ]   2     3     4
+      row1      5   [ 6 ]   7     8
+      row2      9    10  [ 11 ]  12
+      row3     13    14    15  [ 16 ]
+
+      Only the boxed elements are visited :
+         matrix[0][0] = 1
+         matrix[1][1] = 6
+         matrix[2][2] = 11
+         matrix[3][3] = 16
+
+      Sum = 1 + 6 + 11 + 16 = 34
+   ```
+
+   | i | matrix[i][i] | sum after |
+   |---|---|---|
+   | 0 | 1 | **1** |
+   | 1 | 6 | **7** |
+   | 2 | 11 | **18** |
+   | 3 | 16 | **34** |
+
+   **Why the parameter is `int matrix[][MAX]` and not `int matrix[][]`**
+   ```
+      To work out the address of matrix[i][j], the compiler needs
+      to know the ROW LENGTH :
+
+         address = base + (i * COLUMNS + j) * sizeof(int)
+                              ^^^^^^^
+                     this must be known at compile time
+
+      So the FIRST dimension may be left empty, but the SECOND
+      must always be given. `int matrix[][]` will not compile.
+   ```
+
+   The secondary (anti) diagonal, for comparison
+   ```c
+      for (i = 0; i < n; i++)
+          sum += matrix[i][n - 1 - i];     /* 4, 7, 10, 13 in the example */
+   ```
+
+   Points to note
+   - Complexity: **O(n)** for the sum — not O(n²). Only n of the n² elements lie on the diagonal. (Reading the matrix in is of course O(n²).)
+   - The sum of the main diagonal has a name in mathematics: the **trace** of the matrix.
 
 72. **(b) Write down a program to find sum of diagonal elements of a two dimensional matrix.** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 895 (ET: N/A)]*
 
-Answer: A square matrix has two diagonals — the main diagonal `a[i][i]` and the secondary diagonal `a[i][n-1-i]`.
+   Answer: A square matrix has **two** diagonals.
+   ```
+      MAIN diagonal      :  a[i][i]           top-left  -> bottom-right
+      SECONDARY diagonal :  a[i][n-1-i]       top-right -> bottom-left
+   ```
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int a[20][20], n, i, j;
-        int mainSum = 0, secSum = 0;
+      int main(void) {
+          int a[20][20], n, i, j;
+          int mainSum = 0, secSum = 0;
 
-        printf("Enter order of the square matrix: ");
-        scanf("%d", &n);
-        printf("Enter elements:\n");
-        for (i = 0; i < n; i++)
-            for (j = 0; j < n; j++)
-                scanf("%d", &a[i][j]);
+          printf("Enter order of the square matrix: ");
+          scanf("%d", &n);
 
-        for (i = 0; i < n; i++) {
-            mainSum += a[i][i];             // main diagonal
-            secSum  += a[i][n - 1 - i];     // secondary diagonal
-        }
+          printf("Enter elements:\n");
+          for (i = 0; i < n; i++)
+              for (j = 0; j < n; j++)
+                  scanf("%d", &a[i][j]);
 
-        printf("Main diagonal sum = %d\n", mainSum);
-        printf("Secondary diagonal sum = %d\n", secSum);
-        return 0;
-    }
-    ```
+          for (i = 0; i < n; i++) {
+              mainSum += a[i][i];              /* main diagonal      */
+              secSum  += a[i][n - 1 - i];      /* secondary diagonal */
+          }
 
-    - For `{{1,2,3},{4,5,6},{7,8,9}}`: main diagonal `1+5+9 = 15`, secondary diagonal `3+5+7 = 15`.
-    - When `n` is odd the centre element belongs to both diagonals, so it is counted twice if the two sums are added together.
-    - Time complexity `O(n)` for the diagonals themselves.
+          printf("Main diagonal sum      = %d\n", mainSum);
+          printf("Secondary diagonal sum = %d\n", secSum);
+
+          if (n % 2 == 1)                      /* odd order: the centre */
+              printf("Sum of both (centre counted once) = %d\n",
+                     mainSum + secSum - a[n/2][n/2]);
+          else
+              printf("Sum of both = %d\n", mainSum + secSum);
+
+          return 0;
+      }
+   ```
+
+   Worked example — a 4 × 4 matrix
+   ```
+               col0  col1  col2  col3
+      row0    [ 1 ]   2     3    (4)
+      row1      5   [ 6 ]  (7)    8
+      row2      9   (10) [ 11 ]  12
+      row3    (13)   14    15  [ 16 ]
+
+      [ ] = main diagonal      1 + 6 + 11 + 16 = 34
+      ( ) = secondary diagonal 4 + 7 + 10 + 13 = 34
+   ```
+
+   | i | main `a[i][i]` | secondary `a[i][n−1−i]` |
+   |---|---|---|
+   | 0 | a[0][0] = 1 | a[0][3] = 4 |
+   | 1 | a[1][1] = 6 | a[1][2] = 7 |
+   | 2 | a[2][2] = 11 | a[2][1] = 10 |
+   | 3 | a[3][3] = 16 | a[3][0] = 13 |
+   | | **34** | **34** |
+
+   **Where the `n - 1 - i` comes from**
+   ```
+      On the secondary diagonal the row and column indices
+      always add up to n - 1 :
+
+         i + j = n - 1     ->     j = n - 1 - i
+
+      For n = 4 :  (0,3) (1,2) (2,1) (3,0)   - each pair sums to 3
+   ```
+
+   **The odd-order trap**
+   ```
+      When n is ODD the two diagonals CROSS at the centre
+      element a[n/2][n/2], which belongs to BOTH.
+
+      For n = 3, the centre a[1][1] is counted twice if you
+      simply add mainSum + secSum. Subtract it once.
+   ```
+
+   Points to note
+   - Complexity: **O(n)** for both sums in a single loop. Reading the matrix is **O(n²)**.
+   - The main-diagonal sum is called the **trace** of the matrix.
 
 73. **(i) Write a C/C++ program up to series n: \frac{1}{2\times 3} + \frac{2}{3\times 4} + \frac{3}{4\times 5} \dots\dots\dots\dots\dots** *[NESCO Assistant Manager (ICT) 2021 compact it 907 (ET: BUET)]*
 
-Answer: The general term is `i / ((i+1) × (i+2))`.
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   Finding the general term
+   ```
+      Series :   1        2        3
+               -----  + -----  + -----  + ...
+               2 x 3    3 x 4    4 x 5
 
-    int main(void) {
-        int i, n;
-        float sum = 0;
+      Term i :  numerator   = i
+                denominator = (i + 1) x (i + 2)
 
-        printf("Enter number of terms: ");
-        scanf("%d", &n);
+      So :   term(i) = i / ((i+1)(i+2))
+   ```
 
-        for (i = 1; i <= n; i++)
-            sum += (float)i / ((i + 1) * (i + 2));
+   ```c
+      #include <stdio.h>
 
-        printf("Sum of the series = %.5f\n", sum);
-        return 0;
-    }
-    ```
+      int main(void) {
+          int i, n;
+          float sum = 0;
 
-    - Check: `i = 1` gives `1/(2×3) = 1/6`, `i = 2` gives `2/(3×4) = 2/12`, matching the printed series.
-    - The cast `(float)i` is essential — without it, integer division would make every term 0.
-    - Time complexity `O(n)`.
+          printf("Enter number of terms: ");
+          scanf("%d", &n);
+
+          for (i = 1; i <= n; i++)
+              sum += (float)i / ((i + 1) * (i + 2));
+
+          printf("Sum of the series = %.5f\n", sum);
+          return 0;
+      }
+   ```
+
+   Checking the general term against the printed series
+
+   | i | numerator | denominator (i+1)(i+2) | term | matches? |
+   |---|---|---|---|---|
+   | 1 | 1 | 2 × 3 = 6 | 1/6 = 0.16667 | ✓ `1/(2×3)` |
+   | 2 | 2 | 3 × 4 = 12 | 2/12 = 0.16667 | ✓ `2/(3×4)` |
+   | 3 | 3 | 4 × 5 = 20 | 3/20 = 0.15000 | ✓ `3/(4×5)` |
+
+   Running total for `n = 4`
+   ```
+      i = 1 :  sum = 0.16667
+      i = 2 :  sum = 0.33333
+      i = 3 :  sum = 0.48333
+      i = 4 :  sum = 0.61667      (4 / (5 x 6) = 0.13333)
+   ```
+
+   **The one detail that decides whether the program works**
+   ```
+      WRONG :   sum += i / ((i + 1) * (i + 2));
+
+                i, (i+1) and (i+2) are all int, so C performs
+                INTEGER DIVISION.  1 / 6 becomes 0, and the
+                whole sum comes out as 0.
+
+      RIGHT :   sum += (float)i / ((i + 1) * (i + 2));
+
+                The cast makes the numerator a float, so C
+                promotes the whole expression to floating point.
+   ```
+   This is the single commonest bug in every fractional-series program.
+
+   Points to note
+   - Complexity: **O(n)** time, **O(1)** space.
+   - Use `double` rather than `float` if many terms are summed — `float` carries only about 7 significant digits, and the rounding error builds up.
 
 74. **Write a C program to compute the perimeter and area of a circle with a given radius.** *[Sonali Bank Ltd. Officer IT 2021 compact it 909-910 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
-    #define PI 3.14159
+   The two formulas
+   ```
+      Circumference (perimeter) :  C = 2 x pi x r
+      Area                      :  A = pi x r^2
+   ```
 
-    int main(void) {
-        float radius, perimeter, area;
+   ```c
+      #include <stdio.h>
+      #define PI 3.14159265
 
-        printf("Enter the radius: ");
-        scanf("%f", &radius);
+      int main(void) {
+          float radius, perimeter, area;
 
-        perimeter = 2 * PI * radius;     // circumference = 2πr
-        area      = PI * radius * radius; // area = πr²
+          printf("Enter the radius: ");
+          scanf("%f", &radius);
 
-        printf("Perimeter (circumference) = %.2f\n", perimeter);
-        printf("Area = %.2f\n", area);
-        return 0;
-    }
-    ```
+          if (radius <= 0) {
+              printf("Radius must be positive\n");
+              return 0;
+          }
 
-    - For `radius = 5`: perimeter = `31.42`, area = `78.54`.
-    - `PI` is defined as a macro so the value appears once and cannot be mistyped. The `math.h` constant `M_PI` can also be used.
+          perimeter = 2 * PI * radius;        /* C = 2(pi)r  */
+          area      = PI * radius * radius;   /* A = (pi)r^2 */
+
+          printf("Perimeter (circumference) = %.2f\n", perimeter);
+          printf("Area = %.2f\n", area);
+          return 0;
+      }
+   ```
+
+   Worked example for `radius = 7`
+   ```
+      Perimeter = 2 x 3.14159 x 7      =  43.98
+      Area      = 3.14159 x 7 x 7      = 153.94
+   ```
+   ```
+      Enter the radius: 7
+      Perimeter (circumference) = 43.98
+      Area = 153.94
+   ```
+
+   A table of results
+
+   | r | Perimeter 2πr | Area πr² |
+   |---|---|---|
+   | 1 | 6.28 | 3.14 |
+   | 5 | 31.42 | 78.54 |
+   | 7 | 43.98 | 153.94 |
+   | 10 | 62.83 | 314.16 |
+
+   **Why `#define PI` rather than typing 3.14159 twice**
+   ```
+      #define PI 3.14159265
+
+      - The value appears ONCE, so it cannot be mistyped in
+        one place and not the other.
+      - Changing the precision means changing one line.
+      - The name says what the number IS, which the digits do not.
+
+      The alternative from <math.h> is  M_PI , which carries
+      full double precision.
+   ```
+
+   Using `M_PI` instead
+   ```c
+      #include <math.h>
+      area = M_PI * radius * radius;     /* more precise than 3.14159 */
+   ```
+
+   Points to note
+   - Use `%.2f` to print two decimal places. Printing a `float` with `%d` prints garbage — the format specifier must match the type.
+   - Complexity: **O(1)**. Two multiplications and nothing else.
 
 75. **A হলো মিটার নং, B হলো ব্যবহৃত ইউনিট। 300 ইউনিটের বেশী তাদের মিটার নং এবং ইউনিটের যোগফল বের কর।** *[NESCO Junior Assistant Manager (ICT) 2021 compact it 912 (ET: BUET)]*
 
-Answer: Read meter numbers and their units, then report every meter whose consumption exceeds 300 along with the total units of that group.
+   Answer: মিটার নম্বর ও ব্যবহৃত ইউনিট পড়ে, যেগুলোর ব্যবহার ৩০০ ইউনিটের বেশি সেগুলোর তালিকা ও ইউনিটের যোগফল বের করতে হবে।
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int meter[100], unit[100], n, i, totalUnit = 0, count = 0;
+      int main(void) {
+          int meter[100], unit[100], n, i;
+          int totalUnit = 0, totalMeterNo = 0, count = 0;
 
-        printf("How many meters? ");
-        scanf("%d", &n);
+          printf("How many meters? ");
+          scanf("%d", &n);
 
-        printf("Enter meter number and units used:\n");
-        for (i = 0; i < n; i++)
-            scanf("%d %d", &meter[i], &unit[i]);
+          printf("Enter meter number and units used:\n");
+          for (i = 0; i < n; i++)
+              scanf("%d %d", &meter[i], &unit[i]);
 
-        printf("\nMeters using more than 300 units:\n");
-        for (i = 0; i < n; i++) {
-            if (unit[i] > 300) {
-                printf("Meter No: %d, Units: %d\n", meter[i], unit[i]);
-                totalUnit += unit[i];
-                count++;
-            }
-        }
+          printf("\nMeters using MORE than 300 units:\n");
+          for (i = 0; i < n; i++) {
+              if (unit[i] > 300) {               /* "বেশী" = strictly greater */
+                  printf("  Meter No: %d , Units: %d\n", meter[i], unit[i]);
+                  totalUnit    += unit[i];
+                  totalMeterNo += meter[i];
+                  count++;
+              }
+          }
 
-        printf("\nTotal such meters = %d\n", count);
-        printf("Total units consumed by them = %d\n", totalUnit);
-        return 0;
-    }
-    ```
+          if (count == 0)
+              printf("  None\n");
+          else {
+              printf("\nTotal such meters       = %d\n", count);
+              printf("Sum of their meter numbers = %d\n", totalMeterNo);
+              printf("Sum of their units         = %d\n", totalUnit);
+          }
+          return 0;
+      }
+   ```
 
-    - Two parallel arrays keep the meter number aligned with its unit reading; a `struct` would be a cleaner design for the same data.
-    - Time complexity `O(n)`, space `O(n)`.
+   Worked example
+
+   | Meter No | Units | > 300? | Counted |
+   |---|---|---|---|
+   | 101 | 250 | No | — |
+   | 102 | **450** | **Yes** | ✓ |
+   | 103 | 180 | No | — |
+   | 104 | **520** | **Yes** | ✓ |
+   | 105 | 300 | **No** — not *more* than 300 | — |
+
+   ```
+      Meters using MORE than 300 units:
+        Meter No: 102 , Units: 450
+        Meter No: 104 , Units: 520
+
+      Total such meters          = 2
+      Sum of their meter numbers = 206      (102 + 104)
+      Sum of their units         = 970      (450 + 520)
+   ```
+
+   **প্রশ্নের ভাষায় দুটি সূক্ষ্ম দিক**
+   ```
+      ১. "৩০০ ইউনিটের বেশী"  ->  unit > 300 , unit >= 300 নয়।
+         তাই ঠিক ৩০০ ইউনিট ব্যবহারকারী বাদ পড়বে।
+
+      ২. "মিটার নং এবং ইউনিটের যোগফল" - দুটোরই যোগফল চাওয়া
+         হয়েছে, তাই দুটি আলাদা accumulator রাখা হয়েছে।
+   ```
+
+   Points to note
+   - `count == 0` পরীক্ষাটি রাখা হয়েছে যাতে কেউ ৩০০-র বেশি ব্যবহার না করলে প্রোগ্রাম খালি তালিকা না দেখিয়ে স্পষ্টভাবে "None" বলে।
+   - জটিলতা: **O(n)** সময়, **O(n)** জায়গা। শুধু যোগফল দরকার হলে array-ই লাগত না — input নেওয়ার সময়েই হিসাব করা যেত, তখন জায়গা **O(1)**।
 
 76. **Write the code for second highest maximum from given three number in c/c++.** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 920-921 (ET: N/A)]*
 
-Answer: The second highest of three numbers is the one that is neither the maximum nor the minimum.
+   Answer: Among three numbers, the second highest is the one that is **neither the maximum nor the minimum**.
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int a, b, c, max, min, second;
+      int main(void) {
+          int a, b, c, max, min, second;
 
-        printf("Enter three numbers: ");
-        scanf("%d %d %d", &a, &b, &c);
+          printf("Enter three numbers: ");
+          scanf("%d %d %d", &a, &b, &c);
 
-        max = a;
-        if (b > max) max = b;
-        if (c > max) max = c;
+          max = a;
+          if (b > max) max = b;
+          if (c > max) max = c;
 
-        min = a;
-        if (b < min) min = b;
-        if (c < min) min = c;
+          min = a;
+          if (b < min) min = b;
+          if (c < min) min = c;
 
-        second = (a + b + c) - max - min;   // the remaining one
+          second = (a + b + c) - max - min;    /* what is left over */
 
-        printf("Second highest = %d\n", second);
-        return 0;
-    }
-    ```
+          printf("Largest        = %d\n", max);
+          printf("Second largest = %d\n", second);
+          printf("Smallest       = %d\n", min);
+          return 0;
+      }
+   ```
 
-    - Example: for `10, 25, 15` the maximum is 25 and the minimum is 10, so the second highest is `50 − 25 − 10 = 15`.
-    - The subtraction trick works because exactly three values are involved and each is counted once in the total.
-    - For duplicates such as `10, 10, 5`, this returns 10, which is the correct second-largest value by position.
+   Dry run for `a = 15, b = 42, c = 8`
+   ```
+      max : 15 -> 42 -> 42
+      min : 15 -> 15 ->  8
+
+      second = (15 + 42 + 8) - 42 - 8
+             =  65 - 50
+             =  15      ✓
+   ```
+   ```
+      Enter three numbers: 15 42 8
+      Largest        = 42
+      Second largest = 15
+      Smallest       = 8
+   ```
+
+   **The sum trick explained**
+   ```
+      a + b + c  contains all three values exactly once.
+      Removing the largest and the smallest leaves the middle one.
+
+      It is elegant, but it has one risk: with very large values,
+      a + b + c can OVERFLOW an int.
+   ```
+
+   A safer version using explicit comparisons
+   ```c
+      int second;
+      if ((a >= b && a <= c) || (a <= b && a >= c))      second = a;
+      else if ((b >= a && b <= c) || (b <= a && b >= c)) second = b;
+      else                                                second = c;
+   ```
+
+   **What about duplicates?**
+   ```
+      Input 5 5 3 :
+         max = 5 , min = 3
+         second = (5+5+3) - 5 - 3 = 5
+
+      So "second highest" here means the second VALUE in sorted
+      order (5, 5, 3), not the second DISTINCT value (which
+      would be 3). If the question wants distinct values, the
+      method must change - say so in the answer.
+   ```
+
+   Points to note
+   - Complexity: **O(1)** — four comparisons and some arithmetic.
+   - For an **array** of n numbers, do one pass keeping two variables: when an element beats `first`, the old `first` slides down to `second`; otherwise, if it beats `second` and is not equal to `first`, it becomes `second`. That is **O(n)** and beats sorting, which is O(n log n).
 
 77. **Write a simple output C program to check odd-even number.** *[BMA Signal Assistant Engineer (Computer) 2021 compact it 932 (ET: BUET)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n;
+      int main(void) {
+          int n;
 
-        printf("Enter a number: ");
-        scanf("%d", &n);
+          printf("Enter a number: ");
+          scanf("%d", &n);
 
-        if (n % 2 == 0)
-            printf("%d is EVEN\n", n);
-        else
-            printf("%d is ODD\n", n);
-        return 0;
-    }
-    ```
+          if (n % 2 == 0)
+              printf("%d is EVEN\n", n);
+          else
+              printf("%d is ODD\n", n);
 
-    - Sample run: input `7` gives `7 is ODD`; input `12` gives `12 is EVEN`.
-    - Time complexity `O(1)`.
+          return 0;
+      }
+   ```
+
+   Sample runs
+   ```
+      Enter a number: 7
+      7 is ODD
+
+      Enter a number: 12
+      12 is EVEN
+
+      Enter a number: 0
+      0 is EVEN         (zero is an even number)
+   ```
+
+   How the test works
+   ```
+      n % 2  gives the REMAINDER when n is divided by 2.
+
+         remainder 0  ->  n divides exactly by 2  ->  EVEN
+         remainder 1  ->  something is left over  ->  ODD
+   ```
+
+   | n | n / 2 | n % 2 | Verdict |
+   |---|---|---|---|
+   | 12 | 6 | **0** | EVEN |
+   | 7 | 3 | **1** | ODD |
+   | 0 | 0 | **0** | EVEN |
+   | −7 | −3 | **−1** (in C) | ODD — the `== 0` test still works |
+
+   The bitwise alternative
+   ```c
+      if (n & 1) printf("ODD\n");
+      else       printf("EVEN\n");
+   ```
+   ```
+      Every odd number ends in binary 1 :
+
+          12 = 1100  ->  last bit 0  ->  even
+           7 = 0111  ->  last bit 1  ->  odd
+
+      `n & 1` isolates that last bit.
+   ```
+   - Faster (one AND instruction instead of a division) and safe for negative numbers.
+
+   Points to note
+   - Write the test as **`if (n % 2 == 0)`**, not `if (n % 2 == 1)`. In C a negative odd number gives `−1`, so the second form wrongly calls it even.
+   - Complexity: **O(1)** — one operation.
 
 78. **Write a C program for prime numbers between 1 to N.** *[BMA Signal Assistant Engineer (Computer) 2021 compact it 932 (ET: BUET)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n, i, j, isPrime;
+      int main(void) {
+          int n, i, j, isPrime;
 
-        printf("Enter N: ");
-        scanf("%d", &n);
+          printf("Enter N: ");
+          scanf("%d", &n);
 
-        printf("Prime numbers between 1 and %d:\n", n);
-        for (i = 2; i <= n; i++) {
-            isPrime = 1;
-            for (j = 2; j * j <= i; j++)
-                if (i % j == 0) { isPrime = 0; break; }
-            if (isPrime) printf("%d ", i);
-        }
-        printf("\n");
-        return 0;
-    }
-    ```
+          printf("Prime numbers between 1 and %d:\n", n);
+          for (i = 2; i <= n; i++) {        /* 0 and 1 are not prime */
+              isPrime = 1;                  /* assume prime          */
+              for (j = 2; j * j <= i; j++)
+                  if (i % j == 0) {
+                      isPrime = 0;
+                      break;                /* one divisor settles it */
+                  }
+              if (isPrime)
+                  printf("%d ", i);
+          }
+          printf("\n");
+          return 0;
+      }
+   ```
 
-    - Every number from 2 to `n` is tested for divisibility by any value up to its square root.
-    - Time complexity `O(n√n)`, space `O(1)`.
+   ```
+      Enter N: 25
+      Prime numbers between 1 and 25:
+      2 3 5 7 11 13 17 19 23
+   ```
+
+   What each part does
+
+   | Part | Why it is there |
+   |---|---|
+   | `i = 2` | **1 is not prime** — a prime needs exactly two distinct divisors |
+   | `isPrime = 1` | The flag starts as "assume prime" and is cleared only if a divisor appears |
+   | `j * j <= i` | Any factor above √i pairs with one below it, so √i is far enough |
+   | `break` | Once a divisor is found, nothing more needs checking |
+
+   Tracing two values
+   ```
+      i = 21 :
+         j = 2 : 21 % 2 = 1 , continue
+         j = 3 : 21 % 3 = 0 -> isPrime = 0 , BREAK
+         -> NOT prime  (21 = 3 x 7)
+
+      i = 23 :
+         j = 2 : 23 % 2 = 1
+         j = 3 : 23 % 3 = 2
+         j = 4 : 4x4 = 16 <= 23 , 23 % 4 = 3
+         j = 5 : 5x5 = 25 > 23  -> loop ends, flag still 1
+         -> PRIME
+   ```
+
+   Why √i is enough
+   ```
+      If i = a x b with both a, b > sqrt(i), then a x b > i -
+      impossible. So one factor is always at or below sqrt(i).
+   ```
+
+   Points to note
+   - Complexity: **O(n√n)**. For large N the **Sieve of Eratosthenes** is better at **O(n log log n)** — it crosses out multiples instead of testing each number.
+   - Useful counts: **25 primes below 100**, **168 below 1000**.
 
 79. **Write a program for the following series: 1^2+2^2+3^2+4^2+\dots\dots\dots\dots+N^2** *[BREB Junior Assistant Manager (ICT) 2021 compact it 948 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n, i, sum = 0;
+      int main(void) {
+          int n, i;
+          long long sum = 0;              /* long long: squares grow fast */
 
-        printf("Enter N: ");
-        scanf("%d", &n);
+          printf("Enter N: ");
+          scanf("%d", &n);
 
-        for (i = 1; i <= n; i++)
-            sum += i * i;
+          for (i = 1; i <= n; i++)
+              sum += (long long)i * i;
 
-        printf("Sum of squares up to %d = %d\n", n, sum);
-        return 0;
-    }
-    ```
+          printf("Sum of squares up to %d = %lld\n", n, sum);
+          return 0;
+      }
+   ```
 
-    - For `n = 5`: `1 + 4 + 9 + 16 + 25 = 55`.
-    - Cross-check with the formula `n(n+1)(2n+1)/6 = 5 × 6 × 11 / 6 = 55`. The formula runs in `O(1)` while the loop is `O(n)`.
+   Dry run for `n = 5`
+
+   | i | i² | sum after |
+   |---|---|---|
+   | 1 | 1 | **1** |
+   | 2 | 4 | **5** |
+   | 3 | 9 | **14** |
+   | 4 | 16 | **30** |
+   | 5 | 25 | **55** |
+
+   ```
+      Enter N: 5
+      Sum of squares up to 5 = 55
+   ```
+
+   **The closed formula — an O(1) solution**
+   ```
+      1^2 + 2^2 + 3^2 + ... + n^2  =  n(n + 1)(2n + 1) / 6
+
+      Check for n = 5 :
+
+         5 x 6 x 11 / 6  =  330 / 6  =  55   ✓
+   ```
+   ```c
+      long long sum = (long long)n * (n + 1) * (2 * n + 1) / 6;
+   ```
+
+   The three formulas worth memorising
+
+   | Series | Formula | n = 5 |
+   |---|---|---|
+   | 1 + 2 + … + n | `n(n+1)/2` | 15 |
+   | 1² + 2² + … + n² | **`n(n+1)(2n+1)/6`** | **55** |
+   | 1³ + 2³ + … + n³ | `[n(n+1)/2]²` | 225 |
+
+   A pleasing fact
+   ```
+      The sum of CUBES is the SQUARE of the sum :
+
+         1^3 + 2^3 + 3^3 = 1 + 8 + 27 = 36  =  6^2  =  (1+2+3)^2
+   ```
+
+   Points to note
+   - Use **`long long`** and the `(long long)` cast. With `int`, `n = 2000` already overflows, because the sum is about 2.7 billion.
+   - Loop is **O(n)**, formula is **O(1)**. Showing the formula as a cross-check is what separates a full-mark answer from a passing one.
 
 80. **(i) Formatted Input/Output Statement কাকে বলে? Key-Board থেকে কিভাবে input নেয়া যায়? %d এর অর্থ কী?** *[BPSC Assistant Network Engineer 2020 compact it 954-955 (ET: N/A)]*
 
@@ -2666,105 +5427,248 @@ Answer:
 
 81. **(ii) if......else statement এর format লিখ। 1+3+5+7+\dots+n সিরিজটির যোগফল নির্ণয়ের জন্য C-language এ একটি প্রোগ্রাম লিখ।** *[BPSC Assistant Network Engineer 2020 compact it 955 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    Format of the if-else statement
-    ```c
-    if (condition) {
-        // runs when the condition is true
-    }
-    else {
-        // runs when the condition is false
-    }
-    ```
-    - The condition must evaluate to true (non-zero) or false (zero).
-    - The `else` part is optional. For more than two paths, the `else if` ladder is used.
+   **Part 1 — the format of an `if…else` statement**
+   ```c
+      if (condition) {
+          /* runs when the condition is TRUE  (non-zero) */
+      }
+      else {
+          /* runs when the condition is FALSE (zero)     */
+      }
+   ```
+   - The condition must evaluate to true (**non-zero**) or false (**zero**). C has no separate boolean type in its older standards — any non-zero value counts as true.
+   - The `else` part is **optional**.
+   - For more than two paths, an `else if` ladder is used:
+   ```c
+      if (marks >= 80)       printf("A+");
+      else if (marks >= 70)  printf("A");
+      else if (marks >= 60)  printf("A-");
+      else                   printf("Fail");
+   ```
+   - For a single statement the braces may be omitted, but **always writing them** prevents the classic bug where a second line silently falls outside the `if`.
 
-    Program for the series `1 + 3 + 5 + 7 + ... + n`
-    ```c
-    #include <stdio.h>
+   **Part 2 — the program for `1 + 3 + 5 + 7 + … + n`**
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n, i, sum = 0;
+      int main(void) {
+          int n, i, sum = 0;
 
-        printf("Enter n: ");
-        scanf("%d", &n);
+          printf("Enter n: ");
+          scanf("%d", &n);
 
-        for (i = 1; i <= n; i += 2)      // odd numbers only
-            sum += i;
+          for (i = 1; i <= n; i += 2)        /* step by 2 -> only odd numbers */
+              sum += i;
 
-        if (sum > 0)
-            printf("Sum of the odd series = %d\n", sum);
-        else
-            printf("No terms to add\n");
-        return 0;
-    }
-    ```
+          if (sum > 0)
+              printf("Sum of the odd series = %d\n", sum);
+          else
+              printf("No terms to add\n");
 
-    - For `n = 9` the sum is `1 + 3 + 5 + 7 + 9 = 25`.
-    - The sum of the first `k` odd numbers is always `k²`, so this result equals `5² = 25`.
+          return 0;
+      }
+   ```
+
+   Dry run for `n = 9`
+
+   | Step | i | sum before | sum after |
+   |---|---|---|---|
+   | 1 | 1 | 0 | **1** |
+   | 2 | 3 | 1 | **4** |
+   | 3 | 5 | 4 | **9** |
+   | 4 | 7 | 9 | **16** |
+   | 5 | 9 | 16 | **25** |
+   | — | 11 | 11 > 9 → stop | **25** |
+
+   ```
+      Enter n: 9
+      Sum of the odd series = 25
+   ```
+
+   **A striking property — the answer is always a perfect square**
+   ```
+      1                   = 1  = 1^2
+      1 + 3               = 4  = 2^2
+      1 + 3 + 5           = 9  = 3^2
+      1 + 3 + 5 + 7       = 16 = 4^2
+      1 + 3 + 5 + 7 + 9   = 25 = 5^2
+
+      The sum of the first k odd numbers is exactly  k^2 .
+   ```
+   ```c
+      int k = (n + 1) / 2;      /* how many odd numbers up to n */
+      sum = k * k;              /* O(1) - no loop at all        */
+   ```
+
+   Points to note
+   - Stepping `i += 2` is better than testing `if (i % 2 != 0)` inside a step-by-1 loop — it does half the work for the same result.
+   - Complexity: loop **O(n)**, closed formula **O(1)**. Giving both shows you understand the mathematics behind the loop.
 
 82. **An employee’s total weekly pay is calculated by multiplying the hourly wage and number of regular hours plus any overtime pays which in turn is calculated as total overtime hours multiplied by 1.5 times the hourly wage. Write a program that takes as inputs the hourly wage, total regular hours, and total overtime hours and prints an employee’s total weekly pay.** *[Sonali & Janata Bank Officer (IT) 2020 compact it 985 (ET: DU)]* *[Bangladesh Bank Recruitment Test 2020 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   The pay rule
+   ```
+      Regular pay  =  hourly wage  x  regular hours
+      Overtime pay =  overtime hours  x  (1.5 x hourly wage)
+      -------------------------------------------------------
+      TOTAL pay    =  regular pay  +  overtime pay
+   ```
 
-    int main(void) {
-        float wage, regularHours, overtimeHours;
-        float regularPay, overtimePay, totalPay;
+   ```c
+      #include <stdio.h>
 
-        printf("Enter hourly wage: ");
-        scanf("%f", &wage);
-        printf("Enter total regular hours: ");
-        scanf("%f", &regularHours);
-        printf("Enter total overtime hours: ");
-        scanf("%f", &overtimeHours);
+      int main(void) {
+          float wage, regularHours, overtimeHours;
+          float regularPay, overtimePay, totalPay;
 
-        regularPay  = wage * regularHours;
-        overtimePay = overtimeHours * 1.5 * wage;    // overtime paid at 1.5x
-        totalPay    = regularPay + overtimePay;
+          printf("Enter hourly wage: ");
+          scanf("%f", &wage);
+          printf("Enter total regular hours: ");
+          scanf("%f", &regularHours);
+          printf("Enter total overtime hours: ");
+          scanf("%f", &overtimeHours);
 
-        printf("\nRegular pay  = %.2f\n", regularPay);
-        printf("Overtime pay = %.2f\n", overtimePay);
-        printf("Total weekly pay = %.2f\n", totalPay);
-        return 0;
-    }
-    ```
+          regularPay  = wage * regularHours;
+          overtimePay = overtimeHours * (1.5f * wage);   /* 1.5x rate */
+          totalPay    = regularPay + overtimePay;
 
-    Example — wage 200, regular hours 40, overtime hours 5
-    - Regular pay = `200 × 40 = 8000`
-    - Overtime pay = `5 × 1.5 × 200 = 1500`
-    - Total weekly pay = `9500`
+          printf("\nRegular pay  = %.2f\n", regularPay);
+          printf("Overtime pay = %.2f\n", overtimePay);
+          printf("TOTAL weekly pay = %.2f\n", totalPay);
+          return 0;
+      }
+   ```
+
+   Worked example
+   ```
+      Hourly wage    : 200.00
+      Regular hours  :  40
+      Overtime hours :   8
+
+      Regular pay  = 200 x 40            =  8000.00
+      Overtime pay = 8 x (1.5 x 200)
+                   = 8 x 300             =  2400.00
+      ----------------------------------------------
+      TOTAL        =                       10400.00
+   ```
+   ```
+      Enter hourly wage: 200
+      Enter total regular hours: 40
+      Enter total overtime hours: 8
+
+      Regular pay  = 8000.00
+      Overtime pay = 2400.00
+      TOTAL weekly pay = 10400.00
+   ```
+
+   A few more cases
+
+   | Wage | Regular hrs | Overtime hrs | Regular pay | Overtime pay | Total |
+   |---|---|---|---|---|---|
+   | 100 | 40 | 0 | 4,000 | 0 | **4,000** |
+   | 100 | 40 | 10 | 4,000 | 1,500 | **5,500** |
+   | 250 | 35 | 5 | 8,750 | 1,875 | **10,625** |
+
+   **Reading the question carefully**
+   ```
+      "overtime pays ... calculated as total overtime hours
+       multiplied by 1.5 times the hourly wage"
+
+      So the 1.5 multiplies the WAGE, not the hours :
+
+         CORRECT :  overtimeHours x (1.5 x wage)
+         WRONG   :  (1.5 x overtimeHours) x wage
+
+      (They happen to give the same number here, but the second
+       misreads the rule - and would be wrong the moment the
+       rule became "1.5x for the first 5 hours, 2x after that".)
+   ```
+
+   Points to note
+   - Use `float` or `double` for money in an exam, with `%.2f` for two decimal places. In real software, store **paisa as an integer** — binary floating point cannot represent 0.10 exactly.
+   - Complexity: **O(1)**.
 
 83. **Write a C program: 1+2^n+3^n+4^n+\dots\dots\dots\dots+n^n (where n>0).** *[NACTAR Assistant Instructor (ICT) 2020 compact it 990-991 (ET: N/A)]*
 
-Answer:
+   Answer: Read the series carefully — the **exponent stays `n` for every term**, while only the base changes.
+   ```
+      1 + 2^n + 3^n + 4^n + ... + n^n
 
-    ```c
-    #include <stdio.h>
-    #include <math.h>
+      For n = 3 :  1 + 2^3 + 3^3  =  1 + 8 + 27  =  36
+                      ^^^^^ ^^^^^
+                      exponent is 3 in BOTH, not 2 and 3
+   ```
 
-    int main(void) {
-        int n, i;
-        double sum = 0;
+   ```c
+      #include <stdio.h>
+      #include <math.h>
 
-        printf("Enter n (n > 0): ");
-        scanf("%d", &n);
+      int main(void) {
+          int n, i;
+          double sum = 0;
 
-        for (i = 1; i <= n; i++)
-            sum += pow(i, n);            // i raised to the power n
+          printf("Enter n (n > 0): ");
+          scanf("%d", &n);
 
-        printf("Sum = %.0lf\n", sum);
-        return 0;
-    }
-    ```
+          for (i = 1; i <= n; i++)
+              sum += pow(i, n);            /* i raised to the power n */
 
-    - For `n = 3`: `1³ + 2³ + 3³ = 1 + 8 + 27 = 36`.
-    - Note the exponent stays `n` for every term — it is not `i`. The first term `1` is consistent, since `1ⁿ = 1`.
-    - `double` is used because the values grow extremely fast; `10¹⁰` already exceeds a 32-bit int.
-    - Time complexity `O(n log n)` counting the cost of `pow`, or `O(n)` if a manual multiplication loop is used.
+          printf("Sum = %.0lf\n", sum);
+          return 0;
+      }
+   ```
+
+   Dry run for `n = 4`
+
+   | i | i^n = i⁴ | sum after |
+   |---|---|---|
+   | 1 | 1 | **1** |
+   | 2 | 16 | **17** |
+   | 3 | 81 | **98** |
+   | 4 | 256 | **354** |
+
+   ```
+      Enter n (n > 0): 4
+      Sum = 354
+   ```
+
+   Doing it without `pow()` — safer with integers
+   ```c
+      long long power(int base, int exp) {
+          long long result = 1;
+          for (int k = 0; k < exp; k++)
+              result *= base;
+          return result;
+      }
+      ...
+      for (i = 1; i <= n; i++)
+          sum += power(i, n);
+   ```
+   ```
+      Why avoid pow() for integers :
+
+      pow() returns a DOUBLE. For large values the rounding
+      can give 124.99999999 instead of 125, and casting to
+      int then truncates it to 124.
+
+      An integer power loop is exact.
+   ```
+
+   **Overflow grows very fast here**
+   ```
+      n = 5  :  sum =       3,413
+      n = 10 :  sum = about 1.4 x 10^10   -> already past int
+      n = 15 :  sum = about 4.4 x 10^17   -> near the long long limit
+      n = 20 :  overflows long long
+   ```
+
+   Points to note
+   - Compile with **`-lm`** on Linux when using `math.h`: `gcc prog.c -lm`. Forgetting it gives "undefined reference to pow".
+   - Complexity: **O(n log n)** with fast exponentiation, or **O(n²)** with the simple power loop (n terms × up to n multiplications each).
 
 84. **X is an integer stream of N numbers. You have to select 2 data P and Q such that A <= (P+Q) <= B. Write an algorithm / pseudo code/ C program how many ways you can select P & Q. The time complexity must be n log n.** *[Combined 4 Banks Assistant Programmer 2020 compact it 1005-1006 (ET: DU)]*
 
@@ -2825,136 +5729,321 @@ Answer: Sort the array first, then for each element use binary search to find th
 
 85. **Write a code in C/C++ that will output the 2nd largest number. (If N>=1)** *[Combined 4 Banks Assistant Programmer 2020 compact it 1008-1009 (ET: DU)]*
 
-Answer: One pass keeping two running values — the largest and the second largest.
+   Answer: One pass through the array, keeping **two** running values — the largest and the second largest.
 
-    ```c
-    #include <stdio.h>
-    #include <limits.h>
+   ```c
+      #include <stdio.h>
+      #include <limits.h>
 
-    int main(void) {
-        int a[100], n, i;
-        int first = INT_MIN, second = INT_MIN;
+      int main(void) {
+          int a[100], n, i;
+          int first = INT_MIN, second = INT_MIN;
 
-        printf("Enter n: ");
-        scanf("%d", &n);
-        printf("Enter %d numbers: ", n);
-        for (i = 0; i < n; i++) scanf("%d", &a[i]);
+          printf("Enter n: ");
+          scanf("%d", &n);
+          printf("Enter %d numbers: ", n);
+          for (i = 0; i < n; i++)
+              scanf("%d", &a[i]);
 
-        for (i = 0; i < n; i++) {
-            if (a[i] > first) {
-                second = first;          // old maximum drops to second
-                first = a[i];
-            }
-            else if (a[i] > second && a[i] != first) {
-                second = a[i];
-            }
-        }
+          for (i = 0; i < n; i++) {
+              if (a[i] > first) {
+                  second = first;          /* the old champion steps down */
+                  first  = a[i];           /* the new champion takes over */
+              }
+              else if (a[i] > second && a[i] != first) {
+                  second = a[i];           /* a new runner-up             */
+              }
+          }
 
-        if (second == INT_MIN)
-            printf("No second largest element exists\n");
-        else
-            printf("Second largest = %d\n", second);
-        return 0;
-    }
-    ```
+          if (second == INT_MIN)
+              printf("No second largest element exists\n");
+          else
+              printf("Second largest = %d\n", second);
 
-    - For `12, 35, 1, 10, 34` the answer is `34`.
-    - The `a[i] != first` guard stops a repeated maximum from being reported as the second largest.
-    - Time complexity `O(n)` in a single pass, space `O(1)`. Sorting first would cost `O(n log n)`.
+          return 0;
+      }
+   ```
+
+   Dry run on `{12, 35, 1, 10, 34, 1}`
+
+   | i | a[i] | Condition met | first | second |
+   |---|---|---|---|---|
+   | init | — | — | −∞ | −∞ |
+   | 0 | 12 | `> first` | **12** | −∞ |
+   | 1 | 35 | `> first` | **35** | **12** |
+   | 2 | 1 | neither | 35 | 12 |
+   | 3 | 10 | neither | 35 | 12 |
+   | 4 | 34 | `> second` | 35 | **34** |
+   | 5 | 1 | neither | **35** | **34** |
+
+   ```
+      Second largest = 34
+   ```
+
+   **The two lines that must be in the right order**
+   ```
+      if (a[i] > first) {
+          second = first;      <- FIRST save the old champion
+          first  = a[i];       <- THEN crown the new one
+      }
+
+      Reversing these two lines destroys the old value of
+      `first` before it can be saved, and `second` ends up
+      equal to `first`.
+   ```
+
+   **Why `a[i] != first` is needed**
+   ```
+      Array : {5, 5, 3}
+
+      Without the check :
+         a[0]=5 -> first=5
+         a[1]=5 -> not > first , but > second -> second = 5
+         Result : second largest = 5 , same as the largest.
+
+      With the check, second becomes 3 - the second DISTINCT value.
+
+      Which behaviour is wanted depends on the question. State
+      your assumption.
+   ```
+
+   Edge cases
+
+   | Input | Output |
+   |---|---|
+   | n = 1, `{7}` | "No second largest element exists" |
+   | `{5, 5, 5}` | "No second largest element exists" (no distinct runner-up) |
+   | `{3, 9}` | 3 |
+
+   Points to note
+   - Complexity: **O(n)** time, **O(1)** space — a single pass. Sorting the array and taking the second-last element also works but costs **O(n log n)**.
+   - `INT_MIN` from `<limits.h>` is the correct starting value, because it is smaller than any possible `int` in the array.
 
 86. **0 থেকে n সংখ্যক পর্যন্ত Fibonacci Series লেখার জন্য প্রোগ্রাম লিখুন।** *[NWPGCL Assistant Manager(ICT) 2020 compact it 1040-1041 (ET: DPI)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   Fibonacci-র নিয়ম
+   ```
+      F(0) = 0 ,  F(1) = 1
+      F(n) = F(n-1) + F(n-2)
 
-    int main(void) {
-        int n, i;
-        long long first = 0, second = 1, next;
+      0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, ...
+   ```
 
-        printf("Enter number of terms: ");
-        scanf("%d", &n);
+   ```c
+      #include <stdio.h>
 
-        printf("Fibonacci Series: ");
-        if (n >= 1) printf("%lld ", first);
-        if (n >= 2) printf("%lld ", second);
+      int main(void) {
+          int n, i;
+          long long a = 0, b = 1, next;
 
-        for (i = 3; i <= n; i++) {
-            next = first + second;
-            printf("%lld ", next);
-            first = second;
-            second = next;
-        }
-        return 0;
-    }
-    ```
+          printf("Enter number of terms: ");
+          scanf("%d", &n);
 
-    - For `n = 10` the output is `0 1 1 2 3 5 8 13 21 34`.
-    - The two `if` guards handle the cases `n = 1` and `n = 2` correctly, so no extra term is printed.
-    - Time `O(n)`, space `O(1)`.
+          printf("Fibonacci Series: ");
+          for (i = 0; i < n; i++) {
+              printf("%lld ", a);
+              next = a + b;
+              a = b;
+              b = next;
+          }
+          printf("\n");
+          return 0;
+      }
+   ```
+
+   Dry run — প্রথম ছয়টি পদ
+
+   | i | ছাপা হলো (a) | next = a+b | a নতুন | b নতুন |
+   |---|---|---|---|---|
+   | 0 | **0** | 0+1 = 1 | 1 | 1 |
+   | 1 | **1** | 1+1 = 2 | 1 | 2 |
+   | 2 | **1** | 1+2 = 3 | 2 | 3 |
+   | 3 | **2** | 2+3 = 5 | 3 | 5 |
+   | 4 | **3** | 3+5 = 8 | 5 | 8 |
+   | 5 | **5** | 5+8 = 13 | 8 | 13 |
+
+   ```
+      Enter number of terms: 10
+      Fibonacci Series: 0 1 1 2 3 5 8 13 21 34
+   ```
+
+   **"০ থেকে n পর্যন্ত" দুভাবে পড়া যায়**
+   ```
+      (ক) প্রথম n-টি পদ          ->  উপরের প্রোগ্রাম
+      (খ) মান n ছাড়ানোর আগ পর্যন্ত সব পদ :
+
+          long long a = 0, b = 1, next;
+          while (a <= n) {
+              printf("%lld ", a);
+              next = a + b;  a = b;  b = next;
+          }
+
+          n = 20 হলে :  0 1 1 2 3 5 8 13
+   ```
+   - পরীক্ষায় **কোনটি ধরে নিলেন তা এক লাইনে লিখে দিন** — তাহলে যেটিই চাওয়া হোক নম্বর নিরাপদ।
+
+   Recursive সংস্করণ কেন খারাপ
+   ```c
+      int fib(int n) {
+          if (n <= 1) return n;
+          return fib(n-1) + fib(n-2);     /* O(2^n) - ভয়াবহ ধীর */
+      }
+   ```
+   ```
+      একই মান বারবার হিসাব হয়। n = 50-এ ২০০ কোটিরও বেশি কল।
+      Iterative সংস্করণ O(n) - সঙ্গে সঙ্গে উত্তর দেয়।
+   ```
+
+   Points to note
+   - **`long long` ব্যবহার করুন** — F(47) ৩২-বিট `int`-এ আর আঁটে না।
+   - পরপর দুটি Fibonacci সংখ্যার অনুপাত **সোনালি অনুপাত ≈ 1.618**-এর দিকে এগোয়।
 
 87. **Write a program in C to find the sum of following series: $1^2+2^2+3^2+\dots\dots\dots\dots+n^2$** *[Bangladesh Competition Commission Programmer 2019 compact it 1061 (ET: DU)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n, i;
-        long long sum = 0;
+      int main(void) {
+          int n, i;
+          long long sum = 0;
 
-        printf("Enter n: ");
-        scanf("%d", &n);
+          printf("Enter n: ");
+          scanf("%d", &n);
 
-        for (i = 1; i <= n; i++)
-            sum += (long long)i * i;
+          for (i = 1; i <= n; i++)
+              sum += (long long)i * i;
 
-        printf("Sum = %lld\n", sum);
-        printf("Formula check n(n+1)(2n+1)/6 = %lld\n",
-               (long long)n * (n + 1) * (2 * n + 1) / 6);
-        return 0;
-    }
-    ```
+          printf("Sum = %lld\n", sum);
+          printf("Formula check n(n+1)(2n+1)/6 = %lld\n",
+                 (long long)n * (n + 1) * (2 * n + 1) / 6);
+          return 0;
+      }
+   ```
 
-    - For `n = 5`: `1 + 4 + 9 + 16 + 25 = 55`, and the formula gives `5 × 6 × 11 / 6 = 55`.
-    - The cast to `long long` prevents overflow, since the sum grows roughly as `n³/3`.
-    - Loop is `O(n)`; the closed formula is `O(1)`.
+   Dry run for `n = 5`
+
+   | i | i² | sum after |
+   |---|---|---|
+   | 1 | 1 | **1** |
+   | 2 | 4 | **5** |
+   | 3 | 9 | **14** |
+   | 4 | 16 | **30** |
+   | 5 | 25 | **55** |
+
+   ```
+      Enter n: 5
+      Sum = 55
+      Formula check n(n+1)(2n+1)/6 = 55
+   ```
+
+   **The closed formula**
+   ```
+      1^2 + 2^2 + ... + n^2  =  n(n + 1)(2n + 1) / 6
+
+      n = 5  :  5 x 6 x 11 / 6  =  330 / 6  =  55   ✓
+      n = 10 :  10 x 11 x 21 / 6 = 2310 / 6 = 385   ✓
+   ```
+   - The division by 6 is always exact, because among `n`, `n+1` and `2n+1` the product is always divisible by 6.
+
+   Related formulas
+
+   | Series | Formula |
+   |---|---|
+   | 1 + 2 + … + n | `n(n+1)/2` |
+   | **1² + 2² + … + n²** | **`n(n+1)(2n+1)/6`** |
+   | 1³ + 2³ + … + n³ | `[n(n+1)/2]²` |
+   | 1 + 3 + 5 + … (k odd numbers) | `k²` |
+
+   **Why `long long` and the cast matter**
+   ```
+      With plain int :
+         n = 2000  ->  true sum is about 2.7 billion
+                       int holds only up to 2.147 billion
+                       -> silent OVERFLOW, wrong answer, no warning
+
+      (long long)i * i  forces the multiplication itself to be
+      done in 64 bits, not just the addition.
+   ```
+
+   Points to note
+   - Printing a `long long` needs **`%lld`**. Using `%d` prints garbage.
+   - Loop **O(n)**, formula **O(1)**. Computing both and showing they agree is a good habit — it catches arithmetic mistakes instantly.
 
 88. **A prim number is a number that is evenly divided by only 1 and itself. Write a program to your favorite language to print the first 100 prime numbers.** *[Bangladesh Competition Commission Programmer 2019 compact it 1062 (ET: DU)]*
 
-Answer: Note the difference from "primes up to 100" — here 100 primes are wanted, so the loop keeps going until the count reaches 100.
+   Answer: Read the wording carefully — the question asks for **the first 100 prime numbers**, not the primes **up to 100**. Those are very different.
+   ```
+      primes UP TO 100      ->  2, 3, 5, ... 97      (25 numbers)
+      the FIRST 100 primes  ->  2, 3, 5, ... 541     (100 numbers)
+   ```
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int isPrime(int n) {
-        int i;
-        if (n < 2) return 0;
-        for (i = 2; i * i <= n; i++)
-            if (n % i == 0) return 0;
-        return 1;
-    }
+      int isPrime(int n) {
+          int i;
+          if (n < 2) return 0;
+          for (i = 2; i * i <= n; i++)
+              if (n % i == 0) return 0;
+          return 1;
+      }
 
-    int main(void) {
-        int count = 0, num = 2;
+      int main(void) {
+          int count = 0, num = 2;
 
-        printf("First 100 prime numbers:\n");
-        while (count < 100) {            // stop on the count, not on the value
-            if (isPrime(num)) {
-                printf("%d ", num);
-                count++;
-            }
-            num++;
-        }
-        return 0;
-    }
-    ```
+          printf("The first 100 prime numbers:\n");
+          while (count < 100) {            /* keep going until 100 are found */
+              if (isPrime(num)) {
+                  printf("%d ", num);
+                  count++;
+                  if (count % 10 == 0) printf("\n");   /* 10 per line */
+              }
+              num++;
+          }
+          return 0;
+      }
+   ```
 
-    - The 100th prime number is `541`, so the loop runs until `num` reaches 541.
-    - A `while` loop is the right choice here because the ending value is not known in advance.
-    - Time complexity roughly `O(k √m)` where `k = 100` and `m` is the largest number tested.
+   Output
+   ```
+      2   3   5   7  11  13  17  19  23  29
+     31  37  41  43  47  53  59  61  67  71
+     73  79  83  89  97 101 103 107 109 113
+    127 131 137 139 149 151 157 163 167 173
+    179 181 191 193 197 199 211 223 227 229
+    233 239 241 251 257 263 269 271 277 281
+    283 293 307 311 313 317 331 337 347 349
+    353 359 367 373 379 383 389 397 401 409
+    419 421 431 433 439 443 449 457 461 463
+    467 479 487 491 499 503 509 521 523 541
+   ```
+   - **The 100th prime is 541.**
+
+   **The structural difference from "primes up to N"**
+   ```
+      PRIMES UP TO N :         a FOR loop with a known end
+         for (i = 2; i <= N; i++) ...
+
+      FIRST K PRIMES :         a WHILE loop with a COUNTER
+         while (count < K) { ... num++; }
+
+      The second cannot be a for loop, because you do not know
+      in advance how far you must search.
+   ```
+
+   Why `i * i <= n` is enough
+   ```
+      If n = a x b with both a, b > sqrt(n), then a x b > n -
+      impossible. So one factor is always at or below sqrt(n).
+   ```
+
+   Points to note
+   - Complexity: roughly **O(k · √p)** where p is the k-th prime. For k = 100 this is instant; for k = 1,000,000 a **segmented sieve** would be needed.
+   - `if (count % 10 == 0) printf("\n")` formats the output ten per line — a small touch that makes 100 numbers readable instead of one long wrapped line.
 
 89. **(গ) Array processor কী? $1+\frac{1}{2}+\frac{1}{3}+\dots\dots\dots\dots+\frac{1}{N}$ ধারাটির যোগফল নির্ণয়ের জন্য C ভাষায় একটি প্রোগ্রাম লিখুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1072-1073 (ET: N/A)]*
 
@@ -2990,32 +6079,74 @@ Answer:
 
 90. **(ক) একটি Array তে পাঁচটি সংখ্যা Input হিসেবে নিয়ে তাদের গড় বের করার জন্য C প্রোগ্রামিং ল্যাঙ্গুয়েজে কোড লিখুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1082-1083 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int a[5], i, sum = 0;
-        float average;
+      int main(void) {
+          int a[5], i, sum = 0;
+          float average;
 
-        printf("Enter 5 numbers: ");
-        for (i = 0; i < 5; i++) {
-            scanf("%d", &a[i]);
-            sum += a[i];
-        }
+          printf("Enter 5 numbers: ");
+          for (i = 0; i < 5; i++) {
+              scanf("%d", &a[i]);
+              sum += a[i];               /* input ও যোগ একসাথেই */
+          }
 
-        average = (float)sum / 5;
+          average = (float)sum / 5;      /* cast ছাড়া integer division হবে */
 
-        printf("Sum = %d\n", sum);
-        printf("Average = %.2f\n", average);
-        return 0;
-    }
-    ```
+          printf("Sum = %d\n", sum);
+          printf("Average = %.2f\n", average);
+          return 0;
+      }
+   ```
 
-    - For inputs `10, 20, 30, 40, 50`: sum = 150, average = `30.00`.
-    - The cast `(float)sum` is required, otherwise `sum / 5` performs integer division and drops the fractional part.
-    - Time `O(n)`, space `O(n)`.
+   Dry run — ইনপুট `10 25 30 15 20`
+
+   | i | a[i] | sum |
+   |---|---|---|
+   | 0 | 10 | 10 |
+   | 1 | 25 | 35 |
+   | 2 | 30 | 65 |
+   | 3 | 15 | 80 |
+   | 4 | 20 | **100** |
+
+   ```
+      average = 100 / 5 = 20.00
+   ```
+   ```
+      Enter 5 numbers: 10 25 30 15 20
+      Sum = 100
+      Average = 20.00
+   ```
+
+   **`(float)` cast-টি কেন অপরিহার্য**
+   ```
+      ভুল :   average = sum / 5;
+
+              sum ও 5 দুটোই int, তাই C INTEGER DIVISION করে।
+              sum = 102 হলে  102 / 5 = 20  (20.4 নয়) -
+              দশমিক অংশটি নিঃশব্দে কেটে যায়।
+
+      ঠিক :   average = (float)sum / 5;
+
+              cast-এর ফলে পুরো হিসাবটি floating point-এ হয়।
+   ```
+   - এটিই C-তে গড় বের করার সবচেয়ে সাধারণ ভুল।
+
+   ব্যবহারকারীর দেওয়া সংখ্যক উপাদানের জন্য
+   ```c
+      int a[100], n, i, sum = 0;
+      printf("How many numbers? ");
+      scanf("%d", &n);
+      for (i = 0; i < n; i++) { scanf("%d", &a[i]); sum += a[i]; }
+      printf("Average = %.2f\n", (float)sum / n);
+   ```
+
+   Points to note
+   - জটিলতা: **O(n)** সময়, **O(n)** জায়গা (array রাখার জন্য)। শুধু গড় দরকার হলে array-ই লাগে না — একটি `sum` চলকই যথেষ্ট, তখন জায়গা **O(1)**।
+   - `%.2f` দিয়ে দুই দশমিক ঘর ছাপা হয়। `%d` দিয়ে float ছাপলে অর্থহীন সংখ্যা আসবে।
 
 91. **(খ) $ax^2+bx+c=0$ সমীকরণটির x চলকের মান নির্ণয়ের জন্য C প্রোগ্রামিং ল্যাঙ্গুয়েজে একটি কোড লিখুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1084-1085 (ET: N/A)]*
 
@@ -3062,150 +6193,377 @@ for(a=1; a<=100; a++)
     printf("%d\n", a*a);
 ```
 
-    Answer:
+   Answer:
 
-    ```c
-    a = 1;                       // initialisation moves before the loop
-    while (a <= 100) {           // condition stays in the while header
-        printf("%d\n", a * a);
-        a++;                     // increment moves to the end of the body
-    }
-    ```
+   The original `for` loop
+   ```c
+      for (a = 1; a <= 100; a++)
+          printf("%d\n", a * a);
+   ```
 
-    How the three parts map
+   The equivalent `while` loop
+   ```c
+      a = 1;                       /* initialisation moves BEFORE the loop */
+      while (a <= 100) {           /* condition stays in the header        */
+          printf("%d\n", a * a);
+          a++;                     /* increment moves to the END of body   */
+      }
+   ```
 
-    | for loop part | Position in the while version |
-    |---|---|
-    | Initialisation `a = 1` | Written just before `while` |
-    | Condition `a <= 100` | Inside the `while (...)` |
-    | Increment `a++` | Last statement inside the body |
+   **How the three parts of a `for` loop map across**
 
-    - Both versions print the squares 1, 4, 9, ... up to 10000.
-    - The only real difference is scope: with `for (int a = 1; ...)` the counter is local to the loop, whereas in the while version `a` remains visible afterwards.
-    - A `continue` statement behaves differently between the two — in a `for` loop the increment still runs, but in this `while` version it would be skipped, causing an infinite loop.
+   | `for` part | Where it goes in `while` |
+   |---|---|
+   | **Initialisation** `a = 1` | A statement **before** the `while` |
+   | **Condition** `a <= 100` | Inside the `while (...)` header |
+   | **Increment** `a++` | The **last statement inside** the body |
+
+   ```
+      for ( INIT ; COND ; INCR )          INIT;
+          BODY                 <===>      while ( COND ) {
+                                              BODY
+                                              INCR;
+                                          }
+   ```
+
+   Both print the same thing
+   ```
+      1
+      4
+      9
+      16
+      ...
+      10000           (100 x 100)
+   ```
+
+   **The one place where the two are NOT identical**
+   ```
+      If the body contains  continue :
+
+         for (a = 1; a <= 100; a++) {
+             if (a % 2) continue;      /* jumps to a++  -> fine */
+             printf("%d\n", a);
+         }
+
+         a = 1;
+         while (a <= 100) {
+             if (a % 2) continue;      /* jumps to the CONDITION,
+                                          skipping a++  -> INFINITE LOOP */
+             printf("%d\n", a);
+             a++;
+         }
+
+      In a `for` loop, `continue` still runs the increment.
+      In a `while` loop it does not.
+   ```
+   This is a classic interview question and a real source of bugs.
+
+   The `do-while` version, for completeness
+   ```c
+      a = 1;
+      do {
+          printf("%d\n", a * a);
+          a++;
+      } while (a <= 100);
+   ```
+   - Equivalent **only because** the condition is true at the start. A `do-while` always runs its body **at least once**, even when the condition is false from the beginning.
+
+   Points to note
+   - All three loops are interchangeable in C. Use **`for`** when the number of repetitions is known, **`while`** when it depends on a condition, and **`do-while`** when the body must run at least once (a menu, for example).
+   - Complexity is **O(n)** in every version — the choice of loop changes readability, never speed.
 
 93. **(a) Write a Java/C program to find the sum of the following series? $\frac{1}{1!} + \frac{2}{2!} + \frac{3}{3!} + \dots\dots\dots\dots + \frac{N}{N!}$** *[BPSC Assistant Programmer (ICT) 2019 compact it 1139 (ET: N/A)]*
 
-Answer: The term `i/i!` simplifies to `1/(i−1)!`, but the direct approach is to build the factorial incrementally so it is never recomputed.
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   Reading the series
+   ```
+       1      2      3            N
+      --- + ---- + ---- + ... + ----
+      1!     2!     3!           N!
 
-    int main(void) {
-        int n, i;
-        double fact = 1, sum = 0;
+      Term i  =  i / i!
+   ```
 
-        printf("Enter N: ");
-        scanf("%d", &n);
+   ```c
+      #include <stdio.h>
 
-        for (i = 1; i <= n; i++) {
-            fact *= i;                   // fact now holds i!
-            sum += (double)i / fact;
-        }
+      int main(void) {
+          int n, i;
+          double fact = 1, sum = 0;
 
-        printf("Sum of the series = %.6lf\n", sum);
-        return 0;
-    }
-    ```
+          printf("Enter N: ");
+          scanf("%d", &n);
 
-    - For `N = 4`: `1/1 + 2/2 + 3/6 + 4/24 = 1 + 1 + 0.5 + 0.1667 = 2.6667`.
-    - Carrying `fact` forward keeps the loop `O(n)`; recomputing the factorial inside each pass would make it `O(n²)`.
-    - `double` is used because factorials overflow an `int` beyond `12!`.
-    - As `N → ∞` this series converges to `e ≈ 2.71828`.
+          for (i = 1; i <= n; i++) {
+              fact *= i;                   /* fact now holds i!     */
+              sum  += (double)i / fact;    /* add i / i!            */
+          }
+
+          printf("Sum of the series = %.6lf\n", sum);
+          return 0;
+      }
+   ```
+
+   Dry run for `N = 5`
+
+   | i | fact = fact × i (= i!) | term = i / i! | sum |
+   |---|---|---|---|
+   | 1 | 1 | 1/1 = 1.000000 | **1.000000** |
+   | 2 | 2 | 2/2 = 1.000000 | **2.000000** |
+   | 3 | 6 | 3/6 = 0.500000 | **2.500000** |
+   | 4 | 24 | 4/24 = 0.166667 | **2.666667** |
+   | 5 | 120 | 5/120 = 0.041667 | **2.708333** |
+
+   ```
+      Enter N: 5
+      Sum of the series = 2.708333
+   ```
+
+   **Why carrying `fact` forward matters**
+   ```
+      WRONG approach : call a factorial() function inside the loop
+
+         for (i = 1; i <= n; i++)
+             sum += (double)i / factorial(i);     /* O(n^2) */
+
+      Each call recomputes the whole product from 1 again.
+
+      RIGHT approach : fact *= i;
+
+         i! = (i-1)! x i , so one multiplication per term.
+         The loop stays O(n), and no value is ever recomputed.
+   ```
+
+   **A pleasing simplification**
+   ```
+         i        i              1
+      ------  =  --------  =  --------
+        i!       i x (i-1)!    (i-1)!
+
+      So the series is really :
+
+         1/0! + 1/1! + 1/2! + 1/3! + ... + 1/(N-1)!
+
+      which is the Taylor series for  e  (= 2.71828...)
+
+      That is why the sum above is converging on 2.718 -
+      at N = 5 it has already reached 2.7083.
+   ```
+
+   Points to note
+   - Use **`double`**, not `int`, for `fact` — factorials overflow quickly, and `double` keeps going far longer (though it loses exactness past 2⁵³).
+   - The `(double)` cast on `i` is essential; without it `i / fact` would still work here because `fact` is a double, but writing the cast makes the intent explicit and protects against a later change of type.
+   - Complexity: **O(n)** time, **O(1)** space.
 
 94. **একটি ৯ ধার বিশিষ্ট বহুভুজের প্রতিটির ধার সমান। উক্ত বহুভুজের অভ্যন্তরীণ কোন ডিগ্রিতে প্রকাশের C Program লিখুন।** *[NPCBL Junior Technical Engineer 2019 compact it 1148 (ET: BUET)]*
 
-Answer: For a regular polygon with `n` sides, each interior angle is `(n − 2) × 180 / n` degrees.
+   Answer: একটি **সুষম বহুভুজের (regular polygon)** প্রতিটি অভ্যন্তরীণ কোণ:
+   ```
+      অভ্যন্তরীণ কোণ  =  (n - 2) x 180 / n    ডিগ্রি
 
-    ```c
-    #include <stdio.h>
+      এখানে n = বাহুর সংখ্যা
+   ```
 
-    int main(void) {
-        int n;
-        float interiorAngle;
+   ৯ বাহুর বহুভুজের (nonagon) জন্য
+   ```
+      (9 - 2) x 180 / 9  =  7 x 180 / 9  =  1260 / 9  =  140 ডিগ্রি
+   ```
 
-        printf("Enter number of sides: ");
-        scanf("%d", &n);
+   ```c
+      #include <stdio.h>
 
-        if (n < 3) {
-            printf("A polygon must have at least 3 sides\n");
-            return 0;
-        }
+      int main(void) {
+          int n;
+          float interiorAngle, exteriorAngle, sumOfAngles;
 
-        interiorAngle = (float)(n - 2) * 180 / n;
+          printf("Enter number of sides: ");
+          scanf("%d", &n);
 
-        printf("Each interior angle = %.2f degrees\n", interiorAngle);
-        return 0;
-    }
-    ```
+          if (n < 3) {
+              printf("A polygon must have at least 3 sides\n");
+              return 0;
+          }
 
-    Calculation for a 9-sided regular polygon (nonagon)
-    - `Interior angle = (9 − 2) × 180 / 9`
-    - `= 7 × 180 / 9`
-    - `= 1260 / 9`
-    - `= 140 degrees`
+          sumOfAngles   = (float)(n - 2) * 180;        /* সব কোণের যোগফল */
+          interiorAngle = sumOfAngles / n;             /* প্রতিটি কোণ     */
+          exteriorAngle = 360.0 / n;                   /* বহিঃস্থ কোণ     */
 
-    - Cross-check: the exterior angle is `360 / 9 = 40°`, and `180 − 40 = 140°`. Both methods agree.
+          printf("Sum of interior angles = %.2f degrees\n", sumOfAngles);
+          printf("Each interior angle    = %.2f degrees\n", interiorAngle);
+          printf("Each exterior angle    = %.2f degrees\n", exteriorAngle);
+          return 0;
+      }
+   ```
+
+   ```
+      Enter number of sides: 9
+      Sum of interior angles = 1260.00 degrees
+      Each interior angle    = 140.00 degrees
+      Each exterior angle    = 40.00 degrees
+   ```
+
+   সূত্রটি কোথা থেকে এলো
+   ```
+      n বাহুর যেকোনো বহুভুজকে কেন্দ্র থেকে কর্ণ টেনে
+      (n - 2)টি ত্রিভুজে ভাগ করা যায়।
+
+      প্রতিটি ত্রিভুজের কোণের যোগফল 180 ডিগ্রি
+      -> সব কোণের যোগফল = (n - 2) x 180
+
+      সুষম হলে সব কোণ সমান, তাই প্রতিটি = (n-2) x 180 / n
+   ```
+
+   কয়েকটি বহুভুজ
+
+   | বাহু n | নাম | কোণের যোগফল | প্রতিটি কোণ |
+   |---|---|---|---|
+   | 3 | ত্রিভুজ | 180° | 60° |
+   | 4 | বর্গ | 360° | 90° |
+   | 5 | পঞ্চভুজ | 540° | 108° |
+   | 6 | ষড়ভুজ | 720° | 120° |
+   | **9** | **নবভুজ** | **1260°** | **140°** |
+
+   Points to note
+   - **অভ্যন্তরীণ কোণ + বহিঃস্থ কোণ সব সময় 180°।** এখানে 140 + 40 = 180 ✓ — উত্তর যাচাইয়ের দ্রুততম উপায়।
+   - বহিঃস্থ কোণগুলোর যোগফল যেকোনো বহুভুজে সব সময় **360°**, বাহু যতগুলোই হোক।
+   - `(float)` cast না দিলে `(n-2) * 180 / n` integer division করবে এবং দশমিক অংশ হারাবে।
 
 95. **Write a program to find the GCD using C/C++.** *[NWPGCL Assistant Engineer (CSE) 2019 compact it 1153 (ET: RUET)]*
 
-Answer:
+   Answer: `GCD` (Greatest Common Divisor, বাংলায় গ.সা.গু) বের করার সবচেয়ে কার্যকর উপায় **Euclid's algorithm**।
 
-    ```c
-    #include <stdio.h>
+   The rule
+   ```
+      gcd(a, b)  =  gcd(b, a mod b)       and    gcd(a, 0) = a
 
-    int gcd(int a, int b) {
-        if (b == 0) return a;            // base case
-        return gcd(b, a % b);            // Euclid: gcd(a,b) = gcd(b, a mod b)
-    }
+      Why it works : any number that divides both a and b also
+      divides (a mod b), so the set of common divisors never
+      changes - but the numbers shrink fast.
+   ```
 
-    int main(void) {
-        int a, b;
-        printf("Enter two numbers: ");
-        scanf("%d %d", &a, &b);
-        printf("GCD of %d and %d = %d\n", a, b, gcd(a, b));
-        return 0;
-    }
-    ```
+   ```c
+      #include <stdio.h>
 
-    Dry run with `a = 54, b = 24`
-    - `gcd(54, 24)` → `gcd(24, 54 % 24 = 6)`
-    - `gcd(24, 6)` → `gcd(6, 24 % 6 = 0)`
-    - `gcd(6, 0)` → returns `6`
+      int gcd(int a, int b) {
+          if (b == 0) return a;            /* base case */
+          return gcd(b, a % b);            /* Euclid's step */
+      }
 
-    - Euclid's rule holds because any common divisor of `a` and `b` also divides `a % b`.
-    - Time complexity `O(log(min(a,b)))`. The iterative version avoids the recursion stack.
+      int main(void) {
+          int a, b;
+          printf("Enter two numbers: ");
+          scanf("%d %d", &a, &b);
+          printf("GCD of %d and %d = %d\n", a, b, gcd(a, b));
+          return 0;
+      }
+   ```
+
+   Dry run for `a = 54, b = 24`
+
+   | Call | a | b | a mod b | Next call |
+   |---|---|---|---|---|
+   | 1 | 54 | 24 | 54 % 24 = **6** | gcd(24, 6) |
+   | 2 | 24 | 6 | 24 % 6 = **0** | gcd(6, 0) |
+   | 3 | 6 | **0** | — | **return 6** |
+
+   ```
+      Enter two numbers: 54 24
+      GCD of 54 and 24 = 6
+   ```
+
+   The iterative version (no recursion, no stack risk)
+   ```c
+      int gcd(int a, int b) {
+          while (b != 0) {
+              int r = a % b;
+              a = b;
+              b = r;
+          }
+          return a;
+      }
+   ```
+
+   **LCM comes free once you have the GCD**
+   ```
+      lcm(a, b)  =  (a x b) / gcd(a, b)
+
+      lcm(54, 24) = 54 x 24 / 6 = 1296 / 6 = 216
+   ```
+   ```c
+      int lcm = (a / gcd(a, b)) * b;    /* divide FIRST to avoid overflow */
+   ```
+
+   Comparing the methods
+
+   | Method | Idea | Time |
+   |---|---|---|
+   | Naive loop | Try every number down from min(a,b) | **O(min(a,b))** |
+   | Euclid by subtraction | Repeatedly subtract the smaller | O(min(a,b)) |
+   | **Euclid by modulo** | `gcd(b, a % b)` | **O(log min(a,b))** |
+
+   Points to note
+   - The modulo version is dramatically faster: for a = 1,000,000 the naive loop may take a million steps; Euclid takes about **30**.
+   - The function works whichever order the arguments come in. `gcd(24, 54)` immediately becomes `gcd(54, 24 % 54 = 24)` — one wasted step, then it proceeds normally.
 
 96. **Write a c program to find max price from 20 items.** *[Bangladesh Bank Assistant Programmer 2019 compact it 1155 (ET: DU)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        float price[20], max;
-        int i, index = 0;
+      int main(void) {
+          float price[20], max;
+          int i, index = 0;
 
-        printf("Enter prices of 20 items:\n");
-        for (i = 0; i < 20; i++)
-            scanf("%f", &price[i]);
+          printf("Enter prices of 20 items:\n");
+          for (i = 0; i < 20; i++)
+              scanf("%f", &price[i]);
 
-        max = price[0];
-        for (i = 1; i < 20; i++)
-            if (price[i] > max) {
-                max = price[i];
-                index = i;               // remember which item it was
-            }
+          max = price[0];                 /* assume the first is highest */
+          for (i = 1; i < 20; i++)
+              if (price[i] > max) {
+                  max = price[i];
+                  index = i;              /* remember WHICH item it was */
+              }
 
-        printf("Maximum price = %.2f (item number %d)\n", max, index + 1);
-        return 0;
-    }
-    ```
+          printf("Maximum price = %.2f (item number %d)\n", max, index + 1);
+          return 0;
+      }
+   ```
 
-    - `float` is used because prices usually carry decimal places.
-    - Keeping `index` alongside `max` reports which item had the highest price, not just the value.
-    - Time `O(n)` with 19 comparisons, space `O(n)`.
+   Sample run (shortened to 5 items to show the idea)
+   ```
+      Prices : 120.50  89.00  245.75  310.00  99.99
+
+      i=0 : max = 120.50 , index = 0
+      i=1 :  89.00 > 120.50 ? No
+      i=2 : 245.75 > 120.50 ? Yes -> max = 245.75 , index = 2
+      i=3 : 310.00 > 245.75 ? Yes -> max = 310.00 , index = 3
+      i=4 :  99.99 > 310.00 ? No
+
+      Maximum price = 310.00 (item number 4)
+   ```
+
+   **Why `index + 1` when printing**
+   ```
+      C arrays are numbered from 0 :
+
+         price[0]  price[1]  price[2]  price[3]
+          item 1    item 2    item 3    item 4
+
+      The user thinks in terms of item 1, 2, 3 ...
+      so the stored index must be shifted by one when shown.
+   ```
+
+   Why `float` and not `int`
+   - Prices carry paisa, so an integer type would silently discard them. Use `float` (or better, `double`) and read with `%f`, print with `%.2f`.
+
+   Points to note
+   - Complexity: **O(n)** time with `n − 1` comparisons, **O(1)** extra space.
+   - Initialise `max` to **`price[0]`, never to 0**. With 0 the program still "works" for positive prices, but it fails the moment any value could be negative (a refund or an adjustment), and it is simply the wrong habit.
+   - For money in real software, avoid `float` altogether — store **paisa as an integer** (`long long`), because binary floating point cannot represent 0.10 exactly.
 
 97. **Write a program to calculate GPA, Avg and total marks.** *[Probashi Kallyan Bank Programmer 2019 compact it 1158 (ET: AUST)]*
 
@@ -3253,62 +6611,146 @@ Answer: Marks are converted to grade points using the standard Bangladeshi gradi
 
 98. **Write a program of find Prime number in 1 to 100 number. (Using any language)** *[BCC-4TDC Assistant Programmer 2019 compact it 1161 (ET: BCC)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int i, j, isPrime, count = 0;
+      int main(void) {
+          int i, j, isPrime, count = 0;
 
-        printf("Prime numbers from 1 to 100:\n");
-        for (i = 2; i <= 100; i++) {
-            isPrime = 1;
-            for (j = 2; j * j <= i; j++)
-                if (i % j == 0) { isPrime = 0; break; }
-            if (isPrime) { printf("%d ", i); count++; }
-        }
-        printf("\nTotal = %d prime numbers\n", count);
-        return 0;
-    }
-    ```
+          printf("Prime numbers from 1 to 100:\n");
+          for (i = 2; i <= 100; i++) {        /* 1 is not prime */
+              isPrime = 1;
+              for (j = 2; j * j <= i; j++)
+                  if (i % j == 0) { isPrime = 0; break; }
+              if (isPrime) { printf("%d ", i); count++; }
+          }
+          printf("\nTotal = %d prime numbers\n", count);
+          return 0;
+      }
+   ```
 
-    Output
-    ```
-    2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97
-    Total = 25 prime numbers
-    ```
+   Output
+   ```
+      Prime numbers from 1 to 100:
+      2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97
+      Total = 25 prime numbers
+   ```
 
-    - 1 is excluded because a prime must have exactly two distinct positive divisors.
-    - Time complexity `O(n√n)`.
+   **There are exactly 25 primes below 100** — a figure worth memorising.
+
+   The same program in Python, if any language is allowed
+   ```python
+      primes = []
+      for i in range(2, 101):
+          is_prime = True
+          for j in range(2, int(i ** 0.5) + 1):
+              if i % j == 0:
+                  is_prime = False
+                  break
+          if is_prime:
+              primes.append(i)
+
+      print(primes)
+      print("Total =", len(primes))
+   ```
+
+   Why each piece is there
+
+   | Piece | Reason |
+   |---|---|
+   | `i = 2` | 1 is **not** prime — a prime needs exactly two distinct divisors |
+   | `isPrime = 1` | A flag that starts as "assume prime" and is cleared only on finding a divisor |
+   | `j * j <= i` | A factor above √i always pairs with one below, so √i is far enough |
+   | `break` | The moment one divisor is found, the answer is settled |
+
+   The primes grouped by ten, for recall
+   ```
+      1-10   : 2 3 5 7          (4)
+      11-20  : 11 13 17 19      (4)
+      21-30  : 23 29            (2)
+      31-40  : 31 37            (2)
+      41-50  : 41 43 47         (3)
+      51-60  : 53 59            (2)
+      61-70  : 61 67            (2)
+      71-80  : 71 73 79         (3)
+      81-90  : 83 89            (2)
+      91-100 : 97               (1)
+                                ---
+                                 25
+   ```
+
+   Points to note
+   - Complexity: **O(n√n)**. For much larger limits use the **Sieve of Eratosthenes** at **O(n log log n)**.
+   - **2 is the only even prime.** Every other even number has 2 as a divisor.
 
 99. **Write a program of find max from 20 item price. (Using any language)** *[BCC-4TDC Assistant Programmer 2019 compact it 1161 (ET: BCC)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        float price[20], max;
-        int i;
+      int main(void) {
+          float price[20], max;
+          int i;
 
-        printf("Enter prices of 20 items:\n");
-        for (i = 0; i < 20; i++)
-            scanf("%f", &price[i]);
+          printf("Enter prices of 20 items:\n");
+          for (i = 0; i < 20; i++)
+              scanf("%f", &price[i]);
 
-        max = price[0];                  // assume the first is the highest
-        for (i = 1; i < 20; i++)
-            if (price[i] > max)
-                max = price[i];
+          max = price[0];                 /* assume the first is the highest */
+          for (i = 1; i < 20; i++)
+              if (price[i] > max)
+                  max = price[i];
 
-        printf("Maximum price = %.2f\n", max);
-        return 0;
-    }
-    ```
+          printf("Maximum price = %.2f\n", max);
+          return 0;
+      }
+   ```
 
-    - Initialising `max` from `price[0]` rather than 0 keeps the code correct even if all prices happen to be very small.
-    - Time complexity `O(n)`, space `O(n)`.
+   The algorithm in words
+   ```
+      1. Take the FIRST price as the current maximum.
+      2. Compare each remaining price with it.
+      3. Whenever a bigger price appears, it becomes the new maximum.
+      4. After one pass the maximum is the answer.
+   ```
+
+   Dry run on a short list `{120.50, 89.00, 245.75, 310.00, 99.99}`
+
+   | i | price[i] | > max? | max after |
+   |---|---|---|---|
+   | init | — | — | **120.50** |
+   | 1 | 89.00 | No | 120.50 |
+   | 2 | 245.75 | **Yes** | **245.75** |
+   | 3 | 310.00 | **Yes** | **310.00** |
+   | 4 | 99.99 | No | **310.00** |
+
+   The same program in Python, if any language is allowed
+   ```python
+      prices = []
+      for i in range(20):
+          prices.append(float(input()))
+
+      print("Maximum price =", max(prices))
+   ```
+
+   **Why `max = price[0]` and not `max = 0`**
+   ```
+      With max = 0 the program appears to work for ordinary
+      prices - but it is wrong in principle, because 0 is not
+      one of the prices. The moment a negative value appears
+      (a refund, an adjustment), the answer becomes 0, which
+      is not in the list at all.
+
+      Starting with price[0] is always correct.
+   ```
+
+   Points to note
+   - Complexity: **O(n)** time, **O(1)** space. This is optimal — the maximum cannot be known without examining every value.
+   - To also report **which** item was dearest, keep an `index` variable and update it in the same `if`.
 
 100. **Write program for following pattern:** *[BCC-4TDC Assistant Programmer 2019 compact it 1161 (ET: BCC)]*
 ```text
@@ -3319,35 +6761,76 @@ Answer:
 1
 ```
 
-     Answer: An inverted number triangle — row `i` prints 1 up to `n − i + 1`, with no spaces between digits.
+   Answer: An **inverted number triangle** — each row starts at 1 and the rows get shorter.
 
-     ```c
-     #include <stdio.h>
+   Reading the pattern
+   ```
+      row 1 :  12345     5 digits
+      row 2 :  1234      4 digits
+      row 3 :  123       3 digits
+      row 4 :  12        2 digits
+      row 5 :  1         1 digit
 
-     int main(void) {
-         int n = 5, i, j;
+      Every row STARTS at 1; only the length changes,
+      shrinking from n down to 1. No spaces between digits.
+   ```
 
-         for (i = n; i >= 1; i--) {       // row length falls from n down to 1
-             for (j = 1; j <= i; j++)
-                 printf("%d", j);
-             printf("\n");
-         }
-         return 0;
-     }
-     ```
+   ```c
+      #include <stdio.h>
 
-     Output
-     ```
-     12345
-     1234
-     123
-     12
-     1
-     ```
+      int main(void) {
+          int n = 5, i, j;
 
-     - The outer loop counts downward, which is what shrinks each row by one digit.
-     - The inner loop always restarts at 1, so every row begins with 1.
-     - Time complexity `O(n²)`.
+          for (i = n; i >= 1; i--) {        /* row length: 5,4,3,2,1 */
+              for (j = 1; j <= i; j++)      /* always start at 1     */
+                  printf("%d", j);          /* no space -> "12345"   */
+              printf("\n");
+          }
+          return 0;
+      }
+   ```
+
+   Output
+   ```
+      12345
+      1234
+      123
+      12
+      1
+   ```
+
+   Tracing the loops
+
+   | Outer i | Inner j runs | Line |
+   |---|---|---|
+   | 5 | 1 2 3 4 5 | `12345` |
+   | 4 | 1 2 3 4 | `1234` |
+   | 3 | 1 2 3 | `123` |
+   | 2 | 1 2 | `12` |
+   | 1 | 1 | `1` |
+
+   **The two details that decide the shape**
+   ```
+      1. OUTER loop DIRECTION
+            i from n down to 1   ->  inverted (this question)
+            i from 1 up to n     ->  normal:  1 / 12 / 123 / 1234
+
+      2. The SPACE in the printf
+            printf("%d",  j)  ->  12345
+            printf("%d ", j)  ->  1 2 3 4 5
+   ```
+
+   Three related patterns from the same two loops
+
+   | Code change | Output |
+   |---|---|
+   | `for(i=n;i>=1;i--)` + `printf("%d",j)` | `12345 / 1234 / 123 / 12 / 1` |
+   | `for(i=1;i<=n;i++)` + `printf("%d",j)` | `1 / 12 / 123 / 1234 / 12345` |
+   | `for(i=1;i<=n;i++)` + `printf("%d",i)` | `1 / 22 / 333 / 4444 / 55555` |
+
+   Points to note
+   - Complexity: the digits printed total `n + (n−1) + … + 1 = n(n+1)/2`, so **O(n²)**.
+   - **The method for any pattern question**: number the rows, count the characters in each row, then ask what is printed at each position. The first answer gives the inner loop's limit, the second gives what goes inside it.
 
 101. **Write a c program to verify a perfect number. Perfect number is a positive integer which is equal to the sum of its proper positive divisors.** *[Bangladesh Water Development Board Assistant Programmer 2018 compact it 1190 (ET: N/A)]*
 
@@ -3384,130 +6867,277 @@ Answer: A proper divisor of `n` is a divisor smaller than `n` itself. If those d
 
 102. **Write a program check a number is prime or not prime.** *[Jiban Bima Corporation Assistant Programmer 2018 compact it 1211-1212 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-     ```c
-     #include <stdio.h>
+   What makes a number prime
+   - It must be **greater than 1** and have **no divisor except 1 and itself**.
 
-     int main(void) {
-         int n, i, isPrime = 1;
+   ```c
+      #include <stdio.h>
 
-         printf("Enter a number: ");
-         scanf("%d", &n);
+      int main(void) {
+          int n, i, isPrime = 1;
 
-         if (n <= 1)
-             isPrime = 0;                // 0, 1 and negatives are not prime
-         else
-             for (i = 2; i * i <= n; i++)
-                 if (n % i == 0) { isPrime = 0; break; }
+          printf("Enter a number: ");
+          scanf("%d", &n);
 
-         if (isPrime) printf("%d is a prime number\n", n);
-         else         printf("%d is not a prime number\n", n);
-         return 0;
-     }
-     ```
+          if (n <= 1)
+              isPrime = 0;                 /* 0, 1 and negatives are not prime */
+          else
+              for (i = 2; i * i <= n; i++)
+                  if (n % i == 0) { isPrime = 0; break; }
 
-     - Test: 29 is prime (no divisor up to 5), 30 is not (divisible by 2).
-     - Checking only up to `√n` is valid because any factor above `√n` pairs with one below it.
-     - Time complexity `O(√n)`, space `O(1)`.
+          if (isPrime) printf("%d is a prime number\n", n);
+          else         printf("%d is NOT a prime number\n", n);
+
+          return 0;
+      }
+   ```
+
+   Dry run for `n = 37`
+
+   | i | i × i | i×i ≤ 37? | 37 % i | Action |
+   |---|---|---|---|---|
+   | 2 | 4 | Yes | 1 | continue |
+   | 3 | 9 | Yes | 1 | continue |
+   | 4 | 16 | Yes | 1 | continue |
+   | 5 | 25 | Yes | 2 | continue |
+   | 6 | 36 | Yes | 1 | continue |
+   | 7 | 49 | **No** | — | loop ends → **PRIME** |
+
+   Dry run for `n = 51` (a number that looks prime but is not)
+
+   | i | 51 % i | Action |
+   |---|---|---|
+   | 2 | 1 | continue |
+   | 3 | **0** | **divisor found → NOT prime** (51 = 3 × 17) |
+
+   **Why checking up to √n is enough**
+   ```
+      If n = a x b and BOTH a > sqrt(n) and b > sqrt(n),
+      then a x b > n - impossible.
+
+      So at least one factor is always <= sqrt(n), and
+      checking that far finds it.
+
+      For n = 1,000,000 that is 1,000 tests instead of a million.
+   ```
+
+   The special cases to get right
+
+   | n | Verdict | Why |
+   |---|---|---|
+   | 0, 1 | **Not prime** | Fewer than two distinct divisors |
+   | negative | Not prime | Primality is defined for integers > 1 |
+   | **2** | **Prime** | The only even prime |
+   | 4, 6, 8 … | Not prime | Divisible by 2 |
+
+   Points to note
+   - Write **`i * i <= n`**, not `i <= sqrt(n)`. Calling `sqrt()` every iteration is slower and brings floating-point rounding into an integer problem.
+   - Complexity: **O(√n)** time, **O(1)** space.
 
 103. **Suppose an array is {4,5,6,7}. Write a C program that will output like {4,5}, {4,6}, {4,7}, {5,6}, {5,7}, {6,7}.** *[NWPGCL Assistant Engineer (CSE) 2018 compact it 1212-1213 (ET: N/A)]*
 
-Answer: This prints every unordered pair. The inner loop starts at `i + 1` so each pair appears once and no element is paired with itself.
+   Answer: The task is to print every **unordered pair** — each pair once, with no element paired with itself.
 
-     ```c
-     #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-     int main(void) {
-         int a[] = {4, 5, 6, 7};
-         int n = 4, i, j, first = 1;
+      int main(void) {
+          int a[] = {4, 5, 6, 7};
+          int n = sizeof(a) / sizeof(a[0]);
+          int i, j, first = 1;
 
-         for (i = 0; i < n - 1; i++) {
-             for (j = i + 1; j < n; j++) {
-                 if (!first) printf(", ");
-                 printf("{%d,%d}", a[i], a[j]);
-                 first = 0;
-             }
-         }
-         printf("\n");
-         return 0;
-     }
-     ```
+          for (i = 0; i < n - 1; i++) {
+              for (j = i + 1; j < n; j++) {      /* start AFTER i */
+                  if (!first) printf(", ");
+                  printf("{%d,%d}", a[i], a[j]);
+                  first = 0;
+              }
+          }
+          printf("\n");
+          return 0;
+      }
+   ```
 
-     Output
-     ```
-     {4,5}, {4,6}, {4,7}, {5,6}, {5,7}, {6,7}
-     ```
+   Output
+   ```
+      {4,5}, {4,6}, {4,7}, {5,6}, {5,7}, {6,7}
+   ```
 
-     - Number of pairs = `nC2 = n(n−1)/2 = 4 × 3 / 2 = 6`, matching the output.
-     - Starting the inner loop at `j = 0` instead would also print `{5,4}` and `{4,4}`, which is not wanted.
-     - Time complexity `O(n²)`.
+   Tracing the loops
+
+   | i | a[i] | j runs | Pairs produced |
+   |---|---|---|---|
+   | 0 | 4 | 1, 2, 3 | `{4,5} {4,6} {4,7}` |
+   | 1 | 5 | 2, 3 | `{5,6} {5,7}` |
+   | 2 | 6 | 3 | `{6,7}` |
+   | 3 | — | outer loop stops at `n−1` | — |
+
+   **The one line that does all the work: `j = i + 1`**
+   ```
+      j = 0      ->  would give {4,4} {4,5} ... {5,4} ...
+                     i.e. self-pairs AND duplicates in both orders
+
+      j = i      ->  removes the reversed duplicates but keeps
+                     the self-pairs {4,4}
+
+      j = i + 1  ->  CORRECT. Each unordered pair appears exactly
+                     once, and nothing is paired with itself.
+   ```
+
+   How many pairs there are
+   ```
+      Number of pairs  =  nC2  =  n(n-1) / 2
+
+      For n = 4 :  4 x 3 / 2  =  6     ✓  matches the output
+      For n = 10:  10 x 9 / 2 = 45
+   ```
+
+   The `first` flag
+   - It exists only so that the separator `", "` appears **between** pairs and not before the first one or after the last. Without it the output would start or end with a stray comma.
+
+   Points to note
+   - Complexity: **O(n²)** time — the nested loops run `n(n−1)/2` times — and **O(1)** extra space.
+   - The same `j = i + 1` pattern generates all pairs in many algorithms: finding duplicates, the two-sum problem, and computing all distances between points.
 
 104. **Write a program using any programming language that reads five numbers from keyboard and display the smaller, larger and average of those numbers.** *[Bangladesh Development Bank Senior Officer (IT) 2017 compact it 1217-1218 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-     ```c
-     #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-     int main(void) {
-         int a[5], i, sum = 0, min, max;
-         float average;
+      int main(void) {
+          int a[5], i, sum = 0, min, max;
+          float average;
 
-         printf("Enter five numbers: ");
-         for (i = 0; i < 5; i++) {
-             scanf("%d", &a[i]);
-             sum += a[i];
-         }
+          printf("Enter five numbers: ");
+          for (i = 0; i < 5; i++) {
+              scanf("%d", &a[i]);
+              sum += a[i];                 /* add while reading */
+          }
 
-         min = max = a[0];
-         for (i = 1; i < 5; i++) {
-             if (a[i] < min) min = a[i];
-             if (a[i] > max) max = a[i];
-         }
+          min = max = a[0];                /* both start at the FIRST element */
+          for (i = 1; i < 5; i++) {
+              if (a[i] < min) min = a[i];
+              if (a[i] > max) max = a[i];  /* one pass finds BOTH */
+          }
 
-         average = (float)sum / 5;
+          average = (float)sum / 5;        /* the cast is essential */
 
-         printf("Smallest = %d\n", min);
-         printf("Largest  = %d\n", max);
-         printf("Average  = %.2f\n", average);
-         return 0;
-     }
-     ```
+          printf("Smallest = %d\n", min);
+          printf("Largest  = %d\n", max);
+          printf("Average  = %.2f\n", average);
+          return 0;
+      }
+   ```
 
-     - For `25, 10, 48, 7, 30`: smallest 7, largest 48, average `24.00`.
-     - Both minimum and maximum are found in the same loop, so only one extra pass is needed.
-     - Time `O(n)`, space `O(n)`.
+   Dry run for `25, 10, 48, 7, 30`
+
+   | i | a[i] | min | max | sum |
+   |---|---|---|---|---|
+   | init | — | **25** | **25** | 120 |
+   | 1 | 10 | **10** | 25 | |
+   | 2 | 48 | 10 | **48** | |
+   | 3 | 7 | **7** | 48 | |
+   | 4 | 30 | **7** | **48** | |
+
+   ```
+      average = 120 / 5 = 24.00
+   ```
+   ```
+      Enter five numbers: 25 10 48 7 30
+      Smallest = 7
+      Largest  = 48
+      Average  = 24.00
+   ```
+
+   **Two details that decide whether the program is correct**
+   ```
+      1. min = max = a[0]
+
+         Starting min at 0 breaks on an all-positive array
+         (min would stay 0, a value not present).
+         Starting max at 0 breaks on an all-negative array.
+         a[0] is always safe, because it IS an element.
+
+      2. (float)sum / 5
+
+         Without the cast, sum and 5 are both int, so C does
+         INTEGER DIVISION : 122/5 would give 24, not 24.4.
+   ```
+
+   **Why one loop finds both**
+   - Minimum and maximum are independent tests on the same element, so there is no reason to walk the array twice. One pass costs `2(n−1)` comparisons instead of `2(n−1)` spread over two passes — same count, half the memory traffic.
+
+   Points to note
+   - Complexity: **O(n)** time, **O(n)** space for the array. If the numbers are not needed afterwards, no array is required at all and the space drops to **O(1)**.
+   - `%.2f` prints two decimal places. Using `%d` on a `float` prints garbage.
 
 105. **Write a program to read the coordinates of the end points of a line and to find its length.** *[Multiple Ministry Assistant Programmer 2017 compact it 1231 (ET: N/A)]*
 
-Answer: The distance formula is `d = √[(x₂ − x₁)² + (y₂ − y₁)²]`.
+   Answer: The length of a line between two points comes from the **distance formula**, which is simply Pythagoras's theorem.
+   ```
+      d  =  sqrt( (x2 - x1)^2  +  (y2 - y1)^2 )
+   ```
+   ```
+                      (x2, y2)
+                        *
+                      / |
+                 d  /   | (y2 - y1)
+                  /     |
+                *-------+
+            (x1,y1) (x2-x1)
 
-     ```c
-     #include <stdio.h>
-     #include <math.h>
+      The horizontal and vertical gaps form a right-angled
+      triangle; the line itself is the hypotenuse.
+   ```
 
-     int main(void) {
-         float x1, y1, x2, y2, length;
+   ```c
+      #include <stdio.h>
+      #include <math.h>
 
-         printf("Enter coordinates of first point (x1 y1): ");
-         scanf("%f %f", &x1, &y1);
-         printf("Enter coordinates of second point (x2 y2): ");
-         scanf("%f %f", &x2, &y2);
+      int main(void) {
+          float x1, y1, x2, y2, length;
 
-         length = sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
+          printf("Enter coordinates of the first point (x1 y1): ");
+          scanf("%f %f", &x1, &y1);
+          printf("Enter coordinates of the second point (x2 y2): ");
+          scanf("%f %f", &x2, &y2);
 
-         printf("Length of the line = %.2f units\n", length);
-         return 0;
-     }
-     ```
+          length = sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
 
-     Example — points (1, 2) and (4, 6)
-     - `dx = 4 − 1 = 3`, `dy = 6 − 2 = 4`
-     - `length = √(9 + 16) = √25 = 5.00`
+          printf("Length of the line = %.2f\n", length);
+          return 0;
+      }
+   ```
 
-     - The formula is simply the Pythagorean theorem applied to the horizontal and vertical gaps.
-     - `math.h` must be included for `sqrt()`, and on Linux the program is compiled with `gcc file.c -lm`.
+   Worked example — the classic 3-4-5 triangle
+   ```
+      Point 1 : (1, 2)      Point 2 : (4, 6)
+
+      x2 - x1 = 4 - 1 = 3
+      y2 - y1 = 6 - 2 = 4
+
+      d = sqrt(3^2 + 4^2) = sqrt(9 + 16) = sqrt(25) = 5.00
+   ```
+   ```
+      Enter coordinates of the first point (x1 y1): 1 2
+      Enter coordinates of the second point (x2 y2): 4 6
+      Length of the line = 5.00
+   ```
+
+   Using `pow()` instead
+   ```c
+      length = sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+   ```
+   - This reads closer to the formula, but plain multiplication is **faster and more exact** — `pow()` goes through logarithms and can return 8.9999999 instead of 9.
+
+   Points to note
+   - **Compile with `-lm` on Linux**: `gcc prog.c -lm`. Without it the linker reports "undefined reference to sqrt" — the single most common error in any program that uses `math.h`.
+   - Squaring removes the sign, so the order of the two points does not matter: the distance from A to B equals the distance from B to A.
+   - Complexity: **O(1)**.
 
 106. **Write a program in C++ to calculate the sum of the series: $1+(1+2)+(1+2+3)+\dots\dots+(1+2+\dots\dots+n)$.** *[Multiple Ministry Assistant Programmer 2017 compact it 1232 (ET: N/A)]*
 
@@ -3544,134 +7174,310 @@ Answer: Each group is a triangular number `i(i+1)/2`, so the whole series is the
 
 107. **Write a program to find out the minimum number from a series.** *[BTCL Assistant Manager (Technical) 2017 compact it 1254 (ET: N/A)]*
 
-Answer:
+   Answer: The minimum can be found **without storing the numbers at all** — read the first one as the starting minimum, then compare each new number against it.
 
-     ```c
-     #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-     int main(void) {
-         int n, i, num, min;
+      int main(void) {
+          int n, i, num, min;
 
-         printf("How many numbers? ");
-         scanf("%d", &n);
+          printf("How many numbers? ");
+          scanf("%d", &n);
 
-         printf("Enter number 1: ");
-         scanf("%d", &min);               // first number is the initial minimum
+          printf("Enter number 1: ");
+          scanf("%d", &min);              /* the FIRST number is the initial minimum */
 
-         for (i = 2; i <= n; i++) {
-             printf("Enter number %d: ", i);
-             scanf("%d", &num);
-             if (num < min) min = num;
-         }
+          for (i = 2; i <= n; i++) {
+              printf("Enter number %d: ", i);
+              scanf("%d", &num);
+              if (num < min)
+                  min = num;              /* a smaller value takes over */
+          }
 
-         printf("Minimum number = %d\n", min);
-         return 0;
-     }
-     ```
+          printf("Minimum number = %d\n", min);
+          return 0;
+      }
+   ```
 
-     - The numbers are compared as they arrive, so no array is needed — space stays `O(1)`.
-     - Taking the first value as the starting minimum is what makes the code correct for negative inputs too.
-     - Time complexity `O(n)`.
+   Dry run for the series `45, 12, 78, 3, 56`
+
+   | Step | num read | num < min? | min after |
+   |---|---|---|---|
+   | 1 | 45 | — (first) | **45** |
+   | 2 | 12 | **Yes** | **12** |
+   | 3 | 78 | No | 12 |
+   | 4 | 3 | **Yes** | **3** |
+   | 5 | 56 | No | **3** |
+
+   ```
+      Minimum number = 3
+   ```
+
+   **Why no array is needed**
+   ```
+      Finding the minimum requires only ONE value to be
+      remembered - the smallest seen so far. Each new number
+      is compared once and then thrown away.
+
+      Space : O(1)  instead of  O(n)
+
+      This matters when the "series" is a file with a million
+      numbers, or a live data stream that will not fit in memory.
+   ```
+
+   The array version, if the numbers are needed again later
+   ```c
+      int a[100], n, i, min;
+      scanf("%d", &n);
+      for (i = 0; i < n; i++) scanf("%d", &a[i]);
+      min = a[0];
+      for (i = 1; i < n; i++) if (a[i] < min) min = a[i];
+   ```
+
+   Points to note
+   - **Initialise `min` with the first number read, never with 0 or a large constant.** Starting at 0 fails for an all-positive series; starting at 999999 fails if any value is larger.
+   - Complexity: **O(n)** time with `n − 1` comparisons — optimal, since the minimum cannot be known without seeing every value.
+   - Changing `<` to `>` turns the same program into a maximum finder.
 
 108. **Write a C program to reverse an integer number.** *[BCC Assistant Programmer 2017 compact it 1256-1257 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-     ```c
-     #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-     int main(void) {
-         int n, digit, rev = 0, sign = 1;
+      int main(void) {
+          int n, digit, rev = 0, sign = 1;
 
-         printf("Enter an integer: ");
-         scanf("%d", &n);
+          printf("Enter an integer: ");
+          scanf("%d", &n);
 
-         if (n < 0) { sign = -1; n = -n; }   // handle a negative input
+          if (n < 0) { sign = -1; n = -n; }   /* handle a negative input */
 
-         while (n != 0) {
-             digit = n % 10;
-             rev = rev * 10 + digit;
-             n /= 10;
-         }
+          while (n != 0) {
+              digit = n % 10;                  /* take the last digit    */
+              rev   = rev * 10 + digit;        /* shift left and append  */
+              n    /= 10;                      /* drop the last digit    */
+          }
 
-         printf("Reversed number = %d\n", rev * sign);
-         return 0;
-     }
-     ```
+          printf("Reversed number = %d\n", rev * sign);
+          return 0;
+      }
+   ```
 
-     - For `12345` the output is `54321`; for `-670` it is `-76`.
-     - `rev * 10` shifts the digits already collected one place to the left, making room for the new one.
-     - Time complexity `O(d)`, space `O(1)`.
+   Dry run for `n = 12345`
+
+   | Pass | n | digit = n % 10 | rev = rev×10 + digit | n = n/10 |
+   |---|---|---|---|---|
+   | start | 12345 | — | **0** | — |
+   | 1 | 12345 | 5 | 0×10 + 5 = **5** | 1234 |
+   | 2 | 1234 | 4 | 5×10 + 4 = **54** | 123 |
+   | 3 | 123 | 3 | 54×10 + 3 = **543** | 12 |
+   | 4 | 12 | 2 | 543×10 + 2 = **5432** | 1 |
+   | 5 | 1 | 1 | 5432×10 + 1 = **54321** | 0 → stop |
+
+   ```
+      Enter an integer: 12345
+      Reversed number = 54321
+
+      Enter an integer: -670
+      Reversed number = -76
+   ```
+
+   **Why `rev * 10` is the whole trick**
+   ```
+      Multiplying by 10 shifts every digit already collected one
+      place to the LEFT, leaving an empty units slot for the
+      new digit.
+
+         rev = 543   ->   5430   ->   5430 + 2  =  5432
+                            ^                ^
+                       empty slot        new digit
+   ```
+
+   **Why the sign must be handled separately**
+   ```
+      In C, -670 % 10  gives  -0  and  -67 % 10 gives -7 .
+
+      Without `if (n < 0) { sign = -1; n = -n; }` the arithmetic
+      would still "work" but the intent becomes muddled, and on
+      some platforms the result of % with negatives is
+      implementation-defined. Taking the absolute value first
+      and re-applying the sign at the end is the clean way.
+   ```
+
+   Edge cases
+
+   | Input | Output | Why |
+   |---|---|---|
+   | 12345 | 54321 | the normal case |
+   | **1200** | **21** | trailing zeros become leading zeros, which vanish |
+   | 7 | 7 | single digit |
+   | 0 | 0 | the loop never runs |
+   | −670 | −76 | sign preserved |
+
+   Points to note
+   - **Overflow:** reversing 2,147,483,647 does not fit in an `int`. A safe version uses `long long`, or checks `rev > INT_MAX/10` before each multiplication.
+   - Complexity: **O(d)** time where d is the digit count, **O(1)** space.
+   - The same loop answers the **palindrome** question — reverse the number and compare it with the original.
 
 109. **Write a C program to acending (A-Z) using selection sort.** *[BCC Assistant Programmer 2017 compact it 1257 (ET: N/A)]*
 
-Answer: Selection sort applied to characters — the same algorithm works, since characters compare by their ASCII values.
+   Answer: Selection sort works on characters exactly as it does on numbers, because characters compare by their **ASCII values**.
 
-     ```c
-     #include <stdio.h>
-     #include <string.h>
+   ```c
+      #include <stdio.h>
+      #include <string.h>
 
-     int main(void) {
-         char str[100], temp;
-         int i, j, min, len;
+      int main(void) {
+          char str[100], temp;
+          int i, j, min, len;
 
-         printf("Enter a string: ");
-         scanf("%s", str);
-         len = strlen(str);
+          printf("Enter a string: ");
+          scanf("%s", str);
+          len = strlen(str);
 
-         for (i = 0; i < len - 1; i++) {
-             min = i;
-             for (j = i + 1; j < len; j++)
-                 if (str[j] < str[min])
-                     min = j;
-             if (min != i) {                 // swap into place
-                 temp = str[i];
-                 str[i] = str[min];
-                 str[min] = temp;
-             }
-         }
+          for (i = 0; i < len - 1; i++) {
+              min = i;                             /* assume this is smallest */
+              for (j = i + 1; j < len; j++)        /* scan the unsorted part  */
+                  if (str[j] < str[min])
+                      min = j;
+              if (min != i) {                      /* one swap per pass       */
+                  temp = str[i];
+                  str[i] = str[min];
+                  str[min] = temp;
+              }
+          }
 
-         printf("Sorted string (A-Z): %s\n", str);
-         return 0;
-     }
-     ```
+          printf("Sorted string (A-Z): %s\n", str);
+          return 0;
+      }
+   ```
 
-     - For input `DBCA` the output is `ABCD`.
-     - Uppercase letters have ASCII values 65 to 90 and lowercase 97 to 122, so mixed-case input sorts all uppercase letters before lowercase ones.
-     - Time complexity `O(n²)`, space `O(1)`.
+   Dry run for `"DBCA"`
+
+   | Pass i | Unsorted part | Smallest found | Swap | String after |
+   |---|---|---|---|---|
+   | 0 | D B C A | **A** (index 3) | D ↔ A | `ABCD` |
+   | 1 | B C D | **B** (index 1) | already in place | `ABCD` |
+   | 2 | C D | **C** (index 2) | already in place | `ABCD` |
+
+   ```
+      Enter a string: DBCA
+      Sorted string (A-Z): ABCD
+   ```
+
+   **How selection sort works, in one sentence**
+   ```
+      Repeatedly find the smallest element in the UNSORTED part
+      and swap it into the front of that part.
+
+      After pass i, the first (i+1) positions are final and
+      never move again.
+   ```
+
+   **An important caution about case**
+   ```
+      In ASCII :  'A' = 65 ... 'Z' = 90
+                  'a' = 97 ... 'z' = 122
+
+      So EVERY uppercase letter sorts before EVERY lowercase one.
+
+         "bAc"  sorts to  "Abc"   - not "Abc" by alphabet,
+                                    but by ASCII value.
+
+      For a true case-insensitive A-Z sort, compare
+      tolower(str[j]) < tolower(str[min]) instead.
+   ```
+
+   Complexity
+
+   | Measure | Value |
+   |---|---|
+   | Comparisons | `n(n−1)/2` — always, even if already sorted |
+   | Swaps | **at most n−1** — the fewest of any simple sort |
+   | Time | **O(n²)** |
+   | Space | **O(1)** — sorts in place |
+   | Stable? | **No** — equal elements can change relative order |
+
+   Points to note
+   - Selection sort's one real virtue is its **minimal number of swaps**, which matters when writing is expensive (flash memory, for instance).
+   - The `if (min != i)` test avoids a pointless self-swap when the smallest element is already in position.
 
 110. **Write a structured program to display Fibonacci series up to 100 Numbers.** *[Bangladesh Bank Assistant Programmer 2016 compact it 1265 (ET: N/A)]*
 
-Answer: "Structured" means the logic is split into a separate function rather than sitting entirely inside `main`.
+   Answer: "Structured" means the logic lives in its own **function** rather than being buried inside `main`.
 
-     ```c
-     #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-     void printFibonacci(int n) {
-         int i;
-         long long first = 0, second = 1, next;
+      void printFibonacci(int n) {
+          int i;
+          long long first = 0, second = 1, next;
 
-         if (n >= 1) printf("%lld ", first);
-         if (n >= 2) printf("%lld ", second);
+          if (n >= 1) printf("%lld ", first);
+          if (n >= 2) printf("%lld ", second);
 
-         for (i = 3; i <= n; i++) {
-             next = first + second;
-             printf("%lld ", next);
-             first = second;
-             second = next;
-         }
-     }
+          for (i = 3; i <= n; i++) {
+              next   = first + second;
+              printf("%lld ", next);
+              first  = second;
+              second = next;
+          }
+          printf("\n");
+      }
 
-     int main(void) {
-         printf("Fibonacci series (100 terms):\n");
-         printFibonacci(100);
-         return 0;
-     }
-     ```
+      int main(void) {
+          printf("Fibonacci series (100 terms):\n");
+          printFibonacci(100);
+          return 0;
+      }
+   ```
 
-     - `long long` is essential here — the 93rd Fibonacci number already exceeds the range of a 32-bit `int`.
-     - Even `long long` overflows around the 93rd term, so printing all 100 terms exactly would need an unsigned 128-bit type or big-integer arithmetic.
-     - Time `O(n)`, space `O(1)`.
+   The first terms
+   ```
+      0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 ...
+   ```
+
+   How the three variables rotate
+
+   | i | next = first + second | Printed | first | second |
+   |---|---|---|---|---|
+   | start | — | 0, 1 | 0 | 1 |
+   | 3 | 0 + 1 = 1 | **1** | 1 | 1 |
+   | 4 | 1 + 1 = 2 | **2** | 1 | 2 |
+   | 5 | 1 + 2 = 3 | **3** | 2 | 3 |
+   | 6 | 2 + 3 = 5 | **5** | 3 | 5 |
+
+   **The overflow problem, which this question walks straight into**
+   ```
+      Fibonacci grows EXPONENTIALLY (by a factor of 1.618 each term).
+
+         F(46)  = 1,836,311,903        fits in a 32-bit int
+         F(47)  = 2,971,215,073        OVERFLOWS int
+         F(92)  = 7,540,113,804,746,346,429   fits in long long
+         F(93)  = 12,200,160,415,121,876,738  OVERFLOWS long long
+
+      So "100 terms" cannot be printed correctly with any
+      built-in C integer type. Terms 93 to 100 will be WRONG -
+      silently, with no warning.
+
+      To print all 100 correctly you need big-integer arithmetic
+      (storing the digits in an array and adding by hand).
+   ```
+
+   **Why "structured" matters**
+   ```
+      - printFibonacci() can be called with any n, from anywhere
+      - main() reads as one clear line of intent
+      - the function can be tested on its own
+      - changing the algorithm touches one place only
+   ```
+
+   Points to note
+   - The guards `if (n >= 1)` and `if (n >= 2)` make the function correct for `n = 0, 1, 2` as well — without them, calling it with `n = 0` would still print `0 1`.
+   - Complexity: **O(n)** time, **O(1)** space. The recursive version would be **O(2ⁿ)** and unusable past about n = 40.
 
 111. **Write a program in any language to find out maximum among three numbers.** *[DESCO Assistant Engineer (CSE) 2016 compact it 1267 (ET: N/A)]*
 
@@ -3720,104 +7526,287 @@ Answer:
   34
    4
 
-    Answer:
+   Answer: Reading the number **as a string** makes this straightforward — row `i` prints `i` leading spaces, then the digits from position `i` to the end.
 
-    ```c
-    #include <stdio.h>
-    #include <string.h>
+   Reading the pattern
+   ```
+      input 1234
 
-    int main(void) {
-        char str[100];
-        printf("Enter an integer: ");
-        scanf("%s", str);
-        int len = strlen(str);
+      row 0 :  1234       0 spaces , digits 0..3
+      row 1 :   234       1 space  , digits 1..3
+      row 2 :    34       2 spaces , digits 2..3
+      row 3 :     4       3 spaces , digit  3
 
-        for (int i = 0; i < len; i++) {
-            for (int s = 0; s < i; s++)
-                printf(" ");
-            for (int j = i; j < len; j++)
-                printf("%c", str[j]);
-            printf("\n");
-        }
-        return 0;
-    }
-    ```
+      RULE : row i  ->  i spaces, then digits from index i onwards
+   ```
 
-    - Output for `1234`:
-    ```
-    1234
-     234
-      34
-       4
-    ```
+   ```c
+      #include <stdio.h>
+      #include <string.h>
+
+      int main(void) {
+          char str[100];
+          printf("Enter an integer: ");
+          scanf("%s", str);              /* read it as a STRING */
+          int len = strlen(str);
+
+          for (int i = 0; i < len; i++) {
+              for (int s = 0; s < i; s++)       /* i leading spaces  */
+                  printf(" ");
+              for (int j = i; j < len; j++)     /* digits i .. len-1 */
+                  printf("%c", str[j]);
+              printf("\n");
+          }
+          return 0;
+      }
+   ```
+
+   Output
+   ```
+      Enter an integer: 1234
+      1234
+       234
+        34
+         4
+   ```
+
+   Tracing the two inner loops
+
+   | i | Spaces printed | j runs | Digits printed | Line |
+   |---|---|---|---|---|
+   | 0 | 0 | 0 → 3 | `1234` | `1234` |
+   | 1 | 1 | 1 → 3 | `234` | ` 234` |
+   | 2 | 2 | 2 → 3 | `34` | `  34` |
+   | 3 | 3 | 3 → 3 | `4` | `   4` |
+
+   **The space loop is what creates the staircase**
+   ```
+      Without  for (s = 0; s < i; s++) printf(" ");  the output
+      would be left-aligned :
+
+         1234
+         234
+         34
+         4
+
+      The leading spaces are what keep each digit in its
+      original column.
+   ```
+
+   **Why read it as a string rather than a number**
+   ```
+      As a NUMBER, extracting digit i means repeated division
+      and remainders - and the digits come out backwards.
+
+      As a STRING, str[i] IS digit i. The problem reduces to
+      "print from index i onwards", which is trivial.
+   ```
+
+   Points to note
+   - Complexity: **O(n²)** in the number of digits — the characters printed total `n + (n−1) + … + 1`.
+   - `%c` prints a character. Using `%d` on `str[j]` would print the ASCII code (49 for `'1'`) instead of the digit.
 
 113. **Write a C program to get max element of an array.** *[Bangladesh Bridge Authority Post: Assistant Programmer; Date: 12 July, 2025 Exam Taker: IBA; Written: 80 Marks Tech: 3*10=30, Non-Tech: Bangla 10, Math 10, English 15, GK 15 [bitbox it book 91]]*
 
-    Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int arr[] = {12, 45, 78, 23, 89, 56, 34};
-        int n = sizeof(arr) / sizeof(arr[0]);
-        int max = arr[0];
+      int main(void) {
+          int arr[] = {12, 45, 78, 23, 89, 56, 34};
+          int n = sizeof(arr) / sizeof(arr[0]);     /* compute the length */
+          int max = arr[0];                         /* assume the first  */
 
-        for (int i = 1; i < n; i++) {
-            if (arr[i] > max)
-                max = arr[i];
-        }
+          for (int i = 1; i < n; i++) {
+              if (arr[i] > max)
+                  max = arr[i];
+          }
 
-        printf("Maximum element = %d\n", max);
-        return 0;
-    }
-    ```
-    - Time complexity: O(n), Space complexity: O(1).
+          printf("Maximum element = %d\n", max);
+          return 0;
+      }
+   ```
+
+   Dry run
+
+   | i | arr[i] | arr[i] > max? | max after |
+   |---|---|---|---|
+   | init | — | — | **12** |
+   | 1 | 45 | **Yes** | **45** |
+   | 2 | 78 | **Yes** | **78** |
+   | 3 | 23 | No | 78 |
+   | 4 | 89 | **Yes** | **89** |
+   | 5 | 56 | No | 89 |
+   | 6 | 34 | No | **89** |
+
+   ```
+      Maximum element = 89
+   ```
+
+   **The `sizeof` idiom — and its one trap**
+   ```
+      int n = sizeof(arr) / sizeof(arr[0]);
+
+            total bytes of the array
+         =  ------------------------
+            bytes in one element
+
+         =  28 / 4  =  7 elements
+
+      THE TRAP : this works ONLY where `arr` is a real array.
+      Passed to a function, an array DECAYS into a pointer:
+
+         void f(int arr[]) {
+             int n = sizeof(arr)/sizeof(arr[0]);   /* gives 2, not 7! */
+         }
+
+      Inside a function, sizeof(arr) is the size of a POINTER.
+      That is why every array function must take `n` separately.
+   ```
+
+   Reading the array from the user instead
+   ```c
+      int arr[100], n, i;
+      printf("How many elements? ");
+      scanf("%d", &n);
+      for (i = 0; i < n; i++) scanf("%d", &arr[i]);
+      int max = arr[0];
+      for (i = 1; i < n; i++) if (arr[i] > max) max = arr[i];
+   ```
+
+   Points to note
+   - Complexity: **O(n)** time with `n − 1` comparisons, **O(1)** space — and this is optimal.
+   - Initialise `max` with **`arr[0]`, never 0** — an all-negative array would otherwise return 0, a value not in the array.
 
 114. **Write a program (in C or any language) to find the sum of even numbers from 1 to n.** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 221]]*
 
-    Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n, sum = 0;
-        printf("Enter n: ");
-        scanf("%d", &n);
+      int main(void) {
+          int n, sum = 0;
 
-        for (int i = 2; i <= n; i += 2) {
-            sum += i;
-        }
+          printf("Enter n: ");
+          scanf("%d", &n);
 
-        printf("Sum of even numbers from 1 to %d = %d\n", n, sum);
-        return 0;
-    }
-    ```
+          for (int i = 2; i <= n; i += 2)      /* step by 2 - only evens */
+              sum += i;
+
+          printf("Sum of even numbers from 1 to %d = %d\n", n, sum);
+          return 0;
+      }
+   ```
+
+   Dry run for `n = 10`
+
+   | Step | i | sum before | sum after |
+   |---|---|---|---|
+   | 1 | 2 | 0 | **2** |
+   | 2 | 4 | 2 | **6** |
+   | 3 | 6 | 6 | **12** |
+   | 4 | 8 | 12 | **20** |
+   | 5 | 10 | 20 | **30** |
+   | — | 12 | 12 > 10 → loop ends | **30** |
+
+   ```
+      Enter n: 10
+      Sum of even numbers from 1 to 10 = 30
+   ```
+
+   Two ways to write the loop
+
+   | Version | Code | Iterations |
+   |---|---|---|
+   | Test each number | `for(i=1;i<=n;i++) if(i%2==0) sum+=i;` | n — half of them wasted |
+   | **Step by 2** | `for(i=2;i<=n;i+=2) sum+=i;` | **n/2** — none wasted |
+
+   The O(1) closed form
+   ```
+      2 + 4 + 6 + ... + 2k   where k = n / 2
+
+      = 2 x (1 + 2 + ... + k)
+      = 2 x k(k+1)/2
+      = k(k+1)
+
+      n = 10 :  k = 5 ,  sum = 5 x 6 = 30   ✓
+   ```
+   ```c
+      int k = n / 2;
+      sum = k * (k + 1);          /* no loop at all */
+   ```
+
+   Points to note
+   - The matching result for **odd** numbers up to n is **`k²`** where `k = (n+1)/2`.
+   - Complexity: loop **O(n)**, formula **O(1)**. Giving both shows you understand the mathematics behind the loop.
 
 115. **Write a program/code to find the largest number in an array of 10 elements.** *[Bangladesh Computer Council (BCC) Post: AP/TW Mark: 4*10=40; Date: 18 Oct 2025 [bitbox it book 241]]*
 
-    Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int arr[10];
-        printf("Enter 10 integers:\n");
-        for (int i = 0; i < 10; i++)
-            scanf("%d", &arr[i]);
+      int main(void) {
+          int arr[10];
 
-        int max = arr[0];
-        for (int i = 1; i < 10; i++) {
-            if (arr[i] > max)
-                max = arr[i];
-        }
+          printf("Enter 10 integers:\n");
+          for (int i = 0; i < 10; i++)
+              scanf("%d", &arr[i]);
 
-        printf("Largest number = %d\n", max);
-        return 0;
-    }
-    ```
+          int max = arr[0];                   /* assume the first is largest */
+          for (int i = 1; i < 10; i++) {
+              if (arr[i] > max)
+                  max = arr[i];
+          }
+
+          printf("Largest number = %d\n", max);
+          return 0;
+      }
+   ```
+
+   The algorithm
+   ```
+      1. Set max to the FIRST element.
+      2. Walk through elements 1 to 9.
+      3. Whenever an element beats max, replace max.
+      4. After one pass, max is the answer.
+   ```
+
+   Dry run on `{12, 45, 7, 89, 23, 56, 3, 67, 91, 34}`
+
+   | i | arr[i] | arr[i] > max? | max after |
+   |---|---|---|---|
+   | init | — | — | **12** |
+   | 1 | 45 | **Yes** | **45** |
+   | 2 | 7 | No | 45 |
+   | 3 | 89 | **Yes** | **89** |
+   | 4 | 23 | No | 89 |
+   | 5 | 56 | No | 89 |
+   | 6 | 3 | No | 89 |
+   | 7 | 67 | No | 89 |
+   | 8 | 91 | **Yes** | **91** |
+   | 9 | 34 | No | **91** |
+
+   ```
+      Largest number = 91
+   ```
+
+   **Why `max = arr[0]` and not `max = 0`**
+   ```
+      Array of all negative numbers : {-5, -12, -3, -40}
+
+         max = 0     ->  nothing beats 0, so the answer is 0,
+                         which is NOT IN THE ARRAY.    WRONG
+         max = arr[0] = -5  ->  -3 beats it, answer -3.  CORRECT
+   ```
+   This is the single most common mistake in this program.
+
+   Points to note
+   - Complexity: **O(n)** time with `n − 1 = 9` comparisons, **O(1)** space. This is **optimal** — you cannot name the largest element without looking at every one.
+   - For the **second largest**, keep two variables: when an element beats `max`, the old `max` becomes `second`; otherwise, if it beats `second` and is not equal to `max`, it becomes `second`.
 
 116. **When the statement numbered 4,5,6,7 are replaced by** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 311-312]]*
 {for(S=1,P=-x, I=1; I<a; I++)
@@ -3858,201 +7847,577 @@ What will be the approximation of f(x)?
 
 117. **Write a program that read n number string and print these strings in ascending order.** *[Bangladesh Planning Commission Assistant Programmer; Date: 03 February 2024 Exam taker: BPSC; Sort Question and Broad Question:20+60 [bitbox it book 326]]*
 
-    Answer:
+   Answer: C strings cannot be compared with `<` or copied with `=`. They need **`strcmp()`** to compare and **`strcpy()`** to swap.
 
-    ```c
-    #include <stdio.h>
-    #include <string.h>
+   ```c
+      #include <stdio.h>
+      #include <string.h>
 
-    int main(void) {
-        int n;
-        char str[100][100], temp[100];
+      int main(void) {
+          int n;
+          char str[100][100], temp[100];
 
-        printf("Enter number of strings: ");
-        scanf("%d", &n);
+          printf("Enter number of strings: ");
+          scanf("%d", &n);
 
-        printf("Enter %d strings:\n", n);
-        for (int i = 0; i < n; i++)
-            scanf("%s", str[i]);
+          printf("Enter %d strings:\n", n);
+          for (int i = 0; i < n; i++)
+              scanf("%s", str[i]);
 
-        // Bubble sort strings alphabetically
-        for (int i = 0; i < n - 1; i++) {
-            for (int j = i + 1; j < n; j++) {
-                if (strcmp(str[i], str[j]) > 0) {
-                    strcpy(temp, str[i]);
-                    strcpy(str[i], str[j]);
-                    strcpy(str[j], temp);
-                }
-            }
-        }
+          /* bubble sort, comparing alphabetically */
+          for (int i = 0; i < n - 1; i++) {
+              for (int j = i + 1; j < n; j++) {
+                  if (strcmp(str[i], str[j]) > 0) {   /* out of order */
+                      strcpy(temp,   str[i]);
+                      strcpy(str[i], str[j]);
+                      strcpy(str[j], temp);
+                  }
+              }
+          }
 
-        printf("Strings in ascending order:\n");
-        for (int i = 0; i < n; i++)
-            printf("%s\n", str[i]);
+          printf("Strings in ascending order:\n");
+          for (int i = 0; i < n; i++)
+              printf("%s\n", str[i]);
 
-        return 0;
-    }
-    ```
+          return 0;
+      }
+   ```
+
+   Sample run
+   ```
+      Enter number of strings: 5
+      Enter 5 strings:
+      mango banana apple orange grape
+
+      Strings in ascending order:
+      apple
+      banana
+      grape
+      mango
+      orange
+   ```
+
+   **What `strcmp()` returns**
+   ```
+      strcmp(a, b)  <  0    ->  a comes BEFORE b
+      strcmp(a, b)  == 0    ->  they are IDENTICAL
+      strcmp(a, b)  >  0    ->  a comes AFTER b
+
+      It compares character by character using ASCII values,
+      stopping at the first difference.
+
+         strcmp("apple", "banana")  ->  negative ('a' < 'b')
+         strcmp("mango", "man")     ->  positive (longer)
+   ```
+
+   **Why `=` does not work on C strings**
+   ```
+      char a[10] = "hello";
+      char b[10];
+
+      b = a;              /* COMPILE ERROR - arrays cannot be assigned */
+      strcpy(b, a);       /* correct */
+
+      In C a string is just a char array. `=` works on single
+      values, not on whole arrays - so a copy must be done
+      element by element, which is what strcpy() does.
+   ```
+
+   The case trap
+   ```
+      ASCII puts ALL uppercase letters before ALL lowercase :
+
+         "Zebra"  sorts BEFORE  "apple"      ('Z' = 90 , 'a' = 97)
+
+      For a case-insensitive sort, use strcasecmp() (POSIX)
+      or convert copies to lowercase before comparing.
+   ```
+
+   Points to note
+   - Complexity: **O(n² × L)** where n is the number of strings and L their length — `strcmp` and `strcpy` are themselves O(L).
+   - `char str[100][100]` reserves 10,000 bytes up front. For many long strings, an array of `char *` with `malloc` is far more economical.
 
 118. **(b) What are the rules for calculating the n-th Fibonacci number, and what is the recurrence relation that defines this sequence?** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 339]]*
 
-    Answer:
-    - Recurrence Relation:
-      $$F(n) = F(n - 1) + F(n - 2) \quad \text{for } n \ge 2$$
-    - Base Rules:
-      $$F(0) = 0, \quad F(1) = 1$$
-    - Sequence: `0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ...`
-    - Rule: Each term after the first two is the sum of the two preceding terms.
+   Answer:
+
+   **The recurrence relation**
+   ```
+      F(n) = F(n-1) + F(n-2)        for n >= 2
+   ```
+
+   **The base rules**
+   ```
+      F(0) = 0
+      F(1) = 1
+   ```
+
+   **The rule in words**
+   - Every term after the first two is the **sum of the two terms before it**. The two base values are needed because the recurrence refers back two places, so it cannot start on its own.
+
+   The sequence
+   ```
+      n   :  0  1  2  3  4  5  6   7   8   9   10
+      F(n):  0  1  1  2  3  5  8  13  21  34   55
+                 \  /  \  /
+                  1+1=2  1+2=3     each term = sum of previous two
+   ```
+
+   How each term is produced
+
+   | n | Calculation | F(n) |
+   |---|---|---|
+   | 0 | base rule | **0** |
+   | 1 | base rule | **1** |
+   | 2 | F(1) + F(0) = 1 + 0 | **1** |
+   | 3 | F(2) + F(1) = 1 + 1 | **2** |
+   | 4 | F(3) + F(2) = 2 + 1 | **3** |
+   | 5 | F(4) + F(3) = 3 + 2 | **5** |
+   | 6 | F(5) + F(4) = 5 + 3 | **8** |
+
+   **Three ways to compute F(n), and why the choice matters**
+
+   | Method | Time | Space | Note |
+   |---|---|---|---|
+   | Naive recursion | **O(2ⁿ)** | O(n) | Recomputes the same values thousands of times |
+   | Memoised recursion | O(n) | O(n) | Each value computed once and stored |
+   | **Iterative** | **O(n)** | **O(1)** | Two variables; the practical choice |
+   | Matrix power / Binet | O(log n) | O(1) | Advanced |
+
+   ```c
+      /* the iterative version - the one to write in an exam */
+      long long fib(int n) {
+          long long a = 0, b = 1, next;
+          if (n == 0) return 0;
+          for (int i = 2; i <= n; i++) { next = a + b; a = b; b = next; }
+          return b;
+      }
+   ```
+
+   Points to note
+   - Some books start the sequence at `F(1) = 1, F(2) = 1`. **State which convention you are using** — the recurrence is the same, only the indexing shifts.
+   - Fibonacci numbers grow exponentially: **F(47) overflows a 32-bit `int`**, so use `long long`.
+   - The ratio `F(n)/F(n−1)` approaches the **golden ratio φ ≈ 1.618**, and Binet's formula gives F(n) directly from φ.
 
 119. **Write a code to print the following pattern. You can use C/Java as programming language.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 353]]*
 1
 01
 101
 
-    Answer:
+   Answer: Each row holds `i` characters, and the digits alternate between 1 and 0.
 
-    ```c
-    #include <stdio.h>
+   Finding the rule
+   ```
+      row 1 :  1          1 character
+      row 2 :  0 1        2 characters
+      row 3 :  1 0 1      3 characters
 
-    int main(void) {
-        int n = 3;
-        for (int i = 1; i <= n; i++) {
-            for (int j = 1; j <= i; j++) {
-                printf("%d", (i + j) % 2 == 0 ? 1 : 0);
-            }
-            printf("\n");
-        }
-        return 0;
-    }
-    ```
-    - Output:
-    ```
-    1
-    01
-    101
-    ```
+      Look at position (row i, column j) :
+
+         i=1, j=1 -> 1   (1+1 = 2, EVEN)
+         i=2, j=1 -> 0   (2+1 = 3, ODD)
+         i=2, j=2 -> 1   (2+2 = 4, EVEN)
+         i=3, j=1 -> 1   (3+1 = 4, EVEN)
+
+      RULE : print 1 when (i + j) is EVEN, 0 when ODD
+   ```
+
+   ```c
+      #include <stdio.h>
+
+      int main(void) {
+          int n = 3;
+
+          for (int i = 1; i <= n; i++) {
+              for (int j = 1; j <= i; j++) {
+                  printf("%d", (i + j) % 2 == 0 ? 1 : 0);
+              }
+              printf("\n");
+          }
+          return 0;
+      }
+   ```
+
+   Output
+   ```
+      1
+      01
+      101
+   ```
+
+   Checking every position
+
+   | Row i | j | i + j | Even? | Printed | Line |
+   |---|---|---|---|---|---|
+   | 1 | 1 | 2 | Yes | 1 | `1` |
+   | 2 | 1 | 3 | No | 0 | |
+   | 2 | 2 | 4 | Yes | 1 | `01` |
+   | 3 | 1 | 4 | Yes | 1 | |
+   | 3 | 2 | 5 | No | 0 | |
+   | 3 | 3 | 6 | Yes | 1 | `101` |
+
+   The toggling version
+   ```c
+      for (int i = 1; i <= n; i++) {
+          int val = (i % 2 == 1) ? 1 : 0;     /* odd rows start with 1 */
+          for (int j = 1; j <= i; j++) {
+              printf("%d", val);
+              val = !val;                      /* flip each column */
+          }
+          printf("\n");
+      }
+   ```
+
+   The two alternating patterns to keep apart
+   ```
+      Depends on (i + j)  ->  1 / 01 / 101 / 0101     (this question)
+      Depends on j only   ->  0 / 010 / 01010          (rows all start at 0)
+
+      The giveaway is whether the FIRST character of each row
+      changes from row to row. Here it does - so the row index
+      must be part of the rule.
+   ```
+
+   Points to note
+   - Complexity: the characters printed total `1+2+…+n = n(n+1)/2`, so **O(n²)**.
+   - **The method for any pattern question**: write the row index beside each line, count the characters per row, then find the arithmetic rule linking (i, j) to the character. Those two facts give you the two loops.
 
 120. **Answer the following Questions** *[National Skills Development Authority – NSDA Post: Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:90 GK:60, T:30 [bitbox it book 375]]*
 a) What is call by reference? b) Write a program that indicate the example of reference.
 
-    Answer:
-    - a) Call by Reference: A method of passing arguments to a function where the memory address (reference/pointer) of the original variable is passed. Any change made to the formal parameter inside the function directly modifies the actual variable in the caller.
-    - b) Program Example:
-    ```c
-    #include <stdio.h>
+   Answer:
 
-    void swap(int *x, int *y) {
-        int temp = *x;
-        *x = *y;
-        *y = temp;
-    }
+   **(a) What is call by reference?**
+   - `Call by reference` is a way of passing arguments in which the **memory address** of the original variable is passed to the function, instead of a copy of its value. Any change the function makes through that address **modifies the caller's own variable**.
 
-    int main(void) {
-        int a = 10, b = 20;
-        printf("Before swap: a = %d, b = %d\n", a, b);
-        swap(&a, &b); // Passing memory addresses
-        printf("After swap:  a = %d, b = %d\n", a, b);
-        return 0;
-    }
-    ```
+   | | Call by value | Call by reference |
+   |---|---|---|
+   | What is passed | A **copy** of the value | The **address** of the variable |
+   | Can the function change the original? | **No** | **Yes** |
+   | Parameter type | `int x` | `int *x` |
+   | At the call site | `f(a)` | `f(&a)` |
+   | Inside the function | `x` | `*x` |
+   | Memory cost | Copies the whole object | Just one pointer |
+   | Default in C | **Yes** | Must be written explicitly |
+
+   ```
+      C is ALWAYS call by value. "Call by reference" in C is
+      really "passing a pointer by value" - but because the
+      pointer holds the caller's address, the effect is the same.
+   ```
+
+   **(b) A program showing it**
+   ```c
+      #include <stdio.h>
+
+      void swapByValue(int x, int y) {       /* does NOT work */
+          int temp = x;  x = y;  y = temp;
+      }
+
+      void swapByReference(int *x, int *y) { /* works */
+          int temp = *x;
+          *x = *y;
+          *y = temp;
+      }
+
+      int main(void) {
+          int a = 10, b = 20;
+
+          printf("Before        : a = %d, b = %d\n", a, b);
+
+          swapByValue(a, b);
+          printf("After by VALUE: a = %d, b = %d  (unchanged!)\n", a, b);
+
+          swapByReference(&a, &b);           /* pass the ADDRESSES */
+          printf("After by REF  : a = %d, b = %d  (swapped)\n", a, b);
+
+          return 0;
+      }
+   ```
+   ```
+      Before        : a = 10, b = 20
+      After by VALUE: a = 10, b = 20  (unchanged!)
+      After by REF  : a = 20, b = 10  (swapped)
+   ```
+
+   **Why one works and the other does not**
+   ```
+      BY VALUE                        BY REFERENCE
+
+      main    a=10  b=20              main    a=10  b=20
+                                                ^     ^
+      f gets  x=10  y=20              f gets  x=&a  y=&b
+              (copies)                        (addresses)
+
+      f swaps its OWN copies.         *x and *y reach back into
+      main never sees it.             main and swap the originals.
+   ```
+
+   Where call by reference is essential
+   - **Returning more than one value** from a function — `findMinMax(a, n, &min, &max)`.
+   - **Passing large structures** without copying them.
+   - **`scanf("%d", &n)`** — this is exactly why the `&` is there: scanf must write into *your* variable.
+
+   Points to note
+   - Forgetting the `&` in `scanf` is the classic beginner crash: scanf then treats whatever junk is in the variable as an address and writes there.
+   - **Arrays are a special case** — an array name already *is* an address, so arrays are effectively always passed by reference, with no `&` needed.
 
 121. **Write a program that takes two inputs, n and k, where n>k. The program should prompt the user to enter n numbers of data and then return the k^\text{th} smallest data.** *[BR-Powergen Post: Assistant Engineer Date: 29 March, 2024 Exam Taker: BUET Marks: GK:60; Written: 5*8=40 [bitbox it book 384-385]]*
 
-    Answer:
+   Answer: Sort the numbers in ascending order, then the k-th smallest is simply the element at index `k − 1`.
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n, k, arr[100], temp;
-        printf("Enter n and k (where n > k): ");
-        scanf("%d %d", &n, &k);
+      int main(void) {
+          int n, k, arr[100], temp;
 
-        printf("Enter %d numbers:\n", n);
-        for (int i = 0; i < n; i++)
-            scanf("%d", &arr[i]);
+          printf("Enter n and k (where n > k): ");
+          scanf("%d %d", &n, &k);
 
-        // Sort array in ascending order
-        for (int i = 0; i < n - 1; i++) {
-            for (int j = 0; j < n - i - 1; j++) {
-                if (arr[j] > arr[j + 1]) {
-                    temp = arr[j];
-                    arr[j] = arr[j + 1];
-                    arr[j + 1] = temp;
-                }
-            }
-        }
+          printf("Enter %d numbers:\n", n);
+          for (int i = 0; i < n; i++)
+              scanf("%d", &arr[i]);
 
-        printf("The %d-th smallest data is: %d\n", k, arr[k - 1]);
-        return 0;
-    }
-    ```
+          /* bubble sort, ascending */
+          for (int i = 0; i < n - 1; i++) {
+              for (int j = 0; j < n - i - 1; j++) {
+                  if (arr[j] > arr[j + 1]) {
+                      temp       = arr[j];
+                      arr[j]     = arr[j + 1];
+                      arr[j + 1] = temp;
+                  }
+              }
+          }
+
+          printf("The %d-th smallest data is: %d\n", k, arr[k - 1]);
+          return 0;
+      }
+   ```
+
+   Worked example — `n = 6, k = 3`, data `45 12 78 3 56 23`
+   ```
+      After sorting :  3  12  23  45  56  78
+      index         :  0   1   2   3   4   5
+                               ^
+                        k = 3  ->  index k-1 = 2
+   ```
+   ```
+      Enter n and k (where n > k): 6 3
+      Enter 6 numbers:
+      45 12 78 3 56 23
+      The 3-th smallest data is: 23
+   ```
+
+   **Why `arr[k - 1]` and not `arr[k]`**
+   ```
+      C arrays are indexed from 0 :
+
+         arr[0]  is the 1st smallest
+         arr[1]  is the 2nd smallest
+         arr[2]  is the 3rd smallest      <- k = 3
+
+      So the k-th smallest sits at index  k - 1 .
+      This off-by-one is the commonest mistake in the question.
+   ```
+
+   **Validating the input**
+   ```c
+      if (k < 1 || k > n) {
+          printf("k must be between 1 and n\n");
+          return 1;
+      }
+   ```
+   - The question guarantees `n > k`, but a real program should check — `arr[k-1]` with a bad `k` reads outside the array.
+
+   **Faster approaches, for larger inputs**
+
+   | Method | Time | When to use |
+   |---|---|---|
+   | **Sort, then index** (above) | **O(n log n)** with a good sort, O(n²) with bubble sort | Simple, always correct |
+   | Min-heap, extract k times | O(n + k log n) | k is small |
+   | **Quickselect** | **O(n) average** | Large n, single query |
+
+   Points to note
+   - Bubble sort is used here because it is the clearest to write in an exam. Mentioning that `qsort()` or quickselect would be faster shows you know the cost.
+   - The **k-th largest** is `arr[n - k]` after the same ascending sort — a very common follow-up.
 
 122. **Write a program for login using database in PHP. Use various parameters (username, hostname, database name and database user)** *[Financial Reporting Council Bangladesh Post: Junior IT Manager; Date: 10 May, 2024 Exam taker: FRCB; Marks: Non:60 Tech:40 [compact it 403]]*
 
-    Answer:
+   Answer:
 
-    ```php
-    <?php
-    $hostname = "localhost";
-    $db_user  = "root";
-    $db_pass  = "";
-    $dbname   = "user_db";
+   ```php
+      <?php
+      // ---- connection parameters ----
+      $hostname = "localhost";      // database server host
+      $db_user  = "root";           // database username
+      $db_pass  = "";               // database password
+      $dbname   = "user_db";        // database name
 
-    $conn = new mysqli($hostname, $db_user, $db_pass, $dbname);
-    if ($conn->connect_error) {
-        die("Connection failed: " . $conn->connect_error);
-    }
+      $conn = new mysqli($hostname, $db_user, $db_pass, $dbname);
+      if ($conn->connect_error) {
+          die("Connection failed: " . $conn->connect_error);
+      }
 
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        $username = $_POST['username'];
-        $password = $_POST['password'];
+      if ($_SERVER["REQUEST_METHOD"] == "POST") {
+          $username = $_POST['username'];
+          $password = $_POST['password'];
 
-        $stmt = $conn->prepare("SELECT id, password FROM users WHERE username = ?");
-        $stmt->bind_param("s", $username);
-        $stmt->execute();
-        $result = $stmt->get_result();
+          // PREPARED STATEMENT - prevents SQL injection
+          $stmt = $conn->prepare("SELECT id, password FROM users WHERE username = ?");
+          $stmt->bind_param("s", $username);
+          $stmt->execute();
+          $result = $stmt->get_result();
 
-        if ($row = $result->fetch_assoc()) {
-            if (password_verify($password, $row['password'])) {
-                echo "Login Successful! Welcome, " . htmlspecialchars($username);
-            } else {
-                echo "Invalid Password.";
-            }
-        } else {
-            echo "User not found.";
-        }
-        $stmt->close();
-    }
-    $conn->close();
-    ?>
-    ```
+          if ($row = $result->fetch_assoc()) {
+              // passwords are stored HASHED, never in plain text
+              if (password_verify($password, $row['password'])) {
+                  session_start();
+                  $_SESSION['user_id'] = $row['id'];
+                  echo "Login successful. Welcome, " . htmlspecialchars($username);
+              } else {
+                  echo "Invalid username or password";
+              }
+          } else {
+              echo "Invalid username or password";
+          }
+          $stmt->close();
+      }
+      $conn->close();
+      ?>
+   ```
+
+   The login form
+   ```html
+      <form method="POST" action="login.php">
+          Username: <input type="text"     name="username" required><br>
+          Password: <input type="password" name="password" required><br>
+          <input type="submit" value="Login">
+      </form>
+   ```
+
+   **The four parameters the question asks for**
+
+   | Parameter | Variable | Example | What it is |
+   |---|---|---|---|
+   | **Hostname** | `$hostname` | `localhost` | Where the MySQL server runs |
+   | **Database user** | `$db_user` | `root` | The MySQL account used to connect |
+   | **Database name** | `$dbname` | `user_db` | Which database to open |
+   | **Username** | `$username` | from the form | The person trying to log in |
+
+   **The three security points that matter most**
+   ```
+      1. PREPARED STATEMENTS  (the ? placeholder)
+
+         Without them :
+            "SELECT ... WHERE username = '$username'"
+
+         A user typing   ' OR '1'='1
+         turns the query into one that is ALWAYS TRUE,
+         logging them in as anybody.  -> SQL INJECTION
+
+         bind_param() sends the value separately from the SQL,
+         so it can never be read as SQL.
+
+      2. HASHED PASSWORDS
+
+         password_hash() when registering,
+         password_verify() when logging in.
+         A stolen database then exposes no usable passwords.
+
+      3. THE SAME ERROR MESSAGE for both failures
+
+         "Invalid username or password" - never
+         "No such user" - which would tell an attacker
+         which usernames exist.
+   ```
+
+   Creating the user record
+   ```php
+      $hash = password_hash($password, PASSWORD_DEFAULT);
+      $stmt = $conn->prepare("INSERT INTO users (username, password) VALUES (?, ?)");
+      $stmt->bind_param("ss", $username, $hash);
+      $stmt->execute();
+   ```
+
+   Points to note
+   - In production the credentials belong in a **separate config file outside the web root**, never hard-coded in a page that users can request.
+   - `htmlspecialchars()` on anything echoed back prevents **XSS**, the other classic web vulnerability.
+   - Always serve a login page over **HTTPS**; otherwise the password travels in plain text.
 
 123. **Write a program that takes a single alphanumeric string as input. The string may contain both letters (a-z, A-Z) and digits (0-9). Your task is to calculate and print the sum of all numeric digit characters in the string.** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 438]]*
 
-    Answer:
+   Answer: Walk through the string character by character; whenever a character is a digit, convert it to its numeric value and add it to the total.
 
-    ```c
-    #include <stdio.h>
-    #include <ctype.h>
+   ```c
+      #include <stdio.h>
+      #include <ctype.h>
 
-    int main(void) {
-        char str[200];
-        int sum = 0;
+      int main(void) {
+          char str[200];
+          int sum = 0;
 
-        printf("Enter an alphanumeric string: ");
-        scanf("%s", str);
+          printf("Enter an alphanumeric string: ");
+          scanf("%s", str);
 
-        for (int i = 0; str[i] != '\0'; i++) {
-            if (isdigit(str[i])) {
-                sum += (str[i] - '0');
-            }
-        }
+          for (int i = 0; str[i] != '\0'; i++) {
+              if (isdigit(str[i]))              /* is it '0' .. '9' ? */
+                  sum += str[i] - '0';          /* char -> number     */
+          }
 
-        printf("Sum of numeric digits = %d\n", sum);
-        return 0;
-    }
-    ```
+          printf("Sum of digits = %d\n", sum);
+          return 0;
+      }
+   ```
+
+   Dry run for `a1b2c3`
+
+   | i | str[i] | isdigit? | str[i] − '0' | sum |
+   |---|---|---|---|---|
+   | 0 | `a` | No | — | 0 |
+   | 1 | `1` | **Yes** | 49 − 48 = 1 | **1** |
+   | 2 | `b` | No | — | 1 |
+   | 3 | `2` | **Yes** | 50 − 48 = 2 | **3** |
+   | 4 | `c` | No | — | 3 |
+   | 5 | `3` | **Yes** | 51 − 48 = 3 | **6** |
+   | 6 | `\0` | loop ends | — | **6** |
+
+   ```
+      Enter an alphanumeric string: a1b2c3
+      Sum of digits = 6
+   ```
+
+   **The `- '0'` trick — the heart of the program**
+   ```
+      In ASCII the digit characters are consecutive :
+
+         '0' = 48 , '1' = 49 , '2' = 50 , ... , '9' = 57
+
+      So for any digit character c :
+
+         c - '0'  =  its numeric value
+
+         '7' - '0'  =  55 - 48  =  7      ✓
+
+      Without this, adding str[i] directly would add 55 for
+      the character '7' instead of 7.
+   ```
+
+   Doing it without `<ctype.h>`
+   ```c
+      if (str[i] >= '0' && str[i] <= '9')
+          sum += str[i] - '0';
+   ```
+   - Exactly what `isdigit()` does internally.
+
+   Reading a string with spaces
+   ```c
+      fgets(str, sizeof(str), stdin);    /* scanf("%s") stops at the first space */
+   ```
+
+   Points to note
+   - Complexity: **O(n)** time where n is the string length, **O(1)** space.
+   - `scanf("%s", str)` needs **no `&`**, because an array name already is the address of its first element. Writing `&str` is a common error.
 
 124. **Write a C program that performs this matrices problem. Calculate and display the sum of the elements on the main diagonal and the sum of the elements on the anti-diagonal of the product matrix.** *[compact it 520]*
 
@@ -4154,59 +8519,156 @@ Answer:
 
 126. **Find the sum of the series: $1 + \frac{1}{2} + \frac{1}{3} + \dots\dots\dots\dots + \frac{1}{n}$** *[Uttara Bank Assistant Programmer 2019 habib collection 13 (ET: N/A)]*
 
-Answer:
+   Answer: This is the **harmonic series**.
+   ```
+      H(n)  =  1  +  1/2  +  1/3  +  1/4  +  ...  +  1/n
+   ```
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n, i;
-        double sum = 0.0;
+      int main(void) {
+          int n, i;
+          double sum = 0.0;
 
-        printf("Enter value of n: ");
-        scanf("%d", &n);
+          printf("Enter value of n: ");
+          scanf("%d", &n);
 
-        for (i = 1; i <= n; i++)
-            sum += 1.0 / i;            // 1.0 forces floating-point division
+          for (i = 1; i <= n; i++)
+              sum += 1.0 / i;            /* 1.0 forces FLOATING-POINT division */
 
-        printf("Sum = %.6lf\n", sum);
-        return 0;
-    }
-    ```
+          printf("Sum = %.6lf\n", sum);
+          return 0;
+      }
+   ```
 
-    - This is the harmonic series H(n). For n = 5 the answer is 1 + 0.5 + 0.3333 + 0.25 + 0.2 = 2.283333.
-    - The classic mistake is writing `1 / i`. Both operands are `int`, so C does integer division and every term after the first becomes 0, making the sum exactly 1. Writing `1.0 / i` (or casting `(double)1 / i`) fixes it.
-    - The series has no closed form, but it grows like `ln(n) + 0.5772` (the Euler–Mascheroni constant), so it diverges very slowly — H(1000) is only about 7.49.
+   Dry run for `n = 5`
+
+   | i | 1/i | sum after |
+   |---|---|---|
+   | 1 | 1.000000 | **1.000000** |
+   | 2 | 0.500000 | **1.500000** |
+   | 3 | 0.333333 | **1.833333** |
+   | 4 | 0.250000 | **2.083333** |
+   | 5 | 0.200000 | **2.283333** |
+
+   ```
+      Enter value of n: 5
+      Sum = 2.283333
+   ```
+
+   **The single bug that ruins this program**
+   ```
+      WRONG :   sum += 1 / i;
+
+                1 and i are both int, so C does INTEGER DIVISION.
+                   1/1 = 1 , 1/2 = 0 , 1/3 = 0 , 1/4 = 0 ...
+                The sum comes out as exactly 1, always.
+
+      RIGHT :   sum += 1.0 / i;
+
+                1.0 is a double, so C promotes the whole
+                expression to floating point.
+   ```
+   This is the commonest mistake in every fractional-series program.
+
+   **How the harmonic series behaves**
+   ```
+      H(10)        = 2.93
+      H(100)       = 5.19
+      H(1,000)     = 7.49
+      H(1,000,000) = 14.39
+
+      It grows like ln(n) + 0.5772 , so it DIVERGES - it will
+      exceed any number you name - but agonisingly slowly.
+      To reach 100 you would need about 10^43 terms.
+
+      The 0.5772... is the Euler-Mascheroni constant, gamma.
+   ```
+
+   Points to note
+   - Use **`double`**, not `float`. `float` carries only about 7 significant digits, and summing many small terms accumulates visible rounding error.
+   - Print a `double` with **`%lf`** (or `%f`, which also works for printing).
+   - Complexity: **O(n)** time, **O(1)** space.
 
 127. **Find the sum of the series: $1^2 - 2^2 + 3^2 - 4^2 + 5^2 - \dots\dots\dots\dots \pm n^2$** *[Bangladesh Competition Commission Programmer 2019 habib collection 13, 19 (ET: N/A)]*
 
-Answer:
+   Answer: The terms are squares with **alternating signs**, so a `sign` variable that flips each pass is all that is needed.
+   ```
+      1^2  -  2^2  +  3^2  -  4^2  +  5^2  - ...
+       +      -       +       -       +
+   ```
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n, i, sign = 1;
-        long sum = 0;
+      int main(void) {
+          int n, i, sign = 1;
+          long sum = 0;
 
-        printf("Enter value of n: ");
-        scanf("%d", &n);
+          printf("Enter value of n: ");
+          scanf("%d", &n);
 
-        for (i = 1; i <= n; i++) {
-            sum += sign * (long)i * i;
-            sign = -sign;              // flip +/- on every term
-        }
+          for (i = 1; i <= n; i++) {
+              sum += sign * (long)i * i;
+              sign = -sign;              /* flip + / - on every term */
+          }
 
-        printf("Sum = %ld\n", sum);
-        return 0;
-    }
-    ```
+          printf("Sum = %ld\n", sum);
+          return 0;
+      }
+   ```
 
-    - The odd terms are added and the even terms subtracted, so `sign` toggles between `+1` and `-1` each pass. The alternative is `if (i % 2 == 0) sum -= i*i; else sum += i*i;`.
-    - Closed-form check: the sum is `n(n+1)/2` when n is odd and `-n(n+1)/2` when n is even.
-    - n = 5 → 1 − 4 + 9 − 16 + 25 = 15, and 5×6/2 = 15 ✓
-    - n = 4 → 1 − 4 + 9 − 16 = −10, and −(4×5/2) = −10 ✓
-    - `(long)i * i` casts before multiplying so the square does not overflow `int` for large n.
+   Dry run for `n = 5`
+
+   | i | sign | term = sign · i² | sum after |
+   |---|---|---|---|
+   | 1 | + | +1 | **1** |
+   | 2 | − | −4 | **−3** |
+   | 3 | + | +9 | **6** |
+   | 4 | − | −16 | **−10** |
+   | 5 | + | +25 | **15** |
+
+   ```
+      Enter value of n: 5
+      Sum = 15
+   ```
+
+   **The closed formula — a very pretty result**
+   ```
+      n = 1 :  1                      =   1
+      n = 2 :  1 - 4                  =  -3
+      n = 3 :  1 - 4 + 9              =   6
+      n = 4 :  1 - 4 + 9 - 16         = -10
+      n = 5 :  1 - 4 + 9 - 16 + 25    =  15
+
+      The magnitudes 1, 3, 6, 10, 15 are the TRIANGULAR NUMBERS!
+
+         sum  =  (+/-) n(n+1)/2
+
+         positive when n is ODD, negative when n is EVEN
+   ```
+   ```c
+      long sum = (long)n * (n + 1) / 2;
+      if (n % 2 == 0) sum = -sum;        /* O(1) - no loop needed */
+   ```
+
+   Why it works
+   ```
+      Pair the terms from the start :
+
+         (1^2 - 2^2) + (3^2 - 4^2) + ...
+       = -(1+2)      + -(3+4)      + ...        using a^2-b^2 = (a-b)(a+b)
+
+      Each pair contributes the negative of a block of
+      consecutive integers - and those blocks together make
+      up 1 + 2 + ... + n.
+   ```
+
+   Points to note
+   - `sign = -sign;` is the standard idiom for an alternating series. The alternative `sign = (i % 2) ? 1 : -1;` works too but costs a test every pass.
+   - Use **`long`** and the `(long)i * i` cast — the squares grow quickly and a plain `int` overflows past about n = 2000.
+   - Complexity: loop **O(n)**, formula **O(1)**.
 
 128. **Find the number of occurrences of a digit in a number.** *[Dutch-Bangla Bank Limited 2018 habib collection 15 (ET: N/A)]*
 
@@ -4254,67 +8716,154 @@ Answer:
 
 129. **Evaluate the series: $1\times3 + 2\times5 + 3\times7 + \dots\dots\dots\dots + n\times(2n+1)$** *[Dutch-Bangla Bank Limited 2018 habib collection 16 (ET: N/A)]*
 
-Answer:
+   Answer: Spotting the pattern is the whole task.
+   ```
+      1 x 3  +  2 x 5  +  3 x 7  +  ...  +  n x (2n+1)
 
-    ```c
-    #include <stdio.h>
+      First factor  : 1, 2, 3, ... , n        ->  i
+      Second factor : 3, 5, 7, ... , (2n+1)   ->  2i + 1
 
-    int main(void) {
-        int n, i;
-        long sum = 0;
+      So :  term(i) = i x (2i + 1)
+   ```
 
-        printf("Enter value of n: ");
-        scanf("%d", &n);
+   Checking the general term
 
-        for (i = 1; i <= n; i++)
-            sum += (long)i * (2 * i + 1);
+   | i | i | 2i + 1 | term | matches? |
+   |---|---|---|---|---|
+   | 1 | 1 | 3 | 1 × 3 = 3 | ✓ |
+   | 2 | 2 | 5 | 2 × 5 = 10 | ✓ |
+   | 3 | 3 | 7 | 3 × 7 = 21 | ✓ |
+   | 4 | 4 | 9 | 4 × 9 = 36 | ✓ |
 
-        printf("Sum = %ld\n", sum);
-        return 0;
-    }
-    ```
+   ```c
+      #include <stdio.h>
 
-    - Spotting the pattern is the whole trick: the first factor is `i` (1, 2, 3, …) and the second is the odd number `2i+1` (3, 5, 7, …).
-    - Closed form: `Σ i(2i+1) = Σ (2i² + i) = n(n+1)(4n+5) / 6`.
-    - n = 3 → 1×3 + 2×5 + 3×7 = 3 + 10 + 21 = 34, and 3×4×17/6 = 34 ✓
-    - Using the formula gives the answer in O(1) instead of O(n), which is worth mentioning in the exam script.
+      int main(void) {
+          int n, i;
+          long sum = 0;
+
+          printf("Enter value of n: ");
+          scanf("%d", &n);
+
+          for (i = 1; i <= n; i++)
+              sum += (long)i * (2 * i + 1);
+
+          printf("Sum = %ld\n", sum);
+          return 0;
+      }
+   ```
+
+   Dry run for `n = 4`
+
+   | i | term | sum after |
+   |---|---|---|
+   | 1 | 3 | **3** |
+   | 2 | 10 | **13** |
+   | 3 | 21 | **34** |
+   | 4 | 36 | **70** |
+
+   ```
+      Enter value of n: 4
+      Sum = 70
+   ```
+
+   **The closed formula — an O(1) solution**
+   ```
+      sum  =  SUM of  i(2i + 1)
+           =  SUM of  (2i^2 + i)
+           =  2 x SUM(i^2)   +   SUM(i)
+           =  2 x n(n+1)(2n+1)/6   +   n(n+1)/2
+
+           =  n(n+1)(2n+1)/3  +  n(n+1)/2
+
+      Check for n = 4 :
+         4x5x9/3  +  4x5/2  =  180/3 + 20/2  =  60 + 10  =  70   ✓
+   ```
+
+   Points to note
+   - The method for **any** series question: write the terms in a column, split each into its factors, and look for the rule linking the factor to the index `i`. Here the second factor goes up by 2 each time, so it must be `2i + c`; checking `i = 1` gives `c = 1`.
+   - Use **`long`** with the cast — the sum grows roughly as `2n³/3`, so a plain `int` overflows past about n = 1500.
+   - Complexity: loop **O(n)**, formula **O(1)**.
 
 130. **Array - Reverse the whole array.** *[Huo Academy Coding Practice Set habib collection 48 (ET: N/A)]*
 
-Answer:
+   Answer: Reverse the array **in place** using two pointers that walk towards each other from the two ends.
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int arr[100], n, i, start, end, temp;
+      int main(void) {
+          int arr[100], n, i, start, end, temp;
 
-        printf("Enter size of array: ");
-        scanf("%d", &n);
-        printf("Enter %d elements: ", n);
-        for (i = 0; i < n; i++) scanf("%d", &arr[i]);
+          printf("Enter size of array: ");
+          scanf("%d", &n);
+          printf("Enter %d elements: ", n);
+          for (i = 0; i < n; i++)
+              scanf("%d", &arr[i]);
 
-        /* two-pointer in-place reversal */
-        start = 0;
-        end = n - 1;
-        while (start < end) {
-            temp = arr[start];
-            arr[start] = arr[end];
-            arr[end] = temp;
-            start++;
-            end--;
-        }
+          /* two-pointer in-place reversal */
+          start = 0;
+          end   = n - 1;
+          while (start < end) {
+              temp       = arr[start];
+              arr[start] = arr[end];
+              arr[end]   = temp;
+              start++;
+              end--;
+          }
 
-        printf("Reversed array: ");
-        for (i = 0; i < n; i++) printf("%d ", arr[i]);
-        printf("\n");
-        return 0;
-    }
-    ```
+          printf("Reversed array: ");
+          for (i = 0; i < n; i++)
+              printf("%d ", arr[i]);
+          printf("\n");
 
-    - Two-pointer swap: one index walks forward from the start, the other backward from the end, swapping as they go, and they meet in the middle.
-    - Time O(n), extra space O(1) — no second array is needed, which is why this beats the naive "copy backwards into a new array" approach.
-    - `while (start < end)` (not `<=`) is deliberate: for an odd-length array the middle element stays where it is and swapping it with itself is pointless.
+          return 0;
+      }
+   ```
+
+   Dry run on `{10, 20, 30, 40, 50}`
+
+   | Pass | start | end | Swap | Array after |
+   |---|---|---|---|---|
+   | 1 | 0 | 4 | 10 ↔ 50 | `50 20 30 40 10` |
+   | 2 | 1 | 3 | 20 ↔ 40 | `50 40 30 20 10` |
+   | 3 | 2 | 2 | `start < end` false → **stop** | `50 40 30 20 10` |
+
+   ```
+      Enter size of array: 5
+      Enter 5 elements: 10 20 30 40 50
+      Reversed array: 50 40 30 20 10
+   ```
+
+   **Why the loop condition is `start < end` and not `start != end`**
+   ```
+      With an ODD number of elements, start and end meet
+      exactly in the middle - that element is already in
+      its correct place, so no swap is needed.
+
+      With an EVEN number they cross without ever being equal:
+
+         n = 4 :  (0,3) swap , (1,2) swap , then start=2 end=1
+                  `start != end` would be TRUE and the loop
+                  would keep going, UNDOING its own work.
+
+      `start < end` handles both cases correctly.
+   ```
+
+   Why this and not a second array
+   ```
+      Copying into a new array backwards also works :
+
+         for (i = 0; i < n; i++) b[i] = arr[n-1-i];
+
+      but it costs O(n) EXTRA memory. The two-pointer method
+      needs only one temp variable - O(1) space.
+   ```
+
+   Points to note
+   - Complexity: **O(n)** time with exactly **n/2** swaps, **O(1)** space.
+   - Reversing **twice** returns the array to its original order — a quick way to test the function.
+   - The same two-pointer idea reverses a **string**, and is also how a palindrome is checked without any extra memory.
 
 131. **Array - Frequency count of elements.** *[Huo Academy Coding Practice Set habib collection 49 (ET: N/A)]*
 
@@ -4725,16 +9274,68 @@ int main() {
 }
 ```
 
-    Answer: Output is `3 5 7`.
 
-    Step-by-step
-    - `a++` is post-increment, so it yields the current value `2` for the expression and only afterwards makes `a` become `3`.
-    - `c = 2 + 5 = 7`.
-    - `b` is never modified, so it stays `5`.
-    - Final values: `a = 3`, `b = 5`, `c = 7`.
+   Answer: *(The paper prints three code fragments under this question. All three are answered below.)*
 
-    - Contrast with pre-increment: had the code been `c = ++a + b`, then `a` would become 3 first and `c` would be `8`.
-    - Unlike question 14, this statement is well defined, because `a` is modified only once.
+   **(A) The string with an injected `'\0'` → output `Devel`, `len = 5`**
+   ```c
+      char str[20] = "Development";
+      str[5] = '\0';
+      int len = strlen(str);
+      printf("%s", str);
+   ```
+   ```
+      index :  0  1  2  3  4   5   6  7  8  9 10 11
+      before:  D  e  v  e  l   o   p  m  e  n  t '\0'
+      after :  D  e  v  e  l  '\0' p  m  e  n  t '\0'
+                                ^
+                     the NEW end of the string
+   ```
+   - A C string ends at the **first** `'\0'`. Writing one at index 5 makes that the terminator, so both `printf("%s")` and `strlen()` stop there.
+   - **Output: `Devel`**, and **`len = 5`**.
+   - The characters `p m e n t` are still sitting in memory — they are simply unreachable as part of this string.
+
+   **(B) The conditional inside a `while` → output `1`**
+   ```c
+      int i = 2, j = 2;
+      while (i ? --i : j++)
+          printf("%d", i);
+   ```
+   ```
+      The condition is the ternary  i ? --i : j++
+         if i is non-zero  ->  evaluate --i  (pre-decrement)
+         if i is zero      ->  evaluate j++  (post-increment)
+   ```
+
+   | Pass | i | j | `i ?` | Condition value | Loop runs? | Printed |
+   |---|---|---|---|---|---|---|
+   | 1 | 2 | 2 | true | `--i` → i becomes **1**, value **1** | Yes | `1` |
+   | 2 | 1 | 2 | true | `--i` → i becomes **0**, value **0** | **No** | — |
+
+   - **Output: `1`**
+   - On the second pass `--i` makes `i` zero, and zero is false in C, so the loop ends immediately without printing.
+
+   **(C) Post-increment in an expression → output `3 5 7`**
+   ```c
+      int a = 2, b = 5, c;
+      c = a++ + b;
+      printf("%d %d %d", a, b, c);
+   ```
+   - `a++` is **post**-increment: the expression uses the **old** value `2`, and only afterwards does `a` become `3`.
+   - `c = 2 + 5 = 7`. `b` is never touched, so it stays `5`.
+   - **Output: `3 5 7`**
+
+   ```
+      Contrast with PRE-increment :
+
+         c = ++a + b;     ->  a becomes 3 FIRST, so c = 3 + 5 = 8
+                              output would be  3 5 8
+   ```
+
+   Points to note
+   - **(A)** teaches that a C string's length is decided by the terminator, not by the array size.
+   - **(B)** teaches that `0` is false in C, so a decrement that reaches zero ends the loop.
+   - **(C)** teaches the post- versus pre-increment distinction, which is the single most examined point in C output tracing.
 
 5. **Output problem:** *[BREB Assistant Programmer 18.02.2023 compact it 470 (ET: N/A)]*
 ```c
@@ -4765,15 +9366,68 @@ return 0;
 }
 ```
 
-   Answer: Output is `57`.
 
-   Step-by-step
-   - `5 * p` promotes the integer 5 to float, giving `5 × 10.5 = 52.5`.
-   - `52.5 + 5.0 = 57.5`.
-   - Assigning a float to an `int` truncates toward zero — the fractional part is discarded, not rounded.
-   - So `a = 57`, and `printf("%d", a)` prints `57`.
+   Answer: *(The paper prints two fragments. The first is garbled in transcription; both are addressed below.)*
 
-   - Note the difference: truncation gives 57, whereas rounding would have given 58. C assignment always truncates.
+   **(A) The garbled fragment**
+   ```c
+      cout << ++i || ++j && ++ km 101
+   ```
+   - As printed this **will not compile** — `cout` belongs to C++ (and needs `<iostream>`), `km` is undeclared, and `101` dangles with no operator.
+   - The fragment it was transcribed from is almost certainly the classic **short-circuit evaluation** question:
+   ```cpp
+      int i = 1, j = 1, k = 1;
+      cout << (++i || ++j && ++k);
+      cout << i << j << k;
+   ```
+   ```
+      Precedence : && binds TIGHTER than ||, so this is
+                   ++i  ||  (++j && ++k)
+
+      ++i makes i = 2 , which is TRUE.
+
+      `||` SHORT-CIRCUITS : once the left side is true, the
+      right side is NEVER evaluated. So ++j and ++k never run.
+
+      Output :  1 (the value of the || expression)
+                then  2 1 1   for i, j, k
+   ```
+
+   **(B) Float-to-int truncation → output `57`**
+   ```c
+      float p = 10.5;
+      int a = 5 * p + 5.0;
+      printf("%d", a);
+   ```
+
+   Step by step
+
+   | Step | Expression | Value | Why |
+   |---|---|---|---|
+   | 1 | `5 * p` | **52.5** | the `int` 5 is promoted to `float`, 5 × 10.5 |
+   | 2 | `52.5 + 5.0` | **57.5** | still floating point |
+   | 3 | `int a = 57.5` | **57** | assignment to an `int` **truncates** |
+
+   ```
+      Output :  57
+   ```
+
+   **Truncation versus rounding — the whole point of the question**
+   ```
+      C assignment to an int always TRUNCATES towards zero.
+      It never rounds.
+
+         57.5  ->  57      (not 58)
+         -2.7  ->  -2      (not -3)
+
+      To round, do it explicitly :
+         int a = (int)(x + 0.5);        /* for positive x   */
+         int a = round(x);              /* from <math.h>    */
+   ```
+
+   Points to note
+   - **(A)** tests **short-circuit evaluation** — `||` stops as soon as the left side is true, `&&` stops as soon as the left side is false. Side effects on the right side then never happen.
+   - **(B)** tests **implicit type conversion**: mixing `int` and `float` promotes everything to `float`, and assigning back to `int` truncates.
 
 6. **Output problem:** *[BREB Assistant Programmer 18.02.2023 (ET: N/A)]*
 ```c
@@ -4791,15 +9445,70 @@ return 0;
 }
 ```
 
-   Answer: Output is `57`.
 
-   Step-by-step
-   - `5 * p` promotes the integer 5 to float, giving `5 × 10.5 = 52.5`.
-   - `52.5 + 5.0 = 57.5`.
-   - Assigning a float to an `int` truncates toward zero — the fractional part is discarded, not rounded.
-   - So `a = 57`, and `printf("%d", a)` prints `57`.
+   Answer: Output is **`57`**.
 
-   - Note the difference: truncation gives 57, whereas rounding would have given 58. C assignment always truncates.
+   The program
+   ```c
+      float p = 10.5;
+      int a = 5 * p + 5.0;
+      printf("%d", a);
+   ```
+
+   Step by step
+
+   | Step | Expression | Type | Value |
+   |---|---|---|---|
+   | 1 | `5 * p` | `int` × `float` → **float** | 5 × 10.5 = **52.5** |
+   | 2 | `52.5 + 5.0` | float + float → float | **57.5** |
+   | 3 | `int a = 57.5` | float → **int** | **57** (truncated) |
+
+   ```
+      Output :  57
+   ```
+
+   **The two rules being tested**
+
+   **1. Implicit type promotion**
+   ```
+      When an int meets a float in an expression, C promotes
+      the int to float - the result is a float.
+
+         5 * 10.5   ->   5.0 * 10.5   ->   52.5
+   ```
+
+   **2. Truncation on assignment**
+   ```
+      Assigning a float to an int DISCARDS the fractional part.
+      It does NOT round.
+
+         57.5  ->  57      (not 58)
+         99.9  ->  99      (not 100)
+         -2.7  ->  -2      (truncation is towards ZERO)
+   ```
+
+   How to round instead, if that is what is wanted
+   ```c
+      int a = (int)(x + 0.5);       /* works for positive x */
+
+      #include <math.h>
+      int a = (int)round(x);        /* correct for negatives too */
+   ```
+
+   A related trap in the same family
+   ```c
+      int a = 5, b = 2;
+      float f = a / b;          /* f = 2.0 , NOT 2.5 !            */
+
+      /* a / b is int / int, so INTEGER division happens FIRST.
+         The result 2 is only then converted to float.            */
+
+      float f = (float)a / b;   /* 2.5 - cast BEFORE dividing      */
+   ```
+
+   Points to note
+   - The order matters: **the conversion happens at the assignment, after the whole right-hand side has been worked out**. Here the arithmetic is done in floating point and only the final 57.5 is truncated.
+   - Printing a `float` with `%d`, or an `int` with `%f`, is **undefined behaviour** and prints garbage. The format specifier must match the type.
 
 7. **Explain following program while part in step for the input 1221 and 3456 and also write the output of the program. (সম্পূর্ণ প্রশ্ন সংগ্রহ করা সম্ভব হয় নি!!)** *[BAPEX Assistant General Manager (ICT) 20.01.2023 compact it 463 (ET: BUET)]*
 
@@ -5199,20 +9908,67 @@ if __name__ == "__main__":
     main()
 ```
 
-    Answer: Output is
 
-    ```
-    x is greater than y
-    ```
+   Answer: Output is
+   ```
+      x is greater than y
+   ```
 
-    Step-by-step
-    - `x, y = 8, 4` is tuple unpacking, so `x = 8` and `y = 4`.
-    - The condition `x < y` tests `8 < 4`, which is False.
-    - Control moves to the `else` branch, so `st = "x is greater than y"`.
-    - `print(st)` writes that string.
-    - `if __name__ == "__main__":` is true when the file is run directly, so `main()` is called.
+   Step by step
+   ```
+      x, y = 8, 4        ->  TUPLE UNPACKING : x = 8 , y = 4
 
-    - The `__name__` guard exists so that the code does not run automatically when this file is imported as a module by another program.
+      if (x < y):        ->  8 < 4  is  False
+      else:              ->  this branch runs
+          st = "x is greater than y"
+
+      print(st)          ->  prints that string
+   ```
+
+   | Line | What happens |
+   |---|---|
+   | `x, y = 8, 4` | Tuple unpacking assigns 8 to `x` and 4 to `y` in one statement |
+   | `if (x < y):` | `8 < 4` evaluates to **False** |
+   | `else:` | Control jumps here |
+   | `st = "x is greater than y"` | The string is stored in `st` |
+   | `print(st)` | Writes it to the screen |
+   | `if __name__ == "__main__":` | **True** when the file is run directly, so `main()` is called |
+
+   **What `if __name__ == "__main__":` does**
+   ```
+      Every Python file has a built-in variable __name__ .
+
+         Run the file directly   ->  __name__ == "__main__"
+         IMPORT the file         ->  __name__ == the module's name
+
+      So this guard means: "run main() only when this file is
+      executed directly, not when it is imported as a module."
+
+      Without it, importing the file would run main() as a side
+      effect - almost never what you want.
+   ```
+
+   The parentheses in `if(x < y):`
+   - Python does **not** need them. `if x < y:` is the normal style. They are harmless here, but they are a habit carried over from C.
+
+   **A small inaccuracy worth noticing**
+   ```
+      The else branch says "x is greater than y" - but else is
+      also taken when x EQUALS y.
+
+      For x = y = 4, the program would wrongly print
+      "x is greater than y".
+
+      A correct version needs three branches :
+
+         if x < y:    st = "x is less than y"
+         elif x > y:  st = "x is greater than y"
+         else:        st = "x is equal to y"
+   ```
+
+   Points to note
+   - Python uses **indentation**, not braces, to mark a block. Mis-indenting a line changes which branch it belongs to.
+   - Tuple unpacking also gives Python its famous one-line swap: `a, b = b, a`.
 
 13. **Output Tracing:** *[NSDA Assistant Programmer Date: 04-03-2022 compact it 657 (ET: N/A)]*
 A)
@@ -5231,25 +9987,79 @@ for (i=0; i<9; i++) {
 }
 ```
 
-    Answer:
 
-    (A) Output is `Devel`, with `len = 5`.
-    - Placing `'\0'` at index 5 makes it the new end of the string, so `printf("%s")` and `strlen()` both stop there.
+   Answer:
 
-    (B) Output is
-    ```
-    0
-    1
-    2
-    3
-    4
-    6
-    7
-    8
-    ```
-    - `continue` skips the rest of the loop body for that iteration and jumps straight to `i++`.
-    - So when `i` equals 5 the `printf` is skipped, but the loop itself keeps running.
-    - This differs from `break`, which would have ended the loop entirely and printed only 0 to 4.
+   **(A) The injected `'\0'` → output `Devel`, `len = 5`**
+   ```c
+      char str[20] = "Development";
+      str[5] = '\0';
+      int len = strlen(str);
+      printf("%s", str);
+   ```
+   ```
+      index :  0  1  2  3  4   5   6  7  8  9 10 11 ... 19
+      before:  D  e  v  e  l   o   p  m  e  n  t '\0'
+      after :  D  e  v  e  l  '\0' p  m  e  n  t '\0'
+                                ^
+                       the NEW end of the string
+   ```
+   - A C string ends at the **first** `'\0'` it meets. Putting one at index 5 makes that the terminator.
+   - **`printf("%s", str)` prints `Devel`** and **`strlen(str)` returns 5**.
+   - The letters `p m e n t` are still in memory, but they are now unreachable through this string — the array is still 20 bytes, only the *string* became shorter.
+
+   **(B) `continue` inside a `for` loop**
+   ```c
+      for (i = 0; i < 9; i++) {
+          if (i == 5) continue;
+          printf("%d\n", i);
+      }
+   ```
+
+   Output
+   ```
+      0
+      1
+      2
+      3
+      4
+      6
+      7
+      8
+   ```
+   - **5 is missing.** When `i` is 5, `continue` skips the rest of the body — so the `printf` never runs — and jumps straight to the increment `i++`.
+
+   | i | `i == 5`? | Printed |
+   |---|---|---|
+   | 0–4 | No | 0, 1, 2, 3, 4 |
+   | **5** | **Yes** | **skipped** |
+   | 6–8 | No | 6, 7, 8 |
+   | 9 | `i < 9` false → loop ends | — |
+
+   **`continue` versus `break`**
+   ```
+      continue : skip the REST OF THIS ITERATION, carry on looping
+      break    : leave the loop ENTIRELY
+
+      With `break` instead of `continue`, the output would be
+      just  0 1 2 3 4  and the loop would stop at 5.
+   ```
+
+   **One trap worth knowing**
+   ```
+      In a FOR loop, `continue` still runs the increment (i++).
+
+      In a WHILE loop it does NOT - it jumps straight back to
+      the condition. So
+
+         while (i < 9) { if (i == 5) continue; printf(...); i++; }
+
+      would loop forever at i = 5.
+   ```
+
+   Points to note
+   - **(A)** teaches that a C string's length is set by its terminator, not by the array size.
+   - **(B)** teaches the difference between `continue` and `break`, and the for-versus-while trap that goes with it.
 
 14. **Find the output of the following program:** *[DESCO Assistant Engineer (CSE) 10.09.2022 compact it 699 (ET: BUET)]*
 ```c
@@ -5273,16 +10083,83 @@ int main() {
 }
 ```
 
-    Answer: Output is `3 5 7`.
 
-    Step-by-step
-    - `a++` is post-increment, so it yields the current value `2` for the expression and only afterwards makes `a` become `3`.
-    - `c = 2 + 5 = 7`.
-    - `b` is never modified, so it stays `5`.
-    - Final values: `a = 3`, `b = 5`, `c = 7`.
+   Answer: *(The paper prints two fragments under this question. Both are answered below.)*
 
-    - Contrast with pre-increment: had the code been `c = ++a + b`, then `a` would become 3 first and `c` would be `8`.
-    - Unlike question 14, this statement is well defined, because `a` is modified only once.
+   **(A) Mixed pre- and post-increment → output `37 76`**
+   ```c
+      int a = 10, b = 25;
+      a = b++ + a++;
+      b = ++b + ++a;
+      printf("%d %d\n", a, b);
+   ```
+
+   Line 1 — `a = b++ + a++;`
+   ```
+      Both are POST-increment, so the OLD values are used
+      in the sum, and both variables are incremented afterwards.
+
+         sum  = 25 + 10 = 35
+         b becomes 26      (from b++)
+         a becomes 11      (from a++)
+         THEN the assignment overwrites a with 35
+
+      After line 1 :  a = 35 , b = 26
+   ```
+
+   Line 2 — `b = ++b + ++a;`
+   ```
+      Both are PRE-increment, so the variables are incremented
+      FIRST and the new values are used.
+
+         ++b : b becomes 27 , value 27
+         ++a : a becomes 36 , value 36
+         sum = 27 + 36 = 63
+         THEN the assignment overwrites b with 63
+
+      After line 2 :  a = 36 , b = 63
+   ```
+
+   ```
+      Output :  36 63
+   ```
+
+   | After | a | b |
+   |---|---|---|
+   | start | 10 | 25 |
+   | line 1 | **35** | 26 |
+   | line 2 | **36** | **63** |
+
+   **A serious caveat on (A)**
+   ```
+      `a = b++ + a++;` modifies `a` twice between sequence
+      points - once by a++ and once by the assignment.
+
+      The C standard calls this UNDEFINED BEHAVIOUR. Different
+      compilers may legitimately produce different answers.
+
+      The trace above is what GCC produces, and what exam keys
+      expect - but say in your answer that the statement is
+      undefined, because that is the real lesson.
+   ```
+
+   **(B) Post-increment in a simple expression → output `3 5 7`**
+   ```c
+      int a = 2, b = 5, c;
+      c = a++ + b;
+      printf("%d %d %d", a, b, c);
+   ```
+   - `a++` yields the **old** value `2`; `a` becomes `3` afterwards.
+   - `c = 2 + 5 = 7`, and `b` is untouched at `5`.
+   - **Output: `3 5 7`**
+   ```
+      With PRE-increment instead :  c = ++a + b;
+         a becomes 3 first, so c = 3 + 5 = 8   ->  output  3 5 8
+   ```
+
+   Points to note
+   - **Post-increment `a++`** uses the value, *then* increments. **Pre-increment `++a`** increments, *then* uses the value. This single distinction accounts for most C output-tracing questions.
+   - Fragment **(B)** is well defined; fragment **(A)** is not. In real code, never modify the same variable twice in one expression.
 
 15. **Find the output of the following program:** *[DESCO Assistant Engineer (CSE) 10.09.2022 compact it 699 (ET: BUET)]*
 ```c
@@ -5295,16 +10172,70 @@ int main() {
 }
 ```
 
-    Answer: Output is `3 5 7`.
 
-    Step-by-step
-    - `a++` is post-increment, so it yields the current value `2` for the expression and only afterwards makes `a` become `3`.
-    - `c = 2 + 5 = 7`.
-    - `b` is never modified, so it stays `5`.
-    - Final values: `a = 3`, `b = 5`, `c = 7`.
+   Answer: Output is **`3 5 7`**.
 
-    - Contrast with pre-increment: had the code been `c = ++a + b`, then `a` would become 3 first and `c` would be `8`.
-    - Unlike question 14, this statement is well defined, because `a` is modified only once.
+   The program
+   ```c
+      int a = 2, b = 5, c;
+      c = a++ + b;
+      printf("%d %d %d", a, b, c);
+   ```
+
+   Step by step
+   ```
+      c = a++ + b;
+          ^^^
+          POST-increment : the expression uses the OLD value of a,
+          and a is incremented only AFTERWARDS.
+
+      1. a++ yields 2   (and schedules a -> 3)
+      2. c = 2 + 5 = 7
+      3. a becomes 3
+      4. b was never touched, so it stays 5
+   ```
+
+   | Variable | Before | After |
+   |---|---|---|
+   | a | 2 | **3** |
+   | b | 5 | **5** |
+   | c | — | **7** |
+
+   ```
+      Output :  3 5 7
+   ```
+
+   **Pre- versus post-increment — the distinction being tested**
+   ```
+      POST : a++    use the value, THEN increment
+      PRE  : ++a    increment, THEN use the value
+
+      c = a++ + b;    ->   c = 2 + 5 = 7   , a = 3   ->  "3 5 7"
+      c = ++a + b;    ->   a = 3 first, c = 3 + 5 = 8 ->  "3 5 8"
+   ```
+
+   A small table to keep them apart
+
+   | Statement | Value used | a afterwards | c |
+   |---|---|---|---|
+   | `c = a++ + b;` | 2 (old) | 3 | **7** |
+   | `c = ++a + b;` | 3 (new) | 3 | **8** |
+   | `c = a-- + b;` | 2 (old) | 1 | 7 |
+   | `c = --a + b;` | 1 (new) | 1 | 6 |
+
+   **Why this statement is safe but some are not**
+   ```
+      Here `a` is modified ONCE (by a++) and `c` is a different
+      variable, so the behaviour is well defined.
+
+      Something like  a = a++ + a++;  modifies `a` several times
+      between sequence points and is UNDEFINED BEHAVIOUR -
+      different compilers may give different answers.
+   ```
+
+   Points to note
+   - The increment is applied **to the variable**, never to the expression's result. `c` always receives the sum computed with whichever value the operator decided to supply.
+   - `printf("%d %d %d", a, b, c)` prints them in **that order** — `a` first. A common slip is to report them in the order they were assigned.
 
 16. **What will be the output of the program?** *[Telephone Shilpa Sangstha Ltd. (TSS) Assistant Programmer 2022 compact it 717 (ET: N/A)]*
 ```c
@@ -5319,16 +10250,57 @@ void main() {
 }
 ```
 
-    Answer: Output is `3, 2, 15`.
 
-    Step-by-step
-    - Initial array: `a = {5, 1, 15, 20, 25}`.
-    - `i = ++a[1]` — pre-increment makes `a[1]` become `2`, and that new value is assigned, so `i = 2`. Array is now `{5, 2, 15, 20, 25}`.
-    - `j = a[1]++` — post-increment yields the current value `2`, so `j = 2`, and afterwards `a[1]` becomes `3`. Array is `{5, 3, 15, 20, 25}`.
-    - `m = a[i++]` — post-increment yields `i = 2` for the subscript, so `m = a[2] = 15`, and afterwards `i` becomes `3`.
-    - Final: `i = 3`, `j = 2`, `m = 15`.
+   Answer: Output is **`3, 2, 15`**.
 
-    - Note also that `void main()` is non-standard; the correct signature is `int main(void)`.
+   The program
+   ```c
+      int a[5] = {5, 1, 15, 20, 25};
+      int i, j, m;
+      i = ++a[1];
+      j = a[1]++;
+      m = a[i++];
+      printf("%d, %d, %d", i, j, m);
+   ```
+
+   Step by step
+
+   **Start:** `a = {5, 1, 15, 20, 25}`
+
+   | Statement | What happens | i | j | m | Array after |
+   |---|---|---|---|---|---|
+   | `i = ++a[1];` | **Pre**-increment: `a[1]` becomes **2** first, then that value is assigned | **2** | — | — | `{5, 2, 15, 20, 25}` |
+   | `j = a[1]++;` | **Post**-increment: the current value **2** is assigned, then `a[1]` becomes **3** | 2 | **2** | — | `{5, 3, 15, 20, 25}` |
+   | `m = a[i++];` | **Post**-increment on `i`: the index used is the **old** `i = 2`, so `m = a[2] = 15`; afterwards `i` becomes **3** | **3** | 2 | **15** | unchanged |
+
+   ```
+      printf("%d, %d, %d", i, j, m)   ->   3, 2, 15
+   ```
+
+   The crucial third line
+   ```
+      m = a[i++];
+
+      The index is the OLD value of i, which is 2.
+         -> m = a[2] = 15
+
+      Only AFTER the array access does i become 3.
+
+      Had it been  m = a[++i]  instead :
+         i becomes 3 first, so m = a[3] = 20
+         and the output would be  3, 2, 20
+   ```
+
+   **Pre versus post, in one table**
+
+   | Form | When the variable changes | Value supplied to the expression |
+   |---|---|---|
+   | `++x` (pre) | **Before** the expression uses it | The **new** value |
+   | `x++` (post) | **After** the expression uses it | The **old** value |
+
+   Points to note
+   - `void main()` in the original is non-standard C. The correct signature is **`int main(void)`**, returning 0.
+   - These questions always reduce to the same two rules. Write the array out after **every** statement and the answer becomes mechanical.
 
 17. **What is the output of the following code?** *[NWPGCL Junior Assistant Manager (IT) 2022 compact it 731 (ET: N/A)]*
 ```c
@@ -5367,19 +10339,73 @@ int main() {
 }
 ```
 
-    Answer: Output is `16`.
 
-    Recursion trace
-    - `fun(2)` → `n != 4`, so it returns `2 * fun(3)`
-    - `fun(3)` → `n != 4`, so it returns `2 * fun(4)`
-    - `fun(4)` → base case reached, returns `4`
+   Answer: Output is **`16`**.
 
-    Unwinding the calls
-    - `fun(4) = 4`
-    - `fun(3) = 2 × 4 = 8`
-    - `fun(2) = 2 × 8 = 16`
+   The program
+   ```c
+      int fun(int n) {
+          if (n == 4)
+              return n;             /* BASE CASE */
+          else
+              return 2 * fun(n + 1);
+      }
 
-    - The recursion depth is 3, and the base case `n == 4` is what stops it. If `fun(5)` were called instead, `n` would never equal 4 and the recursion would run until the stack overflowed.
+      int main() {
+          printf("%d", fun(2));
+      }
+   ```
+
+   **Going down — the calls being made**
+   ```
+      fun(2)  ->  n != 4  ->  returns 2 * fun(3)
+         fun(3)  ->  n != 4  ->  returns 2 * fun(4)
+            fun(4)  ->  n == 4  ->  returns 4        <- BASE CASE
+   ```
+
+   **Coming back up — the values returning**
+   ```
+            fun(4)  =  4
+         fun(3)  =  2 x 4   =   8
+      fun(2)  =  2 x 8      =  16
+   ```
+
+   | Call | Condition | Returns |
+   |---|---|---|
+   | `fun(2)` | 2 ≠ 4 | 2 × 8 = **16** |
+   | `fun(3)` | 3 ≠ 4 | 2 × 4 = 8 |
+   | `fun(4)` | **4 == 4** | **4** (base case) |
+
+   ```
+      Output :  16
+   ```
+
+   **Note the direction of the recursion**
+   ```
+      This function counts UPWARDS : fun(n+1) , not fun(n-1).
+
+      That still works because n starts BELOW 4 and the base
+      case is n == 4 , so each call moves closer to it.
+
+      BUT it is fragile : fun(5) would call fun(6), fun(7), ...
+      and never reach 4 - an infinite recursion ending in a
+      STACK OVERFLOW.
+
+      A safer base case would be  if (n >= 4) return n;
+   ```
+
+   The general pattern of this function
+   ```
+      fun(n)  =  2^(4-n) x 4     for n <= 4
+
+         fun(2) = 2^2 x 4 = 16   ✓
+         fun(3) = 2^1 x 4 =  8   ✓
+         fun(4) = 2^0 x 4 =  4   ✓
+   ```
+
+   Points to note
+   - The two rules of any recursion: there must be a **base case**, and every call must move **closer** to it. Here the second rule holds only for `n ≤ 4`.
+   - Recursion depth here is 3, so the call stack is shallow and the cost is **O(1)** in practice.
 
 19. **Write down the output from following statement:** *[Pubali Bank Limited; Assistant Engineer (SD) 2022 compact it 758 (ET: N/A)]*
 ```c
@@ -6409,27 +11435,76 @@ void main () {
 }
 ```
 
-    Answer: Output is
 
-    ```
-    ssi
-    idan
-    ```
+   Answer: Output is
+   ```
+      ssi
+      idan
+   ```
 
-    Explanation
-    - `f` is an array of four pointers, each pointing to the first character of a string literal.
-    - `f[1]` points to `"Messi"`. Adding 2 moves the pointer forward by two characters, so it now points at the first `'s'`. `printf("%s")` prints from there to the terminator, giving `ssi`.
-    - `f[2]` points to `"Zidan"`. Adding 1 skips the `'Z'`, so printing from there gives `idan`.
+   The program
+   ```c
+      char *f[] = {"Ronaldo", "Messi", "Zidan", "Maradona"}, str[20];
+      printf("%s\n", f[1] + 2);
+      printf("%s",   f[2] + 1);
+   ```
 
-    | Expression | Points to | Printed |
-    |---|---|---|
-    | f[1] | M-e-s-s-i | Messi |
-    | f[1]+2 | s-s-i | ssi |
-    | f[2] | Z-i-d-a-n | Zidan |
-    | f[2]+1 | i-d-a-n | idan |
+   What `f` actually is
+   ```
+      f is an ARRAY OF FOUR POINTERS. Each one holds the address
+      of the first character of a string literal.
 
-    - The variable `str[20]` is declared but never used.
-    - `void main()` is non-standard; `int main(void)` is correct.
+         f[0] ----> "Ronaldo"
+         f[1] ----> "Messi"
+         f[2] ----> "Zidan"
+         f[3] ----> "Maradona"
+   ```
+
+   **First `printf` — `f[1] + 2`**
+   ```
+      f[1] points here :   M  e  s  s  i  '\0'
+                           ^
+                           +0 +1 +2
+                                  ^
+      f[1] + 2 points here -------+
+
+      printf("%s") prints from that address to the terminator
+         ->  "ssi"
+   ```
+
+   **Second `printf` — `f[2] + 1`**
+   ```
+      f[2] points here :   Z  i  d  a  n  '\0'
+                           ^
+                           +0 +1
+                              ^
+      f[2] + 1 points here ---+
+
+         ->  "idan"
+   ```
+
+   | Expression | Points at | Prints |
+   |---|---|---|
+   | `f[1]` | `M` of "Messi" | `Messi` |
+   | `f[1] + 1` | `e` | `essi` |
+   | **`f[1] + 2`** | `s` | **`ssi`** |
+   | `f[2]` | `Z` of "Zidan" | `Zidan` |
+   | **`f[2] + 1`** | `i` | **`idan`** |
+
+   **The idea being tested — pointer arithmetic**
+   ```
+      Adding an integer to a char pointer moves it that many
+      CHARACTERS forward. `%s` then prints from wherever the
+      pointer now points, up to the first '\0'.
+
+      Nothing is copied or modified - the pointer simply starts
+      reading from a later position in the same literal.
+   ```
+
+   Points to note
+   - `str[20]` is declared but **never used** — a deliberate distraction in the question.
+   - `void main()` is non-standard; the correct form is `int main(void)`.
+   - The string literals are **read-only**. `f[1][0] = 'X';` would compile but crash at run time.
 
 38. **Find the output of a program:** *[DESCO Assistant Engineer (CSE) 2019 compact it 1117 (ET: BUET)]*
 ```c
@@ -6528,17 +11603,82 @@ int main() {
 }
 ```
 
-    Answer: Output is `30`. This is the same problem as the previous question.
 
-    Summary of the working
-    - `y = 6 + 3*3/5 = 6 + 9/5 = 6 + 1 = 7` (integer division truncates 1.8 to 1).
-    - `x*x` expands textually, not as a squared value:
-      `9+2/4*3-2*4+(5-4)*3 * 9+2/4*3-2*4+(5-4)*3`
-    - With `2/4 = 0` and `(5-4)*3*9 = 27`, the expression evaluates to `9 + 0 − 8 + 27 + 0 − 8 + 3 = 23`.
-    - `i = 23 + 7 = 30`.
+   Answer: Output is **`30`**.
 
-    - This question is a standard test of two things at once — macro substitution being textual, and integer division truncating.
-    - `printf` is used without including `<stdio.h>`, which a strict compiler would reject.
+   The program
+   ```c
+      #define x 9+2/4*3-2*4+(5-4)*3
+
+      int main() {
+          int i, y;
+          y = 6 + 3*3/5;
+          i = x*x + y;
+          printf("%d", i);
+      }
+   ```
+
+   **Step 1 — compute `y`**
+   ```
+      y = 6 + 3*3/5
+
+        = 6 + (9/5)        * and / before +, left to right
+        = 6 + 1            INTEGER division : 9/5 = 1, not 1.8
+        = 7
+   ```
+
+   **Step 2 — the trap: `#define` is TEXTUAL substitution**
+   ```
+      `x` is a macro, NOT a variable. The preprocessor replaces
+      every `x` with its text, WITHOUT any brackets.
+
+      So  i = x*x + y;   becomes literally :
+
+      i = 9+2/4*3-2*4+(5-4)*3 * 9+2/4*3-2*4+(5-4)*3 + y;
+                              ^
+                      this * binds only the two terms
+                      ON EITHER SIDE of it, not the
+                      whole expressions
+   ```
+
+   **Step 3 — evaluate the expanded text**
+   ```
+      9 + 2/4*3 - 2*4 + (5-4)*3 * 9 + 2/4*3 - 2*4 + (5-4)*3
+
+      2/4   = 0      (integer division)
+      0*3   = 0
+      2*4   = 8
+      (5-4) = 1
+
+      = 9 + 0 - 8 + 1*3*9 + 0 - 8 + 1*3
+      = 9 + 0 - 8 + 27    + 0 - 8 + 3
+      = 23
+   ```
+
+   **Step 4 — the final value**
+   ```
+      i = 23 + y = 23 + 7 = 30
+   ```
+   ```
+      Output :  30
+   ```
+
+   **What the question is really teaching**
+   ```
+      A macro without brackets is a landmine.
+
+         #define x 9+2            ->  x*x  becomes  9+2*9+2  = 29
+         #define x (9+2)          ->  x*x  becomes (9+2)*(9+2) = 121
+
+      ALWAYS wrap a macro's body in parentheses :
+
+         #define SQUARE(a) ((a)*(a))      correct
+         #define SQUARE(a) a*a            broken for SQUARE(1+2)
+   ```
+
+   Points to note
+   - Two separate rules combine here: **integer division truncates** (`9/5 = 1`, `2/4 = 0`), and **`#define` substitutes text, not a value**.
+   - Macros are expanded by the **preprocessor**, before the compiler ever sees the code — which is why no type checking or bracketing happens automatically.
 
 41. **Find the output of the following code:** *[Dutch Bangla Bank Assistant Network/Hardware Engineer 2019 compact it 1160 (ET: BUET)]*
 ```c
@@ -6584,19 +11724,71 @@ while(i!=n) {
 }
 ```
 
-    Answer: Output is `012`.
 
-    Trace
+   Answer: Output is **`012`**.
 
-    | i | i != n ? | i == 3 ? | Printed | i after |
-    |---|---|---|---|---|
-    | 0 | 0 != 3, true | No | 0 | 1 |
-    | 1 | 1 != 3, true | No | 1 | 2 |
-    | 2 | 2 != 3, true | No | 2 | 3 |
-    | 3 | 3 != 3, false | — | — | loop ends |
+   The program
+   ```c
+      int i = 0; int n = 3;
+      while (i != n) {
+          if (i == 3)
+              continue;
+          printf("%d", i);
+          i++;
+      }
+   ```
 
-    - The `if (i == 3) continue;` line is dead code — the loop condition already stops the loop the moment `i` reaches 3, so `continue` is never reached.
-    - Had the condition been `i != 5`, the `continue` at `i == 3` would have skipped the `i++` as well and caused an infinite loop. That is the classic danger of `continue` inside a `while` loop.
+   Trace
+
+   | Pass | i | `i != n` (`i != 3`) | `i == 3`? | Printed | i after |
+   |---|---|---|---|---|---|
+   | 1 | 0 | true | No | `0` | 1 |
+   | 2 | 1 | true | No | `1` | 2 |
+   | 3 | 2 | true | No | `2` | 3 |
+   | 4 | 3 | **false** → loop ends | — | — | — |
+
+   ```
+      Output :  012      (no newline, so they run together)
+   ```
+
+   **The `continue` is dead code**
+   ```
+      The loop condition is  i != 3 .
+
+      So the moment i becomes 3, the loop EXITS at the top -
+      the body never runs again, and `if (i == 3) continue;`
+      is never reached.
+
+      It is a line that can never execute.
+   ```
+
+   **But it would be a disaster if it could**
+   ```
+      Suppose the condition were  i != 5  instead.
+
+      Then at i = 3 the body WOULD run, `continue` would fire,
+      and it would jump straight back to the CONDITION -
+      skipping the i++ at the bottom.
+
+      i would stay 3 forever.   INFINITE LOOP.
+   ```
+
+   **The for-versus-while trap**
+   ```
+      FOR loop   :  continue still runs the increment part
+                    for (i=0; i<9; i++) { if (i==5) continue; ... }
+                    -> safe, i still advances
+
+      WHILE loop :  continue jumps to the CONDITION, skipping
+                    anything below it in the body
+                    -> if the increment is at the bottom,
+                       the loop hangs
+   ```
+   This is the single most important thing this question teaches.
+
+   Points to note
+   - `printf("%d", i)` has no `\n`, so the digits appear as `012` on one line.
+   - In a `while` loop, put the increment **before** any `continue`, or use a `for` loop, which handles it automatically.
 
 43. **What is the output of following program?** *[Sonali & Janata Bank Senior Officer (IT/ICT) 2018 compact it 1166 (ET: N/A)]*
 
@@ -6779,31 +11971,75 @@ int main() {
 }
 ```
 
-    Answer: The program does not compile. There is no output.
 
-    Error
-    - `break` can only appear inside a loop (`for`, `while`, `do-while`) or inside a `switch` statement. Here it sits in the `else` branch of a plain `if`, with no enclosing loop.
-    - GCC reports: `error: break statement not within loop or switch`.
+   Answer: **The program does not compile. There is no output.**
 
-    What the condition would have evaluated to
-    - `a && b > c` is parsed as `a && (b > c)`, because relational operators bind tighter than `&&`.
-    - `b > c` is `2 > 1`, which is true (1).
-    - `a` is 5, which is non-zero, so also true.
-    - `true && true` is true, so the `if` branch would have run and printed `Bangladesh`.
+   The program
+   ```c
+      int main() {
+          int a = 5, b = 2, c = 1;
+          if (a && b > c)
+              printf("Bangladesh");
+          else
+              break;            /* <- the error */
+      }
+   ```
 
-    Corrected version
-    ```c
-    #include <stdio.h>
-    int main(void) {
-        int a = 5, b = 2, c = 1;
-        if (a && b > c)
-            printf("Bangladesh");
-        else
-            printf("Not Bangladesh");
-        return 0;
-    }
-    ```
-    - Output: `Bangladesh`.
+   **The error**
+   ```
+      `break` is only legal inside :
+         - a for loop
+         - a while loop
+         - a do-while loop
+         - a switch statement
+
+      Here it sits in the `else` branch of a plain `if`, with
+      no enclosing loop or switch.
+
+      GCC reports :
+         error: break statement not within loop or switch
+   ```
+
+   **What the condition would have evaluated to**
+   ```
+      if (a && b > c)
+
+      Relational operators bind TIGHTER than && , so this parses as
+
+         a && (b > c)
+
+           b > c   ->  2 > 1  ->  TRUE (1)
+           a       ->  5      ->  non-zero, so TRUE
+
+         TRUE && TRUE  ->  TRUE
+
+      So the `if` branch would have been taken and the program
+      would have printed  Bangladesh  - if only it compiled.
+   ```
+
+   | Sub-expression | Value |
+   |---|---|
+   | `b > c` → `2 > 1` | **1** (true) |
+   | `a` → `5` | non-zero → **true** |
+   | `a && (b > c)` | **true** |
+
+   Fixing it
+   ```c
+      int main(void) {
+          int a = 5, b = 2, c = 1;
+          if (a && b > c)
+              printf("Bangladesh");
+          else
+              printf("Not printed");     /* or simply remove the else */
+          return 0;
+      }
+      /* now it compiles and prints : Bangladesh */
+   ```
+
+   Points to note
+   - The question is testing two separate things: **where `break` is allowed**, and **operator precedence** (`>` binds tighter than `&&`).
+   - In C **any non-zero value is true**. `a` being 5 makes `a` true, even though it is not 1.
+   - When a question's answer is "it does not compile", **name the exact error and say what the code would have done otherwise** — that shows you understood both the bug and the logic.
 
 46. **Find the output of following program.** *[Palli Sanchay Bank Programmer 2018 compact it 1171 (ET: N/A)]*
    i)
@@ -7381,36 +12617,78 @@ int main() {
 
 2. **Write a C program to find the sum of digits of an integer number using "recursion".** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1338 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-   ```c
-   #include <stdio.h>
+   The recursive idea
+   ```
+      sum of digits of n  =  (last digit)  +  (sum of digits of the rest)
 
-   int sumOfDigits(int n) {
-       if (n == 0)
-           return 0;                        // base case
-       return (n % 10) + sumOfDigits(n / 10);  // last digit + rest
-   }
+         sumOfDigits(1234)  =  4  +  sumOfDigits(123)
 
-   int main(void) {
-       int n;
-       printf("Enter a number: ");
-       scanf("%d", &n);
-       if (n < 0) n = -n;
-       printf("Sum of digits = %d\n", sumOfDigits(n));
-       return 0;
-   }
+      Base case : when n becomes 0 there are no digits left, so return 0.
    ```
 
-   Trace for `n = 1234`
-   - `sumOfDigits(1234) = 4 + sumOfDigits(123)`
-   - `sumOfDigits(123) = 3 + sumOfDigits(12)`
-   - `sumOfDigits(12) = 2 + sumOfDigits(1)`
-   - `sumOfDigits(1) = 1 + sumOfDigits(0)`
-   - `sumOfDigits(0) = 0` — base case reached
-   - Unwinding: `1 + 0 = 1`, `2 + 1 = 3`, `3 + 3 = 6`, `4 + 6 = 10`
+   ```c
+      #include <stdio.h>
 
-   - Answer: `10`. Time complexity `O(d)` and space `O(d)` for the call stack, where `d` is the digit count.
+      int sumOfDigits(int n) {
+          if (n == 0)
+              return 0;                           /* BASE CASE      */
+          return (n % 10) + sumOfDigits(n / 10);  /* RECURSIVE CASE */
+      }
+
+      int main(void) {
+          int n;
+          printf("Enter a number: ");
+          scanf("%d", &n);
+          if (n < 0) n = -n;                      /* handle negatives */
+          printf("Sum of digits = %d\n", sumOfDigits(n));
+          return 0;
+      }
+   ```
+
+   **How the recursion unfolds for `n = 1234`**
+   ```
+      GOING DOWN (calls being made):
+
+         sumOfDigits(1234) = 4 + sumOfDigits(123)
+            sumOfDigits(123) = 3 + sumOfDigits(12)
+               sumOfDigits(12) = 2 + sumOfDigits(1)
+                  sumOfDigits(1) = 1 + sumOfDigits(0)
+                     sumOfDigits(0) = 0            <- BASE CASE
+
+      COMING BACK UP (values returning):
+
+                     returns 0
+                  returns 1 + 0  =  1
+               returns 2 + 1     =  3
+            returns 3 + 3        =  6
+         returns 4 + 6           = 10
+   ```
+
+   | Call | n % 10 | n / 10 | Returns |
+   |---|---|---|---|
+   | sumOfDigits(1234) | 4 | 123 | 4 + 6 = **10** |
+   | sumOfDigits(123) | 3 | 12 | 3 + 3 = 6 |
+   | sumOfDigits(12) | 2 | 1 | 2 + 1 = 3 |
+   | sumOfDigits(1) | 1 | 0 | 1 + 0 = 1 |
+   | sumOfDigits(0) | — | — | **0** (base case) |
+
+   **The two rules every recursive function must follow**
+   ```
+      1. There must be a BASE CASE that returns without calling again.
+         Here : n == 0 .
+
+      2. Each recursive call must move CLOSER to that base case.
+         Here : n / 10 is always smaller than n , so it must reach 0.
+
+      Break either rule and the stack grows until the program
+      crashes with a stack overflow.
+   ```
+
+   Points to note
+   - Complexity: **O(d)** time where d is the digit count, and **O(d)** space for the call stack — the iterative version uses **O(1)** space.
+   - The `if (n < 0) n = -n;` matters: in C, `-1234 % 10` is `-4`, so a negative input would give a negative sum.
 
 3. **What is recursion?** *[BBA Assistant Programmer 12.07.2025 compact it 1432 (ET: BUET)]*
 
@@ -7568,91 +12846,239 @@ int main() {
 
 7. **What is function?** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 507 (ET: N/A)]*
 
-Answer: A function is a named block of code that performs one specific task. It is written once and can be called any number of times from anywhere in the program.
+   Answer: A `function` is a **named block of code that performs one specific task**. It is written once and can be called any number of times from anywhere in the program.
 
-   Parts of a function
-   - Declaration (prototype) — tells the compiler the return type, name and parameter types: `int add(int, int);`
-   - Definition — the actual body containing the statements.
-   - Call — the statement that invokes it: `result = add(5, 3);`
+   The three parts of a function
 
-   General syntax
+   | Part | What it is | Example |
+   |---|---|---|
+   | **Declaration (prototype)** | Tells the compiler the name, return type and parameter types, before the function is used | `int add(int, int);` |
+   | **Definition** | The actual body containing the statements | `int add(int a, int b) { return a+b; }` |
+   | **Call** | The statement that invokes it | `result = add(5, 3);` |
+
+   The syntax
    ```c
-   return_type function_name(parameter_list) {
-       // body
-       return value;
-   }
+      return_type  function_name ( parameter_list )
+      {
+          /* body - the statements */
+          return value;
+      }
+   ```
+   ```
+         int   add  ( int a , int b )
+          ^     ^        ^
+          |     |        +--- parameters : the inputs
+          |     +------------ name
+          +------------------ what it gives back (use `void` for nothing)
    ```
 
-   Types of function
-   - Library (built-in) functions — already provided, such as `printf()`, `scanf()`, `sqrt()`, `strlen()`.
-   - User-defined functions — written by the programmer for a specific need.
+   A complete example
+   ```c
+      #include <stdio.h>
 
-   Advantages
-   - Reusability — write once, call many times.
-   - Modularity — a large program is broken into small, manageable units.
-   - Easier debugging and testing, since each function can be checked separately.
-   - Less code duplication, so maintenance is simpler.
+      int add(int a, int b);          /* 1. DECLARATION */
+
+      int main(void) {
+          int result = add(5, 3);     /* 3. CALL        */
+          printf("Sum = %d\n", result);
+          return 0;
+      }
+
+      int add(int a, int b) {         /* 2. DEFINITION  */
+          return a + b;
+      }
+   ```
+   ```
+      Sum = 8
+   ```
+
+   **Why functions exist**
+
+   | Benefit | Explanation |
+   |---|---|
+   | **Reusability** | Write the logic once, call it a hundred times |
+   | **Modularity** | A large program splits into small, manageable pieces |
+   | **Readability** | `isLeapYear(y)` says what it does; twelve lines of `%` tests do not |
+   | **Easier testing** | A small function can be tested on its own |
+   | **Easier maintenance** | Fix a bug in one place, not in every copy |
+   | **Abstraction** | The caller needs to know *what* it does, not *how* |
+
+   Two kinds of function
+   - **Library functions** — supplied with the compiler: `printf()`, `scanf()`, `strlen()`, `sqrt()`. The matching header must be included.
+   - **User-defined functions** — written by the programmer.
+
+   Four forms of a user-defined function
+   ```
+      1. no arguments, no return value     void greet(void);
+      2. arguments, no return value        void show(int n);
+      3. no arguments, returns a value     int getInput(void);
+      4. arguments and a return value      int add(int a, int b);
+   ```
+
+   Points to note
+   - C passes arguments **by value** — the function gets a copy, so changing a parameter does not change the caller's variable. To change it, pass a **pointer** (`&x`).
+   - **`main()` is itself a function** — the one the operating system calls to start the program.
 
 8. **Write a C/C++ program to calculte factorial of N using recursive function.** *[Milk Vita Assistant Manager (CSE/MIS) 2023 compact it 472 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-   ```c
-   #include <stdio.h>
-
-   unsigned long long factorial(int n) {
-       if (n <= 1)
-           return 1;                    // base case: 0! = 1! = 1
-       return n * factorial(n - 1);     // recursive case
-   }
-
-   int main(void) {
-       int n;
-       printf("Enter N: ");
-       scanf("%d", &n);
-
-       if (n < 0)
-           printf("Factorial is not defined for negative numbers\n");
-       else
-           printf("Factorial of %d = %llu\n", n, factorial(n));
-       return 0;
-   }
+   The recursive definition of factorial
+   ```
+      n!  =  n x (n-1)!            for n > 1
+      1!  =  1                     BASE CASE
+      0!  =  1                     BASE CASE
    ```
 
-   - For `n = 5`: `5 × 4 × 3 × 2 × 1 = 120`.
-   - The base case `n <= 1` covers both `0!` and `1!`, which both equal 1.
-   - Time complexity `O(n)`, space `O(n)` for the recursion stack. The iterative version needs only `O(1)` space.
+   ```c
+      #include <stdio.h>
+
+      unsigned long long factorial(int n) {
+          if (n <= 1)
+              return 1;                    /* BASE CASE: 0! = 1! = 1 */
+          return n * factorial(n - 1);     /* RECURSIVE CASE         */
+      }
+
+      int main(void) {
+          int n;
+          printf("Enter N: ");
+          scanf("%d", &n);
+
+          if (n < 0)
+              printf("Factorial is not defined for negative numbers\n");
+          else
+              printf("Factorial of %d = %llu\n", n, factorial(n));
+
+          return 0;
+      }
+   ```
+
+   **How the recursion unfolds for `n = 5`**
+   ```
+      GOING DOWN :
+
+         factorial(5) = 5 x factorial(4)
+            factorial(4) = 4 x factorial(3)
+               factorial(3) = 3 x factorial(2)
+                  factorial(2) = 2 x factorial(1)
+                     factorial(1) = 1            <- BASE CASE
+
+      COMING BACK UP :
+
+                     returns 1
+                  returns 2 x 1   =   2
+               returns 3 x 2      =   6
+            returns 4 x 6         =  24
+         returns 5 x 24           = 120
+   ```
+
+   | Call | Returns |
+   |---|---|
+   | factorial(5) | 5 × 24 = **120** |
+   | factorial(4) | 4 × 6 = 24 |
+   | factorial(3) | 3 × 2 = 6 |
+   | factorial(2) | 2 × 1 = 2 |
+   | factorial(1) | **1** (base case) |
+
+   Recursive versus iterative
+
+   | | Recursive | Iterative |
+   |---|---|---|
+   | Time | O(n) | O(n) |
+   | Space | **O(n)** — one stack frame per call | **O(1)** |
+   | Readability | Matches the mathematical definition | A plain loop |
+   | Risk | **Stack overflow** for very large n | None |
+
+   **Overflow limits — the practical ceiling**
+
+   | Type | Largest safe n |
+   |---|---|
+   | `int` (32-bit) | **12** |
+   | `long long` (64-bit) | **20** |
+
+   Points to note
+   - The base case must cover **both 0 and 1**. Writing only `if (n == 1)` makes `factorial(0)` recurse forever into negative numbers.
+   - Print `unsigned long long` with **`%llu`**. Using `%d` prints garbage.
 
 9. **Write the recursive function of the below problem and find the recurrence relation of the function. F(n) = 1+2+3+..........+(n-1)+n** *[Milk Vita Assistant Manager (CSE/MIS) 2023 compact it 472 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-   Recursive function
+   **The recursive function**
    ```c
-   int F(int n) {
-       if (n == 0)
-           return 0;                    // base case
-       return n + F(n - 1);             // recursive case
-   }
+      int F(int n) {
+          if (n == 0)
+              return 0;                /* BASE CASE      */
+          return n + F(n - 1);         /* RECURSIVE CASE */
+      }
    ```
 
-   Recurrence relation for the VALUE
-   - `F(n) = n + F(n − 1)`, with `F(0) = 0`
-   - Expanding: `F(n) = n + (n−1) + (n−2) + ... + 1 = n(n+1)/2`
+   **The recurrence relation for the VALUE**
+   ```
+      F(n) = n + F(n - 1)        for n > 0
+      F(0) = 0                   base case
+   ```
 
-   Recurrence relation for the RUNNING TIME
-   - Each call does one addition and makes one recursive call on a problem one step smaller.
-   - `T(n) = T(n − 1) + c`, with `T(0) = c`
+   Expanding it
+   ```
+      F(n) = n + F(n-1)
+           = n + (n-1) + F(n-2)
+           = n + (n-1) + (n-2) + F(n-3)
+           = ...
+           = n + (n-1) + (n-2) + ... + 2 + 1 + F(0)
+           = n(n+1) / 2
+   ```
 
-   Solving the time recurrence
-   - `T(n) = T(n−1) + c`
-   - `= T(n−2) + 2c`
-   - `= T(n−k) + kc`
-   - At `k = n`: `T(n) = T(0) + nc = c + nc`
-   - Therefore `T(n) = O(n)`.
+   **The recurrence relation for the TIME**
+   ```
+      T(n) = T(n - 1) + O(1)
+      T(0) = O(1)
 
-   - Space complexity is also `O(n)`, because `n` stack frames are open at the deepest point.
-   - The closed formula `n(n+1)/2` gives the same answer in `O(1)` time.
+      Each call does ONE addition and makes ONE smaller call.
+
+      Solving :  T(n) = T(n-1) + c
+                      = T(n-2) + 2c
+                      = ...
+                      = T(0) + nc
+                      = O(n)
+   ```
+
+   How it unfolds for `n = 5`
+   ```
+      F(5) = 5 + F(4)
+         F(4) = 4 + F(3)
+            F(3) = 3 + F(2)
+               F(2) = 2 + F(1)
+                  F(1) = 1 + F(0)
+                     F(0) = 0        <- base case
+
+      Coming back :  0 -> 1 -> 3 -> 6 -> 10 -> 15
+
+      Check :  5 x 6 / 2 = 15   ✓
+   ```
+
+   | Call | Returns |
+   |---|---|
+   | F(5) | 5 + 10 = **15** |
+   | F(4) | 4 + 6 = 10 |
+   | F(3) | 3 + 3 = 6 |
+   | F(2) | 2 + 1 = 3 |
+   | F(1) | 1 + 0 = 1 |
+   | F(0) | **0** |
+
+   Summary of the three answers
+
+   | Quantity | Result |
+   |---|---|
+   | **Value recurrence** | `F(n) = n + F(n−1)`, `F(0) = 0` |
+   | **Closed form** | `n(n+1)/2` |
+   | **Time recurrence** | `T(n) = T(n−1) + O(1)` |
+   | **Time complexity** | **O(n)** |
+   | **Space complexity** | **O(n)** — the call stack |
+
+   Points to note
+   - The closed form `n(n+1)/2` computes the same value in **O(1)**, with no recursion at all. Mentioning it shows you see past the mechanics.
+   - Keep the two recurrences apart: one describes **what the function returns**, the other **how long it takes**. Exam questions often ask for both and mark them separately.
 
 10. **(a) Mention two basic differences between ‘Call by Value’ and ‘Call by Reference’. Write a simple program in C to swap two integer values using ‘Call by value’.** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 487 (ET: N/A)]*
 
@@ -7696,91 +13122,279 @@ Answer:
 
 11. **(b) Write a program in C using recursion to find the factorial of an integer.** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 492 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   The recursive definition
+   ```
+      n!  =  n x (n-1)!     for n > 1
+      0!  =  1!  =  1       BASE CASE
+   ```
 
-    long long factorial(int n) {
-        if (n == 0 || n == 1)
-            return 1;                    // base case
-        return n * factorial(n - 1);     // recursive case
-    }
+   ```c
+      #include <stdio.h>
 
-    int main(void) {
-        int n;
-        printf("Enter an integer: ");
-        scanf("%d", &n);
-        printf("Factorial of %d = %lld\n", n, factorial(n));
-        return 0;
-    }
-    ```
+      long long factorial(int n) {
+          if (n == 0 || n == 1)
+              return 1;                    /* BASE CASE      */
+          return n * factorial(n - 1);     /* RECURSIVE CASE */
+      }
 
-    - For `n = 6` the calls unwind as `6 × 5 × 4 × 3 × 2 × 1 = 720`.
-    - The base case is what prevents infinite recursion; removing it would crash the program with a stack overflow.
-    - Time `O(n)`, space `O(n)` for the call stack.
+      int main(void) {
+          int n;
+          printf("Enter an integer: ");
+          scanf("%d", &n);
+
+          if (n < 0)
+              printf("Factorial is not defined for negative numbers\n");
+          else
+              printf("Factorial of %d = %lld\n", n, factorial(n));
+
+          return 0;
+      }
+   ```
+
+   **Tracing `factorial(4)`**
+   ```
+      GOING DOWN - each call waits for the next:
+
+         factorial(4)  ->  4 x factorial(3)
+            factorial(3)  ->  3 x factorial(2)
+               factorial(2)  ->  2 x factorial(1)
+                  factorial(1)  ->  1            BASE CASE
+
+      COMING BACK UP - the waiting calls now finish:
+
+                  returns 1
+               returns 2 x 1  =  2
+            returns 3 x 2     =  6
+         returns 4 x 6        = 24
+   ```
+
+   What the **call stack** looks like at its deepest
+   ```
+      +---------------------+  <- top
+      | factorial(1)  n = 1 |
+      +---------------------+
+      | factorial(2)  n = 2 |
+      +---------------------+
+      | factorial(3)  n = 3 |
+      +---------------------+
+      | factorial(4)  n = 4 |
+      +---------------------+
+      |       main()        |
+      +---------------------+
+
+      Each frame holds its own copy of n. They unwind from the
+      top down as each call returns.
+   ```
+
+   The two rules every recursive function must satisfy
+   ```
+      1. A BASE CASE that returns without recursing.
+      2. Every recursive call moves CLOSER to it.
+
+      Here : n - 1 strictly decreases, so it must reach 1.
+   ```
+
+   Points to note
+   - Complexity: **O(n)** time, **O(n)** space (the stack). The iterative loop is O(n) time but **O(1)** space, so it is the better choice in practice.
+   - **Overflow:** `long long` handles up to **20!**; a plain `int` only up to **12!**.
+   - Covering both 0 and 1 in the base case is essential — with only `n == 1`, `factorial(0)` would recurse forever.
 
 12. **When a function is called more than one time that is called?** *[BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
 
-Answer: When a function calls itself repeatedly, it is called recursion, and such a function is a recursive function.
+   Answer: When a function **calls itself**, that is called **recursion**, and such a function is a **recursive function**.
 
-    - If the question means a function invoked several times from different places in a program, that is simply reusability — the main reason functions exist.
-    - Two forms of recursion: direct recursion, where a function calls itself; and indirect recursion, where function A calls B and B calls A back.
-    - Every recursive function needs a base case, otherwise it repeats forever and overflows the stack.
+   ```c
+      int factorial(int n) {
+          if (n <= 1) return 1;          /* base case      */
+          return n * factorial(n - 1);   /* it calls ITSELF */
+      }
+   ```
+
+   **Two forms of recursion**
+
+   | Form | How it works | Example |
+   |---|---|---|
+   | **Direct recursion** | A function calls **itself** inside its own body | `A()` calls `A()` |
+   | **Indirect recursion** | A calls B, and B calls A back (possibly through more functions) | `A()` → `B()` → `A()` |
+
+   ```c
+      /* INDIRECT recursion */
+      void isEven(int n);
+      void isOdd(int n);
+
+      void isEven(int n) { if (n == 0) printf("even"); else isOdd(n - 1);  }
+      void isOdd (int n) { if (n == 0) printf("odd");  else isEven(n - 1); }
+   ```
+
+   **The other reading of the question**
+   - If "called more than one time" means a function **invoked several times from different places** in a program, that is simply **reusability** — and it is the main reason functions exist at all. Writing the logic once and calling it many times is the whole point.
+   ```c
+      printf("Hello");        /* printf is called */
+      printf("World");        /* ... again        */
+      printf("Done");         /* ... and again    */
+   ```
+
+   **What every recursive function must have**
+   ```
+      1. A BASE CASE  - a condition that returns WITHOUT calling again
+      2. A RECURSIVE CASE - which moves CLOSER to the base case
+
+      Miss either one and the calls never stop. The call stack
+      grows until the program dies with a STACK OVERFLOW.
+   ```
+
+   Recursion versus iteration
+
+   | | Recursion | Iteration (loop) |
+   |---|---|---|
+   | Memory | Extra — one stack frame per call | Fixed |
+   | Speed | Slower (call overhead) | Faster |
+   | Readability | Natural for trees, Tower of Hanoi, DFS | Natural for simple counting |
+   | Risk | Stack overflow | Infinite loop |
+
+   Points to note
+   - Every recursive program can be rewritten iteratively, and vice versa. Recursion is chosen when it makes the code **clearer**, not faster.
+   - Problems that are naturally recursive: **tree traversal, Tower of Hanoi, depth-first search, divide-and-conquer sorts** (merge sort, quick sort).
 
 13. **(e) Write about the syntax of function.** *[BARC Programmer 04.08.2023 compact it 598 (ET: N/A)]*
 
-Answer: A function in C has three parts — declaration, definition and call.
+   Answer: A function in C has three parts — **declaration, definition and call**.
 
-    (a) Function declaration (prototype)
-    ```c
-    return_type function_name(parameter_type_list);
-    ```
-    - Example: `int add(int, int);`
-    - Written before `main()` so the compiler knows the function exists and how it is used.
+   **(a) Function declaration (prototype)**
+   ```c
+      return_type function_name(parameter_type_list);
+   ```
+   ```c
+      int add(int, int);          /* parameter names are optional here */
+      int add(int a, int b);      /* names allowed, and clearer        */
+   ```
+   - Written **before `main()`**, so the compiler knows the function exists, what it returns, and what arguments it expects — before it ever sees a call to it.
+   - Ends with a **semicolon**. There is no body.
 
-    (b) Function definition
-    ```c
-    return_type function_name(parameter_list) {
-        // body — statements
-        return value;
-    }
-    ```
-    - Example:
-    ```c
-    int add(int a, int b) {
-        return a + b;
-    }
-    ```
+   **(b) Function definition**
+   ```c
+      return_type function_name(parameter_list)
+      {
+          /* body - the statements */
+          return value;
+      }
+   ```
+   ```c
+      int add(int a, int b) {
+          return a + b;
+      }
+   ```
+   - **No semicolon** after the closing brace.
 
-    (c) Function call
-    ```c
-    variable = function_name(arguments);
-    ```
-    - Example: `sum = add(5, 3);`
+   **(c) Function call**
+   ```c
+      variable = function_name(arguments);
+   ```
+   ```c
+      int result = add(5, 3);     /* result becomes 8 */
+   ```
 
-    Parts explained
-    - `return_type` — the data type of the value sent back; `void` if nothing is returned.
-    - `function_name` — a valid identifier, following the rules for variable names.
-    - `parameter_list` — the inputs with their types; empty or `void` when there are none.
-    - `return` — sends a value back and ends the function immediately.
+   Everything together
+   ```c
+      #include <stdio.h>
+
+      int add(int a, int b);          /* DECLARATION */
+
+      int main(void) {
+          int result = add(5, 3);     /* CALL        */
+          printf("Sum = %d\n", result);
+          return 0;
+      }
+
+      int add(int a, int b) {         /* DEFINITION  */
+          return a + b;
+      }
+   ```
+
+   Reading the syntax piece by piece
+   ```
+         int        add      (  int a , int b  )   {  ...  }
+          ^          ^              ^
+          |          |              +--- PARAMETERS (inputs).
+          |          |                   Write `void` if there are none.
+          |          +------------------ NAME, following identifier rules
+          +----------------------------- RETURN TYPE.
+                                         Write `void` if nothing is returned.
+   ```
+
+   **The four forms a function can take**
+
+   | Form | Prototype | Example |
+   |---|---|---|
+   | No arguments, no return | `void greet(void);` | prints a banner |
+   | Arguments, no return | `void show(int n);` | prints a value |
+   | No arguments, returns | `int getInput(void);` | reads and returns a number |
+   | Arguments and return | `int add(int, int);` | the usual case |
+
+   Points to note
+   - **Declaration needs a semicolon; definition does not.** Adding one after the definition's `)` turns it into a declaration and causes "undefined reference" at link time.
+   - If a function is **defined above** the point where it is called, the separate declaration can be omitted. Prototypes are written so that functions can be defined in any order.
+   - C passes arguments **by value** — the function receives copies. To let a function change the caller's variable, pass a **pointer**.
 
 14. **(ক) C প্রোগ্রামিং ল্যাঙ্গুয়েজে user defined function এবং library function এর পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 600 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    | Point | Library function | User-defined function |
-    |---|---|---|
-    | Who wrote it | Supplied with the compiler | Written by the programmer |
-    | Definition location | Already compiled inside a library file | Written inside the programmer's own source file |
-    | Header needed | Yes, the matching header must be included | Only a prototype, in the same file |
-    | Name | Fixed and cannot be changed | Chosen freely by the programmer |
-    | Purpose | Common, general tasks | Specific to the current problem |
-    | Examples | `printf()`, `scanf()`, `sqrt()`, `strlen()`, `malloc()` | `add()`, `factorial()`, `isPrime()` |
-    | Source code | Not available to the programmer | Fully visible and editable |
+   | বিষয় | Library function | User-defined function |
+   |---|---|---|
+   | কে লিখেছে | কম্পাইলারের সাথে দেওয়া থাকে | প্রোগ্রামার নিজে লেখেন |
+   | কোথায় আছে | আগে থেকেই কম্পাইল করা লাইব্রেরি ফাইলে | প্রোগ্রামারের নিজের সোর্স ফাইলে |
+   | Header লাগে? | **হ্যাঁ** — সংশ্লিষ্ট header include করতে হয় | শুধু একটি prototype, একই ফাইলে |
+   | পরিবর্তন করা যায়? | **না** — সোর্স কোড নেই | **হ্যাঁ** — যখন খুশি |
+   | উদ্দেশ্য | সাধারণ, বহুল ব্যবহৃত কাজ | ঐ প্রোগ্রামের নিজস্ব নির্দিষ্ট কাজ |
+   | নাম নির্ধারণ | আগে থেকেই ঠিক করা | প্রোগ্রামার নিজে দেন |
+   | উদাহরণ | `printf()`, `scanf()`, `strlen()`, `sqrt()`, `malloc()` | `add()`, `isLeapYear()`, `calculateTax()` |
 
-    - Both are called in exactly the same way; the difference lies only in who wrote and compiled them.
-    - Library functions save time and are already tested, while user-defined functions handle logic that no library can know about.
+   Library function-এর উদাহরণ
+   ```c
+      #include <stdio.h>      /* printf, scanf-এর জন্য   */
+      #include <string.h>     /* strlen, strcpy-এর জন্য   */
+      #include <math.h>       /* sqrt, pow-এর জন্য        */
+
+      int main(void) {
+          printf("%d\n", 10);              /* stdio.h   */
+          printf("%zu\n", strlen("abc"));  /* string.h  */
+          printf("%.2f\n", sqrt(16.0));    /* math.h    */
+          return 0;
+      }
+   ```
+
+   User-defined function-এর উদাহরণ
+   ```c
+      #include <stdio.h>
+
+      int add(int a, int b);          /* prototype   */
+
+      int main(void) {
+          printf("Sum = %d\n", add(5, 3));
+          return 0;
+      }
+
+      int add(int a, int b) {         /* definition  */
+          return a + b;
+      }
+   ```
+
+   বহুল ব্যবহৃত কয়েকটি library function
+
+   | Header | Function | কাজ |
+   |---|---|---|
+   | `stdio.h` | `printf`, `scanf`, `fopen`, `fgets` | ইনপুট-আউটপুট |
+   | `string.h` | `strlen`, `strcpy`, `strcmp`, `strcat` | স্ট্রিং |
+   | `math.h` | `sqrt`, `pow`, `sin`, `abs` | গণিত |
+   | `stdlib.h` | `malloc`, `free`, `atoi`, `rand` | স্মৃতি ও রূপান্তর |
+   | `ctype.h` | `isdigit`, `isalpha`, `toupper` | অক্ষর পরীক্ষা |
+
+   Points to note
+   - `math.h`-এর ফাংশন ব্যবহার করলে লিনাক্সে কম্পাইল করতে হয় **`gcc prog.c -lm`** দিয়ে। নাহলে "undefined reference to sqrt" ত্রুটি আসে।
+   - দুটোকে একইভাবে ডাকা হয় — পার্থক্য কেবল **কে লিখেছে ও কোথায় আছে**, ব্যবহারে নয়।
 
 15. **(ক) Call by Value এবং Call by Reference এর মধ্যে পার্থক্য কী?** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 617 (ET: N/A)]*
 
@@ -7991,40 +13605,92 @@ Answer:
 
 21. **Write a recursive algorithm to find the factorial of a positive integer from 1 to N.** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 674 (ET: N/A)]*
 
-Answer:
 
-    Algorithm
-    ```
-    FACTORIAL(n)
-      Step 1: if n = 0 or n = 1
-                  return 1                  // base case
+   Answer:
+
+   **The recursive algorithm**
+   ```
+      ALGORITHM FACTORIAL(n)
+      Input : a non-negative integer n
+      Output: n!
+
+      Step 1: if n = 0 or n = 1 then
+                  return 1                       // BASE CASE
       Step 2: else
-                  return n × FACTORIAL(n − 1)   // recursive case
-    ```
+                  return n x FACTORIAL(n - 1)    // RECURSIVE CASE
+   ```
 
-    Program printing the factorial of every number from 1 to N
-    ```c
-    #include <stdio.h>
+   **Printing the factorial of every number from 1 to N**
+   ```c
+      #include <stdio.h>
 
-    unsigned long long factorial(int n) {
-        if (n <= 1) return 1;
-        return n * factorial(n - 1);
-    }
+      unsigned long long factorial(int n) {
+          if (n <= 1) return 1;                  /* base case      */
+          return n * factorial(n - 1);           /* recursive case */
+      }
 
-    int main(void) {
-        int n, i;
-        printf("Enter N: ");
-        scanf("%d", &n);
+      int main(void) {
+          int N, i;
+          printf("Enter N: ");
+          scanf("%d", &N);
 
-        for (i = 1; i <= n; i++)
-            printf("Factorial of %d = %llu\n", i, factorial(i));
-        return 0;
-    }
-    ```
+          for (i = 1; i <= N; i++)
+              printf("%d! = %llu\n", i, factorial(i));
 
-    - For `N = 5` the output lists `1, 2, 6, 24, 120`.
-    - Time complexity `O(n)` for a single factorial, and `O(n²)` for the loop that recomputes each one. Building them up iteratively would make the whole listing `O(n)`.
-    - Space `O(n)` for the recursion stack.
+          return 0;
+      }
+   ```
+
+   Output for `N = 6`
+   ```
+      1! = 1
+      2! = 2
+      3! = 6
+      4! = 24
+      5! = 120
+      6! = 720
+   ```
+
+   **How `factorial(4)` unfolds**
+   ```
+      GOING DOWN :
+
+         factorial(4)  ->  4 x factorial(3)
+            factorial(3)  ->  3 x factorial(2)
+               factorial(2)  ->  2 x factorial(1)
+                  factorial(1)  ->  1        <- BASE CASE
+
+      COMING BACK UP :
+
+                  1
+               2 x 1  =  2
+            3 x 2     =  6
+         4 x 6        = 24
+   ```
+
+   | Call | Returns |
+   |---|---|
+   | factorial(4) | 4 × 6 = **24** |
+   | factorial(3) | 3 × 2 = 6 |
+   | factorial(2) | 2 × 1 = 2 |
+   | factorial(1) | **1** |
+
+   **A note on efficiency**
+   ```
+      Calling factorial(i) inside the loop recomputes everything
+      from scratch each time - the total cost is O(N^2).
+
+      Since i! = (i-1)! x i , the whole table can be built in
+      O(N) by carrying the previous value forward :
+
+         unsigned long long f = 1;
+         for (i = 1; i <= N; i++) { f *= i; printf("%d! = %llu\n", i, f); }
+   ```
+
+   Points to note
+   - The base case must cover **both 0 and 1**; with only `n == 1`, `factorial(0)` would recurse into negative numbers forever.
+   - **Overflow:** `unsigned long long` holds up to **20!**; a plain `int` only to **12!**.
+   - Recursive: **O(n)** time, **O(n)** stack. Iterative: **O(n)** time, **O(1)** space.
 
 22. **What do you mean by recursion? Calculate factorial function using recursion with C programming code.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 679 (ET: N/A)]*
 
@@ -8058,39 +13724,90 @@ Answer: Recursion means a function calling itself, directly or indirectly, to so
 
 23. **Write a program with a recursive function that shows the sum of its digits. For example, input =3426, output will be 3+4+2+6=15.** *[GTCL Assistant Engineer (CSE) 2022 compact it 684 (ET: BUET)]*
 
-Answer:
+   Answer:
 
-    ```c
-    #include <stdio.h>
+   **Part 1 — the recursive sum**
+   ```
+      sum of digits of n  =  (last digit)  +  (sum of digits of the rest)
 
-    int sumDigits(int n) {
-        if (n == 0)
-            return 0;
-        return (n % 10) + sumDigits(n / 10);
-    }
+      Base case : n == 0  ->  return 0
+   ```
+   ```c
+      int sumDigits(int n) {
+          if (n == 0)
+              return 0;                        /* base case */
+          return (n % 10) + sumDigits(n / 10);
+      }
+   ```
 
-    void showExpression(int n) {         // prints 3+4+2+6 style output
-        if (n < 10) { printf("%d", n); return; }
-        showExpression(n / 10);
-        printf("+%d", n % 10);
-    }
+   **Part 2 — printing it in `3+4+2+6` form**
 
-    int main(void) {
-        int n = 3426;
-        showExpression(n);
-        printf(" = %d\n", sumDigits(n));
-        return 0;
-    }
-    ```
+   The digits must appear **left to right**, but `n % 10` gives them **right to left**. The fix is to recurse **first** and print **afterwards**, so the printing happens on the way back up.
+   ```c
+      void showExpression(int n) {
+          if (n < 10) { printf("%d", n); return; }   /* leftmost digit */
+          showExpression(n / 10);                     /* recurse FIRST  */
+          printf("+%d", n % 10);                      /* print AFTER    */
+      }
+   ```
 
-    Output
-    ```
-    3+4+2+6 = 15
-    ```
+   The complete program
+   ```c
+      #include <stdio.h>
 
-    - `sumDigits` peels off the last digit with `n % 10` and recurses on the rest with `n / 10`.
-    - `showExpression` recurses FIRST and prints afterwards, which is what puts the digits in their original left-to-right order.
-    - Time `O(d)` and space `O(d)`, where `d` is the number of digits.
+      int sumDigits(int n) {
+          if (n == 0) return 0;
+          return (n % 10) + sumDigits(n / 10);
+      }
+
+      void showExpression(int n) {
+          if (n < 10) { printf("%d", n); return; }
+          showExpression(n / 10);
+          printf("+%d", n % 10);
+      }
+
+      int main(void) {
+          int n;
+          printf("Enter a number: ");
+          scanf("%d", &n);
+          if (n < 0) n = -n;
+
+          showExpression(n);
+          printf(" = %d\n", sumDigits(n));
+          return 0;
+      }
+   ```
+   ```
+      Enter a number: 3426
+      3+4+2+6 = 15
+   ```
+
+   **Tracing `showExpression(3426)` — note where the printing happens**
+   ```
+      showExpression(3426)
+         calls showExpression(342)         nothing printed yet
+            calls showExpression(34)       nothing printed yet
+               calls showExpression(3)
+                  3 < 10 -> prints "3"              -> 3
+
+            back in showExpression(34)  : prints "+4"   -> 3+4
+         back in showExpression(342) : prints "+2"      -> 3+4+2
+      back in showExpression(3426): prints "+6"         -> 3+4+2+6
+   ```
+
+   Tracing `sumDigits(3426)`
+
+   | Call | Returns |
+   |---|---|
+   | sumDigits(3426) | 6 + 9 = **15** |
+   | sumDigits(342) | 2 + 7 = 9 |
+   | sumDigits(34) | 4 + 3 = 7 |
+   | sumDigits(3) | 3 + 0 = 3 |
+   | sumDigits(0) | **0** |
+
+   Points to note
+   - **Printing before the recursive call reverses the output** (`6+2+4+3`); printing after it keeps the natural order. This "do the work on the way back up" trick is worth remembering — it is how a linked list is printed in reverse, too.
+   - Complexity: **O(d)** time and **O(d)** stack space, where d is the number of digits.
 
 24. **(a) Write down a recursive function to find out number of digits is an integer number (n). Draw the recursion tree when n= 5396.** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (CSE) 13.09.2022 compact it 690 (ET: N/A)]*
 
@@ -8113,12 +13830,23 @@ Answer:
 
     Recursion tree for n = 5396 — this recursion is a straight chain, not a branching tree
 
-    ```mermaid
-    flowchart TD
-        A["countDigits(5396)<br/>= 1 + countDigits(539)"] --> B["countDigits(539)<br/>= 1 + countDigits(53)"]
-        B --> C["countDigits(53)<br/>= 1 + countDigits(5)"]
-        C --> D["countDigits(5)<br/>= 1 + countDigits(0)"]
-        D --> E["countDigits(0)<br/>= 0 (base case)"]
+    ```
+          countDigits(5396)  =  1 + countDigits(539)
+                  |
+                  v
+          countDigits(539)   =  1 + countDigits(53)
+                  |
+                  v
+          countDigits(53)    =  1 + countDigits(5)
+                  |
+                  v
+          countDigits(5)     =  1 + countDigits(0)
+                  |
+                  v
+          countDigits(0)     =  0        <- BASE CASE, recursion stops
+
+          Now the answers travel back up :
+             0  ->  1  ->  2  ->  3  ->  4
     ```
 
     Unwinding the calls
@@ -8272,26 +14000,84 @@ Answer: The standard method is backtracking — fix one character at each positi
 
 28. **Paython এ Recursive function ব্যবহার করে একটি ধনাত্মক সংখ্যার factorial মান বের করার function লিখ?** *[PGCB Sub-Assistant Engineer (CSE) 30.09.2021 compact it 866 (ET: BUET)]*
 
-Answer:
+   Answer:
 
-    ```python
-    def factorial(n):
-        if n < 0:
-            return "Factorial is not defined for negative numbers"
-        if n == 0 or n == 1:
-            return 1                     # base case
-        return n * factorial(n - 1)      # recursive case
+   ```python
+      def factorial(n):
+          if n < 0:
+              return "Factorial is not defined for negative numbers"
+          if n == 0 or n == 1:
+              return 1                     # base case
+          return n * factorial(n - 1)      # recursive case
 
 
-    # driver code
-    num = int(input("Enter a positive number: "))
-    print("Factorial of", num, "is", factorial(num))
-    ```
+      # driver code
+      num = int(input("Enter a positive number: "))
+      print("Factorial of", num, "is", factorial(num))
+   ```
 
-    - For `num = 5` the output is `Factorial of 5 is 120`.
-    - Python has no fixed integer size, so factorials of very large numbers are computed exactly without overflow — unlike C.
-    - Default recursion limit in Python is 1000, so `factorial(2000)` raises `RecursionError` unless the limit is raised or an iterative version is used.
-    - Time `O(n)`, space `O(n)`.
+   ```
+      Enter a positive number: 5
+      Factorial of 5 is 120
+   ```
+
+   **`factorial(5)` কীভাবে চলে**
+   ```
+      নিচে নামা :
+
+         factorial(5)  ->  5 * factorial(4)
+            factorial(4)  ->  4 * factorial(3)
+               factorial(3)  ->  3 * factorial(2)
+                  factorial(2)  ->  2 * factorial(1)
+                     factorial(1)  ->  1          <- BASE CASE
+
+      উপরে ফেরা :
+
+                     1
+                  2 * 1   =   2
+               3 * 2      =   6
+            4 * 6         =  24
+         5 * 24           = 120
+   ```
+
+   | Call | Returns |
+   |---|---|
+   | factorial(5) | 5 × 24 = **120** |
+   | factorial(4) | 4 × 6 = 24 |
+   | factorial(3) | 3 × 2 = 6 |
+   | factorial(2) | 2 × 1 = 2 |
+   | factorial(1) | **1** (base case) |
+
+   **Python-এ একটি বড় সুবিধা — overflow নেই**
+   ```
+      C-তে :  long long-এ সর্বোচ্চ 20! পর্যন্ত আঁটে, এরপর overflow
+
+      Python-এ : পূর্ণসংখ্যার কোনো সীমা নেই
+
+         factorial(100) = 9332621544394415268169923885626670049...
+                          (158 অঙ্কের সংখ্যা, নিখুঁতভাবে)
+   ```
+
+   Python-এর recursion সীমা
+   ```python
+      import sys
+      sys.setrecursionlimit(3000)    # ডিফল্ট প্রায় 1000
+   ```
+   - 1000-এর বেশি গভীরে গেলে Python `RecursionError` দেয়। এটি আসলে সুরক্ষা — stack overflow-এ ক্র্যাশ করার বদলে পরিষ্কার একটি ত্রুটি।
+
+   Iterative বিকল্প
+   ```python
+      def factorial(n):
+          result = 1
+          for i in range(2, n + 1):
+              result *= i
+          return result
+   ```
+   - সময় একই **O(n)**, কিন্তু জায়গা **O(1)** — recursion-এর **O(n)** stack লাগে না।
+
+   Points to note
+   - base case-এ **0 ও 1 দুটোই** ধরা থাকতে হবে। শুধু `n == 1` লিখলে `factorial(0)` ঋণাত্মক দিকে অসীম পর্যন্ত চলতে থাকবে।
+   - Python-এর নিজস্ব `math.factorial(n)` ফাংশনও আছে, যা C-তে লেখা এবং অনেক দ্রুত।
 
 29. **Write a program in C/Java to find out the factorial of a number using recursion also write its iterative program.** *[BPSC Assistant Programmer (Ministry of Health) 2021 compact it 915 (ET: N/A)]*
 
@@ -8353,37 +14139,77 @@ Answer:
 
 30. **১. পাইথন প্রোগ্রামিং এর রিকার্সিভ ফাংশন ব্যবহার করে ১০টি সংখ্যার যোগফল বের করার প্রোগ্রাম লিখ।** *[PGCL Sub Assistant Engineer (CSE) 2021 compact it 946 (ET: BUET)]*
 
-Answer:
+   Answer:
 
-    ```python
-    def recursive_sum(numbers, index=0):
-        if index == len(numbers):        # base case: past the last element
-            return 0
-        return numbers[index] + recursive_sum(numbers, index + 1)
+   ```python
+      def recursive_sum(numbers, index=0):
+          if index == len(numbers):        # base case: শেষ উপাদান পেরিয়ে গেছি
+              return 0
+          return numbers[index] + recursive_sum(numbers, index + 1)
 
 
-    # driver code
-    numbers = []
-    for i in range(10):
-        numbers.append(int(input(f"Enter number {i+1}: ")))
+      # driver code
+      numbers = []
+      for i in range(10):
+          numbers.append(int(input(f"Enter number {i+1}: ")))
 
-    print("Sum of the 10 numbers =", recursive_sum(numbers))
-    ```
+      print("Sum of the 10 numbers =", recursive_sum(numbers))
+   ```
 
-    How it works
-    - The base case returns 0 when the index moves past the end of the list.
-    - Each call adds the current element to the sum of everything after it.
-    - For `[1,2,3,4,5,6,7,8,9,10]` the result is `55`.
+   **কীভাবে কাজ করে**
+   ```
+      তালিকা : [10, 20, 30, 40, 50]  (সহজ করে ৫টি দেখানো হলো)
 
-    Shorter alternative using slicing
-    ```python
-    def recursive_sum(numbers):
-        if not numbers:
-            return 0
-        return numbers[0] + recursive_sum(numbers[1:])
-    ```
-    - This version is neater but slower, because each slice creates a new list — making it `O(n²)` in total.
-    - The index version is `O(n)` time and `O(n)` stack space.
+      নিচে নামা :
+
+         recursive_sum(L, 0) = 10 + recursive_sum(L, 1)
+            recursive_sum(L, 1) = 20 + recursive_sum(L, 2)
+               recursive_sum(L, 2) = 30 + recursive_sum(L, 3)
+                  recursive_sum(L, 3) = 40 + recursive_sum(L, 4)
+                     recursive_sum(L, 4) = 50 + recursive_sum(L, 5)
+                        recursive_sum(L, 5) = 0      <- BASE CASE
+
+      উপরে ফেরা :
+
+                        0
+                     50 + 0    =  50
+                  40 + 50      =  90
+               30 + 90         = 120
+            20 + 120           = 140
+         10 + 140              = 150
+   ```
+
+   | Call | index | numbers[index] | Returns |
+   |---|---|---|---|
+   | 1 | 0 | 10 | 10 + 140 = **150** |
+   | 2 | 1 | 20 | 20 + 120 = 140 |
+   | 3 | 2 | 30 | 30 + 90 = 120 |
+   | 4 | 3 | 40 | 40 + 50 = 90 |
+   | 5 | 4 | 50 | 50 + 0 = 50 |
+   | 6 | 5 | — | **0** (base case) |
+
+   **`index=0` ডিফল্ট প্যারামিটারটি কেন**
+   ```
+      এতে প্রথম ডাকটি পরিষ্কার থাকে :
+
+         recursive_sum(numbers)          <- index দিতে হয় না
+
+      Python নিজেই index = 0 ধরে নেয়, আর পরের প্রতিটি কলে
+      index + 1 পাঠানো হয়।
+   ```
+
+   আরেকটি উপায় — slicing দিয়ে
+   ```python
+      def recursive_sum(numbers):
+          if not numbers:                  # খালি তালিকা
+              return 0
+          return numbers[0] + recursive_sum(numbers[1:])
+   ```
+   - পড়তে সহজ, কিন্তু **ধীর** — প্রতিবার `numbers[1:]` নতুন একটি তালিকা বানায়, তাই জায়গা **O(n²)**। index-ভিত্তিক সংস্করণটিই ভালো।
+
+   Points to note
+   - জটিলতা: **O(n)** সময়, **O(n)** জায়গা (call stack)।
+   - Python-এ এটি এক লাইনেই হয় — `sum(numbers)` — কিন্তু প্রশ্নে recursion চাওয়া হয়েছে, তাই উপরের সংস্করণটিই উত্তর।
 
 31. **(ii) Recursion কী? Recursion পদ্ধতির একটি Simple C-programming এর Code লিখুন।** *[BPSC Assistant Network Engineer 2020 compact it 954 (ET: N/A)]*
 
@@ -8689,34 +14515,92 @@ Answer:
 
 39. **a) Using recursion, develop a computer program to find the n-th Fibonacci number using this rule. [5 marks]** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 340]]*
 
-    Answer: A recursive function calls itself to compute the n-th Fibonacci number using the mathematical recurrence relation:
-    - Base case: `F(0) = 0`, `F(1) = 1`
-    - Recursive case: `F(n) = F(n - 1) + F(n - 2)` for `n >= 2`
+   Answer: A recursive function computes the n-th Fibonacci number directly from the mathematical recurrence.
+   ```
+      Base cases    :  F(0) = 0 ,  F(1) = 1
+      Recursive case:  F(n) = F(n-1) + F(n-2)     for n >= 2
+   ```
 
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    int fibonacci(int n) {
-        if (n <= 0)
-            return 0;
-        if (n == 1)
-            return 1;
-        return fibonacci(n - 1) + fibonacci(n - 2);
-    }
+      int fibonacci(int n) {
+          if (n <= 1)
+              return n;                                  /* base case */
+          return fibonacci(n - 1) + fibonacci(n - 2);    /* recursive */
+      }
 
-    int main(void) {
-        int n;
-        printf("Enter n: ");
-        scanf("%d", &n);
+      int main(void) {
+          int n;
+          printf("Enter n: ");
+          scanf("%d", &n);
+          printf("F(%d) = %d\n", n, fibonacci(n));
+          return 0;
+      }
+   ```
 
-        printf("The %d-th Fibonacci number is: %d\n", n, fibonacci(n));
-        return 0;
-    }
-    ```
+   **Tracing `fibonacci(5)` — and seeing the problem**
+   ```
+                            fib(5)
+                           /      \
+                      fib(4)        fib(3)
+                     /     \        /     \
+                fib(3)   fib(2)  fib(2)  fib(1)
+                /    \    /   \   /   \
+            fib(2) fib(1) ..  ..  ..  ..
+            /   \
+        fib(1) fib(0)
 
-    - For `n = 6`, the sequence is `0, 1, 1, 2, 3, 5, 8`, so output is `8`.
-    - Time complexity: `O(2^n)` due to overlapping subproblems in naive recursion.
-    - Space complexity: `O(n)` for the recursion call stack.
+      Count the repeats :
+         fib(3) is computed TWICE
+         fib(2) is computed THREE times
+         fib(1) is computed FIVE times
+
+      The same work is done over and over.
+   ```
+
+   **Why this matters — the complexity**
+   ```
+      T(n) = T(n-1) + T(n-2) + O(1)      ->   O(2^n)   EXPONENTIAL
+
+      n = 10  ->      177 calls       instant
+      n = 30  ->  2.7 million calls   about a second
+      n = 50  ->  2.5 BILLION calls   several minutes
+   ```
+
+   **The fix — memoisation**
+   ```c
+      long long memo[100];              /* 0 = not computed yet */
+
+      long long fib(int n) {
+          if (n <= 1) return n;
+          if (memo[n] != 0) return memo[n];      /* already known? */
+          return memo[n] = fib(n-1) + fib(n-2);  /* compute and store */
+      }
+   ```
+   - Each value is now computed **once**, bringing it down to **O(n)**.
+
+   Comparing the three approaches
+
+   | Method | Time | Space | Verdict |
+   |---|---|---|---|
+   | Naive recursion | **O(2ⁿ)** | O(n) | Elegant, unusable past n ≈ 40 |
+   | Memoised recursion | O(n) | O(n) | Good |
+   | **Iterative loop** | **O(n)** | **O(1)** | **Best in practice** |
+
+   ```c
+      /* the iterative version */
+      long long fib(int n) {
+          long long a = 0, b = 1, next;
+          if (n == 0) return 0;
+          for (int i = 2; i <= n; i++) { next = a + b; a = b; b = next; }
+          return b;
+      }
+   ```
+
+   Points to note
+   - The question explicitly asks for **recursion**, so the recursive version is the answer — but noting its exponential cost and the memoised fix is what earns full marks.
+   - Use **`long long`**: F(47) already overflows a 32-bit `int`.
 
 ## Operators, Data Types & Language Concepts (26)
 
@@ -8760,45 +14644,133 @@ Answer:
 
 3. **What can be used to terminate for(;;)?** *[BCC Assistant Programmer 11.11.2023 compact it 547 (ET: N/A)]*
 
-Answer: `for(;;)` has no condition, so it is an infinite loop. It can be terminated in these ways.
 
-   - `break` — the normal way. It exits the loop immediately and control moves to the statement after the loop.
+   Answer: `for(;;)` has **no condition**, so it is an **infinite loop** — C treats a missing condition as permanently true.
    ```c
-   for (;;) {
-       if (condition) break;
-   }
+      for (;;) {
+          /* runs forever unless something inside stops it */
+      }
    ```
-   - `return` — ends the whole function, so the loop stops with it.
-   - `goto label;` — jumps to a label outside the loop. It works but is discouraged.
-   - `exit(0)` — from `<stdlib.h>`, terminates the entire program.
 
-   - `continue` does NOT terminate the loop; it only skips the rest of the current iteration and starts the next one.
-   - `for(;;)` and `while(1)` are exactly equivalent. An omitted condition in a `for` header is treated as permanently true.
+   **The ways to terminate it**
+
+   | Method | What it does | Scope |
+   |---|---|---|
+   | **`break`** | Exits the loop immediately; control goes to the statement after it | The loop |
+   | **`return`** | Ends the whole **function**, so the loop stops with it | The function |
+   | **`goto label;`** | Jumps to a label outside the loop | Anywhere in the function |
+   | **`exit(0)`** | Terminates the entire **program** (`<stdlib.h>`) | The program |
+   | A **signal** | `Ctrl+C` from the user, or a crash | The program |
+
+   **`break` — the normal way**
+   ```c
+      for (;;) {
+          printf("Enter a number (0 to quit): ");
+          scanf("%d", &n);
+          if (n == 0) break;            /* <- exits the loop */
+          printf("You entered %d\n", n);
+      }
+      printf("Done\n");                 /* control lands here */
+   ```
+
+   **`return` — when the loop is the whole job of the function**
+   ```c
+      int findIndex(int a[], int n, int key) {
+          for (int i = 0; ; i++) {
+              if (i >= n)      return -1;    /* not found */
+              if (a[i] == key) return i;     /* found     */
+          }
+      }
+   ```
+
+   **`goto` — works, but discouraged**
+   ```c
+      for (;;) {
+          if (error) goto cleanup;
+      }
+      cleanup:
+          free(buffer);
+   ```
+
+   **What does NOT terminate the loop**
+   ```
+      `continue` does NOT end the loop.
+
+      It only skips the rest of the CURRENT iteration and
+      goes straight back to the top. In a for(;;) with no
+      condition, that means the loop carries on forever.
+   ```
+
+   The equivalent infinite loops
+   ```c
+      for (;;)        { }      /* idiomatic, no warning          */
+      while (1)       { }      /* equally common                 */
+      while (true)    { }      /* C99 with <stdbool.h>           */
+      do { } while (1);
+   ```
+
+   Points to note
+   - `for(;;)` is preferred by many C programmers over `while(1)` because some older compilers warn about a constant condition in `while(1)` but never about an empty `for`.
+   - An infinite loop with a `break` inside is the standard way to write a **menu** or a **server loop** — the exit condition sits naturally in the middle of the body rather than at the top.
 
 4. **What will occur when an array is declared without size?** *[BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
 
-Answer: It depends on whether an initializer is given.
 
-   Case 1 — declared without size but WITH an initializer: this is legal.
+   Answer: It depends entirely on whether an **initializer** is given.
+
+   **Case 1 — no size but WITH an initializer: legal**
    ```c
-   int a[] = {10, 20, 30, 40};      // size becomes 4 automatically
-   char s[] = "Hello";              // size becomes 6, including '\0'
+      int  a[] = {10, 20, 30, 40};     /* size becomes 4           */
+      char s[] = "Hello";              /* size becomes 6, incl '\0' */
+      int  b[] = {1, 2, 3, 4, 5, 6};   /* size becomes 6           */
    ```
-   - The compiler counts the initializers and fixes the size at compile time.
-
-   Case 2 — declared without size and WITHOUT an initializer: this is a compile error.
+   - The compiler **counts the initializers** and fixes the size at compile time. From then on the array behaves exactly as if the size had been written out.
    ```c
-   int a[];                         // error: array size missing
+      int n = sizeof(a) / sizeof(a[0]);     /* 16 / 4 = 4 */
    ```
-   - The compiler cannot decide how much memory to reserve, so it rejects the declaration.
 
-   Case 3 — as a function parameter: this is legal and the size is simply ignored.
+   **Case 2 — no size and NO initializer: compile error**
    ```c
-   void f(int a[], int n) { ... }   // a decays to int *a
+      int a[];          /* error: array size missing in 'a' */
    ```
-   - Which is exactly why the length must be passed separately as `n`.
+   - The compiler has no way to know how much memory to reserve, so it refuses.
 
-   - Note that `sizeof(a)/sizeof(a[0])` correctly gives the element count in case 1, but not inside a function, where `a` is only a pointer.
+   **Case 3 — as a function parameter: legal, and the size is ignored**
+   ```c
+      void f(int a[])    { ... }     /* legal */
+      void f(int a[10])  { ... }     /* the 10 is ignored too! */
+      void f(int *a)     { ... }     /* all three are identical */
+   ```
+   ```
+      An array parameter DECAYS into a pointer. Inside the
+      function, `a` is just an address.
+
+      So sizeof(a) gives the size of a POINTER (8 bytes),
+      not of the array - which is why every array function
+      must also receive the length `n` separately.
+   ```
+
+   Summary
+
+   | Declaration | Legal? | Result |
+   |---|---|---|
+   | `int a[] = {1,2,3};` | **Yes** | Size 3, decided by the compiler |
+   | `char s[] = "Hi";` | **Yes** | Size 3 (`'H'`, `'i'`, `'\0'`) |
+   | `int a[];` | **No** | Compile error — size missing |
+   | `extern int a[];` | **Yes** | Allowed — the size is defined in another file |
+   | `void f(int a[])` | **Yes** | Becomes `int *a` |
+
+   The `char` case worth watching
+   ```c
+      char s1[] = "Hello";     /* 6 bytes : 5 letters + '\0' */
+      char s2[5] = "Hello";    /* 5 bytes : NO terminator - dangerous! */
+      char s3[6] = "Hello";    /* 6 bytes : correct           */
+   ```
+   - `s2` compiles but has no `'\0'`, so `printf("%s", s2)` reads past the end of the array.
+
+   Points to note
+   - The rule in one line: **the compiler must be able to work out the size at compile time**, either from an explicit number or by counting an initializer.
+   - For a size decided at **run time**, use `malloc()`: `int *a = malloc(n * sizeof(int));`
 
 5. **(ক) Local variable এবং Global variable এর মধ্যে পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 601 (ET: N/A)]*
 
@@ -8975,78 +14947,170 @@ Answer: Programming errors fall into four types.
 
 11. **Write the syntax of while and do while loop.** *[CAAB Assistant Programmer (AP) 2022 compact it 726 (ET: N/A)]*
 
-Answer:
+   Answer:
 
-    while loop — entry controlled
-    ```c
-    while (condition) {
-        // statements
-    }
-    ```
-    - The condition is tested BEFORE the body runs.
-    - If the condition is false at the start, the body never executes — minimum 0 iterations.
-    - No semicolon after `while (condition)`.
+   **`while` loop — entry controlled**
+   ```c
+      while (condition) {
+          /* statements */
+      }
+   ```
+   - The condition is tested **before** the body runs.
+   - If the condition is false at the very start, the body **never executes** — minimum **0** iterations.
+   - **No semicolon** after `while (condition)`.
 
-    do-while loop — exit controlled
-    ```c
-    do {
-        // statements
-    } while (condition);
-    ```
-    - The body runs FIRST, then the condition is tested.
-    - The body always executes at least once — minimum 1 iteration.
-    - A semicolon after `while (condition)` is mandatory.
+   **`do-while` loop — exit controlled**
+   ```c
+      do {
+          /* statements */
+      } while (condition);
+   ```
+   - The body runs **first**, then the condition is tested.
+   - The body always executes **at least once** — minimum **1** iteration.
+   - A **semicolon is required** after `while (condition)`.
 
-    Example showing the difference with `int i = 10;`
-    ```c
-    while (i < 5) { printf("A"); i++; }      // prints nothing
-    do    { printf("B"); i++; } while (i < 5);  // prints B once
-    ```
+   The difference drawn out
+   ```
+      WHILE                              DO-WHILE
 
-    - Use `while` when the loop may not need to run at all; use `do-while` for things like a menu that must be displayed at least once.
+        .-----------.                     +-------------+
+       /  condition  \-- false --> exit   |  body       |
+       \             /                    +-------------+
+        '-----------'                           |
+             | true                             v
+             v                            .-----------.
+      +-------------+                    /  condition  \-- false --> exit
+      |    body     |                    \             /
+      +-------------+                     '-----------'
+             |                                  | true
+             +-- back to the test               +-- back to the BODY
+   ```
+
+   The same code in both forms, with `i = 15`
+   ```c
+      int i = 15;
+      while (i < 10) { printf("%d ", i); i++; }
+      /* prints NOTHING - the condition is false from the start */
+
+      int i = 15;
+      do { printf("%d ", i); i++; } while (i < 10);
+      /* prints 15 - the body ran once BEFORE the test */
+   ```
+
+   | Point | `while` | `do-while` |
+   |---|---|---|
+   | Control type | **Entry** controlled | **Exit** controlled |
+   | Condition checked | Before the body | After the body |
+   | Minimum iterations | **0** | **1** |
+   | Semicolon | Not after the condition | **Required** |
+   | Typical use | Repetitions may be zero | The body must run at least once |
+
+   **When `do-while` is the right choice**
+   ```c
+      int choice;
+      do {
+          printf("1. Add  2. Delete  3. Exit\n");
+          printf("Enter choice: ");
+          scanf("%d", &choice);
+          /* act on the choice */
+      } while (choice != 3);
+   ```
+   - A **menu** must be shown at least once before the user can possibly choose to leave. The same applies to input validation — you must read a value before you can judge it.
+
+   Points to note
+   - Writing `while (condition);` with a stray semicolon creates an **empty body** and usually an infinite loop. In `do-while` the semicolon is required; in `while` it is a bug.
+   - All three loops — `for`, `while`, `do-while` — are interchangeable. Choose by intent: `for` for a known count, `while` for a condition, `do-while` when the body must run first.
 
 12. **What is nested structure in C programming? Explain with example.** *[SPCB Sub-Assistant Programmer 2022 compact it 741 (ET: N/A)]*
 
-Answer: A nested structure is a structure that contains another structure as one of its members. It is used when one entity naturally contains another.
+   Answer: A **nested structure** is a structure that contains **another structure as one of its members**. It is used when one entity naturally contains another.
 
-    Example
-    ```c
-    #include <stdio.h>
+   ```c
+      #include <stdio.h>
 
-    struct Date {
-        int day;
-        int month;
-        int year;
-    };
+      struct Date {                        /* the inner structure */
+          int day;
+          int month;
+          int year;
+      };
 
-    struct Employee {
-        int id;
-        char name[30];
-        float salary;
-        struct Date joinDate;        // nested structure member
-    };
+      struct Employee {                    /* the outer structure */
+          int   id;
+          char  name[30];
+          float salary;
+          struct Date joinDate;            /* <- NESTED member    */
+      };
 
-    int main(void) {
-        struct Employee e = {101, "Karim", 45000.0, {15, 3, 2020}};
+      int main(void) {
+          struct Employee e = {101, "Karim", 45000.0, {15, 3, 2020}};
 
-        printf("ID: %d\n", e.id);
-        printf("Name: %s\n", e.name);
-        printf("Joined: %d/%d/%d\n",
-               e.joinDate.day, e.joinDate.month, e.joinDate.year);
-        return 0;
-    }
-    ```
+          printf("ID     : %d\n",   e.id);
+          printf("Name   : %s\n",   e.name);
+          printf("Salary : %.2f\n", e.salary);
+          printf("Joined : %d/%d/%d\n",
+                 e.joinDate.day, e.joinDate.month, e.joinDate.year);
+          return 0;
+      }
+   ```
+   ```
+      ID     : 101
+      Name   : Karim
+      Salary : 45000.00
+      Joined : 15/3/2020
+   ```
 
-    Output
-    ```
-    ID: 101
-    Name: Karim
-    Joined: 15/3/2020
-    ```
+   **Accessing a nested member — the dot is used twice**
+   ```
+      e . joinDate . day
+      ^      ^        ^
+      |      |        +--- member of the INNER structure
+      |      +------------ the nested member
+      +------------------- the outer variable
 
-    - Access uses the dot operator twice: `outer.inner.member`, as in `e.joinDate.day`.
-    - The inner structure must be declared before the outer one, or defined inside it.
-    - Advantage: related fields stay grouped, so `Date` can be reused inside `Employee`, `Order`, `Invoice` and so on without repeating three fields each time.
+      Each level of nesting adds one more dot.
+   ```
+
+   How it sits in memory
+   ```
+      struct Employee e
+      +----------------------------------------+
+      | id      : 101                          |
+      | name    : "Karim"                       |
+      | salary  : 45000.00                     |
+      | joinDate +---------------------------+ |
+      |          | day   : 15                | |
+      |          | month : 3                 | |
+      |          | year  : 2020              | |
+      |          +---------------------------+ |
+      +----------------------------------------+
+
+      The inner structure is stored INSIDE the outer one,
+      not pointed to - so there is only one allocation.
+   ```
+
+   **Why nesting is better than flattening**
+   ```
+      WITHOUT nesting :
+         struct Employee { int id; char name[30]; float salary;
+                           int joinDay, joinMonth, joinYear; };
+
+      WITH nesting :
+         struct Date is reusable - joinDate, birthDate,
+         promotionDate all use the same type, and any function
+         written for a Date works on all of them.
+   ```
+
+   Initialising with braces
+   ```c
+      struct Employee e = {101, "Karim", 45000.0, {15, 3, 2020}};
+                                                  ^^^^^^^^^^^^^
+                                   the inner braces hold the Date
+   ```
+
+   Points to note
+   - Nesting can go **deeper than two levels**, and each level simply adds another dot: `company.manager.joinDate.year`.
+   - With a **pointer** to a structure, use the arrow operator instead: `ptr->joinDate.day`.
+   - The inner `struct Date` must be **declared before** it is used inside `struct Employee`, or the compiler will not know its size.
 
 13. **(ii) C Programming Language এ Array and Structure এর মধ্যে পার্থক্য লিখুন।** *[BPSC Assistant Programmer (Ministry of Commerce) 2021 compact it 784 (ET: N/A)]*
 
@@ -9173,37 +15237,82 @@ Answer:
 
 17. **নিচের if-else কে switch case এ পরিনত করুন। if(ch== 'A':: ch== 'E' :: ch== 'I' :: ch == 'O':: ch== 'U')** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1021 (ET: N/A)]*
 
-Answer: The condition checks whether `ch` is a vowel. The `::` in the printed question is a transcription of `||` (logical OR).
+   Answer: The condition checks whether `ch` is a **vowel**. The `::` in the printed question is a transcription of `||` (logical OR).
 
-    Original if-else form
-    ```c
-    if (ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U')
-        printf("%c is a vowel\n", ch);
-    else
-        printf("%c is a consonant\n", ch);
-    ```
+   **Original `if-else` form**
+   ```c
+      if (ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U')
+          printf("%c is a vowel\n", ch);
+      else
+          printf("%c is a consonant\n", ch);
+   ```
 
-    Converted to switch-case
-    ```c
-    switch (ch) {
-        case 'A':
-        case 'E':
-        case 'I':
-        case 'O':
-        case 'U':
-            printf("%c is a vowel\n", ch);
-            break;
-        default:
-            printf("%c is a consonant\n", ch);
-    }
-    ```
+   **Converted to `switch-case`**
+   ```c
+      switch (ch) {
+          case 'A':
+          case 'E':
+          case 'I':
+          case 'O':
+          case 'U':
+              printf("%c is a vowel\n", ch);
+              break;
 
-    How the conversion works
-    - Each value joined by `||` becomes its own `case` label.
-    - The first four cases have no statements and no `break`, so control falls through to the fifth. This deliberate fall-through is exactly how OR conditions are expressed in a `switch`.
-    - The `else` branch becomes `default`.
+          default:
+              printf("%c is a consonant\n", ch);
+      }
+   ```
 
-    - To handle lowercase too, add `case 'a': case 'e': case 'i': case 'o': case 'u':` alongside them.
+   **Why the cases have no code between them — fall-through**
+   ```
+      case 'A':
+      case 'E':
+      case 'I':
+      case 'O':
+      case 'U':
+          printf(...);        <- ALL FIVE reach this line
+          break;
+
+      Without a `break`, control FALLS THROUGH into the next
+      case. Here that is exactly what is wanted: any of the
+      five labels leads to the same statement.
+
+      This is how an OR condition is expressed in a switch.
+   ```
+
+   Covering lowercase too
+   ```c
+      switch (ch) {
+          case 'a': case 'e': case 'i': case 'o': case 'u':
+          case 'A': case 'E': case 'I': case 'O': case 'U':
+              printf("%c is a vowel\n", ch);
+              break;
+          default:
+              printf("%c is a consonant\n", ch);
+      }
+   ```
+
+   `if-else` versus `switch`
+
+   | Point | `if-else` | `switch` |
+   |---|---|---|
+   | Condition type | **Any** expression — ranges, `&&`, `<`, `>` | Only **equality** against constants |
+   | Value type | Any | `int` or `char` only (no `float`, no strings) |
+   | Case labels | — | Must be **compile-time constants**, and unique |
+   | Readability for many fixed values | Poor | **Excellent** |
+   | Speed | Tests one by one | Often a **jump table** — O(1) |
+   | Fall-through | Not applicable | Happens unless `break` is written |
+
+   **The three things that go wrong with `switch`**
+   ```
+      1. A missing `break` - control falls into the next case.
+      2. A `float` or a string in the switch - will not compile.
+      3. A range like `case 1..5:` - not valid standard C.
+   ```
+
+   Points to note
+   - `default` plays the role of `else`. It is optional, but leaving it out means unmatched values do nothing at all.
+   - `switch` is the natural choice here because the test is **equality against a small set of fixed constants** — exactly what it was designed for.
 
 18. **Answer the following question:** *[Bangladesh Competition Commission Programmer 2019 compact it 1063 (ET: DU)]*
    a. Polymorphism refers to \_\_\_\_\_\_\_?
@@ -9534,20 +15643,51 @@ Answer: A loop repeats a block of statements while a condition holds. C provides
 
 Answer:
 
-   ```mermaid
-   flowchart TD
-       A([Start]) --> B[count = 0]
-       B --> C[/Read Username and Password/]
-       C --> D{Match found in database?}
-       D -->|Yes| E[Grant access]
-       E --> F[Reset count = 0]
-       F --> Z([Stop])
-       D -->|No| G[count = count + 1]
-       G --> H{count >= 3 ?}
-       H -->|Yes| I[Block the account]
-       I --> Z
-       H -->|No| J[/Show 'Invalid credentials'/]
-       J --> C
+   ```
+                      +-----------+
+                      |   START   |
+                      +-----------+
+                            |
+                            v
+                      +-------------+
+                      |  count = 0  |
+                      +-------------+
+                            |
+             +------------->|
+             |              v
+             |     /-------------------------/
+             |    /  Read Username, Password /
+             |   /-------------------------/
+             |              |
+             |              v
+             |        .-------------------.
+             |       /  Match found in     \
+             |       \  the database ?     /
+             |        '-------------------'
+             |          |             |
+             |      No  |             | Yes
+             |          v             v
+             |   +---------------+  +----------------+
+             |   | count=count+1 |  | Grant access   |
+             |   +---------------+  +----------------+
+             |          |                    |
+             |          v                    v
+             |     .-----------.      +----------------+
+             |    /  count>=3 ? \     | Reset count=0  |
+             |    \             /     +----------------+
+             |     '-----------'              |
+             |       |       |                |
+             |   No  |       | Yes            |
+             |       v       v                |
+             | /-----------/ +-------------+  |
+             | / "Invalid" / | Block the   |  |
+             | /-----------/ |  account    |  |
+             |       |       +-------------+  |
+             +-------+              |         |
+                                    v         v
+                                 +-----------------+
+                                 |      STOP       |
+                                 +-----------------+
    ```
 
    Step-by-step description
@@ -9566,15 +15706,39 @@ Answer:
 
 Answer:
 
-   ```mermaid
-   flowchart TD
-       A([Start]) --> B[/Read N/]
-       B --> C[i = 1]
-       C --> D{i <= N ?}
-       D -->|No| G([Stop])
-       D -->|Yes| E[/Print i/]
-       E --> F[i = i + 2]
-       F --> D
+   ```
+            +-----------+
+            |   START   |
+            +-----------+
+                  |
+                  v
+          /----------------/
+         /    Read  N     /
+        /----------------/
+                  |
+                  v
+            +-----------+
+            |   i = 1   |
+            +-----------+
+                  |
+        +-------->|
+        |         v
+        |    .-----------.
+        |   /  i <= N  ?  \---- No ----> +-----------+
+        |   \             /              |   STOP    |
+        |    '-----------'               +-----------+
+        |         | Yes
+        |         v
+        |  /----------------/
+        | /    Print  i    /
+        |/----------------/
+        |         |
+        |         v
+        |   +-----------+
+        |   | i = i + 2 |
+        |   +-----------+
+        |         |
+        +---------+
    ```
 
    Explanation
@@ -9589,14 +15753,34 @@ Answer:
 
 Answer:
 
-   ```mermaid
-   flowchart TD
-       A([Start]) --> B[i = 1]
-       B --> C{i <= 100 ?}
-       C -->|No| F([Stop])
-       C -->|Yes| D[/Print i/]
-       D --> E[i = i + 1]
-       E --> C
+   ```
+            +-----------+
+            |   START   |
+            +-----------+
+                  |
+                  v
+            +-----------+
+            |   i = 1   |
+            +-----------+
+                  |
+        +-------->|
+        |         v
+        |    .-------------.
+        |   /  i <= 100  ?  \---- No ----> +-----------+
+        |   \               /              |   STOP    |
+        |    '-------------'               +-----------+
+        |         | Yes
+        |         v
+        |  /----------------/
+        | /    Print  i    /
+        |/----------------/
+        |         |
+        |         v
+        |   +-----------+
+        |   | i = i + 1 |
+        |   +-----------+
+        |         |
+        +---------+
    ```
 
    Explanation
@@ -9629,16 +15813,39 @@ Answer: GCD (HCF) is found by Euclid's algorithm, which repeatedly replaces the 
    ```
 
    Flowchart
-   ```mermaid
-   flowchart TD
-       A([Start]) --> B[/Read a and b/]
-       B --> C{b != 0 ?}
-       C -->|No| G[/Print a as GCD/]
-       G --> H([Stop])
-       C -->|Yes| D[r = a mod b]
-       D --> E[a = b]
-       E --> F[b = r]
-       F --> C
+   ```
+            +-----------+
+            |   START   |
+            +-----------+
+                  |
+                  v
+         /--------------------/
+        /   Read  a  and  b  /
+       /--------------------/
+                  |
+        +-------->|
+        |         v
+        |    .--------------.
+        |   /   b != 0  ?    \--- No ---> /------------------------/
+        |   \                /           /  Print  a  as the GCD  /
+        |    '--------------'           /------------------------/
+        |         | Yes                            |
+        |         v                                v
+        |   +---------------+                +-----------+
+        |   |  r = a mod b  |                |   STOP    |
+        |   +---------------+                +-----------+
+        |         |
+        |         v
+        |   +-----------+
+        |   |   a = b   |
+        |   +-----------+
+        |         |
+        |         v
+        |   +-----------+
+        |   |   b = r   |
+        |   +-----------+
+        |         |
+        +---------+
    ```
 
    Dry run with a = 48, b = 18
@@ -9666,15 +15873,39 @@ Answer:
    ```
 
    Flowchart
-   ```mermaid
-   flowchart TD
-       A([Start]) --> B[/Read n/]
-       B --> C[i = 1]
-       C --> D{i <= n ?}
-       D -->|No| G([Stop])
-       D -->|Yes| E[/Print i/]
-       E --> F[i = i + 2]
-       F --> D
+   ```
+            +-----------+
+            |   START   |
+            +-----------+
+                  |
+                  v
+          /----------------/
+         /    Read  n     /
+        /----------------/
+                  |
+                  v
+            +-----------+
+            |   i = 1   |
+            +-----------+
+                  |
+        +-------->|
+        |         v
+        |    .-----------.
+        |   /  i <= n  ?  \---- No ----> +-----------+
+        |   \             /              |   STOP    |
+        |    '-----------'               +-----------+
+        |         | Yes
+        |         v
+        |  /----------------/
+        | /    Print  i    /
+        |/----------------/
+        |         |
+        |         v
+        |   +-----------+
+        |   | i = i + 2 |
+        |   +-----------+
+        |         |
+        +---------+
    ```
 
    - Starting at 1 and stepping by 2 guarantees every value visited is odd.
@@ -9699,16 +15930,39 @@ Answer:
    ```
 
    Flowchart
-   ```mermaid
-   flowchart TD
-       A([Start]) --> B[/Read N/]
-       B --> C[i = 1, sum = 0]
-       C --> D{i <= N ?}
-       D -->|No| G[/Print sum/]
-       G --> H([Stop])
-       D -->|Yes| E[sum = sum + i]
-       E --> F[i = i + 2]
-       F --> D
+   ```
+            +-----------+
+            |   START   |
+            +-----------+
+                  |
+                  v
+          /----------------/
+         /    Read  N     /
+        /----------------/
+                  |
+                  v
+         +------------------+
+         |  i = 1 , sum = 0 |
+         +------------------+
+                  |
+        +-------->|
+        |         v
+        |    .-----------.
+        |   /  i <= N  ?  \--- No ---> /----------------/
+        |   \             /           /  Print  sum    /
+        |    '-----------'           /----------------/
+        |         | Yes                       |
+        |         v                           v
+        |  +-----------------+          +-----------+
+        |  | sum = sum + i   |          |   STOP    |
+        |  +-----------------+          +-----------+
+        |         |
+        |         v
+        |   +-----------+
+        |   | i = i + 2 |
+        |   +-----------+
+        |         |
+        +---------+
    ```
 
    - For `N = 9`: `1 + 3 + 5 + 7 + 9 = 25`.
@@ -9737,23 +15991,57 @@ Answer:
    ```
 
    Flowchart
-   ```mermaid
-   flowchart TD
-       A([Start]) --> B[/Read n/]
-       B --> C{n < 2 ?}
-       C -->|Yes| K[/Print Not Prime/]
-       C -->|No| D[i = 2, flag = 1]
-       D --> E{i*i <= n ?}
-       E -->|No| I{flag = 1 ?}
-       E -->|Yes| F{n mod i = 0 ?}
-       F -->|Yes| G[flag = 0]
-       G --> I
-       F -->|No| H[i = i + 1]
-       H --> E
-       I -->|Yes| J[/Print Prime/]
-       I -->|No| K
-       J --> L([Stop])
-       K --> L
+   ```
+            +-----------+
+            |   START   |
+            +-----------+
+                  |
+                  v
+          /----------------/
+         /    Read  n     /
+        /----------------/
+                  |
+                  v
+             .-----------.
+            /  n < 2  ?   \---- Yes ----------------+
+            \             /                         |
+             '-----------'                          |
+                  | No                              |
+                  v                                 |
+         +--------------------+                     |
+         |  i = 2 , flag = 1  |                     |
+         +--------------------+                     |
+                  |                                 |
+        +-------->|                                 |
+        |         v                                 |
+        |    .---------------.                      |
+        |   /  i * i <= n  ?  \--- No --+            |
+        |   \                 /         |            |
+        |    '---------------'          |            |
+        |         | Yes                 |            |
+        |         v                     |            |
+        |    .---------------.          |            |
+        |   /  n mod i = 0 ?  \-- Yes -->+           |
+        |   \                 /    (flag = 0)        |
+        |    '---------------'          |            |
+        |         | No                  |            |
+        |         v                     v            |
+        |   +-----------+          .-----------.     |
+        |   | i = i + 1 |         /  flag = 1 ? \    |
+        |   +-----------+         \             /    |
+        |         |                '-----------'     |
+        +---------+                 |         |      |
+                                Yes |         | No   |
+                                    v         v      v
+                         /-------------/   /----------------/
+                        / Print PRIME /   / Print NOT PRIME/
+                       /-------------/   /----------------/
+                                |                 |
+                                +--------+--------+
+                                         v
+                                   +-----------+
+                                   |   STOP    |
+                                   +-----------+
    ```
 
    - Testing divisors only up to `√n` is enough, because any factor larger than `√n` must pair with a smaller one already checked.
@@ -9783,21 +16071,50 @@ Answer: The roots of `ax² + bx + c = 0` come from `x = (−b ± √D) / 2a` whe
    ```
 
    Flowchart
-   ```mermaid
-   flowchart TD
-       A([Start]) --> B[/Read a, b, c/]
-       B --> C{a = 0 ?}
-       C -->|Yes| M[/Print Not quadratic/]
-       C -->|No| D[D = b*b - 4*a*c]
-       D --> E{D > 0 ?}
-       E -->|Yes| F[/Print two real distinct roots/]
-       E -->|No| G{D = 0 ?}
-       G -->|Yes| H[/Print two real equal roots/]
-       G -->|No| I[/Print complex conjugate roots/]
-       F --> N([Stop])
-       H --> N
-       I --> N
-       M --> N
+   ```
+            +-----------+
+            |   START   |
+            +-----------+
+                  |
+                  v
+        /----------------------/
+       /   Read  a , b , c    /
+      /----------------------/
+                  |
+                  v
+             .-----------.
+            /  a = 0  ?   \--- Yes ---> /--------------------------/
+            \             /            / Print "Not a quadratic"  /
+             '-----------'            /--------------------------/
+                  | No                            |
+                  v                               |
+        +----------------------+                  |
+        |  D = b*b - 4*a*c     |                  |
+        +----------------------+                  |
+                  |                               |
+                  v                               |
+             .-----------.                        |
+            /  D > 0  ?   \--- Yes --> /---------------------------/
+            \             /           / Print two REAL DISTINCT   /
+             '-----------'           / roots: (-b +- sqrt(D))/2a  /
+                  | No              /---------------------------/
+                  v                             |
+             .-----------.                      |
+            /  D = 0  ?   \--- Yes --> /---------------------------/
+            \             /           / Print two REAL EQUAL      /
+             '-----------'           / roots: -b / 2a             /
+                  | No              /---------------------------/
+                  v                             |
+        /-------------------------------/       |
+       / Print COMPLEX roots :          /       |
+       /  -b/2a  +-  (sqrt(-D)/2a) i    /       |
+      /-------------------------------/        |
+                  |                             |
+                  +--------------+--------------+
+                                 v
+                           +-----------+
+                           |   STOP    |
+                           +-----------+
    ```
 
    - Example: `a=1, b=-5, c=6` gives `D = 25 − 24 = 1 > 0`, so the roots are 3 and 2.
@@ -9821,19 +16138,45 @@ Answer:
    ```
 
    Flowchart
-   ```mermaid
-   flowchart TD
-       A([Start]) --> B[/Read n/]
-       B --> C{n < 0 ?}
-       C -->|Yes| I[/Print Not defined/]
-       C -->|No| D[fact = 1, i = 1]
-       D --> E{i <= n ?}
-       E -->|No| H[/Print fact/]
-       E -->|Yes| F[fact = fact * i]
-       F --> G[i = i + 1]
-       G --> E
-       H --> J([Stop])
-       I --> J
+   ```
+            +-----------+
+            |   START   |
+            +-----------+
+                  |
+                  v
+          /----------------/
+         /    Read  n     /
+        /----------------/
+                  |
+                  v
+             .-----------.
+            /  n < 0  ?   \--- Yes ---> /----------------------/
+            \             /            / Print "Not defined"  /
+             '-----------'            /----------------------/
+                  | No                           |
+                  v                              |
+         +---------------------+                 |
+         |  fact = 1 , i = 1   |                 |
+         +---------------------+                 |
+                  |                              |
+        +-------->|                              |
+        |         v                              |
+        |    .-----------.                       |
+        |   /  i <= n  ?  \--- No ---> /----------------/
+        |   \             /           /  Print  fact   /
+        |    '-----------'           /----------------/
+        |         | Yes                      |          |
+        |         v                          |          |
+        |  +------------------+              |          |
+        |  | fact = fact * i  |              |          |
+        |  +------------------+              |          |
+        |         |                          |          |
+        |         v                          v          v
+        |   +-----------+               +-----------------+
+        |   | i = i + 1 |               |      STOP       |
+        |   +-----------+               +-----------------+
+        |         |
+        +---------+
    ```
 
    - `fact` starts at 1 so that `0!` correctly returns 1 without a special case — the loop simply never runs.
@@ -9844,16 +16187,39 @@ Answer:
 
 Answer:
 
-    ```mermaid
-    flowchart TD
-        A([Start]) --> B[/Read N/]
-        B --> C[i = 1, sum = 0]
-        C --> D{i <= N ?}
-        D -->|No| G[/Print sum/]
-        G --> H([Stop])
-        D -->|Yes| E[sum = sum + i]
-        E --> F[i = i + 2]
-        F --> D
+    ```
+             +-----------+
+             |   START   |
+             +-----------+
+                   |
+                   v
+           /----------------/
+          /    Read  N     /
+         /----------------/
+                   |
+                   v
+          +------------------+
+          |  i = 1 , sum = 0 |
+          +------------------+
+                   |
+         +-------->|
+         |         v
+         |    .-----------.
+         |   /  i <= N  ?  \--- No ---> /----------------/
+         |   \             /           /  Print  sum    /
+         |    '-----------'           /----------------/
+         |         | Yes                       |
+         |         v                           v
+         |  +-----------------+          +-----------+
+         |  | sum = sum + i   |          |   STOP    |
+         |  +-----------------+          +-----------+
+         |         |
+         |         v
+         |   +-----------+
+         |   | i = i + 2 |
+         |   +-----------+
+         |         |
+         +---------+
     ```
 
     Trace for N = 7
@@ -9888,27 +16254,57 @@ Answer: An algorithm is a finite, ordered sequence of unambiguous steps that tak
 Answer: Control statements decide the order in which statements execute. There are three basic types.
 
     (a) Sequence — statements execute one after another
-    ```mermaid
-    flowchart TD
-        A[Statement 1] --> B[Statement 2]
-        B --> C[Statement 3]
+    ```
+          +---------------+
+          |  Statement 1  |
+          +---------------+
+                  |
+                  v
+          +---------------+
+          |  Statement 2  |
+          +---------------+
+                  |
+                  v
+          +---------------+
+          |  Statement 3  |
+          +---------------+
+
+          One after another, top to bottom. No branch, no loop.
     ```
 
     (b) Selection (branching) — one path is chosen based on a condition. In C: `if`, `if-else`, `switch`.
-    ```mermaid
-    flowchart TD
-        A{Condition} -->|True| B[Statement block 1]
-        A -->|False| C[Statement block 2]
-        B --> D[Continue]
-        C --> D
+    ```
+                    .-------------.
+                   /  Condition ?  \
+                   \               /
+                    '-------------'
+                     |           |
+               True  |           |  False
+                     v           v
+          +------------------+ +------------------+
+          | Statement block 1| | Statement block 2|
+          +------------------+ +------------------+
+                     |           |
+                     +-----+-----+
+                           v
+                     +------------+
+                     |  Continue  |
+                     +------------+
     ```
 
     (c) Iteration (looping) — a block repeats while a condition holds. In C: `for`, `while`, `do-while`.
-    ```mermaid
-    flowchart TD
-        A{Condition} -->|True| B[Loop body]
-        B --> A
-        A -->|False| C[Exit loop]
+    ```
+              +-------->  .-------------.
+              |          /  Condition ?  \--- False ---> +--------------+
+              |          \               /               |  Exit loop   |
+              |           '-------------'                +--------------+
+              |                | True
+              |                v
+              |        +---------------+
+              |        |   Loop body   |
+              |        +---------------+
+              |                |
+              +----------------+
     ```
 
     - Jump statements — `break`, `continue`, `goto` and `return` — are a fourth group that transfer control unconditionally.
@@ -9925,25 +16321,71 @@ Answer: A loop is a control structure that repeats a block of statements as long
     - Update — change the control variable so the condition eventually becomes false.
 
     Entry-controlled loop (for, while) — condition tested first
-    ```mermaid
-    flowchart TD
-        A([Start]) --> B[Initialization]
-        B --> C{Condition ?}
-        C -->|False| F([Exit])
-        C -->|True| D[Loop body]
-        D --> E[Update]
-        E --> C
+    ```
+             +-----------+
+             |   START   |
+             +-----------+
+                   |
+                   v
+          +------------------+
+          |  Initialization  |      e.g.  i = 1
+          +------------------+
+                   |
+         +-------->|
+         |         v
+         |    .--------------.
+         |   /  Condition ?   \--- False ---> +-----------+
+         |   \                /               |   EXIT    |
+         |    '--------------'                +-----------+
+         |         | True
+         |         v
+         |  +---------------+
+         |  |   Loop body   |
+         |  +---------------+
+         |         |
+         |         v
+         |   +-----------+
+         |   |  Update   |            e.g.  i = i + 1
+         |   +-----------+
+         |         |
+         +---------+
+
+          The CONDITION is tested BEFORE the body, so the body
+          may run ZERO times.   (while / for loop)
     ```
 
     Exit-controlled loop (do-while) — body runs first
-    ```mermaid
-    flowchart TD
-        A([Start]) --> B[Initialization]
-        B --> C[Loop body]
-        C --> D[Update]
-        D --> E{Condition ?}
-        E -->|True| C
-        E -->|False| F([Exit])
+    ```
+             +-----------+
+             |   START   |
+             +-----------+
+                   |
+                   v
+          +------------------+
+          |  Initialization  |
+          +------------------+
+                   |
+         +-------->|
+         |         v
+         |  +---------------+
+         |  |   Loop body   |        <- runs FIRST, always
+         |  +---------------+
+         |         |
+         |         v
+         |   +-----------+
+         |   |  Update   |
+         |   +-----------+
+         |         |
+         |         v
+         |    .--------------.
+         |   /  Condition ?   \--- False ---> +-----------+
+         |   \                /               |   EXIT    |
+         |    '--------------'                +-----------+
+         |         | True
+         +---------+
+
+          The CONDITION is tested AFTER the body, so the body
+          always runs AT LEAST ONCE.   (do-while loop)
     ```
 
     - An entry-controlled loop may run zero times; an exit-controlled loop always runs at least once.
@@ -10041,22 +16483,61 @@ Answer:
 
 Answer: Bubble sort is used, since it is the easiest to draw as a flowchart.
 
-    ```mermaid
-    flowchart TD
-        A([Start]) --> B[/Read 5 numbers into arr[0..4]/]
-        B --> C[i = 0]
-        C --> D{i < 4 ?}
-        D -->|No| K[/Print sorted array/]
-        K --> L([Stop])
-        D -->|Yes| E[j = 0]
-        E --> F{j < 4 - i ?}
-        F -->|No| I[i = i + 1]
-        I --> D
-        F -->|Yes| G{arr[j] > arr[j+1] ?}
-        G -->|Yes| H[Swap arr[j] and arr[j+1]]
-        H --> J[j = j + 1]
-        G -->|No| J
-        J --> F
+    ```
+             +-----------+
+             |   START   |
+             +-----------+
+                   |
+                   v
+        /--------------------------------/
+       /  Read 5 numbers into arr[0..4]  /
+      /--------------------------------/
+                   |
+                   v
+             +-----------+
+             |   i = 0   |
+             +-----------+
+                   |
+         +-------->|
+         |         v
+         |    .-----------.
+         |   /  i < 4  ?   \--- No ---> /-----------------------/
+         |   \             /           /  Print sorted array   /
+         |    '-----------'           /-----------------------/
+         |         | Yes                        |
+         |         v                            v
+         |   +-----------+                +-----------+
+         |   |   j = 0   |                |   STOP    |
+         |   +-----------+                +-----------+
+         |         |
+         |  +----->|
+         |  |      v
+         |  |  .---------------.
+         |  | /  j < 4 - i  ?   \--- No ---+
+         |  | \                 /          |
+         |  |  '---------------'           |
+         |  |      | Yes                   v
+         |  |      v                 +-----------+
+         |  | .---------------------.| i = i + 1 |
+         |  |/ arr[j] > arr[j+1] ?   \+-----------+
+         |  |\                       /     |
+         |  | '---------------------'      |
+         |  |   |              |           |
+         |  |Yes|              | No        |
+         |  |   v              |           |
+         |  | +----------------------+     |
+         |  | | Swap arr[j], arr[j+1]|     |
+         |  | +----------------------+     |
+         |  |   |              |           |
+         |  |   +------+-------+           |
+         |  |          v                   |
+         |  |    +-----------+             |
+         |  |    | j = j + 1 |             |
+         |  |    +-----------+             |
+         |  |          |                   |
+         |  +----------+                   |
+         |                                 |
+         +---------------------------------+
     ```
 
     Explanation
@@ -10108,98 +16589,231 @@ Answer: Walk through the string one character at a time. Each digit's numeric va
 
 2. **Write a C program to check whether a string is a Palindrome.** *[BUET Assistant Programmer 21.06.2025 compact it 1433 (ET: BUET)]*
 
-Answer: Compare characters from both ends moving inward. If every pair matches, the string is a palindrome.
+   Answer: Compare characters from **both ends moving inward**. If every pair matches, the string is a palindrome.
 
    ```c
-   #include <stdio.h>
-   #include <string.h>
+      #include <stdio.h>
+      #include <string.h>
 
-   int isPalindrome(char str[]) {
-       int left = 0, right = strlen(str) - 1;
-       while (left < right) {
-           if (str[left] != str[right])
-               return 0;                          // mismatch found
-           left++;
-           right--;
-       }
-       return 1;
-   }
+      int isPalindrome(char str[]) {
+          int left = 0, right = strlen(str) - 1;
 
-   int main(void) {
-       char str[100];
-       printf("Enter a string: ");
-       scanf("%s", str);
+          while (left < right) {
+              if (str[left] != str[right])
+                  return 0;                   /* mismatch -> not a palindrome */
+              left++;
+              right--;
+          }
+          return 1;                           /* every pair matched */
+      }
 
-       if (isPalindrome(str)) printf("%s is a Palindrome\n", str);
-       else                   printf("%s is not a Palindrome\n", str);
-       return 0;
-   }
+      int main(void) {
+          char str[100];
+          printf("Enter a string: ");
+          scanf("%s", str);
+
+          if (isPalindrome(str))
+              printf("\"%s\" IS a palindrome\n", str);
+          else
+              printf("\"%s\" is NOT a palindrome\n", str);
+
+          return 0;
+      }
    ```
 
-   - `"madam"` → m=m, a=a, pointers meet → palindrome.
-   - `"hello"` → h ≠ o at the first comparison → not a palindrome.
-   - Only `n/2` comparisons are needed, so the time complexity is `O(n)` with `O(1)` space.
-   - For case-insensitive checking, convert both characters with `tolower()` before comparing.
+   Dry run for `"madam"`
+   ```
+      index :  0  1  2  3  4
+      chars :  m  a  d  a  m
+               ^           ^
+             left        right
+   ```
+
+   | Pass | left | right | str[left] | str[right] | Match? |
+   |---|---|---|---|---|---|
+   | 1 | 0 | 4 | `m` | `m` | ✓ |
+   | 2 | 1 | 3 | `a` | `a` | ✓ |
+   | 3 | 2 | 2 | `left < right` false → **stop** | | **palindrome** |
+
+   Dry run for `"hello"`
+   ```
+      Pass 1 : left=0 'h' , right=4 'o'  ->  MISMATCH, return 0
+   ```
+   - Notice it stops at the **first** mismatch — it does not scan the whole string.
+
+   **Why `left < right` and not `left != right`**
+   ```
+      ODD length  : the middle character has nothing to compare
+                    against itself, and left meets right exactly.
+      EVEN length : left and right CROSS without ever being equal,
+                    so `left != right` would loop past the end.
+
+      `left < right` handles both correctly.
+   ```
+
+   Making it case-insensitive and ignoring spaces
+   ```c
+      #include <ctype.h>
+      while (left < right) {
+          while (left < right && !isalnum(str[left]))  left++;
+          while (left < right && !isalnum(str[right])) right--;
+          if (tolower(str[left]) != tolower(str[right])) return 0;
+          left++; right--;
+      }
+      /* now "A man, a plan, a canal: Panama" is a palindrome */
+   ```
+
+   Points to note
+   - Complexity: **O(n)** time, **O(1)** space. The alternative — reverse the string and `strcmp` — also works but needs **O(n)** extra memory.
+   - `scanf("%s", str)` stops at the first space. Use **`fgets(str, sizeof(str), stdin)`** to read a phrase.
 
 3. **Write a C program upper case to lower case conversion.** *[Dhaka Mass Transit Company Limited (DMTCL) Assistant Engineer (ICT) 27.01.2023 compact it 475 (ET: N/A)]*
 
-Answer: In ASCII, a lowercase letter is exactly 32 more than its uppercase counterpart (`'A'` = 65, `'a'` = 97).
+   Answer: In ASCII a lowercase letter is exactly **32 more** than its uppercase counterpart.
+   ```
+      'A' = 65        'a' = 97        97 - 65 = 32
+      'B' = 66        'b' = 98
+      ...
+      'Z' = 90        'z' = 122
 
-   ```c
-   #include <stdio.h>
-
-   int main(void) {
-       char str[100];
-       int i;
-
-       printf("Enter a string: ");
-       scanf("%s", str);
-
-       for (i = 0; str[i] != '\0'; i++) {
-           if (str[i] >= 'A' && str[i] <= 'Z')
-               str[i] = str[i] + 32;              // convert to lowercase
-       }
-
-       printf("Lowercase: %s\n", str);
-       return 0;
-   }
+      uppercase + 32  =  lowercase
    ```
 
-   - For input `HELLO World` the output is `hello world` — non-letter characters are left untouched by the range check.
-   - Equivalent forms: `str[i] = str[i] - 'A' + 'a';` or the library call `tolower(str[i])` from `<ctype.h>`.
-   - Time complexity `O(n)`, space `O(1)`.
+   ```c
+      #include <stdio.h>
+
+      int main(void) {
+          char str[100];
+          int i;
+
+          printf("Enter a string: ");
+          scanf("%s", str);
+
+          for (i = 0; str[i] != '\0'; i++) {
+              if (str[i] >= 'A' && str[i] <= 'Z')     /* only letters */
+                  str[i] = str[i] + 32;               /* to lowercase */
+          }
+
+          printf("Lowercase: %s\n", str);
+          return 0;
+      }
+   ```
+
+   Dry run for `"HeLLo123"`
+
+   | i | str[i] | Uppercase? | Becomes |
+   |---|---|---|---|
+   | 0 | `H` | Yes | `h` |
+   | 1 | `e` | No | `e` |
+   | 2 | `L` | Yes | `l` |
+   | 3 | `L` | Yes | `l` |
+   | 4 | `o` | No | `o` |
+   | 5–7 | `1 2 3` | No | unchanged |
+
+   ```
+      Enter a string: HeLLo123
+      Lowercase: hello123
+   ```
+
+   **Why the `if` test is essential**
+   ```
+      Without it, EVERY character gets 32 added :
+
+         '1' (49) + 32  =  'Q' (81)      digits become letters
+         '!' (33) + 32  =  'A' (65)      punctuation becomes letters
+
+      The test makes sure only A-Z are touched.
+   ```
+
+   Using the library function instead
+   ```c
+      #include <ctype.h>
+      for (i = 0; str[i] != '\0'; i++)
+          str[i] = tolower(str[i]);     /* leaves non-letters alone */
+   ```
+   - `tolower()` already ignores anything that is not an uppercase letter, so no `if` is needed.
+
+   The clearer arithmetic
+   ```c
+      str[i] = str[i] - 'A' + 'a';      /* same thing, but self-explanatory */
+   ```
+   - This says "take its position in the alphabet, and apply it to the lowercase alphabet" — far better than a bare `32`, which only works because ASCII happens to be laid out that way.
+
+   Points to note
+   - Complexity: **O(n)** time, **O(1)** space.
+   - For the reverse direction, **subtract** 32: `if (str[i] >= 'a' && str[i] <= 'z') str[i] -= 32;` — or simply use `toupper()`.
 
 4. **String reverse program but without without using the library function.** *[Sonali & Janata Bank Ltd. Assistant Database Administrator 2022 compact it 660 (ET: N/A)], [BREB Assistant Programmer 18.02.2023 compact it 468 (ET: N/A)]*
 
-Answer: Find the length manually, then swap the outer characters inward.
+   Answer: Without library functions, the length must be found by hand and the characters swapped from the two ends inward.
 
    ```c
-   #include <stdio.h>
+      #include <stdio.h>
 
-   int main(void) {
-       char str[100], temp;
-       int len = 0, i;
+      int main(void) {
+          char str[100], temp;
+          int len = 0, i;
 
-       printf("Enter a string: ");
-       scanf("%s", str);
+          printf("Enter a string: ");
+          scanf("%s", str);
 
-       while (str[len] != '\0')          // find length without strlen()
-           len++;
+          while (str[len] != '\0')          /* find the length - no strlen() */
+              len++;
 
-       for (i = 0; i < len / 2; i++) {   // swap from both ends
-           temp = str[i];
-           str[i] = str[len - 1 - i];
-           str[len - 1 - i] = temp;
-       }
+          for (i = 0; i < len / 2; i++) {   /* swap outer pairs inward */
+              temp = str[i];
+              str[i] = str[len - 1 - i];
+              str[len - 1 - i] = temp;
+          }
 
-       printf("Reversed string: %s\n", str);
-       return 0;
-   }
+          printf("Reversed string: %s\n", str);
+          return 0;
+      }
    ```
 
-   - For input `Bangladesh` the output is `hsedalgnaB`.
-   - The loop runs only `len/2` times; going all the way to `len` would swap everything back and undo the reversal.
-   - Time complexity `O(n)`, space `O(1)` — the reversal happens in place.
+   Dry run for `"HELLO"` (len = 5)
+   ```
+      index :  0  1  2  3  4
+      chars :  H  E  L  L  O
+   ```
+
+   | i | Swap positions | Characters swapped | String after |
+   |---|---|---|---|
+   | 0 | 0 ↔ 4 | `H` ↔ `O` | `OELLH` |
+   | 1 | 1 ↔ 3 | `E` ↔ `L` | `OLLEH` |
+   | — | `i < 5/2 = 2` is false → **stop** | | `OLLEH` |
+
+   ```
+      Enter a string: HELLO
+      Reversed string: OLLEH
+   ```
+
+   **Why the loop runs only to `len / 2`**
+   ```
+      Each pass swaps TWO characters, so n/2 passes cover all n.
+
+      Running the loop all the way to len would swap every pair
+      TWICE - putting the string back exactly as it started.
+
+      With an ODD length, integer division drops the middle
+      character, which is correct: it stays where it is.
+   ```
+
+   **How the length is found**
+   ```
+      Every C string ends with a hidden NULL character '\0' :
+
+         'H' 'E' 'L' 'L' 'O' '\0'
+                                ^ this is what stops the loop
+
+      That terminator is why strlen() is O(n) and not O(1) -
+      C does not store the length anywhere.
+   ```
+
+   Points to note
+   - Complexity: **O(n)** time, **O(1)** space — the reversal happens **in place**, with only a single `temp` character.
+   - A common mistake is writing `str[len - i]` instead of `str[len - 1 - i]`. The last valid index is `len − 1`; `str[len]` is the `'\0'` terminator.
+   - The same two-pointer idea also checks a palindrome, without reversing anything.
 
 5. **Write a C program to remove given character from string: Example input: programming and we want to remove: gram now output: proming without having the gram from string.** *[RPGCL Assistant Manager (ICT) 2022 compact it 652 (ET: BUET)]*
 
@@ -10309,38 +16923,71 @@ Answer: A valid IPv4 address has exactly four parts separated by dots, each part
 
 7. **Find occurrence of a Character in a string. String: Bangladesh is a big country. Sample Input: b, Output: 2 times Sample Input p, Output: Not foud this letter** *[BKSP Assistant Programmer 03.12.2022 compact it 729 (ET: N/A)]*
 
-Answer: The sample shows the search is case-insensitive — `'b'` matches both the capital `B` of "Bangladesh" and the small `b` of "big", giving 2.
+   Answer: The sample output shows the search is **case-insensitive** — searching for `'b'` matches both the capital `B` of "Bangladesh" and the small `b` of "big", which is why the answer is 2.
 
    ```c
-   #include <stdio.h>
-   #include <ctype.h>
+      #include <stdio.h>
+      #include <ctype.h>
 
-   int main(void) {
-       char str[] = "Bangladesh is a big country";
-       char ch;
-       int i, count = 0;
+      int main(void) {
+          char str[] = "Bangladesh is a big country";
+          char ch;
+          int i, count = 0;
 
-       printf("Enter a character to search: ");
-       scanf(" %c", &ch);
+          printf("Enter a character to search: ");
+          scanf(" %c", &ch);                   /* note the leading space */
 
-       for (i = 0; str[i] != '\0'; i++)
-           if (tolower(str[i]) == tolower(ch))
-               count++;
+          for (i = 0; str[i] != '\0'; i++) {
+              if (tolower(str[i]) == tolower(ch))     /* case-insensitive */
+                  count++;
+          }
 
-       if (count == 0)
-           printf("Not found this letter\n");
-       else
-           printf("%d times\n", count);
-       return 0;
-   }
+          if (count > 0)
+              printf("%d times\n", count);
+          else
+              printf("Not found this letter\n");
+
+          return 0;
+      }
    ```
 
-   Verification with the sample
-   - Input `b` → `B` in "Bangladesh" and `b` in "big" → `2 times`.
-   - Input `p` → no `p` anywhere in the sentence → `Not found this letter`.
+   Checking against the samples
+   ```
+      String : "Bangladesh is a big country"
+                ^                 ^
+                B                 b
 
-   - `scanf(" %c", &ch)` has a leading space, which skips any leftover newline in the input buffer.
-   - Time complexity `O(n)`, space `O(1)`.
+      Input 'b'  ->  2 times              ✓ matches the sample
+      Input 'p'  ->  Not found this letter ✓ matches the sample
+   ```
+
+   A few more searches
+
+   | Character | Occurrences | Where |
+   |---|---|---|
+   | `b` / `B` | **2** | **B**angladesh, **b**ig |
+   | `a` | 3 | B**a**nglades**h**… (Bangladesh ×2, "a") |
+   | `n` | 3 | Ba**n**gladesh, cou**n**try… |
+   | `p` | **0** | "Not found this letter" |
+
+   **The space in `scanf(" %c", &ch)`**
+   ```
+      Without the leading space, scanf reads the NEWLINE left
+      behind by the previous input, and `ch` becomes '\n'.
+
+      The space tells scanf to SKIP all whitespace first.
+      This is one of the most common beginner bugs in C.
+   ```
+
+   For a **case-sensitive** count instead
+   ```c
+      if (str[i] == ch) count++;        /* 'b' would then give 1 */
+   ```
+   - Which behaviour is wanted depends on the question. Here the sample output settles it: 2 means case-insensitive.
+
+   Points to note
+   - Complexity: **O(n)** time, **O(1)** space — one pass through the string.
+   - `tolower()` comes from **`<ctype.h>`** and leaves non-letters unchanged, so it is safe to apply to every character.
 
 8. **What is the purpose of '\0' character in C?** *[BCC CA Monitoring System Project 2021 compact it 830 (ET: N/A)]*
 
@@ -10367,58 +17014,145 @@ Answer: `'\0'` is the null character, and its purpose is to mark the END of a st
 
 9. **(c) Write down a program to find length of a string without using any library function.** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 892 (ET: N/A)]*
 
-Answer: Count characters until the null terminator is reached.
+   Answer: Count characters until the **null terminator** `'\0'` is reached.
 
    ```c
-   #include <stdio.h>
+      #include <stdio.h>
 
-   int stringLength(char str[]) {
-       int count = 0;
-       while (str[count] != '\0')       // stop at the terminator
-           count++;
-       return count;
-   }
+      int stringLength(char str[]) {
+          int count = 0;
+          while (str[count] != '\0')       /* stop at the terminator */
+              count++;
+          return count;
+      }
 
-   int main(void) {
-       char str[100];
-       printf("Enter a string: ");
-       scanf("%s", str);
-       printf("Length = %d\n", stringLength(str));
-       return 0;
-   }
+      int main(void) {
+          char str[100];
+          printf("Enter a string: ");
+          scanf("%s", str);
+          printf("Length = %d\n", stringLength(str));
+          return 0;
+      }
    ```
 
-   - For `"Bangladesh"` the result is `10`. The `'\0'` itself is not counted, which is exactly how `strlen()` behaves.
-   - Pointer version: `int len(char *s){ char *p = s; while(*p) p++; return p - s; }`
-   - Time complexity `O(n)`, space `O(1)`.
+   Dry run for `"HELLO"`
+   ```
+      memory :  'H'  'E'  'L'  'L'  'O'  '\0'
+      index  :   0    1    2    3    4     5
+                                           ^
+                                   the loop stops here
+   ```
+
+   | count | str[count] | Is it `'\0'`? | Action |
+   |---|---|---|---|
+   | 0 | `H` | No | count → 1 |
+   | 1 | `E` | No | count → 2 |
+   | 2 | `L` | No | count → 3 |
+   | 3 | `L` | No | count → 4 |
+   | 4 | `O` | No | count → 5 |
+   | 5 | `\0` | **Yes** | **return 5** |
+
+   ```
+      Enter a string: HELLO
+      Length = 5
+   ```
+
+   **What the null terminator actually is**
+   ```
+      C does NOT store a string's length anywhere. Instead,
+      every string ends with a hidden character '\0' (value 0).
+
+      That single convention explains a great deal of C :
+
+      - strlen() is O(n), not O(1) - it must walk to the end
+      - a char[6] is needed to hold "HELLO" (5 + the '\0')
+      - forgetting the terminator makes functions read past
+        the end of the array - a classic buffer overrun
+   ```
+
+   The pointer version
+   ```c
+      int stringLength(char *str) {
+          char *p = str;
+          while (*p) p++;          /* walk to the terminator */
+          return p - str;          /* pointer difference = length */
+      }
+   ```
+
+   Points to note
+   - Complexity: **O(n)** time, **O(1)** space.
+   - The library equivalent is **`strlen()`** from `<string.h>`, which returns a `size_t` — printed with `%zu`, not `%d`.
+   - `while (str[count] != '\0')` can be written simply as `while (str[count])`, since `'\0'` is zero and therefore false.
 
 10. **Write a program to read a character “lower case ” and convert it into upper case.** *[BAUST Assistant Programmer 2021 compact it 918-919 (ET: N/A)]*
 
-Answer: An uppercase letter is 32 less than its lowercase counterpart in ASCII.
+   Answer: In ASCII an uppercase letter is exactly **32 less** than its lowercase counterpart.
+   ```
+      'a' = 97        'A' = 65        97 - 65 = 32
+      'z' = 122       'Z' = 90
 
-    ```c
-    #include <stdio.h>
+      lowercase - 32  =  uppercase
+   ```
 
-    int main(void) {
-        char ch;
+   ```c
+      #include <stdio.h>
 
-        printf("Enter a lowercase character: ");
-        scanf(" %c", &ch);
+      int main(void) {
+          char ch;
 
-        if (ch >= 'a' && ch <= 'z') {
-            ch = ch - 32;                // convert to uppercase
-            printf("Uppercase: %c\n", ch);
-        }
-        else {
-            printf("Not a lowercase letter\n");
-        }
-        return 0;
-    }
-    ```
+          printf("Enter a lowercase character: ");
+          scanf(" %c", &ch);                  /* note the leading space */
 
-    - For input `d` the output is `D`, since `'d'` is 100 and `100 − 32 = 68`, which is `'D'`.
-    - The range check prevents nonsense results for digits or symbols.
-    - Equivalent library call: `toupper(ch)` from `<ctype.h>`, which is safer because it does not depend on the character set being ASCII.
+          if (ch >= 'a' && ch <= 'z') {
+              ch = ch - 32;                   /* convert to uppercase */
+              printf("Uppercase: %c\n", ch);
+          }
+          else {
+              printf("Not a lowercase letter\n");
+          }
+
+          return 0;
+      }
+   ```
+
+   Sample runs
+   ```
+      Enter a lowercase character: g
+      Uppercase: G                    ('g' = 103 , 103 - 32 = 71 = 'G')
+
+      Enter a lowercase character: K
+      Not a lowercase letter
+
+      Enter a lowercase character: 5
+      Not a lowercase letter
+   ```
+
+   **The leading space in `scanf(" %c", &ch)`**
+   ```
+      Without it, scanf picks up the NEWLINE character left in
+      the input buffer by a previous read, and ch becomes '\n'.
+
+      The space tells scanf "skip any whitespace first".
+      This is one of the most common beginner bugs in C, and
+      it affects %c only - %d and %s skip whitespace already.
+   ```
+
+   The clearer arithmetic
+   ```c
+      ch = ch - 'a' + 'A';       /* same result, self-explanatory */
+   ```
+   - This says "find its position in the lowercase alphabet, then apply that position to the uppercase alphabet" — far better than a bare `32`, which only works because of how ASCII happens to be arranged.
+
+   The library version
+   ```c
+      #include <ctype.h>
+      printf("Uppercase: %c\n", toupper(ch));    /* leaves non-letters alone */
+   ```
+
+   Points to note
+   - Complexity: **O(1)** — a single subtraction.
+   - To convert a whole **string**, loop over it: `for (i = 0; s[i]; i++) s[i] = toupper(s[i]);`
+   - For the opposite direction, **add** 32, or use `tolower()`.
 
 11. **Given a IPv4 address string, write C/C++/JAVA code to show the class the IP address belongs to.** *[Rupali Bank Limited Assistant Network Engineer (ANE) 2021 compact it 923-924 (ET: CTI)]*
    Sample Input: 192.168.0.0
@@ -10508,43 +17242,91 @@ Answer: Strings are compared with `strcmp()` and swapped with `strcpy()`, becaus
 
 13. **(a) Write an algorithm to find Palindrome number.** *[BPSC Assistant Programmer (ICT) 2019 compact it 1140 (ET: N/A)]*
 
-Answer: A palindrome number reads the same forwards and backwards, such as 121, 1331 or 12321.
+   Answer: A **palindrome number** reads the same forwards and backwards — 121, 1331, 12321, 7.
 
-    Algorithm
-    ```
-    Step 1: Start
-    Step 2: Read n
-    Step 3: set original = n, reversed = 0
-    Step 4: while n != 0 do
-                remainder = n mod 10
-                reversed  = reversed × 10 + remainder
-                n = n / 10
-            end while
-    Step 5: if original = reversed then
-                print "Palindrome"
-            else
-                print "Not Palindrome"
-    Step 6: Stop
-    ```
+   **Algorithm**
+   ```
+      Step 1: Start
+      Step 2: Read n
+      Step 3: set original = n , reversed = 0
+      Step 4: while n != 0 do
+                   remainder = n mod 10
+                   reversed  = reversed x 10 + remainder
+                   n         = n / 10
+              end while
+      Step 5: if original = reversed then
+                   print "Palindrome"
+              else
+                   print "Not a palindrome"
+      Step 6: Stop
+   ```
 
-    Implementation
-    ```c
-    int isPalindrome(int n) {
-        int original = n, reversed = 0;
-        while (n != 0) {
-            reversed = reversed * 10 + (n % 10);
-            n /= 10;
-        }
-        return (original == reversed);
-    }
-    ```
+   **Why `original` must be saved first**
+   ```
+      The loop DESTROYS n by dividing it down to 0.
+      Without a saved copy there is nothing left to compare
+      the reversed value against.
+   ```
 
-    Trace for n = 121
-    - `reversed`: 1 → 12 → 121
-    - `original = 121` equals `reversed = 121`, so it is a palindrome.
+   Dry run for `n = 121`
 
-    - Note the original must be saved before the loop, because `n` is destroyed by the repeated division.
-    - Time complexity `O(d)` where `d` is the number of digits.
+   | Pass | n | remainder | reversed = rev×10 + r | n = n/10 |
+   |---|---|---|---|---|
+   | start | 121 | — | **0** | — |
+   | 1 | 121 | 1 | 0×10 + 1 = **1** | 12 |
+   | 2 | 12 | 2 | 1×10 + 2 = **12** | 1 |
+   | 3 | 1 | 1 | 12×10 + 1 = **121** | 0 → stop |
+
+   ```
+      original = 121 , reversed = 121   ->  PALINDROME
+   ```
+
+   Dry run for `n = 123`
+   ```
+      reversed builds up as 3 -> 32 -> 321
+      original = 123 , reversed = 321   ->  NOT a palindrome
+   ```
+
+   The program
+   ```c
+      #include <stdio.h>
+
+      int main(void) {
+          int n, original, reversed = 0, remainder;
+
+          printf("Enter a number: ");
+          scanf("%d", &n);
+          original = n;                    /* save a copy */
+
+          while (n != 0) {
+              remainder = n % 10;
+              reversed = reversed * 10 + remainder;
+              n /= 10;
+          }
+
+          if (original == reversed)
+              printf("%d is a palindrome\n", original);
+          else
+              printf("%d is NOT a palindrome\n", original);
+
+          return 0;
+      }
+   ```
+
+   A few examples
+
+   | Number | Reversed | Palindrome? |
+   |---|---|---|
+   | 121 | 121 | **Yes** |
+   | 1331 | 1331 | **Yes** |
+   | 7 | 7 | **Yes** (single digit) |
+   | 123 | 321 | No |
+   | 10 | 1 | No |
+
+   Points to note
+   - Complexity: **O(d)** time where d is the digit count, **O(1)** space.
+   - **Negative numbers are never palindromes** under this definition, because the minus sign is at the front only. A careful program rejects them first.
+   - A **string** palindrome is checked differently and more cheaply — two pointers moving inward, with no reversal needed at all.
 
 14. **Check string str2 is superscript of string str1.** *[NESCO Manager (Software) 2018 compact it 1209-1210 (ET: N/A)]*
 
@@ -10592,7 +17374,7 @@ Answer: A palindrome number reads the same forwards and backwards, such as 121, 
     }
     ```
 
-    - Time complexity `O(n)`, space `O(n)` for the pattern buffer.  <!-- verify -->
+    - Time complexity `O(n)`, space `O(n)` for the pattern buffer.
     - Note: the question wording is ambiguous and only two sample cases were given, so this reading is inferred from them.
 
 15. **String - Find frequency of each character.** *[Huo Academy Coding Practice Set habib collection 60 (ET: N/A)]*
@@ -10646,29 +17428,90 @@ Answer:
 
 16. **Write a function that takes a string as input and changes each alphabetic character to the next character. Non-alphabetic characters should remain unchanged while maintaining case sensitivity. Also mention the time complexity of your solution.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
-    Answer:
-    ```c
-    void shiftChars(char *str) {
-        for (int i = 0; str[i] != '\0'; i++) {
-            char c = str[i];
-            if (c >= 'a' && c <= 'z')
-                str[i] = (c == 'z') ? 'a' : c + 1;
-            else if (c >= 'A' && c <= 'Z')
-                str[i] = (c == 'Z') ? 'A' : c + 1;
-            // non-alphabetic characters are left as they are
-        }
-    }
-    ```
+   Answer:
 
-    Sample run
-    ```
-    Input:  Hello, World! 2025
-    Output: Ifmmp, Xpsme! 2025
-    ```
+   ```c
+      #include <stdio.h>
 
-    - Walk the string once. If the character is a lowercase or uppercase letter, move it to the next letter in that same case; digits, spaces and punctuation are copied through unchanged.
-    - `z` wraps back to `a`, and `Z` wraps back to `A`, so the shift stays inside the alphabet instead of running into the next symbol in the ASCII table.
-    - Time complexity: O(n), one pass over the string of length n. Space complexity: O(1) extra, since the shift is done in place.
+      void shiftChars(char *str) {
+          for (int i = 0; str[i] != '\0'; i++) {
+              char c = str[i];
+              if (c >= 'a' && c <= 'z')
+                  str[i] = (c == 'z') ? 'a' : c + 1;    /* wrap z -> a */
+              else if (c >= 'A' && c <= 'Z')
+                  str[i] = (c == 'Z') ? 'A' : c + 1;    /* wrap Z -> A */
+              /* non-alphabetic characters are left untouched */
+          }
+      }
+
+      int main(void) {
+          char str[200];
+          printf("Enter a string: ");
+          fgets(str, sizeof(str), stdin);
+
+          shiftChars(str);
+          printf("Shifted: %s", str);
+          return 0;
+      }
+   ```
+
+   Worked example
+   ```
+      Input  :  Hello, World! xyz XYZ 123
+      Output :  Ifmmp, Xpsme! yza YZA 123
+   ```
+
+   | Character | Category | Becomes | Why |
+   |---|---|---|---|
+   | `H` | uppercase | `I` | `H` + 1 |
+   | `e` | lowercase | `f` | `e` + 1 |
+   | `,` | other | `,` | unchanged |
+   | `z` | lowercase, last | **`a`** | wraps around |
+   | `Z` | uppercase, last | **`A`** | wraps around |
+   | `1` | digit | `1` | unchanged |
+
+   **The three requirements, each handled by one piece of code**
+   ```
+      1. "changes each alphabetic character to the next"
+             ->   c + 1
+
+      2. "maintaining case sensitivity"
+             ->   two SEPARATE ranges, a-z and A-Z, so that
+                  'z' wraps to 'a' and not to 'A'
+
+      3. "non-alphabetic characters remain unchanged"
+             ->   no `else` branch at all - anything that
+                  matches neither range is simply skipped
+   ```
+
+   **Why the wrap-around matters**
+   ```
+      Without the z -> a check :
+
+         'z' is 122 ,  122 + 1 = 123 = '{'
+
+      The string would gain a brace instead of a letter.
+      The same applies to 'Z' (90) becoming '[' (91).
+   ```
+
+   A shorter form using modulo
+   ```c
+      if (c >= 'a' && c <= 'z') str[i] = 'a' + (c - 'a' + 1) % 26;
+      if (c >= 'A' && c <= 'Z') str[i] = 'A' + (c - 'A' + 1) % 26;
+   ```
+   - Generalises immediately to a **Caesar cipher** with any shift: replace the `1` with `k`.
+
+   **Time complexity**
+   ```
+      Time  : O(n)   - each character is visited exactly once,
+                       and the work per character is constant
+      Space : O(1)   - the string is modified IN PLACE;
+                       no extra array is allocated
+   ```
+
+   Points to note
+   - `fgets` is used instead of `scanf("%s")` because the string may contain **spaces**, which `scanf("%s")` would cut at.
+   - This is exactly a **Caesar cipher with shift 1**. Shift 13 gives ROT13, which is its own inverse.
 
 ## Formula-Based Series (Practice) (5)
 
