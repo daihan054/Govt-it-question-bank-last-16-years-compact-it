@@ -27,10 +27,10 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **2 / 24** |
-| Questions elaborated | **381 / 3500** |
-| Mermaid blocks removed | **37 / 259** |
-| Images in `written-answers/images/` | **34** |
+| Files done | **3 / 24** |
+| Questions elaborated | **589 / 3500** |
+| Mermaid blocks removed | **47 / 259** |
+| Images in `written-answers/images/` | **37** |
 
 ## How to resume
 
@@ -61,8 +61,8 @@ For **every single question**, in this order:
 |---|---|---|---:|---:|---|---|
 | 1 | 0 | ai-and-ml.md | 70 | 7 | **done** | — |
 | 2 | 1 | database.md | 312 | 30 | **done** | — |
-| 3 | 1 | computer-fundamental.md | 208 | 10 | **next** | |
-| 4 | 1 | operating-system.md | 217 | 14 | todo | |
+| 3 | 1 | computer-fundamental.md | 208 | 10 | **done** | — |
+| 4 | 1 | operating-system.md | 217 | 14 | **next** | |
 | 5 | 2 | c-programming.md | 303 | 18 | todo | |
 | 6 | 2 | computer-networks.md | 565 | 25 | todo | |
 | 7 | 3 | software-engineering.md | 158 | 71 | todo | |
@@ -90,6 +90,7 @@ For **every single question**, in this order:
 |---|---:|---|---|---|---:|
 | ai-and-ml.md | 70 | 173 → **420** | 26 → **1** | 7 → **0** | 17 |
 | database.md | 312 | 132 → **365** | 172 → **0** | 30 → **0** | 34 |
+| computer-fundamental.md | 208 | 150 → **265** | 104 → **1** | 10 → **0** | 3 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -111,6 +112,27 @@ vs TRUNCATE · Horizontal and Vertical Scaling · Indexing in Databases · B-Tre
 SQL Trigger · SQL Join · ACID Properties · Data Warehousing · What is Big Data ·
 Distributed Database System · SQL vs NoSQL · SQL vs NoSQL vs NewSQL · CHAR vs VARCHAR ·
 Introduction to JDBC · Metadata in DBMS · Data Independence · Strong and Weak Entity.
+
+GfG pages read for `computer-fundamental.md`: TCP/IP Model · CSMA · Generations of
+Computer · RAID · IoT · XML Basics · DHCP · Paging in Operating System · Static vs
+Dynamic Web Pages · Malware and its Types · Requirements Elicitation · Types of Network
+Topology · Protocol Data Unit (PDU) · Linear vs Non-Linear Data Structures · Web 1.0 /
+2.0 / 3.0 · Blockchain Technology Introduction · Software and its Types · BIOS Full Form
+· Excel IF Function · Logic Families (TTL/CMOS/ECL).
+
+Not on GfG (or its page too thin), so read from the best source available: IBM "Big
+Blue" origin, Windows codename Longhorn, Larry Tesler and cut/copy/paste, Bijoy and
+Avro, VGA/EGA display standards, COBOL and FORTRAN history, LTE, GARP (both meanings)
+and ACNS, plus the non-IT strays in this file — Bangla grammar (বাগধারা, উপসর্গ, বাচ্য,
+শুদ্ধ বানান), English grammar, the seven maths problems, and the GK items (BCC 1990,
+ICT Division 2011, SAARC, E-7, Bangladesh five-year plans, Teknaf solar plant, Rohingya).
+
+Two honest flags recorded in the answers themselves, rather than guessed at:
+`ACNS` could not be confirmed as a standard networking acronym, and questions 71–74 are
+printed with their first octet missing (`168.0.1`, `0.0.5`, `0.0.1`, `16.0.10`) — almost
+certainly `192.`168.0.1, `10.`0.0.5, `127.`0.0.1 and `172.`16.0.10, where the first
+octet was swallowed as the list number. The question lines cannot be fixed without
+breaking byte-identity, so each answer states the problem and answers both readings.
 
 Not on GfG, so read from the best source available (per the master rule):
 QPSK / BER-vs-Eb/N0 curves, federated learning, Wi-Fi WPA3 detail, database backup
