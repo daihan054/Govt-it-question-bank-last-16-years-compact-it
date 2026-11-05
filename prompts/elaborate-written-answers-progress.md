@@ -27,10 +27,10 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **1 / 24** |
-| Questions elaborated | **69 / 3500** |
-| Mermaid blocks removed | **7 / 259** |
-| Images in `written-answers/images/` | **17** |
+| Files done | **2 / 24** |
+| Questions elaborated | **381 / 3500** |
+| Mermaid blocks removed | **37 / 259** |
+| Images in `written-answers/images/` | **34** |
 
 ## How to resume
 
@@ -60,8 +60,8 @@ For **every single question**, in this order:
 | # | Wave | File | Q | Mermaid | Status | Resume at |
 |---|---|---|---:|---:|---|---|
 | 1 | 0 | ai-and-ml.md | 70 | 7 | **done** | — |
-| 2 | 1 | database.md | 312 | 30 | **next** | |
-| 3 | 1 | computer-fundamental.md | 208 | 10 | todo | |
+| 2 | 1 | database.md | 312 | 30 | **done** | — |
+| 3 | 1 | computer-fundamental.md | 208 | 10 | **next** | |
 | 4 | 1 | operating-system.md | 217 | 14 | todo | |
 | 5 | 2 | c-programming.md | 303 | 18 | todo | |
 | 6 | 2 | computer-networks.md | 565 | 25 | todo | |
@@ -89,6 +89,7 @@ For **every single question**, in this order:
 | File | Q | median words | thin (<150w) | mermaid | images |
 |---|---:|---|---|---|---:|
 | ai-and-ml.md | 70 | 173 → **420** | 26 → **1** | 7 → **0** | 17 |
+| database.md | 312 | 132 → **365** | 172 → **0** | 30 → **0** | 34 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -102,9 +103,19 @@ Learning · ANN vs BNN · Data Mining · Metrics for ML Model · Training vs Tes
 Validation · Decision Tree · Generative AI · Underfitting and Overfitting ·
 Informed vs Uninformed Search · K-Means · Alpha-Beta Pruning · Apriori · Ensemble Methods.
 
+GfG pages read for `database.md`: Types of Keys in Relational Model · Primary vs Foreign
+Key · SQL Constraints · Super Key vs Candidate Key · DDL/DQL/DML/DCL/TCL Commands ·
+File System vs DBMS · HTTP vs HTTPS · DBMS Architecture 2-level 3-level · SQL Views ·
+Introduction of ER Model · ER to Relational Mapping · Relational Model · DELETE vs DROP
+vs TRUNCATE · Horizontal and Vertical Scaling · Indexing in Databases · B-Tree · B+ Tree ·
+SQL Trigger · SQL Join · ACID Properties · Data Warehousing · What is Big Data ·
+Distributed Database System · SQL vs NoSQL · SQL vs NoSQL vs NewSQL · CHAR vs VARCHAR ·
+Introduction to JDBC · Metadata in DBMS · Data Independence · Strong and Weak Entity.
+
 Not on GfG, so read from the best source available (per the master rule):
-QPSK / BER-vs-Eb/N0 curves, federated learning, Wi-Fi WPA3 detail, and the
-non-IT strays (Deep Blue, Android, Vitamin D, Bangladesh screen-time and TVET data).
+QPSK / BER-vs-Eb/N0 curves, federated learning, Wi-Fi WPA3 detail, database backup
+types (full/differential/incremental, hot/cold), embedded SQL, and the non-IT strays
+(Deep Blue, Android, Vitamin D, Bangladesh screen-time and TVET data).
 
 The one remaining thin answer is question 4 of *Machine Learning Concepts* —
 `AI related Question [সম্পূর্ণ প্রশ্ন সংগ্রহ করা সম্ভব হয়নি]`. The question text itself
@@ -120,6 +131,17 @@ count unchanged · zero mermaid · every `images/...` path resolves and no remot
 sources · no `^\d+\.\s` at column 0 inside an answer · code fences balanced ·
 heading counts equal real counts · every TOC anchor resolves · TOC order == body
 order · top-level counts descending.
+
+### Bugs the verifier caught (both would have silently broken RULE 1)
+
+1. **Code fence closed at the wrong indentation** in `ai-and-ml.md` — a fence opened
+   with 3 spaces was closed at column 0. The question count read **70 → 38**. Fixed,
+   and both scratchpad scripts now treat indented fences as fences.
+2. **A replace whose end-marker matched its own start-marker** — `"   ```"` matched the
+   opening ` ```mermaid ` fence, so the data-warehouse image block was written over the
+   first question's ` ```sql ` fence instead. Caught by the count check, fixed.
+3. **One body file spliced into two different sections** — `NoSQL Q1` and `JDBC Q2`
+   received each other's answers. Caught by reading the output back; both rewritten.
 
 ## Notes / deferred items
 
