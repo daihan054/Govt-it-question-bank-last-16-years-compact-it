@@ -58,6 +58,16 @@ reset_at=0
 [ -f "$STATE" ] && reset_at=$(grep -E '^reset_at=' "$STATE" 2>/dev/null | tail -1 | cut -d= -f2)
 [ -z "${reset_at:-}" ] && reset_at=0
 
+# Claude Code caches its own usage figures in ~/.claude.json. If a window is at
+# 100% with a reset time still in the future, take that reset time directly -
+# it is exact, and we learn it without spending a request.
+live=$("$REPO/scripts/usage-limit-status.sh" 2>/dev/null | grep -oE 'LIMIT_REACHED reset_epoch=[0-9]+' | tail -1 | cut -d= -f2)
+if [ -n "${live:-}" ] && [ "$live" -gt "$now" ] && [ "$live" -gt "$reset_at" ]; then
+  note "~/.claude.json reports a maxed-out window resetting $(date -r "$live" '+%Y-%m-%d %H:%M')"
+  reset_at=$live
+  printf 'reset_at=%s\nstatus=limit-hit\nsource=claude-json\nlast_change=%s\n' "$live" "$stamp" > "$STATE"
+fi
+
 if [ "$reset_at" -gt "$now" ]; then
   left=$(( (reset_at - now + 59) / 60 ))
   note "usage limit still active - ${left} min left (resets $(date -r "$reset_at" '+%Y-%m-%d %H:%M'))"
