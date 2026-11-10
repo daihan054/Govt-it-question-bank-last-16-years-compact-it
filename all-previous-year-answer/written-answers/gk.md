@@ -2399,215 +2399,765 @@ Answer: রাশিয়া-ইউক্রেন যুদ্ধের (শ�
 
 1. **2026 সালে ফিফা ফুটবল বিশ্বকাপ কোথায় হবে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
 
-Answer: যৌথভাবে উত্তর আমেরিকার ৩টি দেশে অনুষ্ঠিত হবে — যুক্তরাষ্ট্র, কানাডা এবং মেক্সিকো।
+
+Answer: **২০২৬ সালের ফিফা বিশ্বকাপ যৌথভাবে তিনটি দেশে অনুষ্ঠিত হয়** — **যুক্তরাষ্ট্র, কানাডা ও মেক্সিকো**।
+
+- **এটি ছিল ইতিহাসের প্রথম বিশ্বকাপ যা তিনটি দেশ মিলে আয়োজন করেছে** (এর আগে ২০০২ সালে জাপান ও দক্ষিণ কোরিয়া যৌথভাবে আয়োজন করেছিল, কিন্তু সেটি ছিল দুই দেশ)।
+- **দল সংখ্যা বেড়েছে:** আগের ৩২ দলের বদলে এবারই প্রথম **৪৮টি দল** অংশ নেয়; মোট ম্যাচ **১০৪টি**, ভেন্যু **১৬টি শহর** (যুক্তরাষ্ট্রে ১১টি, মেক্সিকো ও কানাডায় ৩ ও ২টি)।
+- **ফলাফল:** ফাইনাল অনুষ্ঠিত হয় **১৯ জুলাই ২০২৬**, নিউ জার্সির **মেটলাইফ স্টেডিয়ামে**। **স্পেন আর্জেন্টিনাকে অতিরিক্ত সময়ে ১–০ গোলে হারিয়ে দ্বিতীয়বারের মতো বিশ্বচ্যাম্পিয়ন** হয় (প্রথমবার ২০১০)। জয়সূচক গোলটি করেন বদলি খেলোয়াড় **ফেরান তোরেস**। তৃতীয় হয় **ইংল্যান্ড**।
+- **উদ্বোধনী ম্যাচ** হয় মেক্সিকোর ঐতিহাসিক **আজতেকা স্টেডিয়ামে** — এই মাঠেই ১৯৭০ ও ১৯৮৬ সালের ফাইনাল হয়েছিল।
+- **পরের আসর:** **২০৩০ বিশ্বকাপ** আয়োজন করবে **স্পেন, পর্তুগাল ও মরক্কো**, সঙ্গে শতবার্ষিকী উপলক্ষে তিনটি ম্যাচ হবে **উরুগুয়ে, আর্জেন্টিনা ও প্যারাগুয়েতে**; **২০৩৪ বিশ্বকাপ** হবে **সৌদি আরবে**।
+
+*(তথ্য হালনাগাদ: ২০২৬।)*
 
 2. **Carlos Ancelotti কোন দেশের কোন ক্লাবের ম্যানেজার?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
 
-Answer: তিনি ইতালির নাগরিক এবং স্প্যানিশ ফুটবল ক্লাব রিয়াল মাদ্রিদ (Real Madrid)-এর প্রধান ম্যানেজার/কোচ।
+
+Answer: প্রশ্নে নামটি ‘কার্লোস’ লেখা থাকলেও সঠিক নাম **কার্লো আনচেলত্তি (Carlo Ancelotti)** — তিনি **ইতালির নাগরিক**।
+
+- **প্রশ্নটি যে সময়ের (২০২৪):** তখন তিনি **স্পেনের ক্লাব রিয়াল মাদ্রিদের** প্রধান কোচ ছিলেন। ২০২১ থেকে ২০২৫ পর্যন্ত এই দায়িত্বে ছিলেন।
+- **বর্তমান অবস্থা (২০২৬):** **২০২৫ সালের মে মাসে** তিনি রিয়াল মাদ্রিদ ছেড়ে **ব্রাজিল জাতীয় ফুটবল দলের প্রধান কোচ** হিসেবে যোগ দেন — ব্রাজিলের ইতিহাসে **প্রথম পূর্ণকালীন বিদেশি কোচ**। ২০২৬ সালে তাঁর চুক্তি **২০৩০ সাল পর্যন্ত** বাড়ানো হয়েছে।
+- **কেন তিনি বিখ্যাত:** তিনি **উয়েফা চ্যাম্পিয়নস লিগ ৫ বার জেতা একমাত্র কোচ** (এসি মিলানের হয়ে ২ বার, রিয়াল মাদ্রিদের হয়ে ৩ বার) এবং ইউরোপের **পাঁচটি শীর্ষ লিগেই** (ইতালি, ইংল্যান্ড, স্পেন, ফ্রান্স, জার্মানি) শিরোপা জেতা একমাত্র কোচ।
+- খেলোয়াড় হিসেবেও তিনি এসি মিলানের হয়ে দুবার ইউরোপিয়ান কাপ জিতেছেন এবং ইতালির জাতীয় দলে খেলেছেন।
+
+*(তথ্য হালনাগাদ: ২০২৬।)*
 
 3. **টেস্ট ক্রিকেটে এখন পর্যন্ত কোন কোন বোলার 700 উইকেট লাভ করেছে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
 
-Answer: ৩ জন বোলার:
-    - ১. মুত্তিয়া মুরালিধরন (শ্রীলঙ্কা — ৮০০ উইকেট)
-    - ২. শেন ওয়ার্ন (অস্ট্রেলিয়া — ৭০৮ উইকেট)
-    - ৩. জেমস অ্যান্ডারসন (ইংল্যান্ড — ৭০০+ উইকেট)
+
+Answer: টেস্ট ক্রিকেটে **৭০০ বা তার বেশি উইকেট** নিয়েছেন **মাত্র ৩ জন বোলার** —
+
+| # | বোলার | দেশ | উইকেট | ধরন |
+|---|---|---|---|---|
+| ১ | **মুত্তিয়া মুরালিধরন** | শ্রীলঙ্কা | **৮০০** | অফ স্পিন |
+| ২ | **শেন ওয়ার্ন** | অস্ট্রেলিয়া | **৭০৮** | লেগ স্পিন |
+| ৩ | **জেমস অ্যান্ডারসন** | ইংল্যান্ড | **৭০৪** | ডানহাতি ফাস্ট-মিডিয়াম |
+
+- **মুরালিধরন** টেস্ট ইতিহাসের সর্বোচ্চ উইকেটশিকারি; ১৩৩ টেস্টে ৮০০ উইকেট। তিনি একদিনের ক্রিকেটেও সর্বোচ্চ উইকেটের (৫৩৪) মালিক।
+- **শেন ওয়ার্ন** ১৪৫ টেস্টে ৭০৮ উইকেট নেন এবং লেগ স্পিনকে আবার জনপ্রিয় করে তোলেন। ২০২২ সালে তিনি মারা যান।
+- **জেমস অ্যান্ডারসন** **একমাত্র পেস বোলার** যিনি ৭০০ উইকেটের ক্লাবে ঢুকেছেন। ২০২৪ সালের জুলাইয়ে লর্ডসে শেষ টেস্ট খেলে অবসর নেন — ১৮৮ টেস্টে ৭০৪ উইকেট, যা ফাস্ট বোলারদের মধ্যে সর্বোচ্চ।
+- **পরবর্তী অবস্থানগুলো:** **অনিল কুম্বলে** (ভারত, ৬১৯) ও **স্টুয়ার্ট ব্রড** (ইংল্যান্ড, ৬০৪) — ৬০০ পেরোনো বাকি দুজন।
+- **মনে রাখার সূত্র:** ৭০০+ ক্লাবে **দুজন স্পিনার, একজন পেসার**।
+
+*(তথ্য হালনাগাদ: ২০২৬।)*
 
 4. **Who will host the T20 World Cup 2024?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 323 (ET: BIBM)]*
 
-Answer: Jointly hosted by the United States (USA) and the West Indies.
+
+Answer: The **ICC Men's T20 World Cup 2024** was **jointly hosted by the West Indies and the United States of America**.
+
+- It ran from **1 to 29 June 2024**, and it was the **first ICC World Cup ever held (partly) in the USA** — matches were played in **New York, Dallas and Lauderhill**, alongside Caribbean venues in Barbados, Guyana, Antigua, St Lucia, St Vincent and Trinidad.
+- **Biggest ever edition:** **20 teams** took part, up from 16 — the largest T20 World Cup so far.
+- **Winner:** **India** beat **South Africa** by **7 runs** in the final at **Kensington Oval, Barbados**, ending a 13-year ICC trophy drought. **Virat Kohli** was Player of the Match and **Jasprit Bumrah** Player of the Tournament.
+- The USA, playing as co-host on debut, famously beat **Pakistan** in a Super Over and reached the Super 8 stage.
+- **Next editions:** the **2026 T20 World Cup** was hosted by **India and Sri Lanka**.
 
 5. **How many country participated in cricket world cup 2023?** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 529 (ET: MIST)]*
 
-Answer: 10 countries.
+
+Answer: **10 countries** took part in the **ICC Cricket World Cup 2023**, held in **India** from **5 October to 19 November 2023**.
+
+- **The 10 teams:** India (host), Australia, England, South Africa, New Zealand, Pakistan, Bangladesh, Sri Lanka, Afghanistan and the Netherlands.
+- **Format:** a **single round-robin league** — every team played all nine others, so each side played 9 matches. The top four went to the semi-finals. Total matches: **48**.
+- **Result:** **Australia beat India by 6 wickets** in the final at the **Narendra Modi Stadium, Ahmedabad**, winning their **6th title** — the most by any country. **Travis Head** scored 137 and was Player of the Match; **Virat Kohli** was Player of the Tournament with a record **765 runs**.
+- **How teams qualified:** the hosts plus the top seven from the ICC Men's Cricket World Cup Super League, with the last two places decided by the Qualifier in Zimbabwe — which is why **Sri Lanka and the Netherlands** came through and **West Indies** and **Zimbabwe** missed out. It was the first 50-over World Cup without the West Indies.
+- Bangladesh finished **8th**, winning 2 of its 9 matches.
 
 6. **The first ODI Cricket was played on January 5, 1971 between which countries?** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
 
-Answer: Between Australia and England (at the Melbourne Cricket Ground).
+
+Answer: The first-ever **One Day International (ODI)** was played between **Australia and England** on **5 January 1971** at the **Melbourne Cricket Ground (MCG)**.
+
+- **How it happened — by accident.** The third Test of the 1970–71 Ashes series was completely washed out by rain. To give the paying crowd something and to recover lost money, the boards agreed to play a **one-day, 40-over-a-side match** on what would have been the final day.
+- **Format:** 40 overs per side, **8 balls per over**, players in traditional whites with a red ball.
+- **Result:** **Australia won by 5 wickets**. About **46,000 spectators** turned up — far beyond expectations, and that response convinced administrators that limited-overs cricket had a future.
+- **Player of the Match:** England's **John Edrich** (82 runs) — the first such award in ODI history.
+- **What followed:** the success of this match led directly to the **first Cricket World Cup in 1975**, hosted by England and won by the **West Indies**.
+- **Related firsts worth remembering:** first Test match — **England vs Australia, 1877, at the MCG**; first T20 International — **Australia vs New Zealand, 17 February 2005, at Auckland**.
 
 7. **Which city of China, the Asian Olympic be held in 2023?** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 521 (ET: MIST)]*
 
-Answer: Hangzhou, China (19th Asian Games).
+
+Answer: **Hangzhou**, capital of China's **Zhejiang** province, hosted the **19th Asian Games**.
+
+- **When:** the Games were originally scheduled for 2022 but were **postponed because of COVID-19** and finally held from **23 September to 8 October 2023**. The official name kept the old year — *the 19th Asian Games Hangzhou 2022*.
+- **Scale:** about **12,500 athletes** from **45 National Olympic Committees** competed in **40 sports / 61 disciplines** — the largest Asian Games ever held. **Esports** and **breakdancing** appeared as official medal sports for the first time.
+- **Medal table:** **China** finished first by a huge margin (**201 gold**), followed by **Japan** and **South Korea**.
+- **Mascots:** three robot characters — **Congcong, Lianlian and Chenchen** — inspired by Hangzhou's heritage sites. The slogan was *"Heart to Heart, @Future"*.
+- **Bangladesh** did not win any medal at these Games.
+- **For the exam:** the Asian Games are held every **four years** and organised by the **Olympic Council of Asia (OCA)**. The first Asian Games were held in **New Delhi, India, in 1951**. The **20th Asian Games (2026)** were hosted by **Aichi–Nagoya, Japan**.
 
 ## Everyday Science & Environment (23)
 
 1. **শব্দ দূষণ কী? এর উৎস কী কী? শব্দ দূষণ কীভাবে রোধ করা যায়?** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
 
+
 Answer:
-   - শব্দ দূষণ: মানুষের শ্রবণ সহনশীলতার মাত্রা (সাধারণত ৬৫ ডেসিবেলের বেশি) অতিক্রমকারী অবাঞ্ছিত, তীব্র ও বিরক্তিকর শব্দ যা শারীরিক ও মানসিক স্বাস্থ্যের ক্ষতি করে, তাকে শব্দ দূষণ বলে।
-   - উৎস: যানবাহনের তীব্র হাইড্রোলিক হর্ন, কলকারখানার ভারী যন্ত্রপাতি, নির্মাণকাজের শব্দ, মাইকিং এবং পটকা-আতশবাজি।
-   - রোধের উপায়:
-     - যত্রতত্র হাইড্রোলিক হর্ন নিষিদ্ধ ও আইন প্রয়োগ করা।
-     - আবাসিক এলাকায় কলকারখানা স্থাপন বন্ধ এবং সাইলেন্সার ব্যবহার করা।
-     - রাস্তার পাশে ঘন সবুজ গাছপালা রোপণ করে প্রাকৃতিক শব্দ প্রতিবন্ধক (Noise Buffer) তৈরি করা।
+
+**শব্দ দূষণ কী:** মাত্রাতিরিক্ত, অবাঞ্ছিত ও বিরক্তিকর শব্দ যখন মানুষ ও অন্যান্য প্রাণীর স্বাভাবিক জীবনযাত্রা ও স্বাস্থ্যের ক্ষতি করে, তখন তাকে **শব্দ দূষণ (Noise Pollution)** বলে। শব্দের তীব্রতা মাপা হয় **ডেসিবেল (dB)** এককে। বিশ্ব স্বাস্থ্য সংস্থার মতে দিনের বেলায় **৫৫ ডেসিবেল** এবং রাতে **৪৫ ডেসিবেলের** বেশি শব্দ ক্ষতিকর; **৮৫ ডেসিবেলের** ওপরে দীর্ঘক্ষণ থাকলে স্থায়ীভাবে শ্রবণশক্তি নষ্ট হতে পারে। বাংলাদেশে **শব্দদূষণ (নিয়ন্ত্রণ) বিধিমালা, ২০০৬** অনুযায়ী এলাকাভেদে মাত্রা নির্ধারিত — নীরব এলাকা ৪৫, আবাসিক ৫৫, বাণিজ্যিক ৭০ ও শিল্প এলাকা ৭৫ ডেসিবেল (দিনের বেলা)।
+
+**উৎসসমূহ:**
+
+| ধরন | উদাহরণ |
+|---|---|
+| **যানবাহন** | হাইড্রোলিক হর্ন, পুরোনো ইঞ্জিন, রেল, উড়োজাহাজ — শহরের শব্দ দূষণের সবচেয়ে বড় উৎস |
+| **শিল্প ও নির্মাণ** | কলকারখানার যন্ত্র, জেনারেটর, পাইলিং মেশিন, ড্রিল, ইট ভাঙার মেশিন |
+| **সামাজিক ও বিনোদন** | মাইকিং, উচ্চ শব্দে গান, বিয়ে-উৎসব, পটকা ও আতশবাজি |
+| **গৃহস্থালি** | উচ্চ শব্দের টিভি, গৃহস্থালি যন্ত্রপাতি, এয়ার কন্ডিশনারের আউটডোর ইউনিট |
+
+**ক্ষতিকর প্রভাব:** শ্রবণশক্তি হ্রাস ও বধিরতা, উচ্চ রক্তচাপ ও হৃদরোগ, অনিদ্রা, মাথাব্যথা, মানসিক চাপ ও বিরক্তি, শিশুদের শেখার ক্ষমতা ও মনোযোগে ব্যাঘাত, গর্ভস্থ শিশুর ক্ষতি।
+
+**প্রতিরোধের উপায়:**
+
+- **উৎসে নিয়ন্ত্রণ:** হাইড্রোলিক হর্ন সম্পূর্ণ নিষিদ্ধ করা ও কঠোরভাবে আইন প্রয়োগ, যন্ত্রপাতিতে **সাইলেন্সার ও মাফলার** ব্যবহার, পুরোনো যানবাহন বাতিল করা।
+- **পথে নিয়ন্ত্রণ:** রাস্তার দুই পাশে **ঘন গাছ লাগিয়ে প্রাকৃতিক শব্দ-প্রতিবন্ধক (green belt)** তৈরি, মহাসড়কে **সাউন্ড ব্যারিয়ার** দেয়াল।
+- **পরিকল্পনাগত নিয়ন্ত্রণ:** হাসপাতাল, স্কুল ও আদালতের চারপাশে **নীরব এলাকা (Silent Zone)** ঘোষণা ও সাইনবোর্ড স্থাপন; আবাসিক এলাকা থেকে শিল্প এলাকা আলাদা রাখা; ভবনে শব্দরোধী জানালা ও দেয়াল।
+- **গ্রহীতার পর্যায়ে:** শিল্পশ্রমিকদের **ইয়ার প্লাগ/ইয়ার মাফ** ব্যবহার বাধ্যতামূলক করা।
+- **সচেতনতা:** স্কুল-কলেজে সচেতনতামূলক কর্মসূচি, গণমাধ্যমে প্রচার এবং জরিমানার বিধান কার্যকর করা।
 
 2. **বেতার তরঙ্গ কী? রেডিও, টেলিভিশন ও রাডারে এ তরঙ্গ কীভাবে ব্যবহৃত হয়?** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
 
+
 Answer:
-   - বেতার তরঙ্গ (Radio Wave): এটি দীর্ঘ তরঙ্গদৈর্ঘ্য (১ মিমি থেকে ১০০ কিমি) এবং কম কম্পাঙ্কবিশিষ্ট এক প্রকার তড়িৎ-চৌম্বকীয় তরঙ্গ (Electromagnetic Wave)।
-   - ব্যবহার:
-     - রেডিও: শব্দ সংকেতকে ক্যারিয়ার রেডিও তরঙ্গের সাথে মডুলেশন (AM/FM) করে অ্যান্টেনার মাধ্যমে সম্প্রচার ও গ্রাহক যন্ত্রে রিসিভ করা হয়।
-     - টেলিভিশন: অডিও সংকেতের জন্য এফএম (FM) এবং ভিডিও সংকেতের জন্য ভিএইচএফ/ইউএইচএফ (VHF/UHF) বেতার তরঙ্গ ব্যবহৃত হয়।
-     - রাডার (RADAR): লক্ষ্যবস্তুর দিকে উচ্চ-কম্পাঙ্কের বেতার তরঙ্গ বা মাইক্রোওয়েভ পাঠিয়ে তার প্রতিফলনের সময় হিসাব করে বস্তুর দূরত্ব, বেগ ও দিক নির্ণয় করা হয়।
+
+**বেতার তরঙ্গ কী:** **বেতার তরঙ্গ (Radio Wave)** হলো তড়িৎ-চৌম্বকীয় বর্ণালির সবচেয়ে **দীর্ঘ তরঙ্গদৈর্ঘ্য ও সবচেয়ে কম কম্পাঙ্কের** অংশ। এর তরঙ্গদৈর্ঘ্য প্রায় **১ মিলিমিটার থেকে ১০০ কিলোমিটার** এবং কম্পাঙ্ক প্রায় **৩ kHz থেকে ৩০০ GHz**। শূন্য মাধ্যমে এটি আলোর বেগে (প্রায় ৩ × ১০⁸ মি/সে) চলে এবং চলার জন্য কোনো মাধ্যমের দরকার হয় না — তাই মহাকাশেও কাজ করে। **হেনরিক হার্টজ** ১৮৮৭ সালে এর অস্তিত্ব পরীক্ষা করে প্রমাণ করেন।
+
+**তিনটি যন্ত্রে ব্যবহার:**
+
+| যন্ত্র | কীভাবে ব্যবহৃত হয় |
+|---|---|
+| **রেডিও** | মাইক্রোফোন শব্দকে বৈদ্যুতিক সংকেতে বদলায়। এই দুর্বল সংকেতকে উচ্চ কম্পাঙ্কের **বাহক তরঙ্গের (carrier wave)** সঙ্গে মিশিয়ে দেওয়া হয় — একে বলে **মডুলেশন**। বিস্তার বদলালে **AM**, কম্পাঙ্ক বদলালে **FM**। অ্যান্টেনা তা ছড়িয়ে দেয়; রিসিভার নির্দিষ্ট কম্পাঙ্কে **টিউন** করে সংকেতটি ধরে, **ডিমডুলেশন** করে আবার শব্দে রূপান্তর করে |
+| **টেলিভিশন** | একই নীতিতে কাজ করে, তবে এখানে **ছবি ও শব্দ দুটোই** পাঠাতে হয়। সাধারণত ছবির জন্য **AM** ও শব্দের জন্য **FM** ব্যবহার করা হয় এবং সম্প্রচার চলে **VHF ও UHF** ব্যান্ডে। স্যাটেলাইট টিভিতে আরও উঁচু কম্পাঙ্কের মাইক্রোওয়েভ ব্যবহৃত হয় |
+| **রাডার (RADAR)** | এটি সম্প্রচার নয়, **প্রতিধ্বনির নীতি**। ট্রান্সমিটার লক্ষ্যবস্তুর দিকে ছোট ছোট উচ্চ-কম্পাঙ্কের তরঙ্গের **পালস** পাঠায়; বস্তুতে লেগে তা ফিরে আসে। যাওয়া-আসার সময় *t* মাপলে দূরত্ব = (গতিবেগ × *t*) ÷ ২। ফিরতি তরঙ্গের কম্পাঙ্কের পরিবর্তন (**ডপলার ক্রিয়া**) থেকে বস্তুর বেগ এবং অ্যান্টেনার দিক থেকে বস্তুর অবস্থান জানা যায় |
+
+- **RADAR**-এর পূর্ণরূপ **RAdio Detection And Ranging**। এটি বিমান চলাচল নিয়ন্ত্রণ, আবহাওয়া পূর্বাভাস (ঘূর্ণিঝড় শনাক্তকরণ), জাহাজ চলাচল ও প্রতিরক্ষায় ব্যবহৃত হয়।
+- বেতার তরঙ্গ **মোবাইল ফোন, ওয়াই-ফাই, ব্লুটুথ, জিপিএস ও স্যাটেলাইট যোগাযোগেও** ব্যবহৃত হয়।
 
 3. **বিজ্ঞান ও প্রযুক্তি ন্যানো টেকনোলজি কী? কৃষি ক্ষেত্রে ন্যানো টেকনোলজির প্রয়োগ সম্পর্কে লিখুন।** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
+
 Answer:
-   - ন্যানো টেকনোলজি: ১ থেকে ১০০ ন্যানোমিটার স্কেলে আণবিক বা পরমাণু স্তরে বস্তুর গঠন পরিবর্তন, নিয়ন্ত্রণ ও নতুন কার্যকরী পদার্থ তৈরি করার প্রযুক্তিকে ন্যানো টেকনোলজি বলে।
-   - কৃষিক্ষেত্রে প্রয়োগ:
-     - ন্যানো-সার (Nano-fertilizers): লক্ষ্যভিত্তিক পুষ্টি উপাদান ধীরে ধীরে সরবরাহ করে সারের অপচয় ও মাটির দূষণ কমায়।
-     - ন্যানো-কীটনাশক: অল্প পরিমাণে ব্যবহার করে ফসলের রোগজীবাণু ও ক্ষতিকর পোকা কার্যকরভাবে দমন করা যায়।
-     - ন্যানো-সেন্সর: মাটির আর্দ্রতা, পিএইচ (pH) ও পুষ্টির ঘাটতি রিয়েল-টাইমে শনাক্ত করে আধুনিক স্মার্ট কৃষি পরিচালনা করা যায়।
+
+**ন্যানো টেকনোলজি কী:** **১ থেকে ১০০ ন্যানোমিটার** আকারের স্কেলে পদার্থকে নিয়ন্ত্রণ, পরিবর্তন ও ব্যবহার করার প্রযুক্তিকে **ন্যানো টেকনোলজি** বলে। **১ ন্যানোমিটার = ১০⁻⁹ মিটার**, অর্থাৎ এক মিটারের একশ কোটি ভাগের এক ভাগ — তুলনা করলে মানুষের একটি চুল প্রায় **৮০,০০০ ন্যানোমিটার** চওড়া।
+
+**মূল কথা:** এত ছোট আকারে এসে পদার্থের ধর্ম **পাল্টে যায়** — একই উপাদান ভিন্ন রং, ভিন্ন শক্তি, ভিন্ন রাসায়নিক সক্রিয়তা দেখায়। কারণ আয়তনের তুলনায় **পৃষ্ঠতলের ক্ষেত্রফল** বিপুল হারে বেড়ে যায় এবং কোয়ান্টাম প্রভাব কাজ করতে শুরু করে। ধারণাটির সূচনা করেন পদার্থবিদ **রিচার্ড ফাইনম্যান** (১৯৫৯, *“There's Plenty of Room at the Bottom”*)।
+
+**কৃষিক্ষেত্রে প্রয়োগ:**
+
+| প্রয়োগ | কী কাজে লাগে |
+|---|---|
+| **ন্যানো সার (Nano-fertilizer)** | পুষ্টি উপাদান ন্যানো-ক্যাপসুলে ভরে **ধীরে ধীরে ও নিয়ন্ত্রিতভাবে** ছাড়া হয়। ফলে অল্প সারেই বেশি কাজ হয়, ধুয়ে যাওয়া কমে, মাটি ও পানির দূষণ কমে। **ন্যানো ইউরিয়া** এর সবচেয়ে পরিচিত উদাহরণ |
+| **ন্যানো কীটনাশক ও আগাছানাশক** | অতি সূক্ষ্ম কণা পাতায় ভালো লেগে থাকে ও সহজে শোষিত হয় — তাই **অনেক কম মাত্রায়** কাজ হয় এবং অবশিষ্টাংশ কম থাকে |
+| **ন্যানো সেন্সর** | মাটির আর্দ্রতা, pH, পুষ্টির ঘাটতি, কীটের উপস্থিতি ও রোগজীবাণু **তাৎক্ষণিকভাবে** শনাক্ত করে — **স্মার্ট/প্রিসিশন ফার্মিং**-এর ভিত্তি |
+| **বীজ শোধন (Nano-priming)** | বীজের ওপর ন্যানো-আবরণ দিয়ে অঙ্কুরোদ্গমের হার ও রোগ-প্রতিরোধ ক্ষমতা বাড়ানো |
+| **খাদ্য সংরক্ষণ ও প্যাকেজিং** | ন্যানো-সিলভার বা ন্যানো-কাদামাটি মেশানো মোড়ক জীবাণু ঠেকায় ও পচন দেরি করায়, ফলে ফসলের **শেলফ লাইফ** বাড়ে |
+| **পানি ও মাটি পরিশোধন** | ন্যানো-ফিল্টার ও ন্যানো-শোষক দিয়ে সেচের পানি থেকে আর্সেনিক ও ভারী ধাতু অপসারণ |
+
+- **সুবিধা:** কম উপকরণে বেশি ফলন, পরিবেশ দূষণ কম, খরচ সাশ্রয়।
+- **চ্যালেঞ্জ:** উৎপাদন ব্যয় বেশি, কৃষকের প্রশিক্ষণের অভাব, এবং ন্যানো কণার দীর্ঘমেয়াদি স্বাস্থ্য ও পরিবেশগত প্রভাব নিয়ে গবেষণা এখনো চলমান।
 
 4. **এন্টিবায়োটিক ও এন্টিবডি এর মধ্যকার পার্থক্য লিখুন।** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
-Answer:
-| বৈশিষ্ট্য | অ্যান্টিবায়োটিক (Antibiotic) | অ্যান্টিবডি (Antibody) |
+
+Answer: দুটিই জীবাণুর বিরুদ্ধে কাজ করে, কিন্তু একটি **বাইরে থেকে দেওয়া ওষুধ**, অন্যটি **শরীরের নিজের তৈরি প্রোটিন**।
+
+| বৈশিষ্ট্য | **অ্যান্টিবায়োটিক (Antibiotic)** | **অ্যান্টিবডি (Antibody)** |
 |---|---|---|
-| উৎস | ছত্রাক বা ব্যাকটেরিয়ার নিঃসৃত রাসায়নিক থেকে তৈরি ওষুধ | মানবদেহের রোগ প্রতিরোধ ব্যবস্থা (B-লিম্ফোসাইট) কর্তৃক উৎপন্ন গ্লাইকোপ্রোটিন |
-| প্রকৃতি | রাসায়নিক জৈব যৌগ / ওষুধ | শরীরের প্রাকৃতিক প্রোটিন |
-| কার্যপদ্ধতি | ব্যাকটেরিয়ার কোষপ্রাচীর বা প্রোটিন তৈরি ধ্বংস করে | রক্তে প্রবেশকারী নির্দিষ্ট অ্যান্টিজেন/জীবাণুকে নিষ্ক্রিয় করে |
-| প্রয়োগক্ষেত্র | কেবল ব্যাকটেরিয়া সংক্রমণের চিকিৎসায় ব্যবহৃত হয় | ব্যাকটেরিয়া, ভাইরাস ও টক্সিনসহ যেকোনো অ্যান্টিজেনের বিরুদ্ধে কাজ করে |
+| **প্রকৃতি** | একটি রাসায়নিক যৌগ / ওষুধ | একটি **গ্লাইকোপ্রোটিন** (ইমিউনোগ্লোবিউলিন, Ig) |
+| **উৎস** | ছত্রাক বা ব্যাকটেরিয়া থেকে প্রাপ্ত, বা পরীক্ষাগারে কৃত্রিমভাবে তৈরি | দেহের **B-লিম্ফোসাইট/প্লাজমা কোষ** থেকে উৎপন্ন |
+| **কোথা থেকে আসে** | বাইরে থেকে খাওয়া বা ইনজেকশনে দেওয়া হয় | শরীরের **ভেতরেই** তৈরি হয় |
+| **কার্যপদ্ধতি** | ব্যাকটেরিয়ার **কোষপ্রাচীর, প্রোটিন সংশ্লেষণ বা DNA প্রতিলিপি** নষ্ট করে — মেরে ফেলে (bactericidal) বা বৃদ্ধি থামায় (bacteriostatic) | নির্দিষ্ট **অ্যান্টিজেনের** সঙ্গে তালা-চাবির মতো যুক্ত হয়ে তাকে নিষ্ক্রিয় করে, জমাট বাঁধায় ও শ্বেত রক্তকণিকার খাওয়ার উপযোগী করে |
+| **নির্দিষ্টতা** | তুলনামূলক **বিস্তৃত** — একটি ওষুধ অনেক ধরনের ব্যাকটেরিয়ার বিরুদ্ধে কাজ করে | **অত্যন্ত নির্দিষ্ট** — এক অ্যান্টিবডি কেবল এক অ্যান্টিজেনের বিরুদ্ধেই কাজ করে |
+| **কার্যক্ষেত্র** | শুধু **ব্যাকটেরিয়া** (এবং কিছু ছত্রাক/পরজীবী); **ভাইরাসে কাজ করে না** | ব্যাকটেরিয়া, **ভাইরাস**, ছত্রাক, টক্সিন — সব ধরনের বহিরাগত বস্তুর বিরুদ্ধে |
+| **স্মৃতি** | কোনো স্মৃতি রাখে না | **ইমিউন মেমোরি** তৈরি করে — পরেরবার দ্রুত ও বেশি সাড়া দেয় (টিকার মূল ভিত্তি) |
+| **উদাহরণ** | পেনিসিলিন, অ্যামোক্সিসিলিন, টেট্রাসাইক্লিন, অ্যাজিথ্রোমাইসিন | IgG, IgM, IgA, IgE, IgD |
+
+- **একটি গুরুত্বপূর্ণ সতর্কতা:** ঠান্ডা-কাশি বা ফ্লুর মতো **ভাইরাসজনিত রোগে অ্যান্টিবায়োটিক কাজ করে না**। অপ্রয়োজনে বা অসম্পূর্ণ কোর্সে অ্যান্টিবায়োটিক খেলে **অ্যান্টিবায়োটিক রেজিস্ট্যান্স** তৈরি হয় — যা আজ বিশ্বস্বাস্থ্যের অন্যতম বড় হুমকি।
+- **আবিষ্কার:** প্রথম অ্যান্টিবায়োটিক **পেনিসিলিন** আবিষ্কার করেন **আলেকজান্ডার ফ্লেমিং (১৯২৮)**।
 
 5. **রেডিও-থেরাপি কী? কোন রোগের চিকিৎসায় মূলত: এটি ব্যবহার করা হয়।** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
+
 Answer:
-   - রেডিও-থেরাপি (Radiation Therapy): উচ্চ-শক্তিসম্পন্ন আয়নাইজিং বিকিরণ (যেমন এক্স-রে বা গামা রশ্মি) ব্যবহার করে অস্বাভাবিক ও ক্ষতিকর কোষের ডিএনএ বিনষ্ট করার চিকিৎসাপদ্ধতি।
-   - রোগ: এটি মূলত ক্যান্সার (যেমন ব্রেস্ট ক্যান্সার, ফুসফুসের ক্যান্সার, ব্রেইন টিউমার) এবং নির্দিষ্ট কিছু অস্বাভাবিক টিউমারের চিকিৎসায় ব্যবহৃত হয়।
+
+**রেডিওথেরাপি কী:** উচ্চ শক্তিসম্পন্ন **আয়নায়নকারী বিকিরণ** (এক্স-রে, গামা রশ্মি, ইলেকট্রন বা প্রোটন বিম) ব্যবহার করে অস্বাভাবিক কোষের **DNA ভেঙে দিয়ে** তাদের বিভাজন ও বেঁচে থাকা বন্ধ করার চিকিৎসাপদ্ধতিকে **রেডিওথেরাপি বা রেডিয়েশন থেরাপি** বলে।
+
+**কেন এটি কাজ করে:** ক্যান্সার কোষ স্বাভাবিক কোষের চেয়ে **অনেক দ্রুত বিভাজিত হয়** এবং ক্ষতিগ্রস্ত DNA মেরামত করতে পারে কম। তাই নিয়ন্ত্রিত মাত্রার বিকিরণে ক্যান্সার কোষ মরে, আর আশপাশের সুস্থ কোষ অনেকটা সামলে নিতে পারে। এ কারণেই পুরো ডোজ একবারে না দিয়ে **ছোট ছোট ভাগে (fractionation)** কয়েক সপ্তাহ ধরে দেওয়া হয়।
+
+**প্রধানত কোন রোগে:** **ক্যান্সার** — এটিই রেডিওথেরাপির মূল ব্যবহার। আনুমানিক অর্ধেকের বেশি ক্যান্সার রোগীর চিকিৎসায় কোনো না কোনো পর্যায়ে এটি লাগে।
+
+- **সাধারণ ক্যান্সারগুলো:** স্তন, ফুসফুস, জরায়ুমুখ, প্রোস্টেট, মাথা ও গলা, মস্তিষ্কের টিউমার, লিম্ফোমা, মুখগহ্বরের ক্যান্সার।
+- **ধরন:**
+  - **এক্সটার্নাল বিম (Teletherapy)** — শরীরের বাইরে থেকে মেশিন (লিনিয়ার অ্যাক্সিলারেটর, কোবাল্ট-৬০) দিয়ে রশ্মি দেওয়া।
+  - **ব্র্যাকিথেরাপি** — তেজস্ক্রিয় উৎস টিউমারের একেবারে কাছে বা ভেতরে বসিয়ে দেওয়া।
+  - **সিস্টেমিক/রেডিওআইসোটোপ থেরাপি** — যেমন থাইরয়েড রোগে **আয়োডিন-১৩১** খাওয়ানো।
+- **উদ্দেশ্য অনুযায়ী:** **কিউরেটিভ** (রোগ সারানো), **অ্যাডজুভ্যান্ট** (অস্ত্রোপচারের আগে/পরে অবশিষ্ট কোষ ধ্বংস), **প্যালিয়েটিভ** (রোগ না সারলেও ব্যথা ও উপসর্গ কমানো)।
+- **ক্যান্সার ছাড়াও** কিছু ক্ষেত্রে ব্যবহৃত হয় — যেমন **হাইপারথাইরয়েডিজম**, কেলয়েড দাগ এবং কিছু সৌম্য (benign) টিউমারে।
+- **পার্শ্বপ্রতিক্রিয়া:** ক্লান্তি, চামড়া লালচে হওয়া বা পুড়ে যাওয়া, চুল পড়া, বমিভাব — সাধারণত যে অংশে বিকিরণ দেওয়া হয় সেখানেই সীমাবদ্ধ।
+- **তুলনা:** কেমোথেরাপি **ওষুধ দিয়ে পুরো শরীরে** কাজ করে, আর রেডিওথেরাপি **নির্দিষ্ট জায়গায়** বিকিরণ দিয়ে কাজ করে।
 
 6. **পিকো সেকেন্ড বলতে কী বুঝায়?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
-Answer: এক সেকেন্ডের এক ট্রিলিয়ন (এক লক্ষ কোটি) ভাগের এক ভাগ সময়কে এক পিকো সেকেন্ড (Picosecond) বলে। গাণিতিকভাবে: $1	ext{ ps} = 10^{-12}	ext{ second}$।
+
+Answer: **এক পিকোসেকেন্ড = এক সেকেন্ডের এক লক্ষ কোটি (১ ট্রিলিয়ন) ভাগের এক ভাগ সময়**, অর্থাৎ **1 ps = 10⁻¹² সেকেন্ড**।
+
+- অন্যভাবে: **১ পিকোসেকেন্ড = ০.০০০ ০০০ ০০০ ০০১ সেকেন্ড = ১০০০ ফেমটোসেকেন্ড = ০.০০১ ন্যানোসেকেন্ড**।
+- **কত ছোট বোঝার উপায়:** আলো শূন্যে প্রতি সেকেন্ডে ৩ লক্ষ কিলোমিটার যায়; এক পিকোসেকেন্ডে সে যায় মাত্র **০.৩ মিলিমিটার** — অর্থাৎ একটি চুলের কয়েক গুণ চওড়া পথ।
+
+**সময়ের ছোট এককগুলো একসঙ্গে মনে রাখুন:**
+
+| একক | মান |
+|---|---|
+| **মিলিসেকেন্ড (ms)** | ১০⁻³ সেকেন্ড |
+| **মাইক্রোসেকেন্ড (µs)** | ১০⁻⁶ সেকেন্ড |
+| **ন্যানোসেকেন্ড (ns)** | ১০⁻⁹ সেকেন্ড |
+| **পিকোসেকেন্ড (ps)** | ১০⁻¹² সেকেন্ড |
+| **ফেমটোসেকেন্ড (fs)** | ১০⁻¹⁵ সেকেন্ড |
+| **অ্যাটোসেকেন্ড (as)** | ১০⁻¹⁸ সেকেন্ড |
+
+- **ব্যবহার:** সুপারকম্পিউটারের সুইচিং গতি, অপটিক্যাল ফাইবারে সংকেতের বিলম্ব, লেজার পালস এবং রাসায়নিক বিক্রিয়ার মধ্যবর্তী ধাপ মাপতে পিকোসেকেন্ড স্কেল ব্যবহৃত হয়।
 
 7. **"স্টার লিংক" কী?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
-Answer: স্টারলিংক (Starlink) হলো আমেরিকান মহাকাশ গবেষণা সংস্থা স্পেসএক্স (SpaceX)-এর একটি মেগা-স্যাটেলাইট কনস্টেলেশন প্রকল্প, যা পৃথিবীর নিম্ন কক্ষপথে (LEO) হাজার হাজার ছোট উপগ্রহ মোতায়েন করে প্রত্যন্ত অঞ্চলসহ বিশ্বব্যাপী উচ্চগতির লো-লেটেন্সি ব্রডব্যান্ড ইন্টারনেট সেবা প্রদান করে।
+
+Answer: **স্টারলিংক (Starlink)** হলো মার্কিন মহাকাশ কোম্পানি **স্পেসএক্স (SpaceX)**-এর পরিচালিত একটি **স্যাটেলাইট ইন্টারনেট সেবা**, যা পৃথিবীর চারপাশে হাজার হাজার ছোট কৃত্রিম উপগ্রহের একটি নেটওয়ার্ক (**কনস্টেলেশন**) ব্যবহার করে বিশ্বের যেকোনো জায়গায় ব্রডব্যান্ড ইন্টারনেট পৌঁছে দেয়।
+
+- **কীভাবে কাজ করে:** গ্রাহকের বাড়িতে একটি ছোট **ডিশ অ্যান্টেনা (‘Dishy’)** বসানো হয়। সেটি মাথার ওপর দিয়ে যাওয়া নিকটতম স্যাটেলাইটের সঙ্গে যুক্ত হয়; স্যাটেলাইটটি সংকেত পাঠায় মাটির **গ্রাউন্ড স্টেশনে**, যা ইন্টারনেটের মূল নেটওয়ার্কে যুক্ত। নতুন স্যাটেলাইটগুলো লেজার লিংকে একে অন্যের সঙ্গেও কথা বলতে পারে।
+- **বিশেষত্ব — নিচু কক্ষপথ:** সাধারণ স্যাটেলাইট ইন্টারনেট ব্যবহার করে **জিওস্টেশনারি** কক্ষপথ (৩৫,৭৮৬ কিমি উঁচু), তাই বিলম্ব (latency) অনেক বেশি। স্টারলিংকের উপগ্রহগুলো থাকে মাত্র **৫৫০ কিলোমিটার** উঁচুতে — **লো আর্থ অরবিট (LEO)**-এ। এতে ল্যাটেন্সি নেমে আসে **২০–৪০ মিলিসেকেন্ডে**, যা সাধারণ ব্রডব্যান্ডের কাছাকাছি।
+- **সূচনা:** ২০১৯ সালে প্রথম উপগ্রহ উৎক্ষেপণ; এখন কক্ষপথে **কয়েক হাজার** স্টারলিংক উপগ্রহ রয়েছে এবং শতাধিক দেশে সেবা চালু।
+- **কেন গুরুত্বপূর্ণ:** পাহাড়, দ্বীপ, মরুভূমি, সমুদ্রগামী জাহাজ, উড়োজাহাজ ও দুর্গম গ্রাম — যেখানে অপটিক্যাল ফাইবার নেওয়া কঠিন বা ব্যয়বহুল, সেখানে এটি **ডিজিটাল বৈষম্য (digital divide)** কমায়। যুদ্ধ বা দুর্যোগে স্থলভিত্তিক নেটওয়ার্ক ভেঙে পড়লেও কাজ করে।
+- **সমালোচনা:** বিপুল সংখ্যক উপগ্রহ **জ্যোতির্বিজ্ঞানের পর্যবেক্ষণে আলোর দাগ** ফেলে, **মহাকাশ বর্জ্য ও সংঘর্ষের ঝুঁকি** বাড়ায়, এবং খরচ অনেক দেশের সাধারণ মানুষের নাগালের বাইরে।
+- **বাংলাদেশ প্রসঙ্গ:** ২০২৫ সালে বাংলাদেশে স্টারলিংকের বাণিজ্যিক কার্যক্রম চালুর অনুমোদন দেওয়া হয়। (উল্লেখ্য, বাংলাদেশের নিজস্ব উপগ্রহ **বঙ্গবন্ধু-১** একটি জিওস্টেশনারি যোগাযোগ উপগ্রহ, যা ২০১৮ সালে উৎক্ষেপণ করা হয়।)
 
 8. **আর্সেনিকের পারমাণবিক ভর কত?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1450 (ET: N/A)]*
 
-Answer: ৭৪.৯২ (প্রায় ৭৫ amu; আর্সেনিকের পারমাণবিক সংখ্যা ৩৩ এবং প্রতীক As)।
+
+Answer: আর্সেনিকের পারমাণবিক ভর **৭৪.৯২ amu** (প্রায় **৭৫**)।
+
+| তথ্য | মান |
+|---|---|
+| **প্রতীক** | **As** |
+| **পারমাণবিক সংখ্যা** | **৩৩** |
+| **পারমাণবিক ভর** | **৭৪.৯২ u** |
+| **গ্রুপ / পর্যায়** | গ্রুপ ১৫ (নাইট্রোজেন পরিবার), পর্যায় ৪ |
+| **ইলেকট্রন বিন্যাস** | [Ar] 3d¹⁰ 4s² 4p³ |
+| **প্রকৃতি** | **ধাতুকল্প (Metalloid)** — ধাতু ও অধাতু উভয়ের বৈশিষ্ট্য আছে |
+
+- **মনে রাখার কৌশল:** আর্সেনিকের মাত্র **একটিই স্থিতিশীল আইসোটোপ** (As-75), তাই এর পারমাণবিক ভর প্রায় পুরো সংখ্যা **৭৫**-এর খুব কাছাকাছি।
+- **কেন বাংলাদেশে গুরুত্বপূর্ণ:** আর্সেনিক একটি **তীব্র বিষ ও ক্যান্সার-সৃষ্টিকারী (carcinogenic)** মৌল। বাংলাদেশের বহু এলাকায় **নলকূপের ভূগর্ভস্থ পানিতে** আর্সেনিক পাওয়া যায়, যা থেকে **আর্সেনিকোসিস** রোগ হয় — হাত-পায়ের চামড়ায় কালো দাগ, ক্ষত, পরে চামড়া ও অন্যান্য অঙ্গের ক্যান্সার।
+- **নিরাপদ মাত্রা:** বিশ্ব স্বাস্থ্য সংস্থার নির্দেশনা **০.০১ মিগ্রা/লিটার (১০ ppb)**; বাংলাদেশের জাতীয় মান **০.০৫ মিগ্রা/লিটার (৫০ ppb)**।
+- **ব্যবহার:** সেমিকন্ডাক্টর শিল্পে **গ্যালিয়াম আর্সেনাইড (GaAs)**, কীটনাশক, কাঠ সংরক্ষণ এবং কিছু সংকর ধাতুতে।
 
 9. **Explain the concept of Electrocardiogram (ECG) and Echocardiogram (ECHO).** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 313 (ET: N/A)]*
 
-Answer:
-   - Electrocardiogram (ECG): A diagnostic test that records the electrical impulses generated by the heart muscle using skin electrodes, displaying rhythm anomalies, arrhythmias, and heart attack damage.
-   - Echocardiogram (ECHO): An ultrasound imaging test that uses high-frequency sound waves to create moving 2D/3D images of heart chambers, valves, wall motions, and blood flow velocity.
+
+Answer: Both tests examine the heart, but they look at **two completely different things** — ECG records the heart's **electricity**, while ECHO produces a **moving picture** of the heart using sound.
+
+**Electrocardiogram (ECG / EKG)**
+
+- Every heartbeat begins with a small electrical impulse from the **SA node (the natural pacemaker)**, which spreads through the heart muscle and makes it contract. An ECG records that electrical activity from the skin.
+- **How it is done:** usually **12 leads** — 10 sticky electrodes placed on the chest, arms and legs. It is painless, takes a few minutes, and costs very little.
+- **What it shows on paper:** the **P wave** (atria contracting), the **QRS complex** (ventricles contracting) and the **T wave** (ventricles relaxing). Changes in their shape, size and timing reveal the problem.
+- **Used to detect:** irregular rhythms (**arrhythmia**, atrial fibrillation), a current or past **heart attack (myocardial infarction)**, an enlarged heart, poor blood supply (**ischaemia**), and electrolyte problems.
+
+**Echocardiogram (ECHO)**
+
+- An **ultrasound** scan of the heart. A probe sends **high-frequency sound waves** (2–10 MHz) into the chest; the echoes bouncing back from heart structures are converted into a **live moving image**.
+- **What it shows:** the size of the four chambers, the thickness of the walls, how well the valves open and close, how strongly the heart pumps (the **ejection fraction**), fluid around the heart, clots and holes between chambers. With **Doppler**, it also measures the **speed and direction of blood flow**.
+- **Used to detect:** valve disease, heart failure, congenital heart defects (hole in the heart), cardiomyopathy, pericardial effusion.
+
+| Point | **ECG** | **ECHO** |
+|---|---|---|
+| Measures | Electrical activity | Structure and movement |
+| Technology | Electrodes | Ultrasound (sound waves) |
+| Output | A wave graph/tracing | A live moving image |
+| Best for | Rhythm problems, heart attack | Valves, pumping strength, structure |
+| Radiation | None | None |
+
+- **Simple summary:** **ECG = the heart's electrical signal; ECHO = the heart's photograph in motion.** Doctors often order both together, because each answers a question the other cannot.
 
 10. **Justify "Invention of Transistor changed the world."** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 313 (ET: N/A)]*
 
-Answer: Invented in 1947 at Bell Labs, the semiconductor transistor revolutionized modern civilization:
-    - Replaced fragile, power-hungry vacuum tubes with miniature, durable solid-state switches.
-    - Enabled Integrated Circuits (ICs) and microprocessors containing billions of transistors.
-    - Formed the fundamental foundation of modern computers, smartphones, internet infrastructure, satellites, and the global digital economy.
+
+Answer: The statement is true. The **transistor**, invented in **1947** at **Bell Laboratories** by **John Bardeen, Walter Brattain and William Shockley** (Nobel Prize in Physics, 1956), is widely called the most important invention of the twentieth century. Here is the justification.
+
+- **It replaced the vacuum tube.** Before 1947, electronic switching was done by glass vacuum tubes. They were **bulky, fragile, hot, power-hungry and short-lived**. ENIAC (1946) used about **18,000 valves**, filled a large room, weighed 30 tonnes and failed constantly. A transistor does the same job while being **tiny, solid, cool, cheap and almost everlasting**.
+- **It does two basic jobs** — it works as a **switch** (on/off, which is how digital logic and binary 0/1 exist) and as an **amplifier** (making a weak signal strong, as in radios, hearing aids and audio systems).
+- **It made the integrated circuit possible.** In 1958–59 **Jack Kilby** and **Robert Noyce** put many transistors on a single silicon chip. From there came the **microprocessor (Intel 4004, 1971)** and then everything else.
+- **It made miniaturisation and mass computing possible.** A modern processor chip the size of a fingernail holds **tens of billions of transistors**. **Moore's Law** — the number of transistors on a chip roughly doubling every two years — describes decades of this shrinking, and it is the reason computing power got cheaper every year.
+- **It created the digital world.** Computers, smartphones, the internet, satellites, medical scanners, cars, aircraft, banking, AI — all of them are built on layers of transistor switching. No transistor means no digital economy.
+- **It changed society, not just technology.** It enabled portable electronics (the pocket transistor radio was the first consumer hit), global communication, automation of industry and the whole information age.
+
+**In one line:** the transistor turned electronics from room-sized, fragile machines into fingernail-sized, reliable chips — and every digital device humanity uses today sits on top of that single invention.
 
 11. **What is the hardest substance available on earth?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 430 (ET: BIBM)]*
 
-Answer: Diamond (an allotrope of pure carbon with Mohs hardness 10).
+
+Answer: **Diamond** is the hardest **naturally occurring** substance on Earth. It scores **10 — the maximum — on the Mohs scale of hardness**.
+
+- **What diamond is made of:** pure **carbon**. Nothing exotic — the same element as graphite in a pencil.
+- **Why it is so hard:** each carbon atom is joined to **four** neighbouring carbon atoms by strong **covalent bonds**, arranged in a rigid three-dimensional tetrahedral network. There are no weak points and no layers to slide, so the whole crystal behaves as one giant molecule.
+- **Compare with graphite:** graphite is also pure carbon, but its atoms sit in flat sheets held together by weak forces. The sheets slide over each other easily — which is why graphite is soft and writes on paper. Same element, completely different structure, completely different hardness. Diamond and graphite are **allotropes** of carbon.
+- **How it forms:** deep inside the Earth's mantle, about **150–200 km** down, under enormous pressure and heat, then carried up by volcanic eruptions.
+- **Hard is not the same as tough.** Diamond resists **scratching** better than anything, but it can be **split (cleaved)** by a sharp blow along a crystal plane — that is exactly how jewellers cut it.
+- **Uses beyond jewellery:** cutting and drilling tools, grinding wheels, glass cutters, surgical blades, and heat-spreading parts in electronics.
+- **A note for accuracy:** some laboratory-made materials — such as **wurtzite boron nitride** and **lonsdaleite** — are reported to be harder in certain tests, but among substances found in nature **diamond remains the hardest**.
 
 12. **আলোক বর্ষ কী? আলোক বর্ষের দূরত্ব কিলোমিটারে প্রকাশ করুন।** *[সাধারণ জ্ঞান: বিজ্ঞান ও প্রযুক্তি, বিষয় কোড: ১০৪, মান: ৪০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
+
 Answer:
-    - আলোক বর্ষ (Light Year): শূন্য মাধ্যমে আলো প্রতি সেকেন্ডে প্রায় ৩,০০,০০০ কিলোমিটার বেগে এক বছরে যে দূরত্ব অতিক্রম করে, তাকে এক আলোক বর্ষ বলে।
-    - কিলোমিটারে প্রকাশ: $1	ext{ Light Year} = 9.46 	imes 10^{12}	ext{ km}$ (প্রায় ৯.৪৬ ট্রিলিয়ন কিলোমিটার)।
+
+**আলোকবর্ষ কী:** **আলো শূন্য মাধ্যমে এক বছরে যে দূরত্ব অতিক্রম করে, তাকে এক আলোকবর্ষ (Light Year) বলে।**
+
+- **গুরুত্বপূর্ণ কথা:** নাম শুনে মনে হয় এটি সময়ের একক, কিন্তু **আলোকবর্ষ আসলে দূরত্বের একক** — পরীক্ষায় এটিই সবচেয়ে বড় ফাঁদ।
+
+**কিলোমিটারে হিসাব (ধাপে ধাপে):**
+
+```
+আলোর বেগ, c   = ৩,০০,০০০ কিমি/সেকেন্ড (প্রায়; সঠিক মান ২,৯৯,৭৯২ কিমি/সে)
+১ বছরে সেকেন্ড = ৩৬৫ × ২৪ × ৬০ × ৬০
+               = ৩,১৫,৩৬,০০০ সেকেন্ড  (≈ ৩.১৫৪ × ১০⁷ s)
+
+দূরত্ব = বেগ × সময়
+       = (৩ × ১০⁵ কিমি/সে) × (৩.১৫৪ × ১০⁷ সে)
+       = ৯.৪৬ × ১০¹² কিলোমিটার
+```
+
+**উত্তর: ১ আলোকবর্ষ ≈ ৯.৪৬ × ১০¹² কিলোমিটার**, অর্থাৎ প্রায় **৯.৪৬ ট্রিলিয়ন (৯ লক্ষ ৪৬ হাজার কোটি) কিলোমিটার**। মাইলে প্রায় ৫.৮৮ ট্রিলিয়ন মাইল।
+
+- **কেন দরকার:** মহাকাশের দূরত্ব কিলোমিটারে লিখলে সংখ্যাটি এত বড় হয় যে ব্যবহারই করা যায় না। তাই জ্যোতির্বিজ্ঞানে আলোকবর্ষ ব্যবহার করা হয়।
+- **কিছু উদাহরণ:** সূর্য থেকে পৃথিবীতে আলো আসতে **৮ মিনিট ২০ সেকেন্ড** (≈ ১ জ্যোতির্বৈজ্ঞানিক একক); চাঁদ থেকে **১.৩ সেকেন্ড**; সবচেয়ে কাছের নক্ষত্র **প্রক্সিমা সেন্টোরি ৪.২৪ আলোকবর্ষ** দূরে; আমাদের আকাশগঙ্গা ছায়াপথের ব্যাস প্রায় **১,০০,০০০ আলোকবর্ষ**।
+- **অন্যান্য একক:** **জ্যোতির্বৈজ্ঞানিক একক (AU)** = সূর্য ও পৃথিবীর গড় দূরত্ব ≈ ১৫ কোটি কিমি; **পারসেক (Parsec)** ≈ ৩.২৬ আলোকবর্ষ।
 
 13. **“জেনেটিক ইঞ্জিনিয়ারিং” কী?** *[সাধারণ জ্ঞান: বিজ্ঞান ও প্রযুক্তি, বিষয় কোড: ১০৪, মান: ৪০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
-Answer: কোনো জীবের জিনোম থেকে নির্দিষ্ট জিন কেটে অন্য কোনো জীবে প্রতিস্থাপন বা জিনগত পরিবর্তনের (Recombinant DNA Technology) মাধ্যমে কাঙ্ক্ষিত নতুন বৈশিষ্ট্যযুক্ত উন্নত জীব, শস্য বা ওষুধ তৈরি করার জৈবপ্রযুক্তিকে জেনেটিক ইঞ্জিনিয়ারিং বলে।
+
+Answer: **জেনেটিক ইঞ্জিনিয়ারিং** হলো এমন একটি জৈবপ্রযুক্তি, যেখানে কোনো জীবের **DNA বা জিন কৃত্রিমভাবে কেটে, বদলে, যোগ বা বাদ দিয়ে** তার বৈশিষ্ট্য ইচ্ছেমতো পরিবর্তন করা হয়। এটিকে **জিন কৌশল (Gene Technology)** বা **রিকম্বিন্যান্ট DNA প্রযুক্তি**ও বলা হয়।
+
+**মূল ধাপগুলো:**
+
+- **কাটা:** **রেস্ট্রিকশন এনজাইম** (‘আণবিক কাঁচি’) দিয়ে উৎস জীবের DNA থেকে কাঙ্ক্ষিত জিনটি কেটে নেওয়া।
+- **জোড়া লাগানো:** **DNA লাইগেজ** (‘আণবিক আঠা’) দিয়ে জিনটিকে একটি **ভেক্টরে** (প্লাজমিড বা ভাইরাস) বসানো — এই মিলিত DNA-কেই বলে **রিকম্বিন্যান্ট DNA**।
+- **প্রবেশ করানো:** ভেক্টরটিকে গ্রহীতা কোষে (যেমন *E. coli* ব্যাকটেরিয়া বা উদ্ভিদকোষে) ঢোকানো।
+- **বাছাই ও বংশবৃদ্ধি:** সফলভাবে জিন গ্রহণ করা কোষগুলো বেছে নিয়ে বিপুল পরিমাণে বংশবৃদ্ধি করানো (**ক্লোনিং**)।
+
+**প্রয়োগক্ষেত্র:**
+
+| ক্ষেত্র | উদাহরণ |
+|---|---|
+| **চিকিৎসা** | মানুষের জিন ব্যাকটেরিয়ায় বসিয়ে **ইনসুলিন**, গ্রোথ হরমোন ও ইন্টারফেরন তৈরি; **হেপাটাইটিস-বি টিকা**; **জিন থেরাপি** |
+| **কৃষি** | **GMO/ট্রান্সজেনিক ফসল** — কীটপ্রতিরোধী **Bt বেগুন ও Bt তুলা**, ভিটামিন-এ সমৃদ্ধ **গোল্ডেন রাইস**, লবণ ও খরা সহনশীল ধান |
+| **শিল্প** | এনজাইম, বায়োফুয়েল, পরিবেশবান্ধব ডিটারজেন্ট |
+| **পরিবেশ** | তেল ও বর্জ্য পরিষ্কারকারী জীবাণু (**bioremediation**) |
+| **বিজ্ঞান** | DNA ফিঙ্গারপ্রিন্টিং, অপরাধ তদন্ত ও পিতৃত্ব নির্ধারণ |
+
+- **আধুনিক হাতিয়ার:** **CRISPR-Cas9** — অত্যন্ত নির্ভুল ও সস্তা জিন-সম্পাদনা পদ্ধতি; এর জন্য **ইমানুয়েল শারপঁতিয়ে ও জেনিফার ডাউডনা ২০২০ সালে রসায়নে নোবেল** পান।
+- **নৈতিক বিতর্ক:** মানবভ্রূণে জিন পরিবর্তন, ‘ডিজাইনার বেবি’, জীববৈচিত্র্যের ঝুঁকি ও GMO খাদ্যের দীর্ঘমেয়াদি নিরাপত্তা নিয়ে বিশ্বজুড়ে বিতর্ক চলছে।
+- **বাংলাদেশ:** **Bt বেগুন** চাষের অনুমোদন দেওয়া দক্ষিণ এশিয়ার প্রথম দেশ (২০১৩) এবং বাংলাদেশি বিজ্ঞানীরা **পাটের জিনোম** উন্মোচন করেছেন।
 
 14. **CFC কী? কী কাজে ব্যবহৃত হয়?** *[সাধারণ জ্ঞান: বিজ্ঞান ও প্রযুক্তি, বিষয় কোড: ১০৪, মান: ৪০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
+
 Answer:
-    - CFC: Chlorofluorocarbon (ক্লোরোফ্লোরোকার্বন) — কার্বন, ক্লোরিন ও ফ্লোরিন সমন্বয়ে গঠিত উদ্বায়ী কৃত্রিম গ্যাস, যা বায়ুমণ্ডলের ওজোন স্তর ক্ষয়ের জন্য প্রধান দায়ী।
-    - ব্যবহার: রেফ্রিজারেটর ও এয়ার কন্ডিশনারে শীতলকারক (Coolant) হিসেবে, অ্যারোসল স্প্রেতে প্রপেলান্ট হিসেবে এবং ফোম তৈরিতে ব্লোয়িং এজেন্ট হিসেবে ব্যবহৃত হয়।
+
+**CFC কী:** **CFC**-এর পূর্ণরূপ **ক্লোরোফ্লুরোকার্বন (Chlorofluorocarbon)**। এগুলো **কার্বন, ক্লোরিন ও ফ্লোরিন** দিয়ে গঠিত মানুষের তৈরি জৈব যৌগ। বাণিজ্যিক নাম **ফ্রেয়ন (Freon)**। এগুলো **গন্ধহীন, অদাহ্য, অবিষাক্ত ও রাসায়নিকভাবে খুব নিষ্ক্রিয়** — এই গুণগুলোর জন্যই একসময় এদের ‘আদর্শ গ্যাস’ মনে করা হতো।
+
+**ব্যবহার:**
+
+| ব্যবহার | কোথায় |
+|---|---|
+| **শীতলকারক (Refrigerant)** | রেফ্রিজারেটর, ডিপ ফ্রিজ, এয়ার কন্ডিশনার, গাড়ির এসি |
+| **প্রোপেলান্ট** | অ্যারোসল স্প্রে — পারফিউম, কীটনাশক স্প্রে, ইনহেলার |
+| **ব্লোয়িং এজেন্ট** | ফোম ও স্পঞ্জ (থার্মোকল, গদি, প্যাকেজিং) তৈরিতে |
+| **দ্রাবক** | ইলেকট্রনিক যন্ত্রাংশ ও ধাতু পরিষ্কারে |
+| **অগ্নিনির্বাপক** | হ্যালন জাতীয় যৌগ আগুন নেভানোর যন্ত্রে |
+
+**কেন এটি বিপজ্জনক — ওজোন স্তর ক্ষয়:**
+
+- CFC খুব স্থিতিশীল বলে নিচের বায়ুমণ্ডলে নষ্ট হয় না; ধীরে ধীরে **স্ট্র্যাটোস্ফিয়ারে** উঠে যায়।
+- সেখানে সূর্যের অতিবেগুনি রশ্মি CFC অণু ভেঙে **মুক্ত ক্লোরিন পরমাণু** ছেড়ে দেয়।
+- একটি ক্লোরিন পরমাণু ওজোন (O₃) ভেঙে অক্সিজেন বানায় এবং নিজে অক্ষত থেকে যায় — তাই **একটি ক্লোরিন পরমাণু প্রায় ১ লক্ষ ওজোন অণু ধ্বংস করতে পারে**। এটি একটি **চেইন বিক্রিয়া**।
+- ফল — অ্যান্টার্কটিকার ওপরে **ওজোন গহ্বর (Ozone Hole)**, যা ১৯৮৫ সালে শনাক্ত হয়। ওজোন স্তর পাতলা হলে অতিবেগুনি রশ্মি বেশি আসে — চামড়ার ক্যান্সার, ছানি, রোগপ্রতিরোধ ক্ষমতা হ্রাস ও ফসলের ক্ষতি হয়।
+- CFC একটি শক্তিশালী **গ্রিনহাউস গ্যাস**ও বটে।
+
+**নিয়ন্ত্রণ:** **মন্ট্রিল প্রোটোকল (১৯৮৭)**-এর মাধ্যমে CFC উৎপাদন ও ব্যবহার পর্যায়ক্রমে নিষিদ্ধ করা হয়। এটিকে বলা হয় ইতিহাসের **সবচেয়ে সফল পরিবেশ চুক্তি** — প্রতিটি জাতিসংঘ সদস্য দেশ এতে স্বাক্ষর করেছে এবং ওজোন স্তর এখন ধীরে ধীরে পুনরুদ্ধার হচ্ছে। **১৬ সেপ্টেম্বর** বিশ্ব ওজোন দিবস। বিকল্প হিসেবে এসেছে **HCFC** ও **HFC**, তবে HFC শক্তিশালী গ্রিনহাউস গ্যাস হওয়ায় **কিগালি সংশোধনী (২০১৬)** দিয়ে সেগুলোও কমানো হচ্ছে।
 
 15. **Write down the longest and shortest day in the planet.** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
 
-Answer:
-    - In the Northern Hemisphere:
-      - Longest Day: June 21 (Summer Solstice).
-      - Shortest Day: December 21 / 22 (Winter Solstice).
-    - In the Southern Hemisphere, the reverse applies (Longest day: Dec 21, Shortest day: June 21).
+
+Answer: The answer depends on **which hemisphere** you are in, because the longest day in one half of the world is the shortest day in the other.
+
+| Event | Date | Northern Hemisphere | Southern Hemisphere |
+|---|---|---|---|
+| **Summer Solstice** | **21 June** (20–22 June) | **Longest day**, shortest night | **Shortest day**, longest night |
+| **Winter Solstice** | **21 / 22 December** | **Shortest day**, longest night | **Longest day**, shortest night |
+| **Vernal (Spring) Equinox** | **21 March** | Day = night | Day = night |
+| **Autumnal Equinox** | **23 September** | Day = night | Day = night |
+
+**Why this happens:** the Earth's axis is **tilted at about 23.5°** to the plane of its orbit. As the Earth goes round the Sun, each hemisphere leans towards the Sun for half the year and away for the other half.
+
+- On **21 June** the Sun is directly overhead at the **Tropic of Cancer (23.5° N)**. The northern half is tilted towards the Sun, so it gets the most daylight of the year.
+- On **22 December** the Sun is directly overhead at the **Tropic of Capricorn (23.5° S)**, and the position reverses.
+- On the two **equinoxes** the Sun is overhead at the **Equator**, so day and night are about **12 hours each everywhere** on Earth.
+
+**Points to note**
+
+- **Bangladesh is in the Northern Hemisphere**, so for us **21 June is the longest day** and **22 December the shortest**.
+- At the **Equator**, day and night stay roughly 12 hours all year — the solstices make almost no difference there.
+- Inside the **Arctic and Antarctic Circles** the effect is extreme: 24 hours of daylight (the *midnight sun*) or 24 hours of darkness.
+- The word **solstice** comes from Latin *sol* (sun) + *sistere* (to stand still), and **equinox** from *aequus* (equal) + *nox* (night).
 
 16. **Mention the name of the largest, biggest and heaviest planet.** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
 
-Answer: Jupiter (the largest gas giant planet in our Solar System).
+
+Answer: **Jupiter** — it is the largest, the biggest in volume and the heaviest planet in the Solar System, all three at once.
+
+| Measure | Jupiter's figure |
+|---|---|
+| **Diameter** | about **1,39,820 km** — roughly **11 times** Earth's diameter |
+| **Mass** | about **318 times** Earth's mass |
+| **Volume** | over **1,300 Earths** would fit inside it |
+| **Compared with all other planets** | Jupiter is **more than twice as heavy as all the other seven planets combined** |
+| **Day length** | under **10 hours** — the fastest-spinning planet |
+| **Year length** | about **11.86 Earth years** |
+
+- **What it is made of:** Jupiter is a **gas giant** — mostly **hydrogen and helium**, much like the Sun. It has no solid surface to stand on.
+- **The Great Red Spot** is a giant storm on Jupiter that has been raging for **at least 350 years**; it is wider than the Earth.
+- Jupiter has the **strongest magnetic field** of any planet and more than **95 known moons**. Its four biggest — **Io, Europa, Ganymede and Callisto** — were discovered by **Galileo in 1610**. **Ganymede** is the largest moon in the Solar System, bigger than the planet Mercury.
+- Jupiter acts as the Solar System's **"vacuum cleaner"**: its huge gravity pulls in or deflects many comets and asteroids that might otherwise hit the inner planets.
+- **Do not confuse:** **largest/heaviest planet = Jupiter**, but the **largest object in the Solar System is the Sun**; the **smallest planet is Mercury**; the **hottest is Venus**; and **Saturn** is the second largest, famous for its rings.
 
 17. **What is the name of a technique that will be used to make multiple copies of target DNA in vitro?** *[BCC Assistant Programmer 11.11.2023 compact it 549 (ET: N/A)]*
 
-Answer: Polymerase Chain Reaction (PCR).
+
+Answer: **Polymerase Chain Reaction (PCR).**
+
+- **What it does:** PCR takes a tiny amount of DNA — sometimes a single copy — and makes **millions to billions of copies** of a chosen segment, **in vitro** (in a test tube, outside a living cell). It is often called **"molecular photocopying."**
+- **Who invented it:** **Kary Mullis** in **1983**; he received the **Nobel Prize in Chemistry in 1993** for it.
+- **What is needed:** the **template DNA**, two short **primers** marking the start and end of the target segment, free **nucleotides (dNTPs)**, a **heat-stable DNA polymerase** (**Taq polymerase**, taken from a bacterium that lives in hot springs) and a buffer with Mg²⁺ — all inside a machine called a **thermal cycler**.
+- **Three steps, repeated 25–35 times:**
+
+```
+1) Denaturation  ~94–95 °C  : the double helix separates into two single strands
+2) Annealing     ~50–65 °C  : the primers stick to their matching spots
+3) Extension     ~72 °C     : Taq polymerase builds the new complementary strands
+```
+
+- **Why it grows so fast:** each cycle **doubles** the amount of DNA. After *n* cycles there are **2ⁿ** copies — 30 cycles gives over a **billion** copies in a couple of hours.
+- **Uses:** diagnosing infections (the **RT-PCR test for COVID-19** is the famous example), forensic DNA fingerprinting from a hair or a drop of blood, paternity testing, detecting genetic disorders, genetic engineering and studying ancient DNA.
+- **Variants:** **RT-PCR** (starts from RNA, using reverse transcriptase) and **qPCR / Real-time PCR** (measures the amount of DNA while the reaction is running).
 
 18. **সুষম খাদ্যের উপাদান কয়টি?** *[NSDA Assistant Programmer Date: 04-03-2022 compact it 658 (ET: N/A)]*
 
-Answer: ৬টি (শর্করা, আমিষ, স্নেহ বা চর্বি, ভিটামিন, খনিজ লবণ এবং পানি)।
+
+Answer: সুষম খাদ্যের উপাদান **৬টি**।
+
+| # | উপাদান | প্রধান কাজ | উৎস |
+|---|---|---|---|
+| ১ | **শর্করা** (Carbohydrate) | শক্তি উৎপাদন — দেহের প্রধান জ্বালানি | ভাত, রুটি, আলু, চিনি |
+| ২ | **আমিষ** (Protein) | দেহ গঠন ও ক্ষয়পূরণ | মাছ, মাংস, ডিম, দুধ, ডাল |
+| ৩ | **স্নেহ/চর্বি** (Fat) | সঞ্চিত শক্তি, তাপ রক্ষা, কোষপর্দা গঠন | তেল, ঘি, মাখন, বাদাম |
+| ৪ | **ভিটামিন** (Vitamin) | রোগপ্রতিরোধ ও দেহের কাজ নিয়ন্ত্রণ | শাকসবজি, ফলমূল |
+| ৫ | **খনিজ লবণ** (Mineral) | হাড়-দাঁত গঠন, রক্ত ও স্নায়ুর কাজ | লবণ, দুধ, কলিজা, কচুশাক |
+| ৬ | **পানি** (Water) | পরিবহন, হজম, তাপমাত্রা নিয়ন্ত্রণ, বর্জ্য নিষ্কাশন | পানি, ফলের রস, তরল খাবার |
+
+- **সুষম খাদ্য কী:** যে খাদ্যে এই ছয়টি উপাদান **সঠিক পরিমাণ ও অনুপাতে** থাকে এবং যা দেহের বৃদ্ধি, ক্ষয়পূরণ ও কর্মক্ষমতার চাহিদা পূরণ করে, তাকে **সুষম খাদ্য (Balanced Diet)** বলে।
+- **কাজ অনুসারে ভাগ:** **শক্তি উৎপাদক** (শর্করা, স্নেহ), **দেহ গঠনকারী** (আমিষ, খনিজ, পানি) এবং **রোগ প্রতিরোধক/নিয়ন্ত্রক** (ভিটামিন, খনিজ, পানি)।
+- **খাদ্যপ্রাণ নয় এমন উপাদান:** **খাদ্যআঁশ (fibre)** সরাসরি পুষ্টি দেয় না, কিন্তু হজম ও কোষ্ঠকাঠিন্য রোধে অপরিহার্য — তাই আধুনিক পুষ্টিবিজ্ঞানে একে সপ্তম উপাদান হিসেবেও উল্লেখ করা হয়।
 
 19. **১৭. হর্টিকালচার ও সেরিকালচার বলতে কি বুঝায়?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
 
+
 Answer:
-    - হর্টিকালচার (Horticulture): উদ্যানতত্ত্ব — ফলমূল, শাকসবজি, ফুল ও শোভাবর্ধক উদ্ভিদের বৈজ্ঞানিক চাষাবাদ ও প্রক্রিয়াজাতকরণ বিদ্যা।
-    - সেরিকালচার (Sericulture): রেশম চাষ — তুঁত গাছ চাষ এবং রেশম পোকা প্রতিপালনের মাধ্যমে প্রাকৃতিক রেশম গুটি (Cocoon) থেকে সুতা উৎপাদনের বিদ্যা।
+
+**হর্টিকালচার (Horticulture) — উদ্যানতত্ত্ব**
+
+- **সংজ্ঞা:** বাগান বা উদ্যানভিত্তিক ফসল — অর্থাৎ **ফল, সবজি, ফুল, মসলা ও শোভাবর্ধক উদ্ভিদের** বৈজ্ঞানিক চাষ, বংশবিস্তার, উন্নয়ন ও প্রক্রিয়াজাতকরণ নিয়ে যে বিদ্যা, তাকে হর্টিকালচার বলে।
+- **নামের উৎস:** ল্যাটিন *hortus* (বাগান) + *cultura* (চাষ)।
+- **প্রধান শাখা:**
+
+| শাখা | বিষয় |
+|---|---|
+| **পোমোলজি** (Pomology) | ফল চাষ |
+| **অলেরিকালচার** (Olericulture) | সবজি চাষ |
+| **ফ্লোরিকালচার** (Floriculture) | ফুল চাষ |
+| **ল্যান্ডস্কেপ হর্টিকালচার** | বাগান ও সবুজ পরিসর নকশা |
+
+- **অ্যাগ্রোনমি থেকে পার্থক্য:** অ্যাগ্রোনমি বড় মাঠে **দানাদার ফসল** (ধান, গম, ভুট্টা) নিয়ে কাজ করে; হর্টিকালচার ছোট পরিসরে **নিবিড় যত্নের** ফসল নিয়ে কাজ করে।
+
+**সেরিকালচার (Sericulture) — রেশম চাষ**
+
+- **সংজ্ঞা:** **রেশম উৎপাদনের** জন্য তুঁত গাছ চাষ, রেশম পোকা (*Bombyx mori*) পালন এবং গুটি থেকে সুতা তৈরির সমগ্র প্রক্রিয়াকে সেরিকালচার বলে।
+- **ধাপগুলো:** তুঁত চাষ → ডিম ফোটানো → শুঁয়োপোকাকে তুঁত পাতা খাওয়ানো → **গুটি (cocoon)** তৈরি → গুটি সেদ্ধ করে সুতা ছাড়ানো (**রিলিং**) → সুতা পাকানো ও বুনন।
+- **একটি গুটি থেকে** একটানা প্রায় **৬০০–৯০০ মিটার** রেশম সুতা পাওয়া যায়।
+- **বাংলাদেশে:** **রাজশাহী** রেশম শিল্পের প্রধান কেন্দ্র — একে **‘রেশমনগরী’ বা ‘সিল্ক সিটি’** বলা হয়। এখানে **বাংলাদেশ রেশম গবেষণা ও প্রশিক্ষণ ইনস্টিটিউট** এবং **বাংলাদেশ রেশম বোর্ড** রয়েছে।
+
+**সম্পর্কিত ‘কালচার’গুলো একসঙ্গে মনে রাখুন:**
+
+| শব্দ | অর্থ |
+|---|---|
+| **অ্যাপিকালচার** (Apiculture) | মৌমাছি পালন |
+| **পিসিকালচার** (Pisciculture) | মৎস্য চাষ |
+| **অ্যাভিকালচার** (Aviculture) | পাখি পালন |
+| **সিলভিকালচার** (Silviculture) | বনবিদ্যা / বনায়ন |
+| **ভিটিকালচার** (Viticulture) | আঙুর চাষ |
+| **ভার্মিকালচার** (Vermiculture) | কেঁচো চাষ / কেঁচো সার |
 
 20. **১৮. সুষমখাদ্যে শর্করা, আমিষ ও স্নেহজাতীয় খাদ্যের অনুপাত কত?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
 
-Answer: ৪ : ১ : ১ (শর্করা : আমিষ : স্নেহ = ৪ : ১ : ১)।
+
+Answer: সুষম খাদ্যে **শর্করা : আমিষ : স্নেহ = ৪ : ১ : ১**।
+
+- **অর্থ:** খাদ্যে প্রতি **৪ ভাগ শর্করার** বিপরীতে **১ ভাগ আমিষ** ও **১ ভাগ স্নেহজাতীয়** খাবার থাকা উচিত।
+- **কেন এই অনুপাত:** শর্করা দেহের **প্রধান ও সবচেয়ে সহজলভ্য জ্বালানি**, তাই এর পরিমাণ সবচেয়ে বেশি। আমিষ লাগে **দেহ গঠন ও ক্ষয়পূরণে** এবং স্নেহ লাগে **সঞ্চিত শক্তি, তাপ রক্ষা ও চর্বিতে দ্রবণীয় ভিটামিন (A, D, E, K) শোষণে** — এ দুটি তুলনামূলক কম লাগে।
+- **ক্যালরির হিসাবে:** ১ গ্রাম শর্করা ও ১ গ্রাম আমিষ থেকে পাওয়া যায় **৪ কিলোক্যালরি**, কিন্তু ১ গ্রাম স্নেহ থেকে **৯ কিলোক্যালরি** — অর্থাৎ ওজনে কম হলেও চর্বি থেকে শক্তি আসে দ্বিগুণেরও বেশি।
+- **ভারসাম্য নষ্ট হলে:** শর্করা ও চর্বি বেশি হলে **স্থূলতা, ডায়াবেটিস ও হৃদরোগ**; আমিষ কম হলে শিশুদের **ম্যারাসমাস ও কোয়াশিয়রকর** এবং বড়দের দুর্বলতা ও রোগপ্রতিরোধ ক্ষমতা হ্রাস।
+- **মনে রাখুন:** একজন প্রাপ্তবয়স্ক মানুষের দৈনিক গড় প্রয়োজন প্রায় **২,৫০০ কিলোক্যালরি** (পুরুষ) ও **২,০০০ কিলোক্যালরি** (নারী), যা বয়স, ওজন ও কাজের ধরন অনুযায়ী বদলায়।
 
 21. **১৯. তিনটি যৌগমূলকের নাম লিখুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
 
-Answer:
-    - ১. অ্যামোনিয়াম ($NH_4^+$)
-    - ২. নাইট্রেট ($NO_3^-$)
-    - ৩. সালফেট ($SO_4^{2-}$ )
+
+Answer: **যৌগমূলক (Radical)** হলো এমন একটি **পরমাণুগুচ্ছ**, যা রাসায়নিক বিক্রিয়ায় **একটি একক পরমাণুর মতো আচরণ করে**, নিজের আধান (charge) নিয়ে অবিকৃত অবস্থায় এক যৌগ থেকে অন্য যৌগে স্থানান্তরিত হয়, কিন্তু **স্বাধীনভাবে থাকতে পারে না**।
+
+**তিনটি যৌগমূলকের নাম:**
+
+| # | যৌগমূলক | সংকেত | যোজনী | উদাহরণ যৌগ |
+|---|---|---|---|---|
+| ১ | **অ্যামোনিয়াম** | NH₄⁺ | +১ | অ্যামোনিয়াম ক্লোরাইড (NH₄Cl) |
+| ২ | **নাইট্রেট** | NO₃⁻ | −১ | পটাশিয়াম নাইট্রেট (KNO₃) |
+| ৩ | **সালফেট** | SO₄²⁻ | −২ | কপার সালফেট (CuSO₄) |
+
+- **আরও কয়েকটি গুরুত্বপূর্ণ যৌগমূলক:** কার্বনেট (CO₃²⁻), বাইকার্বনেট (HCO₃⁻), হাইড্রক্সাইড (OH⁻), ফসফেট (PO₄³⁻), নাইট্রাইট (NO₂⁻), সালফাইট (SO₃²⁻)।
+- **লক্ষণীয়:** বেশিরভাগ যৌগমূলক **ঋণাত্মক (anion)**; **অ্যামোনিয়াম (NH₄⁺)** হলো সবচেয়ে পরিচিত **ধনাত্মক (cation)** যৌগমূলক — পরীক্ষায় প্রায়ই এটি জিজ্ঞাসা করা হয়।
+- **যৌগ গঠনের নিয়ম:** যোজনী বিনিময় করে সংকেত লেখা হয় এবং একাধিক যৌগমূলক থাকলে তাকে **প্রথম বন্ধনীতে** রাখা হয় — যেমন ক্যালসিয়াম নাইট্রেট **Ca(NO₃)₂**, অ্যামোনিয়াম সালফেট **(NH₄)₂SO₄**।
+- **সতর্কতা:** রসায়নে ‘ফ্রি র‍্যাডিকেল’ বলতে বোঝায় অযুগ্ম ইলেকট্রনবিশিষ্ট অত্যন্ত সক্রিয় কণা — এটি স্কুল-পর্যায়ের ‘যৌগমূলক’-এর সঙ্গে এক নয়।
 
 22. **২০. আইনস্টাইনকে বিংশশতাব্দীর সর্বশ্রেষ্ঠ বিজ্ঞানী বলা হয় কেন?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
 
-Answer:
-    - আপেক্ষিকতার তত্ত্ব: স্থান-কাল ও মহাকর্ষ সম্পর্কিত চিরায়ত ধারণাকে পাল্টে দিয়ে বিশেষ (১৯০৫) ও সাধারণ (১৯১৫) আপেক্ষিকতার তত্ত্ব আবিষ্কার।
-    - ভর-শক্তি সমীকরণ: বিশ্বখ্যাত $E = mc^2$ সূত্রের মাধ্যমে পারমাণবিক শক্তির ভিত্তি প্রতিষ্ঠা।
-    - কোয়ান্টাম তত্ত্ব: আলোক-তড়িৎ ক্রিয়া (Photoelectric Effect) ব্যাখ্যার মাধ্যমে আধুনিক কোয়ান্টাম বলবিদ্যার সূচনা এবং ১৯২১ সালে নোবেল পুরস্কার লাভ।
 
+Answer: **আলবার্ট আইনস্টাইনকে (১৮৭৯–১৯৫৫)** বিংশ শতাব্দীর সর্বশ্রেষ্ঠ বিজ্ঞানী বলা হয়, কারণ তিনি একা হাতে **স্থান, কাল, ভর, শক্তি ও মহাকর্ষ** সম্পর্কে মানুষের কয়েকশ বছরের পুরোনো ধারণা বদলে দিয়েছিলেন।
+
+**প্রধান কারণগুলো:**
+
+- **অলৌকিক বছর (১৯০৫):** মাত্র ২৬ বছর বয়সে, পেটেন্ট অফিসে কেরানির চাকরি করতে করতে, এক বছরেই তিনি **চারটি যুগান্তকারী গবেষণাপত্র** প্রকাশ করেন — আলোক-তড়িৎ ক্রিয়া, ব্রাউনীয় গতি, বিশেষ আপেক্ষিকতা এবং ভর-শক্তি সমতা। এই বছরটিকে বলা হয় **‘Annus Mirabilis’ (অলৌকিক বছর)**।
+- **বিশেষ আপেক্ষিকতা (১৯০৫):** দেখালেন যে **সময় ও দূরত্ব পরম নয়, পর্যবেক্ষকভেদে বদলায়**; আলোর বেগই একমাত্র ধ্রুবক। এ থেকে এসেছে **সময় প্রসারণ (time dilation)** ও **দৈর্ঘ্য সংকোচন**।
+- **ভর-শক্তি সমীকরণ E = mc²:** ভর ও শক্তি যে একই জিনিসের দুই রূপ, তা প্রমাণ করে **পারমাণবিক শক্তি, নিউক্লিয়ার চুল্লি ও নক্ষত্রের শক্তি উৎপাদনের** তাত্ত্বিক ভিত্তি তৈরি করেন।
+- **সাধারণ আপেক্ষিকতা (১৯১৫):** মহাকর্ষকে ‘বল’ হিসেবে নয়, **স্থান-কালের বক্রতা** হিসেবে ব্যাখ্যা করলেন — ভারী বস্তু চারপাশের স্থান-কালকে বাঁকিয়ে দেয়। **১৯১৯ সালের সূর্যগ্রহণে** তারার আলো বেঁকে যাওয়ার পর্যবেক্ষণ এটি প্রমাণ করে এবং রাতারাতি তিনি বিশ্বখ্যাত হন। পরবর্তীকালে **ব্ল্যাক হোল, মহাবিশ্বের প্রসারণ, মহাকর্ষীয় তরঙ্গ ও GPS-এর সময় সংশোধন** — সবই এই তত্ত্ব থেকে এসেছে।
+- **কোয়ান্টাম তত্ত্বের সূচনায় ভূমিকা:** **আলোক-তড়িৎ ক্রিয়ার** ব্যাখ্যায় দেখালেন আলো কণার (ফোটন) মতোও আচরণ করে — এর জন্যই তিনি **১৯২১ সালে পদার্থবিজ্ঞানে নোবেল পুরস্কার** পান (আপেক্ষিকতার জন্য নয়, এটি একটি পরীক্ষার প্রিয় প্রশ্ন)।
+- **প্রভাবের ব্যাপ্তি:** তাঁর কাজ আধুনিক পদার্থবিজ্ঞান, মহাকাশবিজ্ঞান, সৌরকোষ, লেজার, পারমাণবিক শক্তি ও জিপিএস প্রযুক্তির ভিত্তি।
+- **বিজ্ঞানের বাইরেও:** তিনি ছিলেন মানবতাবাদী, যুদ্ধবিরোধী ও বর্ণবাদবিরোধী কণ্ঠস্বর। **টাইম ম্যাগাজিন** তাঁকে **‘শতাব্দীর সেরা ব্যক্তি’ (Person of the Century)** ঘোষণা করে।
 
 23. **In which continent was COP30 held?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
-    Answer: COP30 (2025 United Nations Climate Change Conference) is held in South America, hosted in Belém (Pará state), Brazil.
-    - Located in the gateway to the Brazilian Amazon rainforest.
-    - Marked the 30th anniversary of the UN Framework Convention on Climate Change (UNFCCC) climate summit.
+
+    Answer: **South America** — **COP30** was held in the city of **Belém**, in the state of **Pará**, **Brazil**, in **November 2025**.
+
+    - **What COP is:** *Conference of the Parties* — the yearly meeting of all countries that signed the **UN Framework Convention on Climate Change (UNFCCC)**, agreed at the **Rio Earth Summit in 1992**. COP30 was the **30th** such meeting.
+    - **Why Belém was chosen:** the city sits at the **gateway to the Amazon rainforest**, the world's largest tropical forest and a vital carbon sink. Holding the summit there put **forests, deforestation and indigenous rights** at the centre of the agenda.
+    - **Significance of the year:** 2025 marked **ten years of the Paris Agreement (COP21, 2015)**, so countries came with updated national climate plans (**NDCs**) covering the period to 2035.
+    - **Recent and upcoming hosts worth remembering:**
+
+| COP | Year | City | Country |
+|---|---|---|---|
+| **COP21** | 2015 | Paris | France — **the Paris Agreement** |
+| **COP26** | 2021 | Glasgow | UK |
+| **COP27** | 2022 | Sharm El-Sheikh | Egypt — **Loss and Damage Fund agreed** |
+| **COP28** | 2023 | Dubai | UAE |
+| **COP29** | 2024 | Baku | Azerbaijan |
+| **COP30** | 2025 | **Belém** | **Brazil** |
+
+    - **Note:** Brazil has a long link with global climate diplomacy — the **1992 Earth Summit** that created the UNFCCC was held in **Rio de Janeiro**.
 
 ## Banking & ICT Abbreviations (8)
 
 1. **What is the full form of NPSB in the banking sector of Bangladesh?** [SO IT 25-07-2026]
 
-Answer: National Payment Switch Bangladesh.
+
+Answer: **NPSB = National Payment Switch Bangladesh.**
+
+- **What it is:** a central electronic payment switch **built and operated by Bangladesh Bank**, launched in **2012**. It acts as a single hub that connects the card and online-banking systems of all scheduled banks in Bangladesh.
+- **Why it was needed:** before NPSB, a customer of one bank could not use another bank's ATM unless the two banks had a private agreement, and each such link cost money. NPSB replaced that tangle with **one national connection point** — any bank joined to NPSB can talk to any other.
+- **What it covers:**
+
+| Channel | What it allows |
+|---|---|
+| **ATM** | Withdraw cash, check balance and get a mini-statement from any member bank's ATM |
+| **POS** | Pay at shops with any member bank's debit or credit card |
+| **Internet Banking Fund Transfer (IBFT)** | Transfer money instantly from your account to an account in another bank |
+| **Agent & app-based transfers** | Interbank transfers through banking apps |
+
+- **Benefits:** lower transaction cost, instant **24/7** settlement, less dependence on foreign card networks, and a push towards a **cashless economy** and financial inclusion.
+- **Related Bangladesh Bank systems worth remembering together:**
+
+| System | Full form | Used for |
+|---|---|---|
+| **NPSB** | National Payment Switch Bangladesh | Interbank card and online retail transactions |
+| **BEFTN** | Bangladesh Electronic Funds Transfer Network | Batch (non-instant) electronic transfers, salaries, remittances |
+| **BACPS** | Bangladesh Automated Cheque Processing System | Electronic cheque clearing |
+| **RTGS** | Real Time Gross Settlement | High-value, instant, one-by-one settlement |
+| **BACH** | Bangladesh Automated Clearing House | The umbrella covering BACPS and BEFTN |
 
 2. **(b) Write the full forms of OTP and VPN.** *[NPCBL Sub Assistant Engineer: Cyber Security Analyst Date: 11 July 2026 (ET: N/A)]*
 
+
 Answer:
-   - OTP: One-Time Password
-   - VPN: Virtual Private Network
+
+- **OTP — One-Time Password**
+- **VPN — Virtual Private Network**
+
+**OTP (One-Time Password)**
+
+- A password that is valid for **only one login or one transaction**, and usually only for a short time (30 seconds to a few minutes). After use, or after it expires, it becomes worthless.
+- **How you get it:** by SMS, email, an authenticator app (Google Authenticator), or a hardware token.
+- **Why it is safe:** even if a thief steals or guesses your fixed password, they still cannot get in without the fresh code. This is the basis of **Two-Factor Authentication (2FA)** — *something you know* (password) plus *something you have* (your phone). It also stops **replay attacks**, because an old code can never be reused.
+- **Two kinds:** **TOTP** (Time-based, changes every 30 seconds) and **HOTP** (counter/event-based).
+- **Security warning:** a bank or any genuine service **never asks you to share your OTP**. Giving it to a caller is the single most common way accounts are emptied in Bangladesh.
+
+**VPN (Virtual Private Network)**
+
+- A VPN creates a **private, encrypted "tunnel"** across a public network such as the internet, so your data travels as if it were on a private company network.
+- **How it works:** your device encrypts the data and sends it to a VPN server; the server decrypts it and forwards it to the destination. Anyone watching in between — your ISP, a hacker on public Wi-Fi — sees only scrambled text, and the destination sees the **VPN server's IP address**, not yours.
+- **Uses:** letting employees reach an office network securely from home, protecting data on public Wi-Fi, connecting branch offices (**site-to-site VPN**), and hiding the user's real location.
+- **Common protocols:** **IPSec, SSL/TLS, OpenVPN, WireGuard, L2TP**.
 
 3. **Full meaning: ASEAN, SPARRSO, BERC** *[BREB Assistant Programmer (AP) 21.02.2025 compact it 1336 (ET: N/A)]*
 
+
 Answer:
-   - ASEAN: Association of Southeast Asian Nations
-   - SPARRSO: Space Research and Remote Sensing Organization
-   - BERC: Bangladesh Energy Regulatory Commission
+
+| Abbreviation | Full form |
+|---|---|
+| **ASEAN** | **A**ssociation of **S**outh**e**ast **A**sian **N**ations |
+| **SPARRSO** | **Spa**ce **R**esearch and **R**emote **S**ensing **O**rganization |
+| **BERC** | **B**angladesh **E**nergy **R**egulatory **C**ommission |
+
+**ASEAN**
+
+- A regional political and economic bloc of Southeast Asian countries, founded on **8 August 1967** in **Bangkok** by the **Bangkok Declaration**. Headquarters: **Jakarta, Indonesia**.
+- **Founding five:** Indonesia, Malaysia, the Philippines, Singapore and Thailand. It now has **10 members** (plus Brunei, Vietnam, Laos, Myanmar and Cambodia); **Timor-Leste** has been admitted as the 11th member.
+- **Aims:** economic growth, regional peace and stability, and cooperation in trade, security and culture. **Bangladesh is not a member**, but is a dialogue partner of the **ASEAN Regional Forum**.
+
+**SPARRSO**
+
+- **Bangladesh's national space research organisation**, established in **1980**, under the Ministry of Defence. Headquarters: **Agargaon, Dhaka**.
+- **Work:** receives and analyses satellite data for **weather and cyclone forecasting, crop monitoring, flood and drought mapping, fisheries, forestry, land use and environmental study**.
+
+**BERC**
+
+- Bangladesh's **independent regulator for electricity, gas and petroleum products**, created by the **BERC Act, 2003** and operational from **2004**.
+- **Work:** fixing **tariffs** (the price of electricity and gas), issuing licences to power and energy companies, protecting consumer interests and ensuring fair competition in the energy sector.
 
 4. **পূর্ণরূপ লিখুন: a) DFOF b) THAAD c) BIMSTEC** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
+
 Answer:
-   - a) DFOF / DFQF: Duty-Free Quota-Free
-   - b) THAAD: Terminal High Altitude Area Defense
-   - c) BIMSTEC: Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation
+
+| Abbreviation | Full form |
+|---|---|
+| **a) DFQF** (often written **DFOF** by mistake) | **D**uty-**F**ree **Q**uota-**F**ree |
+| **b) THAAD** | **T**erminal **H**igh **A**ltitude **A**rea **D**efense |
+| **c) BIMSTEC** | **B**ay of Bengal **I**nitiative for **M**ulti-**S**ectoral **T**echnical and **E**conomic **C**ooperation |
+
+**DFQF (Duty-Free, Quota-Free)**
+
+- A trade facility under which **least developed countries (LDCs)** can export their goods to a developed country market **without paying any import duty and without any quantity limit**.
+- Agreed at the **WTO Hong Kong Ministerial Conference, 2005**. The **EU's "Everything But Arms" (EBA)** scheme is the best-known example, and it is a major reason Bangladesh's garment exports to Europe grew so fast.
+- **Why it matters now:** Bangladesh loses automatic DFQF access once it graduates from LDC status — which the UN has deferred to **24 November 2029**.
+
+**THAAD**
+
+- A **US-made mobile anti-ballistic missile defence system**. It shoots down short, medium and intermediate-range ballistic missiles in their **terminal phase** (the final descent), at high altitude.
+- It destroys the incoming missile by **hitting it directly (hit-to-kill)** — it carries **no explosive warhead**. Deployment in **South Korea (2017)** caused a serious diplomatic row with China.
+
+**BIMSTEC**
+
+- A regional bloc of **seven countries around the Bay of Bengal**: **Bangladesh, India, Myanmar, Sri Lanka, Thailand, Nepal and Bhutan**.
+- Formed on **6 June 1997** in Bangkok (originally **BIST-EC**); the present name was adopted in 2004. The permanent **Secretariat is in Dhaka, Bangladesh**, which opened in 2014.
+- **Purpose:** it bridges **South Asia and Southeast Asia**, and covers cooperation in trade, transport, energy, counter-terrorism, climate change, fisheries and tourism. It is often seen as an alternative to **SAARC**, which has been inactive for years.
 
 5. **NATA এর পূর্ণ রূপ কি?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1450 (ET: N/A)]*
 
-Answer: National Agricultural Training Academy (জাতীয় কৃষি প্রশিক্ষণ একাডেমি)।
+
+Answer: **NATA = National Agricultural Training Academy** (বাংলায় **জাতীয় কৃষি প্রশিক্ষণ একাডেমি**)।
+
+- **অবস্থান:** **গাজীপুর**, ঢাকার কাছে।
+- **কর্তৃপক্ষ:** **কৃষি সম্প্রসারণ অধিদপ্তর (DAE)** ও কৃষি মন্ত্রণালয়ের অধীনে পরিচালিত।
+- **কাজ:** কৃষি কর্মকর্তা, সম্প্রসারণ কর্মী ও কৃষকদের **প্রশিক্ষণ** দেওয়া — আধুনিক চাষপদ্ধতি, উন্নত বীজ, সার ও কীটনাশকের সঠিক ব্যবহার, সেচ ব্যবস্থাপনা, ফসল সংরক্ষণ ও কৃষি যান্ত্রিকীকরণ বিষয়ে। সেই সঙ্গে প্রশিক্ষণ-উপকরণ তৈরি ও কৃষি সম্প্রসারণ গবেষণাও করে।
+- **সতর্কতা — একই সংক্ষিপ্ত রূপ, ভিন্ন প্রতিষ্ঠান:** ভারতে **NATA** মানে *National Aptitude Test in Architecture*। প্রশ্নে বাংলাদেশের কৃষি প্রেক্ষাপট থাকলে উত্তর হবে **National Agricultural Training Academy**।
+- **সম্পর্কিত কৃষি প্রতিষ্ঠানগুলো একসঙ্গে মনে রাখুন:**
+
+| সংক্ষিপ্ত রূপ | পূর্ণরূপ |
+|---|---|
+| **BARI** | Bangladesh Agricultural Research Institute |
+| **BRRI** | Bangladesh Rice Research Institute |
+| **BARC** | Bangladesh Agricultural Research Council |
+| **BINA** | Bangladesh Institute of Nuclear Agriculture |
+| **BADC** | Bangladesh Agricultural Development Corporation |
+| **DAE** | Department of Agricultural Extension |
 
 6. **5.1 What is the full form of NPSB in the banking sector of Bangladesh?** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
 
-Answer: National Payment Switch Bangladesh.
+
+Answer: **NPSB = National Payment Switch Bangladesh.**
+
+- It is **Bangladesh Bank's own central electronic payment switch**, launched in **2012**, that links the payment systems of all scheduled banks in the country through a **single national hub**.
+- **What it makes possible:** using **any bank's ATM** with your card, paying at **POS terminals** of other banks, and sending money instantly to another bank through **Internet Banking Fund Transfer (IBFT)**.
+- **Why it was created:** to cut the cost of interbank transactions, reduce dependence on foreign card schemes, and push the country towards **cashless, digital payments**.
+- **Operator:** the **Payment Systems Department of Bangladesh Bank**. Membership is open to scheduled banks, and almost all of them are connected.
+- **Keep these four apart in the exam:**
+
+| System | Settles | Speed |
+|---|---|---|
+| **NPSB** | Interbank card / online retail transactions | Instant, 24/7 |
+| **RTGS** | High-value transfers, one by one | Instant, during banking hours |
+| **BEFTN** | Bulk electronic transfers (salary, remittance) | Same or next day, in batches |
+| **BACPS** | Cheque clearing | Next working day |
 
 7. **What Is RTGS related to?** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 521 (ET: MIST)]*
 
-Answer: Real-Time Gross Settlement — an electronic fund transfer system where the transfer of money takes place from one bank to another on a real-time and gross basis (used for high-value immediate transactions).
+
+Answer: **RTGS stands for Real Time Gross Settlement.** It is a **payment and fund-transfer system used by banks**, mainly for **large-value transactions**.
+
+**What the name means — take it word by word:**
+
+- **Real Time** — the transfer is processed the moment the instruction is received. There is no waiting and no batching.
+- **Gross Settlement** — each transaction is settled **individually, one by one**, for its full amount. It is not netted off against other payments.
+- **Settlement is final and irrevocable** — once done, it cannot be reversed. This removes **settlement risk**, which is why central banks run these systems themselves.
+
+**Key points**
+
+- It is operated by the **central bank** of each country. In Bangladesh, **Bangladesh Bank launched RTGS on 29 October 2015**.
+- It is meant for **high-value payments**. In Bangladesh the minimum single transaction is normally **BDT 1,00,000** (there is no upper limit).
+- It works during **banking hours**, and both local-currency and (since 2021) selected **foreign-currency** transactions are supported.
+- **Used for:** large corporate payments, interbank settlement, government payments, import/export settlements and high-value customer transfers.
+
+**Compare with the alternatives**
+
+| Point | **RTGS** | **BEFTN / NEFT** |
+|---|---|---|
+| Settlement | One by one, **gross** | In **batches**, netted |
+| Speed | **Real time** | Deferred — same or next day |
+| Amount | **Large value** (min BDT 1 lakh in Bangladesh) | Any amount, usually smaller |
+| Reversal | **Irrevocable** | Can fail and be returned |
+
+- **Do not confuse RTGS with SWIFT.** SWIFT is only a secure **messaging network** between banks worldwide; it does not move money. RTGS actually **settles** the funds.
 
 8. **What is the full form BDCCL?** *[BCC Assistant Programmer 11.11.2023 compact it 547 (ET: N/A)]*
 
-Answer: Bangladesh Data Center Company Limited.
+
+Answer: **BDCCL = Bangladesh Data Center Company Limited.**
+
+- **What it is:** a **state-owned company** under the **ICT Division** (Ministry of Posts, Telecommunications and Information Technology), formed in **2015** to build and run the country's national data centre facilities.
+- **Its main asset:** the **National Data Center** at **Kaliakair, Gazipur**, inside **Bangabandhu Hi-Tech City** — a **Tier-IV certified** facility. Tier-IV is the highest reliability class, meaning every component is duplicated (**fault tolerant**) with about **99.995% uptime**, so a single failure cannot bring services down. It is one of the largest Tier-IV data centres in the region.
+- **What it does:**
+
+| Service | Meaning |
+|---|---|
+| **Co-location** | Government and private organisations keep their own servers in BDCCL's secure facility |
+| **Cloud and hosting** | Virtual servers, storage and government cloud services |
+| **Disaster Recovery (DR)** | A backup site at **Jessore** keeps a second copy, so services survive a disaster at the main site |
+| **Network and security** | Connectivity, firewalls, monitoring and physical security |
+
+- **Why it matters:** it keeps **government data inside the country** instead of on foreign servers — a matter of **data sovereignty and national security** — and gives every government agency a shared, reliable home for its systems. It is a core piece of the **Digital Bangladesh / Smart Bangladesh** programme, hosting national systems such as the NID, land records and e-government services.
+- **Related ICT bodies worth remembering:** **BCC** (Bangladesh Computer Council), **BTRC** (Bangladesh Telecommunication Regulatory Commission), **BTCL** (Bangladesh Telecommunications Company Limited), **BSCPLC** (Bangladesh Submarine Cable Company PLC) and **a2i**.
