@@ -352,14 +352,22 @@ Answer: (Answered in English, as required for IT topics.) What web design is
                                            --> sends it back
            The HTML never existed until the request arrived.
    ```
-   ```mermaid
-   flowchart LR
-       A[Browser] -->|request| B[Web server]
-       B -->|static: send the file| A
-       B -->|dynamic| C[Server-side code]
-       C --> D[(Database)]
-       D --> C
-       C -->|generated HTML| A
+   ```
+   STATIC page                          DYNAMIC page
+
+   Browser --request--> Web server      Browser --request--> Web server
+                            |                                    |
+                   the stored .html                     server-side code
+                   file is sent back                    (PHP / Java / Node)
+                            |                                    |
+   Browser <---------------+                             queries the DATABASE
+                                                                 |
+   the same file for every visitor                       HTML built ON THE SPOT
+                                                                 |
+                                             Browser <-----------+
+
+                                         different content per visitor,
+                                         per login, per moment
    ```
 
    - When each is the right choice: `static` suits a small brochure, portfolio or documentation — fast, cheap, almost impossible to attack. `Dynamic` is necessary once content changes often, users must log in, or the same page must show different data to different people.
@@ -657,14 +665,23 @@ Answer: (Answered in English, as required for IT topics.) Difference between sta
                                            --> sends it back
            The HTML did not exist until the request arrived.
    ```
-   ```mermaid
-   flowchart LR
-       A[Browser] -->|request| B[Web server]
-       B -->|static: send the stored file| A
-       B -->|dynamic| C[Server-side code]
-       C --> D[(Database)]
-       D --> C
-       C -->|generated HTML| A
+   ```
+   STATIC                                  DYNAMIC
+
+   Browser  --- request --->  Web server   Browser --- request ---> Web server
+                                  |                                      |
+                       sends the STORED file                  runs SERVER-SIDE CODE
+                       exactly as it is                       (PHP/ASP.NET/Node)
+                                  |                                      |
+   Browser <----------------------+                            reads/writes the
+                                                               DATABASE
+   every visitor sees the SAME page                                      |
+                                                               builds HTML on the fly
+                                                                         |
+                                             Browser  <------------------+
+
+                                            content changes per user,
+                                            per login, per request
    ```
 
    Which to choose
@@ -1147,14 +1164,25 @@ Answer: (Answered in English, as required for IT topics.) Difference between a s
                                             --> sends it back
             The HTML did not exist until the request arrived.
     ```
-    ```mermaid
-    flowchart LR
-        A[Browser] -->|request| B[Web server]
-        B -->|static: send the stored file| A
-        B -->|dynamic| C[Server-side code]
-        C --> D[(Database)]
-        D --> C
-        C -->|generated HTML| A
+    ```
+    STATIC WEB PAGE                        DYNAMIC WEB PAGE
+
+    Browser --request--> Web server        Browser --request--> Web server
+                             |                                       |
+                   the stored .html file               server-side code runs
+                   is returned unchanged               (PHP, JSP, ASP.NET)
+                             |                                       |
+    Browser <----------------+                              +-----------------+
+                                                            |    DATABASE     |
+    - same content for everyone                             +-----------------+
+    - fast, cheap, easy to host                                      |
+    - must be edited by hand to change                  HTML generated per request
+                                                                     |
+                                              Browser <--------------+
+
+                                            - content differs per user/time
+                                            - needs a server runtime + database
+                                            - slower, but updatable without editing code
     ```
 
     The two kinds of "dynamic", which are often confused
@@ -1680,14 +1708,18 @@ Answer: (Answered in English, as required for IT topics.) What a website is
        |  Intro |<----| Step 1 |<----| Step 2 |<----| Finish |
        +--------+     +--------+     +--------+     +--------+
     ```
-    ```mermaid
-    flowchart LR
-        A[Page 1: Intro] --> B[Page 2: Step 1]
-        B --> C[Page 3: Step 2]
-        C --> D[Page 4: Finish]
-        D --> C
-        C --> B
-        B --> A
+    ```
+    LINEAR / SEQUENTIAL STRUCTURE
+    - pages are visited one after another, in a fixed order
+
+    +-------------+    +-------------+    +-------------+    +-------------+
+    |  Page 1     |--->|  Page 2     |--->|  Page 3     |--->|  Page 4     |
+    |  Intro      |<---|  Step 1     |<---|  Step 2     |<---|  Finish     |
+    +-------------+    +-------------+    +-------------+    +-------------+
+         Next / Back at each step; no jumping ahead
+
+    Used for : a tutorial, a registration wizard, a checkout flow,
+               an online exam - anywhere ORDER matters.
     ```
     ```
        USED FOR
@@ -1724,16 +1756,31 @@ Answer: (Answered in English, as required for IT topics.) What a website is
        | HP     | | Dell   |
        +--------+ +--------+
     ```
-    ```mermaid
-    flowchart TD
-        H[Home Page] --> P[Products]
-        H --> A[About]
-        H --> C[Contact]
-        P --> L[Laptops]
-        P --> Pr[Printers]
-        L --> HP[HP]
-        L --> D[Dell]
-        A --> Hi[History]
+    ```
+    TREE / HIERARCHICAL STRUCTURE
+    - one home page branching into sections and sub-sections
+
+                            +-----------+
+                            | HOME PAGE |
+                            +-----------+
+                           /      |      \
+                          /       |       \
+                 +----------+ +-------+ +---------+
+                 | Products | | About | | Contact |
+                 +----------+ +-------+ +---------+
+                   /      \        |
+                  /        \       |
+          +---------+ +----------+ +---------+
+          | Laptops | | Printers | | History |
+          +---------+ +----------+ +---------+
+             /    \
+            /      \
+      +------+  +------+
+      |  HP  |  | Dell |
+      +------+  +------+
+
+    Used for : almost every real website - the structure most visitors
+               already expect, and the easiest to navigate.
     ```
     ```
        USED FOR
@@ -4558,21 +4605,27 @@ Answer: What AJAX is
     - Despite the name, `XML` is rarely used now — `JSON` replaced it — and AJAX requests need not be asynchronous, though they almost always are.
 
     The working procedure
-    ```mermaid
-    sequenceDiagram
-        participant U as User
-        participant B as Browser (JS)
-        participant X as XMLHttpRequest
-        participant S as Server
-        participant D as Database
-        U->>B: clicks or types
-        B->>X: create the request object
-        X->>S: HTTP request (in the background)
-        S->>D: query
-        D-->>S: data
-        S-->>X: response (JSON / HTML / XML)
-        X->>B: onreadystatechange fires
-        B->>U: update part of the page (DOM)
+    ```
+    How AJAX works
+
+    User        Browser (JS)      XMLHttpRequest      Server        Database
+     |               |                  |                |              |
+     |-- clicks ---->|                  |                |              |
+     |               |-- create ------->|                |              |
+     |               |   open(), send() |                |              |
+     |               |                  |--- HTTP ------>|              |
+     |               |                  |   request      |-- query ---->|
+     |   THE PAGE STAYS INTERACTIVE     |                |<-- rows -----|
+     |   - the user can keep working    |                |              |
+     |               |                  |<-- JSON / XML -|              |
+     |               |<-- readyState 4 -|                |              |
+     |               |    status 200    |                |              |
+     |               |                                                  |
+     |               |-- JS updates ONLY the part of the DOM that changed
+     |<-- sees the new content, with NO full page reload ---------------|
+
+    The whole point: the request is ASYNCHRONOUS, so the browser never
+    blocks and the page is never reloaded.
     ```
     ```
        STEP BY STEP
@@ -5205,18 +5258,33 @@ Answer: Difference between HTTP and HTTPS
    ```
 
    How the TLS handshake works
-   ```mermaid
-   sequenceDiagram
-       participant B as Browser
-       participant S as Server
-       B->>S: ClientHello (TLS versions, cipher suites)
-       S->>B: ServerHello + certificate (public key)
-       B->>B: verify the certificate with the CA
-       B->>S: key exchange, encrypted with the public key
-       B->>S: Finished (switch to encrypted)
-       S->>B: Finished (switch to encrypted)
-       B->>S: encrypted HTTP request
-       S->>B: encrypted HTTP response
+   ```
+   The TLS handshake that turns HTTP into HTTPS
+
+   Browser                                               Server
+      |                                                     |
+      |--- 1. ClientHello ----------------------------------|
+      |      TLS versions + cipher suites I support         |
+      |                                                     |
+      |<-- 2. ServerHello + CERTIFICATE --------------------|
+      |      chosen cipher + the server's public key,       |
+      |      signed by a trusted CA                         |
+      |                                                     |
+      | 3. verify the certificate                           |
+      |    - signed by a CA I trust?                        |
+      |    - not expired? not revoked?                      |
+      |    - does the name match the site I asked for?      |
+      |                                                     |
+      |--- 4. key exchange --------------------------------->|
+      |      both sides now derive the SAME session key      |
+      |                                                     |
+      |<== 5. encrypted application data (AES) ============>|
+      |      URL, headers, cookies, form data, response      |
+
+   An eavesdropper still sees : the IP address, the server name (SNI),
+                                the timing and the volume of traffic.
+   An eavesdropper CANNOT see : the URL path, headers, cookies, passwords,
+                                form data or the response body.
    ```
    ```
       1. The browser asks for a secure connection and lists the
@@ -5272,18 +5340,35 @@ Answer: (Answered in English, as required for IT topics.) What a URL is
    ```
 
    The steps from clicking a URL to seeing the page
-   ```mermaid
-   flowchart TD
-       A[1. URL parsed] --> B[2. Browser cache checked]
-       B --> C[3. DNS lookup: domain to IP]
-       C --> D[4. TCP three-way handshake]
-       D --> E[5. TLS handshake, if HTTPS]
-       E --> F[6. HTTP request sent]
-       F --> G[7. Server processes it]
-       G --> H[8. HTTP response returned]
-       H --> I[9. HTML parsed, DOM built]
-       I --> J[10. CSS, JS, images fetched]
-       J --> K[11. Render tree, layout, paint]
+   ```
+   What happens between clicking a URL and seeing the page
+
+    1. URL PARSED           -> scheme, host, port, path, query are separated
+             |
+    2. BROWSER CACHE        -> is a fresh copy already stored? if yes, stop here
+             |
+    3. DNS LOOKUP           -> domain name turned into an IP address
+             |                 (browser cache -> OS cache -> resolver ->
+             |                  root -> TLD -> authoritative server)
+    4. TCP HANDSHAKE        -> SYN, SYN-ACK, ACK  : the connection opens
+             |
+    5. TLS HANDSHAKE        -> only if HTTPS: certificate checked, session key agreed
+             |
+    6. HTTP REQUEST SENT    -> GET /path HTTP/1.1  + headers + cookies
+             |
+    7. SERVER PROCESSES     -> static file returned, or server-side code runs
+             |                 and queries the database
+    8. HTTP RESPONSE        -> status code + headers + the HTML body
+             |
+    9. BROWSER PARSES HTML  -> builds the DOM; finds <link>, <script>, <img>
+             |
+   10. FETCHES RESOURCES    -> CSS, JavaScript, images, fonts (often in parallel)
+             |
+   11. CSSOM + RENDER TREE  -> DOM + CSSOM combined
+             |
+   12. LAYOUT then PAINT    -> positions computed, pixels drawn
+             |
+   13. JAVASCRIPT RUNS      -> the page becomes interactive
    ```
    ```
       1. URL PARSING
@@ -5492,16 +5577,30 @@ Answer: Difference between an HTTP session and HTTP cookies
                 Cookie: PHPSESSID=abc123xyz
       6. The server looks up abc123xyz and recovers the user's data.
    ```
-   ```mermaid
-   sequenceDiagram
-       participant B as Browser
-       participant S as Server
-       B->>S: POST /login (username, password)
-       S->>S: verify, create session, store user data
-       S-->>B: Set-Cookie: SESSIONID=abc123
-       B->>S: GET /dashboard  (Cookie: SESSIONID=abc123)
-       S->>S: look up session abc123, recover the user
-       S-->>B: personalised page
+   ```
+   How a session and a cookie work together
+
+   Browser                                           Server
+      |                                                 |
+      |--- POST /login  (username, password) ---------->|
+      |                                                 | verify the credentials,
+      |                                                 | CREATE A SESSION and store
+      |                                                 | the user's data IN SERVER
+      |                                                 | MEMORY or a session store
+      |                                                 |
+      |<-- 200 OK   Set-Cookie: SESSIONID=abc123 -------|
+      |                                                 |
+      | the browser stores ONLY the id "abc123"          |
+      | - no name, no role, no balance                   |
+      |                                                 |
+      |--- GET /dashboard   Cookie: SESSIONID=abc123 -->|
+      |                                                 | look up abc123 in the
+      |                                                 | session store -> finds
+      |                                                 | the user's real data
+      |<-- the personalised page -----------------------|
+
+   COOKIE  : a small file ON THE CLIENT. Here it carries only the id.
+   SESSION : the actual data, held ON THE SERVER, found by that id.
    ```
    ```
       SO THEY ARE NOT ALTERNATIVES.
@@ -6736,13 +6835,29 @@ Answer: (Answered in English, as required for IT topics.) What PHP is
       payment gateway calls              storage
       FINAL validation              first-line validation
    ```
-   ```mermaid
-   flowchart LR
-       A[Browser: JavaScript] -->|AJAX request| B[Server: PHP]
-       B --> C[(MySQL)]
-       C --> B
-       B -->|JSON| A
-       A -->|update the DOM| A
+   ```
+   How JavaScript and PHP divide the work
+
+   CLIENT SIDE (the browser)            SERVER SIDE
+   +-------------------------+          +--------------------------+
+   |      JAVASCRIPT         |          |          PHP             |
+   |  - validate the form    |          |  - re-validate EVERYTHING|
+   |  - show/hide, animate   |          |  - business rules        |
+   |  - update the DOM       |          |  - authentication        |
+   +-------------------------+          +--------------------------+
+              |                                     |
+              |---- AJAX request (fetch / XHR) ---->|
+              |                                     |-- SQL query -->+---------+
+              |                                     |                |  MySQL  |
+              |                                     |<-- rows -------+---------+
+              |<--------- JSON response ------------|
+              |
+       JavaScript updates ONLY the changed part of the DOM
+       - no full page reload
+
+   The rule that matters: client-side validation is for CONVENIENCE,
+   server-side validation is for SECURITY. A user can disable JavaScript,
+   so PHP must check everything again.
    ```
    - The division: `PHP is authoritative, JavaScript is advisory`. Every decision that matters — who is logged in, what price is charged, what may be deleted — is made in PHP, because the user can disable JavaScript. JavaScript makes the application `responsive`, not `correct`.
 
@@ -6813,15 +6928,30 @@ Answer: The resources needed to access a web-enabled application, grouped by lay
    ```
 
    The path a request actually takes, showing where each resource is used
-   ```mermaid
-   flowchart LR
-       A[Device + browser] -->|internet| B[DNS]
-       B --> C[Web server: Apache/Nginx]
-       C --> D[Application runtime: PHP/Java]
-       D --> E[(Database server)]
-       E --> D
-       D --> C
-       C -->|HTTP response| A
+   ```
+   What is needed to reach a web-enabled application
+
+   CLIENT SIDE                NETWORK                 SERVER SIDE
+   +------------------+                        +-----------------------+
+   | Device + browser |                        |  WEB SERVER           |
+   | (Chrome, Firefox)|---- internet --------->|  Apache / Nginx / IIS  |
+   +------------------+          |             +-----------------------+
+                                 |                        |
+                            +---------+                   v
+                            |   DNS   |         +-----------------------+
+                            | resolver|         | APPLICATION RUNTIME   |
+                            +---------+         | PHP / Java / .NET /   |
+                                                | Node.js               |
+                                                +-----------------------+
+                                                            |
+                                                            v
+                                                +-----------------------+
+                                                |   DATABASE SERVER     |
+                                                | MySQL / Oracle / etc. |
+                                                +-----------------------+
+
+   Also required: a registered DOMAIN NAME, an SSL/TLS CERTIFICATE for HTTPS,
+   hosting with enough CPU/RAM/storage, a firewall, and a backup plan.
    ```
    ```
       1. The USER has a device, a browser and a connection.
@@ -7035,12 +7165,33 @@ Answer: What an application framework is
 7. **(b) Draw three tier architecture of web technology.** *[BPSC Assistant Programmer (ICT) 2019 compact it 1142 (ET: N/A)]*
 
 Answer: Three-tier architecture of web technology
-   ```mermaid
-   flowchart TD
-       A["TIER 1 - PRESENTATION<br/>Browser: HTML, CSS, JavaScript"] -->|HTTP request| B["TIER 2 - APPLICATION / LOGIC<br/>Web server + PHP, Java, .NET"]
-       B -->|HTTP response| A
-       B -->|SQL query| C["TIER 3 - DATA<br/>MySQL, Oracle, SQL Server"]
-       C -->|result set| B
+   ```
+   Three-tier architecture of web technology
+
+   +--------------------------------------------------------------+
+   |  TIER 1 - PRESENTATION  (the client)                          |
+   |  Browser : HTML, CSS, JavaScript                              |
+   |  Job     : display the data and collect user input            |
+   +--------------------------------------------------------------+
+            |  HTTP request                  ^  HTTP response
+            v                                |
+   +--------------------------------------------------------------+
+   |  TIER 2 - APPLICATION / LOGIC  (the web and app server)       |
+   |  Apache / Nginx + PHP, Java, .NET, Node.js                    |
+   |  Job     : business rules, validation, authentication,        |
+   |            session handling, building the response            |
+   +--------------------------------------------------------------+
+            |  SQL query                     ^  result set
+            v                                |
+   +--------------------------------------------------------------+
+   |  TIER 3 - DATA  (the database server)                         |
+   |  MySQL / PostgreSQL / Oracle / SQL Server                     |
+   |  Job     : store, retrieve and protect the data               |
+   +--------------------------------------------------------------+
+
+   The rule that defines it: TIER 1 NEVER TALKS TO TIER 3 DIRECTLY.
+   Every request passes through the logic tier, which is what allows
+   each tier to be changed, secured and scaled on its own.
    ```
    ```
       +==============================================================+
@@ -7781,15 +7932,33 @@ Answer: What CORS is
       API uses - TRIGGERS A PREFLIGHT. This is why "it works in
       Postman but not in the browser" is such a common complaint.
    ```
-   ```mermaid
-   sequenceDiagram
-       participant B as Browser (myapp.com)
-       participant S as API (api.other.com)
-       B->>S: OPTIONS /api/data (preflight)
-       S-->>B: 204 + Access-Control-Allow-* headers
-       B->>S: PUT /api/data (the real request)
-       S-->>B: 200 + Access-Control-Allow-Origin
-       B->>B: JavaScript may now read the response
+   ```
+   CORS - a cross-origin request with a preflight
+
+   Browser (myapp.com)                         API (api.other.com)
+         |                                             |
+         | the page wants to call a DIFFERENT origin,  |
+         | so the browser asks permission FIRST        |
+         |                                             |
+         |--- OPTIONS /api/data  (the PREFLIGHT) ----->|
+         |    Origin: https://myapp.com                |
+         |    Access-Control-Request-Method: PUT       |
+         |                                             |
+         |<-- 204 No Content --------------------------|
+         |    Access-Control-Allow-Origin:  https://myapp.com
+         |    Access-Control-Allow-Methods: GET, PUT, POST
+         |    Access-Control-Allow-Headers: Content-Type, Authorization
+         |    Access-Control-Max-Age: 86400
+         |                                             |
+         | the browser checks the headers; the origin  |
+         | IS allowed, so the real request may proceed |
+         |                                             |
+         |--- PUT /api/data  (the real request) ------>|
+         |<-- 200 OK + the data -----------------------|
+
+   Important: CORS is enforced by the BROWSER, not by the server, and it
+   RELAXES the Same-Origin Policy rather than adding a restriction. A simple
+   GET or POST with standard headers skips the preflight entirely.
    ```
 
    Enabling it on the server
