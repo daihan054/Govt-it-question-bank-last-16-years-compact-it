@@ -813,85 +813,182 @@ Answer: বাংলাদেশের **রাষ্ট্রপ্রধান
 
 1. **বাংলাদেশের মোট স্বাক্ষরতার হার (শিক্ষিতের হার) কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1368 (ET: BUET)]*
 
-Answer: প্রায় ৭৬.৮% (জনশুমারি ও গৃহগণনা ২০২২ এবং সর্বশেষ জাতীয় অর্থনৈতিক সমীক্ষা অনুসারে)।
+
+Answer: প্রায় **৭৭ শতাংশ** (৭ বছর ও তদূর্ধ্ব জনগোষ্ঠীর হিসাবে)।
+
+- **বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS)**-এর তথ্য অনুযায়ী ২০২৩ সালে হার ছিল **৭৬.৮%**, এবং **বাংলাদেশ অর্থনৈতিক সমীক্ষা** অনুযায়ী তা বেড়ে প্রায় **৭৭.৯%** হয়েছে।
+- **সংজ্ঞা গুরুত্বপূর্ণ:** এখানে ‘সাক্ষরতা’ বলতে বোঝানো হয় **৭ বছর বা তদূর্ধ্ব বয়সে একটি সাধারণ চিঠি পড়তে ও লিখতে পারা** — কোনো নির্দিষ্ট শ্রেণি পাস করা নয়।
+- পরিমাপ-পদ্ধতিভেদে সংখ্যা ভিন্ন হয়: **কার্যকর সাক্ষরতা (functional literacy)** প্রায় **৬৩%**, আর **তরুণদের (১৫–২৪ বছর) সাক্ষরতা প্রায় ৯৪%** — অর্থাৎ নতুন প্রজন্মে অবস্থা অনেক ভালো।
+- **সতর্কতা:** এটি একটি **সময়-নির্ভর পরিসংখ্যান** এবং উৎসভেদে (BBS জনশুমারি, অর্থনৈতিক সমীক্ষা, বিশ্বব্যাংক) ভিন্ন হয়। উত্তরে **সাল ও উৎস** উল্লেখ করা নিরাপদ। *(তথ্য হালনাগাদ: ২০২৬।)*
 
 2. **BARI কত সালে প্রতিষ্ঠিত হয়?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1450 (ET: N/A)]*
 
-Answer: ১৯৭৬ সালে (বাংলাদেশ কৃষি গবেষণা ইনস্টিটিউট গঠিত হয়)।
+
+Answer: **১৯৭৬ সালে।**
+
+- **BARI — Bangladesh Agricultural Research Institute (বাংলাদেশ কৃষি গবেষণা ইনস্টিটিউট)**, সদর দপ্তর **গাজীপুরের জয়দেবপুরে**।
+- এটি দেশের **বৃহত্তম বহুমুখী কৃষি গবেষণা প্রতিষ্ঠান**। ধান, পাট, আখ, চা ও প্রাণিসম্পদ **ছাড়া** প্রায় সব ফসল নিয়ে গবেষণা করে — গম, ভুট্টা, ডাল, তেলবীজ, আলু, সবজি, ফল ও মসলা।
+- BARI শতাধিক **উচ্চফলনশীল জাত** উদ্ভাবন করেছে এবং কৃষিযন্ত্র ও চাষপদ্ধতি উন্নয়নে কাজ করে।
+- সংশ্লিষ্ট প্রতিষ্ঠানগুলো একসঙ্গে মনে রাখুন: **BRRI** (ধান, গাজীপুর, ১৯৭০), **BJRI** (পাট), **BSRI** (আখ), **BLRI** (প্রাণিসম্পদ), **BFRI** (মৎস্য), **BINA** (পারমাণবিক কৃষি, ময়মনসিংহ), এবং সমন্বয়কারী সংস্থা **BARC**।
 
 3. **সর্বশেষ কৃষিশুমারী কতসালে হয়?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
 
-Answer: ২০১৯ সালে (এটি ছিল বাংলাদেশের ৫ম কৃষিশুমারি)।
+
+Answer: **২০১৯ সালে।**
+
+- এটি ছিল বাংলাদেশের **৫ম কৃষিশুমারি**। এর আগের শুমারিগুলো হয়েছে **১৯৭৭, ১৯৮৩–৮৪, ১৯৯৬ ও ২০০৮** সালে — অর্থাৎ মোটামুটি **১০ বছর পরপর**।
+- পরিচালনাকারী সংস্থা: **বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS)**।
+- কৃষিশুমারিতে সংগ্রহ করা হয়: **খানার সংখ্যা ও ধরন (কৃষি/অকৃষি), জমির পরিমাণ ও মালিকানা, ফসলের ধরন, সেচ ব্যবস্থা, কৃষিযন্ত্র, গবাদিপশু ও হাঁস-মুরগির সংখ্যা** ইত্যাদি।
+- এই তথ্য **কৃষিনীতি, ভর্তুকি, সার ও বীজ বিতরণ এবং খাদ্য নিরাপত্তা পরিকল্পনার** ভিত্তি হিসেবে ব্যবহৃত হয়।
+- সংশ্লিষ্ট তথ্য: সর্বশেষ **জনশুমারি ও গৃহগণনা ২০২২** সালে অনুষ্ঠিত হয়েছে — এটি ছিল দেশের **৬ষ্ঠ** এবং **প্রথম ডিজিটাল** জনশুমারি।
 
 4. **সার্বিক অর্থনীতি, মূল্যস্ফীতি সংক্রান্ত** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 312 (ET: N/A)]*
 
+
 Answer:
-    - সার্বিক অর্থনৈতিক প্রবৃদ্ধি: জিডিপি প্রবৃদ্ধি প্রায় ৫.৮% - ৬.০%।
-    - মূল্যস্ফীতি (Inflation): বিশ্ববাজারের জ্বালানি ও নিত্যপ্রয়োজনীয় পণ্যের মূল্যবৃদ্ধি এবং টাকার অবমূল্যায়নের ফলে সাধারণ মূল্যস্ফীতি ৯% থেকে ১০%-এর কাছাকাছি অবস্থান করছে।
-    - নিয়ন্ত্রণ কৌশল: সংকোচনমূলক মুদ্রানীতি (Contractionary Monetary Policy), পলিসি রেট (Repo Rate) বৃদ্ধি এবং ডলার বাজার স্থিতিশীলকরণ।
+
+- **জিডিপি প্রবৃদ্ধি:** সাম্প্রতিক বছরগুলোতে প্রবৃদ্ধি কমে প্রায় **৪–৬ শতাংশে** নেমেছে, যেখানে কোভিড-পূর্ব সময়ে তা ছিল ৭ শতাংশের উপরে।
+- **মূল্যস্ফীতি:** বিশ্ববাজারে জ্বালানি ও খাদ্যপণ্যের দামবৃদ্ধি, **টাকার অবমূল্যায়ন** এবং সরবরাহ-শৃঙ্খলের সমস্যার কারণে সাধারণ মূল্যস্ফীতি দীর্ঘদিন **৯–১০ শতাংশের** আশপাশে ছিল; **খাদ্য মূল্যস্ফীতি** আরও বেশি ছিল।
+
+- **মূল চ্যালেঞ্জগুলো:**
+  - **বৈদেশিক মুদ্রার রিজার্ভের চাপ** এবং ডলারের বিপরীতে টাকার অবমূল্যায়ন।
+  - আমদানিনির্ভর অর্থনীতিতে **আমদানি-ব্যয় বৃদ্ধি** (জ্বালানি, ভোজ্যতেল, সার)।
+  - **রাজস্ব-জিডিপি অনুপাত** খুব কম — প্রায় ৮–৯%, যা দক্ষিণ এশিয়ার মধ্যে সর্বনিম্ন।
+  - **ব্যাংক খাতে খেলাপি ঋণ** এবং সুশাসনের ঘাটতি।
+  - রপ্তানি আয় প্রায় পুরোটাই **তৈরি পোশাকনির্ভর** — বৈচিত্র্যের অভাব।
+
+- **নিয়ন্ত্রণ কৌশল:**
+  - **সংকোচনমূলক মুদ্রানীতি** — **পলিসি রেট (রেপো)** বাড়িয়ে ঋণপ্রবাহ কমানো; সুদের হারের সীমা (৯–৬ ক্যাপ) তুলে দেওয়া।
+  - বিনিময় হারকে **বাজারভিত্তিক** করা এবং রেমিট্যান্স আনুষ্ঠানিক চ্যানেলে আনতে প্রণোদনা।
+  - অপ্রয়োজনীয় ও বিলাসপণ্যের **আমদানি নিয়ন্ত্রণ**, এবং জ্বালানি ভর্তুকি সমন্বয়।
+  - **রাজস্ব আহরণ বৃদ্ধি**, ভর্তুকি যৌক্তিকীকরণ ও সামাজিক নিরাপত্তা কর্মসূচি সম্প্রসারণ।
+- *(সংখ্যাগুলো সময়-নির্ভর; পরীক্ষার সময়ে বাংলাদেশ ব্যাংক ও অর্থনৈতিক সমীক্ষার সর্বশেষ তথ্য মিলিয়ে নিন। তথ্য হালনাগাদ: ২০২৬।)*
 
 5. **What is GI?** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 313 (ET: N/A)]*
 
-Answer: GI stands for Geographical Indication. It is a sign used on products that have a specific geographical origin and possess qualities, reputation, or characteristics inherently linked to that place of origin (e.g., Jamdani Saree, Hilsa Fish of Bangladesh).
+
+Answer: **GI stands for Geographical Indication.**
+
+- A **Geographical Indication** is a sign used on products that have a **specific geographical origin** and possess **qualities, a reputation or characteristics that are essentially due to that place** — its soil, climate, or traditional know-how.
+- It is a form of **intellectual property**, protected internationally under the **WTO's TRIPS Agreement**. In Bangladesh it is governed by the **Geographical Indication of Goods (Registration and Protection) Act, 2013**, administered by the **Department of Patents, Designs and Trademarks (DPDT)**.
+- **Bangladesh's first GI product was Jamdani Sari**, registered in **2016**. Others include **Hilsa fish**, Khirsapat mango of Chapainawabganj, Bagerhat's white mangrove honey, Dhakai Muslin, Rajshahi silk, Rangpur's shatranji, Bijoypur white clay and Kalijira rice.
+- **Why it matters:** GI registration gives **legal protection against imitation**, raises the product's market value and export price, and protects the livelihood of the producers of that region. The dispute over Tangail saree with India showed how a missing registration can cost a country its claim.
 
 6. **Brief the work functionality of ECNEC.** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 313 (ET: N/A)]*
 
-Answer: ECNEC (Executive Committee of the National Economic Council) is the highest decision-making authority for economic projects in Bangladesh:
-    - Scrutinizes and approves development project proposals (DPPs) exceeding specified financial limits.
-    - Monitors the implementation progress of ongoing mega and priority development projects.
-    - Reviews national macroeconomic policies, price situations, and external economic relations.
+
+Answer: **ECNEC — Executive Committee of the National Economic Council** (জাতীয় অর্থনৈতিক পরিষদের নির্বাহী কমিটি) is the **highest body for approving development projects** in Bangladesh.
+
+- **Chair:** the **Prime Minister** (or, under an interim government, the Chief Adviser). Its members are the ministers of the economic ministries. The **Planning Commission** provides its secretariat.
+- **Main functions:**
+  - **Approves development projects (DPPs)** whose cost exceeds the limit a minister may approve alone — so every mega project passes through ECNEC.
+  - **Approves revisions** to the cost or scope of ongoing projects.
+  - **Reviews implementation progress** of ongoing projects and the **Annual Development Programme (ADP)**.
+  - Considers **macroeconomic policy**, the price situation and external economic relations.
+  - Approves projects financed by **foreign aid**, and gives policy direction on public investment priorities.
+- **The hierarchy worth knowing:** **NEC** (National Economic Council, the full body) sets economic policy; **ECNEC** is its executive committee and approves projects; **IMED** monitors and evaluates implementation afterwards.
 
 7. **Mention the name of the First Governor of Bangladesh Bank.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 323 (ET: BIBM)]*
 
-Answer: A. N. M. Hamidullah (tenure: 18 January 1972 to 18 November 1974).
+
+Answer: **A. N. M. Hamidullah** — the first Governor of Bangladesh Bank.
+
+- **Tenure:** **18 January 1972 to 18 November 1974**.
+- **Bangladesh Bank** was established on **16 December 1971** and began functioning under the **Bangladesh Bank Order, 1972 (President's Order No. 127 of 1972)**, taking over the Dhaka branch of the former State Bank of Pakistan.
+- It is the **central bank of Bangladesh**. Its functions: **issuing currency notes** (except the 1-taka and 2-taka notes, which the Ministry of Finance issues), acting as **banker to the government** and **banker's bank**, managing **monetary policy** and the **foreign-exchange reserves**, and **regulating and supervising** all banks and financial institutions.
+- Head office: **Motijheel, Dhaka**.
+- **Note:** the office holder changes, so for an exam always confirm the **current** governor separately; the **first** governor is the fixed fact asked here.
 
 8. **How many priority sector(s) fall under the Blue Economy for Bangladesh?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 430 (ET: BIBM)]*
 
-Answer: 26 priority sectors (identified by the Ministry of Foreign Affairs of Bangladesh).
+
+Answer: **26 priority sectors**, as identified by Bangladesh's **Ministry of Foreign Affairs**.
+
+- The **Blue Economy** means the **sustainable use of ocean and coastal resources** for economic growth, livelihoods and jobs, while keeping the marine ecosystem healthy.
+- It became a national priority after Bangladesh won its maritime boundary cases — against **Myanmar at ITLOS in 2012** and against **India at the PCA in 2014** — gaining rights over about **118,813 square kilometres** of sea, roughly 80% of the country's land area.
+- The 26 sectors include: **marine fisheries and aquaculture**, **shipping and ports**, **ship building and ship recycling**, **oil and gas exploration**, **marine minerals and sea salt**, **coastal tourism**, **renewable ocean energy** (wind, wave, tidal), **marine biotechnology**, **coastal protection**, **marine ICT and surveillance**, **maritime safety**, **human resource development** and **marine research**.
+- The institution leading the work is the **Blue Economy Cell** under the Ministry of Power, Energy and Mineral Resources.
 
 9. **প্রতিষ্ঠানগুলোর পূর্ণরূপ লিখুন- BADC, BARI, BARC, BLRI, FRI, BRRI** *[সাধারণ জ্ঞান: বাংলাদেশ বিষয়াবলি, বিষয় কোড: ১০৪, মান: ৪০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
+
 Answer:
-    - BADC: Bangladesh Agricultural Development Corporation
-    - BARI: Bangladesh Agricultural Research Institute
-    - BARC: Bangladesh Agricultural Research Council
-    - BLRI: Bangladesh Livestock Research Institute
-    - FRI: Fisheries Research Institute (বর্তমানে BFRI - Bangladesh Fisheries Research Institute)
-    - BRRI: Bangladesh Rice Research Institute
+
+| সংক্ষেপ | পূর্ণরূপ | কাজ |
+|---|---|---|
+| **BADC** | **Bangladesh Agricultural Development Corporation** | মানসম্পন্ন **বীজ, সার ও সেচ** সুবিধা সরবরাহ |
+| **BARI** | **Bangladesh Agricultural Research Institute** | ধান-পাট-আখ-চা ছাড়া **প্রায় সব ফসলের** গবেষণা (গাজীপুর, ১৯৭৬) |
+| **BARC** | **Bangladesh Agricultural Research Council** | দেশের সব কৃষি গবেষণা প্রতিষ্ঠানের **শীর্ষ সমন্বয়কারী সংস্থা** |
+| **BLRI** | **Bangladesh Livestock Research Institute** | **প্রাণিসম্পদ ও পোল্ট্রি** গবেষণা (সাভার) |
+| **FRI / BFRI** | **(Bangladesh) Fisheries Research Institute** | **মৎস্য ও জলজ সম্পদ** গবেষণা (ময়মনসিংহ) |
+| **BRRI** | **Bangladesh Rice Research Institute** | **ধান** গবেষণা ও উচ্চফলনশীল জাত উদ্ভাবন (গাজীপুর, ১৯৭০) |
+
+- সঙ্গে মনে রাখার মতো আরও কয়েকটি: **BJRI** — পাট গবেষণা; **BSRI** — আখ ও চিনি গবেষণা; **BINA** — পারমাণবিক কৃষি গবেষণা (ময়মনসিংহ); **BTRI** — চা গবেষণা (শ্রীমঙ্গল); **DAE** — কৃষি সম্প্রসারণ অধিদপ্তর।
 
 10. **সুনীল অর্থনীতি অথবা সমুদ্র অর্থনীতি কী? এই সমুদ্র অর্থনীতির ভিত্তি কী?** *[সাধারণ জ্ঞান: বাংলাদেশ বিষয়াবলি, বিষয় কোড: ১০৪, মান: ৪০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
+
 Answer:
-    - সুনীল অর্থনীতি (Blue Economy): সমুদ্র ও উপকূলীয় সম্পদকে পরিবেশবান্ধব এবং টেকসই উপায়ে ব্যবহার করে অর্থনৈতিক প্রবৃদ্ধি অর্জন, জীবিকা সংস্থান এবং কর্মসংস্থান সৃষ্টি করাকে সুনীল অর্থনীতি বলে।
-    - এর ভিত্তি:
-      - সামুদ্রিক মৎস্য ও জৈবসম্পদ আহরণ।
-      - সমুদ্রগর্ভে তেল, গ্যাস ও খনিজ সম্পদ উত্তোলন।
-      - সামুদ্রিক বাণিজ্য, আন্তর্জাতিক শিপিং ও বন্দর সুবিধা সম্প্রসারণ।
-      - উপকূলীয় পর্যটন, জাহাজ পুনঃপ্রক্রিয়াজাতকরণ এবং সামুদ্রিক নবায়নযোগ্য জ্বালানি (বায়ু ও ঢেউ)।
+
+- **সুনীল অর্থনীতি (Blue Economy) কী:** সমুদ্র ও উপকূলীয় সম্পদকে **পরিবেশবান্ধব ও টেকসই উপায়ে** ব্যবহার করে অর্থনৈতিক প্রবৃদ্ধি, জীবিকা ও কর্মসংস্থান সৃষ্টি করাকে সুনীল অর্থনীতি বলে। মূল শর্ত হলো — **সামুদ্রিক বাস্তুতন্ত্রের স্বাস্থ্য নষ্ট না করে** সম্পদ আহরণ।
+- **বাংলাদেশের প্রেক্ষাপট:** **২০১২ সালে ITLOS**-এ মিয়ানমারের বিরুদ্ধে এবং **২০১৪ সালে PCA**-য় ভারতের বিরুদ্ধে জয়ের পর বাংলাদেশ **১,১৮,৮১৩ বর্গ কিলোমিটার** সমুদ্র এলাকার অধিকার পায় — যা দেশের স্থল আয়তনের প্রায় **৮০ শতাংশ**। এরপরই সুনীল অর্থনীতি জাতীয় অগ্রাধিকার হয়ে ওঠে।
+
+- **এর ভিত্তি (প্রধান খাতসমূহ):**
+  - **সামুদ্রিক মৎস্য ও জলজ চাষ** — মাছ, চিংড়ি, সি-উইড।
+  - **তেল, গ্যাস ও খনিজ সম্পদ** উত্তোলন — সমুদ্রগর্ভের ব্লকগুলোতে অনুসন্ধান।
+  - **শিপিং, বন্দর ও নৌবাণিজ্য** — চট্টগ্রাম, মোংলা, পায়রা ও মাতারবাড়ি গভীর সমুদ্রবন্দর।
+  - **জাহাজ নির্মাণ ও জাহাজ পুনঃপ্রক্রিয়াজাতকরণ** (শিপ ব্রেকিং) — সীতাকুণ্ড।
+  - **উপকূলীয় ও সামুদ্রিক পর্যটন** — কক্সবাজার, সেন্ট মার্টিন, কুয়াকাটা।
+  - **নবায়নযোগ্য সামুদ্রিক জ্বালানি** — বায়ু, ঢেউ ও জোয়ারভাটা।
+  - **সমুদ্র-লবণ, সামুদ্রিক জৈবপ্রযুক্তি ও ওষুধশিল্প**।
+- মোট **২৬টি অগ্রাধিকার খাত** চিহ্নিত করা হয়েছে, এবং সমন্বয়ের দায়িত্বে রয়েছে **ব্লু ইকোনমি সেল**।
 
 11. **৪. বাংলাদেশের চলমান ৪টি মেগা প্রকল্পের নাম লিখুন। দেশীয় অর্থে বাস্তবায়নাধীন ১টি মেগা প্রকল্পের নাম লিখুন।** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 669 (ET: N/A)]*
 
+
 Answer:
-    - ৪টি মেগা প্রকল্প: ঢাকা মেট্রোরেল (MRT), রূপপুর পারমাণবিক বিদ্যুৎ কেন্দ্র, মাতারবাড়ি গভীর সমুদ্র বন্দর, কর্ণফুলী টানেল (বঙ্গবন্ধু টানেল)।
-    - সম্পূর্ণ দেশীয় অর্থে বাস্তবায়িত মেগা প্রকল্প: পদ্মা বহুমুখী সেতু।
+
+- **৪টি চলমান/সম্পন্ন মেগা প্রকল্প:**
+  - **১. ঢাকা মেট্রোরেল (MRT Line-6)** — উত্তরা থেকে মতিঝিল; দেশের প্রথম মেট্রোরেল, উদ্বোধন **২৮ ডিসেম্বর ২০২২**। অর্থায়ন: **জাইকা (জাপান)**।
+  - **২. রূপপুর পারমাণবিক বিদ্যুৎ কেন্দ্র** — পাবনার ঈশ্বরদীতে, ক্ষমতা **২,৪০০ মেগাওয়াট** (২ × ১,২০০)। অর্থায়ন ও নির্মাণ: **রাশিয়া (রোসাটম)**।
+  - **৩. মাতারবাড়ী গভীর সমুদ্রবন্দর ও বিদ্যুৎকেন্দ্র** — কক্সবাজারের মহেশখালীতে; দেশের **প্রথম গভীর সমুদ্রবন্দর**। অর্থায়ন: **জাইকা**।
+  - **৪. বঙ্গবন্ধু শেখ মুজিব টানেল (কর্ণফুলী টানেল)** — চট্টগ্রামে কর্ণফুলী নদীর তলদেশে; **দক্ষিণ এশিয়ার প্রথম নদীর নিচের টানেল**, উদ্বোধন **২৮ অক্টোবর ২০২৩**। অর্থায়ন: **চীন**।
+
+- **সম্পূর্ণ দেশীয় অর্থে বাস্তবায়িত মেগা প্রকল্প:** **পদ্মা বহুমুখী সেতু**।
+  - দৈর্ঘ্য **৬.১৫ কিলোমিটার**, দ্বিতল (উপরে সড়ক, নিচে রেল), উদ্বোধন **২৫ জুন ২০২২**।
+  - বিশ্বব্যাংকসহ দাতারা অর্থায়ন প্রত্যাহার করার পর সরকার **নিজস্ব অর্থে** এটি নির্মাণ করে — এ কারণেই এটি বারবার পরীক্ষায় আসে।
+- অন্যান্য মেগা প্রকল্প: **পায়রা সমুদ্রবন্দর**, **ঢাকা এলিভেটেড এক্সপ্রেসওয়ে**, **পদ্মা রেল সংযোগ**, **দোহাজারী–কক্সবাজার রেললাইন**।
 
 12. **৩. MOWCA এর পূর্ণরূপ লিখুন?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 943 (ET: N/A)]*
 
-Answer: Ministry of Women and Children Affairs.
 
+Answer: **MOWCA — Ministry of Women and Children Affairs** (মহিলা ও শিশু বিষয়ক মন্ত্রণালয়)।
+
+- এটি বাংলাদেশ সরকারের একটি মন্ত্রণালয়, যার দায়িত্ব **নারী ও শিশুর উন্নয়ন, অধিকার রক্ষা ও ক্ষমতায়ন**।
+- প্রধান কার্যক্রম: নারী ও শিশু নির্যাতন প্রতিরোধ, **বাল্যবিবাহ নিরোধ**, কর্মজীবী নারীদের হোস্টেল ও **শিশু দিবাযত্ন কেন্দ্র**, মাতৃত্বকালীন ভাতা ও **ভিজিডি (VGD)** কর্মসূচি, নারী উদ্যোক্তা উন্নয়ন, এবং **১০৯ হেল্পলাইন** পরিচালনা।
+- অধীনস্থ প্রতিষ্ঠান: **মহিলাবিষয়ক অধিদপ্তর**, **জাতীয় মহিলা সংস্থা**, **বাংলাদেশ শিশু একাডেমি**, এবং **জাতীয় শিশু-কিশোর একাডেমি**।
+- সংশ্লিষ্ট পূর্ণরূপ যেগুলো একসঙ্গে আসে: **MOEF** — Ministry of Environment and Forests; **MOPA** — Ministry of Public Administration; **MOF** — Ministry of Finance; **MOHFW** — Ministry of Health and Family Welfare; **MOSICT** — Ministry of Science and ICT.
 
 13. **How many foreign commercial banks are currently operating in Bangladesh?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
-    Answer: Currently, there are 9 foreign commercial banks (FCBs) operating in Bangladesh under the regulation of Bangladesh Bank.
-    - Standard Chartered Bank
-    - Citibank N.A.
-    - Commercial Bank of Ceylon
-    - Habib Bank Limited
-    - State Bank of India
-    - National Bank of Pakistan
-    - Woori Bank
-    - Bank Alfalah
-    - The Hongkong and Shanghai Banking Corporation (HSBC)
+
+    Answer: **Nine (9) foreign commercial banks** operate in Bangladesh, under the regulation of **Bangladesh Bank**.
+
+| # | Bank | Home country |
+|---|---|---|
+| 1 | **Standard Chartered Bank** | United Kingdom |
+| 2 | **HSBC** (Hongkong and Shanghai Banking Corporation) | United Kingdom / Hong Kong |
+| 3 | **Citibank N.A.** | United States |
+| 4 | **Commercial Bank of Ceylon** | Sri Lanka |
+| 5 | **State Bank of India** | India |
+| 6 | **Habib Bank Limited** | Pakistan |
+| 7 | **National Bank of Pakistan** | Pakistan |
+| 8 | **Woori Bank** | South Korea |
+| 9 | **Bank Alfalah** | Pakistan |
+
+- Where they fit in the banking system: Bangladesh's **scheduled banks** are grouped as **State-Owned Commercial Banks (SOCBs)**, **Specialised Banks**, **Private Commercial Banks (PCBs — conventional and Islamic)** and **Foreign Commercial Banks (FCBs)**.
+- FCBs are a small share of total assets but matter for **trade finance, foreign exchange and corporate banking**. **Standard Chartered** is the oldest and largest of them in Bangladesh, present since 1948.
+- **Caution:** the number changes when a bank enters or exits the market, so confirm the current figure from the **Bangladesh Bank** website. *(Position as of 2026.)*
 
 ### Culture, Literature & Awards (10)
 
@@ -1027,7 +1124,13 @@ Answer:
 
 4. **১২ এপ্রিল ২০২৫ তারিখে অনুষ্ঠিত "মার্চ ফর গাজা" -এর আয়োজক সংগঠনের নাম কী?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
-Answer: ফিলিস্তিন সংহতি পরিষদ ও গ্লোবাল পিস কোয়ালিশন (বিভিন্ন আন্তর্জাতিক মানবাধিকার ও নাগরিক সমাজ জোট)। <!-- verify -->
+
+Answer: **ফিলিস্তিন সংহতি আন্দোলন বাংলাদেশ (Palestine Solidarity Movement Bangladesh)।**
+
+- **‘মার্চ ফর গাজা’** অনুষ্ঠিত হয় **১২ এপ্রিল ২০২৫** তারিখে, ঢাকার **সোহরাওয়ার্দী উদ্যানে**। মিছিলগুলো শহরের **পাঁচটি পয়েন্ট** থেকে শুরু হয়ে উদ্যানে এসে মিলিত হয়।
+- সমাবেশে সভাপতিত্ব করেন বায়তুল মোকাররমের খতিব **মাওলানা আবদুল মালেক**, এবং ঘোষণাপত্র পাঠ করেন **দৈনিক আমার দেশ**-এর সম্পাদক **মাহমুদুর রহমান**।
+- উপস্থিতি আনুমানিক **এক লক্ষ** মানুষ — একে বাংলাদেশের **সাম্প্রতিক ইতিহাসে সবচেয়ে বড় ফিলিস্তিন সংহতি সমাবেশ** বলা হয়। বিএনপি ও জামায়াতে ইসলামীসহ বড় রাজনৈতিক দলগুলো সমর্থন জানায় ও প্রতিনিধি পাঠায়।
+- মূল দাবি ছিল গাজায় **ইসরায়েলি আগ্রাসন বন্ধ**, গণহত্যার বিচার এবং **ইসরায়েল-সংশ্লিষ্ট পণ্য বর্জন**।
 
 5. **Short question: General Knowledge** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 844 (ET: N/A)]*
 
@@ -1466,12 +1569,13 @@ Answer:
 4. **যুক্তরাষ্ট্র সরকারের নতুন দপ্তর "ডিপার্টমেন্ট অব গভর্নমেন্ট এফিসিয়েন্সি" এর প্রধান নির্বাহী কর্মকর্তা কে?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
 
-Answer: **ফিলিস্তিন সংহতি আন্দোলন বাংলাদেশ (Palestine Solidarity Movement Bangladesh)।**
 
-- **‘মার্চ ফর গাজা’** অনুষ্ঠিত হয় **১২ এপ্রিল ২০২৫** তারিখে, ঢাকার **সোহরাওয়ার্দী উদ্যানে**। মিছিল পাঁচটি পয়েন্ট থেকে শুরু হয়ে উদ্যানে এসে মিলিত হয়।
-- সমাবেশে সভাপতিত্ব করেন বায়তুল মোকাররমের খতিব **মাওলানা আবদুল মালেক**, এবং ঘোষণাপত্র পাঠ করেন **আমার দেশ** সম্পাদক **মাহমুদুর রহমান**।
-- উপস্থিতি আনুমানিক **এক লক্ষ** মানুষ — একে বাংলাদেশের **সাম্প্রতিক ইতিহাসে সবচেয়ে বড় ফিলিস্তিন সংহতি সমাবেশ** বলা হয়। বিএনপি ও জামায়াতসহ বড় রাজনৈতিক দলগুলো সমর্থন জানায় এবং প্রতিনিধি পাঠায়।
-- মূল দাবি ছিল গাজায় **ইসরায়েলি আগ্রাসন বন্ধ**, গণহত্যার বিচার, এবং ইসরায়েল-সংশ্লিষ্ট পণ্য **বর্জন** — সমাবেশে প্রায় দশ লক্ষ মানুষ বর্জনের অঙ্গীকার করেন বলে সংবাদমাধ্যমে উল্লেখ করা হয়।
+Answer: **ইলন মাস্ক (Elon Musk)।**
+
+- **DOGE — Department of Government Efficiency** মার্কিন প্রেসিডেন্ট **ডোনাল্ড ট্রাম্প** ২০২৪ সালের নভেম্বরে ঘোষণা করেন এবং **২০ জানুয়ারি ২০২৫** তারিখে নির্বাহী আদেশের মাধ্যমে প্রতিষ্ঠা করেন।
+- এর উদ্দেশ্য ছিল **সরকারি ব্যয় কমানো**, অপ্রয়োজনীয় বিধিবিধান বাতিল করা এবং ফেডারেল সংস্থার জনবল ও কাঠামো সংকোচন করা।
+- **ইলন মাস্ক** এর প্রধান হিসেবে দায়িত্ব নেন। **বিবেক রামাস্বামী (Vivek Ramaswamy)** প্রথমে যৌথ প্রধান হিসেবে ঘোষিত হলেও **২০ জানুয়ারি ২০২৫** তারিখেই তিনি সরে দাঁড়ান (ওহাইও গভর্নর পদে প্রার্থী হওয়ার জন্য), ফলে মাস্কই একক নেতৃত্বে থাকেন।
+- **সতর্কতা:** প্রশ্নটি ২০২৫ সালের। এটি একটি **সময়-নির্ভর তথ্য** এবং DOGE-এর নেতৃত্ব ও অবস্থা পরে পরিবর্তিত হয়েছে, তাই পরীক্ষার সময়কার সর্বশেষ অবস্থা মিলিয়ে নেওয়া উচিত। *(তথ্য হালনাগাদ: ২০২৬।)*
 
 5. **“অপারেশন আয়রন সর্ডস কী?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
