@@ -44,12 +44,23 @@ Answer: ARP poisoning (also called ARP spoofing) is a LAN attack in which the at
    - ARP has NO authentication. Any host can send an ARP reply at any time, and receiving hosts accept it and update their ARP cache without verification. This design flaw is what the attack exploits.
 
    How it works step by step
-   ```mermaid
-   flowchart LR
-       V[Victim<br/>192.168.1.10] -->|traffic now goes here| A[Attacker<br/>192.168.1.50]
-       A -->|forwards on| G[Gateway<br/>192.168.1.1]
-       A -.->|forged ARP: 192.168.1.1 is at attacker MAC| V
-       A -.->|forged ARP: 192.168.1.10 is at attacker MAC| G
+   ```
+   NORMAL                              AFTER ARP POISONING
+   ------                              -------------------
+   Victim 192.168.1.10                 Victim 192.168.1.10
+        |                                   |
+        | frames go straight                | frames now go to the
+        | to the gateway's real MAC         | ATTACKER's MAC
+        v                                   v
+   Gateway 192.168.1.1                 Attacker 192.168.1.50
+                                            |  reads / alters
+                                            v  then forwards on
+                                       Gateway 192.168.1.1
+
+   The attacker sends unsolicited ARP replies:
+      to the victim : "192.168.1.1  is at  AA:BB:CC:DD:EE:FF"   (its own MAC)
+      to the gateway: "192.168.1.10 is at  AA:BB:CC:DD:EE:FF"   (its own MAC)
+   Both caches are now wrong, so all traffic passes through the attacker.
    ```
 
    - Step 1 — the attacker joins the same LAN and discovers the victim's IP and the gateway IP.
@@ -73,13 +84,9 @@ Answer: ARP poisoning (also called ARP spoofing) is a LAN attack in which the at
 
 Answer: A Man-in-the-Middle attack is one in which the attacker secretly positions themselves between two communicating parties, relaying and possibly altering the messages, while both parties believe they are talking directly to each other.
 
-   ```mermaid
-   flowchart LR
-       A[Alice] -->|thinks she talks to Bob| M[Attacker]
-       M -->|relays to Bob| B[Bob]
-       B -->|thinks he talks to Alice| M
-       M -->|relays to Alice| A
-   ```
+   ![A man-in-the-middle attack: the attacker sits between the two communicating parties, so every message from Alice reaches the attacker first and is relayed on to Bob, and the reply comes back the same way, while both parties believe they are talking directly to each other](images/mitm-attack-gfg.jpg)
+
+   *Neither side sees anything unusual, because the attacker relays every message faithfully — only now it can read and change each one on the way through. (Diagram: GeeksforGeeks, "Man in the Middle (MITM) Attack".)*
 
    How it is carried out
    - ARP spoofing on a LAN, DNS spoofing, a rogue Wi-Fi access point ("evil twin"), SSL stripping (downgrading HTTPS to HTTP), or session hijacking by stealing a session cookie.
@@ -106,18 +113,9 @@ Answer: A Man-in-the-Middle attack is one in which the attacker secretly positio
 Answer: A DoS (Denial of Service) attack aims to make a service unavailable to its legitimate users by exhausting its resources — bandwidth, CPU, memory or connection table.
 
    Mechanism of a DDoS (Distributed Denial of Service) attack
-   ```mermaid
-   flowchart TD
-       A[Attacker] --> C[Command & Control server]
-       C --> B1[Bot 1]
-       C --> B2[Bot 2]
-       C --> B3[Bot 3]
-       C --> B4[thousands more bots<br/>botnet]
-       B1 --> T[Target server]
-       B2 --> T
-       B3 --> T
-       B4 --> T
-   ```
+   ![A DDoS attack: the attacker controls a command-and-control server, which commands a botnet of thousands of compromised machines, and all of them send traffic to the single victim server at the same time](images/ddos-botnet-gfg.png)
+
+   *The attacker never touches the victim directly. Traffic arrives from thousands of real, unrelated IP addresses at once, which is exactly why a DDoS cannot be stopped by blocking one source. (Diagram: GeeksforGeeks, "Denial of Service and Prevention".)*
    - Step 1 — the attacker infects thousands of internet-connected machines (PCs, routers, IoT cameras) with malware, forming a botnet.
    - Step 2 — the bots connect to a command-and-control server and wait.
    - Step 3 — on command, every bot floods the target simultaneously.
@@ -187,14 +185,20 @@ Answer: The question asks how DHCP is abused to set up a Man-in-the-Middle Attac
    - When a real client sends a DHCPDISCOVER, only the rogue server can answer.
    - The rogue server hands out a valid IP address but sets the default gateway and the DNS server to the attacker's own machine.
 
-   ```mermaid
-   flowchart TD
-       A[Attacker] -->|1. flood with spoofed MACs| D[Legitimate DHCP server<br/>pool exhausted]
-       A -->|2. runs rogue DHCP server| R[Rogue DHCP]
-       C[Client] -->|3. DHCPDISCOVER| R
-       R -->|4. IP + gateway = attacker| C
-       C -->|5. all traffic| A
-       A -->|6. forwards on| G[Real gateway]
+   ```
+   STEP 1 - starve the real server
+     Attacker ---- flood of DHCPDISCOVER with random spoofed MACs ---->  Real DHCP server
+                                                                         (address pool
+                                                                          exhausted)
+
+   STEP 2 - put a rogue server in its place
+     New client ---- DHCPDISCOVER ---->  Rogue DHCP server (the attacker)
+     New client <--- DHCPOFFER with:  gateway = ATTACKER's IP
+                                      DNS     = ATTACKER's IP
+
+   STEP 3 - the client now sends everything through the attacker
+     Client --> Attacker (acting as gateway and DNS) --> real Gateway --> Internet
+                   ^ reads and can modify all traffic = MITM
    ```
 
    Result — Man-in-the-Middle established
@@ -218,12 +222,24 @@ Answer: Diffie-Hellman lets two parties agree a shared secret over an insecure c
     - Both compute the shared key `K = gᵃᵇ mod p`.
 
     The MITM attack with two key pairs
-    ```mermaid
-    flowchart LR
-        A[Alice<br/>secret a] -->|A = g^a| M[Mallory<br/>secrets m1, m2]
-        M -->|M1 = g^m1| B[Bob<br/>secret b]
-        B -->|B = g^b| M
-        M -->|M2 = g^m2| A
+    ```
+    Alice (secret a)        Mallory (secrets m1, m2)        Bob (secret b)
+         |                          |                            |
+         |---- A = g^a mod p ------>|                            |
+         |                          |---- M1 = g^m1 mod p ------>|
+         |                          |<--- B  = g^b  mod p -------|
+         |<--- M2 = g^m2 mod p -----|                            |
+         |                          |                            |
+    Alice computes                                         Bob computes
+      K1 = (M2)^a = g^(m2*a)                                 K2 = (M1)^b = g^(m1*b)
+
+    Mallory computes BOTH:
+      K1 = A^m2 = g^(a*m2)        (shared with Alice)
+      K2 = B^m1 = g^(b*m1)        (shared with Bob)
+
+    Result: Alice encrypts with K1, Mallory decrypts with K1, re-encrypts with K2
+            and forwards to Bob. Neither Alice nor Bob ever learns that the key
+            they hold is shared with Mallory, not with each other.
     ```
 
     - Step 1 — Alice sends `A = gᵃ mod p`, intended for Bob. Mallory intercepts it.
@@ -261,12 +277,25 @@ Answer: MAC flooding is a Layer 2 attack in which the attacker floods a switch w
     - When the switch receives a frame for a destination it no longer has in the table, it must flood it out of every port — behaving like a hub.
     - The attacker now receives copies of traffic meant for other hosts and can sniff it.
 
-    ```mermaid
-    flowchart LR
-        A[Attacker] -->|thousands of fake<br/>source MACs| S[Switch<br/>CAM table full]
-        S -->|now floods all frames<br/>to every port| A
-        S --> V1[Victim 1]
-        S --> V2[Victim 2]
+    ```
+    STEP 1 - fill the switch's CAM table
+      Attacker ---- thousands of frames with random fake source MACs ----> Switch
+                                                                  CAM table (limited
+                                                                  size) is now full
+
+    STEP 2 - the switch fails open
+      A real frame arrives. The switch cannot find the destination MAC in its
+      full table, so it FLOODS the frame out of every port, exactly like a hub.
+
+      Switch ---> Port 1 (victim)
+             ---> Port 2 (attacker)   <- the attacker now sees traffic
+             ---> Port 3 ...             that was never meant for it
+
+    PREVENTION
+      - Port security: limit the number of MAC addresses learned per port
+      - 802.1X authentication on each port
+      - Static / sticky MAC entries on critical ports
+      - Monitoring for a sudden surge of new MAC addresses
     ```
 
     Impact
@@ -335,12 +364,26 @@ Answer:
 Answer: DNS poisoning (also called DNS cache poisoning or DNS spoofing) is an attack in which false address records are inserted into a DNS resolver's cache, so that users who type a legitimate domain name are silently sent to the attacker's server.
 
     How it works
-    ```mermaid
-    flowchart LR
-        U[User types bank.com] --> R[DNS Resolver<br/>poisoned cache]
-        R -->|returns attacker IP| U
-        U -->|connects| F[Fake bank site<br/>attacker server]
-        A[Attacker] -.->|injects forged<br/>DNS response| R
+    ```
+    NORMAL                               AFTER DNS CACHE POISONING
+    ------                               -------------------------
+    User types bank.com                  User types bank.com
+         |                                    |
+         v                                    v
+    DNS resolver  -> asks the real        DNS resolver with a POISONED cache
+         |           name servers              |  returns the ATTACKER's IP
+         v                                     v
+    Real bank server 203.0.113.9          Fake bank site 198.51.100.7
+                                               |
+                                          looks identical,
+                                          steals the login
+
+    How the cache gets poisoned: the attacker races the real name server and
+    gets a forged reply accepted first, so the wrong IP is stored and served
+    to every user of that resolver until the TTL expires.
+
+    Defence: DNSSEC (signed records), randomised source ports and query IDs,
+             short TTLs on critical records, DNS over TLS/HTTPS.
     ```
 
     - Step 1 — the user's resolver does not have `bank.com` in its cache, so it queries an authoritative server.
@@ -367,13 +410,26 @@ Answer: DNS poisoning (also called DNS cache poisoning or DNS spoofing) is an at
 Answer: DHCP starvation is a denial-of-service attack in which the attacker exhausts the DHCP server's pool of IP addresses by flooding it with requests carrying spoofed MAC addresses, so legitimate clients can no longer obtain an address.
 
     How it works
-    ```mermaid
-    flowchart TD
-        A[Attacker] -->|1. flood DHCPDISCOVER<br/>with random spoofed MACs| D[DHCP Server]
-        D -->|2. allocates a lease to each| D
-        D -->|3. address pool exhausted| X[No addresses left]
-        C[Legitimate client] -->|4. DHCPDISCOVER| D
-        D -.->|5. no reply — pool empty| C
+    ```
+    STEP 1   Attacker floods DHCPDISCOVER messages, each with a different
+             random spoofed MAC address
+                 Attacker  ---->  DHCP Server
+
+    STEP 2   The server allocates a lease to every request, believing each one
+             is a different new device
+                 DHCP Server: lease 1, lease 2, lease 3 ... lease N
+
+    STEP 3   The address pool is EXHAUSTED
+                 A genuine new client asks for an address and gets nothing
+                 -> Denial of Service
+
+    STEP 4   The attacker now starts a ROGUE DHCP server and answers instead,
+             handing out itself as the gateway and the DNS server
+                 -> every new client's traffic flows through the attacker
+                 -> this is the related attack: ROGUE DHCP / MAN-IN-THE-MIDDLE
+
+    DEFENCE   DHCP snooping on the switch (trust only the port where the real
+              server lives), port security, and rate-limiting DHCP messages.
     ```
 
     - Step 1 — the attacker runs a tool (Yersinia, dhcpstarv) that sends thousands of DHCPDISCOVER messages, each with a different randomly generated source MAC address.
@@ -460,17 +516,23 @@ Answer:
 Answer: ARP spoofing is an attack in which forged ARP reply messages are sent on a LAN to bind the attacker's MAC address to another host's IP address, so traffic for that host is delivered to the attacker.
 
     Diagram
-    ```mermaid
-    flowchart TD
-        subgraph Before
-        V1[Victim 192.168.1.10] -->|direct| G1[Gateway 192.168.1.1]
-        end
-        subgraph After ARP spoofing
-        V2[Victim 192.168.1.10] --> A[Attacker 192.168.1.50]
-        A --> G2[Gateway 192.168.1.1]
-        A -.->|forged: gateway IP = my MAC| V2
-        A -.->|forged: victim IP = my MAC| G2
-        end
+    ```
+    BEFORE                                AFTER ARP SPOOFING
+    ------                                ------------------
+    Victim 192.168.1.10                   Victim 192.168.1.10
+         |  direct                             |  (cache now says the gateway
+         v                                     v   is at the attacker's MAC)
+    Gateway 192.168.1.1                   Attacker 192.168.1.50
+                                               |  reads / modifies
+                                               v  then forwards on
+                                          Gateway 192.168.1.1
+
+    Why this launches a Man-in-the-Middle attack:
+      ARP has NO authentication. A host accepts any ARP reply it receives,
+      even one it never asked for. By poisoning both caches - the victim's and
+      the gateway's - the attacker is placed in the middle of the conversation
+      while both ends still believe they are talking directly to each other.
+      Because the attacker forwards the traffic on, nothing appears broken.
     ```
 
     How it works
@@ -519,13 +581,9 @@ Answer:
     (a) Man-in-the-Middle attack
     - The attacker secretly positions themselves between two communicating parties, relaying and possibly altering the messages, while both believe they are talking directly to each other.
 
-    ```mermaid
-    flowchart LR
-        A[Alice] -->|1. thinks she sends to Bob| M[Attacker]
-        M -->|2. reads / modifies, forwards| B[Bob]
-        B -->|3. thinks he replies to Alice| M
-        M -->|4. reads / modifies, forwards| A
-    ```
+    ![A man-in-the-middle attack: the attacker sits between the two parties, intercepting every message, reading or changing it, and relaying it on, while both parties believe the channel is direct](images/mitm-attack-gfg.jpg)
+
+    *The attack works because neither party ever verifies **who** is at the other end. That is exactly what a certificate, and the certificate warning your browser shows, is there to prevent. (Diagram: GeeksforGeeks, "Man in the Middle (MITM) Attack".)*
 
     Principle
     - The attack succeeds because there is no authentication of the endpoints. Neither party can verify who they are actually talking to.
@@ -535,13 +593,28 @@ Answer:
     (b) Session hijacking attack
     - The attacker takes over an ALREADY AUTHENTICATED session by stealing or predicting the session identifier, so no password is ever needed.
 
-    ```mermaid
-    flowchart TD
-        U[User] -->|1. logs in with password| S[Server]
-        S -->|2. issues session cookie ABC123| U
-        A[Attacker] -.->|3. steals cookie ABC123<br/>by sniffing or XSS| U
-        A -->|4. sends requests with ABC123| S
-        S -->|5. accepts — thinks it is the user| A
+    ```
+    SESSION HIJACKING
+
+    1. User logs in with username + password
+          User -------------------------------> Server
+
+    2. Server issues a session cookie
+          User <------- Set-Cookie: SID=ABC123 -- Server
+
+    3. Attacker STEALS that cookie
+          - by sniffing unencrypted HTTP traffic, or
+          - through an XSS script that reads document.cookie, or
+          - by predicting a weak, sequential session ID
+
+    4. Attacker replays the cookie
+          Attacker ----- Cookie: SID=ABC123 ---> Server
+          Server sees a valid session and serves the USER's account.
+          The password was never needed.
+
+    DEFENCE  HTTPS everywhere; cookies marked Secure, HttpOnly and SameSite;
+             long random session IDs; regenerate the ID at login; short
+             idle timeouts; bind the session to the IP or user agent.
     ```
 
     Principle
@@ -906,31 +979,85 @@ Answer: Ten common internet-based attacks:
 
 9. **Write down the name of different attack through internet.** *[Combined Bank (HBFC and BKB) Assistant Programmer 2018 compact it 1162 (ET: N/A)]*, *[Bangladesh Development Bank Senior Officer (IT) 2017 compact it 1219 (ET: N/A)]*
 
-Answer: Internet attacks grouped by type.
 
-    Social engineering attacks
-    - Phishing, spear phishing, whaling, smishing (SMS), vishing (voice), pretexting, baiting.
+Answer: Internet attacks are easiest to learn when grouped by **what the attacker targets** — the person, the machine, the network, the application, or the credentials.
 
-    Malware attacks
-    - Virus, worm, trojan horse, ransomware, spyware, adware, rootkit, keylogger, botnet, cryptojacking.
+    1. Social engineering attacks — the target is the **person**
+    - **Phishing** — a mass fake email or SMS leading to a fake login page.
+    - **Spear phishing** — the same, but researched and aimed at one named individual.
+    - **Whaling** — spear phishing aimed at a senior executive.
+    - **Smishing** (by SMS) and **vishing** (by phone call).
+    - **Pretexting** — inventing a believable story ("I am from IT support") to extract information.
+    - **Baiting** — leaving an infected USB drive where a curious person will find it.
+    - **Business email compromise** — impersonating a director to order a fraudulent payment.
 
-    Network attacks
-    - DoS and DDoS, Man-in-the-Middle, ARP spoofing, MAC flooding, DNS spoofing/poisoning, IP spoofing, packet sniffing, session hijacking, DHCP starvation.
+    2. Malware attacks — the target is the **machine**
+    - **Virus** (attaches to a file), **worm** (spreads by itself over the network), **trojan horse** (disguised as useful software).
+    - **Ransomware** — encrypts the victim's data and demands payment.
+    - **Spyware**, **adware**, **keylogger** — silent observation and theft.
+    - **Rootkit** — hides deep in the OS so the infection cannot be seen.
+    - **Botnet** — the machine is quietly enrolled in an attacker's army.
+    - **Cryptojacking** — the machine's CPU is stolen to mine cryptocurrency.
 
-    Web application attacks
-    - SQL Injection, Cross-Site Scripting (XSS), Cross-Site Request Forgery (CSRF), directory traversal, file inclusion, command injection, clickjacking.
+    3. Network attacks — the target is the **traffic**
+    - **DoS** and **DDoS** — flood the service until real users cannot reach it.
+    - **Man-in-the-Middle** — sit between two parties and read or alter everything.
+    - **ARP spoofing**, **DNS spoofing / cache poisoning**, **IP spoofing**, **MAC flooding**.
+    - **Packet sniffing** — read unencrypted traffic off the wire.
+    - **Session hijacking** — steal the session cookie and become the logged-in user.
+    - **DHCP starvation** and the **rogue DHCP server** that follows it.
+    - **Evil twin / rogue access point** — a fake Wi-Fi hotspot.
 
-    Password and access attacks
-    - Brute force, dictionary attack, credential stuffing, rainbow table attack, privilege escalation.
+    4. Web application attacks — the target is the **application**
+    - **SQL injection** — inject SQL through an input field and read or change the database.
+    - **Cross-Site Scripting (XSS)** — inject JavaScript that runs in another user's browser.
+    - **Cross-Site Request Forgery (CSRF)** — make a logged-in user's browser send an action they never intended.
+    - **Directory traversal**, **file inclusion**, **command injection**, **insecure file upload**.
+    - **Clickjacking** — hide a real button under a decoy.
 
-    Other
-    - Zero-day exploit, supply chain attack, insider threat, drive-by download, buffer overflow, advanced persistent threat (APT).
+    5. Password and access attacks — the target is the **credential**
+    - **Brute force** (try everything), **dictionary attack** (try likely words), **rainbow table** (reverse unsalted hashes).
+    - **Credential stuffing** — reuse username/password pairs leaked from another site.
+    - **Privilege escalation** — turn a normal account into an administrator.
+
+    6. Advanced and other
+    - **Zero-day exploit** — uses a flaw the vendor does not yet know about, so no patch exists.
+    - **Supply chain attack** — compromise a trusted vendor or library to reach its customers.
+    - **Advanced Persistent Threat (APT)** — a long, quiet, well-funded intrusion.
+    - **Insider threat**, **drive-by download**, **buffer overflow**.
+
+    Points to note
+    - The pattern behind the list: technical defences have improved a great deal, so attackers increasingly go after the **two weakest links — people and misconfiguration.**
+    - If the question asks for only a few, give one from each group with a one-line explanation. Naming ten attacks without explaining any scores less than naming four and explaining them.
 
 10. **Why is a Zero-Day Attack dangerous for ICB? Mention two reasons.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
-    Answer: A zero-day attack exploits a software vulnerability that the vendor does not know about yet, so no patch or fix exists for it when the attack happens.
-    - No defense is ready: signature-based antivirus, IDS/IPS and firewalls only catch known attack patterns, so a zero-day slips past them undetected until the vendor releases a patch — giving attackers a free window to act.
-    - Direct financial and trust damage: ICB's trading platform handles live buy/sell orders and client financial data, so a successful zero-day could steal sensitive trading information, tamper with transactions, or take the system offline during market hours — causing monetary loss, regulatory trouble and loss of client confidence.
+
+    Answer: A **zero-day attack** exploits a software vulnerability that the vendor **does not yet know about**, so **no patch exists** on the day the attack happens. The name comes from the vendor having had "zero days" to fix it.
+
+    Reason 1 — no defence is ready, so the attack is invisible
+    - Signature-based antivirus, IDS/IPS and firewalls work by matching **known** patterns. A zero-day has no signature yet, so these controls let it pass without raising an alarm.
+    - ICB cannot patch, because no patch exists. Nor can it simply block the traffic, because nobody yet knows what to block.
+    - The result is a **free window** between the first exploit and the vendor's fix. For a financial institution that window is the most dangerous period possible, because the intrusion is usually discovered only after the damage.
+
+    Reason 2 — the business impact at ICB is immediate and severe
+    - ICB's trading platform handles **live buy and sell orders** and client financial data. A successful zero-day could steal confidential trading information, tamper with or front-run transactions, or take the system offline **during market hours**, when every minute has a price.
+    - The consequences are direct **monetary loss**, **regulatory trouble** with the Bangladesh Securities and Exchange Commission, and **loss of client confidence**, which is the hardest of the three to recover.
+
+    Further reasons, if more are wanted
+    - **Nothing in the logs looks wrong.** Because the technique is new, there is no rule that flags it, and detection often comes weeks later.
+    - **High value on the black market.** Zero-days against financial systems are bought and used by well-funded, organised attackers, not casual ones.
+    - **The patch itself takes time.** Even after the vendor is told, developing, testing and deploying a fix across a production trading system takes days or weeks.
+
+    What reduces the risk, since it cannot be eliminated
+    - **Defence in depth** — network segmentation and least privilege, so one compromised machine does not reach the trading core.
+    - **Behaviour-based detection (EDR/UEBA)** rather than signatures alone, because unusual *behaviour* can be spotted even when the exploit is unknown.
+    - **Virtual patching** at a WAF or IPS to block the exploit path while waiting for the real patch.
+    - **Tested backups and an incident-response plan**, so recovery does not have to be invented under pressure.
+    - Fast patching once a fix is released, and continuous monitoring of vendor advisories.
+
+    Points to note
+    - The one-line answer: **no patch exists and no signature exists, so the usual defences do not apply — and ICB's systems handle live money.**
 
 ### Social Engineering Attacks (Phishing & Pharming) (4)
 
@@ -1187,42 +1314,85 @@ Answer:
 
 6. **How many bits MD5 encryption?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
 
-Answer: MD5 produces a 128-bit hash value (16 bytes), usually written as 32 hexadecimal characters.
 
-   - MD5 stands for Message Digest algorithm 5, designed by Ron Rivest in 1991.
-   - Note the terminology: MD5 is a HASH function, not encryption. It is one-way and uses no key.
-   - Example: `MD5("hello")` = `5d41402abc4b2a76b9719d911017c592`
+Answer: **MD5 produces a 128-bit hash value (16 bytes)**, usually written as **32 hexadecimal characters**.
+
+   First, a correction of terms
+   - MD5 is a **hash function**, not encryption. Encryption is **two-way** — what is encrypted can be decrypted with the key. Hashing is **one-way**: there is no key and no way back.
+   - MD5 stands for **Message Digest algorithm 5**, designed by Ron Rivest in 1991.
+
+   What a hash function does
+   - It takes an input of **any length** and produces an output of **fixed length** — always 128 bits for MD5, whether the input is one letter or a one-gigabyte file.
+   - Properties a good hash must have:
+     - **One-way** — the input cannot be recovered from the digest.
+     - **Deterministic** — the same input always gives the same digest.
+     - **Avalanche effect** — changing one bit of the input changes about half the output bits.
+     - **Collision resistant** — it should be infeasible to find two inputs with the same digest.
+   ```
+   MD5("hello")  = 5d41402abc4b2a76b9719d911017c592
+   MD5("Hello")  = 8b1a9953c4611296a827abf8c47804d7
+                   ^ one capital letter changed - the whole digest is different
+   ```
 
    Comparison of hash sizes
 
-   | Algorithm | Output size | Status |
-   |---|---|---|
-   | MD5 | 128 bits | Broken — collisions found in 2004, do not use for security |
-   | SHA-1 | 160 bits | Deprecated — collision demonstrated in 2017 |
-   | SHA-256 | 256 bits | Secure, widely used |
-   | SHA-512 | 512 bits | Secure |
-   | bcrypt / Argon2 | variable | Designed specifically for passwords |
+| Algorithm | Output size | Hex characters | Status |
+|---|---|---|---|
+| **MD5** | **128 bits** | 32 | **Broken** — collisions found in 2004 |
+| SHA-1 | 160 bits | 40 | Deprecated — a real collision was demonstrated in 2017 |
+| SHA-256 | 256 bits | 64 | Secure, the current default |
+| SHA-512 | 512 bits | 128 | Secure |
+| bcrypt / Argon2 | variable | — | Designed specifically for passwords (deliberately slow) |
 
-   - MD5 is still acceptable for non-security uses such as checksums to detect accidental file corruption, but never for passwords or signatures.
+   Why MD5 must not be used for security
+   - A **collision** means two different inputs with the same digest. For MD5 these can now be produced in seconds on an ordinary computer, which destroys its value for signatures and certificates: a signature on a safe document would also be valid on a malicious one.
+   - MD5 is also far too **fast** for password storage — a GPU can test billions of guesses per second. Passwords need a deliberately slow algorithm such as **bcrypt** or **Argon2**, with a **salt**.
+
+   Where MD5 is still acceptable
+   - Non-security uses only: a checksum to detect **accidental** file corruption after a download or a copy.
+
+   Points to note
+   - The number asked for is **128 bits**. Add "and MD5 is hashing, not encryption" — that single sentence usually earns the extra mark.
 
 7. **What type of key used for decrypt message of PKI?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1462 (ET: N/A)]*
 
-Answer: In PKI (Public Key Infrastructure), a message is decrypted with the receiver's PRIVATE key.
 
-   How the key pair is used
-   - The sender encrypts with the receiver's PUBLIC key — which is freely available to everyone.
-   - The receiver decrypts with their own PRIVATE key — which never leaves the receiver.
-   - Only the private key can undo what its matching public key encrypted, which is what makes the scheme secure.
+Answer: In PKI, a message is decrypted with the **receiver's PRIVATE key**.
 
-   | Operation | Key used |
-   |---|---|
-   | Encrypt a message | Receiver's PUBLIC key |
-   | Decrypt a message | Receiver's PRIVATE key |
-   | Create a digital signature | Sender's PRIVATE key |
-   | Verify a digital signature | Sender's PUBLIC key |
+   How the key pair works
+   - Each party holds a mathematically linked **pair** of keys: a **public key** published to everyone, and a **private key** that never leaves its owner.
+   - Whatever one key locks, **only the other key of the same pair can unlock**. Knowing the public key does not let anyone compute the private key.
+   - So the sender encrypts with the **receiver's public key**, and only the receiver — the one holding the matching private key — can open it.
 
-   - Note the reversal for signatures: encryption uses the receiver's keys, signing uses the sender's keys. Confusing these two is the most common mistake in this topic.
-   - PKI components: Certificate Authority (CA) which issues certificates, Registration Authority (RA), digital certificates (X.509), and the Certificate Revocation List (CRL).
+| Operation | Key used | Whose key | What it gives |
+|---|---|---|---|
+| **Encrypt a message** | public key | the **receiver's** | confidentiality |
+| **Decrypt a message** | **private key** | the **receiver's** | confidentiality |
+| **Create a digital signature** | private key | the **sender's** | authentication, non-repudiation |
+| **Verify a digital signature** | public key | the **sender's** | authentication, integrity |
+
+   The reversal that trips most students
+   ```
+   ENCRYPTION  uses the RECEIVER'S keys   (public to lock, private to unlock)
+   SIGNING     uses the SENDER'S keys     (private to sign, public to verify)
+   ```
+   - The logic is simple once stated: for secrecy only the receiver may open it, so the receiver's private key must be needed. For proof of origin only the sender could have made it, so the sender's private key must be used.
+
+   The components of PKI
+
+| Component | Role |
+|---|---|
+| **Certificate Authority (CA)** | the trusted third party that issues and signs digital certificates |
+| **Registration Authority (RA)** | verifies the applicant's identity before the CA issues a certificate |
+| **Digital certificate (X.509)** | binds a public key to a verified identity; contains the subject, the public key, the validity dates and the CA's signature |
+| **Certificate Revocation List (CRL) / OCSP** | the list of certificates cancelled before their expiry date |
+| **Key repository** | the directory where public keys and certificates are published |
+
+   Why the CA is necessary
+   - Without it, an attacker could simply publish their own public key under your name. The certificate, signed by a CA the receiver already trusts, is what proves a public key really belongs to who it claims to.
+
+   Points to note
+   - In practice the public key is **not** used on the whole message. It encrypts a short random **session key**, and that session key encrypts the data with a fast symmetric cipher such as AES. This is **hybrid cryptography**, and it is how TLS works.
 
 8. **6.2 Explain the operational difference between Hashing and Encryption.** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
 
@@ -1253,11 +1423,9 @@ Answer: Asymmetric encryption, also called public key cryptography, uses a MATHE
    - Encrypt with the receiver's public key → only the receiver's private key can open it. This gives confidentiality.
    - Encrypt (sign) with the sender's private key → anyone can verify it with the sender's public key. This gives authentication.
 
-   ```mermaid
-   flowchart LR
-       P[Plaintext] -->|encrypt with<br/>receiver's PUBLIC key| C[Ciphertext]
-       C -->|decrypt with<br/>receiver's PRIVATE key| P2[Plaintext]
-   ```
+   ![Asymmetric encryption: the sender encrypts the plaintext with the receiver's public key, and only the receiver's matching private key can turn the ciphertext back into plaintext](images/public-key-encryption-gfg.jpg)
+
+   *The two keys are a mathematically linked pair. The public key may be published to the whole world; only the private key, which never leaves its owner, can undo what the public key did. (Diagram: GeeksforGeeks, "Public Key Encryption".)*
 
    Advantages
    - Solves the key distribution problem — no secret needs to be shared in advance.
@@ -1394,37 +1562,29 @@ Answer:
 
     (c) Public key encryption combined with a hash function — the digital signature
 
-    ```mermaid
-    flowchart TD
-        M[Message] --> H[Hash function<br/>SHA-256]
-        H --> D[Message digest]
-        D --> E[Encrypt with<br/>SENDER'S PRIVATE key]
-        E --> S[Digital Signature]
-        M --> T[Send message + signature]
-        S --> T
-        T --> R1[Receiver hashes the message<br/>to get digest 1]
-        T --> R2[Receiver decrypts signature with<br/>SENDER'S PUBLIC key to get digest 2]
-        R1 --> C{digest 1 = digest 2?}
-        R2 --> C
-        C -->|Yes| V[Valid — authentic and unaltered]
-        C -->|No| X[Invalid — tampered or forged]
-    ```
+    ![Creating and verifying a digital signature: the message is hashed to a digest, the digest is encrypted with the sender's private key to form the signature, and the receiver verifies it by decrypting with the sender's public key and comparing with a freshly computed hash](images/digital-signature-gfg.webp)
+
+    *Note the reversal: encryption uses the **receiver's** keys, a signature uses the **sender's** keys. That is what makes a signature prove who sent the message. (Diagram: GeeksforGeeks, "Digital Signatures and Certificates".)*
 
     - Hashing gives integrity, and encrypting the hash with the private key gives authentication and non-repudiation. Together they form the digital signature.
 
     (d) E-commerce online transaction flow
 
-    ```mermaid
-    flowchart LR
-        C[Customer] -->|1. order + card details over HTTPS| M[Merchant site]
-        M -->|2. payment request| G[Payment Gateway]
-        G -->|3. forward| A[Acquiring Bank]
-        A -->|4. via VISA/Mastercard/NPSB| I[Issuing Bank]
-        I -->|5. verify balance, OTP, authorise| A
-        A -->|6. response| G
-        G -->|7. approved / declined| M
-        M -->|8. order confirmation| C
-        A -.->|9. settlement later, in batch| M
+    ```
+    1. Customer -- order + card details over HTTPS --> Merchant site
+    2. Merchant -- payment request (tokenised) ------> Payment Gateway
+    3. Gateway  -- authorisation request ------------> Issuing Bank
+    4. Bank     -- approve / decline ----------------> Gateway
+    5. Gateway  -- result ---------------------------> Merchant
+    6. Merchant -- confirmation page ----------------> Customer
+
+    Where each kind of cryptography is used:
+      Steps 1-5 : TLS protects every link (asymmetric for the handshake,
+                  symmetric AES for the data)
+      Step 2    : the merchant never stores the raw card number - it holds a
+                  TOKEN, so a breach of the merchant leaks nothing usable
+      Steps 3-4 : the bank's response is digitally SIGNED, so the gateway can
+                  prove it really came from the bank and was not altered
     ```
 
     - Steps 1-8 are authorisation and complete in seconds. Step 9, settlement, is the actual movement of funds and happens later in a batch.
@@ -1435,15 +1595,9 @@ Answer:
 Answer: DES (Data Encryption Standard) is a symmetric block cipher adopted in 1977. It encrypts 64-bit blocks with a 56-bit effective key (64 bits including 8 parity bits) through 16 rounds of a Feistel network.
 
     High-level method
-    ```mermaid
-    flowchart TD
-        A[64-bit plaintext block] --> B[Initial Permutation IP]
-        B --> C[Split into L0 and R0<br/>32 bits each]
-        C --> D[16 Feistel rounds<br/>with subkeys K1..K16]
-        D --> E[32-bit swap]
-        E --> F[Inverse Initial Permutation IP-1]
-        F --> G[64-bit ciphertext block]
-    ```
+    ![The DES block cipher: a 64-bit plaintext block passes through an initial permutation, is split into two 32-bit halves, goes through 16 Feistel rounds each using a 48-bit subkey, the halves are swapped, and a final inverse permutation produces the 64-bit ciphertext](images/des-overview-gfg.webp)
+
+    *DES is a Feistel cipher, which is why encryption and decryption use the same hardware — decryption is the identical process with the 16 subkeys applied in reverse order. (Diagram: GeeksforGeeks, "Data Encryption Standard (DES)".)*
 
     - Step 1 — Initial Permutation (IP). The 64 input bits are rearranged in a fixed pattern.
     - Step 2 — Split. The block is divided into a left half `L0` and right half `R0`, 32 bits each.
@@ -1484,19 +1638,32 @@ Answer:
 
 16. **Identify the type of algorithm? (i) MD5 (ii) AES (iii) RSA (iv) Diffie-Hellman** *[BAPEX Assistant General Manager (ICT) 20.01.2023 compact it 461 (ET: BUET)]*
 
-Answer:
 
-    | Algorithm | Type | Details |
-    |---|---|---|
-    | (i) MD5 | Hash function (not encryption) | Message Digest 5, produces a 128-bit digest. One-way, no key. Broken since 2004 — collisions can be produced |
-    | (ii) AES | Symmetric block cipher | Advanced Encryption Standard. 128-bit blocks, keys of 128/192/256 bits. The current global standard |
-    | (iii) RSA | Asymmetric encryption + digital signature | Named after Rivest, Shamir, Adleman. Security rests on the difficulty of factoring large primes |
-    | (iv) Diffie-Hellman | Asymmetric KEY EXCHANGE protocol | Lets two parties agree a shared secret over an insecure channel. It does NOT encrypt data itself |
+    Answer:
 
-    Important distinctions to state
-    - MD5 is often wrongly called "encryption". It is hashing — irreversible, keyless.
-    - Diffie-Hellman is not an encryption algorithm. It only establishes a shared key, which is then used with a symmetric cipher such as AES.
-    - RSA can both encrypt and sign; Diffie-Hellman can do neither, only key agreement.
+| Algorithm | Type | Details |
+|---|---|---|
+| **(i) MD5** | **Hash function** (not encryption) | Message Digest 5, Rivest 1991. Produces a fixed **128-bit** digest. **One-way, keyless.** Broken since 2004 — collisions can be generated in seconds |
+| **(ii) AES** | **Symmetric block cipher** | Advanced Encryption Standard, adopted by NIST in 2001. 128-bit blocks; key sizes 128, 192 or 256 bits. The current global standard, with hardware acceleration in modern CPUs |
+| **(iii) RSA** | **Asymmetric** encryption **and** digital signature | Rivest, Shamir, Adleman, 1977. Security rests on the difficulty of **factoring** the product of two very large primes. Typical key size 2048 or 4096 bits |
+| **(iv) Diffie-Hellman** | **Asymmetric KEY EXCHANGE protocol** | Diffie and Hellman, 1976 — the first public-key idea published. Lets two parties agree a shared secret over an insecure channel. Security rests on the **discrete logarithm** problem. It does **not** encrypt data at all |
+
+    The three families, so the four can be placed
+
+| Family | What it does | Keys | Examples |
+|---|---|---|---|
+| **Hashing** | one-way fingerprint | none | MD5, SHA-1, SHA-256 |
+| **Symmetric** | fast bulk encryption | one shared secret key | AES, DES, 3DES, ChaCha20 |
+| **Asymmetric** | encryption, signatures, key exchange | a public/private pair | RSA, ECC, Diffie-Hellman, DSA |
+
+    Distinctions that earn the marks
+    - **MD5 is not encryption.** There is no key and no way back. Calling it "MD5 encryption" is the most common error in this topic.
+    - **Diffie-Hellman is not an encryption algorithm.** It only establishes a shared secret; a symmetric cipher such as AES then does the actual encrypting. In TLS, DH agrees the key and AES encrypts the traffic.
+    - **RSA can both encrypt and sign**; Diffie-Hellman can do neither — only key agreement.
+    - **AES replaced DES** because DES's 56-bit key became brute-forceable.
+
+    Points to note
+    - Real systems use all three together. TLS: **Diffie-Hellman** agrees a session key, **RSA or ECDSA** authenticates the server through its certificate, **AES** encrypts the data, and **SHA-256** protects integrity.
 
 17. **Describe RSA Algorithm and how it works?** *[Teletalk Assistant Manager (IT) 2023 compact it 467 (ET: N/A)]*
 
@@ -1641,23 +1808,51 @@ Answer:
 
 22. **(a) What is meant by Encryption and Decryption?** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 796 (ET: N/A)]*
 
-Answer:
-    - Encryption is the process of converting readable data (plaintext) into an unreadable form (ciphertext) using a cryptographic algorithm and a key, so that unauthorised people cannot understand it.
-    - Decryption is the reverse process — converting ciphertext back into the original plaintext using the correct key.
+
+    Answer:
+
+    Definitions
+    - **Encryption** is the process of converting readable data (**plaintext**) into an unreadable form (**ciphertext**) using a cryptographic **algorithm** and a **key**, so that anyone who intercepts it cannot understand it.
+    - **Decryption** is the exact reverse — converting the ciphertext back into the original plaintext, using the correct key.
 
     ```
-    Plaintext  --[Encryption algorithm + Key]-->  Ciphertext
-    Ciphertext --[Decryption algorithm + Key]-->  Plaintext
+    Plaintext  --[ Encryption algorithm + Key ]-->  Ciphertext
+    Ciphertext --[ Decryption algorithm + Key ]-->  Plaintext
     ```
 
-    Example
-    - Plaintext `HELLO`, encrypted with a Caesar shift of 3, becomes `KHOOR`.
-    - `KHOOR` decrypted with the same shift of 3 returns `HELLO`.
+    A simple worked example — the Caesar cipher (shift of 3)
+    ```
+    Plaintext :  H  E  L  L  O
+    shift +3  :  K  H  O  O  R
+    Ciphertext:  K  H  O  O  R          encryption
 
-    Purpose
-    - Confidentiality — data intercepted in transit or stolen from storage is unreadable.
-    - Encryption protects data in transit (HTTPS, VPN) and at rest (disk and database encryption).
-    - Two types: symmetric (one shared key — AES, DES) and asymmetric (public and private key pair — RSA, ECC).
+    Ciphertext:  K  H  O  O  R
+    shift -3  :  H  E  L  L  O
+    Plaintext :  H  E  L  L  O          decryption
+    ```
+    - Here the **algorithm** is "shift each letter along the alphabet" and the **key** is the number 3. This cipher is trivially breakable, but it shows the structure of every cipher: a public algorithm plus a secret key.
+
+    Kerckhoffs's principle — why the key, not the algorithm, is the secret
+    - A cryptosystem must stay secure **even if the attacker knows the algorithm**. Only the key is secret. This is why AES is published in full and still secure, while a "secret" home-made algorithm is a warning sign.
+
+    The two families
+
+| | Symmetric | Asymmetric |
+|---|---|---|
+| Keys | **one** shared key for both encryption and decryption | a **pair**: public to encrypt, private to decrypt |
+| Speed | very fast | roughly 1000× slower |
+| Problem it has | how to deliver the key safely | slow for bulk data |
+| Examples | AES, DES, 3DES | RSA, ECC |
+
+    What encryption is for
+    - **Confidentiality** — data intercepted on the network or stolen from a disk is unreadable without the key.
+    - **Data in transit**: HTTPS, TLS, VPN, SSH.
+    - **Data at rest**: full-disk encryption, database and backup encryption.
+    - Note that encryption alone gives confidentiality only. **Integrity** needs a hash or a MAC, and **authentication** needs a signature or a certificate.
+
+    Points to note
+    - Encryption is **two-way** (reversible with the key); hashing is **one-way** (no key, no way back). Do not mix them.
+    - **Encoding** (Base64) is neither — it has no key and protects nothing. It only changes the representation.
 
 23. **Difference between private key and public key.** *[BCC CA Monitoring System Project 2021 compact it 829 (ET: N/A)]*
 
@@ -1682,16 +1877,41 @@ Answer:
 
 24. **Write two symmetric key algorithm name.** *[JGTDSL Assistant Engineer (CSE) 08.10.2021 compact it 859 (ET: N/A)]*
 
-Answer: Two symmetric key algorithms:
 
-    - AES (Advanced Encryption Standard) — the current global standard, adopted by NIST in 2001. A block cipher with 128-bit blocks and key sizes of 128, 192 or 256 bits. Fast, secure and hardware-accelerated on modern CPUs.
-    - DES (Data Encryption Standard) — the older standard from 1977. A 64-bit block cipher with a 56-bit effective key. Now considered broken, because the key space is small enough to brute-force.
+    Answer: Two symmetric key algorithms:
 
-    Other symmetric algorithms
-    - 3DES (Triple DES) — applies DES three times for a 112-bit effective key; deprecated.
-    - Blowfish and Twofish — free alternatives designed by Bruce Schneier.
-    - RC4 — a stream cipher, now broken and removed from TLS.
-    - ChaCha20 — a modern stream cipher, used in TLS alongside AES.
+    1. AES — Advanced Encryption Standard
+    - The **current global standard**, adopted by NIST in **2001** after an open international competition (the winning design was called Rijndael).
+    - A **block cipher**: it encrypts **128-bit** blocks at a time.
+    - Key sizes: **128, 192 or 256 bits**, giving 10, 12 or 14 rounds.
+    - Each round applies four steps — SubBytes, ShiftRows, MixColumns and AddRoundKey.
+    - Very fast, especially because modern CPUs have **AES-NI** hardware instructions for it.
+    - Used by HTTPS/TLS, VPNs, Wi-Fi WPA2/WPA3, BitLocker and FileVault.
+    - No practical attack is known against full AES.
+
+    2. DES — Data Encryption Standard
+    - The **older US standard**, adopted in **1977**, designed by IBM.
+    - A **Feistel block cipher**: 64-bit blocks, 16 rounds, and a 64-bit key of which only **56 bits** are effective (8 bits are parity).
+    - Now **broken**: 2^56 keys is small enough to brute-force, which was publicly demonstrated in 1998 in a few days.
+    - Replaced first by **3DES** (DES applied three times, 112-bit effective key — now also deprecated) and then by AES.
+
+    Other symmetric algorithms worth naming
+
+| Algorithm | Type | Note |
+|---|---|---|
+| 3DES | block | DES three times; deprecated, slow |
+| Blowfish / Twofish | block | free, designed by Bruce Schneier |
+| RC4 | stream | broken, removed from TLS |
+| ChaCha20 | stream | modern, fast in software, used in TLS beside AES |
+| IDEA | block | used in early PGP |
+
+    What "symmetric" means, and its one weakness
+    - **The same key encrypts and decrypts**, so both parties must already share that key.
+    - Strength: very fast, ideal for bulk data.
+    - Weakness: **key distribution**. Getting the shared key to the other side safely is the whole problem — and it is the problem asymmetric cryptography was invented to solve. Real systems therefore use **both**: asymmetric to deliver the session key, symmetric to encrypt the data.
+
+    Points to note
+    - If only two names are wanted, **AES and DES** are the safest answer. Add one line each — "AES, the current 128/192/256-bit standard" and "DES, the obsolete 56-bit one" — to show you know why one replaced the other.
 
 25. **(b) Describe secret key and public key encryption.** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 896 (ET: N/A)]*
 
@@ -1712,9 +1932,19 @@ Answer:
     - Algorithms: RSA, ECC, Diffie-Hellman, DSA.
 
     Combined use
-    ```mermaid
-    flowchart LR
-        A[Public key crypto<br/>exchanges the session key] --> B[Symmetric crypto<br/>encrypts the actual data]
+    ```
+    HYBRID CRYPTOGRAPHY - how TLS, PGP and almost every real system works
+
+      ASYMMETRIC (slow, but solves key distribution)
+         used ONCE, to exchange a random session key
+                        |
+                        v
+      SYMMETRIC (fast, but needs a shared key)
+         used for ALL the actual data, with that session key
+
+    Why both: asymmetric is roughly 1000x slower than symmetric, so it would
+    be far too slow for bulk data. Symmetric alone cannot solve the problem of
+    getting the key to the other side safely. Each covers the other's weakness.
     ```
     - This hybrid model is used by TLS, SSH, PGP and virtually every secure protocol, because it gets the security properties of public key cryptography at the speed of secret key cryptography.
 
@@ -1776,12 +2006,25 @@ Answer: Public key cryptography works by giving every user a mathematically link
     - Deriving the private key from the public key is computationally infeasible — this asymmetry is the entire foundation.
 
     For confidentiality
-    ```mermaid
-    flowchart LR
-        A[Sender] -->|1. gets receiver's PUBLIC key| K[Public key directory]
-        A -->|2. encrypts message| C[Ciphertext]
-        C -->|3. sent over insecure network| B[Receiver]
-        B -->|4. decrypts with own PRIVATE key| P[Original message]
+    ```
+    1. The sender fetches the RECEIVER'S PUBLIC KEY
+          Sender  <---- public key ----  public directory / certificate
+
+    2. The sender encrypts with that public key
+          plaintext --[ encrypt with receiver's PUBLIC key ]--> ciphertext
+
+    3. The ciphertext travels over the open network
+          anyone who copies it sees only unreadable bytes
+
+    4. Only the receiver can open it
+          ciphertext --[ decrypt with receiver's PRIVATE key ]--> plaintext
+
+    The key pair:
+      PUBLIC key  - published to everyone, used to LOCK
+      PRIVATE key - never leaves the owner, used to UNLOCK
+      Knowing the public key does not reveal the private key, because
+      recovering it would require factoring a very large number (RSA) or
+      solving the discrete logarithm problem (ECC).
     ```
     - Anyone can encrypt to the receiver, but only the receiver can read it.
 
@@ -1799,23 +2042,37 @@ Answer: Public key cryptography works by giving every user a mathematically link
 
 28. **(গ) Plain Text and Cipher Text-এর মধ্যে মূল পার্থক্য কী? লিখুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1069 (ET: N/A)]*
 
-Answer: The fundamental difference is READABILITY — plaintext can be understood by anyone, ciphertext cannot be understood without the key.
 
-    | Point | Plaintext | Ciphertext |
-    |---|---|---|
-    | Definition | The original, unencrypted message | The encrypted, scrambled message |
-    | Readable | Yes, by anyone | No, only after decryption |
-    | Position in the process | Before encryption, after decryption | After encryption, before decryption |
-    | Requires a key to understand | No | Yes |
-    | Safe to transmit publicly | No | Yes |
-    | Example | `Account balance is 50000` | `X8#kL2p@9mQ!vZ` |
+    Answer: (Answered in English, as required for IT topics.) The fundamental difference is **readability**: plaintext can be understood by anyone who sees it; ciphertext cannot be understood without the key.
 
-    Relationship
+| Point | Plaintext | Ciphertext |
+|---|---|---|
+| Definition | the original, unencrypted message | the encrypted, scrambled message |
+| Readable? | **Yes**, by anyone | **No**, only after decryption |
+| Position in the process | before encryption, and after decryption | after encryption, and before decryption |
+| Needs a key to understand | no | **yes** |
+| Safe to send over a public network | **no** | **yes** |
+| Form | normal text, numbers, a file | an apparently random sequence of bytes |
+| Appearance | meaningful, follows the patterns of a language | no pattern; letter frequencies look uniform |
+| Produced by | the user or the application | the encryption algorithm |
+| Example | `Account balance is 50000` | `X8#kL2p@9mQ!vZ` |
+
+    The relationship
     ```
-    Plaintext --[Encryption]--> Ciphertext --[Decryption]--> Plaintext
+    Plaintext --[ Encryption + Key ]--> Ciphertext --[ Decryption + Key ]--> Plaintext
+      readable                           unreadable                          readable
     ```
 
-    - The essential security principle: sensitive data should exist as plaintext ONLY inside the trusted endpoint that is authorised to process it. Everywhere else — on the network, on disk, in backups — it should exist as ciphertext.
+    Two further points worth adding
+    - **Plaintext does not mean "text".** A photograph, a video or a database file is "plaintext" to a cryptographer — it simply means the data in its original, usable form.
+    - **Good ciphertext should look random.** If the ciphertext still shows the patterns of the original — repeated blocks, visible structure — the cipher or the mode is weak. This is exactly why the ECB block mode is avoided: encrypting an image with ECB leaves the picture faintly visible in the ciphertext.
+
+    The security principle behind the distinction
+    - Sensitive data should exist as **plaintext only inside the trusted endpoint that is authorised to process it**. Everywhere else — on the network, on disk, in backups, in log files — it should exist as **ciphertext**.
+
+    Points to note
+    - Related terms: the **key** is the secret input; the **cipher** is the algorithm; **cryptanalysis** is the attempt to recover plaintext without the key.
+    - A **known-plaintext attack** is one where the attacker already has some plaintext and its matching ciphertext and uses the pair to attack the key — which is why a cipher must stay secure even then.
 
 29. **(ক) Data encryption বলতে কী বোঝায়? বহুল ব্যবহৃত কয়েকটি encryption পদ্ধতির নাম লিখুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1095 (ET: N/A)]*
 
@@ -1859,21 +2116,9 @@ Answer:
     (b) Digital signature
     - An electronic mechanism that proves who created a message and that it has not been altered. It uses the key pair in the REVERSE direction from encryption — sign with the private key, verify with the public key.
 
-    ```mermaid
-    flowchart TD
-        M[Original document] --> H1[Hash with SHA-256]
-        H1 --> D1[Digest]
-        D1 --> S[Encrypt digest with<br/>SENDER'S PRIVATE key]
-        S --> SIG[Digital Signature]
-        M --> SEND[Send document + signature]
-        SIG --> SEND
-        SEND --> V1[Receiver hashes the document → Digest A]
-        SEND --> V2[Receiver decrypts signature with<br/>SENDER'S PUBLIC key → Digest B]
-        V1 --> CMP{Digest A = Digest B ?}
-        V2 --> CMP
-        CMP -->|Yes| OK[Valid — authentic and unaltered]
-        CMP -->|No| BAD[Invalid — tampered or forged]
-    ```
+    ![Creating and verifying a digital signature: the document is hashed into a digest, the digest is encrypted with the sender's private key to produce the signature, and the receiver decrypts it with the sender's public key and compares it against a freshly computed hash of the received document](images/digital-signature-gfg.webp)
+
+    *Only the digest is signed, not the whole document — that is why signing a 100 MB file is as fast as signing a one-line message. (Diagram: GeeksforGeeks, "Digital Signatures and Certificates".)*
 
     Example — a bank loan approval letter
     - The branch manager writes the approval letter and signs it digitally with his private key.
@@ -2002,22 +2247,34 @@ Answer: A packet-filtering firewall is the simplest type of firewall. It examine
 
 Answer: The correct design is a dual-firewall DMZ architecture — public-facing servers in a DMZ, internal systems behind a second firewall.
 
-   ```mermaid
-   flowchart TD
-       I[Internet<br/>untrusted] --> FW1[External Firewall<br/>NGFW + IPS]
-       FW1 --> DMZ
-       subgraph DMZ [DMZ — semi-trusted]
-           W[Web Server<br/>port 80/443]
-           M[Mail Server<br/>port 25/587/993]
-           D[DNS Server<br/>port 53]
-       end
-       DMZ --> FW2[Internal Firewall]
-       FW2 --> LAN
-       subgraph LAN [Internal LAN — trusted]
-           C[Client workstations]
-           DB[(Core Banking Database)]
-           AD[Domain Controller]
-       end
+   ```
+                            INTERNET  (untrusted)
+                                  |
+                      +-----------------------+
+                      |  EXTERNAL FIREWALL    |   NGFW + IPS
+                      +-----------------------+
+                                  |
+        +------------------- D M Z  (semi-trusted) --------------------+
+        |   Web server      Mail server (MX)      Public DNS server    |
+        |   Reverse proxy   Anti-spam gateway                          |
+        +--------------------------------------------------------------+
+                                  |
+                      +-----------------------+
+                      |  INTERNAL FIREWALL    |   different vendor
+                      +-----------------------+
+                                  |
+                           Core switch
+                 /               |               \
+        Client LAN        Internal mail       Core banking
+        (VLAN per dept)   and file servers    servers + DB (most
+                                              restricted VLAN)
+
+   Why this layout
+     - Anything the public must reach lives in the DMZ, never on the LAN.
+     - A compromised web or mail server is still behind a SECOND firewall,
+       so it cannot reach the core banking servers directly.
+     - Two firewalls from DIFFERENT vendors: one vulnerability cannot open both.
+     - The internal DNS resolver is separate from the public one (split DNS).
    ```
 
    Firewall rules for this scenario
@@ -2048,10 +2305,9 @@ Answer:
    - The internet is untrusted, the DMZ is semi-trusted, and the internal LAN is trusted.
    - Servers placed in a DMZ: web server, mail server, DNS server, FTP server, proxy, VoIP gateway.
 
-   ```mermaid
-   flowchart LR
-       I[Internet] --> F1[External Firewall] --> D[DMZ<br/>Web, Mail, DNS] --> F2[Internal Firewall] --> L[Internal LAN]
-   ```
+   ![A dual-firewall DMZ: the internet connects to an external firewall, which leads to the DMZ holding the public web, mail and DNS servers, and a second internal firewall separates the DMZ from the private LAN](images/dmz-architecture.png)
+
+   *The DMZ is the compromise between "the public must reach these servers" and "the public must never reach the LAN". A server in the DMZ can be attacked, but a second firewall still stands between the attacker and everything that matters. (Diagram: GeeksforGeeks, "What is DMZ (Demilitarized Zone)?".)*
 
    - Purpose: if a public server is compromised, the attacker is contained in the DMZ. The second firewall prevents them from reaching the internal network, so the breach is limited.
    - Two designs: single firewall with three interfaces (cheaper, one device is a single point of failure) and dual firewall (stronger, preferably from two different vendors so one vulnerability does not defeat both).
@@ -2139,17 +2395,29 @@ Answer: A firewall is a network security device — hardware, software or both �
 Answer:
 
    (a) LAN diagram with firewall
-   ```mermaid
-   flowchart TD
-       I[Internet] --> R[Router]
-       R --> FW[Firewall / NGFW]
-       FW --> DMZ[DMZ<br/>Web, Mail, DNS servers]
-       FW --> SW[Core Switch]
-       SW --> S1[File Server]
-       SW --> S2[Database Server]
-       SW --> AP[Wireless AP]
-       SW --> PC1[Workstations]
-       SW --> PR[Network Printer]
+   ```
+                              INTERNET
+                                  |
+                           +-------------+
+                           |   Router    |   (edge, with ACLs)
+                           +-------------+
+                                  |
+                    +---------------------------+
+                    |   FIREWALL  /  NGFW       |  <- the only path in or out
+                    +---------------------------+
+                        |                   |
+             +----------+--------+          |
+             |       D M Z       |          |
+             | Web  Mail  DNS    |          |
+             +-------------------+          |
+                                            |
+                                   +-----------------+
+                                   |   Core Switch   |
+                                   +-----------------+
+                                /       |        \        \
+                           PC-1      PC-2      Printer   File / DB
+                                                          server
+                         (internal LAN - trusted zone)
    ```
    - The firewall sits between the router and the internal switch, so ALL traffic entering or leaving the LAN passes through it. Public servers sit in a separate DMZ interface.
 
@@ -2218,13 +2486,9 @@ Answer: The primary function of a firewall is to filter network traffic — insp
 Answer: Two standard architectures.
 
     Design A — dual firewall (screened subnet), the more secure option
-    ```mermaid
-    flowchart LR
-        I[Internet<br/>UNTRUSTED] --> F1[External Firewall]
-        F1 --> D[DMZ<br/>SEMI-TRUSTED<br/>Web, Mail, DNS, FTP]
-        D --> F2[Internal Firewall]
-        F2 --> L[Internal LAN<br/>TRUSTED<br/>Database, workstations]
-    ```
+    ![A dual-firewall DMZ: the untrusted internet reaches an external firewall, then the semi-trusted DMZ holding the web, mail, DNS and FTP servers, then an internal firewall, and finally the trusted internal LAN](images/dmz-architecture.png)
+
+    *Three zones, two firewalls: untrusted → semi-trusted → trusted. Traffic from the internet may enter the DMZ but can never reach the LAN in one step. (Diagram: GeeksforGeeks, "What is DMZ (Demilitarized Zone)?".)*
     - Two firewalls, ideally from different vendors so a single vulnerability cannot defeat both.
     - An attacker who compromises a DMZ server still faces a second firewall before reaching the LAN.
 
@@ -2274,32 +2538,44 @@ Answer:
 Answer: In a data centre, a DMZ is a separate, isolated network segment that hosts the servers which must be reachable from the internet, kept apart from the internal trusted network by firewalls.
 
     Diagram
-    ```mermaid
-    flowchart TD
-        I[Internet] --> E[Edge Router]
-        E --> F1[External Firewall / NGFW]
-        F1 --> LB[Load Balancer]
-        LB --> DSW[DMZ Switch]
-        subgraph DMZ
-            W[Web Servers]
-            M[Mail Gateway]
-            D[DNS Servers]
-            P[Reverse Proxy / WAF]
-        end
-        DSW --> W
-        DSW --> M
-        DSW --> D
-        DSW --> P
-        DSW --> F2[Internal Firewall]
-        F2 --> CSW[Core Switch]
-        subgraph Internal
-            AP[Application Servers]
-            DB[(Database Servers)]
-            AD[Directory Services]
-        end
-        CSW --> AP
-        CSW --> DB
-        CSW --> AD
+    ```
+                                 INTERNET
+                                     |
+                            +-----------------+
+                            |   Edge Router   |
+                            +-----------------+
+                                     |
+                       +---------------------------+
+                       |  External Firewall / NGFW |
+                       +---------------------------+
+                                     |
+                            +-----------------+
+                            |  Load Balancer  |
+                            +-----------------+
+                                     |
+                            +-----------------+
+                            |   DMZ Switch    |
+                            +-----------------+
+                       /         |         |        \
+                  Web-1      Web-2      Mail      Public DNS
+                  server     server     server      server
+                                     |
+                       +---------------------------+
+                       |  Internal Firewall        |
+                       +---------------------------+
+                                     |
+                            +-----------------+
+                            |   Core Switch   |
+                            +-----------------+
+                          /          |          \
+                 Application     Database     Backup /
+                   servers        cluster     storage (SAN)
+
+    Network devices in this system
+      Edge router, external firewall (NGFW with IPS/IDS), load balancer,
+      DMZ switch, internal firewall, core switch, access switches,
+      web / mail / DNS servers, application servers, database cluster,
+      SAN or NAS storage, and out-of-band management switch.
     ```
 
     Network devices in this system
@@ -2372,20 +2648,28 @@ Answer:
 Answer: A firewall is a security device that filters network traffic between a trusted internal network and an untrusted external network, allowing or blocking packets according to a defined rule set.
 
     LAN diagram with firewall
-    ```mermaid
-    flowchart TD
-        I[Internet] --> M[Modem / ISP link]
-        M --> R[Router]
-        R --> FW[FIREWALL]
-        FW --> SW[Core Switch]
-        SW --> S1[File Server]
-        SW --> S2[Database Server]
-        SW --> AP[Wireless Access Point]
-        SW --> PC1[PC 1]
-        SW --> PC2[PC 2]
-        SW --> PR[Printer]
-        AP --> L1[Laptop]
-        AP --> MB[Mobile devices]
+    ```
+                              INTERNET
+                                  |
+                          +---------------+
+                          | Modem / ISP   |
+                          +---------------+
+                                  |
+                          +---------------+
+                          |    Router     |
+                          +---------------+
+                                  |
+                   +-----------------------------+
+                   |         F I R E W A L L     |   <- single entry point
+                   +-----------------------------+
+                                  |
+                          +---------------+
+                          |  Core Switch  |
+                          +---------------+
+                 /          |          |           \
+          File server   Print server   PC-1 ...    Wireless AP
+                                       PC-n          |
+                                                  laptops, phones
     ```
 
     Key placement rule
@@ -2402,12 +2686,27 @@ Answer: A firewall is a security device that filters network traffic between a t
 
 Answer: A proxy server is an intermediary that sits between a client and a destination server. The client sends its request to the proxy, the proxy forwards it on its own behalf, receives the response and returns it to the client. The destination server never sees the client directly.
 
-    ```mermaid
-    flowchart LR
-        C[Client] -->|1. request| P[Proxy Server]
-        P -->|2. forwards request| S[Web Server]
-        S -->|3. response| P
-        P -->|4. returns response| C
+    ```
+    WITHOUT a proxy                    WITH a proxy server
+    ---------------                    -------------------
+    Client ---------> Web server       Client ---> PROXY ---> Web server
+    (the server sees                   (the server sees only the PROXY's IP;
+     the client's real IP)              the client's IP is hidden)
+
+    The four steps
+      1. The client sends its request to the proxy instead of the server.
+      2. The proxy checks its CACHE. If the page is there and still fresh,
+         it answers immediately and the request never leaves the network.
+      3. Otherwise the proxy forwards the request in its OWN name.
+      4. The reply comes back to the proxy, which caches it and passes it on.
+
+    What it is used for
+      Caching (speed, saved bandwidth)  |  content filtering and access control
+      Anonymity (hides the client IP)   |  logging and monitoring
+      Load balancing (reverse proxy)    |  bypassing geographic restrictions
+
+    Forward proxy = sits in front of the CLIENTS (an office gateway).
+    Reverse proxy = sits in front of the SERVERS (nginx, a load balancer).
     ```
 
     Types of proxy
@@ -2455,14 +2754,31 @@ Answer:
     | 4 | any | any | any | DENY (implicit) |
 
     (c) Where the firewall is placed
-    ```mermaid
-    flowchart TD
-        I[Internet] --> R[Router]
-        R --> FW[FIREWALL<br/>placed here — the only path in or out]
-        FW --> DMZ[DMZ: Web, Mail, DNS]
-        FW --> SW[Core Switch]
-        SW --> SRV[Internal Servers / Database]
-        SW --> PC[Workstations]
+    ```
+                              INTERNET
+                                  |
+                          +---------------+
+                          |    Router     |
+                          +---------------+
+                                  |
+       ===================================================
+       ||              F I R E W A L L                  ||  <- placed HERE:
+       ===================================================     the single point
+                 |                        |                    where the trusted
+        +------------------+              |                    LAN meets the
+        |      D M Z       |              |                    untrusted internet
+        | Web  Mail  DNS   |              |
+        +------------------+              |
+                                  +---------------+
+                                  |  Core Switch  |
+                                  +---------------+
+                           /        |        |        \
+                        PC-1      PC-2    Printer   File server
+                               (internal LAN)
+
+    Why there: a firewall only works if it is the ONLY path between the two
+    zones. A second, unfiltered link into the LAN - a spare modem, a rogue
+    Wi-Fi access point - defeats it completely.
     ```
     - The firewall must be the single choke point between the internal network and the internet. If any path bypasses it, the whole control is void.
     - Large networks also place internal firewalls between segments — for example separating the branch network from the core banking network — so a breach in one zone cannot spread.
@@ -2511,24 +2827,9 @@ Answer: A DMZ (Demilitarized Zone) is a separate network segment placed between 
     - Internal LAN — trusted
 
     Figure — dual-firewall DMZ (screened subnet)
-    ```mermaid
-    flowchart LR
-        I[INTERNET<br/>Untrusted] --> F1[External Firewall]
-        F1 --> D
-        subgraph D [DMZ — Semi-trusted]
-            W[Web Server]
-            M[Mail Server]
-            N[DNS Server]
-            F[FTP Server]
-        end
-        D --> F2[Internal Firewall]
-        F2 --> L
-        subgraph L [INTERNAL LAN — Trusted]
-            DB[(Database)]
-            FS[File Server]
-            PC[Workstations]
-        end
-    ```
+    ![A dual-firewall DMZ architecture: the untrusted internet, an external firewall, the semi-trusted DMZ containing the web, mail and DNS servers, an internal firewall, and the trusted internal LAN behind it](images/dmz-architecture.png)
+
+    *A DMZ is a small network placed **between** the internet and the private LAN. The servers the public must reach live there, so that breaking into one of them still leaves the attacker outside the LAN. (Diagram: GeeksforGeeks, "What is DMZ (Demilitarized Zone)?".)*
 
     What goes in the DMZ
     - Web server, mail server, DNS server, FTP server, reverse proxy, VoIP gateway — anything that must accept connections from the internet.
@@ -2626,17 +2927,33 @@ Answer: Software downloaded and installed from the internet that is NOT maliciou
 
 4. **একটি Virus ও Ransomware এর নাম লিখ?** *[BTCL Junior Assistant Manager 2022 compact it 640 (ET: BUET)]*
 
-Answer:
 
-   Virus — CIH (Chernobyl) virus, which overwrote the BIOS and hard disk of infected Windows machines in 1998.
-   - Other well-known viruses: Melissa, ILOVEYOU, Michelangelo, Stoned, Brain (the first PC virus, 1986).
+Answer: (Answered in English, as required for IT topics.)
 
-   Ransomware — WannaCry, which in May 2017 infected over 200,000 computers in 150 countries within days, encrypting files and demanding Bitcoin payment. It spread using the EternalBlue SMB vulnerability.
-   - Other well-known ransomware: Petya, NotPetya, Ryuk, LockBit, CryptoLocker, REvil.
+   A virus — **CIH (also called Chernobyl)**
+   - Written in 1998 by Chen Ing-Hau in Taiwan. It infected Windows 95/98 executable files, and on its trigger date (26 April) it **overwrote the first megabyte of the hard disk** and attempted to erase the **BIOS flash chip**, which could leave the machine unable to boot at all.
+   - It caused damage to an estimated 60 million computers worldwide and is remembered as one of the most destructive viruses ever written, because the damage was to the hardware's firmware, not just to data.
+   - Other well-known viruses: **Melissa** (1999, spread through Word documents and email), **ILOVEYOU** (2000), **Michelangelo**, **Stoned**, and **Brain** (1986, the first PC virus).
 
-   Brief distinction
-   - A virus attaches itself to a host file and damages or corrupts data when that file is run.
-   - Ransomware encrypts the victim's data and demands payment for the decryption key. It does not destroy the data; it holds it hostage.
+   A ransomware — **WannaCry**
+   - In May 2017 it infected more than **200,000 computers in about 150 countries within days**, encrypting the victims' files and demanding payment in Bitcoin.
+   - It spread using **EternalBlue**, an exploit of a flaw in the Windows SMB file-sharing protocol — which is why it moved so fast: it needed **no user action at all**, only an unpatched machine on the network. Microsoft had released the patch two months earlier.
+   - Its most publicised victim was the UK's National Health Service, where operations were cancelled.
+   - Other well-known ransomware: **Petya** and **NotPetya**, **Ryuk**, **LockBit**, **CryptoLocker**, **REvil**.
+
+   The distinction between them
+
+| | Virus | Ransomware |
+|---|---|---|
+| What it is | malicious code that **attaches to a host file** and runs when that file runs | malware that **encrypts the victim's data** and demands payment for the key |
+| Goal | damage, corruption, disruption | **money** |
+| Needs user action | usually yes — the infected file must be opened | sometimes not (WannaCry spread by itself through a network flaw) |
+| Data afterwards | may be destroyed | not destroyed — held hostage |
+| Main defence | antivirus, patching, not running unknown files | **offline, tested backups**, patching, network segmentation |
+
+   Points to note
+   - Ransomware is a **category defined by its goal** (extortion), while virus, worm and trojan are categories defined by **how the malware spreads**. WannaCry was ransomware that spread like a **worm**.
+   - The only reliable defence against ransomware is a **backup that is offline or immutable**. A backup the ransomware can reach will be encrypted too.
 
 5. **What is Trojan horse virus?** *[CAAB Assistant Programmer (AP) 2022 compact it 726 (ET: N/A)]*
 
@@ -2761,15 +3078,35 @@ Answer: The described behaviour — self-copying to neighbouring computers on th
 
 10. **‘Trojan Horse’ এর একটি বৈশিষ্ট্য লিখুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 825 (ET: N/A)]*
 
-Answer: The defining characteristic of a Trojan horse is that it disguises itself as legitimate, useful software to deceive the user into installing it voluntarily — and it does NOT self-replicate.
 
-    Expanding on that single characteristic
-    - Unlike a virus, it does not attach to other files. Unlike a worm, it does not spread across the network by itself.
-    - It depends entirely on social engineering — the user must be persuaded to download and run it.
-    - It usually delivers the promised functionality as well, which is what keeps the victim from becoming suspicious.
-    - Its real payload runs hidden: opening a backdoor, stealing credentials, logging keystrokes, or downloading further malware.
+    Answer: (Answered in English, as required for IT topics.)
 
-    - This is why user awareness, not just technical controls, is the primary defence against Trojans. A firewall or antivirus can help, but the attack succeeds at the moment a person chooses to run the file.
+    The defining characteristic
+    - A **Trojan horse disguises itself as legitimate, useful software**, so the user installs and runs it **voluntarily** — and **it does not self-replicate**.
+    - That one sentence is the whole answer. Everything below expands on it.
+
+    What follows from that characteristic
+    - **It does not attach itself to other files** the way a virus does, and **it does not spread across the network by itself** the way a worm does. It has no mechanism of its own for spreading at all.
+    - It therefore depends entirely on **social engineering** — a person must be persuaded to download and run it. It arrives as a free game, a cracked application, a "codec" needed to play a video, a fake software update, or an email attachment.
+    - It usually **delivers the promised function as well**, which is what keeps the victim from becoming suspicious. The free game really does run.
+    - Its real payload runs hidden in the background: opening a **backdoor** for remote access, stealing credentials, **logging keystrokes**, taking screenshots, enrolling the machine in a botnet, or downloading further malware.
+    - The name comes from the Greek story of the wooden horse at Troy — a gift accepted willingly, with soldiers hidden inside.
+
+    Where it sits among the three kinds of malware
+
+| | Virus | Worm | **Trojan horse** |
+|---|---|---|---|
+| Attaches to a host file? | yes | no | **no** |
+| Self-replicates? | yes | yes | **no** |
+| Spreads by itself? | no, needs the file to be run | **yes**, over the network | **no, the user must run it** |
+| Main technique | infection | exploitation of a vulnerability | **deception** |
+
+    Common types of Trojan
+    - **Backdoor Trojan** (remote access, a RAT), **banking Trojan** (Zeus, Emotet), **downloader**, **spy / keylogger**, **rootkit Trojan**, **fake antivirus (scareware)**.
+
+    Points to note
+    - This is why **user awareness is the primary defence** against Trojans. A firewall and antivirus help, but the attack succeeds at the moment a person chooses to run the file — install only from official sources, and never from a cracked-software site.
+    - If the question wants only **one** characteristic, say: *it pretends to be legitimate software and relies on the user running it, and it cannot replicate itself.*
 
 11. **Explain: Worm, Botnet, Ransomware and Trojan horse.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 874 (ET: N/A)]*
 
@@ -2856,22 +3193,38 @@ Answer: A computer virus is built from three functional components.
 
 14. **দুটি এন্টিভাইরাস সফটওয়্যার এর নাম লিখ।** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 945 (ET: N/A)]*
 
-Answer: Two antivirus software:
 
-    - Kaspersky Anti-Virus
-    - Norton Antivirus (Symantec)
+    Answer: (Answered in English, as required for IT topics.) Two antivirus software:
+
+    - **Kaspersky Anti-Virus**
+    - **Norton AntiVirus** (NortonLifeLock, formerly Symantec)
 
     Other well-known antivirus software
-    - Windows Defender (built into Windows, free), Avast, AVG, Bitdefender, McAfee, ESET NOD32, Malwarebytes, Trend Micro, Sophos.
 
-    How antivirus works
-    - Signature-based detection — compares files against a database of known malware fingerprints. Requires frequent updates.
-    - Heuristic analysis — looks for suspicious code patterns, catching variants of known malware.
-    - Behavioural monitoring — watches what a program actually does at run time, which can catch unknown malware.
-    - Sandboxing — runs a suspicious file in isolation to observe it safely.
-    - Real-time protection — scans files as they are opened, downloaded or executed.
+| Product | Note |
+|---|---|
+| **Windows Defender / Microsoft Defender** | built into Windows, free, now a capable product |
+| **Avast**, **AVG** | popular free editions |
+| **Bitdefender** | consistently high detection scores in independent tests |
+| **McAfee** | long-established, common on pre-installed laptops |
+| **ESET NOD32** | light on system resources |
+| **Malwarebytes** | strong at cleaning an already-infected machine |
+| **Trend Micro**, **Sophos**, **F-Secure** | widely used in business |
 
-    - Modern enterprise products are called EDR (Endpoint Detection and Response), which add continuous monitoring, threat hunting and automated response beyond traditional antivirus.
+    How antivirus software actually works
+    - **Signature-based detection** — compares each file against a database of known malware fingerprints. Accurate for known threats, useless against new ones, and needs very frequent updates.
+    - **Heuristic analysis** — looks for suspicious **code patterns** rather than an exact match, so it can catch new variants of a known family.
+    - **Behavioural monitoring** — watches what a program actually **does** while running. A program that starts encrypting files in bulk is stopped, even if it has never been seen before. This is the main defence against zero-day malware.
+    - **Sandboxing** — runs a suspicious file in an isolated environment and observes it safely before letting it touch the real system.
+    - **Real-time (on-access) protection** — scans every file as it is opened, downloaded or executed, instead of only during a scheduled scan.
+    - **Cloud lookup** — checks a file's hash against a continuously updated cloud reputation database.
+
+    The modern successor — EDR
+    - Business products are now called **EDR (Endpoint Detection and Response)**. Beyond blocking known malware they add **continuous recording** of endpoint activity, **threat hunting**, and **automated response** such as isolating an infected machine from the network.
+
+    Points to note
+    - No antivirus is sufficient on its own. It must sit alongside **patching, least privilege, backups and user awareness**.
+    - Never run two real-time antivirus products at once — they interfere with each other and can leave the machine less protected, not more.
 
 15. **কম্পিউটার ভাইরাস, ওয়ার্ম এবং ট্রোজান হর্স এর মধ্যে পার্থক্য লিখ।** *[PGCL Sub Assistant Engineer (CSE) 2021 compact it 947 (ET: BUET)]*
 
@@ -3224,12 +3577,29 @@ Answer: CSRF (Cross-Site Request Forgery) is an attack that tricks a logged-in u
    - The server sees a valid session cookie and cannot tell that the user did not intend the action.
 
    How the attack proceeds
-   ```mermaid
-   flowchart LR
-       U[User logged into bank.com] --> A[Visits attacker's page]
-       A -->|hidden form auto-submits| B[bank.com/transfer]
-       B -->|browser attaches session cookie| S[Bank server]
-       S -->|sees valid session — executes transfer| X[Money transferred]
+   ```
+   CROSS-SITE REQUEST FORGERY (CSRF)
+
+   1. The user logs in to bank.com. The browser now holds a valid session cookie.
+
+   2. Without logging out, the user visits the attacker's page.
+
+   3. That page contains a hidden form (or an <img> tag) that auto-submits:
+           POST https://bank.com/transfer?to=attacker&amount=50000
+
+   4. The BROWSER automatically attaches the bank.com cookie to that request,
+      because cookies are sent on every request to that domain.
+
+   5. bank.com sees a perfectly valid, authenticated request and executes it.
+
+   The core problem: the server authenticates the BROWSER, not the USER'S INTENT.
+
+   DEFENCE
+     - A unique, unpredictable CSRF token in every state-changing form,
+       checked on the server
+     - SameSite=Strict or Lax on the session cookie
+     - Re-authentication or an OTP for sensitive actions
+     - Never use GET for an action that changes data
    ```
 
    Example
@@ -3929,16 +4299,35 @@ Answer: SMS/email OTP alone is inadequate — SMS is vulnerable to SIM swap/SS7 
 Answer: 2FA works by requiring the user to prove identity twice, using two credentials from different categories.
 
    Step-by-step working
-   ```mermaid
-   flowchart TD
-       A[User enters username + password] --> B{Password correct?}
-       B -->|No| X[Access denied]
-       B -->|Yes| C[Server generates a second challenge]
-       C --> D[OTP sent to registered mobile<br/>or TOTP generated in the app]
-       D --> E[User enters the code]
-       E --> F{Code correct and within time window?}
-       F -->|No| X
-       F -->|Yes| G[Access granted]
+   ```
+   TWO-FACTOR AUTHENTICATION (2FA)
+
+   FACTOR 1 - something you KNOW
+       User enters username + password
+                 |
+                 v
+          password correct?  --- no ---> ACCESS DENIED
+                 | yes
+                 v
+   FACTOR 2 - something you HAVE (or ARE)
+       Server generates a one-time code (OTP), valid ~30-60 seconds,
+       and sends it to the registered phone / authenticator app
+                 |
+       User enters the OTP
+                 |
+                 v
+          OTP correct and not expired?  --- no ---> ACCESS DENIED
+                 | yes
+                 v
+             ACCESS GRANTED
+
+   The three categories of factor
+     KNOW  - password, PIN, security question
+     HAVE  - phone (SMS OTP), authenticator app (TOTP), hardware key (FIDO2)
+     ARE   - fingerprint, face, iris
+
+   2FA must use TWO DIFFERENT categories. A password plus a security question
+   is still one factor, because both are things you know.
    ```
 
    - Step 1 — the user submits the first factor, usually username and password (something they know).
@@ -4056,20 +4445,9 @@ Answer: Two-Factor Authentication means verifying a user's identity using two in
 Answer: A digital signature is a cryptographic value attached to an electronic document that proves who created it and that it has not been altered since. It is created by hashing the document and encrypting that hash with the signer's private key.
 
    How it works
-   ```mermaid
-   flowchart TD
-       M[Document] --> H[Hash function SHA-256]
-       H --> D[Message digest]
-       D --> E[Encrypt with SENDER'S PRIVATE key]
-       E --> S[Digital Signature]
-       S --> T[Send document + signature]
-       T --> V1[Receiver hashes document → Digest A]
-       T --> V2[Receiver decrypts signature with<br/>SENDER'S PUBLIC key → Digest B]
-       V1 --> C{A = B ?}
-       V2 --> C
-       C -->|Yes| OK[Valid]
-       C -->|No| NO[Invalid — tampered or forged]
-   ```
+   ![Creating and verifying a digital signature: the document is hashed into a digest, the digest is encrypted with the sender's private key to form the signature, and the receiver verifies it by decrypting the signature with the sender's public key and comparing it with a fresh hash of the document](images/digital-signature-gfg.webp)
+
+   *A digital signature gives three things at once: **authentication** (only the holder of the private key could have made it), **integrity** (any change to the document alters the hash) and **non-repudiation** (the sender cannot later deny signing it). (Diagram: GeeksforGeeks, "Digital Signatures and Certificates".)*
 
    Effectiveness — the three guarantees it provides
    - Authentication — proves the identity of the signer, since only their private key could produce that signature.
@@ -4231,20 +4609,52 @@ Answer: A Certification Authority (CA) is a trusted third party that issues, man
 
 1. **Write down the full form of LDAP?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
 
-Answer: LDAP — Lightweight Directory Access Protocol.
 
-   - An application-layer protocol for accessing and maintaining distributed directory information services over a network.
-   - Default port 389; 636 for LDAPS (LDAP over SSL/TLS).
-   - It stores information in a hierarchical tree structure called a Directory Information Tree (DIT), organised as `dc` (domain component), `ou` (organisational unit) and `cn` (common name).
-   - Example distinguished name: `cn=Rahim,ou=IT,dc=bank,dc=com`
+Answer: **LDAP — Lightweight Directory Access Protocol.**
 
-   Uses
-   - Centralised authentication — one username and password works across email, file servers, VPN and applications (single sign-on).
-   - User and group management — a single directory of employees, roles and permissions.
-   - Address book services for email clients.
+   What it is
+   - An **application-layer protocol** for reading and maintaining a **distributed directory service** over a TCP/IP network — in practice, the organisation's central list of users, groups, computers and their attributes.
+   - "Lightweight" distinguishes it from the older, very heavy **X.500 DAP** standard that it simplified.
+   - Default ports: **389** for LDAP, **636** for **LDAPS** (LDAP over SSL/TLS). Plain 389 can also be upgraded to encrypted with **StartTLS**.
+
+   How the data is organised
+   - Entries are stored in a **hierarchical tree** called the **Directory Information Tree (DIT)**, read from the leaf upward.
+
+| Abbreviation | Meaning | Example |
+|---|---|---|
+| `dc` | domain component | `dc=bank,dc=com` |
+| `ou` | organisational unit | `ou=IT` |
+| `cn` | common name | `cn=Rahim` |
+| `uid` | user id | `uid=rahim` |
+| `dn` | distinguished name — the full unique path | `cn=Rahim,ou=IT,dc=bank,dc=com` |
+
+   ```
+                    dc=com
+                       |
+                    dc=bank
+              /        |        \
+          ou=IT    ou=Finance   ou=HR
+            |
+        cn=Rahim   <- one entry, with attributes:
+                      mail, telephoneNumber, memberOf, userPassword
+   ```
+
+   Main operations
+   - `bind` (authenticate), `search`, `compare`, `add`, `modify`, `delete`, `unbind`.
+
+   What it is used for
+   - **Centralised authentication** — one username and password works for email, file shares, the VPN, the intranet and business applications. This is the basis of **single sign-on**.
+   - **User and group management** — one place to create a joiner, change a role, or disable a leaver across every system at once.
+   - **Authorisation** — group membership (`memberOf`) decides who may access what.
+   - **Address book** — email clients look up colleagues' addresses and phone numbers.
 
    Implementations
-   - Microsoft Active Directory (the most widely deployed), OpenLDAP, Apache Directory Server, Novell eDirectory.
+   - **Microsoft Active Directory** — by far the most widely deployed; it speaks LDAP and adds Kerberos and group policy.
+   - **OpenLDAP** (open source), **Apache Directory Server**, **389 Directory Server**, **Novell eDirectory**.
+
+   Points to note
+   - A directory is **read-optimised**: LDAP is designed for very many reads and few writes, which is why it is not a general-purpose database.
+   - Always use **LDAPS or StartTLS**. A plain `bind` on port 389 sends the password in clear text across the network.
 
 2. **১৮. পাসওয়ার্ড সুরক্ষা জন্য যে পদ্ধতি ব্যবহার করা হয় তার নাম কী?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
 
@@ -4280,45 +4690,179 @@ Answer: The method used to protect passwords is hashing with a salt — commonly
 
 1. **Focus Witting: Banking Security (English) [Discuss the key security measures used in modern banking applications to protect customer data and prevent fraud.]** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 229]]*
 
-Answer: Modern banking applications operate under continuous cybersecurity threats, requiring robust defense mechanisms across data transmission, storage, and transaction processing. Core security measures include:
 
-    - End-to-End Encryption: Sensitive financial records and PINs are secured using AES-256 at rest and TLS 1.3 in transit to prevent sniffing and man-in-the-middle attacks.
-    - Multi-Factor Authentication (MFA): Financial portals mandate time-based OTPs, biometrics, or hardware tokens alongside passwords.
-    - Real-Time AI Fraud Detection: Machine learning algorithms analyze transaction anomalies, geolocation shifts, and velocity patterns to block fraudulent attempts immediately.
-    - Role-Based Access Control (RBAC): Strict least-privilege policies enforce separation of duties for bank employees and database administrators.
-    - Secure APIs and WAFs: Web Application Firewalls and signed API gateways protect core banking software from SQL injection, Cross-Site Scripting, and credential stuffing.
-    - Regular VAPT and Red Teaming: Routine vulnerability assessments and compliance audits ensure compliance with central bank cybersecurity mandates.
+Answer: (This is an English focus-writing question that appears inside the network-security paper.)
+
+    **Security Measures in Modern Banking Applications**
+
+    Banking applications hold the two things attackers want most — money and identity data — so they are under continuous attack. Modern banks therefore defend in **layers**: if one control fails, another still stands. The main measures are set out below.
+
+    1. Protecting the data itself
+    - **Encryption in transit.** Every connection between the app and the bank uses **TLS 1.2 or 1.3**, with **certificate pinning** in the mobile app so that a fake certificate is rejected. This defeats sniffing and man-in-the-middle attacks on public Wi-Fi.
+    - **Encryption at rest.** Account records, PINs and personal data are stored encrypted with **AES-256**, so a stolen disk or backup tape is useless. Card data is **tokenised**, meaning the real card number is never stored by the application at all.
+    - **Hashed PINs and passwords.** Stored with a slow algorithm such as **bcrypt** or **Argon2**, with a salt, so a database leak does not reveal them.
+
+    2. Proving who the user is
+    - **Multi-factor authentication (MFA).** A password (something you know) plus a time-based OTP, a push approval or a biometric (something you have or are). A stolen password alone then becomes useless.
+    - **Biometric login** — fingerprint or face — on the device, with the biometric never leaving the phone.
+    - **Device binding**, so the account works only from a registered handset, and a transaction from a new device needs re-verification.
+    - **Session management**: short idle timeouts, automatic logout, and a session that is invalidated on the server, not just on the screen.
+
+    3. Stopping fraud as it happens
+    - **Real-time fraud detection.** Machine-learning models score every transaction against the customer's normal pattern — the amount, the hour, the location, the speed of successive transactions — and hold or block anything anomalous.
+    - **Velocity and limit checks**: daily transfer caps, cooling-off periods for a newly added beneficiary, and step-up authentication for a large or unusual payment.
+    - **Geolocation and impossible-travel checks**: a login from Dhaka and another from abroad ten minutes later is blocked automatically.
+
+    4. Protecting the application and the network
+    - A **Web Application Firewall (WAF)** in front of the service blocks SQL injection, cross-site scripting and credential stuffing.
+    - **Secure, signed APIs** with an API gateway, rate limiting and strict input validation.
+    - **Network segmentation** and a **DMZ**, so the public-facing servers are never on the same network as the core banking system.
+    - **Anti-automation**: CAPTCHA, device fingerprinting and bot detection on login and transfer endpoints.
+
+    5. Controlling the people inside
+    - **Role-based access control (RBAC)** and the **principle of least privilege** — an employee sees only what their job requires.
+    - **Separation of duties** and **maker–checker approval**, so no single person can both create and approve a payment.
+    - **Immutable audit logs** of every access to customer data, reviewed regularly.
+
+    6. Proving it all works
+    - **Vulnerability assessment and penetration testing (VAPT)** on a regular cycle, plus **red-team exercises**.
+    - Compliance with **PCI-DSS** for card data and with the **Bangladesh Bank ICT Security Guideline**.
+    - **Patch management**, **secure coding** reviews, and an **incident-response plan** that is rehearsed, not merely written.
+    - **Customer awareness** campaigns, because phishing and OTP-sharing fraud succeed through the customer, not the system.
+
+    **Conclusion.** No single control is enough. Security in banking comes from **defence in depth** — strong cryptography, multi-factor authentication, intelligent fraud monitoring, hardened applications, disciplined internal access control, and an informed customer — tested continuously and improved as the threats change.
 
 2. **Write a paragraph on "Tourism Development in Bangladesh". (07)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 316]]*
 
-Answer: Bangladesh holds immense potential for tourism with its rich cultural heritage, historical landmarks, and diverse natural landscapes. The country is home to Cox's Bazar, the world's longest unbroken sea beach, the Sundarbans, the largest mangrove forest and royal Bengal tiger habitat, the scenic hill tracts of Bandarban and Sajek Valley, and archaeological treasures like Paharpur Buddhist Vihara. Strategic tourism development requires upgrading road, rail, and air connectivity, establishing modern eco-friendly resorts, and expanding online booking and digital payment facilities. Ensuring tourist safety, simplifying visa processes, and actively promoting community-based eco-tourism through international digital campaigns can significantly accelerate foreign exchange earnings and employment generation in Bangladesh.
+
+Answer: (This is an English paragraph question that appears inside the network-security paper.)
+
+    **Tourism Development in Bangladesh**
+
+    Bangladesh holds immense potential for tourism, yet the sector still contributes only a small share of national income. The country's natural and cultural assets are exceptional. **Cox's Bazar** offers the world's longest unbroken natural sea beach, some 120 kilometres of it. The **Sundarbans**, the largest mangrove forest on earth and a UNESCO World Heritage Site, is the only home of the Royal Bengal Tiger. The hill districts of **Bandarban, Rangamati and Khagrachhari**, along with **Sajek Valley**, offer forested hills and lakes, while **Saint Martin's**, the country's only coral island, draws visitors from across the region. The archaeological sites at **Paharpur** (Somapura Mahavihara) and the ruined mosque city of **Bagerhat** are also World Heritage Sites, and **Mahasthangarh** preserves the country's oldest urban remains.
+
+    Realising this potential requires deliberate development. **Connectivity** must improve: better roads, rail links and regional air services to the tourist districts. **Accommodation** needs modern, eco-friendly hotels and resorts at a range of prices, and the sites themselves need clean toilets, safe drinking water and proper waste management. **Digital facilities** — online booking, digital payment and reliable information in English — make the country accessible to foreign visitors, as does a simplified and faster visa process. **Safety and security** for visitors, especially women travellers, must be visible and dependable.
+
+    Equally important is **sustainability**. Uncontrolled construction at Cox's Bazar and pressure on the Sundarbans show how quickly tourism can destroy the very asset it sells. **Community-based eco-tourism**, in which local people own and run the services and keep the income, protects both the environment and the livelihood. With **trained guides**, professional hospitality education and an active international marketing campaign, tourism can become a significant source of foreign exchange and, above all, of employment for young people in regions that have few other industries.
 
 3. **Role of computer on education system in Bangladesh.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 357]]*
 
-Answer: Computers and information technology have transformed the education ecosystem in Bangladesh, democratizing learning and modernizing administrative workflows:
 
-    - Multimedia Classrooms: Digital content and smart boards simplify abstract concepts in science, technology, and mathematics for primary and secondary students.
-    - Distance Learning and MOOC Platforms: Platforms like Muktopaath, Shikkhok Batayon, and online university portals deliver courses to remote rural areas.
-    - Digital Examination and Administration: Automated student registration, result processing, e-admit cards, and digital transcripts streamline institutional management.
-    - Interactive E-Books: The National Curriculum and Textbook Board (NCTB) provides digital access to all school textbooks, ensuring uninterrupted availability.
-    - Research and Skill Development: Computer labs foster coding, software development, and freelance technical skills among tertiary students.
+Answer: (This is an English essay question that appears inside the network-security paper.)
+
+    **The Role of Computers in the Education System of Bangladesh**
+
+    Computers and information technology have changed how Bangladesh teaches, learns and administers education. The change is visible at every level, from a village primary school to a university research laboratory.
+
+    1. In the classroom
+    - **Multimedia classrooms** with projectors and smart boards make abstract ideas in science and mathematics visible. A diagram that takes ten minutes to draw on a blackboard can be shown, animated and discussed in one.
+    - **Interactive e-books and digital content.** The **National Curriculum and Textbook Board (NCTB)** publishes every school textbook online, so a student who has lost a book, or lives where delivery is late, is never left without one.
+    - **Teacher training and sharing.** Platforms such as **Shikkhok Batayon** let teachers share lesson plans and digital content nationally, and **Muktopaath** offers free online professional courses.
+
+    2. Reaching students who could not be reached
+    - **Distance learning and MOOCs** take university-level courses to remote rural areas, to working students and to women who cannot travel.
+    - **Bangladesh Open University** and online platforms make a second chance at education possible for adults.
+    - During the COVID-19 closures, online classes — however uneven — were the only thing that kept the system running at all, and that experience permanently changed expectations.
+
+    3. In administration
+    - **Online admission, registration and result processing**, e-admit cards and digital transcripts have removed enormous amounts of paperwork and queueing.
+    - **Automated examination systems** publish results faster and more transparently.
+    - **EMIS** — education management information systems — give the ministry real data on enrolment, attendance and dropout, which makes planning possible.
+
+    4. In skills and research
+    - **Computer laboratories** and **Sheikh Russel Digital Labs** in schools give students their first contact with programming.
+    - At tertiary level, computers enable **research, simulation and data analysis**, and access to international journals and open courseware.
+    - **Freelancing and ICT skill training** have turned computer literacy into direct employment for a large number of young Bangladeshis.
+
+    5. The obstacles that remain
+    - The **digital divide** between urban and rural areas, and between income groups, is still wide.
+    - Unreliable electricity and slow internet in remote areas limit what is possible.
+    - Many teachers still lack training and confidence with the technology, and the number of working devices per student is low.
+    - **Online safety** — cyberbullying, harmful content and screen addiction — needs attention as access grows.
+
+    **Conclusion.** Computers have made education in Bangladesh wider in reach, faster in administration and richer in content. The remaining task is not to buy more machines but to close the access gap, train the teachers, and make sure the technology serves learning rather than replacing it.
 
 4. **English: “50 years of bangladesh achievement and progress”** *[National Skills Development Authority – NSDA Post: Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:90 GK:60, T:30 [bitbox it book 376]]*
 
-Answer: Since gaining independence in 1971, Bangladesh has achieved remarkable socio-economic transformations across five decades. Emerging from war devastation and poverty, the nation has evolved into a rapidly growing developing economy. Key milestones include achieving food self-sufficiency, reducing maternal and infant mortality rates, and attaining near-universal primary school enrollment with gender parity. The ready-made garments (RMG) sector and remittance inflows from migrant workers serve as economic pillars. In infrastructure, mega-projects such as the Padma Multipurpose Bridge, Dhaka Metro Rail, Bangabandhu Tunnel, and Rooppur Nuclear Power Plant demonstrate growing self-reliance. In information technology, widespread mobile financial services (bKash, Nagad), submarine cable expansions, and nationwide digitisation have laid the foundation for an inclusive digital economy.
+
+Answer: (This is an English essay question that appears inside the network-security paper.)
+
+    **Fifty Years of Bangladesh: Achievement and Progress**
+
+    Bangladesh became independent in **1971**, in a country devastated by war, flood and famine, with little industry and a population most observers expected it could not feed. Fifty years later the picture is very different, and the change is best seen area by area.
+
+    **Economy.** Bangladesh moved from one of the poorest countries in the world to a **lower-middle-income** economy, with sustained growth of around 6–7 percent for most of the 2010s. It met the United Nations criteria for **graduation from Least Developed Country status**. Two pillars carried this: the **ready-made garment industry**, which made Bangladesh the world's second-largest apparel exporter and employs about four million workers, most of them women, and **remittances** from migrant workers abroad.
+
+    **Food and agriculture.** Rice production roughly tripled, and the country reached **food self-sufficiency in rice** — the single achievement that most confounded the predictions of 1971. Bangladesh is also among the world's leading producers of inland fish and vegetables.
+
+    **Human development.** This is where progress has been most striking. **Life expectancy** rose from around 47 years to over 72. **Infant and maternal mortality** fell dramatically. **Primary school enrolment** is now near universal, with **gender parity** in primary and secondary education — an outcome many richer countries have not achieved. Immunisation coverage, oral rehydration therapy and family planning became international models, and **microcredit**, pioneered here, spread worldwide.
+
+    **Infrastructure.** The last decade produced visible mega-projects: the **Padma Multipurpose Bridge** (opened 2022, built largely with domestic finance), the **Dhaka Metro Rail**, the **Bangabandhu Tunnel** under the Karnaphuli, the **Rooppur Nuclear Power Plant**, and a national electricity grid that now reaches almost the whole population.
+
+    **Technology.** Mobile phone and internet penetration grew from almost nothing to the majority of the population. **Mobile financial services** such as bKash and Nagad brought banking to tens of millions who had never had an account. Submarine cable connections, a national payment switch and the growth of the software and freelancing industries built the foundation of a digital economy.
+
+    **The challenges that remain.** Income inequality, urban congestion and air pollution in Dhaka, climate vulnerability and sea-level rise, youth unemployment, governance and corruption, and the need to diversify exports beyond garments before LDC graduation removes trade preferences.
+
+    **Conclusion.** The fifty-year record is one of a country that outperformed every expectation on human development and poverty reduction while building a real industrial base. The next fifty will be judged on whether that growth can be made **inclusive, climate-resilient and diversified**.
+
+    *(Written with reference to the position as of 2026.)*
 
 5. **“Smart Bangladesh” সংক্ষেপে আলোচনা করুন।** *[National Skills Development Authority – NSDA Post: Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:90 GK:60, T:30 [bitbox it book 377]]*
 
-Answer: "স্মার্ট বাংলাদেশ" হলো ২০৪১ সালের মধ্যে বাংলাদেশকে একটি সাশ্রয়ী, টেকসই, জ্ঞানভিত্তিক ও উদ্ভাবনী উন্নত রাষ্ট্রে রূপান্তরের জাতীয় ভিশন। এটি মূলত চারটি মূল স্তম্ভের ওপর প্রতিষ্ঠিত:
 
-    - ১. স্মার্ট সিটিজেন (Smart Citizen): প্রতিটি নাগরিক প্রযুক্তি ব্যবহারে দক্ষ হবেন, ডিজিটাল সাক্ষরতা অর্জন করবেন এবং উদ্ভাবনী মানসিকতা ধারণ করবেন।
-    - ২. স্মার্ট গভর্নমেন্ট (Smart Government): সরকারি সব সেবা শতভাগ পেপারলেস, স্বয়ংক্রিয়, স্বচ্ছ ও ইন্টারঅপারেবল প্ল্যাটফর্মে রূপান্তর করা।
-    - ৩. স্মার্ট ইকোনমি (Smart Economy): ক্যাশলেস লেনদেন, ব্লকচেইন, এআই ও আইওটিভিত্তিক আধুনিক শিল্পায়ন, ফ্রিল্যান্সিং এবং স্টার্টআপ ইকোসিস্টেম গড়ে তোলা।
-    - ৪. স্মার্ট সোসাইটি (Smart Society): অন্তর্ভুক্তিমূলক ও বৈষম্যহীন সমাজ যেখানে নাগরিক অধিকার, সাইবার নিরাপত্তা এবং ডিজিটাল স্বাস্থ্যসেবা নিশ্চিত থাকবে।
+Answer: (এটি সাধারণ জ্ঞানের প্রশ্ন, নেটওয়ার্ক-নিরাপত্তার ফাইলে ভুল করে এসেছে।)
+
+    **স্মার্ট বাংলাদেশ**
+
+    **স্মার্ট বাংলাদেশ** হলো ২০৪১ সালের মধ্যে বাংলাদেশকে একটি **জ্ঞানভিত্তিক, উদ্ভাবনী ও প্রযুক্তিনির্ভর উন্নত রাষ্ট্রে** রূপান্তরের ভিশন। ২০২২ সালের ডিসেম্বরে এটি আনুষ্ঠানিকভাবে ঘোষণা করা হয় এবং এটি **"ডিজিটাল বাংলাদেশ (২০০৯–২০২১)"**-এর পরবর্তী ধাপ হিসেবে উপস্থাপিত হয়। ডিজিটাল বাংলাদেশের লক্ষ্য ছিল সেবা **অনলাইনে আনা**; স্মার্ট বাংলাদেশের লক্ষ্য সেই সেবাকে **স্বয়ংক্রিয়, কাগজবিহীন ও নাগরিককেন্দ্রিক** করা।
+
+    চারটি মূল স্তম্ভ
+
+| # | স্তম্ভ | লক্ষ্য |
+|---|---|---|
+| ১ | **স্মার্ট সিটিজেন** | প্রত্যেক নাগরিকের ডিজিটাল সাক্ষরতা ও দক্ষতা; সবার জন্য **স্মার্ট জাতীয় পরিচয়পত্র (Digital ID)**; প্রযুক্তি ব্যবহারে সক্ষম ও উদ্ভাবনী মানসিকতা |
+| ২ | **স্মার্ট গভর্নমেন্ট** | শতভাগ **পেপারলেস ও ক্যাশলেস** সরকারি সেবা; স্বয়ংক্রিয়, স্বচ্ছ ও আন্তঃসংযুক্ত (interoperable) প্ল্যাটফর্ম; নাগরিককে অফিসে যেতে না হওয়া |
+| ৩ | **স্মার্ট ইকোনমি** | ক্যাশলেস লেনদেন, এআই–আইওটি–ব্লকচেইনভিত্তিক শিল্প, স্টার্টআপ ও ফ্রিল্যান্সিং ইকোসিস্টেম, স্মার্ট সিটি ও স্মার্ট গ্রিড, আইসিটি রপ্তানি |
+| ৪ | **স্মার্ট সোসাইটি** | অন্তর্ভুক্তিমূলক ও বৈষম্যহীন সমাজ — "কেউ পিছিয়ে থাকবে না"; সাইবার নিরাপত্তা, ডিজিটাল স্বাস্থ্যসেবা ও ডিজিটাল অধিকার নিশ্চিতকরণ |
+
+    মূল লক্ষ্যসমূহ
+    - ২০৪১ সালের মধ্যে **উচ্চ আয়ের দেশে** উন্নীত হওয়া এবং চরম দারিদ্র্য দূর করা।
+    - সব সরকারি সেবা **ডিজিটাল ও স্বয়ংক্রিয়** করা।
+    - **ক্যাশলেস সোসাইটি** গড়ে তোলা।
+    - দেশজুড়ে উচ্চগতির ইন্টারনেট ও ডিজিটাল অবকাঠামো পৌঁছে দেওয়া।
+    - আইসিটি খাতকে রপ্তানি ও কর্মসংস্থানের বড় উৎসে পরিণত করা।
+
+    চ্যালেঞ্জ
+    - **ডিজিটাল বৈষম্য** — শহর ও গ্রামের, এবং ধনী ও দরিদ্রের মধ্যে প্রযুক্তি-প্রবেশাধিকারের পার্থক্য।
+    - **সাইবার নিরাপত্তা ও তথ্য সুরক্ষা** — সেবা যত ডিজিটাল হবে, ঝুঁকিও তত বাড়বে।
+    - **দক্ষ জনবলের ঘাটতি** এবং সরকারি কর্মীদের প্রশিক্ষণ।
+    - নির্ভরযোগ্য **বিদ্যুৎ ও ব্রডব্যান্ড** অবকাঠামো, বিশেষত প্রত্যন্ত অঞ্চলে।
+    - বাস্তবায়নযোগ্য **মাস্টারপ্ল্যান** ও ধারাবাহিক অর্থায়ন।
+
+    মনে রাখার মতো
+    - সংক্ষিপ্ত উত্তর: **স্মার্ট বাংলাদেশ = ২০৪১ সালের মধ্যে স্মার্ট সিটিজেন, স্মার্ট গভর্নমেন্ট, স্মার্ট ইকোনমি ও স্মার্ট সোসাইটি — এই চার স্তম্ভের ওপর ভিত্তি করে একটি প্রযুক্তিনির্ভর উন্নত রাষ্ট্র।**
+    - উল্লেখযোগ্য যে এটি তৎকালীন সরকারের ঘোষিত ভিশন; **২০২৪ সালের রাজনৈতিক পটপরিবর্তনের পর** এর বাস্তবায়ন ও নামকরণ নিয়ে পরিবর্তন এসেছে। পরীক্ষায় প্রশ্নটি এলে উপরের **চার স্তম্ভ ও লক্ষ্যই** প্রত্যাশিত উত্তর। *(তথ্য হালনাগাদ: ২০২৬।)*
 
 6. **Focus Writing in English “Technology and Banking Sector of Bangladesh”** *[compact it 523]*
 
-Answer: Technology has revolutionized the banking sector of Bangladesh, transitioning conventional branch-based banking into an agile, digital financial ecosystem. The widespread adoption of core banking solutions (CBS), automated teller machines (ATMs), and national payment switches (NPSB, BEFTN, RTGS) allows instant interbank clearing and electronic funds settlement. Moreover, Mobile Financial Services (MFS) platforms like bKash and Nagad, along with Agent Banking, have driven financial inclusion by connecting millions of unbanked rural citizens to formal financial systems. Bangladeshi commercial banks are actively deploying artificial intelligence for automated fraud detection, biometric e-KYC for instant paperless account opening, and mobile banking apps for 24/7 utility and retail payments. As digital transaction volume surges, strict adherence to cybersecurity guidelines, data privacy frameworks, and cloud infrastructure adoption remain imperative for maintaining long-term systemic stability.
+
+Answer: (This is an English focus-writing question that appears inside the network-security paper.)
+
+    **Technology and the Banking Sector of Bangladesh**
+
+    Technology has changed banking in Bangladesh more in the last fifteen years than in the fifty before them. A sector once defined by branch counters, ledgers and cheque books now runs on real-time electronic settlement and a mobile phone in the customer's hand.
+
+    **The infrastructure that made it possible.** Banks first moved from branch-level accounting to **Core Banking Solutions (CBS)**, so that an account belongs to the bank rather than to a branch — the foundation of everything that followed. Bangladesh Bank then built the national rails: **BACH** for electronic cheque clearing, **BEFTN** for batch electronic fund transfers, **RTGS** for high-value real-time settlement, and the **National Payment Switch Bangladesh (NPSB)** for interbank ATM, POS and internet-banking transactions. RTGS now handles over a million transactions a month, and NPSB has been extended so that bank accounts and mobile wallets can transfer directly to each other.
+
+    **Reaching the unbanked.** The greatest change has been in **financial inclusion**. **Mobile Financial Services** — bKash, Nagad, Rocket and others — brought payments, remittances and savings to tens of millions of people who had never held a bank account, and they did it through ordinary mobile phones rather than branches. **Agent banking** extended formal banking into rural areas: by mid-2026 about 30 banks operated roughly twenty thousand outlets through some fifteen thousand agents, serving over 27 million accounts, most of them rural, and nearly half of the deposit accounts belong to women. One agent outlet now serves about 8,500 people, against more than 15,000 for a traditional branch.
+
+    **Inside the bank.** Technology has reshaped operations as much as the customer experience: **biometric e-KYC** allows paperless account opening in minutes; **AI and machine learning** score transactions in real time for fraud; **ATMs, CDMs and POS terminals** moved routine cash handling out of the branch; **internet and mobile banking apps** provide 24-hour transfers, utility payment and card control; and **data analytics** supports credit scoring and regulatory reporting.
+
+    **The challenges that come with it.** Greater digitisation means a wider attack surface. **Cybersecurity** is now a first-order risk for the sector — the 2016 Bangladesh Bank reserve heist remains the clearest warning — and compliance with the Bangladesh Bank ICT Security Guideline, PCI-DSS and sound **data-privacy** practice is essential. Other concerns are the **digital divide** between urban and rural customers, **interoperability** between competing wallets, the risk of **MFS-related fraud** aimed at less literate users, legacy systems that are hard to integrate, and a shortage of skilled IT staff inside banks.
+
+    **Conclusion.** Technology has turned Bangladeshi banking from a branch-based service into a round-the-clock digital ecosystem, and in doing so has brought millions of people into the formal financial system for the first time. Sustaining that gain now depends less on new features than on **security, trust and inclusion** — protecting the systems, protecting the customer's data, and making sure the people reached last are not left behind again.
+
+    *(Figures as of 2026.)*
 
 ### Cryptography & Network Security Core (5)
 
@@ -4347,73 +4891,285 @@ Answer: Technology has revolutionized the banking sector of Bangladesh, transiti
 
 2. **What is IPSec? Describe components of IPSec. (05)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 313]]*
 
-Answer: IPsec (Internet Protocol Security) is a framework of open standards developed by the IETF that secures communications across IP networks by providing network-layer authentication, data integrity, anti-replay, and encryption.
 
-    Key Components of IPsec:
-    - Authentication Header (AH): Provides data origin authentication and connectionless integrity for IP packets. AH computes a cryptographic hash over the packet headers and payload to verify sender identity, but it does not provide encryption.
-    - Encapsulating Security Payload (ESP): Provides data confidentiality via symmetric encryption (e.g., AES), integrity, origin authentication, and anti-replay protection by encapsulating the packet payload.
-    - Internet Key Exchange (IKE / ISAKMP): An automated key management protocol that negotiates security associations (SAs), exchanges public keys, and derives shared session keys. Operates in Phase 1 (establishing a secure channel) and Phase 2 (negotiating IPsec tunnel parameters).
-    - Security Association (SA): A unidirectional agreement between communicating peers defining the active encryption algorithms, keys, and security parameters identified by a Security Parameter Index (SPI).
+Answer: **IPsec (Internet Protocol Security)** is a framework of open standards from the IETF that secures communication **at the network layer (Layer 3)**, by adding authentication, integrity, anti-replay protection and encryption to IP packets.
+
+    Why "at the network layer" matters
+    - Because it works below the transport layer, **every application is protected automatically** — no change is needed in the application itself. TLS, by contrast, must be built into each application.
+    - This is what makes IPsec the normal choice for **site-to-site VPNs** between offices.
+
+    The components
+
+| # | Component | What it provides | What it does NOT provide |
+|---|---|---|---|
+| 1 | **AH — Authentication Header** | data-origin **authentication**, connectionless **integrity**, **anti-replay**. It hashes the payload *and* the immutable parts of the IP header | **no encryption** — the data is still readable |
+| 2 | **ESP — Encapsulating Security Payload** | **encryption** (confidentiality) with a symmetric cipher such as AES, plus integrity, authentication and anti-replay | it does not protect the outer IP header |
+| 3 | **IKE — Internet Key Exchange** | automatic key management: authenticates the peers, negotiates the algorithms, and derives the shared session keys | — |
+| 4 | **SA — Security Association** | the agreement itself: which algorithms, which keys, which lifetime. It is **one-directional**, so each direction needs its own SA. Identified by the **SPI** (Security Parameter Index) | — |
+| 5 | **SPD — Security Policy Database** | the rule table that decides, per packet, whether to protect it, bypass it, or drop it | — |
+
+    How IKE works, in two phases
+    ```
+    PHASE 1  (Main Mode - 6 messages, or Aggressive Mode - 3 messages)
+      - authenticate the two peers (pre-shared key or certificate)
+      - build a secure, encrypted IKE channel between them
+      - Main Mode protects the identities; Aggressive Mode is faster but exposes them
+
+    PHASE 2  (Quick Mode)
+      - inside that secure channel, negotiate the actual IPsec SAs:
+        which cipher, which keys, how long they live
+    ```
+
+    The two modes of operation
+
+| | **Transport mode** | **Tunnel mode** |
+|---|---|---|
+| What is protected | only the **payload**; the original IP header stays visible | the **entire original packet**, header included |
+| New header added | no | yes — a new outer IP header |
+| Addresses hidden | no | **yes** |
+| Overhead | lower | higher |
+| Typical use | **host-to-host**, end-to-end on a trusted network | **site-to-site VPN** between two gateways |
+
+    ```
+    Original :              [ IP header | TCP | Data ]
+    Transport: [ IP header | ESP header | TCP | Data | ESP trailer ]
+    Tunnel   : [ NEW IP hdr | ESP header | IP header | TCP | Data | ESP trailer ]
+                                          \________ all encrypted ________/
+    ```
+
+    Where IPsec is used
+    - Site-to-site and remote-access **VPNs**; securing routing protocol updates sent over the public internet; and host-to-host protection inside a data centre.
+
+    Points to note
+    - In practice almost everyone uses **ESP**, not AH, because confidentiality is wanted and ESP also provides integrity. AH also breaks through **NAT**, since NAT changes the IP header that AH is protecting.
+    - IPsec is **mandatory** in IPv6 and optional (but universally available) in IPv4.
 
 3. **What is a spoofed packet, and how can it be used in network attacks?** *[Bangladesh Planning Commission Assistant Programmer; Date: 03 February 2024 Exam taker: BPSC; Sort Question and Broad Question:20+60 [bitbox it book 325]]*
 
-Answer: A spoofed packet is an IP packet where the sender deliberately modifies the source IP address in the packet header to disguise their true identity or impersonate another legitimate network device.
 
-    Mechanisms in Network Attacks:
-    - Denial-of-Service (DoS) and DDoS Amplification: Attackers send small requests with the victim's spoofed IP to reflection servers (like open DNS or NTP resolvers), causing massive responses to flood and overwhelm the victim's bandwidth.
-    - TCP SYN Flood Attacks: Sending SYN packets with unreachable spoofed source IPs forces the target server to allocate resources and hold half-open connections until memory is exhausted.
-    - Blind Spoofing and Unauthorized Access: Attackers bypass firewall rules that trust specific internal IP addresses by forging legitimate internal addresses.
-    - Man-in-the-Middle (MitM) Attacks: Combined with ARP spoofing, forged packets intercept and alter communication between trusted endpoints.
+Answer: A **spoofed packet** is an IP packet in which the sender has **deliberately written a false source IP address** into the header, to hide their real identity or to impersonate a trusted machine.
+
+    Why it is possible at all
+    - IP has **no authentication of the source address**. A router forwards a packet based only on its *destination*; nothing checks that the source address is genuine. Writing any value there takes one line of code.
+    - The attacker usually cannot see the replies, because those go to the forged address instead — which is why spoofing suits **one-way** attacks best.
+
+    How spoofed packets are used in attacks
+
+| Attack | How the spoofing is used |
+|---|---|
+| **DDoS reflection and amplification** | The attacker sends small queries to open DNS, NTP or memcached servers with the **victim's IP as the source**. Every server replies to the victim, with a response many times larger than the query. The victim is flooded by innocent third parties, and the attacker's own address never appears |
+| **TCP SYN flood** | SYN packets are sent from unreachable spoofed addresses. The server allocates memory for each half-open connection and waits for an ACK that never comes, until the connection table is exhausted |
+| **Bypassing IP-based trust** | Firewall rules that allow "anything from 192.168.1.0/24" can be defeated by forging an address inside that range. This is why an IP address must never be used as an authentication credential |
+| **Man-in-the-Middle** | Combined with **ARP spoofing** on a LAN, forged packets let the attacker sit between two trusted endpoints and read or alter the traffic |
+| **Session hijacking (blind spoofing)** | The attacker forges the address of a machine in an established TCP session and guesses the sequence numbers to inject data |
+| **Hiding the origin** | Any scan or attack sent from a forged address makes tracing and attribution very difficult |
+| **Smurf attack** | A ping is sent to a network's broadcast address with the victim's IP as the source, so every host on that network replies to the victim |
+
+    Defences
+
+| Defence | What it does |
+|---|---|
+| **Ingress / egress filtering (BCP 38)** | an ISP or edge router drops any outgoing packet whose source address does not belong to its own network — the single most effective measure |
+| **Reverse Path Forwarding (uRPF)** | the router drops a packet if the route back to its claimed source does not point out of the interface it arrived on |
+| **Do not authenticate by IP** | use cryptographic authentication — IPsec, TLS certificates, tokens |
+| **SYN cookies** | the server stores no state for a half-open connection, so a SYN flood cannot exhaust its memory |
+| **Random initial sequence numbers** | makes blind session hijacking impractical |
+| **Rate limiting and anti-DDoS services** | absorb and filter reflected floods |
+| **Dynamic ARP Inspection, DHCP snooping** | stop the LAN-level spoofing that enables MITM |
+
+    Points to note
+    - Spoofing is a **network-layer** problem that encryption alone does not solve: a spoofed packet can still flood a link even if its contents are meaningless.
+    - The root cause is that IPv4 was designed for a trusted research network. **Ingress filtering at the source network** is the fix, which is why it needs every ISP to cooperate.
 
 4. **(a) What is authentication? With example write a short note on “Two factor authentication”. [5 marks]** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 335]]*
 
-Answer: Authentication is the security verification process of confirming the true identity of a user, device, or system entity before granting access to resources.
 
-    Two-Factor Authentication (2FA):
-    - 2FA is an identity verification mechanism requiring users to present two distinct authentication factors before gaining access.
-    - The three standard authentication factors are:
-      1. Knowledge factor (Something you know): Password, PIN.
-      2. Possession factor (Something you have): Smartphone OTP, hardware token, smart card.
-      3. Inherence factor (Something you are): Fingerprint, facial biometrics, retina scan.
-    - Practical Example: When logging into an internet banking portal, the user first inputs their username and password (Knowledge factor). The system then generates and transmits a 6-digit Time-based One-Time Password (TOTP) to the user's registered mobile device (Possession factor). Access is granted only when both factors are verified, rendering stolen passwords useless on their own.
+    Answer:
+
+    What authentication is
+    - **Authentication** is the process of **verifying that someone or something really is who they claim to be**, before access to any resource is granted.
+    - It must not be confused with the two terms around it:
+
+| Term | The question it answers |
+|---|---|
+| **Identification** | *Who do you claim to be?* (a username) |
+| **Authentication** | *Can you prove it?* (a password, an OTP, a fingerprint) |
+| **Authorisation** | *What are you allowed to do?* (read-only, admin) |
+| **Accounting / audit** | *What did you actually do?* (the log) |
+
+    - Authentication is based on **factors**, grouped into three categories:
+      1. **Knowledge — something you know**: a password, a PIN, a security question.
+      2. **Possession — something you have**: a phone receiving an OTP, an authenticator app, a hardware token, a smart card.
+      3. **Inherence — something you are**: a fingerprint, a face, an iris, a voice.
+      - (Two more are sometimes added: **somewhere you are** — location — and **something you do** — typing rhythm.)
+
+    Two-Factor Authentication (2FA)
+    - **2FA requires two factors from two *different* categories** before access is granted.
+    - The emphasis on *different* is the whole point. A password plus a security question is **not** 2FA, because both are things you know, and both can be stolen in the same phishing attack.
+    - Why it works: a stolen password alone becomes useless. The attacker would also need physical possession of the registered phone, which a remote attacker does not have.
+
+    Example — logging in to internet banking
+    ```
+    1. The user enters the username and password.                 <- KNOWLEDGE
+    2. The server verifies them. If wrong, access is denied here.
+    3. The server generates a 6-digit time-based OTP and sends it
+       to the user's registered mobile number / authenticator app. <- POSSESSION
+    4. The user enters the OTP, which is valid for about 30-60 seconds.
+    5. Only if both factors are correct is access granted.
+    ```
+    - Result: even if the password is phished or leaked in a database breach, the attacker cannot log in without the user's phone.
+
+    The methods, from weakest to strongest
+
+| Method | Strength | Weakness |
+|---|---|---|
+| SMS OTP | basic | **SIM swap** fraud, SMS interception |
+| Email OTP | basic | only as secure as the email account |
+| **TOTP app** (Google / Microsoft Authenticator) | good | the phone can still be malware-infected |
+| Push approval | good | "approval fatigue" — users tap yes without reading |
+| **Hardware key (FIDO2 / YubiKey)** | **strongest** | cost; it can be lost |
+| Biometric | good as a second factor | cannot be changed once compromised |
+
+    Points to note
+    - 2FA defeats password reuse, phishing of the password alone, and credential-stuffing attacks — the three most common causes of account takeover.
+    - **MFA** (multi-factor) means two **or more** factors; 2FA is the special case of exactly two.
+    - Always provide **backup codes**, or a user who loses their phone is permanently locked out.
 
 5. **Write the difference between WPA firewall and Network Firewall.** *[BR-Powergen Post: Assistant Engineer Date: 29 March, 2024 Exam Taker: BUET Marks: GK:60; Written: 5*8=40 [bitbox it book 385]]*
 
-Answer: (Note: In network security, WPA refers to Web Application Firewall - WAF / Wireless Protected Access. In the context of firewalls, it compares Web Application Firewall vs Network Firewall):
 
-    | Feature | Web Application Firewall (WAF) | Traditional Network Firewall |
-    |---|---|---|
-    | OSI Layer | Operates at Layer 7 (Application Layer) | Operates at Layers 3 (Network) and 4 (Transport) |
-    | Traffic Inspected | Deeply inspects HTTP/HTTPS traffic, payloads, URLs, and cookies | Inspects packet IP headers, port numbers, and TCP/UDP flags |
-    | Attack Defense | Defends against SQLi, XSS, CSRF, and OWASP Top 10 vulnerabilities | Defends against port scanning, unauthorized IP access, and DoS attacks |
-    | Inspection Depth | Deep packet and content inspection (understands application logic) | Packet filtering and stateful connection tracking |
-    | Deployment Position | Positioned in front of web servers and web applications | Positioned at network perimeters, routers, and gateway boundaries |
+    Answer: (Note on the question: **"WPA firewall" is read here as Web Application Firewall (WAF)**, since WPA itself — Wi-Fi Protected Access — is a wireless encryption standard, not a firewall. The comparison asked for is therefore **WAF versus a traditional network firewall**.)
+
+    What each one is
+    - A **network firewall** stands at the boundary of a network and decides, packet by packet, which traffic may cross. It works with **IP addresses, ports and protocols**.
+    - A **Web Application Firewall (WAF)** stands directly in front of a web application and inspects the **content of the HTTP/HTTPS requests** — the URL, the parameters, the headers, the cookies, the body — looking for attacks aimed at the application itself.
+
+| Feature | **Web Application Firewall (WAF)** | **Network Firewall** |
+|---|---|---|
+| **OSI layer** | Layer 7 — Application | Layers 3 and 4 — Network and Transport |
+| **What it inspects** | HTTP/HTTPS payloads: URLs, parameters, headers, cookies, form data | IP headers, port numbers, TCP/UDP flags, connection state |
+| **Understands** | the application's logic and the meaning of a request | only addresses, ports and connection state |
+| **Blocks** | SQL injection, XSS, CSRF, path traversal, file-inclusion, bot and scraping traffic — the **OWASP Top 10** | unauthorised IP addresses, closed-port access, port scanning, some network floods |
+| **Encrypted traffic** | must **terminate TLS** to see inside the request | cannot see inside TLS at all |
+| **Where it sits** | directly in front of the web servers, or as a cloud service | at the network perimeter, on the router or the gateway |
+| **Rule style** | signatures plus positive/negative security models, often learning | allow/deny rules on address, port and protocol |
+| **Typical example** | ModSecurity, AWS WAF, Cloudflare WAF, F5 ASM | Cisco ASA, pfSense, iptables, FortiGate |
+| **What it misses** | non-HTTP attacks entirely | every application-layer attack, because the packets look perfectly valid |
+
+    Why both are needed — the key point
+    - A SQL-injection request is, at the network level, a **completely normal HTTPS packet to port 443**. The network firewall must allow it, because the website has to work. Only a WAF can look inside and see `' OR 1=1--` in the parameter.
+    - Conversely a WAF knows nothing about an SSH brute-force attempt on port 22, a port scan, or a flood of UDP traffic. Only the network firewall sees those.
+    - So they are **complementary layers**, not alternatives — the classic "defence in depth" arrangement:
+    ```
+    Internet --> Network firewall (ports, addresses) --> WAF (request content) --> Web server
+    ```
+
+    Points to note
+    - A third type, the **Next-Generation Firewall (NGFW)**, blends the two: it is a network firewall that also does deep packet inspection, application awareness and intrusion prevention. It does not fully replace a dedicated WAF for a serious web application.
+    - If the question really did mean **WPA**: WPA/WPA2/WPA3 are **Wi-Fi encryption and authentication** standards for the wireless link — they encrypt the radio traffic between a device and the access point, and they filter nothing. Saying this explicitly is safer than guessing silently.
 
 ### Operating System Questions (Misplaced) (2)
 
 1. **What is Operating System? Describe functions of Operating System and its services. (05)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 315]]*
 
-Answer: An Operating System (OS) is system software that acts as an intermediary between computer hardware and user applications. It manages hardware resources, provides an execution environment, and abstract machine complexities.
 
-    Core Functions of an OS:
-    - Processor Management: Allocates CPU time to competing processes using scheduling algorithms (e.g., Round Robin, FCFS, Priority).
-    - Memory Management: Tracks allocated and free memory blocks, performing dynamic allocation and virtual memory paging.
-    - File System Management: Organizes files into directories, controlling file access, reading, writing, and permissions.
-    - Device Management: Coordinates input/output devices through device drivers and interrupt handling.
-    - Security and Protection: Enforces user authentication, process isolation, and resource access authorization.
+    Answer: (This is an operating-systems question that appears inside the network-security paper.)
 
-    Key OS Services:
-    - Program execution, I/O operations management, file system manipulation, inter-process communications (IPC), error detection and handling, and system resource accounting.
+    What an operating system is
+    - An **operating system (OS)** is the **system software** that sits between the computer's **hardware** and the **user's applications**. It manages all the hardware resources, gives programs a safe environment to run in, and hides the complexity of the hardware behind a simple interface.
+    - Two ways of describing its role:
+      - **Resource manager** — it decides which program gets the CPU, the memory, the disk and the devices, and when.
+      - **Extended (virtual) machine** — it turns the raw, awkward hardware into a clean set of services, so a programmer writes `fopen("data.txt")` instead of moving a disk head.
+    ```
+             +---------------------------+
+             |     User applications     |   browser, Word, a C program
+             +---------------------------+
+             |     System programs       |   compiler, shell, utilities
+             +---------------------------+
+             |     OPERATING SYSTEM      |   kernel: scheduler, memory manager,
+             +---------------------------+   file system, device drivers
+             |        HARDWARE           |   CPU, RAM, disk, I/O devices
+             +---------------------------+
+    ```
+
+    Core functions of an OS
+
+| # | Function | What it does |
+|---|---|---|
+| 1 | **Process management** | create, schedule, suspend and terminate processes; allocate CPU time with algorithms such as FCFS, SJF, Round Robin and Priority; handle synchronisation and prevent or detect **deadlock** |
+| 2 | **Memory management** | track which memory is free and which is allocated; allocate and release memory for each process; provide **virtual memory** through paging and segmentation; swap pages between RAM and disk |
+| 3 | **File system management** | organise data into files and directories; control creation, reading, writing and deletion; manage free space; enforce file permissions |
+| 4 | **Device (I/O) management** | talk to every peripheral through its **device driver**; handle interrupts; use **buffering, caching and spooling** to keep slow devices from holding up the CPU |
+| 5 | **Security and protection** | authenticate users; keep processes isolated from each other; enforce access control; separate **kernel mode** from **user mode** so a faulty program cannot damage the system |
+| 6 | **Secondary storage management** | allocate disk space, schedule disk requests, manage free blocks |
+| 7 | **Networking** | provide the protocol stack and the socket interface |
+| 8 | **User interface** | the command-line shell and/or the graphical interface |
+| 9 | **Job accounting** | record which user or process consumed which resources |
+| 10 | **Error detection and handling** | detect hardware faults, I/O errors and software exceptions, and respond safely |
+
+    Services an OS provides to programs
+    - **Program execution** — load a program into memory, run it, and end it cleanly.
+    - **I/O operations** — read and write devices without the program touching the hardware.
+    - **File system manipulation** — create, open, read, write, delete, set permissions.
+    - **Inter-process communication (IPC)** — pipes, message queues, shared memory, sockets.
+    - **Error detection and handling.**
+    - **Resource allocation** among multiple users and processes.
+    - **Protection and security.**
+    - **Accounting** of resource usage.
+    - These are reached from a program through **system calls** — `open()`, `read()`, `fork()`, `exec()`, `wait()`.
+
+    Points to note
+    - A good one-line definition: *an operating system is the resource manager and the interface between hardware and applications.*
+    - **Kernel mode vs user mode** is the hardware feature that makes protection possible: privileged instructions run only in kernel mode, and a user program must make a **system call** to cross the line.
 
 2. **List and briefly describe five principal functions of an operating system.** *[Bangladesh Planning Commission Assistant Programmer; Date: 03 February 2024 Exam taker: BPSC; Sort Question and Broad Question:20+60 [bitbox it book 325]]*
 
-Answer: The five principal functions of an Operating System are:
 
-    - Process Management: Creates, schedules, synchronizes, and terminates processes while preventing deadlocks using CPU scheduling.
-    - Memory Management: Allocates and deallocates primary memory spaces to running processes and handles virtual memory via paging and segmentation.
-    - File Management: Manages structured secondary storage, handling file creation, deletion, directory navigation, and file access control.
-    - I/O and Device Management: Manages hardware peripherals using dedicated device drivers, buffering, caching, and spooling.
-    - Security and Access Protection: Protects system data against unauthorized access through authentication, privilege levels (Kernel vs User mode), and access control lists.
+    Answer: (This is an operating-systems question that appears inside the network-security paper.)
+
+    1. Process management
+    - Creates, schedules, suspends, resumes and terminates processes, and keeps the state of each one in its **Process Control Block (PCB)**.
+    - Allocates CPU time among competing processes using a scheduling algorithm — **FCFS, SJF, Priority, Round Robin**.
+    - Handles **synchronisation** between processes that share data (semaphores, mutexes) and prevents, avoids or detects **deadlock**.
+    - Performs the **context switch** that moves the CPU from one process to another.
+
+    2. Memory management
+    - Keeps track of which parts of main memory are free and which are in use, and by whom.
+    - Allocates memory to a process when it starts and reclaims it when it ends.
+    - Provides **virtual memory** through **paging** and **segmentation**, so a program can be larger than the physical RAM.
+    - Swaps pages between RAM and disk on a page fault, using a replacement policy such as **LRU** or **FIFO**.
+    - Enforces **memory protection** so that one process cannot read or write another's memory.
+
+    3. File management
+    - Organises data into **files** and **directories** on secondary storage, and hides the physical layout of the disk.
+    - Handles create, open, read, write, seek, close and delete.
+    - Manages free space, allocation methods (contiguous, linked, indexed) and the directory structure.
+    - Enforces **file permissions** — who may read, write or execute each file.
+
+    4. I/O and device management
+    - Controls every peripheral through its **device driver**, so the same `read()` call works on a disk, a keyboard or a network card.
+    - Handles **interrupts** from devices and dispatches them to the right handler.
+    - Uses **buffering** (hold data while the device catches up), **caching** (keep frequently used data in fast memory) and **spooling** (queue print jobs) so that slow devices never stall the CPU.
+
+    5. Security and protection
+    - **Authenticates** users (login) and controls what each may access.
+    - Keeps processes **isolated** from one another and from the kernel.
+    - Separates **kernel mode** from **user mode**, so privileged instructions can only be executed by the OS; a user program must issue a **system call** to cross the boundary.
+    - Maintains **access control lists**, audit logs and encryption support.
+
+    Summary
+
+| Function | Manages | Key mechanism |
+|---|---|---|
+| Process management | the CPU | scheduling, context switch, PCB |
+| Memory management | RAM | paging, segmentation, virtual memory |
+| File management | files and directories | file system, permissions |
+| I/O / device management | peripherals | drivers, interrupts, buffering, spooling |
+| Security and protection | users and processes | authentication, isolation, kernel/user mode |
+
+    Points to note
+    - All five answer the same question — **who gets which resource, when, and under what rules.** That one sentence ties the list together.
+    - Some books list the **user interface** (shell or GUI) and **job accounting** as a sixth and seventh function.
 
 ### Software Release Security Practices (1)
 
@@ -4636,25 +5392,44 @@ Answer: A stolen TLS private key is a catastrophic compromise. What the attacker
 
 9. **(a) Write the full form of those: (i) SSL (ii) TSL** *[BITAC Assistant Maintenance Engineer (ICT) 2021 compact it 819 (ET: BUET)]*
 
-Answer:
-   - (i) SSL — Secure Sockets Layer. The original protocol for encrypted network communication, developed by Netscape in 1995. All versions are now deprecated and insecure.
-   - (ii) TLS — Transport Layer Security. (The question writes "TSL", which is a transposition of TLS.) The successor to SSL, standardised by the IETF. TLS 1.2 and TLS 1.3 are the current secure versions.
 
-   Both provide the same three services
-   - Encryption — data cannot be read in transit.
-   - Authentication — a digital certificate proves the server's identity.
-   - Integrity — any modification of the data is detected.
+Answer:
+
+   - **(i) SSL — Secure Sockets Layer.** The original protocol for encrypted network communication, developed by **Netscape in 1995**. Every version of SSL is now **deprecated and insecure**, and browsers refuse to use it.
+   - **(ii) TLS — Transport Layer Security.** The successor to SSL, standardised by the **IETF** in 1999. (The question writes "TSL", which is a transposition of TLS.) **TLS 1.2 and TLS 1.3** are the current secure versions.
+
+   The relationship between the two names
+   - They are the **same protocol family**. When SSL 3.0 was handed from Netscape to the IETF for standardisation, the name was changed to TLS, and the version counter restarted — so **TLS 1.0 is effectively SSL 3.1**.
+   - In everyday speech people still say "SSL certificate" and "SSL" when they mean TLS. The certificate is the same object either way; only the protocol that uses it has moved on.
+
+   What both provide
+
+| Service | How |
+|---|---|
+| **Encryption** | a symmetric cipher (AES, ChaCha20) protects the data, so it cannot be read in transit |
+| **Authentication** | an **X.509 digital certificate** signed by a trusted CA proves the server really is who it claims to be |
+| **Integrity** | a MAC, or AEAD such as AES-GCM, detects any modification of the data |
 
    Version history
 
-   | Protocol | Year | Status |
-   |---|---|---|
-   | SSL 2.0 | 1995 | Broken, prohibited |
-   | SSL 3.0 | 1996 | Broken (POODLE), prohibited |
-   | TLS 1.0 | 1999 | Deprecated |
-   | TLS 1.1 | 2006 | Deprecated |
-   | TLS 1.2 | 2008 | Secure, widely used |
-   | TLS 1.3 | 2018 | Current best practice |
+| Protocol | Year | Status |
+|---|---|---|
+| SSL 1.0 | — | never released; flawed |
+| SSL 2.0 | 1995 | **broken**, prohibited (RFC 6176) |
+| SSL 3.0 | 1996 | **broken** by the POODLE attack, prohibited (RFC 7568) |
+| TLS 1.0 | 1999 | deprecated in 2021 |
+| TLS 1.1 | 2006 | deprecated in 2021 |
+| **TLS 1.2** | 2008 | secure, still very widely used |
+| **TLS 1.3** | 2018 | **current best practice** |
+
+   What TLS 1.3 improved
+   - The handshake needs only **one round trip** instead of two, so connections open faster.
+   - All old and weak options — RC4, 3DES, MD5, SHA-1, static RSA key exchange — were **removed**, not merely discouraged.
+   - **Forward secrecy is mandatory**: a fresh ephemeral key per session, so stealing the server's private key later does not decrypt yesterday's recorded traffic.
+
+   Points to note
+   - The one-line answer: **SSL = Secure Sockets Layer (obsolete); TLS = Transport Layer Security (its secure successor).**
+   - **HTTPS** is simply HTTP carried over TLS, on port 443.
 
 10. **(b) Which IP address may have secured via SSL and publicly by the Certificate Authority(CA). If secured Write Yes or otherwise No.** *[BITAC Assistant Maintenance Engineer (ICT) 2021 compact it 819 (ET: BUET)]*
    1.1.1.1
@@ -4691,31 +5466,35 @@ Answer:
 Answer: HTTPS secures a website by wrapping ordinary HTTP inside a TLS encrypted tunnel.
 
     Block diagram
-    ```mermaid
-    flowchart TD
-        A[Browser / Client] --> B[HTTP layer<br/>request and response]
-        B --> C[TLS / SSL layer<br/>encryption + authentication + integrity]
-        C --> D[TCP layer<br/>port 443]
-        D --> E[Internet]
-        E --> F[TCP layer]
-        F --> G[TLS / SSL layer<br/>decryption + verification]
-        G --> H[HTTP layer]
-        H --> I[Web Server]
+    ```
+    HTTPS = HTTP  +  TLS/SSL
+
+    +--------------------------------------------------+
+    |  Browser / Client application                    |
+    +--------------------------------------------------+
+    |  HTTP layer      request and response, as usual  |
+    +--------------------------------------------------+
+    |  TLS / SSL layer                                 |   <- the whole
+    |    - authenticates the server (certificate)      |      difference
+    |    - negotiates a session key                    |
+    |    - encrypts every byte above it                |
+    |    - adds a MAC to detect tampering              |
+    +--------------------------------------------------+
+    |  TCP layer       port 443                        |
+    +--------------------------------------------------+
+    |  IP layer                                        |
+    +--------------------------------------------------+
+
+    What an eavesdropper on the wire can still see : the IP address and the
+    server name (SNI), the timing and the volume of traffic.
+    What they CANNOT see : the URL path, the headers, the cookies, the form
+    data, the password, or the response body.
     ```
 
     The TLS handshake, step by step
-    ```mermaid
-    sequenceDiagram
-        participant C as Client
-        participant S as Server
-        C->>S: 1. ClientHello — supported TLS versions and cipher suites
-        S->>C: 2. ServerHello + digital certificate (contains public key)
-        C->>C: 3. Verify certificate against trusted CA
-        C->>S: 4. Key exchange (ECDHE) to agree a session key
-        S->>C: 5. Finished — handshake complete
-        C->>S: 6. Encrypted HTTP request
-        S->>C: 7. Encrypted HTTP response
-    ```
+    ![The SSL/TLS handshake: the client sends a ClientHello with its supported versions and cipher suites, the server replies with its chosen cipher and its certificate, the two agree a pre-master secret, both derive the session keys, and they exchange Finished messages before encrypted application data flows](images/ssl-handshake-gfg.webp)
+
+    *The handshake does three jobs at once: it proves the server's identity through its certificate, it agrees a cipher both sides support, and it derives a shared session key — all before a single byte of real data is sent. (Diagram: GeeksforGeeks, "SSL/TLS Handshake".)*
 
     How it protects the website — three guarantees
     - Confidentiality (encryption) — everything after the handshake is encrypted with a symmetric session key. Anyone sniffing the network sees only ciphertext, so passwords and card numbers are safe.
@@ -4945,33 +5724,53 @@ Answer:
 
 6. **Write the cyber security threats.** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
 
-Answer: The main cyber security threats, grouped by type.
 
-   Malware threats
-   - Virus, worm, trojan horse, ransomware, spyware, adware, rootkit, keylogger, botnet, cryptojacking, fileless malware.
+Answer: The main cyber security threats, grouped by what the attacker targets.
 
-   Social engineering threats
-   - Phishing, spear phishing, whaling, smishing, vishing, pretexting, baiting, business email compromise.
+   1. Malware threats — the target is the **machine**
+   - **Virus** (attaches to a host file), **worm** (spreads by itself through a network flaw), **trojan horse** (disguised as useful software).
+   - **Ransomware** — encrypts the data and demands payment; currently the most damaging threat to organisations.
+   - **Spyware**, **adware**, **keylogger** — silent observation and theft of data.
+   - **Rootkit** — hides itself deep in the OS so the infection cannot be seen.
+   - **Botnet** — the machine is enrolled in an attacker's army and used for DDoS or spam.
+   - **Cryptojacking** — the CPU is stolen to mine cryptocurrency.
+   - **Fileless malware** — lives only in memory and in legitimate tools such as PowerShell, leaving nothing on disk for antivirus to scan.
 
-   Network threats
-   - DoS and DDoS, Man-in-the-Middle, ARP spoofing, DNS spoofing, MAC flooding, session hijacking, packet sniffing, rogue access points.
+   2. Social engineering threats — the target is the **person**
+   - **Phishing**, **spear phishing** (aimed at one named person), **whaling** (aimed at an executive).
+   - **Smishing** (SMS) and **vishing** (voice call).
+   - **Pretexting**, **baiting**, **tailgating** into a secure building.
+   - **Business email compromise** — impersonating a director to authorise a fraudulent payment. This causes more financial loss worldwide than any malware.
 
-   Application threats
-   - SQL injection, cross-site scripting, CSRF, buffer overflow, directory traversal, insecure APIs, file upload vulnerabilities.
+   3. Network threats — the target is the **traffic**
+   - **DoS** and **DDoS**, **Man-in-the-Middle**, **ARP spoofing**, **DNS spoofing and cache poisoning**, **IP spoofing**, **MAC flooding**, **session hijacking**, **packet sniffing**, **rogue access points** and **evil twin** Wi-Fi.
 
-   Access and credential threats
-   - Brute force, dictionary attacks, credential stuffing, privilege escalation, weak or default passwords.
+   4. Application threats — the target is the **software**
+   - **SQL injection**, **cross-site scripting (XSS)**, **CSRF**, **buffer overflow**, **directory traversal**, **insecure APIs**, **insecure file upload**, **broken access control**. The standard reference list is the **OWASP Top 10**.
 
-   Advanced threats
-   - Zero-day exploits, Advanced Persistent Threats, supply chain compromise, state-sponsored attacks.
+   5. Access and credential threats — the target is the **login**
+   - **Brute force**, **dictionary attack**, **credential stuffing** (reusing passwords leaked elsewhere), **rainbow tables**, **privilege escalation**, **weak or default passwords**.
 
-   Human threats
-   - Insider threats (malicious and negligent), shadow IT, poor security hygiene, physical theft of devices.
+   6. Advanced threats
+   - **Zero-day exploits** — a flaw with no patch yet, so no defence is ready.
+   - **Advanced Persistent Threats (APT)** — a long, quiet, well-funded intrusion, usually state-sponsored.
+   - **Supply chain compromise** — breaking a trusted vendor or software library to reach all of its customers at once.
 
-   Emerging threats
-   - IoT device compromise, cloud misconfiguration, AI-generated deepfake fraud, attacks on AI models, and the future quantum threat to current encryption.
+   7. Human and organisational threats
+   - **Insider threats**, both malicious and simply careless.
+   - **Shadow IT** — staff using unapproved cloud services.
+   - Poor security hygiene: unpatched systems, shared accounts, no backups.
+   - **Physical theft** of laptops and phones holding unencrypted data.
 
-   - Underlying pattern: technical controls have improved greatly, so attackers increasingly target the two weakest links — people and misconfiguration.
+   8. Emerging threats
+   - **IoT device compromise** — cameras and sensors with default passwords.
+   - **Cloud misconfiguration** — a storage bucket accidentally left public. This is now one of the largest causes of data breaches.
+   - **AI-driven attacks**: deepfake voice and video fraud, and AI-written phishing that no longer has the tell-tale bad grammar.
+   - The future **quantum threat** to today's public-key cryptography, which is why "harvest now, decrypt later" collection is already happening.
+
+   Points to note
+   - The underlying pattern: technical controls have improved a great deal, so attackers increasingly target the **two weakest links — people and misconfiguration**.
+   - If asked to prioritise, the three that cause the most real damage today are **ransomware**, **business email compromise** and **credential theft**.
 
 7. **What is Vulnerability?** *[BKSP Assistant Programmer 03.12.2022 compact it 730 (ET: N/A)]*
 
@@ -5144,12 +5943,9 @@ Answer:
 
 Answer: The CIA triad is the foundational model of information security, defining the three properties every security control ultimately serves.
 
-   ```mermaid
-   flowchart TD
-       C[Confidentiality<br/>only authorised access] --- I[Integrity<br/>accurate and unaltered]
-       I --- A[Availability<br/>accessible when needed]
-       A --- C
-   ```
+   ![The CIA triad drawn as a triangle with confidentiality, integrity and availability at its three corners, each supporting the others as the foundation of information security](images/cia-triad-gfg.webp)
+
+   *All three are needed together. Data that is perfectly secret but unavailable is useless, and data that is available but has been altered is worse than useless. (Diagram: GeeksforGeeks, "The CIA Triad in Cryptography".)*
 
    (a) Confidentiality
    - Prevents unauthorised disclosure of information.
@@ -5398,14 +6194,9 @@ Answer: IPsec works at the Network layer (Layer 3) of the OSI model, and at the 
 Answer: A VPN is a technology that creates a secure encrypted tunnel over a public network, allowing private data to travel across the internet as if it were on a private link.
 
    How it works
-   ```mermaid
-   flowchart LR
-       U[User device<br/>VPN client] -->|1. authenticate| S[VPN Server / Gateway]
-       U -->|2. encrypted tunnel over the internet| S
-       S -->|3. decrypt and forward| N[Internal network / Internet]
-       N -->|4. response| S
-       S -->|5. re-encrypt and return| U
-   ```
+   ![A VPN tunnel: the user's device runs a VPN client which authenticates to a VPN gateway and builds an encrypted tunnel across the public internet, so that traffic reaches the private network as if the device were physically inside it](images/vpn-tunnel.webp)
+
+   *Everything inside the tunnel is encrypted before it leaves the device, so an eavesdropper on the public network — a café Wi-Fi, an ISP — sees only ciphertext between the device and the gateway. (Diagram: GeeksforGeeks, "Virtual Private Network (VPN)".)*
 
    - Step 1 — Authentication. The client contacts the VPN server and proves its identity with a username and password, a certificate, or a pre-shared key.
    - Step 2 — Tunnel establishment. Both sides negotiate the encryption algorithm and exchange keys, typically using IKE for IPsec or a TLS handshake for SSL VPN.
@@ -5435,17 +6226,24 @@ Answer:
    (b) Site-to-Site VPN
    - Connects two entire NETWORKS — typically a head office and a branch — through VPN gateways at each end. Individual computers need no VPN software; the gateways handle everything.
 
-   ```mermaid
-   flowchart LR
-       subgraph HO [Head Office LAN]
-           A[PC] --- B[Server]
-       end
-       HO --- G1[VPN Gateway 1]
-       G1 -->|encrypted IPsec tunnel<br/>over the internet| G2[VPN Gateway 2]
-       G2 --- BR
-       subgraph BR [Branch Office LAN]
-           C[PC] --- D[Printer]
-       end
+   ```
+   SITE-TO-SITE VPN  -  joins two whole networks
+
+   +------------------------+                         +------------------------+
+   |   HEAD OFFICE LAN      |                         |   BRANCH OFFICE LAN    |
+   |   192.168.1.0/24       |                         |   192.168.2.0/24       |
+   |   PC    Server         |                         |   PC    Printer        |
+   +-----------+------------+                         +------------+-----------+
+               |                                                   |
+      +-----------------+        encrypted IPsec tunnel     +-----------------+
+      | VPN Gateway 1   |========== over the public ========| VPN Gateway 2   |
+      | (router/firewall|           internet                | (router/firewall|
+      +-----------------+                                   +-----------------+
+
+   - The TUNNEL is between the two GATEWAYS, not between the individual PCs.
+   - No software is installed on any PC; the users do not even know it exists.
+   - The two LANs behave as one private network.
+   - Normally built with IPsec in tunnel mode. Always on, permanent.
    ```
 
    - Uses IPsec in tunnel mode, and the tunnel is permanently established.
@@ -5455,11 +6253,27 @@ Answer:
    (c) Remote-Access VPN
    - Connects an INDIVIDUAL USER to the corporate network from anywhere. VPN client software runs on the user's own device.
 
-   ```mermaid
-   flowchart LR
-       U1[Employee laptop<br/>at home] -->|encrypted tunnel| GW[VPN Gateway / Concentrator]
-       U2[Employee phone<br/>travelling] -->|encrypted tunnel| GW
-       GW --- LAN[Corporate LAN<br/>servers and files]
+   ```
+   REMOTE-ACCESS VPN  -  joins one DEVICE to a network
+
+   Employee laptop (home)  ----\
+                                \     encrypted tunnel
+   Employee phone (travelling) --+---- over the public ----> +------------------+
+                                /      internet              | VPN Gateway /    |
+   Employee laptop (cafe)  ----/                             | Concentrator     |
+                                                             +------------------+
+                                                                      |
+                                                             +------------------+
+                                                             |  Corporate LAN   |
+                                                             | servers, files,  |
+                                                             | intranet, ERP    |
+                                                             +------------------+
+
+   - VPN CLIENT SOFTWARE runs on each device; the user logs in, usually with
+     a password plus an OTP or a certificate.
+   - Built with SSL/TLS VPN (browser-friendly) or IPsec with IKEv2.
+   - Connected on demand, not permanently.
+   - Each device gets an IP address from the corporate range while connected.
    ```
 
    - Uses SSL/TLS VPN (often browser-based, no client install) or IPsec with a client.
@@ -5652,19 +6466,38 @@ Answer:
 
    (h) Complete communication diagram
 
-   ```mermaid
-   flowchart TD
-       M[Message M] --> H["Hash: h = H(M)"]
-       M --> COMB[Combine: M + h + Routing Data]
-       H --> COMB
-       COMB --> ENC["Encrypt with Ku<br/>(Kuakata's PUBLIC key)"]
-       ENC --> CT[Ciphertext]
-       CT --> NET[Insecure Network]
-       NET --> ATK["ATTACKER<br/>captures and BLOCKS<br/>cannot decrypt — no Ku⁻¹"]
-       ATK -.->|message never arrives| K["Kuakata"]
-       K --> DEC["Decrypt with Ku⁻¹<br/>(Kuakata's PRIVATE key)"]
-       DEC --> VER["Recompute H(M) and compare with h"]
-       VER --> OK[Integrity verified]
+   ```
+   Cox's Bazar (sender)                          Dhaka HQ (receiver)
+
+   Message M
+      |
+      |--> h = H(M)            SHA-256 hash, for INTEGRITY
+      |
+      |--> sig = E(h, K_priv_sender)    signed with the SENDER'S PRIVATE key
+      |                                 for AUTHENTICATION + NON-REPUDIATION
+      v
+   Combine:  M + sig + routing data
+      |
+      |--> C = E(M + sig, K_session)    AES-256, for CONFIDENTIALITY
+      |
+      |--> E(K_session, K_pub_receiver) the session key itself, locked with the
+      |                                 RECEIVER'S PUBLIC key  (key exchange)
+      v
+   Send  [ encrypted session key | C ]  over the network
+                                                    |
+                                                    v
+                                  1. Decrypt K_session with K_priv_receiver
+                                  2. Decrypt C with K_session  -> M + sig
+                                  3. Decrypt sig with K_pub_sender -> h
+                                  4. Recompute H(M); if it equals h, the
+                                     message is authentic and unaltered.
+
+   Which goal each step serves
+     Confidentiality  - AES session encryption
+     Integrity        - the SHA-256 hash
+     Authentication   - the signature made with the sender's private key
+     Non-repudiation  - only the sender holds that private key
+     Key distribution - the session key is sent under the receiver's public key
    ```
 
    Keys used at each stage
@@ -5712,19 +6545,37 @@ Answer: The specific scenario wasn't given with the question, so a representativ
 Answer: The design combines secret sharing / message splitting with multipath routing, so capturing traffic on any single path yields nothing useful.
 
    Design overview
-   ```mermaid
-   flowchart LR
-       M[Original Message] --> E[Encrypt with AES session key]
-       E --> S["Split into n shares<br/>(Shamir's Secret Sharing, k of n)"]
-       S --> P1[Share 1 → Path A]
-       S --> P2[Share 2 → Path B]
-       S --> P3[Share 3 → Path C]
-       P1 --> R[Receiver]
-       P2 --> R
-       P3 --> R
-       R --> RC["Reconstruct from any k shares"]
-       RC --> D[Decrypt with session key]
-       D --> O[Original Message]
+   ```
+   SECURE TRANSMISSION PROTOCOL  -  node A to node B
+
+   AT THE SENDER
+     1. Generate a random AES-256 session key  K
+     2. C = AES-GCM(message, K)                 <- confidentiality + integrity
+                                                   (GCM gives both at once)
+     3. Split K into n shares using Shamir's Secret Sharing,
+        with a threshold of k  (any k of the n shares rebuild K;
+        any k-1 shares reveal NOTHING at all)
+     4. Send each share over a DIFFERENT path / channel
+     5. Sign the whole package with A's private key
+
+   IN TRANSIT
+        share 1 ---> path 1 ---\
+        share 2 ---> path 2 ----+---> B
+        ...                    /
+        share n ---> path n --/
+        C       ---> main channel ---> B
+
+   AT THE RECEIVER
+     6. Verify A's signature         -> authentication, non-repudiation
+     7. Collect any k shares         -> rebuild K
+     8. Decrypt C with K; GCM's tag  -> proves nothing was altered
+
+   Why it is strong
+     - An attacker who taps ONE path gets a share that is mathematically
+       useless on its own.
+     - Losing up to (n - k) shares still lets B recover the message, so the
+       scheme is fault tolerant as well as secure.
+     - A fresh K per message means one compromised key exposes one message.
    ```
 
    Protocol steps
