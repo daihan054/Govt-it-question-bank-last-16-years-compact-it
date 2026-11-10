@@ -78,19 +78,30 @@ Answer: The language is: an optional sign, then one or more digits, then optiona
 
    Regular expression: `(+ | - | ε) D⁺ ( . D⁺ | ε)` where `D = 0|1|...|9`
 
-   ```mermaid
-   stateDiagram-v2
-       [*] --> q0
-       q0 --> q1: + or -
-       q0 --> q2: digit
-       q1 --> q2: digit
-       q2 --> q2: digit
-       q2 --> q3: dot
-       q3 --> q4: digit
-       q4 --> q4: digit
-       q2 --> [*]
-       q4 --> [*]
    ```
+   State diagram
+
+                 digit                        digit
+                  ,--.                         ,--.
+                  |  v                         |  v
+      -->(q0) --+-- "+" or "-" -->(q1) --digit-->((q2)) --"." -->(q3) --digit-->((q4))
+                |                                 ^
+                +---------- digit ----------------+
+
+   Legend:  -->(q0)   start state
+            ((q2))    final (accepting) state
+            ((q4))    final (accepting) state
+   ```
+
+   Transition table
+
+| State | `+` or `-` | digit | `.` | Final? |
+|---|---|---|---|---|
+| **q0** (start) | q1 | q2 | — | no |
+| q1 (sign read) | — | q2 | — | no |
+| **q2** (integer part) | — | q2 | q3 | **yes** |
+| q3 (dot read) | — | q4 | — | no |
+| **q4** (fraction part) | — | q4 | — | **yes** |
 
    State meanings
 
@@ -115,17 +126,35 @@ Answer: The language is: an optional sign, then one or more digits, then optiona
 
 Answer: The language is all binary strings in which the NUMBER OF 0s is a multiple of 3 (0, 3, 6, 9, ...). Three states are needed, one for each remainder when the count of 0s is divided by 3.
 
-   ```mermaid
-   stateDiagram-v2
-       [*] --> q0
-       q0 --> q1: 0
-       q1 --> q2: 0
-       q2 --> q0: 0
-       q0 --> q0: 1
-       q1 --> q1: 1
-       q2 --> q2: 1
-       q0 --> [*]
    ```
+   State diagram - three states, one per remainder of (number of 0s) mod 3
+
+          1            1            1
+        ,---,        ,---,        ,---,
+        |   |        |   |        |   |
+        v   |        v   |        v   |
+   --> ((q0)) --0--> (q1) --0--> (q2)
+         ^                         |
+         |                         |
+         +----------- 0 -----------+
+
+   -->       start state
+   ((q0))    final (accepting) state
+
+   q0 : number of 0s so far = 0 (mod 3)
+   q1 : number of 0s so far = 1 (mod 3)
+   q2 : number of 0s so far = 2 (mod 3)
+   ```
+
+   Transition table
+
+| State | on `0` | on `1` | Meaning | Final? |
+|---|---|---|---|---|
+| **q0** (start) | q1 | q0 | zeros ≡ 0 (mod 3) | **yes** |
+| q1 | q2 | q1 | zeros ≡ 1 (mod 3) | no |
+| q2 | q0 | q2 | zeros ≡ 2 (mod 3) | no |
+
+   - A `1` never changes the state, because only the count of **0s** matters.
 
    State meanings
 
@@ -154,16 +183,33 @@ Answer: The language is all binary strings in which the NUMBER OF 0s is a multip
 
 Answer: A binary number is divisible by 4 exactly when its last TWO bits are `00`. So the DFA only has to remember the last two bits it has read.
 
-   ```mermaid
-   stateDiagram-v2
-       [*] --> q0
-       q0 --> q1: 1
-       q0 --> q0: 0
-       q1 --> q1: 1
-       q1 --> q2: 0
-       q2 --> q1: 1
-       q2 --> q0: 0
    ```
+   State diagram - the machine need only remember the LAST TWO bits
+
+          0            1
+        ,---,        ,---,
+        |   |        |   |
+        v   |        v   |
+   --> ((q0)) --1--> (q1) --0--> (q2)
+         ^                         |  |
+         |                         |  +---- 1 ----> back to q1
+         +----------- 0 -----------+
+
+   -->       start state
+   ((q0))    final (accepting) state
+
+   q0 : the string so far ends in "00"  (also the empty string and all-zeros)
+   q1 : the string so far ends in "1"   -> odd, not divisible
+   q2 : the string so far ends in "10"  -> even, but not divisible by 4
+   ```
+
+   Transition table
+
+| State | on `0` | on `1` | Meaning | Final? |
+|---|---|---|---|---|
+| **q0** (start) | q0 | q1 | ends in `00` → divisible by 4 | **yes** |
+| q1 | q2 | q1 | ends in `1` → odd | no |
+| q2 | q0 | q1 | ends in `10` → even but not by 4 | no |
 
    State meanings
 
@@ -200,15 +246,24 @@ Answer: This is a Moore machine — the output (the light) depends only on the c
    - Output: `Red` when in G, `Green` when in F
    - Start state: `G` (elevator rests on the ground floor)
 
-   ```mermaid
-   stateDiagram-v2
-       [*] --> G
-       G --> F: Up
-       G --> G: Down
-       F --> G: Down
-       F --> F: Up
-       note right of G: Output = RED (Ground)
-       note right of F: Output = GREEN (First)
+   ```
+   State diagram - a two-state Moore machine (the OUTPUT depends on the STATE)
+
+        Down                                     Up
+       ,-----,                                ,-----,
+       |     |            Up                  |     |
+       v     |      ------------------>       v     |
+   -->  (  G  )                            (  F  )
+             |      <------------------          |
+             |            Down                   |
+             +-----------------------------------+
+
+   -->   start state
+   G  =  GROUND floor   ->  output RED
+   F  =  FIRST  floor   ->  output GREEN
+
+   Pressing "Up" on the first floor, or "Down" on the ground floor,
+   leaves the elevator where it is - the self-loops.
    ```
 
    Transition and output table
@@ -337,15 +392,28 @@ Answer:
 
    (b) Phases of a compiler — six phases, in order
 
-   ```mermaid
-   flowchart TD
-       A[Source code] --> B[1. Lexical Analysis<br/>scanner]
-       B --> C[2. Syntax Analysis<br/>parser]
-       C --> D[3. Semantic Analysis]
-       D --> E[4. Intermediate Code Generation]
-       E --> F[5. Code Optimization]
-       F --> G[6. Code Generation]
-       G --> H[Target machine code]
+   ![The phases of a compiler: lexical analysis, syntax analysis, semantic analysis, intermediate code generation, code optimization and code generation, with the symbol table and the error handler running alongside every phase](images/compiler-phases-gfg.webp)
+
+   *Note the two vertical boxes on the side. The **symbol table** and the **error handler** are not phases — every phase reads and writes them, which is why they are drawn beside the chain rather than inside it. (Diagram: GeeksforGeeks, "Phases of a Compiler".)*
+
+   ```
+   Source code
+        |
+   1. LEXICAL ANALYSIS   (scanner)        -> token stream
+        |
+   2. SYNTAX ANALYSIS    (parser)         -> parse tree / syntax tree
+        |
+   3. SEMANTIC ANALYSIS                   -> annotated syntax tree
+        |
+   4. INTERMEDIATE CODE GENERATION        -> three-address code
+        |
+   5. CODE OPTIMIZATION                   -> optimised intermediate code
+        |
+   6. CODE GENERATION                     -> target machine / assembly code
+        |
+   Target machine code
+
+   Alongside every phase:  SYMBOL TABLE  and  ERROR HANDLER
    ```
 
    - Lexical analysis — scans the character stream, groups characters into lexemes and outputs tokens such as `id`, `num`, `+`, `if`. Removes whitespace and comments.
@@ -822,14 +890,29 @@ Answer: Parsing, or syntax analysis, is the second phase of a compiler. It takes
 
 Answer: The linker and the loader are the last two system programs in the path from source code to a running process.
 
-   ```mermaid
-   flowchart LR
-       A[Source .c] --> B[Compiler] --> C[Object .o]
-       C --> D[Linker]
-       L[Library files] --> D
-       D --> E[Executable .exe]
-       E --> F[Loader] --> G[Running process in memory]
    ```
+   From source code to a running program
+
+   hello.c  ---------> [ COMPILER ] ---------> hello.o
+   main.c   ---------> [ COMPILER ] ---------> main.o
+                                                 |
+   printf, scanf ...                             |
+   (library files .lib / .a / .so) ------------->|
+                                                 v
+                                           [  LINKER  ]
+                                                 |
+                                                 v
+                                            hello.exe
+                                          (one executable)
+                                                 |
+                                                 v
+                                           [  LOADER  ]
+                                                 |
+                                                 v
+                                   running process in main memory
+   ```
+
+   *The division of labour: the **linker** works on **files, before the program runs**; the **loader** works on **memory, at the moment it runs**.*
 
    Tasks of the LINKER
    - Combine object files — merges several `.o` files produced from different source files into one executable.
