@@ -27,8 +27,8 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **12 / 24** |
-| Questions elaborated | **2261 / 3500** |
+| Files done | **13 / 24** |
+| Questions elaborated | **2364 / 3500** |
 | Mermaid blocks removed | **231 / 259** |
 | Images in `written-answers/images/` | **75** |
 
@@ -71,8 +71,8 @@ For **every single question**, in this order:
 | 10 | 3 | cloud-computing.md | 39 | 8 | **done** | — |
 | 11 | 3 | compiler-and-toc.md | 26 | 6 | **done** | — |
 | 12 | 3 | programming-languages.md | 13 | 0 | **done** | — |
-| 13 | 4 | data-structure.md | 103 | 0 | **next** | |
-| 14 | 4 | dld.md | 158 | 2 | todo | |
+| 13 | 4 | data-structure.md | 103 | 0 | **done** | — |
+| 14 | 4 | dld.md | 158 | 2 | **next** | |
 | 15 | 4 | electrical-and-electronics.md | 41 | 3 | todo | |
 | 16 | 4 | image-processing.md | 7 | 2 | todo | |
 | 17 | 4 | microprocessor-and-computer-architecture.md | 141 | 6 | todo | |
@@ -100,6 +100,7 @@ For **every single question**, in this order:
 | cloud-computing.md | 39 | 247 → **272** | 2 → **0** | 8 → **0** | 5 |
 | compiler-and-toc.md | 26 | 264 → **291** | 0 → **0** | 6 → **0** | 1 |
 | programming-languages.md | 13 | 250 → **327** | 5 → **0** | 0 → **0** | 0 |
+| data-structure.md | 103 | 364 → **376** | 11 → **0** | 0 → **0** | 0 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -351,6 +352,16 @@ web-researched against the UN 2030 Agenda, as the plan requires for non-IT stray
 Wave 3 is now complete. With `programming-languages.md` the file list reaches the point where the
 remaining IT files were already deep, so wave 4 is a top-up pass: mermaid removal and gap filling
 rather than rewriting.
+
+GfG pages read for `data-structure.md`: Hashing in Data Structure · Difference Between Linear and
+Non-Linear Data Structures · Circular Queue · Difference Between Abstract Class and Interface in
+Java. The file was already the deepest of wave 4 (median 364 w, no mermaid), so this was a
+gap-filling pass on 11 thin answers only.
+
+Two questions in `## Tree Data Structures (BST, AVL, B-Tree, Heaps)` are **misplaced** — they ask
+about OOP abstraction and abstract-class-versus-interface, not about trees. The heading cannot be
+changed without breaking RULE 1, so each answer now opens by saying which subject it really
+belongs to, the same convention used for the strays in the other files.
 
 ## Verification used
 
