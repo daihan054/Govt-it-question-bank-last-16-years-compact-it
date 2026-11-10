@@ -27,10 +27,10 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **9 / 24** |
-| Questions elaborated | **2183 / 3500** |
-| Mermaid blocks removed | **217 / 259** |
-| Images in `written-answers/images/` | **69** |
+| Files done | **10 / 24** |
+| Questions elaborated | **2222 / 3500** |
+| Mermaid blocks removed | **225 / 259** |
+| Images in `written-answers/images/` | **74** |
 
 ## How to resume
 
@@ -68,8 +68,8 @@ For **every single question**, in this order:
 | 7 | 3 | software-engineering.md | 158 | 71 | **done** | — |
 | 8 | 3 | computer-network-security.md | 205 | 38 | **done** | — |
 | 9 | 3 | algorithm.md | 146 | 4 | **done** | — |
-| 10 | 3 | cloud-computing.md | 39 | 8 | **next** | |
-| 11 | 3 | compiler-and-toc.md | 26 | 6 | todo | |
+| 10 | 3 | cloud-computing.md | 39 | 8 | **done** | — |
+| 11 | 3 | compiler-and-toc.md | 26 | 6 | **next** | |
 | 12 | 3 | programming-languages.md | 13 | 0 | todo | |
 | 13 | 4 | data-structure.md | 103 | 0 | todo | |
 | 14 | 4 | dld.md | 158 | 2 | todo | |
@@ -97,6 +97,7 @@ For **every single question**, in this order:
 | software-engineering.md | 158 | 256 → **416** | 68 → **0** | 71 → **0** | 12 |
 | computer-network-security.md | 205 | 256 → **296** | 68 → **0** | 38 → **0** | 11 |
 | algorithm.md | 146 | 187 → **257** | 51 → **0** | 4 → **0** | 0 |
+| cloud-computing.md | 39 | 247 → **272** | 2 → **0** | 8 → **0** | 5 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -307,6 +308,19 @@ a **dry-run table** → the complexity with its **derivation** (not just the fin
 comparisons in bubble sort, `2^n ≥ required` versus `2^n − 2`, that an already sorted array is
 quick sort's **worst** case and insertion sort's **best**, that `O(V + E)` silently assumes an
 adjacency list, and that binary search needs random access so it cannot be used on a linked list.
+
+GfG pages read for `cloud-computing.md`: Hypervisor (Type 1 vs Type 2) · Virtual Machines in
+Operating System · MapReduce Architecture · Cloud Based Services. This file was already the
+deepest in the folder (median 247 w, only 2 thin answers), so it was a **top-up pass** as the plan
+allows — the work was the 8 mermaid blocks, not a rewrite.
+
+Of those 8: **3 became GfG images** (server virtualization, the VM stack, and the hypervisor-types
+diagram) and **5 became ASCII**, because they drew one question's own design — a specific
+MapReduce colour-count job, a specific high-availability DNS pair, an edge-server deployment and a
+cloud-audit cycle. Five images are now referenced; two more (`vm-vs-container.png`,
+`containerization-gfg.webp`) were added to the VM-vs-container and Docker answers, which had no
+figure at all. Two images copied speculatively from `hand-note/images/` found no honest home and
+were deleted rather than forced into an answer.
 
 ## Verification used
 
