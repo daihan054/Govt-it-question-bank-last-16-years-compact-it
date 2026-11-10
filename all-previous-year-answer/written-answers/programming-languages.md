@@ -20,80 +20,296 @@
 
 1. **Write a C/JAVA program to determine if a given year is a leap year or not.** *[Dhaka Power Distribution Company (DPDC) Post: Junior Assistant Manager Exam Taker: BUET Date: 27.06.2025 [bitbox it book 81]]*
 
-Answer:
-    A year is a leap year if:
-    - It is divisible by 400, OR
-    - It is divisible by 4 AND NOT divisible by 100.
 
-    C Program:
-    ```c
-    #include <stdio.h>
+   Answer:
 
-    int main(void) {
-        int year;
-        printf("Enter a year: ");
-        scanf("%d", &year);
+   The rule
+   - A year is a **leap year** if it is **divisible by 4**, **except** that a year divisible by **100** is **not** a leap year **unless** it is also divisible by **400**.
+   - Written the easy way round, test in this order:
+   ```
+   divisible by 400 ?  ->  LEAP          (2000, 2400)
+   divisible by 100 ?  ->  NOT leap      (1700, 1800, 1900, 2100)
+   divisible by   4 ?  ->  LEAP          (2020, 2024, 2028)
+   otherwise           ->  NOT leap      (2023, 2025)
+   ```
 
-        if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)) {
-            printf("%d is a Leap Year.\n", year);
-        } else {
-            printf("%d is NOT a Leap Year.\n", year);
-        }
-        return 0;
-    }
-    ```
+   Why the century exception exists
+   - A solar year is about **365.2422** days, not 365.25. Adding one day every four years over-corrects by about 11 minutes a year, which drifts by about **3 days every 400 years**.
+   - So the Gregorian calendar **removes 3 leap days per 400 years** by skipping the centuries not divisible by 400. That gives an average year of exactly 365.2425 days — accurate to about one day in 3,300 years.
+
+   C program
+   ```c
+   #include <stdio.h>
+   #include <stdbool.h>
+
+   bool isLeapYear(int year) {
+       if (year % 400 == 0) return true;    /* 2000, 2400 -> leap     */
+       if (year % 100 == 0) return false;   /* 1900, 2100 -> not leap */
+       return (year % 4 == 0);              /* 2024 -> leap           */
+   }
+
+   int main(void) {
+       int year;
+       printf("Enter a year: ");
+       scanf("%d", &year);
+
+       if (isLeapYear(year))
+           printf("%d is a Leap Year.\n", year);
+       else
+           printf("%d is NOT a Leap Year.\n", year);
+       return 0;
+   }
+   ```
+
+   The same in one condition
+   ```c
+   if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+       printf("Leap Year\n");
+   ```
+
+   Java version
+   ```java
+   import java.util.Scanner;
+
+   public class LeapYear {
+       public static boolean isLeapYear(int year) {
+           return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+       }
+
+       public static void main(String[] args) {
+           Scanner sc = new Scanner(System.in);
+           System.out.print("Enter a year: ");
+           int year = sc.nextInt();
+           System.out.println(year + (isLeapYear(year) ? " is a Leap Year."
+                                                       : " is NOT a Leap Year."));
+       }
+   }
+   ```
+   - Java also has a built-in: `java.time.Year.isLeap(year)`.
+
+   Test cases
+
+| Year | ÷400 | ÷100 | ÷4 | Result | Why |
+|---|---|---|---|---|---|
+| **2000** | yes | — | — | **Leap** | divisible by 400 |
+| **1900** | no | yes | yes | **Not leap** | century, but not by 400 |
+| **2024** | no | no | yes | **Leap** | divisible by 4, not a century |
+| **2023** | no | no | no | **Not leap** | not divisible by 4 |
+| **2100** | no | yes | yes | **Not leap** | century, not by 400 |
+
+   Points to note
+   - **The order of the tests matters.** Checking `year % 4` first and stopping there gives the wrong answer for 1900 and 2100 — the single most common mistake in this question.
+   - Complexity: **time `O(1)`, space `O(1)`** — just three modulo operations.
+   - A leap year has **366 days**, with 29 February added.
 
 ### AI Search Algorithms (1)
 
 1. **Write down the difference between informed and uninformed search algorithm.** *[Dhaka Power Distribution Company (DPDC) Post: Junior Assistant Manager Exam Taker: BUET Date: 27.06.2025 [bitbox it book 82]]*
 
-Answer:
 
-    | Feature | Uninformed (Blind) Search | Informed (Heuristic) Search |
-    |---|---|---|
-    | Knowledge Used | Uses only problem definition and state domain; no domain heuristics | Uses domain-specific knowledge and heuristic evaluation function $h(n)$ |
-    | Search Efficiency | Lower efficiency; traverses search tree systematically | High efficiency; guides traversal toward the most promising nodes |
-    | Time & Space Complexity | Generally higher time and memory consumption ($O(b^d)$) | Significantly reduced search space and lower average execution time |
-    | Direction of Search | Searches blindly without knowing distance to goal | Evaluates cost and estimates remaining distance to goal state |
-    | Algorithms | BFS (Breadth-First), DFS (Depth-First), Uniform Cost Search (UCS) | A* Search, Greedy Best-First Search, Hill Climbing, IDA* |
+   Answer:
+
+   The definitions
+   - An **uninformed search** (also called **blind search**) uses **only the problem definition** — the start state, the possible moves and the goal test. It has **no idea** whether one state is closer to the goal than another, so it explores systematically in a fixed order.
+   - An **informed search** (also called **heuristic search**) additionally uses a **heuristic function `h(n)`** — an estimate of the cost from state `n` to the goal. It uses that estimate to explore the **most promising** states first.
+
+   The difference in one picture
+   ```
+   UNINFORMED : "try every road out of this junction, in order"
+                it will find the city eventually, having walked most of the map
+
+   INFORMED   : "the city is north-east, so try the north-east road first"
+                it heads roughly the right way and walks far less
+   ```
+
+| Point | **Uninformed (Blind) Search** | **Informed (Heuristic) Search** |
+|---|---|---|
+| Extra knowledge used | **none** beyond the problem definition | a **heuristic** `h(n)` estimating the distance to the goal |
+| How it chooses | a fixed, systematic order | the most promising node first |
+| Efficiency | explores many useless states | explores far fewer — the search space is pruned |
+| Speed | slower | **faster**, usually by a large factor |
+| Memory | usually less per node | more — it stores heuristic values and a priority queue |
+| Optimality | guaranteed by some (BFS on unit costs, UCS) | guaranteed by A\* **if the heuristic is admissible** |
+| Completeness | BFS and UCS are complete; DFS is not | A\* is complete on a finite graph |
+| Applies to | small or simple problems; when no heuristic exists | large search spaces where a good heuristic is available |
+| Also called | blind search | heuristic search |
+| **Examples** | **BFS**, **DFS**, **Uniform Cost Search (UCS)**, Depth-Limited Search (DLS), **Iterative Deepening DFS (IDDFS)**, bidirectional search | **A\***, **Greedy Best-First Search**, AO\*, Hill Climbing, Beam Search |
+
+   What a heuristic is, concretely
+   - In route finding, `h(n)` is usually the **straight-line distance** from `n` to the destination. It is easy to compute and never over-estimates the real road distance — which is exactly the property A\* needs.
+   - A heuristic is **admissible** if it never over-estimates the true remaining cost. With an admissible heuristic, **A\* is guaranteed to find the optimal path**.
+   - A\* chooses the node with the smallest `f(n) = g(n) + h(n)`, where `g(n)` is the cost already spent and `h(n)` the estimate of what remains.
+   - Setting `h(n) = 0` turns A\* into Uniform Cost Search — which shows that uninformed search is simply **informed search with no information**.
+
+   Points to note
+   - The one-line distinction: **uninformed search knows where it has been; informed search also has an opinion about where to go next.**
+   - A heuristic is only useful if it is **cheap to compute**. A perfect but expensive heuristic can be slower overall than no heuristic at all.
+   - **Greedy best-first** uses `h(n)` alone and is fast but **not optimal**; **A\*** uses `g(n) + h(n)` and is optimal with an admissible heuristic. That is the pair examiners most often ask to be separated.
 
 ### Sustainable Development Goals (SDG) (2)
 
 1. **Number of SDGs (Sustainable Development Goals)?** *[Bangladesh Computer Council (BCC) Post: AP/Technical Writer (TW), ANE Marks: 80; Date: 18 Oct 2025 [bitbox it book 238]]*
 
-Answer:
-    - Total number of SDGs = 17 Goals (comprising 169 specific targets).
-    - Adopted by the United Nations General Assembly in September 2015 under the 2030 Agenda for Sustainable Development (2016–2030).
+
+   Answer: (This is a general-knowledge question that appears inside the programming-languages paper.)
+
+   **There are 17 Sustainable Development Goals (SDGs).**
+
+   The key figures
+
+| Item | Value |
+|---|---|
+| **Goals** | **17** |
+| **Targets** | **169** |
+| Indicators | about **231** unique indicators |
+| Adopted | **25 September 2015**, at the UN Summit in New York |
+| Adopted by | all **193** UN member states |
+| Document | *"Transforming our World: the 2030 Agenda for Sustainable Development"* |
+| Period | **2016 – 2030** |
+| Predecessor | the **Millennium Development Goals (MDGs)**, 8 goals, 2000–2015 |
+
+   The 17 goals
+
+| # | Goal |
+|---|---|
+| 1 | No Poverty |
+| 2 | Zero Hunger |
+| 3 | Good Health and Well-being |
+| 4 | Quality Education |
+| 5 | Gender Equality |
+| 6 | Clean Water and Sanitation |
+| 7 | Affordable and Clean Energy |
+| 8 | Decent Work and Economic Growth |
+| 9 | Industry, Innovation and Infrastructure |
+| 10 | Reduced Inequalities |
+| 11 | Sustainable Cities and Communities |
+| 12 | Responsible Consumption and Production |
+| 13 | Climate Action |
+| 14 | Life Below Water |
+| 15 | Life on Land |
+| 16 | Peace, Justice and Strong Institutions |
+| 17 | **Partnerships for the Goals** |
+
+   Points to note
+   - The three numbers most often asked together: **17 goals, 169 targets, 2030 deadline.**
+   - The goals cover the **three dimensions** of sustainable development together — **economic, social and environmental** — and the UN states they are "integrated and indivisible", meaning progress on one should not come at the cost of another.
+   - The guiding principle of the 2030 Agenda is **"Leave no one behind."**
+   - **Goal 17** is different in kind from the rest: it is about the **means** — finance, technology, capacity building and global partnership — needed to reach the other 16.
 
 2. **SDG বা “Sustainable Development Goal” কী?** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 331]]*
 
-Answer:
-    এসডিজি (SDG - Sustainable Development Goals / টেকসই উন্নয়ন অভীষ্ট):
-    - ২০১৫ সালের ২৫ সেপ্টেম্বর জাতিসংঘের সাধারণ অধিবেশনে গৃহীত বৈশ্বিক রূপরেখা, যা ২০১৬ থেকে ২০৩০ সাল পর্যন্ত বিশ্বব্যাপী দারিদ্র্য দূরীকরণ, জলবায়ু পরিবর্তন মোকাবেলা এবং অর্থনৈতিক সমৃদ্ধি ও বৈষম্যহীন সমাজ বিনির্মাণের লক্ষ্যে প্রণীত হয়েছে।
-    - মূল বৈশিষ্ট্য: ১৭টি সুনির্দিষ্ট লক্ষ্য (Goals), ১৬৯টি সহযোগী লক্ষ্যমাত্রা (Targets) এবং ২৩২টি বৈশ্বিক সূচক অন্তর্ভুক্ত।
-    - প্রধান অভীষ্টসমূহ: দারিদ্র্যমুক্তি, ক্ষুধা নিরসন, সুস্বাস্থ্য ও কল্যাণ, মানসম্মত শিক্ষা, লিঙ্গ সমতা, নিরাপদ পানি ও স্যানিটেশন, সাশ্রয়ী ও দূষণমুক্ত জ্বালানি এবং জলবায়ু কার্যক্রম।
+
+   Answer: (এটি সাধারণ জ্ঞানের প্রশ্ন, প্রোগ্রামিং ল্যাঙ্গুয়েজের ফাইলে ভুল করে এসেছে।)
+
+   **SDG (Sustainable Development Goal) কী**
+   - **টেকসই উন্নয়ন অভীষ্ট (SDG)** হলো জাতিসংঘ কর্তৃক গৃহীত **১৭টি বৈশ্বিক লক্ষ্যমাত্রার** একটি সমন্বিত কাঠামো, যার উদ্দেশ্য **২০৩০ সালের মধ্যে** দারিদ্র্য দূর করা, বৈষম্য কমানো, এবং পৃথিবীকে জলবায়ু পরিবর্তন থেকে রক্ষা করা।
+   - **"টেকসই উন্নয়ন" (Sustainable Development)** বলতে বোঝায় — *এমন উন্নয়ন যা ভবিষ্যৎ প্রজন্মের চাহিদা পূরণের সক্ষমতা নষ্ট না করে বর্তমান প্রজন্মের চাহিদা পূরণ করে* (ব্রান্টল্যান্ড কমিশন, ১৯৮৭)।
+
+   মূল তথ্য
+
+| বিষয় | তথ্য |
+|---|---|
+| **মোট অভীষ্ট (Goals)** | **১৭টি** |
+| **লক্ষ্যমাত্রা (Targets)** | **১৬৯টি** |
+| সূচক (Indicators) | প্রায় **২৩১টি** |
+| গৃহীত হয় | **২৫ সেপ্টেম্বর ২০১৫**, নিউ ইয়র্কে জাতিসংঘ সম্মেলনে |
+| গ্রহণকারী | জাতিসংঘের **১৯৩টি** সদস্য রাষ্ট্র |
+| দলিলের নাম | *"Transforming our World: the 2030 Agenda for Sustainable Development"* |
+| মেয়াদ | **২০১৬ – ২০৩০** |
+| পূর্বসূরি | **MDG (সহস্রাব্দ উন্নয়ন লক্ষ্যমাত্রা)** — ৮টি লক্ষ্য, ২০০০–২০১৫ |
+
+   ১৭টি অভীষ্ট
+
+| # | অভীষ্ট |
+|---|---|
+| ১ | দারিদ্র্যের অবসান |
+| ২ | ক্ষুধামুক্তি |
+| ৩ | সুস্বাস্থ্য ও কল্যাণ |
+| ৪ | মানসম্মত শিক্ষা |
+| ৫ | লিঙ্গ সমতা |
+| ৬ | নিরাপদ পানি ও স্যানিটেশন |
+| ৭ | সাশ্রয়ী ও পরিচ্ছন্ন জ্বালানি |
+| ৮ | শোভন কাজ ও অর্থনৈতিক প্রবৃদ্ধি |
+| ৯ | শিল্প, উদ্ভাবন ও অবকাঠামো |
+| ১০ | অসমতার হ্রাস |
+| ১১ | টেকসই নগর ও জনপদ |
+| ১২ | পরিমিত ভোগ ও উৎপাদন |
+| ১৩ | জলবায়ু বিষয়ক পদক্ষেপ |
+| ১৪ | জলজ জীবন |
+| ১৫ | স্থলজ জীবন |
+| ১৬ | শান্তি, ন্যায়বিচার ও কার্যকর প্রতিষ্ঠান |
+| ১৭ | অভীষ্ট অর্জনে অংশীদারিত্ব |
+
+   তিনটি মাত্রা
+   - SDG একসঙ্গে **অর্থনৈতিক, সামাজিক ও পরিবেশগত** — এই তিন মাত্রাকে ধারণ করে, এবং জাতিসংঘের ভাষায় এগুলো "integrated and indivisible", অর্থাৎ একটির অগ্রগতি অন্যটির ক্ষতি করে হওয়া উচিত নয়।
+   - মূলমন্ত্র: **"Leave No One Behind"** — কাউকে পিছনে ফেলে নয়।
+
+   মনে রাখার মতো
+   - পরীক্ষায় সবচেয়ে বেশি জিজ্ঞাসিত তিনটি সংখ্যা: **১৭টি অভীষ্ট, ১৬৯টি লক্ষ্যমাত্রা, ২০৩০ সাল**।
+   - **১৭ নম্বর অভীষ্ট** বাকিগুলোর থেকে ভিন্ন প্রকৃতির — এটি অন্য ১৬টি অর্জনের **উপায়** (অর্থায়ন, প্রযুক্তি, সক্ষমতা ও বৈশ্বিক অংশীদারিত্ব) নিয়ে।
+   - বাংলাদেশে SDG বাস্তবায়ন সমন্বয়ের দায়িত্ব **প্রধানমন্ত্রীর কার্যালয়ের SDG বিষয়ক মুখ্য সমন্বয়কের** এবং **পরিকল্পনা কমিশনের**।
 
 ### RSA Algorithm & Cryptography (1)
 
 1. **Write the RSA Algorithm used for public key cryptography.** *[ICB Asset Management Company Ltd Assistant Programmer; Date: 01 January 2024 Exam taker: FBS, DU; Marks: Non:50 Tech:50 [bitbox it book 318-319]]*
 
-Answer:
-    The RSA algorithm is an asymmetric cryptographic algorithm based on the computational difficulty of factoring the product of two large prime numbers.
 
-    Step-by-Step Procedure:
-    - Step 1 (Select Primes): Choose two large distinct prime numbers $p$ and $q$.
-    - Step 2 (Compute Modulus): Calculate $n = p \times q$. The value $n$ forms the modulus for both public and private keys.
-    - Step 3 (Euler's Totient): Calculate $\phi(n) = (p - 1)(q - 1)$.
-    - Step 4 (Public Exponent $e$): Choose an integer $e$ such that $1 < e < \phi(n)$ and $\gcd(e, \phi(n)) = 1$ (typically $e = 65537$).
-    - Step 5 (Private Exponent $d$): Calculate $d$ as the modular multiplicative inverse:
-      $$d \equiv e^{-1} \pmod{\phi(n)} \implies d \times e \equiv 1 \pmod{\phi(n)}$$
-    - Key Pairs:
-      - Public Key: $(e, n)$ (distributed openly for encryption)
-      - Private Key: $(d, n)$ (kept secret for decryption)
-    - Encryption: Given plaintext message $M$ ($M < n$):
-      $$C = M^e \bmod n$$
-    - Decryption: Given ciphertext $C$:
-      $$M = C^d \bmod n$$
+   Answer: **RSA** (Rivest–Shamir–Adleman, 1977) is the best-known **asymmetric** (public-key) algorithm. Its security rests on one fact: **multiplying two large primes is easy, but factoring the product back into those primes is computationally infeasible.**
+
+   Step 1 — key generation
+   ```
+   1. Choose two large PRIME numbers, p and q.  Keep them SECRET.
+   2. Compute  n = p x q                        (the "modulus", public)
+   3. Compute  phi(n) = (p - 1) x (q - 1)       (Euler's totient, secret)
+   4. Choose e such that  1 < e < phi(n)  and  gcd(e, phi(n)) = 1
+                                                (the public exponent)
+   5. Compute d such that  (d x e) mod phi(n) = 1
+                                                (d is the modular inverse of e)
+   6. PUBLIC  KEY = (n, e)     -> published to everyone
+      PRIVATE KEY = (n, d)     -> never leaves the owner
+      Then DESTROY p, q and phi(n).
+   ```
+
+   Step 2 — encryption and decryption
+   $$C = M^{e} \bmod n \qquad\text{(encrypt with the receiver's PUBLIC key)}$$
+   $$M = C^{d} \bmod n \qquad\text{(decrypt with the receiver's PRIVATE key)}$$
+   - `M` is the message as a number, and it must satisfy `M < n`.
+
+   Worked example with small numbers
+   ```
+   1. p = 3,  q = 11                 (small, for illustration only)
+   2. n   = 3 x 11 = 33
+   3. phi = (3-1)(11-1) = 2 x 10 = 20
+   4. e   = 7        gcd(7, 20) = 1  ok
+   5. d   : (d x 7) mod 20 = 1  ->  d = 3,  because 3 x 7 = 21, 21 mod 20 = 1
+   6. Public key (33, 7)   Private key (33, 3)
+
+   Encrypt M = 2 :  C = 2^7 mod 33 = 128 mod 33 = 29
+   Decrypt C = 29:  M = 29^3 mod 33 = 24389 mod 33 = 2   <- the original message
+   ```
+
+   Why it is secure
+   - An attacker sees only the **public** values `n` and `e`. To find `d` they would need `φ(n)`, and to find `φ(n)` they would need `p` and `q` — that is, they would have to **factor `n`**.
+   - Factoring a 2048-bit `n` is beyond any known classical computer. The whole of RSA rests on that one asymmetry.
+
+   Key sizes in practice
+   - 1024-bit keys are **no longer considered safe**; **2048-bit** is the current minimum and **4096-bit** is used for long-lived keys. The tiny primes in the example above would be factored instantly.
+
+   Uses
+   - **TLS/HTTPS** — the certificate and, in older cipher suites, the key exchange.
+   - **Digital signatures** — sign with the private key, verify with the public key.
+   - **PGP/GPG** email encryption, **SSH** keys, software signing, online banking and e-commerce.
+
+   Limitations
+   - **Slow** — roughly 1000× slower than AES, so it is never used on bulk data. In practice RSA encrypts only a short **AES session key**, and AES encrypts the data. This is **hybrid cryptography**.
+   - Needs **large keys**, which cost computation, storage and bandwidth.
+   - Vulnerable to **side-channel attacks** (timing, power analysis) if implemented carelessly, and to **padding-oracle** attacks without proper padding (OAEP).
+   - **Quantum vulnerable** — Shor's algorithm would factor `n` efficiently on a large quantum computer, which is why post-quantum algorithms are being standardised.
+
+   Points to note
+   - The reversal worth memorising: **encrypt with the receiver's public key; sign with the sender's private key.**
+   - Textbook RSA as written above is **not** safe on its own: real implementations always add **padding (OAEP for encryption, PSS for signatures)**, because raw RSA is deterministic and therefore leaks information.
+   - **ECC** (elliptic-curve cryptography) gives the same security as RSA with far smaller keys — a 256-bit ECC key is about as strong as a 3072-bit RSA key — so new systems increasingly prefer it.
 
 ### English Grammar Correction (1)
 
