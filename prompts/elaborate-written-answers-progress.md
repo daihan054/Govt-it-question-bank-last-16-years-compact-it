@@ -27,8 +27,8 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **11 / 24** |
-| Questions elaborated | **2248 / 3500** |
+| Files done | **12 / 24** |
+| Questions elaborated | **2261 / 3500** |
 | Mermaid blocks removed | **231 / 259** |
 | Images in `written-answers/images/` | **75** |
 
@@ -70,8 +70,8 @@ For **every single question**, in this order:
 | 9 | 3 | algorithm.md | 146 | 4 | **done** | — |
 | 10 | 3 | cloud-computing.md | 39 | 8 | **done** | — |
 | 11 | 3 | compiler-and-toc.md | 26 | 6 | **done** | — |
-| 12 | 3 | programming-languages.md | 13 | 0 | **next** | |
-| 13 | 4 | data-structure.md | 103 | 0 | todo | |
+| 12 | 3 | programming-languages.md | 13 | 0 | **done** | — |
+| 13 | 4 | data-structure.md | 103 | 0 | **next** | |
 | 14 | 4 | dld.md | 158 | 2 | todo | |
 | 15 | 4 | electrical-and-electronics.md | 41 | 3 | todo | |
 | 16 | 4 | image-processing.md | 7 | 2 | todo | |
@@ -99,6 +99,7 @@ For **every single question**, in this order:
 | algorithm.md | 146 | 187 → **257** | 51 → **0** | 4 → **0** | 0 |
 | cloud-computing.md | 39 | 247 → **272** | 2 → **0** | 8 → **0** | 5 |
 | compiler-and-toc.md | 26 | 264 → **291** | 0 → **0** | 6 → **0** | 1 |
+| programming-languages.md | 13 | 250 → **327** | 5 → **0** | 0 → **0** | 0 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -342,6 +343,14 @@ Fixed in its own commit, separately from the answer file, as the plan recommende
 row, the TOC anchor (`#compiler-design--theory-of-computation-0`) and the count report. The prefix
 was added, the TOC regenerated with the CLAUDE.md reference script, and the report's three totals
 updated. The written/ folder now counts **3500** questions and matches its report exactly.
+
+GfG pages read for `programming-languages.md`: Difference Between Informed and Uninformed Search
+in AI · RSA Algorithm in Cryptography · C Program to Check Leap Year. The SDG answers were
+web-researched against the UN 2030 Agenda, as the plan requires for non-IT strays.
+
+Wave 3 is now complete. With `programming-languages.md` the file list reaches the point where the
+remaining IT files were already deep, so wave 4 is a top-up pass: mermaid removal and gap filling
+rather than rewriting.
 
 ## Verification used
 
