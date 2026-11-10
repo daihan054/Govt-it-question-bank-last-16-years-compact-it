@@ -303,16 +303,43 @@ Answer: A `microprocessor` contains only the CPU — the ALU, control unit and r
 
 6. **Differentiate between a microprocessor and a microcontroller.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
-   Answer:
-   | Point | Microprocessor | Microcontroller |
-   |---|---|---|
-   | Definition | CPU on one chip | CPU + RAM + ROM + I/O + timers on one chip |
-   | Use | General-purpose computing | Specific embedded tasks |
-   | Memory and I/O | External chips needed | Built in |
-   | Cost and power | Higher | Lower |
-   | Speed | High (GHz range) | Lower (MHz range) |
-   | Architecture | Usually Von Neumann | Usually Harvard |
-   | Example | Intel Core i7, in a laptop | 8051, AVR, in a washing machine |
+
+   Answer: Both contain a CPU, but a **microprocessor is only the CPU**, while a **microcontroller is a whole small computer on one chip**.
+
+   ```
+   MICROPROCESSOR                       MICROCONTROLLER
+   +--------------+                     +----------------------------------+
+   |     CPU      |                     |  CPU   RAM   ROM/Flash           |
+   +--------------+                     |  Timers  I/O ports  ADC          |
+      |   |   |                         |  Serial port  Interrupt ctrl     |
+      v   v   v                         +----------------------------------+
+    RAM ROM I/O   <- all EXTERNAL chips      everything on ONE chip
+   ```
+
+| Point | **Microprocessor** | **Microcontroller** |
+|---|---|---|
+| **Definition** | the **CPU on a single chip** | **CPU + RAM + ROM + I/O + timers** on a single chip |
+| Also called | the "brain" of a computer | a "computer on a chip", or an embedded controller |
+| **Memory and I/O** | **external** chips are required | **built in** |
+| Purpose | **general purpose** — runs any program | **a specific, fixed task** |
+| **Architecture** | usually **Von Neumann** (one bus, shared code and data memory) | usually **Harvard** (separate code and data buses, so fetch and execute overlap) |
+| **Speed** | high — GHz range | lower — typically MHz |
+| **Cost** | higher, and the external chips add more | **lower** — one chip is the whole system |
+| **Power** | higher | **very low**; usually has sleep modes |
+| Instruction set | large and complex (CISC) | small and simple, often RISC |
+| Bit width | 32 or 64 bit | 8, 16 or 32 bit |
+| Operating system | normally runs one (Windows, Linux) | usually **bare metal** or a small RTOS |
+| Board size | large — needs a motherboard | tiny — often the whole product |
+| **Example** | Intel Core i7, AMD Ryzen — in a **laptop** | 8051, AVR, PIC, ARM Cortex-M, ESP32 — in a **washing machine**, a microwave, a car's engine controller |
+
+   The difference that explains all the others
+   - A microprocessor is built for **maximum performance on unknown future work**, so it is fast, expensive, power-hungry and needs outside memory.
+   - A microcontroller is built for **one known job, cheaply and reliably**, so it trades speed for **integration, low cost and low power**.
+
+   Points to note
+   - The Harvard architecture is not a detail: separate instruction and data buses let a microcontroller **fetch the next instruction while executing the current one**, which is why an 8-bit controller at 16 MHz can still meet real-time deadlines.
+   - A **Raspberry Pi** uses a microprocessor and boots Linux; an **Arduino** uses a microcontroller and runs one program forever. That pair is the clearest everyday illustration.
+   - Modern **SoCs** (System on Chip) blur the line — a phone chip has a powerful CPU *plus* GPU, memory controller and radios on one die.
 
 ### Registers & Flag Register (6)
 
@@ -667,13 +694,16 @@ Answer: (Answered in English, as required for IT topics.) The `Arithmetic Logic 
                  or register)
    ```
 
-   ```mermaid
-   flowchart LR
-       A[Register A] --> ALU
-       B[Register B] --> ALU
-       C[Control Unit<br/>opcode] --> ALU
-       ALU --> D[Result to accumulator]
-       ALU --> E[Flag register<br/>Z C S O P]
+   ```
+   Data flow into and out of the ALU
+
+     Register A ----+
+                    |            opcode / control signals
+     Register B ----+--> [ A L U ] <---------------------- Control Unit
+                           |    |
+                           |    +--> Flag register   Z  C  S  O  P
+                           v
+                    Result to the accumulator / a register
    ```
 
    How it works, step by step
@@ -852,14 +882,24 @@ Answer: (Answered in English, as required for IT topics.) Main function of the C
               Main memory              I/O devices
     ```
 
-    ```mermaid
-    flowchart LR
-        M[Main memory] -->|instruction| CU[Control Unit]
-        CU -->|control signals| ALU
-        R[Registers] <--> ALU
-        CU --> R
-        ALU -->|result| R
-        R -->|data| M
+    ```
+    How the parts cooperate inside the CPU
+
+        Main memory
+             |  instruction fetched
+             v
+      +---------------+   control signals   +---------+
+      | CONTROL UNIT  |-------------------->|   ALU   |
+      +---------------+                     +---------+
+             |                                 ^    |
+             | control                   data  |    | result
+             v                                 |    v
+      +------------------------------------------------+
+      |                   REGISTERS                     |
+      +------------------------------------------------+
+             ^                                      |
+             |  data read                           |  data written
+             +------------ Main memory  <-----------+
     ```
 
     How the parts cooperate
@@ -950,15 +990,22 @@ Answer: The `central processing unit (CPU)` executes the instructions of a progr
             Main memory                      I/O devices
     ```
 
-    ```mermaid
-    flowchart LR
-        MEM[Main memory] -->|instruction| CU[Control Unit]
-        CU -->|control signals| ALU
-        CU --> REG[Registers]
-        REG <--> ALU
-        ALU -->|result + flags| REG
-        REG <-->|data| MEM
-        CU --> IO[I/O devices]
+    ```
+    The CPU and what it talks to
+
+        Main memory  ----- instruction ----->  +----------------+
+                                               | CONTROL UNIT   |
+             ^                                 +----------------+
+             |                                   |     |      |
+             | data                      control |     |      | control
+             |                                   v     v      v
+             |                           +---------+ +------+ +-----+
+             |                           |   ALU   | | REGS | | I/O |
+             |                           +---------+ +------+ +-----+
+             |                                ^  |      ^
+             |                           data |  | result|
+             |                                +--+-------+
+             +------------------- data -----------+
     ```
 
     1. Arithmetic Logic Unit (ALU)
@@ -1407,14 +1454,25 @@ Answer: (Answered in English, as required for IT topics.) A `system bus` is the 
                          +-----+ +-----+ +-------+ +-------+ +-------+
     ```
 
-    ```mermaid
-    flowchart LR
-        CPU -->|address| MEM[Memory]
-        CPU -->|address| IO[I/O devices]
-        CPU <-->|data| MEM
-        CPU <-->|data| IO
-        CPU -->|control| MEM
-        CPU -->|control| IO
+    ```
+    The three system buses
+
+                        +-------------------+
+                        |        CPU        |
+                        +-------------------+
+                          |        |       ^
+            ADDRESS bus   |   CONTROL bus  |  DATA bus
+            (one way,     |   (one way,    |  (TWO ways)
+             CPU -> out)  |    CPU -> out) |
+                          v        v       |
+            +-------------+--------+-------+-------------+
+            |             |                |             |
+          RAM / ROM    I/O devices       DMA controller  ...
+
+    ADDRESS bus : WHERE   - which memory location or port.  Unidirectional.
+    DATA bus    : WHAT    - the value itself.               Bidirectional.
+    CONTROL bus : WHEN /  - READ, WRITE, clock, interrupt,  Mostly one way,
+                  HOW       bus request/grant.              some lines inward.
     ```
 
     A memory read, step by step
@@ -1654,15 +1712,48 @@ Answer: The `data bus width` is how many bits the processor transfers at once. T
 
 4. **What is a 32-bit microprocessor? Explain its key characteristics.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
-   Answer: A 32-bit microprocessor processes 32 bits of data at a time. Its ALU and registers are 32 bits wide. Intel 80386 (1985) was the first 32-bit x86 chip.
-   - Key characteristics:
-     - 32-bit data bus and 32-bit address bus
-     - Can address 2^32 = 4 GB of physical memory
-     - 32-bit protected mode, multitasking support
-     - Virtual memory through paging (32-bit virtual address to 32-bit physical address)
-     - Later chips (80486) added on-chip cache, instruction pipelining and a built-in math coprocessor
-     - Backward compatible with older 16-bit code (8086)
-   - Examples: Intel 80386, 80486; Pentium kept the 32-bit address bus but widened the data bus to 64 bits.
+
+   Answer: A **32-bit microprocessor** is one whose **ALU, registers and data bus are 32 bits wide**, so it processes **32 bits of data in a single operation**. The **Intel 80386** (1985) was the first 32-bit x86 processor.
+
+   What "32-bit" actually refers to
+   - **Register and ALU width** — 32 bits of data handled per operation. This is the defining meaning.
+   - **Data bus width** — 32 bits moved to or from memory at a time.
+   - **Address bus width** — 32 bits of address, which fixes the memory limit.
+
+   Key characteristics
+
+| Characteristic | Detail |
+|---|---|
+| **Word size** | **32 bits** (4 bytes) per operation |
+| **Registers** | 32-bit general-purpose registers (`EAX`, `EBX`, `ECX`, `EDX` …) |
+| **Data bus** | 32 bits |
+| **Address bus** | 32 bits |
+| **Addressable memory** | **2³² = 4,294,967,296 bytes = 4 GB** |
+| **Integer range** | signed −2,147,483,648 … +2,147,483,647; unsigned 0 … 4,294,967,295 |
+| **Protected mode** | 32-bit protected mode with **segmentation and paging**, hardware memory protection and **multitasking** |
+| **Virtual memory** | paging maps a 32-bit virtual address onto a 32-bit physical address |
+| **Operating modes (80386)** | Real mode (20-bit, 1 MB, 8086-compatible, the mode at power-on), Protected mode, Virtual 8086 mode, System Management mode |
+| **Backward compatibility** | runs 16-bit 8086/80286 code unchanged |
+| **Later additions** | the 80486 added **on-chip cache**, **instruction pipelining** and a built-in **math coprocessor (FPU)** |
+
+   Why the 4 GB limit matters
+   ```
+   2^32 bytes = 4,294,967,296 bytes = 4 GB
+
+   This is a HARD ceiling: a 32-bit address simply cannot name
+   a byte beyond 4 GB. It is why 32-bit Windows cannot use 8 GB
+   of RAM however much is installed, and why the industry moved
+   to 64-bit, where 2^64 = about 16 exabytes.
+   ```
+
+   Examples
+   - **Intel 80386** (the first), **80486**, early **Pentium** — note that the Pentium kept a **32-bit address bus** but widened the **data bus to 64 bits**, so it is still called a 32-bit processor. The classification follows the **register and address** width, not the data bus.
+   - ARM Cortex-A7 / Cortex-M4 are 32-bit; most microcontrollers today are 32-bit.
+
+   Points to note
+   - "32-bit" describes the **register and address width**, not the number of pins or the data-bus width. Getting this distinction right is what the question is testing.
+   - A 32-bit processor is **faster than a 16-bit one** for large numbers, because a 32-bit addition takes one instruction instead of several.
+   - **PAE** (Physical Address Extension) let some 32-bit chips address more than 4 GB of *physical* memory, but a single process was still limited to a 4 GB virtual address space.
 
 ### GPU (3)
 
@@ -1902,18 +1993,30 @@ Answer: What DMA is
     - `DMA (Direct Memory Access)` lets an I/O device transfer data `directly to/from main memory` without the CPU handling each byte — a separate `DMA controller (DMAC)` takes over the buses and performs the transfer while the CPU does other work.
 
     How it works
-    ```mermaid
-    sequenceDiagram
-        participant IO as I/O Device
-        participant DMAC as DMA Controller
-        participant CPU
-        participant MEM as Memory
-        CPU->>DMAC: 1. Initialise (source, destination, count, direction)
-        IO->>DMAC: 2. DMA request (DREQ)
-        DMAC->>CPU: 3. HOLD - request the bus
-        CPU->>DMAC: 4. HLDA - bus granted, CPU floats its buses
-        DMAC->>MEM: 5. Transfer data directly, word by word
-        DMAC->>CPU: 6. Interrupt when the count reaches zero
+    ```
+    A DMA transfer, step by step
+
+    CPU            DMA Controller          I/O Device           Memory
+     |                   |                      |                  |
+     |-- 1. initialise ->|                      |                  |
+     |   source, dest,   |                      |                  |
+     |   count, direction|                      |                  |
+     |                   |<-- 2. DREQ ----------|                  |
+     |                   |    (data ready)      |                  |
+     |<-- 3. HOLD -------|                      |                  |
+     |   "give me the bus"                      |                  |
+     |                   |                      |                  |
+     |-- 4. HLDA ------->|                      |                  |
+     |   bus granted;    |                      |                  |
+     |   CPU floats its  |                      |                  |
+     |   address/data/   |                      |                  |
+     |   control buses   |                      |                  |
+     |                   |-- 5. transfer the data directly ------->|
+     |                   |    word by word, no CPU involvement     |
+     |                   |                      |                  |
+     |<-- 6. interrupt --|                      |                  |
+     |   count reached 0 |                      |                  |
+     |   CPU takes the buses back                                  |
     ```
 
     Modes of transfer
@@ -7714,11 +7817,17 @@ Answer: `CISC` and `RISC` are the two design philosophies for a processor's inst
 
    - The "edge" means the outer boundary of the network: the sensor, the camera, the machine, the local gateway or a small server in the same building.
 
-   ```mermaid
-   flowchart LR
-       A[IoT devices<br/>sensors, cameras] --> B[Edge node<br/>local processing]
-       B -->|only summaries<br/>and alerts| C[Cloud data centre]
-       B -->|instant decision| A
+   ```
+   Edge computing in one picture
+
+   IoT devices                  EDGE NODE                   CLOUD
+   sensors, cameras  <------>   local processing  ------>   data centre
+        ^                       at or beside the            long-term
+        |                       device                      storage,
+        |                                                   heavy analytics,
+        +--- instant decision ---+                          ML training
+             (milliseconds)                  only summaries and alerts
+                                             travel onward
    ```
 
    How it differs from cloud computing
