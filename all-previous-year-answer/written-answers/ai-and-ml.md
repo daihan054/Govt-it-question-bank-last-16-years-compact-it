@@ -435,6 +435,51 @@
 
 4. **AI related Question [সম্পূর্ণ প্রশ্ন সংগ্রহ করা সম্ভব হয়নি]** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 229]]*
 
+   Answer: *The full question was not recoverable from the question paper — only that it was an AI-related question in this section. A complete answer to the question most commonly asked in this form is given below: the relationship between Artificial Intelligence, Machine Learning and Deep Learning.*
+
+   **The three terms are nested, not parallel**
+
+```
+   +---------------------------------------------------+
+   |  ARTIFICIAL INTELLIGENCE                           |
+   |  making machines behave intelligently              |
+   |                                                    |
+   |   +--------------------------------------------+   |
+   |   |  MACHINE LEARNING                          |   |
+   |   |  learning patterns from data, not rules    |   |
+   |   |                                            |   |
+   |   |   +------------------------------------+   |   |
+   |   |   |  DEEP LEARNING                     |   |   |
+   |   |   |  multi-layer neural networks       |   |   |
+   |   |   +------------------------------------+   |   |
+   |   +--------------------------------------------+   |
+   +---------------------------------------------------+
+```
+
+   **Artificial Intelligence** is the widest field. Its goal is to make a machine do things that normally need human intelligence — reasoning, planning, understanding language, recognising objects, making decisions. Early AI systems were built mostly from **rules written by people**, worked on small or well-structured data, and used features a human had defined by hand.
+
+   **Machine Learning** is a part of AI. Instead of being told the rules, the program is shown **examples** and works out the pattern itself using statistical models. A spam filter is a good illustration: nobody writes a rule for every spam message; the model is shown thousands of labelled emails and learns what spam tends to look like. ML needs a moderate amount of training data, and a human still does part of the work — choosing and preparing the **features** the model learns from, and tuning it.
+
+   **Deep Learning** is a part of ML that uses **neural networks with many layers**. Its great advantage is that it **finds the useful features by itself**, with very little manual engineering. That is why it works so well on messy, complex data such as images, speech and natural language. The cost is that it needs **very large amounts of data** and much more computing power.
+
+   **Comparison**
+
+| Point | **AI** | **Machine Learning** | **Deep Learning** |
+|---|---|---|---|
+| Scope | the whole field | a subset of AI | a subset of ML |
+| How it works | human-designed rules and logic | learns patterns from data | multi-layer neural networks |
+| Data needed | small or structured | moderate | very large |
+| Feature engineering | manual | partly manual | automatic |
+| Typical methods | search, logic, expert systems | regression, decision trees, SVM | CNN, RNN, transformers |
+| Strength | explainable, works with little data | good balance of accuracy and cost | highest accuracy on complex data |
+
+   **Where they are used:** natural language processing, computer vision and image recognition, speech processing, generative AI, robotics, manufacturing and transport.
+
+   **Points to note**
+
+- **Every deep-learning system is machine learning, and every machine-learning system is AI — but not the reverse.** A rule-based expert system is AI without being ML.
+- The trade-off runs in one direction: as you move inward from AI to DL, you need **more data and more computing power** but **less human feature engineering**, and the model becomes **harder to explain**.
+
 ### Mathematics & Aptitude (3)
 
 1. **Determine which pair of graphs are isomorphic. Justify your answer with reasoning or proof. [সম্পূর্ণ প্রশ্ন সংগ্রহ করা সম্ভব হয়নি]** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 229]]*
