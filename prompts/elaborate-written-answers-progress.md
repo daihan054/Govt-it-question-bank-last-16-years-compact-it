@@ -27,9 +27,9 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **14 / 24** |
-| Questions elaborated | **2522 / 3500** |
-| Mermaid blocks removed | **233 / 259** |
+| Files done | **17 / 24** |
+| Questions elaborated | **2711 / 3500** |
+| Mermaid blocks removed | **244 / 259** |
 | Images in `written-answers/images/` | **75** |
 
 ## How to resume
@@ -73,10 +73,10 @@ For **every single question**, in this order:
 | 12 | 3 | programming-languages.md | 13 | 0 | **done** | — |
 | 13 | 4 | data-structure.md | 103 | 0 | **done** | — |
 | 14 | 4 | dld.md | 158 | 2 | **done** | — |
-| 15 | 4 | electrical-and-electronics.md | 41 | 3 | **next** | |
-| 16 | 4 | image-processing.md | 7 | 2 | todo | |
-| 17 | 4 | microprocessor-and-computer-architecture.md | 141 | 6 | todo | |
-| 18 | 4 | oop.md | 131 | 2 | todo | |
+| 15 | 4 | electrical-and-electronics.md | 41 | 3 | **done** | — |
+| 16 | 4 | image-processing.md | 7 | 2 | **done** | — |
+| 17 | 4 | microprocessor-and-computer-architecture.md | 141 | 6 | **done** | — |
+| 18 | 4 | oop.md | 131 | 2 | **next** | |
 | 19 | 4 | web-technology.md | 79 | 13 | todo | |
 | 20 | 4 | ms-office.md | 1 | 0 | todo | |
 | 21 | 5 | gk.md | 221 | 0 | todo | |
@@ -102,6 +102,9 @@ For **every single question**, in this order:
 | programming-languages.md | 13 | 250 → **327** | 5 → **0** | 0 → **0** | 0 |
 | data-structure.md | 103 | 364 → **376** | 11 → **0** | 0 → **0** | 0 |
 | dld.md | 158 | 334 → **342** | 5 → **0** | 2 → **0** | 0 |
+| electrical-and-electronics.md | 41 | 337 → **337** | 0 → **0** | 3 → **0** | 0 |
+| image-processing.md | 7 | 337 → **337** | 0 → **0** | 2 → **0** | 0 |
+| microprocessor-and-computer-architecture.md | 141 | 394 → **411** | 2 → **0** | 6 → **0** | 0 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -380,6 +383,18 @@ Both K-map answers were re-derived and confirmed correct, but their grouping exp
 rewritten: question 21 had listed **four** groups while its final expression used only three
 (the pair `ABC'` is redundant, because m13 is already inside the quad `C'D`), which would have
 taught a reader to produce a non-minimal cover.
+
+GfG pages read for the wave-4 top-ups: Difference Between Microprocessor and Microcontroller ·
+Operating Modes of 80386 · Evolution of Microprocessors.
+
+`electrical-and-electronics.md`, `image-processing.md` and
+`microprocessor-and-computer-architecture.md` were all already deep (median 337–394 w, almost no
+thin answers), so these were **mermaid-only passes** with a couple of gap fills. All 11 blocks
+became **ASCII**, because every one of them drew a specific signal chain or internal data path —
+an SAR ADC loop, the four stages of A/D conversion, an LDR street-light controller, the
+frequency-domain filtering pipeline, the five Canny steps, the ALU's inputs and flags, the CPU's
+internal cooperation, the three system buses, a DMA handshake, and an edge-computing layout.
+A stock image would have shown a different circuit in every case.
 
 ## Verification used
 
