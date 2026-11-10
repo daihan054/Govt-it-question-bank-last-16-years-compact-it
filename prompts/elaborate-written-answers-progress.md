@@ -27,9 +27,9 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **8 / 24** |
-| Questions elaborated | **2037 / 3500** |
-| Mermaid blocks removed | **213 / 259** |
+| Files done | **9 / 24** |
+| Questions elaborated | **2183 / 3500** |
+| Mermaid blocks removed | **217 / 259** |
 | Images in `written-answers/images/` | **69** |
 
 ## How to resume
@@ -67,8 +67,8 @@ For **every single question**, in this order:
 | 6 | 2 | computer-networks.md | 565 | 25 | **done** | — |
 | 7 | 3 | software-engineering.md | 158 | 71 | **done** | — |
 | 8 | 3 | computer-network-security.md | 205 | 38 | **done** | — |
-| 9 | 3 | algorithm.md | 146 | 4 | **next** | |
-| 10 | 3 | cloud-computing.md | 39 | 8 | todo | |
+| 9 | 3 | algorithm.md | 146 | 4 | **done** | — |
+| 10 | 3 | cloud-computing.md | 39 | 8 | **next** | |
 | 11 | 3 | compiler-and-toc.md | 26 | 6 | todo | |
 | 12 | 3 | programming-languages.md | 13 | 0 | todo | |
 | 13 | 4 | data-structure.md | 103 | 0 | todo | |
@@ -96,6 +96,7 @@ For **every single question**, in this order:
 | computer-networks.md | 565 | 183 → **286** | 208 → **0** | 25 → **0** | 0 |
 | software-engineering.md | 158 | 256 → **416** | 68 → **0** | 71 → **0** | 12 |
 | computer-network-security.md | 205 | 256 → **296** | 68 → **0** | 38 → **0** | 11 |
+| algorithm.md | 146 | 187 → **257** | 51 → **0** | 4 → **0** | 0 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -282,6 +283,30 @@ most probably CTTC, the police Counter Terrorism and Transnational Crime unit), 
 the 2026 cyber law** (sources give both "Cyber Security Act, 2026" and "Cyber Protection Act,
 2026"). Each answer now states the position with its date and says what to check, instead of
 asserting a figure that will be wrong next year.
+
+GfG pages read for `algorithm.md`: Quick Sort · Merge Sort · Bubble Sort · Selection Sort ·
+Binary Search · Difference Between BFS and DFS · Dijkstra's Shortest Path · Kruskal's Algorithm ·
+Prim's vs Kruskal's · Greedy Approach vs Dynamic Programming · Analysis of Algorithms (Asymptotic
+Analysis).
+
+All 4 mermaid blocks were **question-specific graphs** — a BFS tree, a DFS tree and a weighted
+five-node network from one exam question — so all four became ASCII figures. No image fits a graph
+that belongs to one paper only, so none was used.
+
+Three questions had lost their figure or data when the paper was collected: the BFS/DFS binary
+tree, the DFS graph, and the Kruskal MST graph. Each answer now **says so in its first line** and
+then works a standard example through, so the method is still learnable and nothing is silently
+invented. The `<!-- verify -->` marker on "parameterized algorithm" was resolved by giving **both**
+established meanings — generics/templates for code reuse, and fixed-parameter tractability
+(`f(k) · n^O(1)`) in complexity theory — and saying which one an exam phrased around reusability
+wants.
+
+Pattern used for the sorting and searching answers: the rule in plain words → the algorithm →
+a **dry-run table** → the complexity with its **derivation** (not just the final `O(...)`) → a
+"Points to note" carrying the common exam mistake. The recurring mistakes flagged are: swaps versus
+comparisons in bubble sort, `2^n ≥ required` versus `2^n − 2`, that an already sorted array is
+quick sort's **worst** case and insertion sort's **best**, that `O(V + E)` silently assumes an
+adjacency list, and that binary search needs random access so it cannot be used on a linked list.
 
 ## Verification used
 
