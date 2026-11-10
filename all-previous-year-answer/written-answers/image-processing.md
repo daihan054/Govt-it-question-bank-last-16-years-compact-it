@@ -198,12 +198,22 @@ Answer: A `high-pass filter` in the frequency domain keeps the `high frequencies
       7. The result g(x,y) is the sharpened image
    ```
 
-   ```mermaid
-   flowchart LR
-       A[Input image] --> B[2-D FFT]
-       B --> C[Multiply by H u,v]
-       C --> D[Inverse FFT]
-       D --> E[Sharpened image]
+   ```
+   Frequency-domain filtering - the whole pipeline
+
+                     f(x,y)                                g(x,y)
+   Input image  -->  [ 2-D FFT ]  -->  F(u,v)
+                                          |
+                                          |  multiply point by point
+                                          v
+                                   G(u,v) = H(u,v) . F(u,v)
+                                          |                H(u,v) = the filter
+                                          v                (here a Butterworth HPF)
+                                   [ Inverse FFT ]  -->  Sharpened image
+
+   The key idea: convolution in the SPATIAL domain becomes simple
+   point-by-point MULTIPLICATION in the FREQUENCY domain. That is why
+   a large filter mask is far cheaper to apply this way.
    ```
 
    Why Butterworth over the ideal filter
@@ -227,14 +237,23 @@ Answer: The `Canny edge detector` (John F. Canny, 1986) was designed around thre
    3. `Minimal response` (single response per edge) — a real edge is marked only once, not as a thick band. Achieved again by non-maximum suppression, thinning the ridge to one pixel wide.
 
    The five steps that implement these objectives
-   ```mermaid
-   flowchart LR
-       A[Input image] --> B[1. Gaussian smoothing]
-       B --> C[2. Gradient magnitude<br/>and direction]
-       C --> D[3. Non-maximum<br/>suppression]
-       D --> E[4. Double thresholding]
-       E --> F[5. Hysteresis<br/>edge tracking]
-       F --> G[Final edges]
+   ```
+   The five steps of the Canny edge detector
+
+   Input                                                            Final
+   image --> 1. GAUSSIAN  --> 2. GRADIENT   --> 3. NON-MAXIMUM  -->  edges
+             SMOOTHING        magnitude and     SUPPRESSION
+             removes noise    direction         thins the ridge
+                              (Sobel masks)     to 1 pixel
+                                                     |
+                                                     v
+                                            4. DOUBLE THRESHOLDING
+                                               strong / weak / none
+                                                     |
+                                                     v
+                                            5. HYSTERESIS TRACKING
+                                               keep a weak edge only if
+                                               it touches a strong one
    ```
    ```
       1. Smooth with a Gaussian of standard deviation sigma  -> removes noise
