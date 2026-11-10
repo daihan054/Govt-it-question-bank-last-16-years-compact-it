@@ -27,8 +27,8 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **22 / 24** |
-| Questions elaborated | **3243 / 3500** |
+| Files done | **23 / 24** |
+| Questions elaborated | **3359 / 3500** |
 | Mermaid blocks removed | **259 / 259** |
 | Images in `written-answers/images/` | **75** |
 
@@ -81,8 +81,8 @@ For **every single question**, in this order:
 | 20 | 4 | ms-office.md | 1 | 0 | **done** | — |
 | 21 | 5 | gk.md | 221 | 0 | done | 221 answers web-verified & expanded; median 17 -> 140 w; LDC graduation deferred to 2029, 2026 WC result, Ancelotti->Brazil, Lutfur Rahman corrected |
 | 22 | 5 | math.md | 100 | 0 | done | all 100 solutions reworked with formula + why-each-step + verification + pitfalls; median 78 -> 273 w. Flagged: HCF 12/LCM 15 impossible, set identity in Q5 missing a bar, 4 missing-figure questions, boat Q1 underdetermined |
-| 23 | 5 | english.md | 116 | 0 | **next** | |
-| 24 | 5 | bangla.md | 140 | 0 | todo | |
+| 23 | 5 | english.md | 116 | 0 | done | all 116 answers expanded with rules, worked examples and traps; median 104 -> 372 w. Focus writings rebuilt as full essays with verified figures (metro ridership, BTRC subscribers, Bhasan Char numbers, Norway recidivism caveat). Q9/Q11/Q15 left at their stated word limits. Flagged garbled source text in several questions |
+| 24 | 5 | bangla.md | 140 | 0 | **next** | |
 
 ## Per-file results
 
