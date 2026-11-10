@@ -1374,15 +1374,28 @@ Answer: An ADC divides its full-scale input range into `2^n` equal steps and out
 Answer: An `ADC` converts a continuously varying analogue voltage into a binary number. The most common exam circuit is the `successive approximation` type, which is what almost every microcontroller uses.
 
    Complete signal chain
-   ```mermaid
-   flowchart LR
-       A[Analog input] --> B[Anti-aliasing<br/>low-pass filter]
-       B --> C[Sample and Hold]
-       C --> D[Comparator]
-       D --> E[SAR logic]
-       E --> F[Internal DAC]
-       F --> D
-       E --> G[Digital output]
+   ```
+   Complete signal chain of a successive-approximation ADC
+
+   Analog     Anti-aliasing      Sample
+   input ---> low-pass     ---> and      ---+
+              filter            Hold        |
+                                            v
+                                      +-----------+
+                                      | COMPARATOR|
+                                      +-----------+
+                                        ^       |
+                           feedback     |       | "is V_in bigger?"
+                                        |       v
+                                  +----------+  +-----------+   Digital
+                                  | Internal |<-|    SAR    |-> output
+                                  |   DAC    |  |   logic   |   (n bits)
+                                  +----------+  +-----------+
+
+   The loop runs ONCE PER BIT, from the MSB down to the LSB:
+     the SAR guesses a bit, the DAC turns the guess into a voltage,
+     the comparator says "too high" or "too low", and the SAR keeps
+     or clears that bit before moving to the next one.
    ```
 
    Successive Approximation Register (SAR) ADC
@@ -1449,12 +1462,20 @@ Answer: An `ADC` converts a continuously varying analogue voltage into a binary 
 
 Answer: (Answered in English, as required for IT topics.) An `A/D converter` turns a continuously varying analogue voltage into a binary number a computer can process. The conversion has four stages.
 
-   ```mermaid
-   flowchart LR
-       A[Analog signal] --> B[Sampling]
-       B --> C[Quantization]
-       C --> D[Encoding]
-       D --> E[Digital output]
+   ```
+   The four stages of A/D conversion
+
+   Analog                                                        Digital
+   signal  -->  SAMPLING  -->  QUANTIZATION  -->  ENCODING  -->  output
+                   |                |                 |
+         measure at regular    round each sample   write the level
+         intervals f_s         to the nearest      number as an
+         (and hold each        of 2^n allowed      n-bit binary
+         value steady)         levels              number
+
+   Example, 3-bit ADC over 0-8 V  (step = 1 V):
+      sample value 5.3 V  ->  nearest level 5  ->  code 101
+      the 0.3 V thrown away is the QUANTIZATION ERROR
    ```
 
    `Sampling` — the signal is measured at regular intervals, `f(s)` times per second, and a sample-and-hold circuit freezes each value while it is converted. `Nyquist theorem`: f(s) >= 2.f(max) (e.g. speech to 4 kHz sampled at 8 kHz; CD audio to 20 kHz at 44.1 kHz). Breaking this rule makes high frequencies fold back as false low ones — `aliasing` — so an anti-aliasing low-pass filter precedes the sampler.
@@ -1709,13 +1730,32 @@ Answer: The system must turn the street light `off in daylight` and `on in darkn
    ```
 
    Block diagram
-   ```mermaid
-   flowchart LR
-       A[LDR sensor] --> B[Voltage divider]
-       B --> C[Comparator / Schmitt trigger]
-       C --> D[Transistor driver]
-       D --> E[Relay]
-       E --> F[Street lamp 220V]
+   ```
+   Block diagram of the automatic street-light controller
+
+   +---------+    +-----------------+    +--------------------+
+   |   LDR   |--->| Voltage divider |--->| Comparator /       |
+   | sensor  |    | (LDR + R)       |    | Schmitt trigger    |
+   +---------+    +-----------------+    +--------------------+
+     light in       light -> voltage        voltage -> ON/OFF
+                                                     |
+                                                     v
+                                          +--------------------+
+                                          | Transistor driver  |
+                                          +--------------------+
+                                                     |
+                                                     v
+                                          +--------------------+
+                                          |       Relay        |  isolation
+                                          +--------------------+
+                                                     |
+                                                     v
+                                          +--------------------+
+                                          | Street lamp 220 V  |
+                                          +--------------------+
+
+   Daylight -> LDR resistance LOW  -> divider output HIGH -> comparator OFF -> lamp OFF
+   Darkness -> LDR resistance HIGH -> divider output LOW  -> comparator ON  -> lamp ON
    ```
 
    Circuit
