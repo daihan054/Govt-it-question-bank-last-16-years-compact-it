@@ -4917,43 +4917,110 @@ Answer: What polymorphism is
 
 55. **What is compile-time polymorphism in Object-Oriented Programming (OOP)? Explain how it is achieved and illustrate the concept with a suitable code example.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
-    Answer: Compile-time (static) polymorphism means one name, many forms, and the compiler decides which one to call while compiling. It is also called early binding.
-    - How it is achieved:
-      - Method (function) overloading: same method name, different parameter list (number, type or order)
-      - Operator overloading (C++, C#): an operator gets a new meaning for user-defined types
-    - Rule: only a different return type is not enough to overload.
+
+    Answer: **Compile-time polymorphism** — also called **static polymorphism** or **early binding** — means *one name, many forms*, where **the compiler decides which version to call while compiling**, from the arguments written at the call site.
+
+    How it is achieved
+    - **Method (function) overloading** — several methods in the **same class** share a name but have **different parameter lists**.
+    - **Operator overloading** — an operator is given a new meaning for a user-defined type (available in **C++ and C#**; Java supports it only for the built-in `+` on strings).
+    - **Constructor overloading** — the same idea applied to constructors.
+
+    What counts as a different parameter list
+
+| Difference | Valid overload? |
+|---|---|
+| different **number** of parameters — `add(int,int)` vs `add(int,int,int)` | **yes** |
+| different **data types** — `add(int,int)` vs `add(double,double)` | **yes** |
+| different **order** of types — `show(int,String)` vs `show(String,int)` | **yes** |
+| only a different **return type** — `int f()` vs `double f()` | **NO** — this is a compile error |
+| only a different **parameter name** | **NO** |
+
+    - The rule behind the table: the compiler chooses by looking at the **argument list at the call site**, and the return type is not part of that, so it cannot be used to tell two methods apart.
+
+    Code example
     ```java
-       class Calc {
-           int add(int a, int b)           { return a + b; }
-           double add(double a, double b)  { return a + b; }
-           int add(int a, int b, int c)    { return a + b + c; }
+    class Calc {
+        int    add(int a, int b)              { return a + b; }
+        double add(double a, double b)        { return a + b; }
+        int    add(int a, int b, int c)       { return a + b + c; }
+        String add(String a, String b)        { return a + b; }
 
-           public static void main(String[] args) {
-               Calc c = new Calc();
-               System.out.println(c.add(2, 3));       // 5
-               System.out.println(c.add(2.5, 3.5));   // 6.0
-               System.out.println(c.add(1, 2, 3));    // 6
-           }
-       }
+        public static void main(String[] args) {
+            Calc c = new Calc();
+            System.out.println(c.add(2, 3));          // 5      -> int, int
+            System.out.println(c.add(2.5, 3.5));      // 6.0    -> double, double
+            System.out.println(c.add(1, 2, 3));       // 6      -> three ints
+            System.out.println(c.add("Hi ", "Dhaka"));// Hi Dhaka -> two Strings
+        }
+    }
     ```
-    - The compiler picks the version from the argument list, so it is fast. Run-time polymorphism (method overriding) is decided at run time instead.
+    - **All four calls write `add`.** The compiler matches each one to a different method by its arguments, and the choice is fixed in the compiled code before the program ever runs.
 
+    Why it is useful
+    - **Readability** — one well-chosen name instead of `addInt`, `addDouble`, `addThreeInts`.
+    - **Speed** — the call is resolved at compile time, so there is **no run-time lookup** and no overhead.
+    - **Convenience** — the caller does not have to remember a different name for each type.
+
+    Contrast with run-time polymorphism
+
+| Point | **Compile-time** | **Run-time** |
+|---|---|---|
+| Achieved by | **overloading** | **overriding** |
+| Decided | at **compile** time | at **run** time, by the JVM |
+| Binding | early / static | late / dynamic |
+| Inheritance needed | **no** | **yes** |
+| Speed | faster | slightly slower (virtual-table lookup) |
+
+    Points to note
+    - The one-line definition: **same method name in the same class, different parameter lists, resolved by the compiler.**
+    - The classic trap is believing that a different return type is enough to overload. It is not — in Java it is a compile error.
 
 56. **Difference between Compile time polymorphism & Run time polymorphism.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
-    Answer: Compile-time polymorphism (static binding) is resolved during compilation, whereas run-time polymorphism (dynamic binding) is resolved during program execution based on the actual object type.
 
-    | Parameter | Compile-Time Polymorphism | Run-Time Polymorphism |
-    |---|---|---|
-    | Binding Time | Static binding (resolved at compile time) | Dynamic binding (resolved at runtime) |
-    | Implementation | Method overloading, operator overloading | Method overriding using inheritance and virtual functions |
-    | Execution Speed | Faster execution because method call is already resolved | Slower execution due to runtime lookup via virtual table (vtable) |
-    | Flexibility | Less flexible because behavior is fixed at compile time | Highly flexible because behavior depends on dynamic runtime object |
-    | Inheritance | Not required | Inheritance is required |
+    Answer: Both are **polymorphism** — one name taking many forms. The difference is **when the decision is made**: by the compiler, or by the runtime.
 
-    - Example:
-      Compile-time: `add(int a, int b)` and `add(int a, int b, int c)` in the same class.
-      Run-time: Base class `Animal` with virtual method `sound()`, overridden in derived class `Dog`.
+| Parameter | **Compile-Time Polymorphism** | **Run-Time Polymorphism** |
+|---|---|---|
+| Also called | **static** polymorphism, **early binding** | **dynamic** polymorphism, **late binding** |
+| **Binding time** | resolved during **compilation** | resolved during **execution** |
+| **Implementation** | **method overloading**, operator overloading, constructor overloading | **method overriding** (plus virtual functions in C++) |
+| **Inheritance** | **not required** — all methods live in one class | **required** — there must be a base and a derived class |
+| Decided by | the **compiler**, from the argument list | the **JVM/runtime**, from the **actual object** |
+| Depends on | the **reference/argument types** written in the code | the **object type** created at run time |
+| **Speed** | **faster** — the call is already fixed | slightly **slower** — a virtual-table (vtable) lookup per call |
+| **Flexibility** | less — behaviour is fixed when compiled | **more** — behaviour follows the real object |
+| Method signature | **must differ** (number, type or order of parameters) | **must be identical** |
+| Return type | cannot be used to distinguish | must be the same, or a covariant subtype |
+| Error detection | at **compile** time — safer | at **run** time |
+
+    Examples side by side
+    ```java
+    // COMPILE-TIME : overloading - one class, different parameter lists
+    class Calc {
+        int add(int a, int b)          { return a + b; }
+        int add(int a, int b, int c)   { return a + b + c; }
+    }
+    // the compiler sees add(2,3) and fixes the 2-argument version into the code
+
+    // RUN-TIME : overriding - same signature, different classes
+    class Animal { void sound() { System.out.println("Some sound"); } }
+    class Dog extends Animal { @Override void sound() { System.out.println("Woof"); } }
+    class Cat extends Animal { @Override void sound() { System.out.println("Meow"); } }
+
+    Animal a = new Dog();   a.sound();   // "Woof"  - decided at RUN time
+    a = new Cat();          a.sound();   // "Meow"  - the SAME line, a different result
+    ```
+    - In the run-time case the **reference type is `Animal` in both lines**, yet the output differs. That is the whole point: the **object**, not the reference, chooses the method. This is called **dynamic method dispatch**.
+
+    Why each exists
+    - **Compile-time** polymorphism is about **convenience and readability** — one sensible name instead of several.
+    - **Run-time** polymorphism is about **extensibility** — a `Bird` class can be added later and the line `a.sound()` keeps working, **with no change to existing code**. That is the Open/Closed Principle in practice.
+
+    Points to note
+    - One-line distinction: **overloading is many methods with one name; overriding is one method with many bodies.**
+    - In C++ run-time polymorphism requires the base method to be declared **`virtual`**; in Java every non-static, non-final method is virtual by default.
+    - `static`, `private` and `final` methods are bound at **compile time** even when they look overridden — a `static` method is **hidden**, not overridden.
 
 ## Java Programming & Methods (19)
 
@@ -6859,13 +6926,43 @@ Answer: Java is called `platform independent` because a Java program is compiled
 Answer: The `JVM (Java Virtual Machine)` is an abstract machine that loads, verifies and executes Java bytecode. It is a `specification`, implemented by HotSpot, OpenJ9 and others.
 
     Architecture
-    ```mermaid
-    flowchart TB
-        A[.class bytecode] --> B[Class Loader Subsystem]
-        B --> C[Runtime Data Areas]
-        C --> D[Execution Engine]
-        D --> E[Native Method Interface JNI]
-        E --> F[Native Method Libraries]
+    ```
+    JVM architecture
+
+    .class bytecode
+         |
+         v
+    +-----------------------------------------------------+
+    | 1. CLASS LOADER SUBSYSTEM                            |
+    |    Loading -> Linking (verify, prepare, resolve)     |
+    |    -> Initialisation                                 |
+    +-----------------------------------------------------+
+         |
+         v
+    +-----------------------------------------------------+
+    | 2. RUNTIME DATA AREAS                                |
+    |   +---------------+ +---------------+                |
+    |   | Method Area   | |     Heap      |  shared by ALL |
+    |   | (class data)  | |  (objects)    |  threads       |
+    |   +---------------+ +---------------+                |
+    |   +---------+ +---------+ +--------------------+     |
+    |   | JVM     | | PC      | | Native Method      |     |
+    |   | Stacks  | | Registers| | Stacks            |     |
+    |   +---------+ +---------+ +--------------------+     |
+    |      one of each PER THREAD                          |
+    +-----------------------------------------------------+
+         |
+         v
+    +-----------------------------------------------------+
+    | 3. EXECUTION ENGINE                                  |
+    |    Interpreter | JIT Compiler | Garbage Collector    |
+    +-----------------------------------------------------+
+         |
+         v
+    +------------------------+      +----------------------+
+    | 4. Native Method       |----->| 5. Native Method     |
+    |    Interface (JNI)     |      |    Libraries (C/C++) |
+    +------------------------+      +----------------------+
     ```
     ```
        +---------------------------------------------------------+
@@ -7075,13 +7172,17 @@ Answer: Data requirements (attributes)
    - Note that area and perimeter are unchanged. `Translation moves a shape without changing its size` — that is exactly what makes it a translation rather than a scaling.
 
    Data flow of the translate method
-   ```mermaid
-   flowchart LR
-       A[Caller supplies dx, dy] --> B[translate dx, dy]
-       B --> C[read current x, y]
-       C --> D[x_new = x + dx<br/>y_new = y + dy]
-       D --> E[write back to x, y]
-       E --> F[radius UNCHANGED]
+   ```
+   Data flow of the translate(dx, dy) method
+
+   INPUT                 PROCESS                      OUTPUT / STATE CHANGE
+
+   dx, dy    ---->   read the current x, y   ---->   x = x + dx
+   from the          of the centre                   y = y + dy
+   caller                                            radius UNCHANGED
+
+   The object's identity does not change - the SAME object now
+   holds a new centre. Only two fields are written.
    ```
    ```
       INPUT                PROCESS                    OUTPUT / STATE CHANGE
@@ -8470,51 +8571,138 @@ public:
 
 2. **(a) What are the basic features of object-oriented concepts? Give example code for each of them. [5 marks]** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 337]]*
 
-Answer:
-    The four fundamental pillars of Object-Oriented Programming (OOP) are:
 
-    - 1. Encapsulation: Bundling data (variables) and methods operating on that data into a single unit (class) while restricting direct outside access using private access modifiers.
-      ```java
-      class Account {
-          private double balance;
-          public void deposit(double amt) { if(amt > 0) balance += amt; }
-          public double getBalance() { return balance; }
-      }
-      ```
-    - 2. Abstraction: Hiding internal implementation complexities and exposing only essential functional interfaces using abstract classes or interfaces.
-      ```java
-      abstract class Shape { abstract void draw(); }
-      ```
-    - 3. Inheritance: Mechanism where a child class inherits properties and behaviors from a parent class, promoting code reusability.
-      ```java
-      class Dog extends Animal { void bark() { System.out.println("Bark"); } }
-      ```
-    - 4. Polymorphism: Ability of an entity or method to take on multiple forms (Compile-time via Overloading, Runtime via Overriding).
-      ```java
-      class Cat extends Animal { @Override void sound() { System.out.println("Meow"); } }
-      ```
+Answer: Object-Oriented Programming rests on **four fundamental pillars**.
+
+    **1. Encapsulation** — bind the data and the methods that act on it into one unit, and restrict outside access
+    ```java
+    class Account {
+        private double balance;                       // hidden from outside
+
+        public void deposit(double amt) {
+            if (amt > 0) balance += amt;              // the RULE lives with the data
+        }
+        public double getBalance() { return balance; }  // read-only access
+    }
+    ```
+    - The point is not only hiding: it is that the **validation rule travels with the data**. No outside code can write `account.balance = -5000;`.
+
+    **2. Abstraction** — show only what is essential and hide how it is done
+    ```java
+    abstract class Shape {
+        abstract double area();                        // WHAT every shape must do
+        void describe() { System.out.println("Area = " + area()); }  // shared HOW
+    }
+    class Circle extends Shape {
+        double r;
+        Circle(double r) { this.r = r; }
+        double area() { return Math.PI * r * r; }      // this shape's own HOW
+    }
+    ```
+    - The caller writes `shape.area()` without knowing whether it is a circle or a rectangle.
+
+    **3. Inheritance** — a child class acquires the fields and methods of a parent, creating an **"is-a"** relationship
+    ```java
+    class Animal {
+        String name;
+        void eat() { System.out.println(name + " is eating."); }
+    }
+    class Dog extends Animal {                         // a Dog IS-A Animal
+        void bark() { System.out.println("Woof"); }
+    }
+    // Dog d = new Dog();  d.eat();  <- inherited, not rewritten
+    ```
+    - The payoff is **code reuse**: `eat()` is written once and every animal gets it.
+
+    **4. Polymorphism** — one name, many forms
+    ```java
+    // compile-time (overloading) - same name, different parameters
+    class Calc {
+        int add(int a, int b)         { return a + b; }
+        int add(int a, int b, int c)  { return a + b + c; }
+    }
+
+    // run-time (overriding) - same signature, different class
+    class Cat extends Animal {
+        @Override void eat() { System.out.println("Cat drinks milk."); }
+    }
+    Animal a = new Cat();   a.eat();   // "Cat drinks milk."  decided at RUN time
+    ```
+
+    Summary
+
+| Pillar | What it does | Java tool | Benefit |
+|---|---|---|---|
+| **Encapsulation** | hides **data**, keeps the rules with it | `private` fields + public methods | safety, validation in one place |
+| **Abstraction** | hides **complexity**, shows the interface | `abstract` class, `interface` | simplicity, loose coupling |
+| **Inheritance** | **reuses** a parent's code | `extends`, `implements` | less duplication, clear hierarchy |
+| **Polymorphism** | one name, **many behaviours** | overloading, overriding | extensibility, flexible code |
+
+    Points to note
+    - **Abstraction and encapsulation are the pair most often confused.** Abstraction hides **complexity** (a design decision: what to show); encapsulation hides **data** (an implementation decision: how to protect it).
+    - Some books add a fifth concept, the **class and object** relationship itself, or list **message passing**. The four above are the standard answer.
 
 3. **What is polymorphism? Differences in types of polymorphism. Define.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 353-354]]*
 
+
 Answer:
-    Polymorphism (Greek for "many forms") is the OOP capability that allows entities such as functions, operators, or objects to behave differently depending on the context or data types passed.
 
-    Comparison of Polymorphism Types:
+    What polymorphism is
+    - **Polymorphism** comes from the Greek for **"many forms"**. In OOP it is the ability of one name — a method, an operator or a reference — to **behave differently depending on the context or the object it is applied to**.
+    - The practical value: the caller writes **one** line of code, and the right behaviour happens for whatever object is actually there. Adding a new type later needs **no change** to that calling code.
 
-    | Feature | Compile-Time (Static) Polymorphism | Run-Time (Dynamic) Polymorphism |
-    |---|---|---|
-    | Resolution Time | Resolved by compiler during compile time | Resolved by JVM/runtime environment during program execution |
-    | Mechanism | Method Overloading, Operator Overloading | Method Overriding via inheritance and dynamic method dispatch |
-    | Execution Speed | Faster execution due to early static binding | Slightly slower due to virtual method table lookup at runtime |
-    | Inheritance | Does not require inheritance | Strictly requires class inheritance and virtual methods |
-    | Example | `int add(int a, int b)` vs `double add(double a, double b)` | `Animal a = new Dog(); a.sound();` |
+    The two types
+
+| Feature | **Compile-Time (Static) Polymorphism** | **Run-Time (Dynamic) Polymorphism** |
+|---|---|---|
+| **Resolution time** | resolved by the **compiler**, during compilation | resolved by the **JVM / runtime**, during execution |
+| Also called | early binding | late binding, dynamic method dispatch |
+| **Mechanism** | **method overloading**, operator overloading | **method overriding** through inheritance |
+| **Inheritance** | **not required** | **required** |
+| Method signature | **must differ** — number, type or order of parameters | must be **identical** |
+| Decided from | the **arguments written at the call site** | the **actual object** created at run time |
+| **Speed** | **faster** — the target is fixed in the compiled code | slightly slower — a virtual-table lookup per call |
+| Flexibility | less — fixed at compile time | **more** — follows the real object |
+| Errors found | at **compile** time | at **run** time |
+| **Example** | `int add(int,int)` vs `double add(double,double)` | `Animal a = new Dog(); a.sound();` |
+
+    Compile-time example
+    ```java
+    class Calc {
+        int    add(int a, int b)       { return a + b; }       // called by add(2,3)
+        double add(double a, double b) { return a + b; }       // called by add(2.5,3.5)
+        int    add(int a, int b, int c){ return a + b + c; }   // called by add(1,2,3)
+    }
+    ```
+    - Note: **a different return type alone is not enough** to overload — that is a compile error.
+
+    Run-time example
+    ```java
+    class Animal { void sound() { System.out.println("Some sound"); } }
+    class Dog extends Animal { @Override void sound() { System.out.println("Woof"); } }
+    class Cat extends Animal { @Override void sound() { System.out.println("Meow"); } }
+
+    Animal a;
+    a = new Dog();  a.sound();     // Woof
+    a = new Cat();  a.sound();     // Meow
+    ```
+    - The **reference type is `Animal` in both cases**, yet the output differs — the **object**, not the reference, decides. Adding a `Bird` class later changes nothing in this code.
+
+    Points to note
+    - One-line distinction: **overloading is many methods with one name; overriding is one method with many bodies.**
+    - In **C++** the base method must be declared **`virtual`** for run-time polymorphism; in **Java** every non-static, non-final method is virtual by default.
+    - `static`, `private` and `final` methods are always bound at compile time. A `static` method that looks overridden is actually **hidden**, which is a classic trick question.
 
 4. **What is polymorphism in the context of OOP? Explain with example.** *[Financial Reporting Council Bangladesh Assistant Programmer; Date: 10 May, 2024 Exam taker: FRCB; Marks: Non:60 Tech:40 [compact it 400]]*
 
-Answer:
-    In OOP, Polymorphism enables a single method or interface to perform different actions based on the specific object that invokes it at runtime.
 
-    Example (Dynamic Method Dispatch in Java):
+Answer:
+
+    What polymorphism is
+    - **Polymorphism** ("many forms") lets a **single method name or interface perform different actions** depending on the object that invokes it.
+    - Its practical value is **extensibility**: the calling code is written once against the general type, and new specific types can be added later **without touching that code**.
+
+    Example — dynamic method dispatch in Java
     ```java
     class Notification {
         void send() {
@@ -8540,71 +8728,213 @@ Answer:
         public static void main(String[] args) {
             Notification n1 = new SMSNotification();
             Notification n2 = new EmailNotification();
-            n1.send(); // Output: Sending an SMS OTP alert to phone.
-            n2.send(); // Output: Sending an Email verification link.
+
+            n1.send();      // Sending an SMS OTP alert to phone.
+            n2.send();      // Sending an Email verification link.
         }
     }
     ```
 
+    Output
+    ```
+    Sending an SMS OTP alert to phone.
+    Sending an Email verification link.
+    ```
+
+    What the example demonstrates
+    - **The reference type is `Notification` in both cases**, but the output differs. The method that runs is chosen from the **actual object**, not from the declared reference — this is **dynamic method dispatch**.
+    - The real payoff appears when the collection grows:
+    ```java
+    Notification[] all = { new SMSNotification(), new EmailNotification() };
+    for (Notification n : all) n.send();     // each sends ITS OWN way
+    ```
+    - Adding a `PushNotification` class later means writing **one new class**. This loop, and every other piece of calling code, stays **exactly as it is**. That is the **Open/Closed Principle** — open for extension, closed for modification.
+
+    The two kinds
+
+| | **Compile-time (static)** | **Run-time (dynamic)** |
+|---|---|---|
+| Mechanism | **method overloading** | **method overriding** — the example above |
+| Decided | by the compiler | by the JVM, at run time |
+| Inheritance | not needed | **required** |
+| Signatures | must **differ** | must be **identical** |
+
+    Points to note
+    - The three requirements for run-time polymorphism: **inheritance**, an **overridden method with the identical signature**, and a **parent-type reference holding a child object**. Remove any one and it does not happen.
+    - Without polymorphism this example would need a chain of `if (type == SMS) … else if (type == EMAIL) …`, which must be edited every time a new type appears. **Replacing conditionals with polymorphism** is one of the most common refactorings in OOP.
+
 5. **Write down the concept about inheritance with example.** *[Financial Reporting Council Bangladesh Post: Junior IT Manager; Date: 10 May, 2024 Exam taker: FRCB; Marks: Non:60 Tech:40 [compact it 403]]*
 
+
 Answer:
-    Inheritance is the OOP mechanism where a new class (Subclass/Derived class) acquires the fields and methods of an existing class (Superclass/Base class). It creates an "IS-A" hierarchical relationship and maximizes code reusability.
 
-    Types of Inheritance:
-    - Single Inheritance (Class B extends Class A)
-    - Multilevel Inheritance (Class C extends Class B, which extends Class A)
-    - Hierarchical Inheritance (Classes B and C both extend Class A)
-    - Multiple Inheritance (Implemented via interfaces in Java/C#)
+    What inheritance is
+    - **Inheritance** is the OOP mechanism by which a new class (the **subclass** or **derived class**) acquires the **fields and methods** of an existing class (the **superclass** or **base class**).
+    - It creates an **"IS-A"** relationship — a `SoftwareEngineer` **is an** `Employee` — and its main purpose is **code reuse**: common behaviour is written **once** in the parent and inherited by every child.
+    - In Java the keyword is **`extends`** for classes and **`implements`** for interfaces.
 
-    Code Example:
+    Types of inheritance
+
+| Type | Structure | Supported in Java? |
+|---|---|---|
+| **Single** | `B extends A` | **yes** |
+| **Multilevel** | `C extends B extends A` | **yes** |
+| **Hierarchical** | `B extends A`, `C extends A` | **yes** |
+| **Multiple** | one class with **two parents** | **not with classes** — only through **interfaces** |
+| **Hybrid** | a combination of the above | only via interfaces |
+
+    ```
+    SINGLE        MULTILEVEL        HIERARCHICAL         MULTIPLE (interfaces)
+
+      A               A                   A              interface X   interface Y
+      |               |                 /   \                   \      /
+      B               B                B     C                     Z
+                      |
+                      C
+    ```
+    - Java forbids **multiple class inheritance** to avoid the **diamond problem** — if two parents both define `show()`, the compiler cannot decide which one the child inherits. Interfaces avoided the problem historically because they carried no implementation.
+
+    Code example
     ```java
-    class Employee {
+    class Employee {                                   // SUPERCLASS
         String name;
         double baseSalary;
+
         void displayRole() { System.out.println("Role: General Employee"); }
+        void showSalary()  { System.out.println(name + " earns " + baseSalary); }
     }
 
-    class SoftwareEngineer extends Employee {
-        String programmingLanguage;
+    class SoftwareEngineer extends Employee {          // SUBCLASS
+        String programmingLanguage;                    // adds a new field
+
         @Override
-        void displayRole() { System.out.println("Role: Software Engineer (" + programmingLanguage + ")"); }
+        void displayRole() {                           // overrides the parent's version
+            System.out.println("Role: Software Engineer (" + programmingLanguage + ")");
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            SoftwareEngineer se = new SoftwareEngineer();
+            se.name = "Rahim";                 // INHERITED field
+            se.baseSalary = 80000;             // INHERITED field
+            se.programmingLanguage = "Java";   // its own field
+
+            se.displayRole();                  // Role: Software Engineer (Java)
+            se.showSalary();                   // INHERITED method, not rewritten
+        }
     }
     ```
+    ```
+    Output:
+    Role: Software Engineer (Java)
+    Rahim earns 80000.0
+    ```
+
+    What the example shows
+    - `name`, `baseSalary` and `showSalary()` were **written once** in `Employee` and are used by `SoftwareEngineer` without being rewritten — that is **reuse**.
+    - `displayRole()` is **overridden** — the child keeps the name but supplies its own behaviour. That is the basis of **run-time polymorphism**.
+    - `super.displayRole()` could be called inside the override to run the parent's version as well, and `super(...)` calls the parent's constructor.
+
+    What is **not** inherited
+    - **Constructors** (though the parent's constructor is *called*), `private` members (they exist in the object but are not accessible), and members the subclass cannot see because of package-private access.
+
+    Advantages and limitations
+    - **Advantages:** code reuse, a clear hierarchy, method overriding and polymorphism, easier maintenance — fix the parent and every child is fixed.
+    - **Limitations:** **tight coupling** — a change in the parent affects every child; deep hierarchies become hard to follow. Modern guidance is to **prefer composition over inheritance** unless the relationship really is "is-a".
+
+    Points to note
+    - Use the **"is-a" test** before writing `extends`. A `Car` **is a** `Vehicle` → inheritance. A `Car` **has an** `Engine` → that is **composition**, not inheritance.
 
 ### Basic Programming (Loops & Series) (3)
 
 1. **Difference between while and do while loop.** *[ICB Asset Management Company Ltd Assistant Programmer; Date: 01 January 2024 Exam taker: FBS, DU; Marks: Non:50 Tech:50 [bitbox it book 318]]*
 
-Answer:
 
-    | Feature | while Loop | do-while Loop |
-    |---|---|---|
-    | Loop Type | Entry-Controlled Loop (Pre-test) | Exit-Controlled Loop (Post-test) |
-    | Condition Check | Condition is evaluated before executing the loop body | Condition is evaluated after executing the loop body |
-    | Minimum Execution | 0 times (If condition is initially false, body never executes) | At least 1 time (Body always executes once before testing condition) |
-    | Semicolon Syntax | No semicolon after condition: `while (condition) { ... }` | Semicolon required at end: `do { ... } while (condition);` |
-    | Primary Use Case | When exact iteration count depends on dynamic preconditions | When user input or menu selection must be prompted at least once |
+Answer: Both repeat a block of code while a condition is true. The one real difference is **when the condition is tested**, and everything else follows from it.
+
+| Feature | **`while` Loop** | **`do-while` Loop** |
+|---|---|---|
+| **Loop type** | **entry-controlled** (pre-test) | **exit-controlled** (post-test) |
+| **Condition checked** | **before** the body runs | **after** the body runs |
+| **Minimum executions** | **0** — if the condition is false at the start, the body never runs | **1** — the body **always** runs at least once |
+| **Syntax** | `while (condition) { ... }` | `do { ... } while (condition);` |
+| **Semicolon** | **none** after the condition | **required** after `while (condition)` |
+| Typical use | when the body may legitimately need to run zero times | when input or a menu must be presented at least once |
+
+    The difference demonstrated
+    ```c
+    int i = 10;
+
+    while (i < 5) {                 /* condition is FALSE at the start */
+        printf("%d ", i);
+        i++;
+    }
+    /* Output: nothing - the body never runs */
+
+    int j = 10;
+
+    do {                            /* body runs FIRST */
+        printf("%d ", j);
+        j++;
+    } while (j < 5);                /* condition checked AFTER */
+    /* Output: 10 - the body ran once before the test failed */
+    ```
+    - With an identical starting value and an identical condition, `while` prints **nothing** and `do-while` prints **one** value. That single example is the complete answer.
+
+    Where each is the natural choice
+    ```c
+    /* while : read until end of file - there may be NO lines at all */
+    while (fgets(line, sizeof line, fp) != NULL) {
+        process(line);
+    }
+
+    /* do-while : a menu must be shown at least once */
+    int choice;
+    do {
+        printf("1. Deposit  2. Withdraw  3. Exit\n");
+        scanf("%d", &choice);
+        handle(choice);
+    } while (choice != 3);
+    ```
+
+    Points to note
+    - The **missing semicolon** after `while (condition)` in a `do-while` is a compile error, and the **extra** semicolon after `while (condition)` in a plain `while` creates an **infinite empty loop** — `while (i < 5);` runs forever doing nothing. Both are classic bugs.
+    - A `for` loop is simply a `while` loop with the initialisation, condition and update gathered on one line; it is also **entry-controlled**.
+    - Any `do-while` can be rewritten as a `while` by running the body once before the loop — but the `do-while` says the intent more clearly.
 
 2. **Write a C/C++/ Java program to find sum of the series 1+2+4+7+11+16+.....+n** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 351-352]]*
 
-Answer:
-    In this series, the difference between consecutive terms increases by 1 each step ($+1, +2, +3, +4, +5, \dots$).
 
+Answer:
+
+    Understanding the series: `1 + 2 + 4 + 7 + 11 + 16 + …`
+    - Look at the **differences between consecutive terms**:
+    ```
+    terms       :  1    2    4    7    11   16   22  ...
+    differences :    +1   +2   +3   +4   +5   +6
+    ```
+    - The differences increase by 1 each time. So each term is the previous term plus the step, and the step grows by one every iteration. (A series whose **second** differences are constant is a **quadratic** series.)
+
+    The closed-form `n`-th term
+    $$a_n = 1 + \big(1 + 2 + \dots + (n-1)\big) = 1 + \frac{(n-1)n}{2}$$
+    - Check: `n=1 → 1`, `n=2 → 2`, `n=3 → 4`, `n=4 → 7`, `n=5 → 11` ✓
+
+    Program — the iterative way
     ```c
     #include <stdio.h>
 
     int main(void) {
-        int n; // Number of terms
+        int n;
         long long sum = 0;
-        long long current_term = 1;
+        long long current_term = 1;          /* the first term */
 
         printf("Enter the number of terms (n): ");
         scanf("%d", &n);
 
         for (int i = 1; i <= n; i++) {
-            sum += current_term;
-            current_term += i; // Increment difference by 1 each step
+            sum += current_term;             /* add this term  */
+            current_term += i;               /* step grows by 1 each time */
         }
 
         printf("Sum of first %d terms = %lld\n", n, sum);
@@ -8612,25 +8942,68 @@ Answer:
     }
     ```
 
+    Dry run for `n = 6`
+    ```
+    i=1 : sum = 0  + 1  = 1    then term = 1  + 1 = 2
+    i=2 : sum = 1  + 2  = 3    then term = 2  + 2 = 4
+    i=3 : sum = 3  + 4  = 7    then term = 4  + 3 = 7
+    i=4 : sum = 7  + 7  = 14   then term = 7  + 4 = 11
+    i=5 : sum = 14 + 11 = 25   then term = 11 + 5 = 16
+    i=6 : sum = 25 + 16 = 41   then term = 16 + 6 = 22
+
+    Sum of first 6 terms = 41
+    ```
+    - Verify by hand: `1 + 2 + 4 + 7 + 11 + 16 = 41` ✓
+
+    Sample output
+    ```
+    Enter the number of terms (n): 6
+    Sum of first 6 terms = 41
+    ```
+
+    The direct formula, if a one-line answer is wanted
+    $$S_n = \sum_{i=1}^{n}\left(1 + \frac{(i-1)i}{2}\right) = n + \frac{n(n^2-1)}{6}$$
+    - For `n = 6`: `6 + 6(36−1)/6 = 6 + 35 = 41` ✓
+
+    Complexity
+    - **Time `O(n)`** with the loop, **`O(1)`** with the closed formula. **Space `O(1)`** either way.
+
+    Points to note
+    - The whole question is **spotting the pattern**. Always write the differences under the terms — if they are constant the series is arithmetic; if they grow linearly, as here, it is quadratic.
+    - Use `long long` for the sum: the terms grow as `n²` and the sum as `n³`, so a plain `int` overflows for `n` around 2,000.
+
 3. **Answer the following Questions** *[National Skills Development Authority – NSDA Post: Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:90 GK:60, T:30 [bitbox it book 375]]*
 a) What is Series? b) Write a program using C/C++ to find n^{th} Fibonacci.
 
-Answer:
-    a) Series:
-    - A series is the cumulative sum of the terms of an ordered sequence of numbers following a specific mathematical rule or recurrence pattern (e.g., Arithmetic, Geometric, or Fibonacci series).
 
-    b) C Program to find $n^{\text{th}}$ Fibonacci Number:
+Answer:
+
+    **(a) What is a series**
+    - A **sequence** is an ordered list of numbers following a rule: `1, 2, 4, 7, 11, …`
+    - A **series** is the **sum** of the terms of a sequence: `1 + 2 + 4 + 7 + 11 + …`
+    - The rule may be **arithmetic** (constant difference), **geometric** (constant ratio), or a **recurrence** in which each term is defined from earlier ones.
+
+| Type | Rule | Example | `n`-th term |
+|---|---|---|---|
+| **Arithmetic** | add a constant `d` | 2, 5, 8, 11 … | `a + (n−1)d` |
+| **Geometric** | multiply by a constant `r` | 3, 6, 12, 24 … | `a · r^(n−1)` |
+| **Fibonacci** | each term = sum of the previous two | 0, 1, 1, 2, 3, 5 … | `F(n) = F(n−1) + F(n−2)` |
+| **Harmonic** | reciprocals of an arithmetic series | 1, 1/2, 1/3 … | `1/n` |
+
+    **(b) C program to find the n-th Fibonacci number**
+    - **Fibonacci:** `F(0) = 0`, `F(1) = 1`, and `F(n) = F(n−1) + F(n−2)` for `n ≥ 2`.
+
     ```c
     #include <stdio.h>
 
     long long get_nth_fibonacci(int n) {
-        if (n <= 0) return 0;
-        if (n == 1) return 1;
+        if (n <= 0) return 0;                 /* F(0) = 0 */
+        if (n == 1) return 1;                 /* F(1) = 1 */
 
         long long a = 0, b = 1, c;
         for (int i = 2; i <= n; i++) {
-            c = a + b;
-            a = b;
+            c = a + b;                        /* next term */
+            a = b;                            /* shift the window forward */
             b = c;
         }
         return b;
@@ -8645,47 +9018,137 @@ Answer:
     }
     ```
 
+    Dry run for `n = 7`
+    ```
+    start : a=0  b=1
+    i=2 : c = 0+1 = 1    a=1  b=1
+    i=3 : c = 1+1 = 2    a=1  b=2
+    i=4 : c = 1+2 = 3    a=2  b=3
+    i=5 : c = 2+3 = 5    a=3  b=5
+    i=6 : c = 3+5 = 8    a=5  b=8
+    i=7 : c = 5+8 = 13   a=8  b=13
+    return b = 13
+    ```
+    - Sequence: `0, 1, 1, 2, 3, 5, 8, 13` → `F(7) = 13` ✓
+
+    Why the iterative version, not recursion
+
+| Method | Time | Space |
+|---|---|---|
+| Plain recursion `fib(n-1)+fib(n-2)` | **`O(2ⁿ)`** — recomputes the same values again and again | `O(n)` stack |
+| **Iterative (above)** | **`O(n)`** | **`O(1)`** — only three variables |
+| Memoised recursion | `O(n)` | `O(n)` |
+| Matrix exponentiation | `O(log n)` | `O(1)` |
+
+    Points to note
+    - The loop keeps only the **last two** values, which is why its space is `O(1)`. That is the space-optimised form of dynamic programming.
+    - Use `long long`: `F(n)` grows exponentially and overflows a 32-bit `int` at about **n = 47**.
+    - Watch the **indexing convention**. With `F(0) = 0`, `F(7) = 13`. Books that start `F(1) = 1, F(2) = 1` shift every answer by one — always state which you are using.
+
 ### Math & Aptitude Problems (2)
 
 1. **The ratio of boys to girls in a classroom is 2:3. After 3 more boys enter the classroom, the ratio is 3:4. How many people were there in the room at the start?** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 356]]*
 
-Answer:
-    Step 1: Set up equations:
-    - Let initial number of boys $= 2x$ and initial number of girls $= 3x$.
-    - Total initial people in the classroom $= 2x + 3x = 5x$.
 
-    Step 2: Apply the condition after 3 boys enter:
+Answer:
+
+    Step 1 — set up with one unknown
+    - The ratio of boys to girls is **2 : 3**, so write them as multiples of the same number `x`:
+    ```
+    boys  = 2x
+    girls = 3x
+    total = 5x
+    ```
+    - Using **one** unknown instead of two is the key step; the ratio already ties them together.
+
+    Step 2 — apply the condition
+    - **3 more boys enter.** The number of girls does not change.
+    ```
+    new boys  = 2x + 3
+    new girls = 3x          (unchanged)
+    new ratio = 3 : 4
+    ```
     $$\frac{2x + 3}{3x} = \frac{3}{4}$$
 
-    Step 3: Solve for $x$:
+    Step 3 — solve by cross-multiplying
     $$4(2x + 3) = 3(3x)$$
     $$8x + 12 = 9x$$
-    $$9x - 8x = 12 \implies x = 12$$
+    $$9x - 8x = 12$$
+    $$x = 12$$
 
-    Step 4: Find initial count:
-    - Initial Boys $= 2 \times 12 = 24$
-    - Initial Girls $= 3 \times 12 = 36$
-    - Total Initial People $= 24 + 36 = 60$.
+    Step 4 — find the original numbers
+    ```
+    boys  = 2x = 2 x 12 = 24
+    girls = 3x = 3 x 12 = 36
+    total = 24 + 36 = 60
+    ```
 
-    Final Answer: 60 people were in the room at the start.
+    **Final answer: 60 people were in the room at the start.**
+
+    Verification
+    ```
+    Before : boys 24, girls 36  ->  24 : 36  =  2 : 3   correct
+    After  : boys 27, girls 36  ->  27 : 36  =  3 : 4   correct
+             (27/36 = 3/4, since both divide by 9)
+    ```
+
+    Points to note
+    - **Read which quantity changes.** Only the boys increased; a very common error is to add 3 to the total or to both sides.
+    - The ratio **2 : 3** does not mean 2 boys and 3 girls — it means **2x and 3x**. Writing the multiplier `x` is what makes the problem solvable.
+    - Always **check the answer back against both ratios**, as above. It takes ten seconds and catches almost every arithmetic slip.
 
 2. **In a class of 100 students, 80 passed in Bengali, 88 passed in English, and 70 passed in both subjects. How many students failed in both subjects?** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 441]]*
 
-Answer:
-    Step 1: Define Given Values:
-    - Total Students $n(U) = 100$
-    - Students passed in Bengali $n(B) = 80$
-    - Students passed in English $n(E) = 88$
-    - Students passed in both subjects $n(B \cap E) = 70$
 
-    Step 2: Calculate students passed in at least one subject:
+Answer: This is a **set theory** problem, solved with the **inclusion–exclusion principle**.
+
+    Step 1 — write down what is given
+    ```
+    Total students          n(U)        = 100
+    Passed in Bengali       n(B)        =  80
+    Passed in English       n(E)        =  88
+    Passed in BOTH          n(B and E)  =  70
+    ```
+
+    Step 2 — find how many passed in **at least one** subject
+    - The inclusion–exclusion principle: adding `n(B)` and `n(E)` counts the 70 students who passed **both** twice, so subtract them once.
     $$n(B \cup E) = n(B) + n(E) - n(B \cap E)$$
     $$n(B \cup E) = 80 + 88 - 70 = 168 - 70 = 98$$
 
-    Step 3: Calculate students who failed in both subjects:
-    $$\text{Failed in both} = n(U) - n(B \cup E) = 100 - 98 = 2$$
+    Step 3 — the rest failed in both
+    $$\text{failed in both} = n(U) - n(B \cup E) = 100 - 98 = \mathbf{2}$$
 
-    Final Answer: 2 students failed in both subjects.
+    **Final answer: 2 students failed in both subjects.**
+
+    The full picture — a Venn diagram
+    ```
+                 Bengali (80)              English (88)
+              +-------------------+-------------------+
+              |                   |                   |
+              |   Bengali only    |   BOTH    |  English only
+              |      80 - 70      |     70    |    88 - 70
+              |       = 10        |           |     = 18
+              |                   |                   |
+              +-------------------+-------------------+
+
+              Passed at least one : 10 + 70 + 18 = 98
+              Failed in both      : 100 - 98     =  2
+              Grand total                        = 100   correct
+    ```
+
+| Group | Count |
+|---|---|
+| Bengali only | 80 − 70 = **10** |
+| English only | 88 − 70 = **18** |
+| Both | **70** |
+| Passed at least one | 10 + 70 + 18 = **98** |
+| **Failed in both** | 100 − 98 = **2** |
+
+    Points to note
+    - The mistake to avoid: writing `80 + 88 = 168` and treating it as the number who passed. 168 is greater than the class size, which is the immediate signal that the overlap has been **double-counted**.
+    - "**Failed in both**" means outside **both** circles — it is the complement of the **union**, not of the intersection.
+    - The same formula extends to three sets:
+    `n(A∪B∪C) = n(A) + n(B) + n(C) − n(A∩B) − n(B∩C) − n(A∩C) + n(A∩B∩C)`.
 
 ### General English Essay (1)
 
