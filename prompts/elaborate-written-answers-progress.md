@@ -27,9 +27,9 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **17 / 24** |
-| Questions elaborated | **2711 / 3500** |
-| Mermaid blocks removed | **244 / 259** |
+| Files done | **20 / 24** |
+| Questions elaborated | **2922 / 3500** |
+| Mermaid blocks removed | **259 / 259** |
 | Images in `written-answers/images/` | **75** |
 
 ## How to resume
@@ -76,10 +76,10 @@ For **every single question**, in this order:
 | 15 | 4 | electrical-and-electronics.md | 41 | 3 | **done** | — |
 | 16 | 4 | image-processing.md | 7 | 2 | **done** | — |
 | 17 | 4 | microprocessor-and-computer-architecture.md | 141 | 6 | **done** | — |
-| 18 | 4 | oop.md | 131 | 2 | **next** | |
-| 19 | 4 | web-technology.md | 79 | 13 | todo | |
-| 20 | 4 | ms-office.md | 1 | 0 | todo | |
-| 21 | 5 | gk.md | 221 | 0 | todo | |
+| 18 | 4 | oop.md | 131 | 2 | **done** | — |
+| 19 | 4 | web-technology.md | 79 | 13 | **done** | — |
+| 20 | 4 | ms-office.md | 1 | 0 | **done** | — |
+| 21 | 5 | gk.md | 221 | 0 | **next** | |
 | 22 | 5 | math.md | 100 | 0 | todo | |
 | 23 | 5 | english.md | 116 | 0 | todo | |
 | 24 | 5 | bangla.md | 140 | 0 | todo | |
@@ -105,6 +105,9 @@ For **every single question**, in this order:
 | electrical-and-electronics.md | 41 | 337 → **337** | 0 → **0** | 3 → **0** | 0 |
 | image-processing.md | 7 | 337 → **337** | 0 → **0** | 2 → **0** | 0 |
 | microprocessor-and-computer-architecture.md | 141 | 394 → **411** | 2 → **0** | 6 → **0** | 0 |
+| oop.md | 131 | 499 → **505** | 8 → **0** | 2 → **0** | 0 |
+| web-technology.md | 79 | 504 → **509** | 0 → **0** | 13 → **0** | 0 |
+| ms-office.md | 1 | 318 | 0 | 0 | 0 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -395,6 +398,23 @@ an SAR ADC loop, the four stages of A/D conversion, an LDR street-light controll
 frequency-domain filtering pipeline, the five Canny steps, the ALU's inputs and flags, the CPU's
 internal cooperation, the three system buses, a DMA handshake, and an edge-computing layout.
 A stock image would have shown a different circuit in every case.
+
+### All 259 mermaid blocks are gone
+
+**The mermaid migration is complete: 259 of 259 removed across all 24 files.** The split was
+**58 replaced by downloaded GeeksforGeeks images** and **201 replaced by ASCII figures or
+markdown tables**, following the plan's rule — a generic concept earns a real diagram, while a
+diagram of one exam question's own structure must be drawn, because no stock image depicts it.
+The folder now holds **75 images**, all referenced, with no remote image sources and no broken
+paths.
+
+GfG pages read for the last wave-4 files: Polymorphism in Java · Inheritance in Java.
+`ms-office.md` needed no change — its single question already met the standard.
+
+`web-technology.md` was the last mermaid-heavy file (13 blocks). All 13 became ASCII, because
+each drew a specific request path — the static-versus-dynamic server flow, a site's linear and
+tree page structures, the AJAX call sequence, the TLS handshake, the thirteen steps from URL to
+rendered page, the session-cookie exchange, a three-tier stack and a CORS preflight.
 
 ## Verification used
 
