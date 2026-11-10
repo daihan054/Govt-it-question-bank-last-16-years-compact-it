@@ -5655,15 +5655,54 @@ Answer:
 
 7. **(b) What is hash table? What are the advantages of using hash table.** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 65-66]]*
 
-Answer:
-    A Hash Table (Hash Map) is a non-linear associative data structure that stores key-value pairs. It uses a mathematical hash function to compute an index (hash code) into an array of buckets or slots, from which the desired value can be found directly.
 
-    Key Advantages of Using a Hash Table:
-    - Constant-Time Operations: Provides $O(1)$ average time complexity for Search, Insert, and Delete operations, outperforming linear structures ($O(N)$) and balanced binary search trees ($O(\log N)$).
-    - Direct Key-Value Mapping: Enables rapid lookups using non-integer keys such as strings, symbols, or object references.
-    - High Search Efficiency: Ideal for massive datasets where quick retrieval is critical (e.g., database indexing, symbol tables in compilers, browser caching).
-    - Flexible Capacity: Can dynamically resize and rehash entries to maintain a low load factor ($lpha \le 0.75$) for optimal performance.
-    - Effective Collision Resolution: Handles hash collisions systematically using Chaining (Linked Lists/Trees) or Open Addressing (Linear Probing, Quadratic Probing, Double Hashing).
+Answer:
+
+    What a hash table is
+    - A **hash table** (hash map) is a data structure that stores **key–value pairs** and finds any of them in **constant time on average**.
+    - It works by running the key through a **hash function**, which turns it into an **array index**: `index = h(key) % table_size`. The value is stored in the array slot (the **bucket**) at that index.
+    - Because the index is **computed** rather than searched for, lookup does not depend on how many items are stored. That is the whole idea.
+    ```
+    key "Rahim"  --[ hash function ]-->  7429  --[ % 10 ]-->  index 9
+
+      0    1    2    3    4    5    6    7    8      9
+    [    ][    ][    ][    ][    ][    ][    ][    ][    ][ Rahim: 85 ]
+    ```
+
+    Advantages of using a hash table
+
+| # | Advantage | Detail |
+|---|---|---|
+| 1 | **Constant-time operations** | **`O(1)` average** for search, insert and delete — far better than an array's `O(n)` or a balanced BST's `O(log n)` |
+| 2 | **Direct key–value mapping** | the key can be a **string, object or symbol**, not just an integer index |
+| 3 | **Excellent for large data** | lookup time does not grow with the number of items, so it scales |
+| 4 | **Simple interface** | `put(key, value)` and `get(key)` — nothing to sort and nothing to traverse |
+| 5 | **Flexible capacity** | the table **resizes and rehashes** when the load factor gets too high |
+| 6 | **Well-understood collision handling** | chaining or open addressing keeps performance predictable |
+
+    The load factor — why `O(1)` holds
+    $$\alpha = \frac{\text{number of stored items}}{\text{number of buckets}}$$
+    - Performance stays `O(1)` only while `α` is small. Most implementations **resize and rehash** once `α` passes about **0.75**, doubling the table. Without that, every bucket fills with a long chain and lookup degrades toward `O(n)`.
+
+    Collision resolution — two families
+    - A **collision** is two different keys hashing to the same index. It is unavoidable, because there are far more possible keys than buckets.
+
+| Method | How it works |
+|---|---|
+| **Chaining** | each bucket holds a **linked list** (or a balanced tree, as Java does past 8 entries) of all the keys that landed there |
+| **Open addressing** | the item is placed in **another slot** in the same array: **linear probing** (try `i+1, i+2, …`), **quadratic probing** (`i+1², i+2², …`), or **double hashing** (step size from a second hash function) |
+
+    Disadvantages, worth one line each
+    - **No order** — a hash table cannot answer "give me the keys in sorted order" or "all values between 10 and 20". A balanced BST can.
+    - **Worst case `O(n)`** if every key collides, which is also the basis of a hash-flooding denial-of-service attack.
+    - **Extra memory** — buckets must be kept partly empty for `O(1)` to hold.
+
+    Applications
+    - **Database indexing**, **compiler symbol tables**, **browser and DNS caches**, **password storage**, de-duplication, and the `dict` / `HashMap` / `unordered_map` types in Python, Java and C++.
+
+    Points to note
+    - The honest statement is **`O(1)` *average*, `O(n)` worst case.** Writing just `O(1)` loses the mark.
+    - A **good** hash function spreads keys **uniformly** over the buckets and is **cheap** to compute. A poor one makes everything collide and the table becomes a linked list.
 
 ## Queue (6)
 
@@ -5689,21 +5728,96 @@ Answer:
 
 2. **FIFO is used which data structure?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1452 (ET: N/A)]*
 
-   Answer: Queue uses the FIFO (First-In, First-Out) principle.
-   - The first element inserted is the first to be removed.
-   - Insertion happens at the rear; deletion happens at the front.
-   - Examples: print spooler, CPU ready queue, OS process scheduling.
+
+   Answer: **FIFO is used by the QUEUE data structure.**
+
+   What FIFO means
+   - **FIFO = First-In, First-Out.** The element inserted **first** is the one removed **first** — exactly like a queue of people at a ticket counter.
+   - **Insertion** happens at the **rear** (called **enqueue**); **deletion** happens at the **front** (called **dequeue**).
+   ```
+   dequeue <-- [ 10 | 20 | 30 | 40 ] <-- enqueue
+               front              rear
+
+   10 went in first, so 10 comes out first.
+   ```
+
+   The two pointers
+   - A queue needs **two** pointers — `front` and `rear` — unlike a stack, which needs only `top`.
+
+| Operation | What it does | Where | Time |
+|---|---|---|---|
+| `enqueue(x)` | insert | at the **rear** | `O(1)` |
+| `dequeue()` | remove | from the **front** | `O(1)` |
+| `front()` / `peek()` | read without removing | the **front** | `O(1)` |
+| `isEmpty()` / `isFull()` | status check | — | `O(1)` |
+
+   Contrast with the other principle
+
+| Principle | Data structure | Insert / remove | Everyday picture |
+|---|---|---|---|
+| **FIFO** | **Queue** | rear / front | a ticket queue |
+| **LIFO** | **Stack** | top / top | a pile of plates |
+
+   Where FIFO queues are used
+   - **Printer spooler** — documents print in the order they were sent.
+   - **CPU ready queue** and OS **process scheduling** (round robin).
+   - **I/O buffers** and keyboard buffers.
+   - **BFS** graph traversal — the queue is what makes BFS level-by-level.
+   - Call centre waiting lines, message queues, network packet buffers.
+
+   Points to note
+   - Variants: a **circular queue** reuses the array by wrapping (`rear = (rear+1) % size`); a **deque** allows insertion and removal at both ends; a **priority queue** is **not** FIFO at all — it removes by priority, not by arrival order.
+   - One-line answer: **FIFO → Queue; LIFO → Stack.**
 
 3. **6.6 Why is a Circular Queue preferred over a Linear Queue in many operating systems? Explain with one example.** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
 
-   Answer: A circular queue is preferred because it eliminates memory wastage that occurs in a linear queue when the rear reaches the end of the array while free slots exist at the front.
 
-   In a circular queue, `rear = (rear + 1) % size` wraps the pointer around. This allows continuous reuse of the fixed-size buffer.
+   Answer: A **circular queue** is preferred because it **eliminates the memory wastage** that a linear queue suffers when `rear` reaches the end of the array while free slots still exist at the front.
 
-   OS Example — I/O Buffer (Keyboard Buffer):
-   - Characters typed by the user are stored in a circular buffer.
-   - The OS reads from the front at its own pace; the keyboard writes to the rear.
-   - When the rear reaches the end, it wraps to the front. This ensures no data is dropped and no memory is wasted.
+   The problem with a linear queue
+   ```
+   Array of size 5. Enqueue 5 items, then dequeue 3:
+
+     index :    0     1     2     3     4
+             [ -- ][ -- ][ -- ][ 40 ][ 50 ]
+                                 ^           ^
+                               front       rear = 4
+
+   rear == size-1, so the queue reports "FULL" and refuses a new item,
+   even though slots 0, 1 and 2 are EMPTY.  Three of five slots are wasted.
+   ```
+   - The only fixes for a linear queue are to **shift every element forward**, which costs `O(n)` per dequeue, or to **waste the space**. Neither is acceptable in an operating system.
+
+   How the circular queue solves it
+   - The array is treated as a **ring**: after the last index, the next index is 0 again.
+   ```
+   rear  = (rear  + 1) % size
+   front = (front + 1) % size
+   ```
+   ```
+     index :    0     1     2     3     4
+             [ 60 ][ -- ][ -- ][ 40 ][ 50 ]
+                ^                ^
+              rear = 0        front = 3      <- rear has WRAPPED AROUND
+   ```
+   - Both `enqueue` and `dequeue` stay **`O(1)`**, and **no slot is ever wasted**.
+
+| | Linear queue | Circular queue |
+|---|---|---|
+| Memory reuse | **no** — freed front slots are lost | **yes** — the array is reused forever |
+| Full condition | `rear == size − 1` | `size == capacity` (or `(rear+1) % n == front`) |
+| Dequeue cost | `O(1)`, but space is wasted; `O(n)` if elements are shifted | **`O(1)`** |
+| Suits | a queue that is created, used and discarded | a **long-running** buffer |
+
+   The OS example — the keyboard / I/O buffer
+   - Every key you press is written by the keyboard interrupt handler into a small fixed buffer; the OS reads characters out of it when the application asks.
+   - The **producer** (keyboard) writes at the `rear`; the **consumer** (OS) reads at the `front`. They run at completely different speeds and **never stop**.
+   - With a **linear** queue the buffer would be "full" after the first `size` keystrokes of the session, even though almost all of it had been read and freed. With a **circular** buffer the same few kilobytes serve for days: `rear` wraps around and reuses the slots the consumer has already emptied.
+   - The same pattern is used for the **printer spooler**, **network packet buffers**, **audio and video streaming buffers**, and the **round-robin CPU ready queue**.
+
+   Points to note
+   - The general name for this structure is a **ring buffer**, and it is one of the most used structures in systems programming precisely because it is **fixed size, `O(1)` and never needs allocation**.
+   - One trap: with only `front` and `rear`, "empty" and "full" both give `front == rear`. Implementations solve it by keeping a separate **`size` counter**, or by deliberately leaving **one slot unused**.
 
 4. **What is a Circular Queue? Describe its implementation.** *[BDCCL Assistant Engineer (Network) 2022 compact it 743 (ET: N/A)]*
 
@@ -5739,32 +5853,95 @@ Answer:
 
 5. **Circular Queue and Priority Queue কীভাবে কাজ করে?** *[NESCO Junior Assistant Manager (ICT) 2021 compact it 912-913 (ET: BUET)]*
 
-   Answer:
 
-   Circular Queue:
-   - Fixed-size array where rear wraps to front using `(rear + 1) % size`.
-   - Follows FIFO order.
-   - Used in OS scheduling, ring buffers, and I/O queues.
-   - Enqueue at rear, dequeue from front; pointers move circularly.
+   Answer: (Answered in English, as required for IT topics.) Both are queues, but one changes **where** elements are stored and the other changes **which** element leaves first.
 
-   Priority Queue:
-   - Each element has a priority value.
-   - The element with the highest priority is dequeued first, regardless of insertion order.
-   - Implemented using a Min-Heap (lowest value = highest priority) or Max-Heap.
-   - Example: OS process scheduling with priority levels — a high-priority interrupt preempts a low-priority process.
-   - Operations: insert O(log n), extract-min/max O(log n).
+   1. Circular Queue — how it works
+   - A **fixed-size array treated as a ring**: after the last index the next index is 0 again.
+   ```
+   rear  = (rear  + 1) % size        // wrap around on enqueue
+   front = (front + 1) % size        // wrap around on dequeue
+   ```
+   - It still follows strict **FIFO** order — enqueue at the rear, dequeue from the front.
+   - Its whole purpose is to **reuse the slots freed at the front**. A linear queue reports "full" once `rear` hits the end of the array, even with empty slots at the front; a circular queue never wastes a slot.
+   ```
+     index :   0     1     2     3     4
+            [ 60 ][ -- ][ -- ][ 40 ][ 50 ]
+               ^                ^
+             rear            front        <- rear has wrapped round to 0
+   ```
+   - Conditions: **empty** when `size == 0`; **full** when `size == capacity`.
+   - Both operations are **`O(1)`**.
+   - Used in: OS **round-robin scheduling**, **I/O and keyboard buffers**, printer spooling, **network packet buffers**, audio and video streaming. Its general name is a **ring buffer**.
+
+   2. Priority Queue — how it works
+   - Every element carries a **priority value**. The element with the **highest priority is removed first**, **regardless of when it was inserted** — so it is **not FIFO**.
+   - Implemented with a **binary heap**: a **min-heap** when the smallest value means the highest priority, a **max-heap** when the largest does.
+   ```
+   Insert 5, 1, 9, 3 into a MIN-heap:
+
+              1
+            /   \
+           3     9
+          /
+         5
+
+   extract-min returns 1, then 3, then 5, then 9  - NOT the insertion order
+   ```
+   - The heap property is restored after every operation by **sift-up** (on insert) and **sift-down** (on extract), each costing `O(log n)`.
+
+| Operation | Time |
+|---|---|
+| insert | `O(log n)` |
+| extract min/max | `O(log n)` |
+| peek (read the top) | `O(1)` |
+| build a heap from `n` items | `O(n)` |
+
+   - If two elements have the **same priority**, a plain heap gives no guarantee of order. Adding an insertion counter as a tie-breaker makes it **stable**.
+   - Used in: OS **priority scheduling** (a high-priority interrupt preempts a low-priority process), **Dijkstra's** and **Prim's** algorithms, **Huffman coding**, event-driven simulation, and bandwidth management.
+
+   Comparison
+
+| Point | **Circular queue** | **Priority queue** |
+|---|---|---|
+| Order of removal | **FIFO** — arrival order | **by priority**, not arrival |
+| Structure | array treated as a ring | binary heap |
+| Enqueue | `O(1)` | `O(log n)` |
+| Dequeue | `O(1)` | `O(log n)` |
+| Purpose | **never waste a slot** | **always serve the most urgent first** |
+| Example | keyboard buffer | priority CPU scheduling |
+
+   Points to note
+   - A priority queue is an **abstract data type**, not a concrete structure: it is *defined* by "highest priority out first" and is usually *implemented* with a heap.
+   - Strict priority scheduling can **starve** a low-priority process forever. The fix is **ageing** — slowly raising the priority of a process that has waited a long time.
 
 6. **Queue is an abstract data structure. A queue is open at both its ends. One end is always used to insert data (enqueue) and the other is used to remove data (dequeue). Write the steps of Enqueue Operation of Queue.** *[Sonali & Janata Bank Officer (IT) 2020 compact it 983 (ET: DU)]* *[Bangladesh Bank Recruitment Test 2020 (ET: N/A)]*
 
-   Answer: A queue follows FIFO — the element inserted first is removed first. Insertion (enqueue) happens at the rear; removal (dequeue) happens at the front.
 
-   Enqueue operation steps (linear queue with array of size N):
-   - Step 1: Check if queue is full. Full condition: `rear == N - 1`. If full, print "Queue Overflow" and stop.
-   - Step 2: If queue is empty (`front == -1`), set `front = 0`.
-   - Step 3: Increment rear: `rear = rear + 1`.
-   - Step 4: Insert the new element at `arr[rear]`.
-   - Step 5: Done.
+   Answer: A queue follows **FIFO** — the element inserted first is removed first. Insertion (**enqueue**) happens at the **rear**; removal (**dequeue**) happens at the **front**.
 
+   The two pointers
+   - `front` — index of the element that will leave next.
+   - `rear` — index of the last element inserted.
+   - Both start at **−1** for an empty queue.
+
+   Enqueue operation — the steps (linear queue, array of size `N`)
+   ```
+   Step 1 : Check for OVERFLOW.
+            If rear == N - 1, the queue is full.
+            Print "Queue Overflow" and stop.
+
+   Step 2 : Check if the queue is EMPTY.
+            If front == -1, set front = 0.
+
+   Step 3 : Increment the rear pointer:  rear = rear + 1
+
+   Step 4 : Insert the new element:      Queue[rear] = item
+
+   Step 5 : Stop.
+   ```
+
+   Algorithm
    ```
    Enqueue(Queue, item):
        if rear == N - 1:
@@ -5776,12 +5953,39 @@ Answer:
        Queue[rear] = item
    ```
 
-   Example — Enqueue 10, 20, 30 into empty queue (N=5):
+   C implementation
+   ```c
+   #define N 5
+   int queue[N], front = -1, rear = -1;
+
+   void enqueue(int item) {
+       if (rear == N - 1) {                 /* Step 1 */
+           printf("Queue Overflow\n");
+           return;
+       }
+       if (front == -1) front = 0;          /* Step 2 */
+       rear = rear + 1;                     /* Step 3 */
+       queue[rear] = item;                  /* Step 4 */
+       printf("%d enqueued\n", item);
+   }
    ```
-   After Enqueue(10): front=0, rear=0  →  [10, _, _, _, _]
-   After Enqueue(20): front=0, rear=1  →  [10, 20, _, _, _]
-   After Enqueue(30): front=0, rear=2  →  [10, 20, 30, _, _]
+
+   Example — enqueue 10, 20, 30 into an empty queue (N = 5)
    ```
+   Initially           : front = -1, rear = -1   ->  [ __, __, __, __, __ ]
+   After Enqueue(10)   : front =  0, rear =  0   ->  [ 10, __, __, __, __ ]
+   After Enqueue(20)   : front =  0, rear =  1   ->  [ 10, 20, __, __, __ ]
+   After Enqueue(30)   : front =  0, rear =  2   ->  [ 10, 20, 30, __, __ ]
+   ```
+
+   Complexity
+   - **Time `O(1)`** — a comparison, an increment and an assignment, whatever the queue's size.
+   - **Space `O(1)`** auxiliary.
+
+   Points to note
+   - **Step 2 is the one students forget.** Without setting `front = 0` on the first insert, `front` stays at −1 and the first `dequeue` fails.
+   - In a **linear** queue `rear == N − 1` means full **even if the front slots are empty** — space is wasted. A **circular queue** fixes this with `rear = (rear + 1) % N`.
+   - The mirror operation, **dequeue**, is: check underflow (`front == -1`), read `Queue[front]`, then `front = front + 1`; and if `front > rear`, reset both to −1.
 
 ## Data Structure Fundamentals (6)
 
@@ -5810,20 +6014,53 @@ Answer:
 
 2. **Linear Data Structure এবং Non Linear Data Structure বলতে কি বুঝায়?** *[NWPGCL Assistant Manager(ICT) 2020 compact it 1040 (ET: DPI)]*
 
-   Answer:
 
-   Linear Data Structure:
-   - Data elements are arranged in a single sequence.
-   - Each element has at most one predecessor and one successor.
-   - Memory allocation can be contiguous (array) or dynamic (linked list).
-   - Traversal is done in one single run.
-   - Examples: Array, Stack, Queue, Linked List.
+   Answer: (Answered in English, as required for IT topics.) The distinction is about **how the elements are arranged and connected**.
 
-   Non-Linear Data Structure:
-   - Data elements are not in a sequence; they form a hierarchy or network.
-   - One element can be connected to multiple elements.
-   - Traversal requires multiple runs or recursive visits.
-   - Examples: Tree (hierarchical), Graph (network).
+   **Linear data structure**
+   - The elements are arranged in a **single sequence**, one after another.
+   - Each element has **at most one predecessor and one successor**, so there is a clear "first" and "last".
+   - It has a **single level**, and the whole structure can be **traversed in one run**.
+   - Memory may be **contiguous** (array) or a **dynamic chain** (linked list).
+   - Easier to understand and implement.
+   - **Examples: Array, Stack, Queue, Linked List.**
+   ```
+   [ 10 ] -> [ 20 ] -> [ 30 ] -> [ 40 ]
+   one line, one predecessor and one successor each
+   ```
+
+   **Non-linear data structure**
+   - The elements are **not** in a sequence; they form a **hierarchy** or a **network**.
+   - One element can be connected to **many** others, so there is no single "next".
+   - It has **multiple levels**, and traversal needs **recursion or several passes**.
+   - Harder to implement, but it represents **complex relationships** that a sequence cannot.
+   - **Examples: Tree** (hierarchy), **Graph** (network), Heap.
+   ```
+            A                 A --- B
+          /   \               |  X  |
+         B     C              C --- D
+        / \
+       D   E
+       Tree                   Graph
+   ```
+
+   Comparison
+
+| Point | **Linear** | **Non-linear** |
+|---|---|---|
+| Arrangement | sequential, one after another | hierarchical or networked |
+| Levels | **single** | **multiple** |
+| Connections per element | one predecessor, one successor | **many** |
+| Traversal | one single run | multiple runs or recursion |
+| Implementation | easier | more complex |
+| Memory use | can waste space (array) or hold extra pointers | generally more efficient for complex relationships |
+| Examples | Array, Stack, Queue, Linked List | Tree, Graph, Heap |
+| Used for | sequential processing, undo/redo, print queues | file systems, social networks, routing, AI, image processing |
+
+   Points to note
+   - The quickest test: **can you visit every element by walking straight ahead once?** If yes it is linear; if you must branch or come back, it is non-linear.
+   - A **hash table** sits awkwardly between the two — it is stored in a linear array but has no meaningful order, so textbooks classify it either way.
+   - A **tree** is a special kind of **graph** — connected, with no cycle, and `V − 1` edges.
 
 3. **What are the operations performed on a data structure? What is Prefix, Postfix and Infix operation?** *[Sonali & Janata Bank Officer (IT/ICT) 2019 compact it 1105 (ET: AUST)]*
 
@@ -5906,68 +6143,132 @@ Answer:
 
 5. **What is linear and Non-linear data structure? Write an example of data structure which represents logarithmic complexity?** *[WZPDCL Assistant Engineer (CSE) 2019 compact it 1150 (ET: KUET)]*
 
+
    Answer:
 
-   Linear data structure — elements stored in a sequential order, one after another. Each element has one predecessor and one successor. Examples: Array, Stack, Queue, Linked List.
+   **Linear data structure**
+   - Elements stored in a **sequential order**, one after another. Each element has at most **one predecessor and one successor**, so there is a clear first and last.
+   - Single level; the whole structure can be traversed in **one run**.
+   - **Examples: Array, Stack, Queue, Linked List.**
 
-   Non-linear data structure — elements are connected in a hierarchical or networked way. One element can connect to multiple others. Examples: Tree, Graph.
+   **Non-linear data structure**
+   - Elements connected **hierarchically or as a network**. One element may connect to **many** others.
+   - Multiple levels; traversal needs **recursion or several passes**.
+   - **Examples: Tree, Graph, Heap.**
 
-   Data structure with logarithmic complexity:
-   - Binary Search Tree (BST) — search, insert, and delete each take O(log n) on average.
-   - B-Tree / B+ Tree — used in databases; search is O(log n).
-   - Heap — insert and extract-min/max are O(log n).
-   - Binary Search on a sorted array — not a data structure itself, but O(log n) search.
+| Point | Linear | Non-linear |
+|---|---|---|
+| Arrangement | sequential | hierarchical / networked |
+| Levels | single | multiple |
+| Traversal | one run | recursion or several passes |
+| Examples | Array, Stack, Queue, Linked List | Tree, Graph, Heap |
 
-   Example — BST search for 40 in a balanced BST:
+   **A data structure with logarithmic complexity**
+   - The clearest answer is the **Binary Search Tree (BST)**: search, insert and delete each take **`O(log n)`** on a balanced tree.
+   - Why `log n`: each comparison discards **half** the remaining tree, so the number of steps equals the **height**, which is `log₂ n` when the tree is balanced.
+
+| Structure | Operation | Complexity |
+|---|---|---|
+| **Binary Search Tree** (balanced) | search / insert / delete | **`O(log n)`** |
+| **AVL / Red-Black tree** | the same, **guaranteed** | **`O(log n)`** |
+| **B-Tree / B+ Tree** (database indexes) | search / insert / delete | **`O(log n)`** |
+| **Heap** | insert, extract-min/max | **`O(log n)`** |
+| (Binary search on a sorted array) | search | `O(log n)` — an *algorithm*, not a structure |
+
+   Example — searching for 40 in a balanced BST
    ```
              50
             /  \
-           30   70
-          /  \
-         20   40
+          30    70
+         /  \
+       20    40
+
+   compare 40 with 50  ->  40 < 50, go LEFT
+   compare 40 with 30  ->  40 > 30, go RIGHT
+   compare 40 with 40  ->  FOUND
+   3 comparisons for 5 nodes; for 1,000,000 nodes it would be about 20
    ```
-   - Compare 40 with 50 → go left.
-   - Compare 40 with 30 → go right.
-   - Found 40. Only 3 comparisons for 5 nodes → O(log n).
+
+   Points to note
+   - **A plain BST is only `O(log n)` while it stays balanced.** Inserting sorted data turns it into a linked list and search degrades to **`O(n)`** — which is exactly why **AVL** and **Red-Black** trees exist, as they rebalance automatically and guarantee the `O(log n)`.
+   - **B-trees** are the structure behind almost every database index, because they keep the height tiny and so minimise **disk reads**, which is what actually costs time there.
 
 6. **Difference between linear and nonlinear data structure.** *[Palli Sanchay Bank Assistant Database Administrator 2018 compact it 1169 (ET: N/A)]*
 
+
    Answer:
 
-   | Feature | Linear Data Structure | Non-Linear Data Structure |
-   |---|---|---|
-   | Arrangement | Sequential; one after another | Hierarchical or network |
-   | Relationship | Each element has one predecessor and one successor | One element can have multiple predecessors/successors |
-   | Memory | Contiguous (array) or dynamic chain (linked list) | Nodes with multiple pointers |
-   | Traversal | Single pass covers all elements | Requires multiple passes or recursion |
-   | Level | Single level | Multiple levels |
-   | Time efficiency | Less efficient for complex relationships | More efficient for hierarchical/networked data |
-   | Examples | Array, Stack, Queue, Linked List | Tree, Graph, Heap |
-   | Use cases | Sequential processing, undo-redo, print queue | File systems, social networks, routing algorithms |
+| Feature | **Linear Data Structure** | **Non-Linear Data Structure** |
+|---|---|---|
+| **Arrangement** | sequential — one element after another | **hierarchical or networked** |
+| **Relationship** | each element has **one** predecessor and **one** successor | one element can have **many** predecessors and successors |
+| **Levels** | **single** level | **multiple** levels |
+| **Memory** | contiguous (array) or a dynamic chain (linked list) | nodes holding **multiple pointers** |
+| **Traversal** | **one single pass** covers every element | needs **recursion or several passes** |
+| **Implementation** | simpler | more complex |
+| **Memory efficiency** | can waste space (a fixed array) | generally better for complex relationships |
+| **Time efficiency** | less efficient once the data has complex relationships | more efficient for hierarchical and networked data |
+| **Insert / delete** | may need shifting (array) | pointer updates only |
+| **Examples** | **Array, Stack, Queue, Linked List** | **Tree, Graph, Heap** |
+| **Use cases** | sequential processing, undo/redo, print queues, expression evaluation | file systems, social networks, routing algorithms, AI, image processing, database indexes |
+
+   The difference in a picture
+   ```
+   LINEAR                            NON-LINEAR
+
+   [10]->[20]->[30]->[40]                   A                  A --- B
+                                          /   \                |  X  |
+   one path, start to end                B     C               C --- D
+                                        / \
+                                       D   E
+                                     TREE                   GRAPH
+                                   (hierarchy)             (network)
+   ```
+
+   Why the distinction matters
+   - It decides **which problems the structure can model**. A list of students is linear; an organisation chart, a family tree, a road map or a social network is **not** — a sequence simply cannot express "this element connects to three others".
+   - It also decides **how you traverse**. A linear structure needs a single `for` loop; a non-linear one needs **DFS or BFS**.
+
+   Points to note
+   - The quickest test: **can you visit every element by walking straight ahead once?** Yes → linear. If you must branch, or come back to a fork, it is non-linear.
+   - A **hash table** is the awkward case: it lives in a linear array but has no meaningful order, so books classify it either way.
+   - A **tree** is a special **graph** — connected, acyclic, with exactly `V − 1` edges.
 
 ## Tree Data Structures (BST, AVL, B-Tree, Heaps) (2)
 
 1. **Explain Abstraction with a simple code example.** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 228-229]]*
 
-Answer:
-    Data Abstraction is a core Object-Oriented Programming concept where the internal implementation details and complex logic are hidden from the user, exposing only essential functionalities through clean interfaces.
 
-    Key Benefits:
-    - Reduces system complexity by isolating interface from implementation.
-    - Enhances security and maintainability since internal changes do not affect client code.
+Answer: (This is an object-oriented programming question that appears inside the data-structures file.)
 
-    Code Example (Java):
+    What abstraction is
+    - **Abstraction** is the OOP principle of **showing only what the user needs and hiding how it is done**. The user is given a clean interface — *what* an object can do — and the complicated internal logic stays out of sight.
+    - The everyday example: you drive a car with a **steering wheel, accelerator and brake**. You never touch the fuel injection or the gearbox internals. The controls are the **abstraction**; the engine is the **implementation**.
+
+    Abstraction versus encapsulation — the pair always confused
+    - **Abstraction** hides **complexity** — it decides *what to show*. It is about **design**.
+    - **Encapsulation** hides **data** — it decides *how to protect it*, using `private` fields and public methods. It is about **implementation**.
+    - In short: **abstraction is hiding the mechanism; encapsulation is hiding the data.**
+
+    How Java provides it
+
+| Tool | Abstraction level | Note |
+|---|---|---|
+| **Abstract class** | partial — can mix abstract and concrete methods | extended with `extends`; only one allowed |
+| **Interface** | complete — a pure contract | implemented with `implements`; many allowed |
+
+    Code example (Java)
     ```java
-    // Abstract Class defining interface
+    // Abstract class - defines WHAT every vehicle must do
     abstract class Vehicle {
-        abstract void startEngine(); // Abstract method (no implementation)
-        
-        void fuelStatus() {        // Concrete method
+        abstract void startEngine();        // abstract: no body, each vehicle differs
+
+        void fuelStatus() {                 // concrete: shared by all vehicles
             System.out.println("Fuel level is normal.");
         }
     }
 
-    // Concrete Subclass providing implementation
+    // Concrete subclass - defines HOW a car does it
     class Car extends Vehicle {
         @Override
         void startEngine() {
@@ -5975,42 +6276,143 @@ Answer:
         }
     }
 
+    // Another subclass - a different HOW, the same WHAT
+    class Motorcycle extends Vehicle {
+        @Override
+        void startEngine() {
+            System.out.println("Motorcycle engine started via kick start.");
+        }
+    }
+
     public class Main {
         public static void main(String[] args) {
-            Vehicle myCar = new Car();
-            myCar.startEngine(); // User calls method without needing to know engine mechanics
+            Vehicle myCar = new Car();          // the TYPE is the abstraction
+            myCar.startEngine();
             myCar.fuelStatus();
+
+            Vehicle myBike = new Motorcycle();
+            myBike.startEngine();
         }
     }
     ```
 
+    Output
+    ```
+    Car engine started via push-button ignition.
+    Fuel level is normal.
+    Motorcycle engine started via kick start.
+    ```
+
+    What the example demonstrates
+    - `Vehicle` declares `startEngine()` **without a body** — it says *what*, not *how*.
+    - `Main` holds a variable of the **abstract type** `Vehicle` and calls `startEngine()` **without knowing or caring** which concrete class is behind it.
+    - Adding a `Truck` class needs **no change to `Main`** at all. That is the practical payoff.
+
+    Key benefits
+    - **Reduces complexity** — the user learns a small interface instead of the whole implementation.
+    - **Improves maintainability** — the internals can be rewritten without touching any client code.
+    - **Improves security** — implementation details that should not be touched are simply not exposed.
+    - **Enables polymorphism** — one reference type, many behaviours.
+
+    Points to note
+    - A class with **even one** abstract method **must** be declared `abstract`, and an abstract class **cannot be instantiated** — `new Vehicle()` is a compile error.
+    - Use an **abstract class** for closely related classes that share code; use an **interface** for unrelated classes that share only a behaviour.
+
 2. **Compare an Interface and an Abstract Class in OOP. (05)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 314]]*
 
-Answer:
 
-    | Feature | Abstract Class | Interface |
-    |---|---|---|
-    | Definition | A class declared with the `abstract` keyword that cannot be instantiated directly | A complete abstraction contract defining a set of method prototypes |
-    | Multiple Inheritance | Does not support multiple inheritance; a class can extend only one abstract class | Fully supports multiple inheritance; a class can implement multiple interfaces |
-    | Method Implementation | Can contain both abstract methods (without body) and concrete methods (with body) | Primarily contains abstract methods (Java 8+ allows `default` and `static` methods) |
-    | Variables & Fields | Can have instance variables, constants, static, and non-static fields with any access modifier | Can only have `public static final` constants |
-    | Constructors | Can declare constructors invoked by subclasses via `super()` | Cannot declare constructors or maintain state |
-    | Speed & Performance | Slightly faster execution than interfaces | Slightly slower due to dynamic method lookup and indirection |
+Answer: (This is an object-oriented programming question that appears inside the data-structures file.) Both achieve **abstraction** in Java, but they answer different design questions.
+
+| Feature | **Abstract Class** | **Interface** |
+|---|---|---|
+| **Definition** | a class declared `abstract` that **cannot be instantiated** and may leave some methods unimplemented | a **contract**: a set of method signatures a class promises to provide |
+| **Keyword to use it** | `extends` | `implements` |
+| **Multiple inheritance** | **not supported** — a class can extend only **one** abstract class | **fully supported** — a class can implement **many** interfaces |
+| **Method bodies** | **both** abstract methods (no body) and concrete methods (with body) | abstract by default; Java 8+ also allows `default` and `static` methods, Java 9+ `private` methods |
+| **Fields / variables** | instance variables, static and non-static, any access modifier — so it can **hold state** | only `public static final` **constants** — no state |
+| **Constructors** | **yes**, called by subclasses through `super()` | **no** — and therefore no state to initialise |
+| **Access modifiers** | `public`, `protected`, `private` allowed on members | members are implicitly `public` |
+| **Relationship expressed** | **"is-a"** — a shared base for closely related classes | **"can-do"** — a shared capability among unrelated classes |
+| **Performance** | marginally faster | marginally slower (extra indirection) — rarely significant |
+| **When to use** | related classes that **share code** as well as a contract | unrelated classes that share only a **behaviour**; loose coupling; multiple inheritance of type |
+
+    The decisive difference, in one line
+    - **An abstract class says what a thing *is*; an interface says what a thing *can do*.** A `Dog` **is an** `Animal` (abstract class) and **can be** `Serializable` and `Comparable` (interfaces).
+
+    Example
+    ```java
+    abstract class Animal {                  // IS-A : shared identity and code
+        String name;
+        Animal(String name) { this.name = name; }     // constructor - holds state
+        abstract void makeSound();                    // each animal differs
+        void sleep() { System.out.println(name + " is sleeping."); }  // shared code
+    }
+
+    interface Swimmable { void swim(); }     // CAN-DO : a capability
+    interface Trainable { void train(); }    // another capability
+
+    class Dog extends Animal implements Swimmable, Trainable {
+        Dog(String name) { super(name); }
+        void makeSound() { System.out.println(name + " says: Woof"); }
+        public void swim()  { System.out.println(name + " is swimming."); }
+        public void train() { System.out.println(name + " is being trained."); }
+    }
+    ```
+    - `Dog` extends **one** abstract class but implements **two** interfaces. That is the multiple-inheritance point made concrete.
+
+    Points to note
+    - Java forbids multiple **class** inheritance to avoid the **diamond problem**, but allows multiple **interface** inheritance, because an interface traditionally carried no state and no implementation.
+    - Since **Java 8**, `default` methods let interfaces carry implementation, which narrows the gap — but the two hard differences remain: **an interface still has no constructor and no instance state.**
+    - A practical rule: **start with an interface.** Move to an abstract class only when you find real code the implementations genuinely share.
 
 ## Linear Data Structures (Arrays, Stacks, Queues, Linked Lists) (2)
 
 1. **(a) Compare Stack and Queue in context with data structure. [5 marks]** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 333-334]]*
 
-Answer:
 
-    | Feature | Stack | Queue |
-    |---|---|---|
-    | Working Principle | LIFO (Last-In, First-Out) or FILO | FIFO (First-In, First-Out) or LILO |
-    | Insertion Operation | `Push` — Adds element at the TOP end | `Enqueue` — Adds element at the REAR end |
-    | Deletion Operation | `Pop` — Removes element from the TOP end | `Dequeue` — Removes element from the FRONT end |
-    | Pointer Pointers | Uses a single pointer: `Top` | Uses two separate pointers: `Front` and `Rear` |
-    | Inspection Operation | `Peek` / `Top` examines the most recent element | `Front` / `Peek` examines the oldest element |
-    | Key Applications | Function call stack, recursion, expression evaluation (Infix to Postfix), undo/redo | CPU scheduling (Round Robin), printer spooling, BFS graph traversal, IO buffering |
+Answer: Both are **linear** structures and both are **abstract data types**. The whole difference is **which end an element leaves from**.
+
+| Feature | **Stack** | **Queue** |
+|---|---|---|
+| **Working principle** | **LIFO** — Last-In, First-Out (also called FILO) | **FIFO** — First-In, First-Out (also called LILO) |
+| **Insertion** | `Push` — at the **TOP** | `Enqueue` — at the **REAR** |
+| **Deletion** | `Pop` — from the **TOP** | `Dequeue` — from the **FRONT** |
+| **Ends used** | **one** end only | **two** — insert at one, remove at the other |
+| **Pointers needed** | **one**: `top` | **two**: `front` and `rear` |
+| **Inspect** | `Peek` / `Top` — the **newest** element | `Front` / `Peek` — the **oldest** element |
+| Empty condition | `top == -1` | `front == -1` (or `size == 0`) |
+| Full condition | `top == N − 1` | `rear == N − 1` (linear) or `size == capacity` (circular) |
+| Operation cost | `O(1)` for all | `O(1)` for all |
+| Variants | — | circular queue, deque, priority queue |
+| **Applications** | function **call stack**, **recursion**, expression evaluation and infix→postfix conversion, **undo/redo**, browser back button, **DFS** graph traversal, bracket matching | **CPU scheduling** (round robin), **printer spooling**, **BFS** graph traversal, I/O and keyboard buffers, message queues, call centre lines |
+
+    The difference in a picture
+    ```
+    STACK  (LIFO)                       QUEUE  (FIFO)
+
+        push     pop                    dequeue <-- [10][20][30] <-- enqueue
+          |       ^                               front        rear
+          v       |
+        +-------------+                  10 went in first, so 10 leaves first
+        |     30      |  <- top
+        |     20      |
+        |     10      |
+        +-------------+
+     30 went in last, so 30 leaves first
+    ```
+
+    The everyday pictures
+    - **Stack** — a pile of plates. You add to the top and you take from the top; the bottom plate leaves last.
+    - **Queue** — a ticket counter line. The person who arrives first is served first.
+
+    Why each is used where it is
+    - A **stack** suits anything that must be **undone in reverse order**: nested function calls return in the opposite order from the calls, so the **call stack** is a stack; undo reverses the most recent action first; `(` must be closed by the most recent unmatched `)`.
+    - A **queue** suits anything that must be **served fairly, in arrival order**: print jobs, processes waiting for the CPU, packets waiting on a link.
+    - That is also exactly why **DFS uses a stack** (go deepest first, then backtrack) and **BFS uses a queue** (finish the nearest level first).
+
+    Points to note
+    - Both can be built on an **array** (fixed size, `O(1)`) or a **linked list** (grows as needed, `O(1)`, but one pointer of extra memory per node).
+    - A **deque** (double-ended queue) generalises both: it allows insertion and removal at **both** ends, so it can act as a stack or a queue.
 
 2. **Different data structures are used based on how data needs to be accessed and processed. Compare Stack and Queue in terms of how they handle data. Then, provide two real-life scenarios — one where a Stack is the most appropriate solution, and one where a Queue would be more effective.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 355]]*
 
