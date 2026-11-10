@@ -235,30 +235,90 @@ Answer: Cloud computing offers three main service models.
 
 10. **(c) What are the three types of services provided by the cloud?** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 888 (ET: N/A)]*
 
-Answer: The cloud provides three service types.
 
-    - IaaS — Infrastructure as a Service. Rents virtualised hardware: servers, storage and networks. The customer manages the OS, runtime, applications and data. Examples: AWS EC2, Azure VMs.
-    - PaaS — Platform as a Service. Provides a ready platform with OS, runtime and development tools. The customer manages only the application and its data. Examples: Google App Engine, Heroku.
-    - SaaS — Software as a Service. Delivers complete applications over the internet. The provider manages everything. Examples: Gmail, Salesforce, Microsoft 365.
+Answer: The cloud provides **three** service models. They differ in **how much the provider manages and how much you manage** — the higher the model, the less you control and the less you have to look after.
 
-    | Model | Customer manages | Provider manages |
-    |---|---|---|
-    | IaaS | OS, runtime, app, data | Hardware, virtualisation, network |
-    | PaaS | App, data | Everything below the app |
-    | SaaS | Nothing but usage and settings | Everything |
+   ![The three cloud service models side by side — IaaS, PaaS and SaaS — showing which layers of the stack the customer manages and which the provider manages in each one](images/cloud-service-models-gfg.webp)
+
+   *Read the columns, not the boxes. Each step upward hands one more layer of the stack to the provider. (Diagram: GeeksforGeeks, "Cloud Based Services".)*
+
+    1. **IaaS — Infrastructure as a Service**
+    - Rents **virtualised hardware**: servers, storage, networks and load balancers.
+    - **You manage** the operating system, runtime, middleware, applications and data; **the provider manages** the physical hardware, virtualisation and network.
+    - Most control, most responsibility. Examples: **AWS EC2**, **Azure Virtual Machines**, **Google Compute Engine**, DigitalOcean Droplets.
+
+    2. **PaaS — Platform as a Service**
+    - Provides a **ready-made platform**: the OS, runtime, database and development tools are already installed and maintained.
+    - **You manage** only the application and its data; **the provider manages** everything beneath.
+    - Developers deploy code and stop worrying about servers and patching. Examples: **Google App Engine**, **Heroku**, **AWS Elastic Beanstalk**, Azure App Service.
+
+    3. **SaaS — Software as a Service**
+    - Delivers **complete, finished applications** over the internet, usually through a browser.
+    - **You manage nothing** but your own usage, settings and data; **the provider manages** everything.
+    - Examples: **Gmail**, **Microsoft 365**, **Salesforce**, Dropbox, Zoom.
+
+    Who manages what
+
+| Layer | **IaaS** | **PaaS** | **SaaS** |
+|---|---|---|---|
+| Application | **you** | **you** | provider |
+| Data | **you** | **you** | provider (your data, their platform) |
+| Runtime, middleware | **you** | provider | provider |
+| Operating system | **you** | provider | provider |
+| Virtualisation, servers, storage, network | provider | provider | provider |
+
+    An everyday comparison
+    ```
+    IaaS  = you rent the KITCHEN      - you bring ingredients and cook
+    PaaS  = you rent the KITCHEN      - with the oven already hot and the
+                                        utensils provided; you just cook
+    SaaS  = you order the FINISHED MEAL - you only eat
+    ```
+
+    Points to note
+    - The order of control is **IaaS > PaaS > SaaS**; the order of convenience is the exact reverse. That single sentence answers "which should we choose?".
+    - Two more models are often added: **FaaS / serverless** (AWS Lambda — you supply only a function) and **DaaS** (Desktop as a Service).
+    - The **shared responsibility model** follows directly from the table: in IaaS, securing the OS is **your** job; in SaaS it is the provider's. Getting this boundary wrong is the most common cause of a cloud breach.
 
 11. **Write the three basic function of cloud services?** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 922 (ET: N/A)]*
 
-Answer: The three basic functions delivered by cloud services are:
 
-    - Computing (processing) — providing CPU power and memory to run applications, through virtual machines, containers or serverless functions. Delivered mainly by IaaS and PaaS.
-    - Storage — keeping data safely and retrieving it on demand, through object storage, block storage, file storage and managed databases. Examples: Amazon S3, Google Drive, Azure Blob Storage.
-    - Networking — connecting the resources and delivering them to users, including virtual networks, load balancers, CDNs, DNS and firewalls.
+Answer: Every cloud service, however it is packaged, delivers one of **three basic functions** — **compute, storage and networking**. Everything else is built on top of these three.
 
-    Read another way, the three basic functions map exactly onto the three service models
-    - IaaS supplies raw infrastructure, PaaS supplies a development platform, and SaaS supplies finished software.
+    1. **Computing (processing)**
+    - Supplying **CPU power and memory** to actually run code.
+    - Forms: **virtual machines** (AWS EC2, Azure VM), **containers** (ECS, Kubernetes), and **serverless functions** (AWS Lambda) where you supply only a function and the provider runs it on demand.
+    - Delivered mainly through **IaaS** and **PaaS**.
 
-    - Everything else the cloud offers — analytics, AI services, backup, monitoring — is built on top of these three foundations.
+    2. **Storage**
+    - Keeping data safely and returning it on demand, with replication and backup handled by the provider.
+    - Forms: **object storage** (Amazon S3, Google Drive, Azure Blob) for files and media; **block storage** (EBS) for virtual disks; **file storage** (EFS) for shared folders; **managed databases** (RDS, Firestore); and **archive storage** (Glacier) for cold data.
+
+    3. **Networking**
+    - Connecting the resources together and delivering them to users.
+    - Forms: **virtual private cloud (VPC)** and subnets, **load balancers**, **CDN** (CloudFront), **DNS** (Route 53), **VPN and direct-connect** links, and **firewalls / security groups**.
+
+    The same three, viewed as the service models
+    - The three functions map almost exactly onto the three service models:
+    ```
+    IaaS  -> raw compute + storage + network, assembled by you
+    PaaS  -> the same three, pre-assembled into a development platform
+    SaaS  -> the same three, pre-assembled into finished software
+    ```
+
+    What is built on top of them
+
+| Built service | Rests on |
+|---|---|
+| Databases, data warehouses | storage + compute |
+| Analytics, AI and ML training | compute + storage |
+| Backup and disaster recovery | storage + network |
+| Monitoring and logging | compute + storage |
+| Identity and access management | compute + network |
+
+    Points to note
+    - A useful one-line answer: **compute runs it, storage keeps it, networking delivers it.**
+    - All three are **metered and elastic** — you pay for what you use and can scale each one independently. That independence is the real advantage over a physical server, where CPU, disk and bandwidth are fixed together in one box.
 
 12. **ক্লাউড কম্পিউটিং এর সুবিধা ও অসুবিধা লিখুন।** *[BREB Junior Assistant Manager (ICT) 2021 compact it 949 (ET: N/A)]*
 
@@ -346,6 +406,10 @@ A submarine cable connects Bangladesh to an international data center. At the ca
 
 Answer: Virtualization is the technology that creates a software-based (virtual) version of a physical resource — a server, storage device, network or operating system — so that one physical machine can run several isolated virtual machines at the same time. A software layer called the hypervisor sits between the hardware and the virtual machines and shares the CPU, memory and disk among them.
 
+   ![Virtual machines versus containers: each virtual machine carries a full guest operating system on top of the hypervisor, while containers share the host operating system kernel and package only the application and its libraries](images/vm-vs-container.png)
+
+   *The whole difference is the row of guest operating systems. Removing it is why a container starts in milliseconds and measures in megabytes, where a VM takes minutes and gigabytes — and also why containers give weaker isolation. (Diagram: GeeksforGeeks, "Containerization using Docker".)*
+
    Benefits of virtualization
    - Server consolidation — one physical server replaces many under-used ones, cutting hardware cost, rack space and power consumption.
    - Better resource utilisation — a typical physical server runs at 10-15% utilisation; virtualization can push it to 70-80%.
@@ -367,12 +431,24 @@ Answer: Virtualization is the technology that creates a software-based (virtual)
 
 Answer: Server virtualization is the process of dividing one physical server into several isolated virtual servers, each running its own operating system and applications as if it were a separate machine. A hypervisor sits between the hardware and the virtual servers and allocates CPU, memory, disk and network to each.
 
-   ```mermaid
-   flowchart TD
-       A[Physical Server Hardware<br/>CPU, RAM, Disk, NIC] --> B[Hypervisor]
-       B --> C[VM 1: Web Server<br/>Linux]
-       B --> D[VM 2: Database Server<br/>Windows]
-       B --> E[VM 3: Mail Server<br/>Linux]
+   ![Server virtualization: one physical server's CPU, RAM, disk and network card sit beneath a hypervisor, which divides them among several independent virtual machines, each running its own operating system](images/virtualization-bare-metal.png)
+
+   *One box, several complete servers. The hypervisor gives each virtual machine its own slice of CPU, memory and disk, and keeps the slices isolated — a crash inside one VM leaves the others untouched. (Diagram: GeeksforGeeks, "Server Virtualization".)*
+
+   ```
+   Example - one physical server running three different services
+
+   +--------------+  +------------------+  +--------------+
+   | VM 1         |  | VM 2             |  | VM 3         |
+   | Web server   |  | Database server  |  | Mail server  |
+   | Linux        |  | Windows          |  | Linux        |
+   | 4 vCPU 8 GB  |  | 8 vCPU 32 GB     |  | 2 vCPU 4 GB  |
+   +--------------+  +------------------+  +--------------+
+   +----------------------------------------------------+
+   |                    HYPERVISOR                       |
+   +----------------------------------------------------+
+   |   PHYSICAL HARDWARE: CPU, RAM, Disk, NIC            |
+   +----------------------------------------------------+
    ```
 
    Example — a bank branch server room
@@ -407,15 +483,22 @@ Answer: Virtualization helps a physical server mainly by turning wasted capacity
 Answer: A virtual machine (VM) is a software emulation of a complete physical computer. It has its own virtual CPU, memory, disk and network interface, and runs its own operating system, called the guest OS, completely isolated from other VMs on the same hardware.
 
    Diagram
-   ```mermaid
-   flowchart TD
-       H[Physical Hardware<br/>CPU / RAM / Storage / Network] --> HY[Hypervisor - VMM]
-       HY --> V1[VM 1]
-       HY --> V2[VM 2]
-       HY --> V3[VM 3]
-       V1 --> G1[Guest OS + Applications]
-       V2 --> G2[Guest OS + Applications]
-       V3 --> G3[Guest OS + Applications]
+   ![A virtual machine stack: the physical hardware at the bottom, the hypervisor or virtual machine monitor above it, and three virtual machines on top, each with its own guest operating system and applications](images/virtualization-bare-metal.png)
+
+   *Read it bottom-up. The hypervisor is the only software that touches the hardware; every guest OS believes it owns a complete machine of its own. (Diagram: GeeksforGeeks, "Virtual Machines in Operating System".)*
+
+   ```
+   +-----------+  +-----------+  +-----------+
+   | App  App  |  | App  App  |  | App  App  |
+   +-----------+  +-----------+  +-----------+
+   | Guest OS  |  | Guest OS  |  | Guest OS  |
+   +-----------+  +-----------+  +-----------+
+   |   VM 1    |  |   VM 2    |  |   VM 3    |
+   +-----------------------------------------+
+   |        HYPERVISOR  (VMM)                 |
+   +-----------------------------------------+
+   | PHYSICAL HARDWARE: CPU / RAM / Disk / NIC|
+   +-----------------------------------------+
    ```
 
    How a VM works
@@ -440,6 +523,10 @@ Answer: A virtual machine (VM) is a software emulation of a complete physical co
 
 Answer:
 
+   ![Containerization with Docker: the application, its libraries and its dependencies are packaged into an image, and the Docker engine runs that image as a container on any host that has the engine installed](images/containerization-gfg.webp)
+
+   *The image carries everything the application needs except the kernel. That is what makes "it works on my machine" stop being a problem — the machine travels with the application. (Diagram: GeeksforGeeks, "Containerization using Docker".)*
+
    What Docker is
    - Docker is a containerization platform that packages an application together with all its dependencies — libraries, configuration files and runtime — into a single unit called a container image.
    - Unlike a VM, a container does not carry a guest OS. It shares the host kernel and is managed by the Docker Engine, so it is only megabytes in size and starts in seconds.
@@ -461,40 +548,76 @@ Answer:
 
 7. **What is type 2 hypervisors in virtual machine?** *[Probashi Kallyan Bank Programmer 2019 compact it 1157 (ET: AUST)]*
 
-Answer: A Type 2 hypervisor, also called a hosted hypervisor, is installed as an ordinary application ON TOP of an existing host operating system, rather than directly on the hardware.
+
+Answer: A **Type 2 hypervisor**, also called a **hosted hypervisor**, is virtualisation software installed as an **ordinary application on top of an existing host operating system**, rather than directly on the hardware.
+
+   ![The two types of hypervisor side by side: a Type 1 bare-metal hypervisor installed directly on the hardware with guest operating systems above it, and a Type 2 hosted hypervisor running as an application on top of a host operating system](images/hypervisor-types-gfg.webp)
+
+   *The whole difference is one layer. Type 2 has a host operating system between the hypervisor and the hardware; Type 1 does not. Everything else — performance, security, where each is used — follows from that single extra layer. (Diagram: GeeksforGeeks, "Hypervisor".)*
 
    How it works
-   - The stack is: Hardware → Host OS → Type 2 Hypervisor → Guest OS.
-   - The hypervisor requests CPU, memory and disk from the host OS, which in turn talks to the hardware. Every hardware access therefore passes through one extra layer.
+   ```
+   +---------------+  +---------------+
+   |  Guest OS 1   |  |  Guest OS 2   |     e.g. Ubuntu, Windows 11
+   |  + apps       |  |  + apps       |
+   +------------------------------------+
+   |      TYPE 2 HYPERVISOR              |   just another program
+   +------------------------------------+
+   |   HOST OPERATING SYSTEM             |   Windows / macOS / Linux
+   +------------------------------------+
+   |   PHYSICAL HARDWARE                 |
+   +------------------------------------+
+   ```
+   - The hypervisor asks the **host OS** for CPU time, memory and disk; the host OS then talks to the hardware. **Every hardware access passes through one extra layer**, and that is the source of all its characteristics.
 
    Characteristics
-   - Easy to install — it is just another program, like installing any desktop software.
-   - Lower performance, because the host OS sits between the VM and the hardware.
-   - Less secure, since a compromise of the host OS exposes every VM.
-   - Ideal for desktops, laptops, development, testing and learning — not for production servers.
+   - **Very easy to install** — it is just another desktop program, with no change to the machine's setup. You can run it beside your browser.
+   - **Lower performance**, because the host OS sits between the VM and the hardware.
+   - **Less secure**: if the host OS is compromised, **every** guest is exposed. A Type 1 hypervisor has a much smaller attack surface.
+   - **Good host integration** — shared clipboard, shared folders, drag and drop between host and guest.
+   - Ideal for **desktops and laptops**: development, testing, learning, running one OS inside another, and malware analysis in an isolated sandbox. **Not** for production servers.
 
    Examples
-   - Oracle VirtualBox, VMware Workstation, VMware Fusion, Parallels Desktop, QEMU (in user mode).
+   - **Oracle VirtualBox**, **VMware Workstation** (Windows/Linux), **VMware Fusion** and **Parallels Desktop** (macOS), QEMU in user mode.
 
-   | Point | Type 1 (bare metal) | Type 2 (hosted) |
-   |---|---|---|
-   | Installed on | Directly on hardware | On top of a host OS |
-   | Performance | Near native | Lower, extra layer |
-   | Security | Higher | Lower |
-   | Used in | Data centres, production servers | Desktops, testing |
-   | Examples | VMware ESXi, Hyper-V, Xen, KVM | VirtualBox, VMware Workstation |
+   Comparison with Type 1
+
+| Point | **Type 1 (bare metal / native)** | **Type 2 (hosted)** |
+|---|---|---|
+| Installed on | **directly on the hardware** | **on top of a host OS** |
+| Host OS needed | **no** | **yes** |
+| Performance | near native | lower — one extra layer |
+| Security | higher, small attack surface | lower — the host OS is a weak point |
+| Setup | complex, needs dedicated hardware | very easy |
+| Used in | data centres, cloud providers, production servers | desktops, laptops, development, testing |
+| Examples | VMware ESXi, Microsoft Hyper-V, Xen, KVM | VirtualBox, VMware Workstation, Parallels |
+
+   Points to note
+   - A simple way to tell them apart in an exam: **"can I install it by double-clicking a setup file on my laptop?" If yes, it is Type 2.**
+   - KVM is the awkward case — it is a kernel module inside Linux, so it has features of both, but it is normally classified as **Type 1** because it turns the Linux kernel itself into the hypervisor.
 
 8. **Explain Type 1 and Type 2 hypervisors in virtual machine operating system with figure.** *[Agrani Bank Ltd. Senior Officer (IT) 2017 compact it 1220 (ET: N/A)]*
 
 Answer: A hypervisor, or Virtual Machine Monitor, is the software that creates and runs virtual machines. There are two types, distinguished by where the hypervisor sits.
 
    Type 1 — bare-metal hypervisor
-   ```mermaid
-   flowchart TD
-       A[Physical Hardware] --> B[Type 1 Hypervisor]
-       B --> C[Guest OS 1 + Apps]
-       B --> D[Guest OS 2 + Apps]
-       B --> E[Guest OS 3 + Apps]
+   ```
+   TYPE 1 - "bare metal" / native
+
+   +-----------+  +-----------+  +-----------+
+   | Apps      |  | Apps      |  | Apps      |
+   +-----------+  +-----------+  +-----------+
+   | Guest OS 1|  | Guest OS 2|  | Guest OS 3|
+   +-----------------------------------------+
+   |        TYPE 1 HYPERVISOR                 |   <- installed DIRECTLY on
+   +-----------------------------------------+      the hardware; there is
+   |        PHYSICAL HARDWARE                 |      NO host operating system
+   +-----------------------------------------+
+
+   Examples : VMware ESXi, Microsoft Hyper-V, KVM, Xen, Citrix XenServer
+   Used in  : enterprise data centres and cloud providers
+   Strength : high performance and strong isolation - no OS layer in the way
+   Cost     : needs dedicated hardware; more complex to set up and manage
    ```
    - Installed directly on the hardware, with no host OS underneath.
    - The hypervisor itself acts as a minimal operating system and controls the hardware directly.
@@ -503,12 +626,26 @@ Answer: A hypervisor, or Virtual Machine Monitor, is the software that creates a
    - Examples: VMware ESXi, Microsoft Hyper-V, Citrix XenServer, KVM.
 
    Type 2 — hosted hypervisor
-   ```mermaid
-   flowchart TD
-       A[Physical Hardware] --> B[Host Operating System]
-       B --> C[Type 2 Hypervisor]
-       C --> D[Guest OS 1 + Apps]
-       C --> E[Guest OS 2 + Apps]
+   ```
+   TYPE 2 - "hosted"
+
+   +-----------+  +-----------+
+   | Apps      |  | Apps      |
+   +-----------+  +-----------+
+   | Guest OS 1|  | Guest OS 2|
+   +-------------------------+
+   |   TYPE 2 HYPERVISOR     |   <- runs as an ORDINARY APPLICATION
+   +-------------------------------------------+
+   |   HOST OPERATING SYSTEM (Windows/macOS/Linux)|  <- the extra layer
+   +-------------------------------------------+
+   |   PHYSICAL HARDWARE                        |
+   +-------------------------------------------+
+
+   Examples : Oracle VirtualBox, VMware Workstation / Player, Parallels Desktop
+   Used in  : desktops and laptops - development, testing, malware analysis
+   Strength : very easy to install; runs beside your normal programs
+   Cost     : slower, because every hardware request passes through the host OS;
+              if the host OS is compromised, every guest is exposed
    ```
    - Installed as an application on an existing host OS such as Windows or macOS.
    - Every hardware request passes through the host OS, adding overhead.
@@ -723,21 +860,36 @@ Answer: Both connect multiple computers to work as one, but they differ in how s
 
 Answer: MapReduce processes large data in parallel across many servers in two phases — Map produces key-value pairs, and Reduce aggregates the values for each key. Counting the occurrences of the colours green, red, yellow and blue fits this model exactly.
 
-   ```mermaid
-   flowchart LR
-       I[Input data split into blocks] --> M1[Mapper 1]
-       I --> M2[Mapper 2]
-       I --> M3[Mapper 3]
-       M1 --> S[Shuffle and Sort<br/>group by colour]
-       M2 --> S
-       M3 --> S
-       S --> R1[Reducer: green]
-       S --> R2[Reducer: red]
-       S --> R3[Reducer: yellow, blue]
-       R1 --> O[Final counts]
-       R2 --> O
-       R3 --> O
    ```
+   MAPREDUCE FOR COUNTING GREEN / RED / YELLOW / BLUE
+
+   INPUT split into blocks, one per node
+        block 1            block 2            block 3
+     green red blue     red green green     yellow blue red
+          |                  |                   |
+          v                  v                   v
+   MAP PHASE - each mapper emits (colour, 1) for every item it sees
+      Mapper 1           Mapper 2            Mapper 3
+    (green,1)          (red,1)             (yellow,1)
+    (red,1)            (green,1)           (blue,1)
+    (blue,1)           (green,1)           (red,1)
+          \                 |                   /
+           \                |                  /
+            v               v                 v
+   SHUFFLE AND SORT - group every pair by its key (the colour)
+      green -> [1, 1, 1]     red -> [1, 1, 1]
+      blue  -> [1, 1]        yellow -> [1]
+            |               |                 |
+            v               v                 v
+   REDUCE PHASE - each reducer sums the list for its key
+      Reducer A        Reducer B        Reducer C
+      green = 3        red = 3          yellow = 1, blue = 2
+            \               |                 /
+             v              v                v
+   OUTPUT : green 3 | red 3 | blue 2 | yellow 1
+   ```
+
+   *Why this design parallelises: the **map** step is independent per block, so every node works at the same time with no coordination. All the coordination happens once, in the **shuffle**, which is also where the network cost lies. The **reduce** step is then independent again, one reducer per colour.*
 
    Step 1 — Split
    - The dataset is divided into blocks and each block is sent to a different server.
@@ -906,12 +1058,29 @@ Answer: An edge server is a computing node placed close to where the data is pro
    - Real-time decision making — IoT sensors on a pipeline can trigger a shutdown instantly rather than waiting for a cloud round trip.
    - Reduced cloud load and cost — filtering at the edge means less storage and compute billed centrally.
 
-   ```mermaid
-   flowchart LR
-       D[IoT devices / sensors] --> E[Edge server<br/>local processing]
-       E -->|only summaries and alerts| C[Central cloud<br/>long-term storage, analytics]
-       E -->|instant response| D
    ```
+                       WITHOUT an edge server
+   IoT devices / sensors ------- every reading ------> Central cloud
+            ^                                              |
+            +------------ every response -----------------+
+            high latency, huge bandwidth use, fails if the link drops
+
+
+                        WITH an edge server
+   IoT devices / sensors <----> EDGE SERVER  (at the site)
+       (milliseconds)           - filters and aggregates
+                                - runs the time-critical logic
+                                - keeps working if the WAN is down
+                                        |
+                        only summaries and alerts
+                                        |
+                                        v
+                               CENTRAL CLOUD
+                               - long-term storage
+                               - heavy analytics and ML training
+   ```
+
+   *The principle: **process near the data, send only what matters onward.** A camera producing 4 GB an hour can send a few kilobytes of "person detected" events instead of the whole video stream, and it can still react in milliseconds when the internet link is down.*
 
    - Typical use in the oil and gas sector: sensors on a rig feed an edge server, which detects an abnormal pressure reading and shuts a valve within milliseconds, while sending only aggregated trend data to head office.
 
@@ -996,14 +1165,36 @@ Answer: High availability means the service keeps running even when a component 
    - Anycast DNS — the same IP advertised from multiple sites via BGP, routing queries to the nearest live server (how real resilient DNS is built).
    - Diverse upstream/submarine cable paths and redundant power (dual PSUs, UPS, generator).
 
-   ```mermaid
-   flowchart TD
-       C[Clients] --> A[Anycast / Virtual IP]
-       A --> S1[Switch 1]
-       A --> S2[Switch 2]
-       S1 --> H1[Host 1<br/>DNS VM primary]
-       S2 --> H2[Host 2<br/>DNS VM standby]
-       H1 -. HA cluster heartbeat .- H2
+   ```
+   HIGH-AVAILABILITY DNS - no single point of failure
+
+                        Clients
+                           |
+              +------------------------+
+              |  Anycast / Virtual IP  |   one address, two possible owners
+              +------------------------+
+                  /                \
+         +------------+        +------------+
+         |  Switch 1  |        |  Switch 2  |   redundant switches
+         +------------+        +------------+
+               |                     |
+       +---------------+     +---------------+
+       |    HOST 1     |     |    HOST 2     |   separate physical servers,
+       | DNS VM ACTIVE |     | DNS VM STANDBY|   ideally separate racks
+       +---------------+     +---------------+   and separate power feeds
+               |                     |
+               +---- heartbeat ------+
+                 (HA cluster link)
+
+   How a failure is handled
+     1. The two hosts exchange a heartbeat every second.
+     2. If host 1 stops answering, host 2 claims the virtual IP (VRRP/keepalived)
+        or withdraws host 1's anycast route.
+     3. Clients keep using the SAME address; the switch-over takes a few seconds.
+     4. Zone data is replicated continuously, so the standby is already current.
+
+   What must NOT be shared, or it becomes the new single point of failure
+     the switch, the power feed, the rack, the storage, and the WAN uplink.
    ```
 
    Summary of the division of responsibility
@@ -1029,12 +1220,35 @@ Answer: Assessment and audit reports turn the cloud's invisible configuration in
    - The report clarifies shared responsibility (what the provider secures vs. the customer), and remediation tracking gives each finding an owner, deadline and closure status — turning it into an action plan, with trends showing whether posture is improving.
 
    Typical cycle
-   ```mermaid
-   flowchart LR
-       A[Assess / scan] --> B[Report findings<br/>ranked by risk]
-       B --> C[Remediate]
-       C --> D[Re-audit / verify]
-       D --> A
    ```
+   THE ASSESS - REPORT - REMEDIATE - RE-AUDIT CYCLE
+
+      +--------------------------------------------------+
+      |                                                  |
+      v                                                  |
+   1. ASSESS / SCAN                                       |
+      automated vulnerability scanning, configuration     |
+      review against CIS benchmarks, IAM and permission   |
+      review, penetration testing                         |
+      |                                                   |
+      v                                                   |
+   2. REPORT THE FINDINGS                                  |
+      each finding with its severity (CVSS), the affected  |
+      asset, the evidence, the business impact, and the    |
+      control it breaches (ISO 27001, PCI-DSS, SOC 2)      |
+      |                                                    |
+      v                                                    |
+   3. REMEDIATE                                             |
+      patch, close the open port, fix the public storage    |
+      bucket, tighten the IAM role, enable encryption       |
+      and logging - each with a named owner and a date      |
+      |                                                     |
+      v                                                     |
+   4. RE-AUDIT / VERIFY  --------------------------------->-+
+      confirm the fix actually worked, and that it did not
+      break something else; then the cycle starts again
+   ```
+
+   *It is a **loop, not a project**. A cloud environment changes every day — new instances, new permissions, new services — so a posture that was clean last month is not clean today. That is exactly why continuous **CSPM** (Cloud Security Posture Management) tooling has replaced the annual audit.*
 
    - Limitation worth stating: a report is only a snapshot unless the scanning is continuous. In a cloud where a developer can create a public bucket in seconds, annual audits are far too slow — continuous automated assessment is what actually maintains the security posture.
