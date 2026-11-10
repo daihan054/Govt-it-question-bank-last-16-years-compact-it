@@ -1,11 +1,11 @@
 # Written Question Count (Last 16 Years)
 
 Category and subcategory wise question count from every written paper in the [written/](../) folder.
-Sorted by count, highest first. Total **3499** questions.
+Sorted by count, highest first. Total **3500** questions.
 
 ## IT questions
 
-Total: **2922** questions.
+Total: **2923** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
@@ -236,13 +236,13 @@ Total: **2922** questions.
 | | Virtualization & Resource Allocation | 1 |
 | | High Availability & System Redundancy | 1 |
 | | Cloud Security & Compliance | 1 |
-| **Compiler & Theory of Computation** | **— all subcategories —** | **25** |
+| **Compiler & Theory of Computation** | **— all subcategories —** | **26** |
 | | Regular Expressions & Finite Automata | 7 |
 | | Compiler vs Interpreter | 7 |
 | | Grammar & Ambiguity | 5 |
 | | Lexical Analysis & Compiler Phases | 5 |
 | | Linker & Loader | 1 |
-| | Compiler Design & Theory of Computation | 0 |
+| | Compiler Design & Theory of Computation | 1 |
 | **Programming Languages** | **— all subcategories —** | **13** |
 | | Core Programming Languages | 7 |
 | | Visual Basic & .NET | 6 |
