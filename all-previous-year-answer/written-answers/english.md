@@ -95,115 +95,225 @@
 
 3. **(e) Write a short paragraph arguing for or against the statement "AI will eventually replace human workers in most professions."** *[NPCBL Sub Assistant Engineer: Cyber Security Analyst Date: 11 July 2026 (ET: N/A)]*
 
-   Answer: The claim that AI will replace human workers in most professions is too strong. AI is very good at repetitive tasks, fast data analysis and pattern finding. But it cannot match human empathy, ethical judgement and creative thinking, which doctors, teachers, lawyers and engineers use every day. History also shows that new technology removes some jobs but creates new ones, just as computers created software engineers and data analysts. So the future is likely to be teamwork between humans and AI, where AI does the routine work and people make the decisions that need care and judgement. Therefore, AI will reshape professions, but it will not replace most human workers.
+
+   Answer: **AI will not replace human workers entirely — but it will replace many tasks, and that is a serious enough change to prepare for.**
+
+   **The case for replacement**
+
+   Artificial intelligence already performs, faster and more cheaply than people, any work that is **repetitive, rule-based and data-driven**. Data entry, basic bookkeeping, routine customer support, first-level code generation, document summarising, translation and simple quality inspection are all being automated now. Machines do not tire, do not take leave and work around the clock, so wherever a job is mainly a predictable sequence of steps, economic pressure pushes employers towards automation. Every earlier wave of technology destroyed jobs of this kind, and AI is doing the same at greater speed.
+
+   **The case against total replacement**
+
+   Yet AI lacks the qualities that most real work depends on. It has **no genuine understanding, no judgement in an unfamiliar situation, no moral responsibility and no empathy**. A model can draft a contract but cannot be held accountable for it; it can suggest a diagnosis but cannot comfort a frightened patient or take responsibility for a decision. Work that involves **physical dexterity in unpredictable settings** — nursing, plumbing, farming, emergency repair — remains difficult to automate. Most importantly, technology creates occupations as it destroys them: the computer ended the typing pool but created programmers, network engineers, data analysts and millions of freelancers.
+
+   **The realistic middle position**
+
+   The useful way to think about this is **task-level**, not job-level. Few whole jobs disappear; parts of almost every job change. A banker still works, but the credit-scoring portion is automated. A journalist still writes, but transcription is done by software. The result is **augmentation**: the person who uses AI well out-competes the person who does not.
+
+   **What this means for Bangladesh**
+
+   The risk here is real, because much of our employment and export earning rests on **repetitive, low-skill work** — garment stitching, data entry outsourcing, basic call-centre services. These are exactly the tasks automation reaches first. The remedy is not to resist the technology but to move up the value chain through **reskilling**: training workers in digital literacy, data analysis, machine maintenance, cyber security and the creative and caring professions that machines cannot occupy.
+
+   **Conclusion**
+
+   AI will not make human workers unnecessary. It will make **unprepared** workers unnecessary. The question for policy is not whether to allow AI, but how quickly a country can retrain its workforce to work alongside it.
 
 4. **Paragraph on: Three Zero theory** *[BREB Assistant Programmer (AP) 21.02.2025 compact it 1336 (ET: N/A)]*
 
-   Answer: The Three Zero theory is the idea of Nobel Peace Prize winner Professor Muhammad Yunus, explained in his book A World of Three Zeros (2017). It aims at a world with zero poverty, zero unemployment and zero net carbon emission. Yunus says the present economic system makes the rich richer because it is built only for profit. He offers social business as the answer. A social business solves a human problem, such as poverty or poor health, and puts its profit back into the business instead of paying it to owners. He also wants young people to become job creators, not job seekers, with the help of small loans and technology. The model grew out of Grameen Bank's experience in Bangladesh and shows how business can serve people and the planet together.
+
+   Answer: **The Three Zero Theory**
+
+   **Introduction**
+
+   The **Three Zero theory** is a vision of a new economic order put forward by Nobel laureate **Professor Muhammad Yunus**, the founder of Grameen Bank and the pioneer of microcredit. He set it out in his 2017 book ***A World of Three Zeros***. The theory argues that the present economic system, built purely on profit maximisation, inevitably produces poverty, unemployment and environmental destruction — and that a redesigned system can reduce all three to zero.
+
+   **The three zeros**
+
+| Zero | What it means | How it is to be achieved |
+|---|---|---|
+| **Zero poverty** | no human being living in poverty; wealth not concentrated in a few hands | financial inclusion, microcredit, social business, access to capital for the poor |
+| **Zero unemployment** | nobody forced to be a job-seeker | treating every person as an **entrepreneur** rather than a job-seeker, and funding them |
+| **Zero net carbon emission** | human activity adding no net carbon to the atmosphere | renewable energy, circular economy, green technology, sustainable consumption |
+
+   **The idea behind it — social business**
+
+   The engine of the theory is the **social business**: a company created to solve a human problem, not to earn a personal profit. It must cover its own costs and be financially self-sustaining, but all profit is reinvested in the business itself. Investors get back only the money they put in; the real return is the social problem solved. *Grameen Danone*, set up to fight child malnutrition, is the best-known example.
+
+   **Why Yunus argues the present system fails**
+
+   He contends that conventional economics describes human beings as **one-dimensional, purely selfish profit-seekers**, which is a false picture. People are also generous and want to solve problems. A system that ignores the selfless half of human nature cannot help producing extreme inequality, mass joblessness and a damaged planet.
+
+   **Relevance to Bangladesh and the world**
+
+   The three zeros map directly onto the **UN Sustainable Development Goals** — SDG 1 (no poverty), SDG 8 (decent work and economic growth) and SDG 13 (climate action). Bangladesh is itself the laboratory of the idea: Grameen Bank, microcredit, village phone ladies and solar home systems all grew out of this thinking. Professor Yunus received the **Nobel Peace Prize in 2006** for Grameen Bank's work, and later served as **Chief Adviser of the interim government of Bangladesh (2024–2026)**.
+
+   **Criticism**
+
+   The theory is not beyond question. Critics argue that microcredit sometimes traps borrowers in debt, that social business cannot replace the scale of state welfare, and that zero carbon requires global political agreement far beyond any single enterprise.
+
+   **Conclusion**
+
+   The Three Zero theory is best understood not as a finished blueprint but as a **direction of travel** — a reminder that poverty, unemployment and carbon emission are not natural laws but the results of a system human beings designed and can redesign.
 
 5. **Write an essay on "Corruption in the ICT Sector in Bangladesh" using the hints given below: [Hints: Introduction- Types of corruption- Causes of corruption- Effects of corruption-Remedies- Conclusion]** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1357 (ET: N/A)]*
 
-   Answer: Corruption in the ICT Sector in Bangladesh
 
-   Introduction  
-   The ICT sector drives digital services, e-governance and economic growth in Bangladesh. But corruption in this sector wastes public money and slows national progress.
+   Answer: **Corruption in the ICT Sector in Bangladesh**
 
-   Types of Corruption
-   - Inflated costs in buying hardware and software.
-   - Favouritism to certain vendors in tenders.
-   - Poor-quality equipment and unfinished projects.
-   - Illegal use of software licenses and public data.
+   **Introduction**
 
-   Causes of Corruption
-   - Weak monitoring of procurement.
-   - Few technical experts in audit and oversight teams.
-   - Lack of transparency and accountability.
-   - Political and bureaucratic influence.
+   Information and communication technology was meant to be the cure for corruption — to replace discretion with software and files with databases. In Bangladesh it has largely done so at the citizen's counter, yet corruption has reappeared **inside** the sector itself, in the way ICT projects are bought, built and maintained. Corruption here is costly twice over: it wastes money, and it damages the very tool meant to clean up the rest of the administration.
 
-   Effects of Corruption
-   - Public funds are wasted and digital projects get delayed.
-   - Weak systems become easy targets for cyber attacks.
-   - People lose trust in digital government services.
+   **Where it occurs**
 
-   Remedies
-   - Use e-GP (electronic government procurement) for every tender.
-   - Do independent technical audits of big ICT projects.
-   - Give strict punishment and protect whistleblowers.
-   - Publish project costs and progress as open data.
+- **Procurement and tendering.** Technical specifications are sometimes written around one brand or one supplier, so that competition is eliminated before bidding starts. Collusive bidding ("syndicates") and subcontracting to shell firms are common complaints.
+- **Over-pricing of hardware and software.** Equipment is bought far above market rate, and licences are purchased for far more seats than are ever used.
+- **Ghost and abandoned projects.** Training centres, computer labs and software platforms are inaugurated, invoiced and then left unused once the project funding ends.
+- **Consultancy and manpower billing.** Payment is made for consultants and developers who never worked on the project.
+- **Recruitment and transfer.** Posts in technical cadres are influenced by money and connection rather than skill, which leaves projects in the hands of people who cannot run them.
+- **Data misuse.** Officials with database access have been found selling citizens' personal data — a new form of corruption that only a digital system makes possible.
 
-   Conclusion  
-   A clean ICT sector is needed for a secure and transparent Smart Bangladesh. Strong rules, technology-based monitoring and honest leadership can end corruption in this sector.
+   **Causes**
+
+   Weak oversight of technical procurement, because auditors often lack the expertise to judge an IT specification; low accountability for project outcomes, since success is measured by money spent rather than service delivered; vendor lock-in; absence of open data on contracts; and the simple fact that technology changes faster than the rules governing it.
+
+   **Consequences**
+
+   Public money is lost; genuine local IT firms are driven out by rigged tenders; citizens continue to receive poor digital services; cyber security weakens when substandard equipment is installed; and investor confidence in the sector falls. Above all, the credibility of the digital transformation programme itself is undermined.
+
+   **Remedies**
+
+- **Open contracting** — publish every ICT tender, bid, contract and payment online in machine-readable form.
+- **Independent technical audit** of specifications before tendering, so that single-vendor clauses are caught early.
+- **Outcome-based payment**, releasing funds against working systems and measured usage rather than against delivery notes.
+- **Strengthen e-GP** (the electronic government procurement system) and make its use mandatory and fully auditable.
+- **Empower the Anti-Corruption Commission** with trained digital-forensics capacity.
+- **Protect whistle-blowers**, and enforce the data-protection rules that govern access to citizens' records.
+
+   **Conclusion**
+
+   Digitisation reduces corruption at the counter, but it does not abolish it; it moves it upstream into contracts and code. Bangladesh's digital promise will only be realised if the same transparency we demand of government services is applied to the ICT projects that build them.
 
 6. **Write an essay on 'The Internet' using the hints given below:** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1348 (ET: N/A)]*
    *[Hints: What internet is- Great Communication tool-Various uses-Storehouse of information-Impact of the internet on our daily life- Social impact- Changing life- Uses and abuses- Conclusion.]*
 
-   Answer: The Internet
 
-   What the Internet Is  
-   The Internet is a worldwide network of connected computers that talk to each other using common rules called protocols, such as TCP/IP.
+   Answer: **The Internet**
 
-   Great Communication Tool  
-   Email, messaging apps and video calls let people talk instantly, even across continents.
+   **Introduction**
 
-   Various Uses  
-   People use it for online banking, shopping, learning, health advice, entertainment and government services.
+   The internet is a global network of interconnected computer networks that allows any connected device to exchange information with any other. It began in 1969 as **ARPANET**, a research project of the United States defence department, and became the public internet after **Tim Berners-Lee** invented the **World Wide Web** in 1989. In little more than one human generation it has become the backbone of communication, commerce, education and government everywhere.
 
-   Storehouse of Information  
-   Search engines and digital libraries give quick access to books, news and research on almost every subject.
+   **How it works, in simple terms**
 
-   Impact of the Internet on Our Daily Life  
-   Paying bills, booking tickets and working from home now take minutes instead of hours.
+   Information is broken into small **packets**, each carrying the address of its destination. These packets travel independently along whatever route is free — through fibre-optic cable, mobile towers or satellites — and are reassembled at the other end. The rules that make this possible are the **TCP/IP** protocols, and the **Domain Name System (DNS)** translates a readable name such as *bangladesh.gov.bd* into the numeric address machines actually use.
 
-   Social Impact  
-   People form online communities, raise awareness and organise help in emergencies through the internet.
+   **Benefits**
 
-   Changing Life  
-   It has created new jobs such as freelancing, online business and app development, and has changed how we study and work.
+| Field | What the internet made possible |
+|---|---|
+| **Communication** | email, messaging, video calls across continents at almost no cost |
+| **Education** | online courses, digital libraries, research databases, distance learning |
+| **Commerce** | e-commerce, online banking, mobile financial services, freelancing |
+| **Governance** | e-governance, online application and payment, land records, NID services |
+| **Health** | telemedicine, electronic records, remote diagnosis |
+| **Employment** | outsourcing and freelancing, which earn Bangladesh substantial foreign currency |
 
-   Uses and Abuses  
-   It helps in education and business. But misuse leads to cyber crime, fake news, privacy loss and addiction.
+   **Drawbacks**
 
-   Conclusion  
-   The Internet is a powerful tool for progress. Used with care, ethics and digital literacy, it can make life better for everyone.
+   The same network carries serious harm: **cyber crime** (hacking, phishing, financial fraud and identity theft), **misinformation and rumour**, which spread faster than verified news and have triggered real violence; **privacy loss**, as personal data is collected and sold; **addiction**, particularly among the young; **cyber bullying**; and the **digital divide**, which leaves those without connection or skills further behind.
+
+   **The Bangladesh context**
+
+   Bangladesh connected to the global network in a meaningful way through the **SEA-ME-WE 4 submarine cable in 2006**, and has since added further cable capacity. By mid-2026 the country had roughly **136 million internet subscriptions**, of which about **121 million were mobile internet** — nearly nine in ten connections. The internet underpins mobile financial services, the freelancing economy and the whole Digital Bangladesh programme.
+
+   **Conclusion**
+
+   The internet is a tool, and like every tool its value depends on the hand that holds it. The task before us is to widen access, teach **digital literacy and online safety**, and build the legal and technical protections that let a society enjoy the network's benefits without surrendering to its dangers.
 
 7. **Write short note on:** "The role of AI and machine language mitigate challenges of cyber attack on banking system" 100 to 150 Words. *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1324 (ET: DU)]*
 
-   Answer: Banks handle millions of transactions every day, so humans alone cannot spot every cyber attack. Artificial Intelligence (AI) and Machine Learning (ML) help by learning what normal customer behaviour looks like. When a transfer looks strange, for example an unusual amount, time or location, the system flags or blocks it within seconds. AI also reads network traffic to catch malware, phishing and DDoS attacks early, and it can isolate an infected device automatically. Biometric login and face recognition add stronger identity checks. The theft of USD 81 million from Bangladesh Bank's account in 2016 shows how costly a late response can be. With real-time monitoring and threat prediction, AI and ML help banks prevent attacks instead of only reacting to them. But they work best together with trained staff and strong security rules.
 
-   (Word count: about 133)
+   Answer: **The Role of AI and Machine Learning in Mitigating Cyber Attacks on the Banking Sector**
+
+   **Why banks need it**
+
+   Banks are the most attacked institutions in any economy, because that is where the money and the identity data are. Attacks have also changed character: they are now **automated, continuous and adaptive**. A human security team watching dashboards cannot examine millions of transactions a second, and a rule-based system can only catch attacks whose pattern someone has already written down. Artificial intelligence and machine learning close exactly that gap — they **learn what normal looks like** and raise an alarm when behaviour departs from it.
+
+   **Where AI and ML are used in banking security**
+
+| Application | How it works |
+|---|---|
+| **Fraud detection** | models learn each customer's normal amount, time, location and device; a sudden mismatch is flagged or blocked in real time |
+| **Anomaly-based intrusion detection** | network traffic is profiled, and unusual flows reveal intrusions no signature file has seen |
+| **Phishing and malware filtering** | natural-language models read email text, headers and links to spot fraudulent messages |
+| **Behavioural biometrics** | typing rhythm, swipe pattern and device handling act as a silent extra password |
+| **Insider-threat monitoring** | unusual data access by an employee — wrong hours, wrong volume, wrong records — is detected |
+| **AML and transaction monitoring** | graph analysis uncovers layered money-laundering chains across many accounts |
+| **Automated response (SOAR)** | the system isolates an infected machine or freezes an account within seconds, before a human can react |
+
+   **The advantages**
+
+   **Speed** — detection and response in milliseconds instead of hours. **Scale** — millions of events analysed continuously. **Adaptability** — the model updates itself as attackers change tactics, catching **zero-day** behaviour that signature systems miss. **Fewer false alarms** over time, which matters because alert fatigue is itself a security risk. And **cost efficiency**, since analysts are freed for genuine investigation.
+
+   **The limitations and risks**
+
+   AI is not a complete answer. Models need **large, clean, labelled data**, which many banks do not have. They can carry **bias** and produce **false positives** that block genuine customers. They are themselves attackable through **adversarial inputs** and **data poisoning**. Deep models are hard to explain, which is a problem when a regulator asks why a transaction was refused. And attackers use the same technology — **deepfake voice calls and AI-written phishing** are now common.
+
+   **What Bangladesh needs**
+
+   The **Bangladesh Bank** guidelines on ICT security, a functioning **BGD e-GOV CIRT**, bank-level security operations centres, trained analysts and, above all, **customer awareness** — because most successful frauds here still begin with a customer persuaded to share an OTP.
+
+   **Conclusion**
+
+   AI and machine learning have become essential to banking security, but they work as a **force multiplier for trained people**, not a replacement for them. The strongest defence remains a layered one: good technology, sound process, regular audit and an aware customer.
 
 8. **Roadside tree plantation in reducing noise pollution.** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 312 (ET: N/A)]*
 
-   Answer: Roadside Tree Plantation in Reducing Noise Pollution
 
-   Introduction  
-   Fast urbanisation and heavy traffic have made noise pollution a serious problem in Bangladeshi cities. Planting trees along roads is a natural and low-cost way to reduce it.
+   Answer: **Roadside Tree Plantation in Reducing Noise Pollution**
 
-   How Trees Reduce Noise
-   - Leaves, branches and rough bark absorb and scatter sound waves.
-   - A thick belt of evergreen trees weakens engine and horn noise before it reaches homes.
-   - Soft soil and plant cover under trees absorb low-frequency sound.
+   **Introduction**
 
-   Other Benefits
-   - Trees give shade and lower the temperature of the road.
-   - They catch dust and absorb carbon dioxide, so the air gets cleaner.
-   - They make the city greener and more beautiful.
+   Noise pollution is one of the least visible but most damaging features of urban life in Bangladesh. Dhaka regularly records street-level noise far above the limits set in the **Noise Pollution (Control) Rules, 2006**, which allow 55 decibels by day in residential areas and 45 at night. Among the remedies available, planting trees along roads is the cheapest, the most pleasant and one of the most effective.
 
-   Challenges
-   - Narrow roads leave very little space for planting.
-   - Trees are often cut for road widening.
-   - Poor care and wrong species choice reduce the benefit.
+   **How trees reduce noise — the mechanism**
 
-   Way Forward
-   - Plant dense, native, broad-leaved trees in several rows where space allows.
-   - Include tree belts in every road and highway plan.
-   - Enforce the Noise Pollution (Control) Rules, 2006 together with plantation.
-   - Involve local communities in caring for the trees.
+   A belt of vegetation lowers sound in four distinct ways:
 
-   Conclusion  
-   Roadside trees are a simple, eco-friendly shield against noise. Careful planning and regular care can make our cities quieter and healthier.
+- **Absorption.** Soft, porous surfaces — leaves, bark and especially the loose soil and leaf litter beneath the trees — soak up sound energy instead of reflecting it, as concrete and glass do.
+- **Deflection and scattering.** Branches and leaves break a sound wave into many smaller waves travelling in different directions, so less energy reaches the listener.
+- **Refraction.** Sound bends as it passes through foliage of varying density, lengthening the path it must travel.
+- **Masking.** Rustling leaves and birdsong are pleasant sounds that make traffic noise psychologically less intrusive, even where the measured decibel level is unchanged.
 
-   ★ Trees on our roads, peace in our ears.
+   **How much reduction is realistic**
+
+   A dense, properly designed belt of trees **5 to 30 metres wide** can reduce noise by roughly **5 to 10 decibels**, and in the best cases more. That is not a small figure: the decibel scale is logarithmic, and a **10 dB drop is perceived by the human ear as roughly half the loudness**. A thin single row of trees, by contrast, achieves very little — this is the point most often misunderstood.
+
+   **What to plant — design matters more than numbers**
+
+| Requirement | Why |
+|---|---|
+| **Dense, broad foliage** | more leaf surface absorbs and scatters more sound |
+| **Evergreen species** | deciduous trees lose their effect exactly when windows are open |
+| **Branches from the ground up** | sound passes freely under a bare trunk |
+| **Several rows, staggered** | depth matters far more than height |
+| **Shrubs and ground cover beneath** | closes the gap near the ground where traffic noise travels |
+| **Native, pollution-tolerant species** | survival without heavy maintenance |
+
+   Suitable species for Bangladesh include **krishnachura, mahogany, kadam, jarul, neem, bakul and sonalu**, with shrubs such as bougainvillea beneath them.
+
+   **Other benefits that come free**
+
+   Trees along roads also absorb **carbon dioxide and particulate dust**, lower surface temperature and reduce the **urban heat-island** effect, hold soil, shelter birds, provide shade for pedestrians and rickshaw-pullers, and make a street simply more liveable.
+
+   **Limitations**
+
+   Tree belts cannot replace noise control at source. They need width that congested city roads often do not have, they take years to mature, and they require protection from illegal felling and from road-widening projects. Against the loudest offenders — hydraulic horns and construction equipment — enforcement, not planting, is the real answer.
+
+   **Conclusion**
+
+   Roadside plantation is a low-cost, multi-benefit measure that should be built into every road design rather than added afterwards. Combined with a ban on hydraulic horns, designated silent zones and sound-insulating building standards, it can make our cities measurably quieter and considerably more humane.
 
 9. **Write an essay on 'Modern Technology and Its Effect on Student Academic Achievements' within 150 (+/- 10% ) words.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 322 (ET: BIBM)]*
 
@@ -213,33 +323,50 @@
 
 10. **Write a short composition "The Role of computer on education system in Bangladesh".** *[Combined Bank Assistant Programmer 09.02.2024 compact it 299 (ET: BIBM)]*
 
-    Answer: The Role of Computers in the Education System of Bangladesh
 
-    Introduction  
-    Computers have made learning easier, faster and more interesting in Bangladesh. They are now an important part of modern education.
+    Answer: **The Role of the Computer in the Education System of Bangladesh**
 
-    Role in Learning and Teaching
-    - Multimedia classrooms use computers and projectors to explain hard topics with pictures and videos.
-    - Online platforms like Muktopaath and e-books give lessons to students in distant areas.
-    - Students learn programming and digital skills that are needed in today's job market.
+    **Introduction**
 
-    Role in Administration
-    - Admission, attendance and exam results are managed digitally.
-    - Digital records reduce paperwork, errors and delays.
+    The computer has changed education more deeply than any single invention since printing. In Bangladesh it has moved in one generation from a rare machine in a city office to a tool present in classrooms, examination halls, university laboratories and millions of homes. Its role today is not limited to teaching computing; it has become the medium through which teaching itself is delivered, managed and assessed.
 
-    Challenges
-    - Many rural schools lack computers, electricity and internet.
-    - Teachers need more training in using technology.
+    **Where computers are used in our education system**
 
-    Way Forward
-    - Set up computer labs in all schools and colleges.
-    - Train teachers in digital teaching methods.
-    - Provide cheap internet and devices for students.
+| Area | How the computer is used |
+|---|---|
+| **Teaching and learning** | multimedia classrooms, slides, animation, simulation of experiments |
+| **Content delivery** | Shikkhok Batayon, Muktopaath, e-books, recorded lectures, online classes |
+| **Research** | journals, databases, statistical analysis, plagiarism checking |
+| **Assessment** | online admission tests, automated result processing, question banks |
+| **Administration** | student databases, attendance, payroll, EMIS, stipend disbursement |
+| **Skill development** | programming, graphic design, freelancing and outsourcing training |
 
-    Conclusion  
-    Computers can build a skilled, knowledge-based generation. Proper use of them in every classroom will support Smart Bangladesh.
+    **Benefits**
 
-    ★ Computers in every classroom, a skilled generation for tomorrow.
+- **Learning becomes visual and active.** A simulation of the human heart or of a chemical reaction explains in minutes what a blackboard cannot explain in an hour.
+- **Access widens.** A student in a remote upazila can read the same material as one in Dhaka, which narrows the gap between urban and rural education.
+- **Learning becomes self-paced.** Recorded lectures can be paused and repeated, which helps weaker learners most.
+- **Administration becomes transparent.** Digital result processing and online admission reduce both delay and manipulation.
+- **Employability rises.** Computer skills are now a basic requirement in almost every profession, and freelancing has become a genuine livelihood for thousands of young people.
+- **The pandemic proved the point.** During the COVID-19 closure of 2020–21, online classes and televised lessons were the only link between school and student.
+
+    **Problems**
+
+- **The digital divide.** Many rural schools still lack reliable electricity, broadband and working devices; many families cannot afford a computer or a smartphone.
+- **Teacher capacity.** Equipment is often installed without training the teachers who must use it, so the machines go unused.
+- **Maintenance.** Laboratories are set up under project funding and fall idle once the project ends.
+- **Misuse and distraction.** Unsupervised access brings gaming addiction, harmful content and plagiarism.
+- **Quality of content.** Much online material is simply a scanned textbook rather than genuinely interactive teaching.
+
+    **The way forward**
+
+    Equip every secondary school with a maintained laboratory and a reliable connection; make **ICT teacher training continuous**, not a one-day workshop; fund maintenance as a recurring budget line rather than a project cost; build quality **Bangla-language digital content**; teach **digital citizenship and online safety** alongside technical skills; and ensure devices reach girls and students with disabilities on equal terms.
+
+    **Conclusion**
+
+    The computer cannot replace a teacher, but a teacher who uses a computer well can reach further and teach better than one who does not. If Bangladesh can close the gap between the machines it installs and the training it provides, the computer will become the single strongest instrument of educational equality in the country.
+
+    ★ Technology in the classroom is worth only as much as the teacher trained to use it.
 
 11. **Focus in English: “Impacts of air pollution on human health” within 150 (+-10%) word.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 312 (ET: BIBM)]*
 
@@ -249,103 +376,147 @@
 
 12. **Focus Writing in English** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 431 (ET: BIBM)]*
 
-    Answer: The question has no topic. A sample answer on a likely topic is given.
 
-    Digital Transformation in Bangladesh's Banking Sector
+    Answer: *The question paper gives no topic for the focus writing. A full sample answer on a likely topic for this post is given below.*
 
-    Introduction  
-    Digital transformation means using technology to change how banks work and serve customers. Bangladesh Bank has supported this change over the last decade, and banks are moving fast from paper-based branches to digital services.
+    **Digital Transformation in Bangladesh's Banking Sector**
 
-    Present Situation
-    - Core Banking Systems (CBS) allow real-time transactions between branches.
-    - Internet banking, mobile apps, ATMs and POS terminals give 24/7 service.
-    - BEFTN, RTGS, NPSB and Bangla QR make payments faster and cheaper.
-    - Agent banking and mobile financial services (MFS) bring unbanked people into the formal system.
+    **Introduction**
 
-    Importance
-    - Banking becomes faster, cheaper and available anywhere.
-    - Records are clear, so fraud and corruption are easier to catch.
-    - More people get access to financial services.
+    Digital transformation means far more than putting a bank's services online. It means redesigning how a bank works — its processes, its products and its relationship with the customer — around data and software rather than around paper and the branch counter. Over the past decade Bangladesh's banking sector has moved through exactly this change, driven partly by regulation from Bangladesh Bank and partly by the competition of fintech.
 
-    Challenges
-    - Cyber attacks and online fraud.
-    - Low digital literacy among rural and elderly customers.
-    - Old systems that do not work well with new technology.
-    - Shortage of skilled IT staff.
+    **Present situation**
 
-    Way Forward
-    - Invest in cyber security and 24/7 security monitoring.
-    - Teach customers about safe digital banking.
-    - Train bank staff in new technology.
-    - Keep rules flexible so that fintech can grow safely.
+- **Core Banking Systems (CBS)** now link every branch of a bank in real time, so a customer's account is no longer tied to the branch where it was opened.
+- **Digital channels** — internet banking, mobile apps, ATMs, POS terminals and card services — provide round-the-clock access.
+- **National payment infrastructure** built by Bangladesh Bank: **BACPS** for cheque clearing, **BEFTN** for batch transfers, **RTGS** for high-value real-time settlement, **NPSB** for interbank card and online transactions, and **Bangla QR** for merchant payments.
+- **Mobile financial services (MFS)** and **agent banking** have brought tens of millions of previously unbanked people — especially rural women and garment workers — into the formal financial system.
+- **Digital banks** have been licensed to operate without any physical branch at all.
 
-    Conclusion  
-    Digital banking is the base of a cashless and Smart Bangladesh. With strong security and awareness, it can make finance faster, safer and more inclusive.
+    **Importance**
+
+- **Cost and speed.** An electronic transaction costs a fraction of a branch transaction and settles in seconds rather than days.
+- **Financial inclusion.** A mobile wallet reaches a village where no branch would ever be profitable.
+- **Transparency.** Every digital transaction leaves a record, which makes fraud, tax evasion and money laundering easier to detect.
+- **Remittance.** Digital channels have pulled remittance away from informal *hundi* routes into the formal economy.
+- **New services.** Data makes possible nano-loans, instant credit scoring and insurance products that paper banking could never offer.
+
+    **Challenges**
+
+- **Cyber security.** The 2016 theft of **USD 81 million** from Bangladesh Bank's account at the Federal Reserve Bank of New York remains the sector's defining warning.
+- **Low digital literacy**, especially among rural and elderly customers, which makes OTP fraud and social-engineering scams widespread.
+- **Legacy systems** that do not connect easily to modern platforms.
+- **Shortage of skilled IT and security staff**, and high turnover among those who are trained.
+- **Interoperability gaps** between banks, MFS providers and fintech companies.
+
+    **Way forward**
+
+    Invest in cyber security and twenty-four-hour security operations centres; run continuous customer-awareness campaigns on OTP and phishing; train bank staff rather than only buying software; keep regulation flexible enough for fintech to grow but firm on consumer protection; enforce the interoperability that **Binimoy** and Bangla QR were built for; and complete the data-protection framework that digital finance requires.
+
+    **Conclusion**
+
+    Digital banking is the foundation on which a cashless, inclusive economy will be built. The technology is largely in place; what will decide the outcome is security, trust and the financial literacy of ordinary customers.
 
     ★ Smart banking today, a cashless Bangladesh tomorrow.
 
 13. **Focus Writing in English: The Importance of Digital Literacy in Expanding Cashless Transactions in Bangladesh: Discuss how digital skills influence financial inclusion, the adoption of digital payment systems, and the challenges of building a cashless economy.** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
 
-    Answer: Digital Literacy and the Cashless Economy of Bangladesh
 
-    Introduction  
-    Digital literacy is the ability to use digital devices and services safely and wisely. A cashless economy cannot grow unless people know how to use digital payment tools with confidence.
+    Answer: **The Importance of Digital Literacy in Expanding Cashless Transactions in Bangladesh**
 
-    Present Situation
-    - Mobile financial services (MFS), Bangla QR, cards and internet banking are growing in Bangladesh.
-    - Many people still prefer cash because they do not trust or understand digital tools.
+    **Introduction**
 
-    How Digital Skills Help
-    - Financial inclusion: People who can use smartphone apps open mobile wallets, receive remittance and take small loans easily.
-    - Payment adoption: Knowing how to use USSD, apps and QR codes helps people pay bills, shop and buy tickets digitally.
-    - Safety: Digitally literate users can spot phishing and protect their PIN and OTP.
+    Bangladesh has built, in a remarkably short time, most of the machinery a cashless economy needs — mobile financial services, interbank switches, QR payments, agent banking and card networks. Yet cash still dominates everyday life. The missing element is not infrastructure but **digital literacy**: the ability of an ordinary citizen to use a digital payment confidently, safely and without fear of being cheated.
 
-    Challenges
-    - Fear of technology among elderly and rural people.
-    - Cyber fraud and fake messages.
-    - Cost of smartphones and weak internet in remote areas.
-    - Few merchants accept digital payment.
+    **What digital financial literacy actually means**
 
-    Way Forward
-    - Run digital literacy campaigns in villages, schools and markets.
-    - Make payment apps simple and available in Bangla.
-    - Lower transaction charges and improve network coverage.
-    - Strengthen cyber security and customer support.
+   It is more than knowing how to operate an app. It covers four abilities together:
 
-    Conclusion  
-    Digital literacy is the key to a cashless Bangladesh. When people can use digital money safely, the economy becomes more open, fast and inclusive.
+- **Knowledge** — what a PIN, an OTP, a QR code, a transaction limit and a charge are.
+- **Skill** — being able to send, receive, check a balance and read a statement without help.
+- **Safety awareness** — knowing that no bank, agent or official ever asks for a PIN or OTP.
+- **Rights** — knowing where to complain and how a wrong transaction is reversed.
 
-    ★ Digital skills first, cashless economy next.
+    **Why it matters for a cashless economy**
+
+| Without digital literacy | With digital literacy |
+|---|---|
+| people keep using cash out of fear | people trust and prefer digital payment |
+| users depend on agents, who can cheat them | users transact independently |
+| OTP and social-engineering fraud spread | fraud attempts fail at the customer's end |
+| women and the elderly are excluded | access becomes genuinely universal |
+| merchants refuse QR and card payments | merchants adopt them for speed and record-keeping |
+
+    **The present situation**
+
+   Internet subscriptions in Bangladesh reached roughly **136 million by mid-2026**, nearly 90 per cent of them mobile. MFS accounts run into the tens of crores. Yet a very large share of those accounts are used for only one purpose — cash-in and cash-out — and the money leaves the digital system almost as soon as it enters it. That single fact shows the gap: people have the account but not the confidence to live inside it.
+
+    **The main barriers**
+
+   Low general literacy and numeracy, particularly among older rural women; lack of Bangla-language, icon-based interfaces; fear of irreversible mistakes; genuine and well-publicised fraud; distrust of charges that users do not understand; and the simple habit of cash in a society where most daily trade is informal.
+
+    **What should be done**
+
+- **Teach it in school.** Digital financial literacy belongs in the secondary curriculum alongside ICT.
+- **Use the agent network as a teaching network**, with trained, certified agents and clear posters in Bangla.
+- **Design for the least literate user** — Bangla menus, voice guidance, large icons, simple confirmation screens.
+- **Run continuous awareness campaigns** on television, radio and social media: *never share your PIN or OTP with anyone.*
+- **Make charges transparent** and complaint redress quick and visible, because trust grows from the first complaint that is actually resolved.
+- **Target women specifically**, since closing the gender gap in digital finance is the single largest available gain.
+- **Give merchants a reason** — lower merchant discount rates on QR payments and easier settlement.
+
+    **Conclusion**
+
+    The road to a cashless Bangladesh does not run through more technology; it runs through more confident users. Infrastructure without literacy produces dormant accounts, while literacy turns the same infrastructure into a living economy.
+
+    ★ Build the network, but teach the people — a cashless economy is made of confident users.
 
 14. **The role of ICT in education sector** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 529 (ET: MIST)]*
 
-    Answer: The Role of ICT in the Education Sector
 
-    Introduction  
-    Information and Communication Technology (ICT) means computers, the internet and digital tools used to share information. ICT is changing education from textbook-based teaching to interactive and flexible learning.
+    Answer: **The Role of ICT in the Education Sector**
 
-    Role of ICT
-    - Smart learning: Multimedia lessons, animations and virtual labs make difficult topics easy to understand.
-    - Wider access: Online courses, video lectures and digital libraries reach students in remote areas.
-    - Better administration: Digital systems handle admission, fees, attendance and results.
-    - Teamwork: Cloud tools let teachers and students work together in real time.
-    - Distance education: Open universities and online platforms let working people continue study.
+    **Introduction**
 
-    Challenges
-    - Lack of devices, electricity and internet in rural schools.
-    - Teachers with low digital skills.
-    - Risk of cyber crime and misuse of social media.
+    Information and communication technology has changed education from a one-way transmission of information into a two-way, resource-rich process. Where once a classroom could offer only what its teacher knew and its library held, it can now reach the best explanation available anywhere in the world. For a country like Bangladesh, where good teachers are unevenly distributed, that is a profound equaliser.
 
-    Way Forward
-    - Provide digital devices and cheap internet to schools.
-    - Train teachers in ICT-based teaching.
-    - Develop quality digital content in Bangla.
-    - Teach students safe and ethical use of technology.
+    **Main roles of ICT in education**
 
-    Conclusion  
-    ICT can make education equal, modern and skill-based. Better infrastructure and teacher training will help Bangladesh build a skilled workforce for Smart Bangladesh.
+- **Access to knowledge.** Digital libraries, open courseware, recorded lectures and e-books remove the old limits of distance and cost.
+- **Quality of teaching.** Multimedia, animation and simulation make abstract ideas visible — a chemical reaction, the circulation of blood, the working of a transistor.
+- **Distance and blended learning.** Bangladesh Open University, Muktopaath and the online classes of the pandemic years showed that learning need not stop when a campus closes.
+- **Teacher development.** Platforms such as **Shikkhok Batayon** let teachers share lesson plans and learn from one another across the country.
+- **Assessment and administration.** Online admission, automated result processing, electronic attendance, stipend disbursement and the **EMIS** database reduce both delay and manipulation.
+- **Inclusion.** Screen readers, audiobooks, captioning and adaptive devices open education to learners with disabilities.
+- **Skills for employment.** ICT education itself produces programmers, designers and freelancers — a direct economic return.
 
-    ★ Better learning through technology, a better future for all.
+    **Benefits in brief**
+
+```
+for students : self-paced learning, repeated revision, wider resources
+for teachers : better tools, shared material, less clerical work
+for parents  : visibility of results, attendance and fees
+for the state: data-driven planning, transparent administration
+```
+
+    **Challenges**
+
+- **The digital divide** — unreliable electricity and internet in rural schools, and devices that families cannot afford.
+- **Untrained teachers.** Equipment installed without training is equipment unused; this is the commonest failure of ICT projects in education.
+- **Poor maintenance**, as laboratories set up under a project decay once the project closes.
+- **Weak local content.** Much of the best material is in English, and quality Bangla-language interactive content is still scarce.
+- **Distraction, addiction and plagiarism**, and exposure to harmful content where there is no supervision.
+- **Screen fatigue** and the loss of face-to-face interaction when online learning replaces rather than supplements the classroom.
+
+    **Way forward**
+
+    Treat connectivity and devices as basic school infrastructure, not as a project; make teacher training continuous and certified; fund maintenance as a recurring cost; invest in high-quality Bangla digital content; teach digital citizenship and online safety from an early class; and measure success by **learning outcomes**, not by the number of computers delivered.
+
+    **Conclusion**
+
+    ICT does not replace the teacher — it multiplies the reach of a good one. Used thoughtfully, it can give a child in a remote upazila access to the same quality of explanation as a child in the capital, which is perhaps the most important thing technology can do for a developing country.
+
+    ★ ICT does not replace the teacher; it multiplies a good teacher's reach.
 
 15. **Write an essay on 'Women's Empowerment and Gender Equality in Bangladesh' within 200 (+/- 10%) words.** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
 
@@ -355,210 +526,346 @@
 
 16. **Essay on "Digital Financial Literacy"** *[Combined Bank Assistant Programmer 09.06.2023 compact it 497 (ET: N/A)]*
 
-    Answer: Digital Financial Literacy
 
-    Introduction  
-    Digital Financial Literacy (DFL) means knowing how to use digital financial services safely and wisely. It joins basic money knowledge with digital skills.
+    Answer: **Digital Financial Literacy**
 
-    Key Elements
-    - Using mobile wallets, internet banking, ATMs and electronic fund transfer.
-    - Keeping PIN, password and OTP private.
-    - Spotting phishing links, fake prize messages and online fraud.
-    - Managing savings, credit and spending through digital tools.
+    **Introduction**
 
-    Importance
-    - Small entrepreneurs, farmers and gig workers can save and borrow without middlemen.
-    - Customers face less risk of cyber fraud.
-    - It helps reduce cash dependency and supports financial inclusion.
+    Digital financial literacy is the knowledge, skill and confidence a person needs to use digital financial services **safely and effectively**. It sits where two older ideas meet: financial literacy (understanding money, saving, interest and risk) and digital literacy (being able to use a device and an app). As banking moves out of the branch and onto the phone, this combined skill has become a basic requirement of economic citizenship.
 
-    Way Forward
-    - Teach DFL in schools, colleges and rural areas.
-    - Run awareness campaigns through banks, MFS providers and media.
-    - Use simple apps in Bangla.
+    **The four components**
 
-    Conclusion  
-    Digital financial literacy is necessary for a cashless and inclusive Bangladesh. People who understand digital money are safer and can earn and save better.
+| Component | What it means |
+|---|---|
+| **Knowledge** | understanding PIN, OTP, QR, charges, limits, interest and balance |
+| **Practical skill** | sending and receiving money, paying a bill, reading a statement without help |
+| **Risk awareness** | recognising phishing, fake calls, fraudulent links and agent cheating |
+| **Rights and redress** | knowing the charges, the complaint procedure and the regulator |
 
-    ★ Know digital money, use digital money, stay safe.
+    **Why it matters**
+
+- **It is the gateway to financial inclusion.** An account that the owner cannot use confidently is only a number in a database.
+- **It is the first line of defence against fraud.** Most financial fraud in Bangladesh does not break the bank's systems; it persuades the customer to hand over an OTP. No technology can stop a user who volunteers the key.
+- **It enables a cashless economy.** People use digital payment regularly only when they trust it.
+- **It protects the poor from over-borrowing**, as instant digital credit becomes widely available.
+- **It closes the gender gap**, since women are disproportionately dependent on others to operate their accounts.
+
+    **The situation in Bangladesh**
+
+    The country has the infrastructure — MFS, agent banking, NPSB, Bangla QR, internet reaching roughly 136 million subscriptions by mid-2026 — but usage remains shallow. A great many MFS accounts are used only for cash-in and cash-out, which means the money enters the digital system and leaves it within minutes. The gap is one of confidence, not of coverage.
+
+    **Barriers**
+
+    Low general and numerical literacy; English-only or text-heavy app interfaces; fear of making an irreversible mistake; widely reported fraud; charges that users do not understand; and the entrenched habit of cash in a largely informal economy.
+
+    **What should be done**
+
+- Include digital financial literacy in the **school curriculum** and in adult-education programmes.
+- Train and certify **MFS agents** as the front line of customer education.
+- Design apps for the **least literate user** — Bangla menus, large icons, voice prompts, clear confirmation.
+- Run continuous mass-media campaigns with one unmistakable message: ***never share your PIN or OTP with anyone, for any reason***.
+- Make **charges transparent** and complaint redress fast, because trust is built by the first complaint that is actually settled.
+- Design women-focused programmes, which deliver the largest single gain available.
+
+    **Conclusion**
+
+    Digital financial literacy is the human half of financial technology. Without it, infrastructure produces dormant accounts and fraud victims; with it, the same infrastructure produces an inclusive, cashless and resilient economy.
+
+    ★ The safest security system in digital finance is an informed customer.
 
 17. **Focus writing in English: Metro Rail Equal Opportunity** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 559 (ET: BIBM)]*
 
-    Answer: Dhaka Metro Rail and Equal Opportunity
 
-    Introduction  
-    Dhaka Metro Rail (MRT Line-6) started running in December 2022 and is a big step toward modern city transport. Besides saving time, it also gives equal chances to people of different groups to travel and work.
+    Answer: **Metro Rail and Equal Opportunity**
 
-    Equal Opportunity for All
-    - Persons with disabilities: Stations have lifts, tactile paths for people with visual impairment and space for wheelchairs.
-    - Women: A coach is kept for women, which gives them safe and comfortable travel.
-    - Economic classes: Fast and fairly priced travel lets workers, students and office staff reach jobs and schools easily.
-    - Daily productivity: Long traffic jams are replaced by short, predictable trips, so everyone gets more time.
+    **Introduction**
 
-    Challenges
-    - Limited coverage, as only one line is running.
-    - Crowd at peak hours and lack of feeder transport.
-    - Fares and station access may still be hard for very poor people.
+    The Dhaka Metro Rail is the capital's first mass rapid transit system. **MRT Line-6** opened its first section, Uttara North to Agargaon, on **28 December 2022**, was extended to **Motijheel on 4 November 2023**, and the short further extension to **Kamalapur** is nearing completion. The line now carries well over **four lakh passengers on an ordinary working day**. Beyond the engineering achievement, its deeper significance is social: for the first time, a fast, dignified, weather-proof journey across Dhaka is available to everyone at the same price.
 
-    Way Forward
-    - Extend the metro network and connect it with buses and rickshaws.
-    - Keep facilities for people with disabilities well maintained.
-    - Keep fares affordable and ticketing simple.
+    **How the metro creates equal opportunity**
 
-    Conclusion  
-    Metro Rail shows how transport can be modern and fair at the same time. Wider coverage and inclusive design will make city life better for all.
+- **Equality of time.** On the road, the rich buy speed with a private car while everyone else sits in the same jam for hours. On the metro, the office assistant and the managing director reach Motijheel from Uttara in the same thirty-odd minutes. Time, the scarcest resource in a congested city, is distributed equally.
+- **Access for women.** Reserved coaches, lighting, CCTV coverage and crowd-free platforms have made commuting markedly safer. For many working women and female students, safe transport is the precondition of participation in work and education at all.
+- **Accessibility for persons with disabilities and the elderly.** Lifts, escalators, tactile guide paths, ramps and level boarding give independent mobility to people for whom a crowded bus was simply impossible.
+- **Wider job and education markets.** A worker living in Uttara can now realistically take a job in Motijheel. Cheap reliable transport widens the area within which a person can look for work or study — which is, in economic terms, exactly what opportunity means.
+- **Predictability.** A fixed timetable allows planning, which matters most to those whose wages are docked for lateness.
 
-    ★ One city, one metro, equal chances for everyone.
+    **The limits that remain**
+
+- **Cost.** The fare is competitive against a ride-share but higher than a bus, which keeps the poorest commuters out. Student and low-income concessions remain a live public demand.
+- **Geographical reach.** One line serves one corridor. Until Lines 1 and 5 are built, the benefit is confined to a narrow slice of the city.
+- **The last mile.** A metro journey still begins and ends with a rickshaw or a walk along a broken footpath, and that stretch is neither safe nor accessible for everyone.
+- **Integration.** Without a common ticket across metro, bus and future lines, the system serves individual journeys rather than the city's whole transport network.
+
+    **Way forward**
+
+    Complete **MRT Lines 1 and 5** and the Kamalapur extension; introduce **concessionary fares** for students, the elderly and persons with disabilities; build genuine **last-mile connectivity** — footpaths, feeder buses, cycle and rickshaw stands; adopt an **integrated smart card** across all public transport; and keep accessibility features maintained rather than merely installed.
+
+    **Conclusion**
+
+    A metro system is usually counted in kilometres and passengers. Its real value is measured differently — in how many people it gives an equal chance to reach work, school, hospital and opportunity. By that measure Dhaka's metro has made a genuine beginning, and extending it is a matter of social justice as much as of transport planning.
+
+    ★ Public transport is the most practical form of equality a city can build.
 
 18. **Write a composition: E-commerce in Bangladesh** *[BREB Assistant Programmer 18.02.2023 (ET: N/A)]*
 
-    Answer: E-commerce in Bangladesh
 
-    Introduction  
-    E-commerce means buying and selling goods and services over the internet. It has grown fast in Bangladesh because of cheaper smartphones, wider internet and mobile payment.
+    Answer: **E-commerce in Bangladesh**
 
-    Present Situation
-    - Platforms like Daraz and Chaldal sell goods directly to customers.
-    - Thousands of small sellers do F-commerce (business on Facebook pages).
-    - bKash, Nagad, cards and cash on delivery (COD) make online payment easy.
-    - Rural producers can now sell to city customers without middlemen.
+    **Introduction**
 
-    Importance
-    - It creates jobs for young people, women and entrepreneurs.
-    - It saves customers' time and gives more product choices.
-    - It supports the digital economy and Smart Bangladesh.
+    E-commerce means buying and selling goods and services over the internet. In Bangladesh it has grown from a curiosity a decade ago into a normal part of urban life, accelerated sharply by the COVID-19 lockdowns of 2020, when online ordering became the only way many households could obtain groceries and medicine.
 
-    Challenges
-    - Late delivery and high delivery cost.
-    - Fake or low-quality products.
-    - Online fraud and lack of customer trust.
-    - Weak consumer protection rules.
+    **The present picture**
 
-    Way Forward
-    - Enforce the Digital Commerce Operation Guidelines and consumer rights.
-    - Improve logistics and delivery networks.
-    - Secure online payment and solve complaints quickly.
-    - Train small sellers in digital business skills.
+| Model | Meaning | Examples in Bangladesh |
+|---|---|---|
+| **B2C** | business sells to consumer | Daraz, Chaldal, Rokomari, Pathao, Foodpanda |
+| **C2C** | consumer sells to consumer | Bikroy, marketplace groups |
+| **F-commerce** | selling through Facebook pages | tens of thousands of small, often women-run, pages |
+| **B2B** | business sells to business | wholesale and agri-supply platforms |
 
-    Conclusion  
-    E-commerce is an engine for jobs and growth. With trust, good logistics and clear rules, it can become a main part of the national economy.
+    The supporting infrastructure has grown with it: **mobile financial services** for payment, **cash on delivery** as the dominant settlement method, courier networks reaching upazila level, and roughly **136 million internet subscriptions** by mid-2026, nearly nine in ten of them mobile.
 
-    ★ Click, order, deliver: growing Bangladesh online.
+    **Why it has grown**
+
+    A young, mobile-connected population; rising middle-class incomes; MFS and card penetration; heavy traffic congestion that makes going to a shop costly in time; the pandemic habit; and the very low entry cost of **F-commerce**, which lets a person start a business with a phone and a Facebook page.
+
+    **Benefits**
+
+- **For consumers:** wider choice, price comparison, home delivery, and access for people in districts where the product is simply not sold.
+- **For sellers:** a national market without the cost of a shop; this has been particularly important for **women entrepreneurs** working from home.
+- **For the economy:** employment in delivery, warehousing, digital marketing and customer service; formalisation of trade through digital records; and support for small manufacturers and artisans.
+
+    **Problems**
+
+- **Trust.** Product quality often differs from the picture; counterfeit goods are common; return and refund policies are weak or unenforced.
+- **Fraud.** The collapse of several large platforms that took advance payment for goods they never delivered caused heavy consumer losses and damaged confidence across the whole sector.
+- **Logistics.** Delivery outside the big cities is slow and expensive, and the **cash-on-delivery** habit ties up sellers' capital and raises return rates.
+- **Payment and digital literacy gaps**, and fear of online payment fraud.
+- **Weak consumer protection and dispute resolution**, and difficulty of taxation in an informal online market.
+
+    **The policy response and the way forward**
+
+    Bangladesh introduced the **Digital Commerce Operation Guidelines (2021)** and an escrow mechanism holding customer payment until delivery is confirmed, together with registration requirements for digital businesses. What is still needed is: effective **enforcement** of those rules; a fast, low-cost **consumer complaint and refund system**; investment in logistics outside the metropolitan areas; **digital payment adoption** to reduce dependence on cash on delivery; training and finance for small and women-led sellers; and clear, simple rules for taxation so that compliance is easier than evasion.
+
+    **Conclusion**
+
+    E-commerce in Bangladesh has proved its demand; what it has not yet secured is trust. The platforms that survive the next decade will be the ones that deliver what they promise, refund quickly when they fail, and treat the customer's confidence as their main asset.
+
+    ★ In e-commerce, trust is the real product; everything else is delivery.
 
 19. **Growing use to technology in the Financial Service Industry.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 439 (ET: BIBM)]*
 
-    Answer: Growing Use of Technology in the Financial Service Industry
 
-    Introduction  
-    Financial services such as banking, insurance and payments now depend heavily on technology. Fintech has changed how people save, pay, borrow and invest.
+    Answer: **The Growing Use of Technology in the Financial Service Industry**
 
-    Technology in Use
-    - Automation: Core Banking Systems (CBS) process transactions faster and reduce human error.
-    - Mobile Financial Services (MFS) and agent banking: Banking reaches people who live far from branches.
-    - Artificial intelligence (AI) and big data: Used for credit scoring, chatbots and fraud detection.
-    - Blockchain: Gives secure and transparent records for payments and trade.
-    - Digital payment systems: BEFTN, RTGS, NPSB and Bangla QR make transfers quick.
+    **Introduction**
 
-    Benefits
-    - Services are faster, cheaper and open 24/7.
-    - More people join the formal financial system.
-    - Fraud and manual mistakes are reduced.
+    Financial services were among the first industries to be computerised and are now among the most thoroughly transformed. The change has moved through three stages: first **automation** of back-office record keeping, then **digital channels** that let the customer transact without a branch, and now **data and intelligence**, where software decides, prices and personalises. The word for this convergence of finance and technology is **fintech**.
 
-    Challenges
-    - Cyber attacks and data theft.
-    - Lack of digital skills among users and staff.
-    - Old systems and high cost of new technology.
+    **The main technologies and what they do**
 
-    Way Forward
-    - Strengthen cyber security and data protection laws.
-    - Train staff and customers in digital finance.
-    - Support safe fintech innovation through clear rules.
+| Technology | Use in financial services |
+|---|---|
+| **Core banking systems** | real-time, branch-independent accounts |
+| **Mobile and internet banking** | round-the-clock access from any location |
+| **Mobile financial services (MFS)** | payments and transfers for the unbanked |
+| **AI and machine learning** | credit scoring, fraud detection, chatbots, robo-advisers |
+| **Big data analytics** | customer segmentation, risk modelling, personalised products |
+| **Blockchain and DLT** | cross-border payment, trade finance, tamper-evident records |
+| **Cloud computing** | elastic capacity without large capital spending |
+| **Biometrics** | fingerprint, face and behavioural authentication |
+| **API and open banking** | third-party services built on bank data with consent |
+| **RPA** | automation of repetitive back-office processes |
 
-    Conclusion  
-    Technology has made financial services faster, cheaper and more inclusive. Safe use of it will keep the industry strong and trusted.
+    **Benefits**
 
-    ★ Technology in finance means faster, cheaper and safer services.
+- **Speed and cost.** An electronic transaction costs a small fraction of a branch transaction and settles in seconds.
+- **Financial inclusion.** A mobile wallet serves a village no branch could serve profitably; in Bangladesh, MFS and agent banking have brought tens of millions into the formal system.
+- **Better risk management.** Alternative data allows credit assessment of people with no formal credit history.
+- **Transparency.** A digital trail makes fraud, tax evasion and money laundering harder to conceal.
+- **New products.** Nano-loans, micro-insurance, instant remittance and digital-only banks exist only because the technology does.
+- **Resilience.** The pandemic showed that a digitised financial system keeps working when branches cannot open.
+
+    **Risks and challenges**
+
+- **Cyber security.** The theft of **USD 81 million** from Bangladesh Bank's Federal Reserve account in 2016 remains the sector's defining warning.
+- **Fraud aimed at the customer**, not the system — OTP and social-engineering scams, now assisted by AI-generated voice and text.
+- **Data privacy**, as institutions accumulate detailed records of personal behaviour.
+- **Algorithmic bias and opacity**, when a model refuses credit for reasons nobody can explain.
+- **The digital divide**, which risks excluding the elderly, the less literate and the unconnected.
+- **Regulatory lag**, since rules are written slower than products are launched.
+- **Concentration risk**, as many institutions depend on the same few cloud and software providers.
+
+    **The way forward**
+
+    Invest in security operations and incident response; put **customer awareness** at the centre, since most fraud succeeds at the human end; complete the **data-protection** framework; use **regulatory sandboxes** so innovation can be tested safely; enforce **interoperability** so that systems talk to each other; and keep assisted channels open for those who cannot yet go fully digital.
+
+    **Conclusion**
+
+    Technology has already decided the direction of finance; the open questions are about security, fairness and inclusion. The institutions that prosper will be those that treat trust as carefully as they treat throughput.
+
+    ★ In finance, technology wins customers, but only security keeps them.
 
 20. **Focus English (Harm of durg)** *[Sonali & Janata Bank Ltd. Assistant Database Administrator 2022 compact it 663 (ET: N/A)]*
 
-    Answer: Harm of Drugs
 
-    Introduction  
-    Drug abuse means using illegal or harmful substances against medical advice. It is a deadly social problem that destroys young people, who are the future of a country.
+    Answer: **The Harmful Effects of Drug Addiction**
 
-    Harmful Effects
-    - Health: Drugs damage the brain, liver, heart and kidneys, and cause depression and mental illness.
-    - Family: Addiction breaks families, causes quarrels and drains family savings.
-    - Society: Addicts often turn to theft, robbery and violence to buy drugs.
-    - Economy: The country loses working-age youth and spends heavily on treatment.
-    - Disease: Sharing needles spreads HIV and hepatitis.
+    **Introduction**
 
-    Present Situation  
-    Drugs like yaba and heroin enter Bangladesh through borders and reach students and young workers. The Department of Narcotics Control and law enforcement agencies fight the trade under the Narcotics Control Act, 2018.
+    Drug addiction is the compulsive use of a substance despite its damage to health, work and relationships. In Bangladesh the problem has grown sharply in recent decades, with **yaba** (a methamphetamine tablet), **phensidyl**, cannabis, heroin and increasingly the misuse of prescription sedatives. The majority of users are **young people between fifteen and thirty-five** — precisely the age group on which the country's future depends.
 
-    Way Forward
-    - Tighten border control and punish drug dealers strictly.
-    - Set up more treatment and rehabilitation centres.
-    - Run awareness programs in schools, families and mosques.
-    - Give young people sports, jobs and healthy entertainment.
+    **Why young people fall into it**
 
-    Conclusion  
-    Drug abuse can be stopped only by joint effort of family, society and government. A drug-free youth is the base of a strong nation.
+    Peer pressure and curiosity; unemployment and the hopelessness that follows it; family breakdown and lack of parental attention; easy availability near educational institutions; glamorisation in films and on social media; and, in many cases, an attempt to escape depression or academic and social pressure.
 
-    ★ Say no to drugs, say yes to life.
+    **The harms**
+
+| Dimension | Effects |
+|---|---|
+| **Physical** | damage to liver, kidney, lungs, heart and brain; loss of appetite and weight; sleeplessness; high risk of **HIV and hepatitis** through shared needles; death from overdose |
+| **Mental** | loss of memory and concentration, anxiety, paranoia, hallucination, depression, suicidal tendency |
+| **Educational** | falling results, absence from class, dropping out altogether |
+| **Family** | theft from the home, constant conflict, financial ruin, broken marriages, neglected children |
+| **Social** | rise in theft, mugging, violence and trafficking; an atmosphere of insecurity in the neighbourhood |
+| **Economic** | loss of a productive workforce, high healthcare and law-enforcement costs, foreign currency drained by smuggling |
+
+    **Why it is so hard to escape**
+
+    Addiction is a **disease of the brain's reward system**, not simply a failure of willpower. The drug rewires the pathways that produce motivation and pleasure, so stopping produces genuine physical withdrawal. This is why moral lecturing alone fails and why medical treatment is necessary.
+
+    **What can be done**
+
+- **Prevention first.** Awareness programmes in schools, colleges and madrasas; sport, culture and youth clubs that give young people somewhere else to be; and above all honest communication within the family.
+- **Cut supply.** Stronger border control, action against traffickers rather than only against users, and enforcement of the **Narcotics Control Act, 2018**.
+- **Treat, do not only punish.** Enough rehabilitation centres with trained staff, counselling and long-term follow-up; a user needs a doctor more than a prison cell.
+- **Remove the stigma**, so that families seek help early instead of hiding the problem until it is irreversible.
+- **Reintegrate.** Skill training and employment for recovered addicts, because a person with no future is a person likely to relapse.
+- **Address the root causes** — unemployment, educational pressure and untreated mental illness.
+
+    **Conclusion**
+
+    Drug addiction destroys the individual, impoverishes the family and weakens the nation, and it takes its victims from the age group least able to afford the loss. It cannot be solved by enforcement alone. Awareness, family care, medical treatment and genuine opportunity for the young must work together — because the surest protection against addiction is a life that is already worth living.
+
+    ★ Say no to drugs — a nation's youth is its only irreplaceable resource.
 
 21. **Write an essay on any one of the following using the hints given below: a) Technical Education. [Hints: Introduction — What technical education is — importance — Role of the government — Conclusion.] b) Environment Pollution. [Hints: Introduction — What environment polluton is — Sources of pollution — Effects on environment — impacts of human health — How to prevent the pollution — Conclusion.]** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 668 (ET: N/A)]*
 
-    Answer: Technical Education (any one topic is required; this answer takes topic a)
 
-    Introduction  
-    In an age of technology and industry, a country needs skilled people more than only degree holders. Technical education is the key to building such skilled people.
+    Answer: **Technical Education**
 
-    What Technical Education Is  
-    It is practical training in engineering, computer, mechanics and other trades that prepares learners for a specific job.
+    **Introduction**
 
-    Importance
-    - It gives hands-on skills that industries need.
-    - It reduces unemployment and encourages self-employment.
-    - Skilled workers earn higher wages at home and abroad.
-    - It supports industrialisation and exports.
+    Technical education is instruction that teaches a person to **do** a specific kind of work — to operate, build, repair, design or program — rather than only to know about it. It covers polytechnic diplomas, vocational training, apprenticeships and short skill courses. In a country with a very large young population and a shortage of skilled hands, it is not a secondary option but a central economic necessity.
 
-    Role of the Government
-    - Setting up polytechnic institutes and technical schools in districts.
-    - Updating the curriculum with industry needs.
-    - Providing stipends to students and training teachers.
-    - Running skill programs through bodies like the National Skills Development Authority (NSDA).
+    **Importance**
 
-    Conclusion  
-    Technical education can turn a large population into a skilled workforce. With strong government support and industry links, it will drive the economic growth of Bangladesh.
+- **It produces employable people.** A trained technician can begin work on the day of appointment; a graduate without practical skills usually cannot.
+- **It fits the labour market.** Bangladesh needs electricians, welders, garment technologists, machine operators, nurses, IT support staff and data technicians far more than it needs more general graduates.
+- **It raises the value of our manpower abroad.** A skilled migrant worker earns several times what an unskilled one earns, which directly raises remittance.
+- **It drives industry.** No country has industrialised without a skilled technical workforce; machinery is only as good as the people who run and maintain it.
+- **It enables self-employment.** A skill is capital that cannot be confiscated — it supports freelancing, workshops and small enterprises.
+- **It reduces graduate unemployment**, the paradox in which thousands of degree-holders are jobless while employers cannot fill vacancies.
+
+    **The present position in Bangladesh**
+
+    Technical and vocational education is delivered through polytechnic institutes, technical school and colleges, and training centres under the **Bureau of Manpower, Employment and Training (BMET)**, coordinated by the **National Skills Development Authority (NSDA)** and certified under the National Technical and Vocational Qualification Framework. Enrolment in TVET has risen steadily but still remains a modest share of total secondary and higher-secondary enrolment — well below the levels found in the industrialised economies of East Asia.
+
+    **Problems**
+
+    **Social prejudice**, which treats technical education as a lesser choice for weaker students; a **shortage of qualified instructors**, since skilled people earn more in industry than in teaching; **outdated equipment and curricula** that lag behind what factories actually use; **weak industry linkage**, so graduates are trained on machines no employer owns; limited places for women; and uneven quality of certification.
+
+    **Way forward**
+
+- Change public attitude through career counselling and by publicising successful technicians and entrepreneurs.
+- **Involve industry directly** in curriculum design, apprenticeship and assessment.
+- Modernise laboratories and update curricula on a fixed cycle rather than once a decade.
+- Recruit and retain instructors with industry experience, and send teachers back into industry periodically.
+- Expand provision and hostels for **women**, and for learners in remote districts.
+- Make certification nationally recognised and internationally comparable, so that it carries value in overseas labour markets.
+
+    **Conclusion**
+
+    A nation is built by people who can make and mend things. Expanding technical education, and giving it the respect it deserves, is the shortest route from a large population to a genuine demographic dividend.
+
+    ★ A degree tells what you studied; a skill shows what you can do.
 
 22. **Write an essay on safe Environment/ [Hints : Introduction – relation between life and environment – actions taken by the government to protect environment – individual actions to ensure safe environment – conclusion]** *[Software Assistant Programmer 13.10.2022 compact it 711 (ET: N/A)]*
 
-    Answer: Safe Environment
 
-    Introduction  
-    A safe environment means clean air, pure water and healthy soil. It is the first condition for a healthy and happy life.
+    Answer: **A Safe Environment**
 
-    Relation Between Life and Environment  
-    Humans depend on the environment for air, water, food and shelter. If the balance of nature is broken by pollution, deforestation or climate change, human life itself comes under threat.
+    **Introduction**
 
-    Actions Taken by the Government
-    - Banned polythene shopping bags and some harmful products.
-    - Made effluent treatment plants (ETP) necessary for industries.
-    - Declared protected forests and ecologically critical areas.
-    - Promoted solar energy and tree plantation.
+    Environment means everything that surrounds us — air, water, soil, climate, plants and animals — and the relationship between them and human life. A safe environment is one in which these elements remain balanced enough to support healthy life. The relationship is not optional: we breathe the air we pollute, drink the water we contaminate and eat the crops grown in the soil we poison. Protecting the environment is therefore not charity towards nature but self-preservation.
 
-    Individual Actions to Ensure a Safe Environment
-    - Plant and protect trees.
-    - Avoid plastic and reduce waste.
-    - Save water and electricity.
-    - Throw waste in the right place and use public transport when possible.
+    **The relation between life and environment**
 
-    Conclusion  
-    Protecting the environment is everyone's duty. If each person does their part, we can leave a safe and green planet for future generations.
+    Every human need is drawn from the environment. Oxygen comes from plants; fresh water from rivers, rain and groundwater; food from soil and sea; medicine from plants; and the stable climate that makes agriculture possible from the balance of the atmosphere. Damage to any one of these reaches us directly — a polluted river means disease, a degraded soil means a failed harvest, a warming atmosphere means flood and salinity.
+
+    **The main threats**
+
+| Threat | Cause | Effect |
+|---|---|---|
+| **Air pollution** | vehicle emission, brick kilns, construction dust, industry | respiratory and heart disease; Dhaka regularly ranks among the world's most polluted cities |
+| **Water pollution** | untreated industrial effluent, sewage, agro-chemicals | the Buriganga and other rivers biologically dead; waterborne disease |
+| **Deforestation** | illegal felling, encroachment, unplanned building | soil erosion, loss of habitat, higher temperature |
+| **Plastic and solid waste** | single-use plastic, poor waste management | blocked drains, urban flooding, microplastics in the food chain |
+| **Noise pollution** | hydraulic horns, construction, loudspeakers | hearing loss, hypertension, stress |
+| **Climate change** | global greenhouse-gas emission | sea-level rise, cyclones, salinity, river erosion, climate migration |
+
+    **Actions to be taken**
+
+- **At the individual level.** Plant and protect trees; refuse single-use plastic; separate waste; save electricity and water; walk, cycle or use public transport; and raise others' awareness.
+- **At the community level.** Clean-up drives, tree plantation campaigns, protection of local ponds and canals, and resistance to illegal filling of water bodies.
+- **At the industrial level.** Mandatory and *functioning* effluent treatment plants, cleaner production, energy efficiency and corporate accountability for discharge.
+- **At the state level.** Enforce the **Bangladesh Environment Conservation Act, 1995** and the brick-kiln and noise rules; expand renewable energy; invest in waste management and sewage treatment; strengthen the Department of Environment; and make environmental impact assessment genuine rather than formal.
+- **Internationally.** Press, as a highly climate-vulnerable country, for climate finance, adaptation support and loss-and-damage compensation.
+- **In education.** Teach environmental awareness from primary level, because habits formed early last longest.
+
+    **Conclusion**
+
+    A safe environment is the foundation on which health, food, livelihood and security all rest; everything else a society builds stands on top of it. The cost of protection is always smaller than the cost of repair, and some damage cannot be repaired at all. The task belongs to government, industry and citizen alike — and it cannot be postponed to a later generation, because the damage will not wait.
+
+    ★ We do not inherit the earth from our ancestors; we borrow it from our children.
 
 23. **Write brief paragraph on “Patience is the mother of success.”** *[BOF Assistant Programmer 2022 compact it 735 (ET: MIST)]*
 
-    Answer: Patience is the mother of success because no great achievement comes overnight. A scientist may fail hundreds of times before a discovery, and a student must study for years before a good result. People who lose patience give up at the first failure or make rushed and wrong decisions. But patient people learn from their mistakes, keep trying and wait for the right time. The proverb "slow and steady wins the race" teaches the same lesson. So patience, together with hard work and a clear goal, turns every obstacle into a step toward success.
+
+    Answer: **Patience is the Mother of Success**
+
+    **The meaning of the proverb**
+
+    To call patience the *mother* of success is to say that success is **born** of patience — that no achievement arrives without a period of waiting, effort and endurance. Patience here does not mean passive sitting. It means continuing to work steadily while the result is still invisible, and refusing to abandon a worthwhile task merely because it is slow.
+
+    **Why patience is necessary**
+
+    Nothing of value matures quickly. A seed sown today does not bear fruit tomorrow; a student does not master a subject in a week; a business does not become profitable in its first month. Every great work passes through a long stretch in which effort is being made but nothing can yet be shown for it. That stretch is precisely where most people give up — and it is patience alone that carries a person across it.
+
+    Patience also protects the quality of what is done. A hurried decision is usually a poor one. The patient person studies the problem, waits for the right moment, and acts when action will actually succeed. As the English proverb says, **"Rome was not built in a day."**
+
+    **Examples**
+
+- **Thomas Alva Edison** failed thousands of times before producing a working electric bulb, and said of those attempts that he had merely found ways that would not work.
+- **Nelson Mandela** spent twenty-seven years in prison, held to his purpose, and emerged to become the first democratically elected President of South Africa.
+- **Professor Muhammad Yunus** worked for years on a small village lending experiment before it grew into Grameen Bank and won the Nobel Peace Prize.
+- A farmer prepares the land, sows, waters and waits months before a harvest — the oldest and plainest illustration of the proverb.
+
+    **The opposite of patience**
+
+    Impatience produces haste, haste produces mistakes, and mistakes produce failure. The student who wants marks without study, the trader who wants profit without building a reputation, and the young person who abandons a career after one setback all fail for the same reason. **"Haste makes waste."**
+
+    **A necessary caution**
+
+    Patience is not the same as **inaction**. Waiting without working is not patience but idleness, and it produces nothing. True patience is *active*: it combines steady effort with the willingness to let results take their own time.
+
+    **Conclusion**
+
+    Success is the child of two parents — hard work and patience. Talent decides how fast a person can go; patience decides how far. Those who endure the long, unrewarded middle of any great task are the ones who finally arrive.
+
+    ★ Work gives you the road; patience gets you to the end of it.
 
 24. **Write an eassy on the “Role of Telecommunications in supporting economic and business activities during three Covid-19 pandemic situations.”** *[BTRC Sub-Assistant Director (Technical) 2021 compact it 811 (ET: IBA)]*
 
