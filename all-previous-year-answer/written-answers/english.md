@@ -869,399 +869,778 @@ for the state: data-driven planning, transparent administration
 
 24. **Write an eassy on the “Role of Telecommunications in supporting economic and business activities during three Covid-19 pandemic situations.”** *[BTRC Sub-Assistant Director (Technical) 2021 compact it 811 (ET: IBA)]*
 
-    Answer: Role of Telecommunications in Supporting Economic and Business Activities During COVID-19
 
-    Introduction  
-    When COVID-19 closed offices, schools and markets in 2020, telecommunications became the lifeline of the economy. Mobile and broadband networks kept people and businesses connected.
+    Answer: **The Role of Telecommunications in Supporting Economic and Business Activity during a Crisis**
 
-    Role During the Pandemic
-    - Remote work: Mobile data and broadband let offices run through work from home, video calls and cloud tools.
-    - E-commerce and delivery: Online shopping and home delivery of food, groceries and medicine continued.
-    - Mobile financial services (MFS): bKash, Nagad and others carried out payments, salaries and government cash help without physical contact.
-    - Education and health: Online classes and telemedicine services such as the 16263 hotline kept learning and treatment going.
-    - Information: People got health advice and updates through SMS and websites.
+    **Introduction**
 
-    Challenges
-    - Slow internet and high data cost in rural areas.
-    - Many people lacked devices.
-    - Rise in online fraud and false news.
+    A crisis — a pandemic, a cyclone, a flood or a period of civil disruption — breaks the physical links on which an economy normally runs. Offices close, roads are cut, markets shut and people cannot meet. In those conditions telecommunications becomes the **substitute for proximity**: the one network that allows work, trade, payment and government to continue when movement stops. The COVID-19 period demonstrated this beyond argument.
 
-    Way Forward
-    - Expand broadband to every village at lower cost.
-    - Keep networks safe and strong during crises.
-    - Increase digital skills among small businesses.
+    **How telecommunications keeps the economy running**
 
-    Conclusion  
-    The pandemic proved that a strong telecom network is needed for economic safety. Better coverage and low cost will make the country ready for future crises.
+| Function | What it makes possible |
+|---|---|
+| **Remote work** | video conferencing, cloud documents, VPN access to office systems |
+| **Trade and sales** | e-commerce, online ordering, delivery coordination |
+| **Payments** | mobile financial services, internet banking, card and QR payment |
+| **Supply chain** | tracking, coordination between factory, port, transporter and buyer |
+| **Education** | online classes, keeping an entire generation from losing a year |
+| **Health** | telemedicine, test results, hotline services, vaccination registration |
+| **Government** | online services, relief distribution, stipend and allowance transfer |
+| **Emergency response** | early warning, rescue coordination, helplines |
+| **Social cohesion** | contact with family, reduction of isolation and panic |
 
-    ★ Strong networks, strong economy, even in crisis.
+    **The Bangladesh experience**
+
+    During the lockdowns of 2020 and 2021, garment exporters negotiated and shipped orders over video and email while factories ran at reduced capacity; the **mobile financial services** network paid wages and distributed government support to workers who could not reach a bank; **telemedicine hotlines** handled enormous call volumes; and online classes, however imperfect, kept schools in contact with their students. Internet traffic rose sharply, and so did mobile data usage, as the network absorbed functions that physical spaces could no longer perform. In cyclones such as Amphan and Mocha, mass SMS early warning and mobile-coordinated evacuation saved lives on a scale that would have been impossible a generation earlier.
+
+    **Why resilience of the network matters**
+
+    If telecommunications is the substitute for everything else, then its own failure is catastrophic. That makes **network resilience** a matter of national economic security: redundant submarine cable landings, backup power at towers, geographically separated data centres, and protection against both physical damage and cyber attack. A shutdown of connectivity during a crisis multiplies the crisis.
+
+    **Weaknesses exposed**
+
+    The same period exposed real limits — **unequal access**, as rural students and small traders without devices or data were simply cut out; **bandwidth and quality** problems under sudden load; **electricity dependence** in a country with frequent outages; a sharp rise in **cyber fraud** targeting newly digital users; and the **cost of data** for low-income households.
+
+    **Way forward**
+
+    Treat connectivity as **critical national infrastructure**; expand affordable rural broadband and reduce the cost of data; build redundancy into cable, power and data-centre systems; strengthen cyber security and national incident response; maintain universal-service funding for underserved areas; and raise digital literacy so that access translates into use.
+
+    **Conclusion**
+
+    In normal times telecommunications makes an economy more efficient. In a crisis it is what keeps the economy alive at all. Any country serious about resilience must therefore protect its networks with the same seriousness it gives to its ports, its power plants and its food supply.
+
+    ★ When roads close, the network becomes the economy's last open road.
 
 25. **English Focus: Bhasan Char- A Safe Home for Rohingya Refugees.** *[6 Banks & Financial Institutions Assistant Programmer 2021 compact it 837 (ET: N/A)]*
 
-    Answer: Bhasan Char: A Safe Home for Rohingya Refugees
 
-    Introduction  
-    Bhasan Char is an island in the Bay of Bengal under Hatiya upazila of Noakhali. More than a million Rohingya have taken shelter in Cox's Bazar, most of them after the 2017 violence in Myanmar. To ease the pressure, the government developed Bhasan Char as a planned home for some of them.
+    Answer: **Bhasan Char — A Safe Home for Rohingya Refugees?**
 
-    Facilities on the Island
-    - Concrete housing blocks and cluster villages built by the Bangladesh Navy under the Ashrayan-3 project.
-    - Cyclone shelters and an embankment to protect against tidal surges.
-    - Hospitals, schools, mosques and markets.
-    - Solar power, clean water and sanitation.
-    - Space for farming, fishing and livestock to help refugees earn a living.
+    **Background**
 
-    Why It Matters
-    - It reduces overcrowding and the risk of landslides in Cox's Bazar camps.
-    - It gives refugees better living space and safety.
-    - It shows Bangladesh's humanitarian role.
+    Since the military crackdown in Myanmar's Rakhine State in **August 2017**, Bangladesh has sheltered over a million forcibly displaced Rohingya, concentrated in the camps of **Ukhiya and Teknaf in Cox's Bazar**. Kutupalong became the largest refugee settlement in the world. The camps are extremely congested, built on cleared hill slopes, and highly vulnerable to landslide, fire and cyclone.
 
-    Concerns
-    - The island is remote and exposed to cyclones.
-    - Rights groups ask that every move should be voluntary.
-    - Limited livelihood chances can keep refugees dependent on aid.
+    To relieve that pressure the government developed **Bhasan Char**, a silt island in the Meghna estuary off Noakhali, under the **Ashrayan-3 project**. Relocation began in **December 2020**, and the island was designed to accommodate about **100,000 people**.
 
-    Way Forward
-    - Keep all relocation voluntary and open to monitoring.
-    - Expand education, skills training and jobs on the island.
-    - Continue diplomatic effort for safe and dignified return of Rohingya to Myanmar.
+    **What has been built**
 
-    Conclusion  
-    Bhasan Char is a short-term shelter, not a final answer to the crisis. The real solution is safe return of the Rohingya to their homeland.
+- A **nine-foot-high, twelve-kilometre embankment** designed to withstand tidal surge, with an internal drainage and flood-protection system.
+- **120 cluster villages** of one-storey housing, with **1,440 cyclone shelters** doubling as community buildings.
+- Fresh-water supply, solar and generator power, sanitation, a hospital and health centres.
+- Schools, learning centres, mosques, a police post, playgrounds and markets.
+- Livelihood facilities — tailoring, handicraft, poultry, fishery and vegetable cultivation.
+- A **2021 memorandum of understanding** between the Government of Bangladesh and **UNHCR** established a joint framework for protection, registration and humanitarian assistance on the island.
 
-    ★ Safe shelter for now, safe return for the future.
+    **The case in favour**
+
+    Compared with the Cox's Bazar camps, Bhasan Char offers **purpose-built, cyclone-resistant housing** instead of bamboo-and-tarpaulin shelters on unstable slopes; **far lower population density**; **cleaner water and sanitation**; organised schooling and health care; and opportunities for skill training and small-scale livelihood. It also eases the severe environmental and social pressure on the host communities of Ukhiya and Teknaf, where forest has been cleared and local wages and prices disrupted.
+
+    **The criticism**
+
+    International rights organisations have raised persistent objections: the island's **remoteness** — it lies several hours by sea from the mainland — and its vulnerability in a region of frequent cyclones; **restrictions on freedom of movement**, with refugees unable to travel on and off the island at will; **limited livelihood options** in practice; **separation of families** between the island and the mainland camps; and questions about emergency evacuation in a severe storm. Some organisations have called for the facility to be closed altogether.
+
+    **The reality on the ground**
+
+    Take-up has fallen well short of the design figure. By **mid-2026 roughly 34,000 refugees were registered on Bhasan Char**, against a planned capacity of about 100,000, and a significant number of those relocated have subsequently left and returned to Cox's Bazar. That gap is itself the clearest evidence that infrastructure alone does not make a place a home.
+
+    **The way forward**
+
+    Guarantee **freedom of movement** between the island and the mainland; expand real income-earning opportunities rather than only training; ensure **family unity** in relocation decisions; make relocation genuinely **voluntary and informed**; maintain continuous UN and NGO presence; and sustain funding, which has declined sharply as international attention has moved elsewhere.
+
+    **Conclusion**
+
+    Bhasan Char is a substantial humanitarian investment by a developing country carrying a burden it did not create, and in physical terms it is safer and better built than the Cox's Bazar camps. But it is **shelter, not solution**. The only durable answer remains the **safe, voluntary and dignified repatriation** of the Rohingya to Myanmar with citizenship and security — and that requires sustained international pressure that has so far not materialised.
+
+    ★ Bangladesh has provided shelter; the world still owes the Rohingya a home.
 
 26. **Composition: English** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 844 (ET: N/A)]*
 
-    Answer: The question has no topic. A sample answer on a likely topic is given.
 
-    Cybersecurity Challenges in Modern Financial Infrastructure
+    Answer: *The question paper gives no topic for the composition. A full sample answer on a likely topic for this post is given below.*
 
-    Introduction  
-    Banks, mobile wallets and payment systems now work online all day. This makes them useful targets for hackers, so cyber security is the first challenge of modern finance.
+    **Cyber Security Challenges in Modern Financial Infrastructure**
 
-    Main Threats
-    - Phishing and social engineering to steal passwords and OTP.
-    - Ransomware that locks bank data until money is paid.
-    - Distributed denial-of-service (DDoS) attacks that stop online services.
-    - Advanced persistent threats (APT) where hackers stay hidden for a long time.
-    - Insider fraud by careless or dishonest staff.
+    **Introduction**
 
-    Example  
-    In 2016, hackers stole USD 81 million from Bangladesh Bank's account at the Federal Reserve Bank of New York through the SWIFT system. The case warned all banks to protect their systems better.
+    Banks, mobile wallets, payment switches and stock exchanges now operate continuously and online. That is what makes them efficient — and what makes them the most attractive targets in any economy. A financial institution holds two things criminals want: money and identity data. Cyber security is therefore no longer an IT department's concern but a question of financial stability.
 
-    Defence Measures
-    - Multi-factor authentication and strong encryption.
-    - Firewalls, intrusion prevention systems and regular software updates.
-    - A 24/7 Security Operations Centre (SOC) to watch for attacks.
-    - Regular staff training and customer awareness.
+    **The main threats**
 
-    Conclusion  
-    Cyber security is not a one-time job; it needs constant care. A strong security culture protects money and the trust of customers.
+| Threat | How it works |
+|---|---|
+| **Phishing and social engineering** | tricking a customer or employee into revealing a password or OTP |
+| **Ransomware** | encrypting a bank's data and demanding payment to release it |
+| **DDoS attacks** | flooding servers so that online services become unavailable |
+| **Advanced persistent threats (APT)** | skilled intruders remaining hidden inside a network for months |
+| **Insider threat** | careless or dishonest staff with legitimate access |
+| **ATM and card fraud** | skimming, cloning, jackpotting |
+| **Supply-chain attack** | compromising a vendor's software to reach its banking clients |
+| **AI-assisted fraud** | deepfake voice calls and convincingly written phishing messages |
+
+    **The defining case**
+
+    In **February 2016**, attackers used fraudulent **SWIFT** messages to transfer money out of **Bangladesh Bank's account at the Federal Reserve Bank of New York**. About **USD 81 million** reached accounts in the Philippines, and a far larger amount was attempted; a spelling error in one instruction stopped the rest. The episode showed that an attack need not break cryptography — it can simply abuse legitimate credentials and exploit weak internal controls and slow detection.
+
+    **Why financial systems are hard to defend**
+
+    They are **interconnected**, so one weak institution endangers others; they depend on **legacy systems** that cannot easily be patched; they must stay **available around the clock**, which limits maintenance windows; they rely on **third-party vendors and cloud providers**; and their weakest point is usually the **customer**, who can be persuaded to hand over the key.
+
+    **Defence measures**
+
+- **Technical:** multi-factor authentication, end-to-end encryption, network segmentation, firewalls and intrusion prevention, timely patching, and AI-based anomaly detection.
+- **Operational:** a twenty-four-hour **Security Operations Centre**, regular penetration testing and audit, a tested **incident response plan**, and offline, tested backups.
+- **Human:** continuous staff training, strict access control on the principle of least privilege, and sustained customer awareness — *no bank ever asks for your PIN or OTP*.
+- **Regulatory:** Bangladesh Bank's ICT security guidelines, the national **CIRT**, mandatory incident reporting, and cross-border cooperation, since attackers and stolen funds rarely stay in one jurisdiction.
+
+    **Conclusion**
+
+    Cyber security is not a product that can be purchased once; it is a discipline that must be practised daily. In finance the asset ultimately being protected is not data or even money — it is **trust**, and trust is the one thing that cannot be restored by a backup.
 
     ★ Secure systems build trusted finance.
 
 27. **Write a composition: Edge Computing** *[RAKUB Programmer (PO) 12.10.2021 compact it 854 (ET: N/A)]*
 
-    Answer: Edge Computing
 
-    Introduction  
-    Edge computing means processing data near the place where it is created, such as a sensor, a camera or a local server, instead of sending everything to a distant cloud.
+    Answer: **Edge Computing**
 
-    How It Works  
-    Devices at the "edge" collect data. A nearby edge server analyses it at once and sends only the useful result to the cloud.
+    **Introduction**
 
-    Edge vs Cloud
+    Edge computing means processing data **close to where it is generated** — on or near the device, the sensor or the local gateway — instead of sending everything to a distant central cloud. The "edge" is simply the outer boundary of the network, where the physical world meets the digital one. It does not replace cloud computing; it complements it.
 
-    | Point | Edge computing | Cloud computing |
-    |---|---|---|
-    | Data processing | Near the source | In a distant data centre |
-    | Delay (latency) | Very low | Higher |
-    | Bandwidth use | Low | High |
+    **Why it emerged**
 
-    Benefits
-    - Real-time response for time-critical tasks.
-    - Saves internet bandwidth and cost.
-    - Keeps sensitive data closer to its source, so there is less risk during transfer.
-    - Works even when the internet is slow or down.
+    Three pressures made centralised processing inadequate. First, the sheer **volume** of data produced by billions of IoT sensors, cameras and vehicles is too large and too expensive to ship to a data centre. Second, many applications cannot tolerate the **latency** of a round trip to a distant server — a self-driving car braking for a pedestrian cannot wait 200 milliseconds. Third, **privacy and regulation** increasingly require that sensitive data stay where it was collected.
 
-    Uses
-    - Self-driving cars and smart traffic systems.
-    - Industrial IoT and smart factories.
-    - Smart grids and smart cities.
-    - Healthcare monitoring and augmented reality.
+    **How it differs from cloud computing**
 
-    Challenges
-    - Many small devices are hard to secure and manage.
-    - Setup cost is high.
+| Point | **Cloud computing** | **Edge computing** |
+|---|---|---|
+| Where processing happens | central data centre | near the device |
+| Latency | higher (tens to hundreds of ms) | very low (often under 10 ms) |
+| Bandwidth used | high — all data travels | low — only results travel |
+| Works offline | no | yes, largely |
+| Computing power | effectively unlimited | limited by local hardware |
+| Best for | heavy analytics, long-term storage, model training | real-time decisions, filtering, local control |
 
-    Conclusion  
-    Edge computing does not replace the cloud; it works with it. It makes digital services faster and smarter, which is useful for Smart Bangladesh.
+    **Where it is used**
 
-    ★ Closer data, faster decisions.
+- **Autonomous vehicles** — obstacle detection and braking decisions must be instantaneous.
+- **Industrial IoT** — machines monitored and stopped locally when a fault appears, without waiting for the cloud.
+- **Smart cities** — traffic signals, surveillance analytics and utility metering processed locally.
+- **Healthcare** — patient monitors and wearables analysing vital signs on the spot and raising alarms immediately.
+- **Retail** — checkout-free stores, shelf cameras and local inventory analytics.
+- **Telecom and 5G** — multi-access edge computing placed at base stations.
+- **Content delivery** — CDNs, the earliest and most familiar form of edge computing.
+
+    **Benefits**
+
+    Very low latency and real-time response; large savings in bandwidth and cloud cost, since only summaries travel; **continued operation when connectivity fails**; better privacy and regulatory compliance, as raw data need never leave the premises; and scalability, because adding devices does not overload a central system.
+
+    **Challenges**
+
+    A **wider attack surface** — thousands of small devices in physically insecure locations are harder to protect than one guarded data centre; **limited computing power, memory and energy** at the edge; the difficulty of **managing and updating** software across a vast distributed fleet; **hardware cost**; and the lack of mature standards, which creates vendor lock-in.
+
+    **Relevance to Bangladesh**
+
+    Edge computing suits a country with uneven connectivity particularly well. Local processing keeps **agricultural sensors, industrial monitors, CCTV analytics and smart-meter systems** working through network outages, and reduces dependence on expensive international bandwidth. It is also central to smart-city, smart-grid and Industry 4.0 plans.
+
+    **Conclusion**
+
+    Edge and cloud are not rivals but layers of a single architecture: the edge decides **now**, the cloud learns **over time**. As the number of connected devices grows, computing will continue to move outward — closer to the people and machines it serves.
+
+    ★ The cloud thinks deeply; the edge thinks quickly — modern systems need both.
 
 28. **Write a composition: “Block chain technology”** *[RAKUB Maintenance Engineer (PO) 05.10.2021 compact it 858 (ET: N/A)]*
 
-    Answer: Blockchain Technology
 
-    Introduction  
-    Blockchain is a digital record book shared across many computers. Data is stored in blocks that are linked in a chain using cryptographic hashes, so no one can change it secretly.
+    Answer: **Blockchain Technology**
 
-    Key Features
-    - Decentralised: No single authority controls it; the network agrees on each record through a consensus method such as Proof of Work or Proof of Stake.
-    - Immutable: Once a block is added, its data cannot be altered or deleted.
-    - Transparent: All members can see the same verified ledger.
-    - Secure: Cryptography protects every transaction.
+    **Introduction**
 
-    Uses
-    - Cryptocurrency such as Bitcoin.
-    - Cross-border payment and trade finance.
-    - Supply chain tracking.
-    - Smart contracts, land records and digital identity.
+    A blockchain is a **distributed, append-only digital ledger** shared across many computers, in which records are grouped into blocks and each block is cryptographically linked to the one before it. Its defining property is that once a record is accepted, it is practically impossible to alter without the agreement of the network. Blockchain first became known as the technology behind **Bitcoin (2009)**, but its uses now extend far beyond cryptocurrency.
 
-    Challenges
-    - High energy use in some systems.
-    - Slow speed when many users join.
-    - Unclear laws and high setup cost.
-    - Lack of skilled people.
+    **How it works**
 
-    Conclusion  
-    Blockchain brings trust, safety and openness to digital transactions. With proper rules and skills, Bangladesh can use it in banking, land management and public services.
+```
+transaction -> broadcast to the network -> validated by nodes
+      -> grouped into a BLOCK
+      -> block carries the HASH of the previous block
+      -> consensus reached -> block added to the chain -> copied to all nodes
 
-    ★ Trust built by technology: blockchain for a transparent future.
+Because each block stores the previous block's hash, changing one old record
+changes its hash, which breaks every block after it. Tampering is therefore
+visible immediately.
+```
+
+    **Key characteristics**
+
+| Feature | Meaning |
+|---|---|
+| **Decentralised** | no single controlling authority; every node holds a copy |
+| **Immutable** | records cannot be silently changed or deleted |
+| **Transparent** | all participants see the same ledger |
+| **Secure** | protected by cryptographic hashing and digital signatures |
+| **Consensus-driven** | a new block is added only when the network agrees |
+| **Programmable** | **smart contracts** execute automatically when conditions are met |
+
+    **Types**
+
+   **Public** (open to anyone — Bitcoin, Ethereum); **private** (controlled by one organisation); **consortium** (shared by a group of institutions, which is the usual model in banking); and **hybrid** combinations.
+
+    **Applications**
+
+- **Finance** — cross-border payment and remittance, settlement, trade finance, letters of credit, digital currency.
+- **Supply chain** — tracing a product from farm or factory to shelf, with a tamper-evident record at each step.
+- **Land records** — a permanent registry that resists forgery and duplicate sale, a particularly relevant use in Bangladesh.
+- **Identity** — self-sovereign digital identity and verifiable credentials.
+- **Healthcare** — patient records shared securely between institutions.
+- **Education** — certificates that an employer can verify instantly, reducing fake degrees.
+- **Governance** — transparent procurement, aid distribution and, in some experiments, voting.
+
+    **Advantages**
+
+    It removes the need to trust a single intermediary; it creates a permanent audit trail; it reduces fraud, forgery and reconciliation cost; and it enables automatic execution through smart contracts.
+
+    **Limitations**
+
+    **Scalability** — public blockchains process far fewer transactions per second than conventional payment networks; **energy consumption** under proof-of-work consensus; **irreversibility**, which means an error or theft cannot be undone; **regulatory uncertainty**; **privacy** concerns on open ledgers; and the fact that a blockchain guarantees only that a record has not been *changed*, not that it was *true* when entered.
+
+    **The Bangladesh context**
+
+    Bangladesh Bank has permitted blockchain-based **letters of credit** between banks, and pilot work exists in land records, certificate verification and supply-chain tracing. Cryptocurrency trading, however, remains prohibited — a useful reminder that **blockchain and cryptocurrency are not the same thing**.
+
+    **Conclusion**
+
+    Blockchain is not a universal solution, and it is the wrong tool wherever a single trusted database would do. Where it fits — multiple parties who must share a record but do not fully trust one another — it is a genuinely new capability: trust produced by mathematics rather than by authority.
+
+    ★ Blockchain replaces trust in an institution with trust in a mechanism.
 
 29. **Write a Composition in English: “Social Media Platform” are now the greatest threat to Democracy.** *[BGDCL (Bakhrabad Gas) Assistant Engineer (CSE) 19.11.2021 compact it 875 (ET: BUET)]*
 
-    Answer: Social media was welcomed as a tool for free speech and democracy. But today many people say it is a threat to democracy.
 
-    Arguments That It Is a Threat
-    - Echo chambers: Algorithms show content that people already like, which divides society into groups.
-    - Fake news and manipulation: Bots, deepfakes and false propaganda can mislead voters during elections.
-    - Hate speech: Online abuse can spread hatred and violence quickly.
-    - Weak press: Free news is replaced by sensational posts that are not checked.
+    Answer: **"Social Media Platforms Are Now the Greatest Threat to Democracy" — A Discussion**
 
-    Arguments That It Supports Democracy
-    - Citizens can speak out, ask questions and hold leaders accountable.
-    - Social media helps people organise peaceful movements and share news quickly.
+    **Introduction**
 
-    Example  
-    During elections in many countries, false stories on Facebook have been used to mislead voters, while the same platform has also been used to share verified news.
+    Social media began with a democratic promise: anyone could publish, organise and be heard without the permission of a newspaper owner or a state broadcaster. Two decades later the same platforms stand accused of corroding the democracies they were supposed to open up. The statement is a strong one, and it deserves to be examined from both sides.
 
-    My Opinion  
-    Social media is not a threat by itself; its misuse is. So we need clear rules, algorithm transparency, fact-checking and digital literacy to protect democracy.
+    **The case that social media threatens democracy**
+
+- **Misinformation travels faster than truth.** A rumour requires no verification and reaches millions before a correction is published. In Bangladesh, false posts have repeatedly triggered communal violence and mob attacks.
+- **Algorithms reward outrage.** Platforms optimise for engagement, and anger engages better than nuance. The business model therefore has a structural bias towards division.
+- **Echo chambers and filter bubbles.** Users are shown what they already agree with, which hardens opinion and destroys the shared factual ground that debate requires.
+- **Organised manipulation.** Bot networks, paid troll farms, fake accounts and micro-targeted political advertising can distort an election campaign without most voters noticing.
+- **Deepfakes.** AI-generated audio and video can now fabricate a politician's words convincingly enough to change an outcome before the forgery is exposed.
+- **Harassment silences people.** Coordinated abuse drives women, minorities and journalists out of public debate — a loss to democracy even though no law is broken.
+- **Private power over public speech.** A handful of unelected companies decide what billions of people may say, with little transparency and no democratic accountability.
+- **Surveillance and data.** Detailed profiles of citizens are a standing temptation for both commercial and political manipulation.
+
+    **The case against the statement**
+
+- **Social media also empowers democracy.** It has exposed corruption, documented abuse of power, and allowed movements to organise where traditional media were silent or controlled.
+- **It breaks state monopolies on information** and gives ordinary citizens a channel that no editor controls.
+- **The platform is a mirror, not only a cause.** Polarisation, inequality and distrust of institutions existed before social media; the technology amplifies them rather than inventing them.
+- **"The greatest threat" is an overstatement.** Authoritarian capture of courts and election commissions, electoral fraud, political violence and economic inequality arguably endanger democracy more directly.
+- **The harm is a design choice, not a law of nature.** Engagement-maximising algorithms can be changed; platforms are not inherently destructive.
+
+    **A balanced judgement**
+
+    Social media is best described as a **threat multiplier** rather than the single greatest threat. It does not create authoritarianism, but it lowers the cost of spreading falsehood and raises the reward for division, and that makes every other weakness of a democracy more dangerous.
+
+    **What can be done**
+
+- **Media and digital literacy** taught in schools — the strongest long-term defence is a sceptical reader.
+- **Algorithmic transparency** and independent audit of recommendation systems.
+- **Clear labelling of political advertising** and of AI-generated content.
+- **Fast, independent fact-checking** in Bangla as well as English.
+- **Proportionate regulation** that targets coordinated manipulation, not ordinary criticism — because laws written against "rumour" are easily turned against dissent.
+- **Platform accountability** for the harms their design choices produce.
+
+    **Conclusion**
+
+    The problem is not that people can speak; it is that falsehood is now cheaper to spread than truth is to verify. The answer is not to silence the platforms but to make societies harder to deceive — through education, transparency and accountable regulation.
+
+    ★ A democracy is only as strong as the quality of what its citizens believe.
 
 30. **English focus: Telecommunication in Developing Economic sector.** *[Sonali Bank Ltd. Officer IT 2021 compact it 910 (ET: N/A)]*
 
-    Answer: Telecommunication in the Economic Development of Developing Countries
 
-    Introduction  
-    Telecommunication means sending information over a distance through phones, internet and networks. It is the base of modern economic growth, especially in developing countries.
+    Answer: **Telecommunications in Developing the Economic Sector**
 
-    Economic Role
-    - Trade: Mobile networks link farmers and small producers with markets and remove middlemen.
-    - Financial inclusion: Mobile financial services help millions without bank accounts to send money, save and borrow.
-    - Public services: E-governance, online tax payment and telemedicine reach remote areas.
-    - Jobs: The sector creates direct jobs and supports freelancing, e-commerce and ride-sharing.
-    - Business: Companies reach customers and manage work through the internet.
+    **Introduction**
 
-    Challenges
-    - High cost of data and devices.
-    - Weak network in remote areas.
-    - Cyber security risks.
+    Telecommunications is the transmission of information over distance — by telephone, mobile network, fibre optic, satellite or internet. Economists treat it as **infrastructure**, in the same category as roads and electricity, because it does not merely serve the economy; it determines how efficiently every other part of the economy can work. For a developing country, telecommunication is the cheapest infrastructure available: a mobile network can reach a village in months at a fraction of the cost of building a road to it.
 
-    Way Forward
-    - Expand broadband and 4G/5G coverage.
-    - Keep data cost low.
-    - Strengthen network security and data protection.
+    **How telecommunications drives economic development**
 
-    Conclusion  
-    Telecom infrastructure speeds up growth and makes it more inclusive. Investing in it is investing in the nation's future.
+- **It lowers transaction costs.** A farmer who can check the price in three markets by phone no longer sells to the only buyer who comes to the village. That single change transfers income from middlemen to producers.
+- **It creates markets.** E-commerce, online marketplaces and digital advertising let a small producer sell nationally without a shop.
+- **It enables financial inclusion.** Mobile financial services reach people no bank branch could serve profitably, and bring savings, remittance and credit into the formal system.
+- **It builds an export industry.** Software development, business-process outsourcing and freelancing earn foreign currency directly; Bangladesh is among the world's larger suppliers of online freelance labour.
+- **It improves governance.** E-governance reduces the number of counters a citizen must visit, and every removed counter is a removed opportunity for rent-seeking.
+- **It raises productivity in every other sector** — logistics tracking, factory monitoring, telemedicine, distance education, early warning for agriculture and disaster.
+- **It generates employment** directly, in network operation, retail, service and content.
 
-    ★ Connected people, growing economy.
+    **The Bangladesh experience**
+
+    Mobile telephony arrived in the 1990s, and connection to the global network deepened with the **SEA-ME-WE 4 submarine cable in 2006**. By **mid-2026 the country had roughly 136 million internet subscriptions**, close to **121 million of them mobile** — about nine connections in ten. On this base rest mobile financial services, agent banking, the freelancing economy, online education and the whole Digital Bangladesh programme. The sector is also a major contributor to government revenue.
+
+    **The evidence from research**
+
+    Successive studies have found a measurable relationship between broadband penetration and GDP growth in developing economies, with gains strongest where connectivity reaches previously unserved populations. The effect works mainly through **better information, lower coordination costs and new market access** rather than through the telecom sector's own output.
+
+    **Challenges**
+
+    The **digital divide** between urban and rural, male and female, rich and poor; the **cost of data** and devices relative to income; **quality and speed** of service; **electricity dependence**; limited **fibre backbone** outside the main corridors; **cyber security and fraud**; and a **spectrum and regulatory environment** that can either encourage or throttle investment.
+
+    **Way forward**
+
+    Expand affordable rural broadband and keep data costs within reach; release adequate spectrum and encourage infrastructure sharing; extend fibre to upazila and union level; invest in digital literacy so that access becomes use; secure networks against cyber threat; and connect telecom policy to industrial policy, so that connectivity is used to build industries rather than only to consume content.
+
+    **Conclusion**
+
+    Telecommunications does not by itself make a country rich, but no country has become rich without it. For Bangladesh it is the least expensive, fastest-returning infrastructure available — and the one that determines how much value the rest of our infrastructure can produce.
+
+    ★ Roads carry goods; networks carry opportunity.
 
 31. **Write a short note on “Digital Bangladesh”** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 923 (ET: N/A)]*
 
-    Answer: "Digital Bangladesh" was a national development vision announced in 2008 to make Bangladesh a technology-based and knowledge-based country. It had four pillars: developing human resources, connecting citizens through the internet, using digital services in government and promoting the IT industry. Over the years, optical fibre reached the union level, thousands of Union Digital Centres started giving services, and the Bangabandhu Satellite-1 was launched in 2018. People got e-passport, online birth registration, e-GP tendering and mobile financial services. These steps helped common people save time and cost. This vision has now grown into the idea of Smart Bangladesh, which aims at smart citizens, economy, government and society.
+
+    Answer: **Digital Bangladesh**
+
+    **Introduction**
+
+    **Digital Bangladesh** was the vision declared in **2008** as part of *Vision 2021*, the programme adopted for the fiftieth year of independence. Its aim was to use information and communication technology to transform governance, education, health, employment and business — not technology for its own sake, but technology used to deliver services to citizens.
+
+    **The four pillars**
+
+| Pillar | Meaning |
+|---|---|
+| **Human resource development** | producing an ICT-skilled population |
+| **Connecting citizens** | affordable internet and devices for everyone |
+| **Digital government** | public services delivered online |
+| **ICT in business** | digital commerce, outsourcing and a software industry |
+
+    **What has been achieved**
+
+- **Connectivity.** From a small base in 2008, internet subscriptions reached roughly **136 million by mid-2026**, nearly 90 per cent of them mobile, with fibre carried to union level through the Info-Sarker and connected-union projects.
+- **E-governance.** Over 8,000 **Digital Centres** at union, municipal and city-corporation level bring more than a hundred services within a few kilometres of almost every citizen; the **a2i** programme and the National Portal brought services online; **e-GP** moved public procurement onto an electronic platform.
+- **Identity and payments.** The **Smart National ID**, online birth registration, **MFS**, **NPSB**, **BEFTN**, **RTGS** and **Bangla QR** created a digital identity and payment backbone.
+- **Education and health.** Multimedia classrooms, **Shikkhok Batayon**, **Muktopaath**, online admission and results, telemedicine and health hotlines.
+- **Industry.** Hi-tech parks, a growing software and ITES export sector, and one of the world's larger pools of online freelancers.
+- **Satellite.** **Bangabandhu-1**, the country's first geostationary communication satellite, launched in **2018**.
+
+    **The tests it passed and failed**
+
+    The COVID-19 period was the real examination. Online classes, telemedicine, digital relief payment and e-commerce kept essential functions running — but the same period exposed how many households had no device, no connection and no skill to use either.
+
+    **Challenges that remain**
+
+    The **digital divide** between urban and rural, rich and poor, men and women; uneven **service quality** and the cost of data; **low digital literacy**, which turns access into dependence on agents; **cyber security and online fraud**; weak **data protection**; **duplication** between agencies building overlapping systems; and the gap between a service being *available* online and being *usable* by the person who needs it.
+
+    **From Digital to Smart Bangladesh**
+
+    The programme has since been extended into the **Smart Bangladesh** vision for 2041, built on four elements — **smart citizen, smart government, smart society and smart economy** — adding artificial intelligence, IoT, data analytics and a cashless economy to the earlier digital foundation.
+
+    **Conclusion**
+
+    Digital Bangladesh changed the relationship between the state and the citizen: a service that once required a day's journey and an intermediary can now be obtained from a union digital centre or a phone. The next stage is not more technology but better inclusion — ensuring that the last unconnected citizen is reached, and that every connected one knows how to use what they have been given.
+
+    ★ Technology becomes development only when it reaches the last citizen.
 
 32. **English: Confront the Rumors of Social Media.** *[Rupali Bank Limited Assistant Network Engineer (ANE) 2021 compact it 930 (ET: CTI)]*
 
-    Answer: Confronting Rumours on Social Media
 
-    Introduction  
-    A rumour is unverified information that spreads from person to person. On social media, rumours spread in minutes and can cause fear, hatred and even violence.
+    Answer: **Confronting Rumours on Social Media**
 
-    Why Rumours Spread
-    - Shocking headlines and edited pictures or videos attract attention.
-    - Algorithms push popular posts to more people.
-    - People share before checking the facts.
+    **Introduction**
 
-    Effects
-    - Social unrest and attacks on innocent people.
-    - Panic in the market and damage to businesses.
-    - Loss of trust in real news and in institutions.
+    A rumour is an unverified claim that spreads because it is interesting, not because it is true. Social media is the ideal environment for one: publication costs nothing, speed is instant, reach is unlimited, and nothing checks a post before it travels. The result is that in Bangladesh — as elsewhere — rumours have moved from being a nuisance to being a cause of real violence, financial loss and public panic.
 
-    How to Confront Rumours
-    - Check the source and compare with trusted news and official statements before sharing.
-    - Use reverse image search and fact-checking platforms such as Rumor Scanner.
-    - Report false posts to the platform.
-    - Enforce cyber laws against those who spread rumours on purpose.
-    - Teach media and digital literacy in schools.
+    **Why rumours spread so fast online**
 
-    Conclusion  
-    Everyone must take responsibility for what they share. A habit of verifying before sharing is the best defence against rumours.
+- **No gatekeeper.** A newspaper has an editor; a Facebook post has none.
+- **Emotion travels.** Content that frightens or angers is shared far more than content that merely informs, and platform algorithms reward exactly that.
+- **Repetition looks like proof.** Seeing a claim from several "friends" feels like independent confirmation, although all of them copied the same source.
+- **Confirmation bias.** People share what fits what they already believe.
+- **Anonymity and fake accounts** remove accountability, and organised groups exploit this deliberately.
+- **Low media literacy.** Many users cannot distinguish a news organisation from a page designed to look like one.
 
-    ★ Think before you share.
+    **The harm it causes**
+
+| Type | Example of effect |
+|---|---|
+| **Communal violence** | false posts about religious insult have triggered attacks on homes and places of worship |
+| **Mob violence** | the child-lifting rumours that led to innocent people being beaten to death |
+| **Public health** | vaccine rumours during COVID-19 that cost lives |
+| **Financial** | false news moving share prices or causing a run on deposits |
+| **Reputational** | individuals, particularly women, destroyed by fabricated images or claims |
+| **Political** | manipulated opinion, distrust of institutions, deepfake audio and video |
+
+    **How to confront it**
+
+   **At the individual level**
+
+- **Pause before sharing** — the single most effective action anyone can take.
+- **Check the source.** Who published it? Does any established news organisation report the same thing?
+- **Check the date and the image.** Old photographs are constantly recycled as new events; a reverse image search exposes this in seconds.
+- **Be suspicious of emotion.** A post designed to make you furious is usually designed to make you share.
+- **Correct gently** when someone you know shares something false, and report the content.
+
+   **At the institutional level**
+
+- **Fast official response.** The gap between a rumour and the official denial is where damage happens; agencies must respond in hours, not days, and in Bangla.
+- **Independent fact-checking** organisations with reach on the same platforms where rumours circulate.
+- **Platform accountability** — faster takedown of coordinated manipulation, clear labelling of disputed and AI-generated content, and transparency about what the algorithm promotes.
+- **Media literacy in the school curriculum**, which is the only durable long-term defence.
+- **Proportionate law.** Legislation should target **coordinated manipulation and incitement**, not criticism or satire, because laws written loosely against "rumour" are easily used against legitimate dissent.
+
+    **Conclusion**
+
+    A rumour cannot travel without people willing to pass it on. Regulation and technology can slow the spread, but the decisive check is a public that habitually asks *"How do I know this is true?"* before pressing share. Building that habit is the real work.
+
+    ★ Verify before you amplify — one unchecked share can cost a life.
 
 33. **Some people may think that long-term imprisonment is helpful in reducing crime, and some people think that there are other options to reduce crime. Discuss both vies and your opinion with an example?** *[BSEC Assistant Director (MIS) 2021 compact it 938 (ET: IBA)]*
 
-    Answer: Some people believe that long prison sentences reduce crime, while others think that other methods work better.
 
-    View 1: Long-Term Imprisonment
-    - Strict punishment warns others and may stop them from committing crime.
-    - Dangerous criminals are kept away from society, so people stay safe.
-    - Victims and families feel that justice is done.
+    Answer: **Long-term Imprisonment versus Other Approaches to Reducing Crime — Both Views and My Opinion**
 
-    View 2: Other Options
-    - Prison often turns small offenders into hardened criminals.
-    - Crime comes from poverty, unemployment and lack of education, and prison does not solve these.
-    - Alternatives like community service, skill training and counselling help offenders return to normal life.
+    **Introduction**
 
-    Example  
-    Norway focuses on rehabilitation and has a low rate of repeat offenders, about 20 percent, which is much lower than in many countries that stress long sentences. <!-- verify -->
+    Every society must decide what prison is for. One view holds that long sentences reduce crime by deterring and incapacitating offenders. The other holds that crime falls faster when its causes are addressed and offenders are rehabilitated. Both arguments contain truth, and the evidence supports a combination rather than either extreme.
 
-    My Opinion  
-    I think serious crimes such as murder and terrorism need strict prison terms, but for most offenders rehabilitation works better. A balanced system that also fixes poverty and unemployment can reduce crime in the long run.
+    **View 1 — long-term imprisonment reduces crime**
+
+- **Deterrence.** The fear of a long sentence discourages potential offenders. Punishment that appears light is believed to invite crime.
+- **Incapacitation.** A dangerous offender in prison cannot offend against the public. For murder, terrorism, rape and trafficking, this protection is the primary justification.
+- **Justice for victims.** A proportionate sentence satisfies society's demand that serious wrong be answered seriously, and discourages private revenge.
+- **Removal from criminal networks.** Imprisoning organisers disrupts gangs, trafficking rings and extortion rackets.
+
+    **View 2 — other approaches work better**
+
+- **Prison can make offenders worse.** A young first offender confined with hardened criminals often emerges more skilled and better connected in crime — prisons have been called "schools of crime".
+- **Prison does not touch the causes.** Most ordinary crime grows from poverty, unemployment, lack of education, addiction and untreated mental illness. A sentence changes none of these.
+- **Certainty matters more than severity.** Criminological research consistently finds that the **probability of being caught** deters far more effectively than the **length** of the sentence — which is an argument for better policing and faster trials rather than longer terms.
+- **Cost and overcrowding.** Bangladesh's prisons hold far more inmates than their sanctioned capacity, with a large share being **under-trial** prisoners who have not been convicted of anything. Money spent on confinement is money not spent on prevention.
+- **Rehabilitation reduces reoffending.** Education, vocational training, counselling, addiction treatment and supported reintegration give an offender a legitimate alternative.
+
+    **Evidence to cite**
+
+    **Norway** is the example most often used. It emphasises rehabilitation, education and open prisons, and reports a two-year reconviction rate of about **20 per cent** — among the lowest recorded, although researchers caution that the measurement window is short and that Norway's social conditions, not its prisons alone, explain part of the result. By contrast, systems built on very long sentences — the United States being the most studied — combine the world's highest incarceration rate with persistently high reoffending. The comparison does not prove causation, but it does show that severity alone does not deliver safety.
+
+    **My opinion**
+
+    The two views answer different questions, and the sensible policy uses both.
+
+- For **serious and violent crime** — murder, terrorism, rape, large-scale trafficking — long imprisonment is necessary, for public protection and for justice.
+- For **minor and first-time offences**, rehabilitation works better: community service, probation, skill training, counselling and addiction treatment.
+- Above all, improve the **certainty and speed of justice**. In Bangladesh, cases pending for years weaken deterrence far more than any shortfall in sentence length.
+- And attack the **root causes** — employment, education, drug control and mental health — because prevention is cheaper and more humane than any prison.
+
+    **Conclusion**
+
+    Prison should protect society from those who are genuinely dangerous, and reform those who are not. A justice system judged only by how long it locks people away measures its activity; one judged by how few people return to crime measures its success.
+
+    ★ Punish the dangerous, reform the redeemable, and remove the causes of both.
 
 34. **Write an Essay: Climate change Impact in Bangladesh.** *[Janata Bank Assistant System Administrator 2021 compact it 940 (ET: N/A)]*
 
-    Answer: Climate Change Impact in Bangladesh
 
-    Introduction  
-    Climate change means a long-term change in weather patterns caused mainly by greenhouse gases. Bangladesh produces very little of these gases, yet it is among the countries most at risk because it is low-lying, flat and densely populated.
+    Answer: **The Impact of Climate Change on Bangladesh**
 
-    Main Impacts
-    - Sea-level rise and salinity: Salt water enters rivers and farmland in the south, which harms crops, drinking water and fish farms.
-    - Cyclones and floods: Storms like Sidr (2007) and Amphan (2020), tidal surges and floods damage homes, roads and crops.
-    - Riverbank erosion: Families lose land and move to cities, so slums grow.
-    - Heat and drought: Extreme heat and uneven rainfall reduce harvests and affect health.
-    - Economy: Agriculture, fisheries and the poor suffer the most.
+    **Introduction**
 
-    What Bangladesh Is Doing
-    - Cyclone shelters and early warning systems.
-    - Salt-tolerant and flood-tolerant crop varieties.
-    - Bangladesh Delta Plan 2100 and the Mujib Climate Prosperity Plan.
+    Bangladesh contributes less than **0.5 per cent of global greenhouse-gas emissions**, yet it is routinely listed among the countries most affected by climate-related disaster. The reason is geography combined with density: a flat delta formed by the Ganges, Brahmaputra and Meghna, with **about two-thirds of the land less than five metres above sea level**, a 710-kilometre coastline, and over 170 million people living on it. The country is, in effect, the world's clearest illustration of **climate injustice** — the smallest cause bearing the largest consequence.
 
-    Way Forward
-    - Strengthen embankments and coastal green belts.
-    - Get more climate finance and technology from rich countries.
-    - Use clean energy and plant more trees.
-    - Make local people aware and ready for disasters.
+    **The main impacts**
 
-    Conclusion  
-    Bangladesh cannot stop climate change alone, but it can adapt. Strong planning and global support will save lives and livelihoods.
+| Impact | What it does |
+|---|---|
+| **Sea-level rise** | projections of a one-metre rise would submerge roughly **17–20 per cent** of the land area and displace tens of millions |
+| **Salinity intrusion** | saline water pushing inland ruins rice land, drinking water and fish ponds across the south-west |
+| **Cyclones and storm surge** | Sidr (2007), Aila (2009), Amphan (2020), Mocha and Remal — increasing in intensity |
+| **Flooding** | river, flash and urban flooding; the 2022 Sylhet floods submerged most of two districts |
+| **River erosion** | the Padma, Jamuna and Meghna consume thousands of hectares and thousands of homes every year |
+| **Drought** | increasing in the north-west Barind region |
+| **Agriculture** | falling yields, shifting cropping seasons, new pests and diseases |
+| **Health** | heat stress, waterborne disease, dengue expansion, malnutrition |
+| **Climate migration** | large numbers moving to Dhaka and Chattogram slums after losing land or livelihood |
 
-    ★ Adapt today, survive tomorrow: Bangladesh against climate change.
+    **The human cost**
+
+    Climate change in Bangladesh is not a future projection; it is a present displacement. Families who lose land to the river or to salinity rarely recover their previous standard of living. Women bear a disproportionate burden — walking further for drinking water, eating last when food is short, and facing greater risk in shelters and after displacement.
+
+    **What Bangladesh has done**
+
+- **Policy and planning:** the **Bangladesh Climate Change Strategy and Action Plan (2009)**, the **Bangladesh Delta Plan 2100**, the **National Adaptation Plan**, and the **Mujib Climate Prosperity Plan**.
+- **Finance:** the **Bangladesh Climate Change Trust Fund**, created in 2009 from the national budget — one of the first such funds financed by a developing country's own resources.
+- **Adaptation in practice:** cyclone shelters and the **Cyclone Preparedness Programme** with its volunteer network, which has cut cyclone deaths from hundreds of thousands in 1970 to a few dozen today; coastal embankments and afforestation; saline- and flood-tolerant rice varieties; floating agriculture; raised homesteads; and early-warning systems.
+- **Diplomacy:** leadership of the **Climate Vulnerable Forum**, and a consistent voice in the **LDC group** at COP negotiations for adaptation finance and **loss and damage**.
+
+    **What is still needed**
+
+    Delivery of promised **international climate finance as grants, not loans**; operational funding of the **Loss and Damage Fund**; stronger embankments and drainage; planned, dignified **relocation** for displaced communities rather than unplanned slum growth; climate-resilient urban planning; expansion of renewable energy; and protection of the **Sundarbans**, which remains the coast's single most effective natural defence.
+
+    **Conclusion**
+
+    Bangladesh did not cause this crisis and cannot solve it alone, since no national action can lower global emissions. What the country can do — and has done better than most — is adapt, and in doing so it has become a global teacher in disaster preparedness. But adaptation has limits. Beyond a certain level of warming, no embankment is high enough, and the only remaining protection is the emission cut that the world's largest emitters have so far failed to deliver.
+
+    ★ Bangladesh contributes least to climate change and pays most for it — that is the definition of climate injustice.
 
 35. **Write a paragraph on “Post-corona Green Recovery Plans and Progress in Bangladesh” in English.** *[Bangladesh Bank Recruitment Test 2020 (ET: N/A)]*
 
-    Answer: The COVID-19 pandemic showed that recovery should not harm the environment, which led to the idea of "green recovery". In Bangladesh, Bangladesh Bank gave refinance and loan facilities to promote green industries such as eco-friendly textile factories, solar irrigation pumps and green brick kilns. The government has also pushed rooftop solar and other renewable energy to cut fossil-fuel use. At the same time, the Mujib Climate Prosperity Plan aims to restore ecosystems, protect coasts and support climate-resilient farming. Progress is steady but slow, because green technology is costly and awareness is low. If green finance and clean energy continue to grow, Bangladesh can rebuild its economy and protect nature together.
+
+    Answer: **Post-Corona Green Recovery Plans and Progress in Bangladesh**
+
+    **What "green recovery" means**
+
+    A green recovery is the decision to rebuild an economy after a shock in a way that is **cleaner and more resilient than before**, rather than simply restoring what existed. The COVID-19 pandemic forced every government to spend heavily on economic revival; the green-recovery argument is that this once-in-a-generation spending should be directed towards low-carbon, climate-resilient growth instead of locking in another thirty years of fossil-fuel dependence. The slogan that captured it was **"build back better."**
+
+    **Why the idea gained force in 2020**
+
+    The lockdowns produced a brief, striking demonstration: rivers ran cleaner, air quality improved sharply in South Asian cities, and global emissions fell measurably. It showed how much of the damage was a direct product of daily economic activity — and how quickly nature responds when pressure is reduced.
+
+    **Bangladesh's plans and progress**
+
+| Area | What has been done |
+|---|---|
+| **Policy framework** | the **Mujib Climate Prosperity Plan** reframed climate action as an economic opportunity rather than a cost |
+| **Renewable energy** | solar home systems, solar irrigation pumps, rooftop solar on factories, and solar park projects; several planned **coal power plants were cancelled** |
+| **Green industry** | Bangladesh holds one of the world's largest numbers of **LEED-certified green garment factories**, a direct competitive advantage in export markets |
+| **Green finance** | Bangladesh Bank's **Green Banking Policy (2011)**, the **Sustainable Finance Policy**, a green taxonomy, and refinance schemes for green projects |
+| **Stimulus packages** | large-scale support for agriculture, SMEs and employment, with environmental conditions attached to parts of the lending |
+| **Afforestation and conservation** | coastal afforestation, protection of the Sundarbans, river restoration drives |
+| **Plastic and waste** | renewed enforcement against single-use plastic and the promotion of jute-based alternatives, including **Sonali Bag** |
+| **Transport** | metro rail, electric-vehicle policy, and reform of polluting brick kilns |
+
+    **Obstacles**
+
+    Fiscal pressure after the pandemic left limited room for additional green spending; energy security concerns revived interest in fossil generation; **green finance remains a small share of total lending**; enforcement of environmental rules is uneven; technology and skills are in short supply; and the **promised international climate finance has largely not arrived** in the volumes or the form that was pledged.
+
+    **What should come next**
+
+    Raise the share of renewables in the energy mix with firm targets; make green finance a mandatory and audited portion of bank portfolios; price pollution so that the cleaner option becomes the cheaper one; invest in climate-resilient agriculture and water management; expand public transport; create **green jobs** as the bridge between employment recovery and environmental goals; and keep pressing internationally for adaptation finance and loss-and-damage support.
+
+    **Conclusion**
+
+    The pandemic offered a rare moment when an economy had to be rebuilt anyway, and therefore a rare chance to rebuild it differently. Bangladesh made real progress in green factories, renewable energy and green banking, but the recovery as a whole remained more conventional than green. The opportunity is not entirely past: every infrastructure decision taken now still determines whether the next three decades are cleaner or dirtier than the last.
+
+    ★ Recovery is not only returning to normal; it is choosing a better normal.
 
 36. **Write a paragraph on “Importance of Information Technology” in the economic development of Bangladesh.** *[Combined Bank Senior Officer (IT/ICT) 2019 compact it 1116 (ET: DU)]*
 
-    Answer: Information Technology (IT) is a major driver of Bangladesh's economic growth. Software and IT services are exported, and thousands of young people earn foreign currency through freelancing. According to recent estimates, about 12 to 15 lakh people are linked with the gig economy, and freelancing brought in around Tk 8,600 crore in 2022-23. Mobile financial services and agent banking have brought millions into the financial system. E-governance services like e-GP and online tax filing save time, cost and corruption. IT also created jobs in e-commerce, ride-sharing and telecom. With skilled people and good infrastructure, IT can lead Bangladesh toward a knowledge-based, high-income economy.
+
+    Answer: **The Importance of Information Technology in the Economic Development of Bangladesh**
+
+    **Introduction**
+
+    Information technology is no longer one sector among many; it is the layer on which every other sector now operates. For Bangladesh — a country with a very large young population, limited land and limited natural resources — IT offers something unusually valuable: an industry whose main input is **trained human beings**, which happens to be the one resource the country has in abundance.
+
+    **How IT contributes to the economy**
+
+| Channel | Contribution |
+|---|---|
+| **Export earnings** | software and ITES exports, and one of the world's larger pools of online **freelancers**, bringing in foreign currency |
+| **Employment** | direct jobs in software, support, data services and digital marketing; indirect jobs across every digitised sector |
+| **Financial inclusion** | **MFS** and agent banking have brought tens of millions of unbanked people into the formal economy |
+| **Productivity** | automation in manufacturing, logistics tracking, inventory and quality control |
+| **Governance** | **e-GP** in public procurement, online tax and VAT, digital land records — each removing a counter where rent could be demanded |
+| **Agriculture** | price information, weather advisories, e-agriculture services that raise farmers' bargaining power |
+| **Trade** | **e-commerce** that gives a small producer a national market without a shop |
+| **Human capital** | online education and skills training that raise the value of the workforce |
+
+    **The enabling base**
+
+    Bangladesh had roughly **136 million internet subscriptions by mid-2026**, nearly **121 million of them mobile** — close to nine connections in ten. On this rest hi-tech parks, the **Digital Centres** at union level, the national payment switches, the **Bangabandhu-1** satellite and the whole Digital and Smart Bangladesh programme.
+
+    **Why IT suits Bangladesh particularly well**
+
+    It needs **little land**, which matters in one of the world's most densely populated countries. It is **low-carbon**, so growth does not come at environmental cost. It rewards **youth**, and Bangladesh is in the middle of its demographic dividend. And it can be done **from anywhere** — a freelancer in a district town can serve a client in Europe, which spreads income beyond the capital.
+
+    **Challenges**
+
+    A **skills gap** between what universities teach and what industry needs; the **digital divide** by region, income and gender; the **cost of data and devices**; **cyber security and fraud**; weak **data protection** law; **brain drain**, as the best-trained leave; **quality of connectivity** outside the main cities; and dependence on a narrow set of low-value outsourcing services rather than higher-value products.
+
+    **Way forward**
+
+    Reform the curriculum with industry involvement and emphasise practical, project-based training; expand affordable rural connectivity; support start-ups with finance and simple regulation; strengthen cyber security and complete the data-protection framework; keep incentives for software export; and move deliberately up the value chain — from data entry towards software products, AI services and semiconductor design.
+
+    **Conclusion**
+
+    For Bangladesh, information technology is not merely an industry to be developed; it is the fastest available route to converting a large young population into a productive, globally connected workforce. The infrastructure is largely in place. What will decide the outcome is the quality of the education that sits on top of it.
+
+    ★ Bangladesh's greatest natural resource is its young people; IT is how that resource reaches the world.
 
 37. **Focus Writing: Impact of ICT in Banking.** *[Combined Bank (HBFC and BKB) Assistant Programmer 2018 compact it 1165 (ET: N/A)]*
 
-    Answer: Impact of ICT in Banking
 
-    Introduction  
-    Information and Communication Technology (ICT) has changed banking from paper-based branch work to fast digital service.
+    Answer: **The Impact of ICT on Banking**
 
-    Major Impacts
-    - 24/7 access: Internet banking, mobile apps, ATMs and POS let customers bank anytime and anywhere.
-    - Efficiency: Core Banking Solutions (CBS) automate accounts, loans and records, which cuts cost and time.
-    - Fast payments: BEFTN, RTGS, NPSB and Bangla QR move money between banks quickly.
-    - Fraud control: Data analysis and AI spot unusual transactions.
-    - Inclusion: Mobile financial services and agent banking reach people in villages.
+    **Introduction**
 
-    Challenges
-    - Cyber attacks and online fraud.
-    - Low digital skills among customers.
-    - High cost of technology and system failures.
+    Banking has been transformed more thoroughly by information and communication technology than almost any other service industry. A bank once was a building: the account lived in a ledger at a particular branch, and the customer had to travel to that branch during its hours. Today the account lives in a database, the branch is a convenience rather than a necessity, and the bank is open every hour of the year.
 
-    Way Forward
-    - Invest in cyber security and backup systems.
-    - Train staff and customers.
-    - Update laws on data protection and digital payments.
+    **The main changes ICT has brought**
 
-    Conclusion  
-    ICT has made banking faster, safer and more open to all. Careful use of it will keep customer trust and speed up national growth.
+| Area | Before ICT | After ICT |
+|---|---|---|
+| **Accounts** | tied to one branch, paper ledgers | **core banking**, real-time and branch-independent |
+| **Access** | counter, banking hours only | internet and mobile banking, ATM, POS, 24/7 |
+| **Payments** | cheques, days to clear | **BACPS, BEFTN, RTGS, NPSB, Bangla QR** — seconds to minutes |
+| **Reach** | branches in profitable locations | **MFS** and **agent banking** reaching villages |
+| **Credit decisions** | manual appraisal, weeks | automated scoring, data-driven, minutes |
+| **Compliance** | sample checking | automated AML and transaction monitoring |
+| **Customer service** | queue at a counter | app, chatbot, call centre, video KYC |
 
-    ★ ICT in banking: faster, safer and for everyone.
+    **Benefits**
+
+- **Speed and cost.** An electronic transaction costs a small fraction of a counter transaction and settles in seconds; this is the single largest efficiency gain banking has ever had.
+- **Financial inclusion.** MFS and agent banking serve populations no branch could serve profitably, and have brought garment workers, farmers and rural women into the formal system.
+- **Transparency and control.** Every digital transaction leaves a record, which makes fraud, tax evasion and money laundering far harder to conceal.
+- **Better risk management.** Centralised data allows real-time exposure monitoring and early warning on loan quality.
+- **New products.** Nano-loans, instant remittance, digital-only banks and micro-insurance exist only because the technology does.
+- **Resilience.** During the COVID-19 closures, digitised banks kept operating when branches could not open.
+
+    **Negative impacts and risks**
+
+- **Cyber security.** The theft of **USD 81 million** from Bangladesh Bank's account at the Federal Reserve Bank of New York in 2016 remains the defining warning for the sector.
+- **Customer-side fraud.** Most successful fraud in Bangladesh does not break a bank's systems; it persuades a customer to share an OTP.
+- **Exclusion of the less digital** — the elderly, the less literate and the unconnected risk being left behind as branches reduce.
+- **Job displacement** in routine clerical roles, alongside new demand for technical skills.
+- **Dependence and systemic risk**, since a failure in a shared switch or a cloud provider can halt many institutions at once.
+- **Data privacy**, as banks accumulate detailed records of personal behaviour.
+
+    **Way forward**
+
+    Invest in security operations and tested incident response; make **customer awareness** a permanent campaign, not an occasional one; retrain displaced staff rather than only retrenching them; keep assisted and branch channels open for those not yet digital; enforce interoperability so systems talk to each other; and complete the **data-protection** framework that digital banking now requires.
+
+    **Conclusion**
+
+    ICT has made banking faster, cheaper and far more inclusive than it has ever been. But the industry's product is not transactions — it is **trust**, and trust is secured by security, fairness and the confidence of ordinary customers rather than by technology alone.
+
+    ★ Technology brought banking to the village; only security will keep it there.
 
 38. **Discuss the effects of transitioning to a renewable energy-based economy on the economy and the environment. Also discuss the challenges of this transition.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
-    Answer: Moving From Fossil Fuels to Renewable Energy
 
-    Introduction  
-    A renewable-energy-based economy depends on sources like solar, wind and hydro power instead of coal, oil and gas. It changes both the economy and the environment.
+    Answer: **The Effects of Transitioning to a Renewable-Energy-Based Economy**
 
-    Effects on the Economy
-    - New jobs in solar panel making, wind farms and green construction.
-    - Lower fuel import bill and less pressure on foreign currency reserves.
-    - Stable energy cost in the long run.
+    **Introduction**
 
-    Effects on the Environment
-    - Less carbon emission and air pollution.
-    - Slower climate change.
-    - Less dependence on fuel that will run out.
+    A renewable-energy transition means shifting the basis of an economy from coal, oil and gas to solar, wind, hydro, biomass and geothermal power. It is the largest industrial change since the Industrial Revolution itself, and it affects far more than electricity: it reshapes employment, trade, geopolitics and public health. The effects are substantial on both sides, and an honest discussion must set them out together.
 
-    Challenges
-    - High starting cost for solar and wind plants.
-    - Power is not steady because the sun and wind change, so batteries or backup power are needed.
-    - Workers in coal and gas need new skills, or short-term unemployment may rise.
-    - Land is needed for large solar and wind projects.
+    **Environmental effects**
 
-    Way Forward
-    - Offer loans and tax benefits for renewable projects.
-    - Invest in energy storage and grid upgrade.
-    - Train workers for green jobs.
+   **Positive**
 
-    Conclusion  
-    A well-planned move to renewable energy gives long-term gain for both the economy and nature. The cost and job change need careful management.
+- **Lower greenhouse-gas emissions**, which is the central purpose — slowing warming, sea-level rise and extreme weather.
+- **Cleaner air.** Burning coal and oil produces particulates, sulphur and nitrogen oxides that cause respiratory and heart disease; air pollution is among the largest environmental causes of premature death worldwide, and this benefit is immediate and local.
+- **Less water use.** Thermal plants consume enormous quantities of cooling water; solar and wind use almost none.
+- **No fuel extraction damage** — no mining subsidence, no oil spills, no gas flaring.
 
-    ★ Clean energy, green economy, secure future.
+   **Negative, and honestly stated**
+
+- **Land use.** Solar parks and wind farms require large areas, which competes with agriculture — a serious constraint in a country as densely populated as Bangladesh.
+- **Mining for materials.** Lithium, cobalt, nickel and rare earths are needed for batteries and turbines, and their extraction causes real environmental and social harm.
+- **Waste.** Solar panels and batteries have a limited life, and recycling systems are not yet mature.
+- **Ecological effects** of large hydro projects on rivers and fisheries, and of wind turbines on birds.
+- **Intermittency**, which requires storage or backup — and the backup is often still gas.
+
+    **Economic effects**
+
+   **Positive**
+
+- **Falling cost.** Solar and wind are now the cheapest sources of new electricity in most of the world, so the transition increasingly saves money rather than costing it.
+- **Energy security.** Domestic renewable generation reduces exposure to imported fuel and to global price shocks — a direct benefit for Bangladesh, which imports a large share of its energy.
+- **Foreign-currency saving** on fuel imports.
+- **Job creation.** Renewable energy is more labour-intensive per unit of capacity than fossil generation, with employment in manufacture, installation, operation and maintenance.
+- **New industries** in equipment manufacture, storage, grid technology and green finance.
+- **Health savings**, since reduced air pollution lowers the national healthcare burden.
+- **Trade advantage.** Export markets increasingly impose carbon requirements; green factories are becoming a condition of access rather than a bonus.
+
+   **Negative**
+
+- **High upfront capital cost**, even where lifetime cost is lower — a particular burden for a developing economy.
+- **Stranded assets.** Existing coal and gas plants may have to be retired before the end of their economic life.
+- **Job losses** in fossil-fuel industries, concentrated in specific regions and communities.
+- **Grid investment.** Variable generation requires storage, smart grids and transmission upgrades.
+- **Import dependence shifts** rather than disappearing — from fuel to equipment and critical minerals.
+- **Possible short-term tariff increases** during the investment phase.
+
+    **The idea of a "just transition"**
+
+    The costs and benefits do not fall on the same people. A coal worker who loses a job does not automatically obtain a solar job in the same district. A just transition means **retraining, relocation support and social protection** for affected workers and regions, financed deliberately rather than left to chance.
+
+    **The Bangladesh position**
+
+    Land scarcity limits large solar parks, which makes **rooftop solar, solar irrigation pumps and floating solar** particularly appropriate here. Bangladesh's experience with **solar home systems** in off-grid areas is among the largest such programmes in the world. Several planned coal plants have been cancelled, and green factory certification has become a competitive strength in garment exports. The constraints are finance, land and grid capacity — and the honest answer is that a developing country cannot fund this transition alone without the climate finance that has been promised internationally.
+
+    **Conclusion**
+
+    The renewable transition is no longer mainly an environmental argument; economics has largely settled the direction. What remains contested is **speed and fairness** — how fast a country can move without destabilising its power supply, and how the burden is shared between those who caused the problem and those who must now adapt.
+
+    ★ The cheapest energy of the future is already cheaper than the energy of the past; the hard part is getting there fairly.
 
 39. **Discuss the opportunities, employment prospects, and side effects of social media.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
-    Answer: Opportunities, Employment Prospects and Side Effects of Social Media
 
-    Introduction  
-    Social media platforms like Facebook, YouTube and LinkedIn have become a big social and economic force in Bangladesh.
+    Answer: **Social Media — Opportunities, Employment Prospects and Side Effects**
 
-    Opportunities
-    - Businesses reach customers directly through low-cost, targeted ads.
-    - Individuals can build a name, share skills and sell products without a shop.
-    - Social media spreads knowledge, news and awareness quickly.
+    **Introduction**
 
-    Employment Prospects
-    - New jobs such as social media manager, content creator, digital marketer and video editor.
-    - Freelancing and F-commerce give income to many young people and women.
+    Social media refers to online platforms on which users create and share content and build networks — Facebook, YouTube, Instagram, TikTok, LinkedIn, X and WhatsApp among them. In Bangladesh, where internet subscriptions reached roughly **136 million by mid-2026** and the great majority are mobile, social media is for most users effectively synonymous with the internet itself. It has become simultaneously a marketplace, a newspaper, a classroom and a public square — with the strengths and the dangers of each.
 
-    Side Effects
-    - Too much use causes anxiety, poor sleep and low attention among young users.
-    - Fake news and hate speech spread fast.
-    - Personal data can be stolen and misused.
-    - Cyberbullying harms mental health.
+    **Opportunities**
 
-    Way Forward
-    - Use social media with time limits and clear purpose.
-    - Verify news before sharing.
-    - Teach digital literacy and strengthen data protection rules.
+- **Communication and connection** across distance at almost no cost, which matters enormously in a country with millions of migrant workers abroad.
+- **Information and awareness.** Health advice, weather warnings, public-service announcements and disaster information reach people faster than any broadcast schedule.
+- **Learning.** Free tutorials, skill courses, language learning and professional communities.
+- **A voice for ordinary citizens.** Corruption exposed, injustices documented, consumer complaints answered because they became public.
+- **Business reach.** A small producer can reach a national market without a shop, a distributor or an advertising budget.
+- **Disaster response.** Rescue coordination, missing-person tracing and relief fundraising after floods and cyclones.
+- **Culture and identity.** Bangla-language content, music, literature and art reaching audiences worldwide.
 
-    Conclusion  
-    Social media gives real economic and social opportunity, but its harms need active control by users, parents and platforms.
+    **Employment prospects**
 
-    ★ Use social media wisely, gain more and lose less.
+| Role | What it involves |
+|---|---|
+| **Digital marketer / social media manager** | running pages, campaigns and paid advertising for businesses |
+| **Content creator** | YouTube, TikTok and Facebook video, with advertising and sponsorship income |
+| **F-commerce entrepreneur** | selling directly through a Facebook page — a very low-cost way to start a business |
+| **Graphic designer, video editor, copywriter** | the production work behind every page and campaign |
+| **Community manager, customer support** | handling enquiries and complaints on social channels |
+| **Data and analytics specialist** | measuring reach, conversion and audience behaviour |
+| **Influencer marketing** | brand partnerships and endorsements |
+| **Freelancing** | selling all of the above services to overseas clients and earning foreign currency |
+
+    **F-commerce deserves particular mention in the Bangladesh context.** Tens of thousands of small businesses — a strikingly large proportion of them run by women from home — operate entirely through Facebook pages. For many, it is the first economic activity they have been able to undertake independently.
+
+    **Side effects**
+
+- **Misinformation and rumour**, which in Bangladesh have repeatedly triggered communal violence and mob killings.
+- **Addiction and lost time**, with measurable effects on study and productivity.
+- **Mental health harm** — anxiety, depression and low self-esteem driven by constant comparison, documented most strongly among adolescents.
+- **Cyber bullying and harassment**, which fall disproportionately on women and drive them out of online spaces.
+- **Privacy loss and data exploitation**, as detailed behavioural profiles are collected and sold.
+- **Cyber crime** — fraud, blackmail, fake accounts, image manipulation and now deepfakes.
+- **Polarisation**, as algorithms reward outrage and enclose users in echo chambers.
+- **Physical health effects** — poor sleep, sedentary behaviour and eye strain.
+- **Erosion of face-to-face relationships** within families.
+
+    **Finding the balance**
+
+- **For the individual:** set time limits, verify before sharing, guard privacy settings, and curate the feed deliberately.
+- **For parents and schools:** supervision, and **digital literacy taught as a subject**, not left to chance.
+- **For platforms:** algorithmic transparency, faster action on harassment and coordinated manipulation, and clear labelling of AI-generated content.
+- **For the state:** proportionate law aimed at manipulation and incitement rather than at criticism, plus investment in media literacy.
+
+    **Conclusion**
+
+    Social media is neither a blessing nor a curse in itself; it is an amplifier. It magnifies enterprise and opportunity for those who use it deliberately, and magnifies rumour, addiction and harm for those who are used by it. The decisive variable is not the technology but the literacy of the person holding the phone.
+
+    ★ Social media rewards the user with a purpose and punishes the one without.
 
 ## English Grammar (29)
 
