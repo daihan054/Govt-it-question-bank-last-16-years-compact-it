@@ -27,10 +27,10 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **6 / 24** |
-| Questions elaborated | **1674 / 3500** |
-| Mermaid blocks removed | **104 / 259** |
-| Images in `written-answers/images/` | **46** |
+| Files done | **7 / 24** |
+| Questions elaborated | **1832 / 3500** |
+| Mermaid blocks removed | **175 / 259** |
+| Images in `written-answers/images/` | **59** |
 
 ## How to resume
 
@@ -65,8 +65,8 @@ For **every single question**, in this order:
 | 4 | 1 | operating-system.md | 217 | 14 | **done** | — |
 | 5 | 2 | c-programming.md | 303 | 18 | **done** | — |
 | 6 | 2 | computer-networks.md | 565 | 25 | **done** | — |
-| 7 | 3 | software-engineering.md | 158 | 71 | **next** | |
-| 8 | 3 | computer-network-security.md | 205 | 38 | todo | |
+| 7 | 3 | software-engineering.md | 158 | 71 | **done** | — |
+| 8 | 3 | computer-network-security.md | 205 | 38 | **next** | |
 | 9 | 3 | algorithm.md | 146 | 4 | todo | |
 | 10 | 3 | cloud-computing.md | 39 | 8 | todo | |
 | 11 | 3 | compiler-and-toc.md | 26 | 6 | todo | |
@@ -94,6 +94,7 @@ For **every single question**, in this order:
 | operating-system.md | 217 | 119 → **406** | 143 → **0** | 14 → **0** | 9 |
 | c-programming.md | 303 | 90 → **305** | 130 → **0** | 18 → **0** | 0 |
 | computer-networks.md | 565 | 183 → **286** | 208 → **0** | 25 → **0** | 0 |
+| software-engineering.md | 158 | 256 → **416** | 68 → **0** | 71 → **0** | 12 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -219,6 +220,39 @@ requirement is allocated first.
 One structural repair: `## Transport Layer (TCP & UDP) (22)` question 21 asked for the
 OSI and TCP/IP diagrams, and the existing ASCII figure was mangled to the point of being
 unreadable. It has been redrawn with the layer mapping shown correctly.
+
+GfG pages read for `software-engineering.md`: Waterfall Model · Scrum (software development) ·
+Incremental Process Model · Prototyping Model · Spiral Model · Software Development Life Cycle ·
+TCP/IP Model · Functional vs Non-Functional Requirements · Software Requirement Specification
+(SRS) Format · Requirements Elicitation · Types of Feasibility Study · Coupling and Cohesion ·
+MVC Design Pattern · Software Design Patterns · Singleton Design Pattern · UML Introduction ·
+UML Class Diagram relationships · Use Case Diagram · Risk Management in Software Engineering ·
+Function Point (FP) Analysis · Alpha Testing · Levels of Software Testing · Merge Conflicts in Git ·
+Reverse Engineering · DevOps Lifecycle · Penetration Testing · Code Smells and their Types.
+
+Not on GfG, or its page too thin: software **pricing** factors (read from Sommerville's
+software-cost-estimation material — market opportunity, cost-estimate uncertainty, contractual
+terms), and payment-gateway audit risk, which was answered from PCI-DSS and Bangladesh Bank
+ICT-guideline practice rather than from a single article.
+
+This was the heaviest mermaid file in the folder — **71 blocks, 27% of the whole task**. They were
+split by the generic-vs-specific rule: **39 became GfG images** (waterfall, SDLC phases, scrum
+cycle, incremental, prototyping, spiral, XP, testing levels, alpha testing, MVC, risk management,
+DevOps) and **32 became ASCII figures or tables**, because they depicted one exam question's own
+structure — a particular class diagram, a particular use case diagram, a sequence diagram, a DFD,
+an ATM layer chart, a build-vs-buy decision tree. 12 images are referenced; 7 were copied from
+`hand-note/images/` and 5 downloaded fresh from GfG.
+
+Two honest flags recorded in the answers rather than invented around:
+`### Software Design Principles (4)` question 2 is only the heading "Software design table
+matching......." — the two columns were never captured, so the answer says so and supplies the
+matching table these papers actually ask for. `## Software Cost Estimation (4)` question 1 lost its
+cost-and-probability table the same way; the answer states the assumed figures explicitly before
+solving, so the method stands whatever numbers the original paper carried.
+
+Tooling added this file: `replace_mermaid.py` (replaces fenced mermaid blocks by index, preserving
+the fence indentation) and a rebuild of `splice.py`, `verify_answers.py` and `insert_answer.py`,
+which were lost when the scratchpad was cleared on reboot.
 
 ## Verification used
 
