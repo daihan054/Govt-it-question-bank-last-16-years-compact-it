@@ -1004,92 +1004,213 @@ Answer: **আবরার ফাহাদ**-কে, **মরণোত্তর�
 
 2. **জাতীয় সংগীত এর প্রথম কত লাইন পরিবেশন করা হয়?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1450 (ET: N/A)]*
 
-Answer: যে কোনো রাষ্ট্রীয় অনুষ্ঠানে সামরিক বা রাষ্ট্রীয় বাদনে প্রথম ৪ লাইন এবং সাধারণ অনুষ্ঠানে প্রথম ১০ লাইন গাওয়া হয়।
+
+Answer: রাষ্ট্রীয় ও আনুষ্ঠানিক পরিবেশনায় জাতীয় সংগীতের **প্রথম ১০ লাইন** গাওয়া হয়; আর **সামরিক বাদ্যযন্ত্রে (instrumental)** পরিবেশনের ক্ষেত্রে **প্রথম ৪ লাইন** বাজানো হয়।
+
+- বাংলাদেশের জাতীয় সংগীত **‘আমার সোনার বাংলা’** রচনা ও সুরারোপ করেন **রবীন্দ্রনাথ ঠাকুর** (১৯০৫ সালে, বঙ্গভঙ্গ আন্দোলনের সময়)। **মূল গানটিতে ২৫ লাইন** রয়েছে।
+- ১৯৭২ সালের **‘Bangladesh National Anthem, Flag and Emblem Order’** অনুযায়ী প্রথম **১০ লাইন** আনুষ্ঠানিক জাতীয় সংগীত হিসেবে গৃহীত।
+- গানটি প্রথম **জাতীয় সংগীত হিসেবে গাওয়া হয় ১৭ এপ্রিল ১৯৭১** তারিখে, মুজিবনগর সরকারের শপথ অনুষ্ঠানে।
+- সুরটি **গগন হরকরা**-র বাউল গান **‘আমি কোথায় পাব তারে’**-র সুরে অনুপ্রাণিত।
+- পরীক্ষায় সাধারণত প্রত্যাশিত উত্তর **১০ লাইন**।
 
 3. **What is Padma Shri Award? Mention the name of Renowned Bangladeshi singer who has recently got the Padma Shri Award.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 322 (ET: BIBM)]*
 
+
 Answer:
-    - Padma Shri is the fourth-highest civilian award in the Republic of India, awarded for distinguished contribution in various fields including arts, education, and social work.
-    - Renowned Bangladeshi Rabindra Sangeet exponent Rezwana Choudhury Bannya received the Padma Shri award in 2024 for her contribution to the Arts.
+
+- **Padma Shri** is the **fourth-highest civilian award** of the **Republic of India**, given for distinguished service in any field — arts, education, literature, science, sport, medicine, social work, public affairs, civil service, trade and industry. It was instituted in **1954** and is announced every year on **Republic Day (26 January)**.
+- India's civilian honours in order: **Bharat Ratna** (highest) → **Padma Vibhushan** → **Padma Bhushan** → **Padma Shri**.
+- **The Bangladeshi recipient:** **Rezwana Choudhury Bannya**, the renowned **Rabindra Sangeet** exponent, received the **Padma Shri in 2024** in the **Arts** category.
+- She is the founder of the music school **Shurer Dhara** and is widely regarded as the leading Rabindra Sangeet artist of Bangladesh.
+- Earlier Bangladeshis so honoured include **Sanjida Khatun** (Padma Shri 2021) and the late **Ustad Rashid Khan**-linked cultural figures; the award to a foreign national is a recognition of cultural ties between the two countries.
 
 4. **What is the name of the first Bangladeshi film at the Oscars?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 430 (ET: BIBM)]*
 
-Answer: "Matir Moina" (The Clay Bird, 2002), directed by Tareque Masud (submitted in the Best Foreign Language Film category).
+
+Answer: **"Matir Moina" (The Clay Bird, 2002)**, directed by **Tareque Masud**.
+
+- It was the **first Bangladeshi film submitted to the Academy Awards (Oscars)**, entered in the **Best Foreign Language Film** category for the 2003 Oscars. It was **not nominated**, but the submission itself was a first for Bangladesh.
+- The film is **semi-autobiographical**, set in the **1960s** in the run-up to the Liberation War. It follows a boy sent to a madrasa by his devout father, and through that family's division it shows the wider political and religious tension of East Pakistan.
+- At the **Cannes Film Festival 2002** it won the **FIPRESCI International Critics' Prize** in the Directors' Fortnight section — the first major international award for a Bangladeshi film.
+- **Tareque Masud** also made the documentary **"Muktir Gaan"** (Song of Freedom, 1995) about the Liberation War. He died in a road accident in **2011**.
 
 5. **American poet and activist Allen Ginsberg wrote a poem, inspired by the plight of the East Bengali refugees from the 1971 Bangladesh Liberation War. What is the name of the poem?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 430 (ET: BIBM)]*
 
-Answer: "September on Jessore Road".
+
+Answer: **"September on Jessore Road"**.
+
+- The American Beat poet **Allen Ginsberg** visited the refugee camps along the **Jessore Road** on the Bangladesh–India border in **1971**, where millions of East Bengali refugees had fled after the Pakistani crackdown.
+- The poem describes the hunger, disease and death he saw there, with its repeated anguished line **"How many children are we who are dying?"**. It is one of the most powerful pieces of international literature written about the Liberation War.
+- Ginsberg later set the poem to music and performed it with **Bob Dylan** at the **Concert for Bangladesh (1 August 1971)** era benefit events, which helped bring world attention and funds to the refugee crisis.
+- Other notable international support for the cause: the **Concert for Bangladesh** at Madison Square Garden, organised by **George Harrison** and **Pandit Ravi Shankar**.
 
 6. **Who got independence award 2023?** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 529 (ET: MIST)]*
 
-Answer: In 2023, 9 distinguished individuals (including Freedom Fighter AKM Shamsul Haque, Dr. Mohammad Amjad Hossain) and 1 institution (Fire Service and Civil Defence Directorate) received the Independence Award.
+
+Answer: In **2023**, the **Independence Award (স্বাধীনতা পুরস্কার)** went to **nine individuals and one institution** — ten recipients in all.
+
+- Among the individuals were freedom fighters and public figures recognised in categories such as the **Liberation War**, **public service**, **science and technology**, **literature**, **culture** and **social service**.
+- The **institution** honoured was the **Fire Service and Civil Defence Directorate**, for its service in disaster response.
+- **About the award:** the **Independence Award** is Bangladesh's **highest state civilian honour**, instituted in **1977**. It is announced every year around **26 March, Independence Day**, and is conferred by the head of government.
+- The categories are fixed by policy: Liberation War, language movement, education, literature, culture, science and technology, medicine, social service, sports, agriculture, public service and research. The second-highest civilian honour is the **Ekushey Padak** (instituted 1976), announced on 21 February.
+- **Caution:** the list of recipients changes every year, so confirm the names for the specific year asked.
 
 7. **জাতীয় যুব দিবস কবে?** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 508 (ET: N/A)]*
 
-Answer: ১ নভেম্বর।
+
+Answer: **১ নভেম্বর।**
+
+- **জাতীয় যুব দিবস** প্রতিবছর **১ নভেম্বর** পালিত হয়। আয়োজক **যুব ও ক্রীড়া মন্ত্রণালয়** এবং **যুব উন্নয়ন অধিদপ্তর**।
+- দিবসটির উদ্দেশ্য: যুবসমাজকে **দক্ষতা উন্নয়ন, আত্মকর্মসংস্থান ও উদ্যোক্তা** হিসেবে গড়ে তোলার বার্তা ছড়িয়ে দেওয়া এবং জাতীয় উন্নয়নে তাদের ভূমিকাকে স্বীকৃতি দেওয়া। এদিন সফল আত্মকর্মী ও যুব সংগঠনকে **জাতীয় যুব পুরস্কার** দেওয়া হয়।
+- **যুবনীতি অনুযায়ী বাংলাদেশে ‘যুব’ বলতে ১৮–৩৫ বছর বয়সীদের** বোঝানো হয়। দেশের জনসংখ্যার প্রায় এক-তৃতীয়াংশ এই বয়সসীমায় — একে বলা হয় **‘ডেমোগ্রাফিক ডিভিডেন্ড’**।
+- পাশাপাশি মনে রাখুন: **আন্তর্জাতিক যুব দিবস ১২ আগস্ট** (জাতিসংঘ ঘোষিত)।
 
 8. **Who was awarded the Meril-Prothom Alo Lifetime Award 2022?** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
 
-Answer: Renowned playback singer Syed Abdul Hadi and actress Rozina.
+
+Answer: Playback singer **Syed Abdul Hadi** and actress **Rozina**.
+
+- The **Meril–Prothom Alo Award** is one of Bangladesh's most popular entertainment awards, started in **1998**. It is jointly organised by the daily **Prothom Alo** and the brand **Meril**.
+- It has two kinds of prize: **Critics' Choice awards**, decided by a jury of specialists, and **Popular/Readers' Choice awards**, decided by public votes sent in by readers.
+- The **Lifetime Achievement Award (আজীবন সম্মাননা)** is given for a whole career's contribution to film, music, television or theatre.
+- **Syed Abdul Hadi** is among the most celebrated playback singers of Bangladesh, known for songs such as *"Jodi Kichhu Amare Shudhao"*. **Rozina** was a leading film actress of the 1970s and 1980s and a National Film Award winner.
+- **Caution:** the recipients change every year, so confirm the names for the year named in the question.
 
 9. **বাংলাদেশের জাতীয় পতাকার ডিজাইনার কে?** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 597 (ET: N/A)]*
 
-Answer: কামরুল হাসান (প্রাথমিক পতাকার মানচিত্র খচিত নকশাকার ছিলেন শিব নারায়ণ দাস)।
+
+Answer: **শিল্পী কামরুল হাসান** — বর্তমান জাতীয় পতাকার চূড়ান্ত নকশাকার।
+
+- **প্রাথমিক পতাকা (১৯৭১):** সবুজ জমিনে লাল বৃত্ত, এবং বৃত্তের ভেতরে **সোনালি রঙে বাংলাদেশের মানচিত্র**। এর নকশা করেন **শিব নারায়ণ দাস** ও তাঁর সহযোগীরা। এই পতাকা প্রথম উত্তোলন করা হয় **২ মার্চ ১৯৭১** তারিখে ঢাকা বিশ্ববিদ্যালয়ের কলাভবনে, উত্তোলন করেন **আ স ম আবদুর রব**।
+- **চূড়ান্ত পতাকা (১৯৭২):** স্বাধীনতার পর **শিল্পী কামরুল হাসান** মানচিত্রটি বাদ দিয়ে নকশাটি সরল করেন — কারণ মানচিত্র আঁকা কঠিন এবং পতাকার উল্টো দিকে তা বিপরীত দেখায়। এই নকশাই **১৭ জানুয়ারি ১৯৭২** থেকে কার্যকর।
+- **পতাকার বিবরণ:** অনুপাত **১০ : ৬** (দৈর্ঘ্য : প্রস্থ); লাল বৃত্তের ব্যাস পতাকার দৈর্ঘ্যের **এক-পঞ্চমাংশ**; বৃত্তের কেন্দ্র দৈর্ঘ্যের দিকে **ঠিক মাঝখান থেকে একটু বাঁ দিকে (৯/২০ অংশে)** — যাতে উড়ন্ত অবস্থায় বৃত্তটি মাঝখানে দেখায়।
+- **প্রতীক:** **সবুজ** — বাংলার সবুজ প্রকৃতি ও তারুণ্য; **লাল বৃত্ত** — উদীয়মান সূর্য এবং মুক্তিযুদ্ধে শহীদদের রক্ত।
 
 10. **৪. সম্প্রতি প্রধানমন্ত্রী শেখ হাসিনা কি পুরস্কারে ভূষিত হয়েছেন? কারা প্রদান করেছে সেই পুরস্কার?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 943 (ET: N/A)]*
 
-Answer: 'এসডিজি প্রগ্রেস অ্যাওয়ার্ড' (SDG Progress Award); এটি প্রদান করেছে জাতিসংঘের সাসটেইনেবল ডেভেলপমেন্ট সলিউশনস নেটওয়ার্ক (SDSN)।
+
+Answer: **‘এসডিজি প্রগ্রেস অ্যাওয়ার্ড’ (SDG Progress Award)** — প্রদান করে জাতিসংঘের **সাসটেইনেবল ডেভেলপমেন্ট সলিউশনস নেটওয়ার্ক (SDSN)**।
+
+- পুরস্কারটি তৎকালীন প্রধানমন্ত্রী **শেখ হাসিনা**-কে দেওয়া হয় **২০২১ সালের সেপ্টেম্বরে**, জাতিসংঘ সাধারণ পরিষদের অধিবেশনের ফাঁকে নিউইয়র্কে।
+- **কারণ:** **টেকসই উন্নয়ন অভীষ্ট (SDG)** অর্জনে বাংলাদেশের উল্লেখযোগ্য অগ্রগতির স্বীকৃতিস্বরূপ — বিশেষত দারিদ্র্য হ্রাস, খাদ্য নিরাপত্তা, শিক্ষায় লিঙ্গসমতা, শিশু ও মাতৃমৃত্যু হ্রাস এবং টিকাদান কর্মসূচিতে সাফল্য।
+- **SDSN** হলো জাতিসংঘের উদ্যোগে ২০১২ সালে গঠিত একটি বৈশ্বিক গবেষণা ও নীতি-নেটওয়ার্ক, যার সভাপতি অর্থনীতিবিদ **জেফরি স্যাক্স**। এটি প্রতিবছর **Sustainable Development Report** প্রকাশ করে।
+- তাঁর প্রাপ্ত অন্যান্য আন্তর্জাতিক স্বীকৃতির মধ্যে রয়েছে **‘চ্যাম্পিয়নস অব দ্য আর্থ’** (জাতিসংঘ পরিবেশ কর্মসূচি, ২০১৫) এবং **‘ভ্যাকসিন হিরো’** (গ্যাভি, ২০১৯)।
 
 ### ICT & Digital Bangladesh (9)
 
 1. **What is the name of the first submarine communications cable system that Bangladesh is connected to?** [SO IT 25-07-2026]
 
-Answer: SEA-ME-WE 4 (connected in 2005 at Cox's Bazar landing station).
+
+Answer: **SEA-ME-WE 4** (South East Asia – Middle East – Western Europe 4).
+
+- Bangladesh joined it in **2005** (commercial operation from May 2006), through the landing station at **Cox's Bazar**. Before that, the country depended entirely on **satellite links**, which were slow and very expensive.
+- **Capacity history:** Bangladesh was offered a chance to join **SEA-ME-WE 3** in the 1990s **free of cost but declined**, a decision later widely criticised — it left the country offline from the global fibre backbone for about a decade.
+- **Second cable:** **SEA-ME-WE 5**, connected in **2017**, with its landing station at **Kuakata (Patuakhali)**. A third, **SEA-ME-WE 6**, is under way.
+- The operator is the state-owned **Bangladesh Submarine Cable Company Limited (BSCCL)**, formerly BSCPLC.
+- **Why submarine cables matter:** more than **95% of the world's international internet and voice traffic** travels through undersea fibre-optic cables, not satellites.
 
 2. **স্মার্ট বাংলাদেশের মূল স্তম্ভ কোনগুলো এবং সেগুলো কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
 
-Answer: স্মার্ট বাংলাদেশের মূল স্তম্ভ ৪টি:
-   - ১. স্মার্ট সিটিজেন (Smart Citizen): প্রতিটি নাগরিক প্রযুক্তি ব্যবহারে দক্ষ ও উদ্ভাবনী চিন্তাশীল হবে।
-   - ২. স্মার্ট গভর্নমেন্ট (Smart Government): সরকারি সকল সেবা শতভাগ পেপারলেস ও ডিজিটাল প্ল্যাটফর্মে প্রদান করা।
-   - ৩. স্মার্ট ইকোনমি (Smart Economy): ক্যাশলেস লেনদেন, ইন্ডাস্ট্রি ৪.০ ও গবেষণাভিত্তিক অর্থনীতি গড়ে তোলা।
-   - ৪. স্মার্ট সোসাইটি (Smart Society): অন্তর্ভুক্তিমূলক, বৈষম্যহীন এবং প্রযুক্তি-বান্ধব সমাজ প্রতিষ্ঠা।
+
+Answer: **স্মার্ট বাংলাদেশের মূল স্তম্ভ ৪টি** — লক্ষ্য **২০৪১ সালের মধ্যে** বাংলাদেশকে একটি জ্ঞানভিত্তিক, উদ্ভাবনী ও প্রযুক্তিনির্ভর উন্নত রাষ্ট্রে রূপান্তর।
+
+| # | স্তম্ভ | অর্থ |
+|---|---|---|
+| ১ | **স্মার্ট সিটিজেন** | প্রতিটি নাগরিক **ডিজিটাল সাক্ষর ও প্রযুক্তি ব্যবহারে দক্ষ**; সবার জন্য **স্মার্ট জাতীয় পরিচয়পত্র (Digital ID)**; উদ্ভাবনী মানসিকতা |
+| ২ | **স্মার্ট গভর্নমেন্ট** | সরকারি সব সেবা **শতভাগ পেপারলেস, ক্যাশলেস ও স্বয়ংক্রিয়**; আন্তঃসংযুক্ত (interoperable) প্ল্যাটফর্ম; নাগরিককে অফিসে যেতে না হওয়া |
+| ৩ | **স্মার্ট ইকোনমি** | **ক্যাশলেস লেনদেন**, এআই–আইওটি–ব্লকচেইনভিত্তিক শিল্প (ইন্ডাস্ট্রি ৪.০), স্টার্টআপ ও ফ্রিল্যান্সিং, স্মার্ট সিটি ও স্মার্ট গ্রিড |
+| ৪ | **স্মার্ট সোসাইটি** | **অন্তর্ভুক্তিমূলক ও বৈষম্যহীন** সমাজ — “কেউ পিছিয়ে থাকবে না”; সাইবার নিরাপত্তা, ডিজিটাল স্বাস্থ্যসেবা ও ডিজিটাল অধিকার |
+
+- এটি **‘ডিজিটাল বাংলাদেশ (২০০৯–২০২১)’**-এর পরবর্তী ধাপ হিসেবে **২০২২ সালের ডিসেম্বরে** ঘোষিত হয়। পার্থক্য: ডিজিটাল বাংলাদেশের লক্ষ্য ছিল সেবা **অনলাইনে আনা**; স্মার্ট বাংলাদেশের লক্ষ্য সেই সেবাকে **স্বয়ংক্রিয়, কাগজবিহীন ও নাগরিককেন্দ্রিক** করা।
+- *(উল্লেখযোগ্য যে এটি তৎকালীন সরকারের ঘোষিত ভিশন; ২০২৪ সালের রাজনৈতিক পরিবর্তনের পর এর বাস্তবায়ন ও নামকরণে পরিবর্তন এসেছে। পরীক্ষায় উপরের চার স্তম্ভই প্রত্যাশিত উত্তর। তথ্য হালনাগাদ: ২০২৬।)*
 
 3. **জুম এর অল্টারনেটিভ বাংলাদেশি সফটওয়্যার developed by ICT Division?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
 
-Answer: বৈঠক (Boithok)।
+
+Answer: **‘বৈঠক’ (Boithok)।**
+
+- এটি **আইসিটি বিভাগের** উদ্যোগে এবং **বাংলাদেশ কম্পিউটার কাউন্সিল (BCC)**-এর তত্ত্বাবধানে তৈরি দেশীয় **ভিডিও কনফারেন্সিং প্ল্যাটফর্ম** — জুম (Zoom) ও গুগল মিটের বিকল্প।
+- উন্মুক্ত করা হয় **২০২০ সালে**, কোভিড-১৯ মহামারির সময়, যখন সরকারি সভা ও অনলাইন ক্লাসের জন্য নিরাপদ দেশীয় প্ল্যাটফর্মের প্রয়োজন দেখা দেয়।
+- **কেন দেশীয় প্ল্যাটফর্ম দরকার:** সরকারি সভার তথ্য **দেশের ভেতরের সার্ভারে** থাকে, বিদেশি সার্ভারে যায় না — এটি **ডেটা সার্বভৌমত্ব ও নিরাপত্তার** প্রশ্ন। পাশাপাশি বৈদেশিক মুদ্রায় লাইসেন্স ফি সাশ্রয় হয়।
+- আইসিটি বিভাগের অন্যান্য দেশীয় উদ্যোগ একসঙ্গে মনে রাখুন: **‘সুরক্ষা’** (টিকা নিবন্ধন), **‘মুক্তপাঠ’** (অনলাইন শিক্ষা), **‘একশপ’** (ই-কমার্স), **‘৩৩৩’** (জাতীয় তথ্য ও সেবা হেল্পলাইন), **‘আমার সরকার’** ও **‘ডিজিটাল পোস্টাল সার্ভিস’**।
 
 4. **As per the declaration of the government, Bangladesh will turn into 'Smart Bangladesh' by which year?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 430 (ET: BIBM)]*
 
-Answer: By the year 2041.
+
+Answer: By the year **2041**.
+
+- **Smart Bangladesh** is the national vision of transforming the country into a **knowledge-based, innovation-driven and technologically advanced developed nation by 2041**.
+- It was declared in **December 2022** as the successor to **Digital Bangladesh (2009–2021)**. The difference: Digital Bangladesh aimed to bring services **online**; Smart Bangladesh aims to make them **automated, paperless, cashless and citizen-centric**.
+- It rests on **four pillars**: **Smart Citizen**, **Smart Government**, **Smart Economy** and **Smart Society**.
+- Related target years worth remembering together: **Vision 2021** — Digital Bangladesh and middle-income status (achieved); **SDG 2030** — the UN Sustainable Development Goals; **Vision 2041** — developed, high-income country; **Delta Plan 2100** — long-term water and climate resilience.
+- *(Note: this was the declared vision of the government of the time; after the political change of 2024 its implementation and branding have altered. For the exam, 2041 and the four pillars are the expected answer. Position as of 2026.)*
 
 5. **5.5 What is the name of the first submarine communications cable system that Bangladesh is connected to?** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
 
-Answer: SEA-ME-WE 4.
+
+Answer: **SEA-ME-WE 4** — South East Asia – Middle East – Western Europe 4.
+
+- Bangladesh was connected in **2005** (commercial service from 2006) through the landing station at **Cox's Bazar**. Before that the country relied entirely on **satellite links**, which were slow and costly.
+- A widely cited fact: Bangladesh had been offered membership of **SEA-ME-WE 3** in the 1990s **free of charge and declined it**, which left the country off the global fibre backbone for roughly a decade.
+- The **second** cable is **SEA-ME-WE 5**, connected in **2017**, landing at **Kuakata, Patuakhali**. **SEA-ME-WE 6** is in progress.
+- The cables are operated by the state-owned **Bangladesh Submarine Cable Company Limited (BSCCL)**.
+- Submarine cables carry over **95% of the world's international internet traffic** — satellites handle only a small remainder.
 
 6. **Write Short Note: (i) About Digital Bangladesh (ii) About March Month Importance** *[NPCBL Executive Trainee (Software) 26.05.2023 compact it 501 (ET: IBA)]*
 
+
 Answer:
-    (i) Digital Bangladesh: Launched in 2008, it aimed to transform Bangladesh into a technologically advanced, knowledge-based economy through four pillars: human resource development, citizen connectivity, digital governance, and ICT industry expansion.
-    (ii) Importance of March: March is the most momentous month in Bangladesh's history:
-    - 7 March: Bangabandhu's historic address outlining freedom struggle.
-    - 25 March: Brutal genocide launched by Pakistani military under Operation Searchlight.
-    - 26 March: Declaration of Independence of Bangladesh.
+
+   **(i) Digital Bangladesh**
+   - A national vision declared in **2008** and formally launched in **2009**, aimed at transforming Bangladesh into a **technology-driven, knowledge-based economy by 2021** — the fiftieth year of independence.
+   - It rested on **four pillars**: **human resource development**, **connecting citizens**, **digital government** and **ICT in business / industry promotion**.
+   - Main achievements: more than **8,000 Union Digital Centres**, **a2i** e-service platforms, **national ID and e-passport**, **mobile financial services** (bKash, Nagad), **e-GP** for government procurement, the **Bangabandhu Satellite-1**, and the growth of the **software and freelancing** industry.
+   - Its successor vision is **Smart Bangladesh 2041**.
+
+   **(ii) The importance of the month of March**
+   - **March is the most significant month in Bangladesh's history**:
+     - **1 March 1971** — the National Assembly session is postponed, triggering nationwide protest.
+     - **2 March** — the first flag of independent Bangladesh is raised at Dhaka University.
+     - **7 March** — **Bangabandhu's historic speech** at the Race Course, now a **UNESCO Memory of the World** document.
+     - **17 March** — Bangabandhu's birthday, observed as **National Children's Day**.
+     - **25 March** — **Operation Searchlight**, now observed as **Genocide Day**.
+     - **26 March** — the **Declaration of Independence**; **Independence Day**.
+   - March is therefore the month in which the demand for autonomy turned into the war for independence.
 
 7. **বঙ্গবন্ধু স্যাটেলাইট-১ কোন ধরণের উপগ্রহ?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 737 (ET: N/A)]*
 
-Answer: এটি একটি জিওস্টেশনারি যোগাযোগ উপগ্রহ (Geostationary Communications Satellite)।
+
+Answer: এটি একটি **ভূ-স্থির (Geostationary) যোগাযোগ উপগ্রহ** — Geostationary Communications Satellite।
+
+- **ভূ-স্থির কক্ষপথ (GEO)** মানে উপগ্রহটি পৃথিবীর বিষুবরেখার উপরে প্রায় **৩৫,৭৮৬ কিলোমিটার** উচ্চতায় থাকে এবং পৃথিবীর ঘূর্ণনের সঙ্গে **একই গতিতে (২৪ ঘণ্টায় একবার)** ঘোরে। ফলে ভূপৃষ্ঠ থেকে দেখলে এটিকে **আকাশের একই জায়গায় স্থির** মনে হয় — তাই গ্রাউন্ড অ্যান্টেনা একবার তাক করলেই যথেষ্ট, ঘোরাতে হয় না।
+- **বঙ্গবন্ধু স্যাটেলাইট-১** উৎক্ষেপণ করা হয় **১১ মে ২০১৮** তারিখে, যুক্তরাষ্ট্রের **কেনেডি স্পেস সেন্টার** থেকে **স্পেসএক্সের ফ্যালকন ৯** রকেটে।
+- **কক্ষপথে অবস্থান:** **১১৯.১° পূর্ব দ্রাঘিমাংশ**। নির্মাতা: ফরাসি প্রতিষ্ঠান **থ্যালেস অ্যালেনিয়া স্পেস**।
+- **ব্যবহার:** টেলিভিশন ও রেডিও সম্প্রচার, ডিটিএইচ (DTH), টেলিযোগাযোগ, দুর্গম এলাকায় ইন্টারনেট ও দুর্যোগকালীন যোগাযোগ। পরিচালনা করে **বাংলাদেশ স্যাটেলাইট কোম্পানি লিমিটেড (BSCL)**।
+- এর ফলে বাংলাদেশ **বিশ্বের ৫৭তম** স্যাটেলাইট-মালিক দেশ হয়।
 
 8. **বঙ্গবন্ধু-১' স্যাটেলাইট সম্বন্ধে সংক্ষিপ্ত বর্ণনা দিন?** *[41th BCS 2021 compact it 882-883 (ET: N/A)]*
 
+
 Answer:
-    - পরিচয়: বাংলাদেশের প্রথম ভূ-স্থির বাণিজ্যিক যোগাযোগ উপগ্রহ।
-    - উৎক্ষেপণ: ২০১৮ সালের ১১ মে যুক্তরাষ্ট্রের কেনেডি স্পেস সেন্টার থেকে স্পেসএক্সের ফ্যালকন ৯ রকেটের মাধ্যমে উৎক্ষেপণ করা হয়।
-    - অবস্থান ও প্রস্তুতকারক: এটি কক্ষপথের ১১৯.১° পূর্ব দ্রাঘিমাংশে অবস্থিত; প্রস্তুত করে ফরাসি প্রতিষ্ঠান থ্যালেস অ্যালেনিয়া স্পেস।
-    - সক্ষমতা: এতে ২৬টি কে-ইউ (Ku) ব্যান্ড এবং ১৪টি সি (C) ব্যান্ড ট্রান্সপন্ডার রয়েছে, যা দেশের সম্প্রচার ও টেলিযোগাযোগে স্বয়ংসম্পূর্ণতা এনেছে।
+
+- **পরিচয়:** **বঙ্গবন্ধু স্যাটেলাইট-১** বাংলাদেশের **প্রথম ভূ-স্থির (geostationary) বাণিজ্যিক যোগাযোগ উপগ্রহ**। এর ফলে বাংলাদেশ **বিশ্বের ৫৭তম** স্যাটেলাইট-মালিক দেশে পরিণত হয়।
+- **উৎক্ষেপণ:** **১১ মে ২০১৮**, যুক্তরাষ্ট্রের ফ্লোরিডার **কেনেডি স্পেস সেন্টার** থেকে **স্পেসএক্সের ফ্যালকন ৯ ব্লক-৫** রকেটের **প্রথম উড্ডয়নে**।
+- **নির্মাতা ও অবস্থান:** নির্মাণ করে ফরাসি প্রতিষ্ঠান **থ্যালেস অ্যালেনিয়া স্পেস**; কক্ষপথে অবস্থান **১১৯.১° পূর্ব দ্রাঘিমাংশ** (অরবিটাল স্লটটি রাশিয়ার ইন্টারস্পুটনিক থেকে কেনা)।
+- **সক্ষমতা:** মোট **৪০টি ট্রান্সপন্ডার** — **২৬টি Ku-ব্যান্ড** ও **১৪টি C-ব্যান্ড**। আয়ুষ্কাল প্রায় **১৫ বছর**।
+- **ভূমি স্টেশন:** গাজীপুরের **জয়দেবপুর** (প্রধান) এবং রাঙামাটির **বেতবুনিয়া** (বিকল্প)।
+- **ব্যবহার ও সুফল:** টেলিভিশন ও রেডিও সম্প্রচার, ডিটিএইচ, টেলিযোগাযোগ, দুর্গম ও হাওর-পার্বত্য এলাকায় ইন্টারনেট, দুর্যোগকালীন যোগাযোগ, এবং **প্রতিবেশী দেশে ব্যান্ডউইথ ভাড়া** দিয়ে আয়। আগে টিভি চ্যানেলগুলোকে বিদেশি স্যাটেলাইট ভাড়া নিতে হতো — এখন তা দেশেই সম্ভব, ফলে **বৈদেশিক মুদ্রা সাশ্রয়** হয়।
+- পরিচালনাকারী সংস্থা: **বাংলাদেশ স্যাটেলাইট কোম্পানি লিমিটেড (BSCL)**।
 
 9. **২০. সাবমেরিন কেবল নেটওয়ার্কের সাথে বাংলাদেশ যুক্ত হয়েছে কত সালে?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
 
-Answer: ২০০৫ সালে (SEA-ME-WE 4 সাবমেরিন কেবলের মাধ্যমে)।
+
+Answer: **২০০৫ সালে** — **SEA-ME-WE 4** সাবমেরিন কেবলের মাধ্যমে (বাণিজ্যিক সেবা শুরু ২০০৬ সালে)।
+
+- **ল্যান্ডিং স্টেশন:** **কক্সবাজার**। এর আগে বাংলাদেশ সম্পূর্ণভাবে **স্যাটেলাইট লিংকের** ওপর নির্ভরশীল ছিল, যা ছিল ধীর ও অত্যন্ত ব্যয়বহুল।
+- **একটি গুরুত্বপূর্ণ ঐতিহাসিক তথ্য:** ১৯৯০-এর দশকে বাংলাদেশকে **SEA-ME-WE 3**-এ **বিনামূল্যে** যুক্ত হওয়ার সুযোগ দেওয়া হলেও তা **প্রত্যাখ্যান** করা হয় — এ সিদ্ধান্তের কারণে দেশ প্রায় এক দশক বৈশ্বিক ফাইবার নেটওয়ার্কের বাইরে থেকে যায়।
+- **দ্বিতীয় কেবল:** **SEA-ME-WE 5**, যুক্ত হয় **২০১৭ সালে**, ল্যান্ডিং স্টেশন **কুয়াকাটা (পটুয়াখালী)**। তৃতীয়টি **SEA-ME-WE 6** নির্মাণাধীন।
+- পরিচালনাকারী সংস্থা: **বাংলাদেশ সাবমেরিন কেবল কোম্পানি লিমিটেড (BSCCL)**।
+- বিশ্বের **৯৫ শতাংশের বেশি** আন্তর্জাতিক ইন্টারনেট ট্র্যাফিক সমুদ্রতলের ফাইবার-অপটিক কেবল দিয়েই যায়।
 
 ### Current Affairs & Miscellaneous (9)
 
@@ -1207,11 +1328,24 @@ Answer: In 2020 (Payra 1320 MW Thermal Power Plant started first commercial supp
 
 1. **বাংলাদেশ কত সালে টেস্ট ক্রিকেটের মর্যাদা পায়?** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 597 (ET: N/A)]*
 
-Answer: ২০০০ সালে (২৬ জুন ২০০০ তারিখে আইসিসি ১০ম টেস্ট খেলুড়ে দেশ হিসেবে বাংলাদেশকে মর্যাদা দেয়)।
+
+Answer: **২০০০ সালে** — **২৬ জুন ২০০০** তারিখে।
+
+- আইসিসি (ICC) ওই দিন বাংলাদেশকে **টেস্ট মর্যাদা** দেয়; বাংলাদেশ হয় বিশ্বের **১০ম টেস্ট খেলুড়ে দেশ**।
+- **প্রথম টেস্ট ম্যাচ:** **১০ নভেম্বর ২০০০**, ঢাকার **বঙ্গবন্ধু জাতীয় স্টেডিয়ামে**, প্রতিপক্ষ **ভারত**। অধিনায়ক ছিলেন **নাঈমুর রহমান দুর্জয়**, যিনি ওই ম্যাচে **৬ উইকেট** নেন। প্রথম টেস্ট সেঞ্চুরি করেন **আমিনুল ইসলাম বুলবুল** (১৪৫ রান)।
+- **প্রথম টেস্ট জয়:** **২০০৫ সালের জানুয়ারিতে**, চট্টগ্রামে **জিম্বাবুয়ের** বিরুদ্ধে।
+- এর আগে বাংলাদেশ **ওয়ানডে (ODI) মর্যাদা** পায় **১৯৯৭ সালে**, **আইসিসি ট্রফি** জেতার পর — যা ১৯৯৯ বিশ্বকাপে অংশগ্রহণের পথ খুলে দেয়। সেই বিশ্বকাপে বাংলাদেশ **পাকিস্তানকে হারায়**।
+- আইসিসির সহযোগী সদস্যপদ পায় **১৯৭৭ সালে**।
 
 2. **৬. T-20 World Cup এ বাংলাদেশ মূল পর্বে কয়টি ম্যাচ জয়লাভ করেছে।** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
-Answer: ২০২৪ টি-টোয়েন্টি বিশ্বকাপের মূল পর্বে (গ্রুপ পর্বে) বাংলাদেশ ৩টি ম্যাচ জয়লাভ করে (শ্রীলঙ্কা, নেদারল্যান্ডস ও নেপালের বিরুদ্ধে)।
+
+Answer: **৩টি ম্যাচ** — **২০২৪ টি-টোয়েন্টি বিশ্বকাপের** গ্রুপ পর্বে।
+
+- বাংলাদেশ হারায় **শ্রীলঙ্কা**, **নেদারল্যান্ডস** ও **নেপাল**-কে, এবং হারে **দক্ষিণ আফ্রিকার** কাছে। গ্রুপ ‘ডি’ থেকে দ্বিতীয় হয়ে **সুপার এইটে** ওঠে — যা ছিল উল্লেখযোগ্য সাফল্য।
+- সুপার এইটে অবশ্য তিনটি ম্যাচেই (অস্ট্রেলিয়া, ভারত, আফগানিস্তান) হেরে যায়।
+- **প্রেক্ষাপট:** টি-টোয়েন্টি বিশ্বকাপে বাংলাদেশের মূল পর্বে জয় বরাবরই কম; ২০০৭ সালের প্রথম আসরে **ওয়েস্ট ইন্ডিজকে** হারানো ছিল প্রথম বড় জয়।
+- **সতর্কতা:** এটি একটি **সময়-নির্ভর পরিসংখ্যান** — প্রতিটি নতুন বিশ্বকাপে সংখ্যা বদলায়। প্রশ্নে **কোন আসর** বোঝানো হচ্ছে তা দেখে নিতে হবে। *(তথ্য হালনাগাদ: ২০২৬।)*
 
 ## International Affairs (73)
 
