@@ -27,9 +27,9 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **5 / 24** |
-| Questions elaborated | **1109 / 3500** |
-| Mermaid blocks removed | **79 / 259** |
+| Files done | **6 / 24** |
+| Questions elaborated | **1674 / 3500** |
+| Mermaid blocks removed | **104 / 259** |
 | Images in `written-answers/images/` | **46** |
 
 ## How to resume
@@ -64,8 +64,8 @@ For **every single question**, in this order:
 | 3 | 1 | computer-fundamental.md | 208 | 10 | **done** | — |
 | 4 | 1 | operating-system.md | 217 | 14 | **done** | — |
 | 5 | 2 | c-programming.md | 303 | 18 | **done** | — |
-| 6 | 2 | computer-networks.md | 565 | 25 | **next** | |
-| 7 | 3 | software-engineering.md | 158 | 71 | todo | |
+| 6 | 2 | computer-networks.md | 565 | 25 | **done** | — |
+| 7 | 3 | software-engineering.md | 158 | 71 | **next** | |
 | 8 | 3 | computer-network-security.md | 205 | 38 | todo | |
 | 9 | 3 | algorithm.md | 146 | 4 | todo | |
 | 10 | 3 | cloud-computing.md | 39 | 8 | todo | |
@@ -93,6 +93,7 @@ For **every single question**, in this order:
 | computer-fundamental.md | 208 | 150 → **265** | 104 → **1** | 10 → **0** | 3 |
 | operating-system.md | 217 | 119 → **406** | 143 → **0** | 14 → **0** | 9 |
 | c-programming.md | 303 | 90 → **305** | 130 → **0** | 18 → **0** | 0 |
+| computer-networks.md | 565 | 183 → **286** | 208 → **0** | 25 → **0** | 0 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -186,6 +187,38 @@ types (full/differential/incremental, hot/cold), embedded SQL, and the non-IT st
 The one remaining thin answer is question 4 of *Machine Learning Concepts* —
 `AI related Question [সম্পূর্ণ প্রশ্ন সংগ্রহ করা সম্ভব হয়নি]`. The question text itself
 was never captured, so it has no answer and cannot be given one.
+
+GfG pages read for `computer-networks.md`: Introduction to Subnetting · Introduction of
+Variable Length Subnet Mask (VLSM) · Private IP Addresses in Networking · What is a
+Loopback Address · How Address Resolution Protocol (ARP) Works · OSI Model · TCP/IP Model
+· Delays in Computer Network · Difference Between MAC Address and IP Address · Difference
+Between Unicast, Broadcast and Multicast · Basics of Computer Networking · Dynamic Host
+Configuration Protocol (DHCP) · Advantages and Disadvantages of Bus Topology · Internet
+Protocol Version 6 (IPv6) · Maximum Data Rate (Channel Capacity) for Noiseless and Noisy
+Channels · Transmission Modes in Computer Networks · 50 Common Ports You Should Know ·
+Confusion Matrix in Machine Learning · Context Switch in Operating System · Domain Name
+System (DNS) in Application Layer · What is SQL · What is an API.
+
+Not on GfG, so read from the best source available: 4G/LTE feature detail and LTE-Advanced
+releases, satellite orbit delays (GEO/MEO/LEO), and the non-IT strays in this file —
+National Sports Council (est. 1974, under the Ministry of Youth and Sports), NATO (32
+members, Article 5), Muhammad Yunus's Three Zero theory, and Dhaka's Strategic Transport
+Plan 2005 / RSTP 2015 and its link to the MRT metro lines.
+
+All 25 mermaid blocks replaced; no images were needed — every diagram in this file was
+either a question-specific structure (a particular subnet split, a particular handshake)
+or an ASCII figure that reads better inline than a stock picture would.
+
+The heavy part of this file was **84 subnetting / CIDR questions**. Every one now carries
+the same repeatable method: bits to borrow from `2^n >= required`, the mask in binary and
+decimal, the **block-size shortcut** (`256 - interesting mask octet`), the boundary check,
+a full table of network / first / last / broadcast, an arithmetic verification, and the
+common trap for that question type. VLSM questions additionally explain *why* the largest
+requirement is allocated first.
+
+One structural repair: `## Transport Layer (TCP & UDP) (22)` question 21 asked for the
+OSI and TCP/IP diagrams, and the existing ASCII figure was mangled to the point of being
+unreadable. It has been redrawn with the layer mapping shown correctly.
 
 ## Verification used
 
