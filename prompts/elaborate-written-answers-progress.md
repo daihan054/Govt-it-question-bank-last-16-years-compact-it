@@ -28,7 +28,7 @@ For **every single question**, in this order:
 | | |
 |---|---|
 | Files done | **21 / 24** |
-| Questions elaborated | **2922 / 3500** |
+| Questions elaborated | **3143 / 3500** |
 | Mermaid blocks removed | **259 / 259** |
 | Images in `written-answers/images/` | **75** |
 
