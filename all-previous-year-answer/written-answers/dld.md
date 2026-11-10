@@ -2265,28 +2265,55 @@ Answer: 2's complement is the standard way computers store negative numbers. The
 
 3. **ডেসিমেল ৬১ এর বাইনারি মান কত?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1450 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.) Divide the decimal number repeatedly by 2 and read the remainders from bottom to top.
+
+Answer: (Answered in English, as required for IT topics.) **(61)₁₀ = (111101)₂**
+
+   The method — repeated division by 2
+   - Divide the decimal number by 2 again and again, writing down the **remainder** each time, until the quotient becomes 0. Then read the remainders **from bottom to top**.
    ```
-      61 / 2 = 30   remainder 1    (LSB)
+      61 / 2 = 30   remainder 1    (LSB - least significant bit)
       30 / 2 = 15   remainder 0
       15 / 2 =  7   remainder 1
        7 / 2 =  3   remainder 1
        3 / 2 =  1   remainder 1
-       1 / 2 =  0   remainder 1    (MSB)
+       1 / 2 =  0   remainder 1    (MSB - most significant bit)
 
-   Reading the remainders upward:
+      read UPWARD :  1 1 1 1 0 1
    ```
-   ```
-      (61)10 = (111101)2
-   ```
+   - **`(61)₁₀ = (111101)₂`**
 
    Verification by place value
    ```
-      1     1     1    1    0    1
-      32 + 16  +  8  + 4  + 0  + 1  = 61      correct
+   bit      :   1     1     1     1     0     1
+   weight   :  32    16     8     4     2     1
+   product  :  32  + 16  +  8  +  4  +  0  +  1  =  61   correct
    ```
 
-   - In 8 bits it is written `0011 1101`, and in hexadecimal `3D`.
+   A second method — subtract the largest power of 2
+   ```
+   61 - 32 = 29   ->  bit for 32 is 1
+   29 - 16 = 13   ->  bit for 16 is 1
+   13 -  8 =  5   ->  bit for  8 is 1
+    5 -  4 =  1   ->  bit for  4 is 1
+    1 -  2 : too big ->  bit for 2 is 0
+    1 -  1 =  0   ->  bit for  1 is 1
+   giving 111101 again
+   ```
+
+   The same number in other bases
+
+| Base | Value | How |
+|---|---|---|
+| Decimal | **61** | — |
+| **Binary** | **111101** | as above |
+| Binary, 8-bit | `0011 1101` | pad with leading zeros |
+| **Octal** | **75** | group the bits in **3s** from the right: `111 101` → 7, 5 |
+| **Hexadecimal** | **3D** | group the bits in **4s** from the right: `0011 1101` → 3, D |
+
+   Points to note
+   - The **first** remainder is the **least** significant bit. Reading the remainders downward instead of upward is the single most common mistake, and it would give 101111 here, which is 47.
+   - For a **fractional** part the rule is the opposite: multiply repeatedly by 2 and read the **integer parts from top to bottom**.
+   - Quick check: 61 is odd, so its last bit must be **1** — and it is.
 
 4. **$(\text{CDAB})_{16}$ কে অক্টাল এ রূপান্তর কর।** *[BTCL - JAM ( Technical) 05.04.2024 compact it 381 (ET: BUET)]*
 
@@ -4821,58 +4848,98 @@ Answer: F(A, B, C, D) = ACD + AB + D' + AC'D
 
 20. **Using a Karnaugh map, simplify the function (A,B,C,D) = \Sigma 0,1,2,5,7,8,9,10,13,15 into Sum of Products form.** *[BR-Powergen Post: Assistant Engineer Date: 29 March, 2024 Exam Taker: BUET Marks: GK:60; Written: 5*8=40 [bitbox it book 385]]*
 
-Answer:
-    Given: $F(A,B,C,D) = \Sigma m(0, 1, 2, 5, 7, 8, 9, 10, 13, 15)$
 
-    4-Variable K-Map Layout:
+    Answer: $F(A,B,C,D) = \Sigma m(0, 1, 2, 5, 7, 8, 9, 10, 13, 15)$
+
+    Step 1 — fill the 4-variable K-map
+    - Rows are `AB`, columns are `CD`, both in **Gray-code order 00, 01, 11, 10** so that neighbouring cells differ in exactly one bit. That adjacency is what makes grouping legal, and it is also why the map **wraps around** at the edges and corners.
     ```
-          CD  00   01   11   10
-      AB    +----+----+----+----+
-      00    |  1 |  1 |  0 |  1 |  (m0, m1, m2)
-            +----+----+----+----+
-      01    |  0 |  1 |  1 |  0 |  (m5, m7)
-            +----+----+----+----+
-      11    |  0 |  1 |  1 |  0 |  (m13, m15)
-            +----+----+----+----+
-      10    |  1 |  1 |  0 |  1 |  (m8, m9, m10)
-            +----+----+----+----+
+          CD   00    01    11    10
+      AB      +-----+-----+-----+-----+
+      00      |  1  |  1  |  0  |  1  |     m0  m1  m3  m2
+              +-----+-----+-----+-----+
+      01      |  0  |  1  |  1  |  0  |     m4  m5  m7  m6
+              +-----+-----+-----+-----+
+      11      |  0  |  1  |  1  |  0  |     m12 m13 m15 m14
+              +-----+-----+-----+-----+
+      10      |  1  |  1  |  0  |  1  |     m8  m9  m11 m10
+              +-----+-----+-----+-----+
     ```
 
-    Grouping:
-    - Group 1 (Quad of m5, m7, m13, m15): Middle column with $C=0, D=1$ and $C=1, D=1$ for $B=1 \implies$ $B D$
-    - Group 2 (Quad of m0, m1, m8, m9): Top and bottom rows for $C=0 \implies$ $\bar{B} \bar{C}$
-    - Group 3 (Quad of 4 Corners: m0, m2, m8, m10): Four corner cells with $B=0, D=0 \implies$ $\bar{B} \bar{D}$
+    Step 2 — find the largest groups (each a power of 2, overlapping allowed)
 
-    Minimal SOP Expression:
-    $$F(A, B, C, D) = B D + \bar{B} \bar{C} + \bar{B} \bar{D}$$
+| Group | Cells | Minterms | Constant variables | Product term |
+|---|---|---|---|---|
+| **1** | the whole `CD = 01` and `CD = 11` block for rows `AB = 01, 11` | 5, 7, 13, 15 | **B = 1, D = 1** | **`BD`** |
+| **2** | column `CD = 00, 01` in rows `AB = 00, 10` (wraps top to bottom) | 0, 1, 8, 9 | **B = 0, C = 0** | **`B'C'`** |
+| **3** | the **four corners** | 0, 2, 8, 10 | **B = 0, D = 0** | **`B'D'`** |
+
+    - Group 2 and Group 3 both use the **wrap-around** property: rows `AB = 00` and `AB = 10` are adjacent (they differ only in `A`), and columns `CD = 00` and `CD = 10` are adjacent (they differ only in `C`). The four-corner group is the classic example.
+    - How a term is read: look at which variables stay **constant** across the group. In Group 1, `B` is 1 everywhere and `D` is 1 everywhere, while `A` and `C` take both values — so `A` and `C` drop out and the term is `BD`.
+
+    Step 3 — check the cover
+    ```
+    BD    -> {5, 7, 13, 15}
+    B'C'  -> {0, 1, 8, 9}
+    B'D'  -> {0, 2, 8, 10}
+    union -> {0, 1, 2, 5, 7, 8, 9, 10, 13, 15}   = exactly the 10 given minterms
+    ```
+
+    **Minimal SOP:**
+    $$F(A,B,C,D) = BD + \bar{B}\bar{C} + \bar{B}\bar{D}$$
+
+    Points to note
+    - **Three 2-literal terms, 6 literals in all.** If the quad `B'C'` were missed, minterms 1 and 9 would need the 3-literal term `B'C'D`, giving 7 literals — worse. Always take the **largest** group available.
+    - `A` disappears from the answer entirely. That is a real result, not an oversight: the map's top and bottom halves are identical, so the output does not depend on `A` at all.
+    - Groups **may overlap** — minterms 0 and 8 appear in two groups here, which is perfectly allowed and often necessary.
 
 21. **Simplify using K-Map/SOP F = \Sigma(1,3,5,9,11,12,13,14)** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 398]]*
 
-Answer:
-    Given: $F(A,B,C,D) = \Sigma m(1, 3, 5, 9, 11, 12, 13, 14)$
 
-    4-Variable K-Map:
+    Answer: $F(A,B,C,D) = \Sigma m(1, 3, 5, 9, 11, 12, 13, 14)$
+
+    Step 1 — fill the 4-variable K-map
+    - Rows `AB`, columns `CD`, both in **Gray-code order 00, 01, 11, 10**.
     ```
-          CD  00   01   11   10
-      AB    +----+----+----+----+
-      00    |  0 |  1 |  1 |  0 |  (m1, m3)
-            +----+----+----+----+
-      01    |  0 |  1 |  0 |  0 |  (m5)
-            +----+----+----+----+
-      11    |  1 |  1 |  0 |  1 |  (m12, m13, m14)
-            +----+----+----+----+
-      10    |  0 |  1 |  1 |  0 |  (m9, m11)
-            +----+----+----+----+
+          CD   00    01    11    10
+      AB      +-----+-----+-----+-----+
+      00      |  0  |  1  |  1  |  0  |     m0  m1  m3  m2
+              +-----+-----+-----+-----+
+      01      |  0  |  1  |  0  |  0  |     m4  m5  m7  m6
+              +-----+-----+-----+-----+
+      11      |  1  |  1  |  0  |  1  |     m12 m13 m15 m14
+              +-----+-----+-----+-----+
+      10      |  0  |  1  |  1  |  0  |     m8  m9  m11 m10
+              +-----+-----+-----+-----+
     ```
 
-    Grouping:
-    - Group 1 (Quad of m1, m3, m9, m11): Cells where $B=0$ and $D=1 \implies$ $\bar{B} D$
-    - Group 2 (Quad of m1, m5, m9, m13): Column $01$ where $C=0, D=1 \implies$ $\bar{C} D$
-    - Group 3 (Pair of m12, m13): $AB=11, CD=00, 01 \implies$ $A B \bar{C}$
-    - Group 4 (Pair of m12, m14): $AB=11, CD=00, 10 \implies$ $A B \bar{D}$
+    Step 2 — find the groups
 
-    Minimal SOP Expression:
-    $$F(A, B, C, D) = \bar{B} D + \bar{C} D + A B \bar{D}$$
+| Group | Minterms | Constant variables | Product term |
+|---|---|---|---|
+| **1** (quad) | 1, 3, 9, 11 | **B = 0, D = 1** | **`B'D`** |
+| **2** (quad) | 1, 5, 9, 13 | **C = 0, D = 1** | **`C'D`** |
+| **3** (pair) | 12, 14 | **A = 1, B = 1, D = 0** | **`ABD'`** |
+
+    - **Group 1** uses the wrap-around between rows `AB = 00` and `AB = 10` — they differ only in `A`, so `A` drops out.
+    - **Group 2** is the whole `CD = 01` column, which spans all four rows, so both `A` and `B` drop out.
+    - **Group 3:** minterms 12 (`1100`) and 14 (`1110`) are the only way to cover 12 and 14. They differ only in `C`, so `C` drops out.
+
+    Step 3 — check the cover
+    ```
+    B'D   -> {1, 3, 9, 11}
+    C'D   -> {1, 5, 9, 13}
+    ABD'  -> {12, 14}
+    union -> {1, 3, 5, 9, 11, 12, 13, 14}   = exactly the 8 given minterms
+    ```
+
+    **Minimal SOP:**
+    $$F(A,B,C,D) = \bar{B}D + \bar{C}D + AB\bar{D}$$
+
+    Points to note
+    - **m13 does not need its own term.** It is already inside Group 2 (`C'D`). A common error here is to add the pair `(12, 13) = ABC'`, which makes a **fourth, redundant** term — a correct cover, but not a minimal one. Always check whether a cell is already covered before adding a group for it.
+    - **m12 and m14 cannot be grouped any larger.** Their other neighbours — m8, m4, m15, m10 — are all 0, so a pair is the biggest group possible there.
+    - Minterms 1 and 9 are covered **twice**, by both quads. Overlap is allowed and is usually what makes the groups as large as they can be.
 
 ### Miscellaneous Off-Topic Content (3)
 
@@ -4909,23 +4976,124 @@ Answer:
 2. **If you are CEO of a software company. You need a software from following three options:** *[North-West Power Generation Company Limited Assistant Manager (ICT); Date: 24 Feburary, 2024 Exam taker: BUET; GK:60, Written:40 [bitbox it book 372]]*
 (a) Buy: Buy a software with cost 50 Lakh. (b) Building: Developed by developer cost 30 lakhs, possibility is 30% to develop complete software. (c) Modification: Buy and small modifications cost 30 lakh, for large modifications cost 80% increase.
 
-Answer:
-    Option Evaluation & Decision Analysis:
-    - Option (a) Commercial-off-the-Shelf (COTS / Buy): Fixed cost BDT 50 Lakhs. 100% certainty, zero development risk, immediate deployment.
-    - Option (b) Custom In-House Build: Cost BDT 30 Lakhs, but success probability is only 30% (70% failure risk). High probability of project stalling and schedule overrun.
-    - Option (c) Buy & Customize: Base cost BDT 30 Lakhs. For large modifications, cost increases by 80% $\implies 30 \times 1.80 =$ BDT 54 Lakhs.
 
-    Strategic Recommendation:
-    - Select Option (c) (Buy & Modify with bounded small customizations) if tailored features are strictly required at BDT 30–35 Lakhs.
-    - Otherwise, select Option (a) (Direct Buy) to eliminate all project failure risks and ensure guaranteed production stability. Avoid Option (b) due to unacceptable failure probability (70%).
+    Answer: (This is a software-engineering decision question that appears inside the digital-logic file.)
+
+    The three options and their expected cost
+
+| Option | Description | Cost | Risk |
+|---|---|---|---|
+| **(a) Buy** | buy a ready commercial product (COTS) | **50 lakh**, fixed | **none** — certain cost, certain delivery |
+| **(b) Build** | develop in house | **30 lakh**, but only a **30%** chance of completing successfully | **70% chance of failure** |
+| **(c) Buy and modify** | buy, then customise | **30 lakh** for small modifications; **+80%** for large ones → **30 × 1.80 = 54 lakh** | moderate — the size of the modification is not known in advance |
+
+    Expected-cost analysis of option (b)
+    ```
+    With probability 0.30 : the project succeeds           -> 30 lakh
+    With probability 0.70 : the project fails, and the
+                            software must still be bought  -> 30 + 50 = 80 lakh
+
+    Expected cost = (0.30 x 30) + (0.70 x 80)
+                  = 9 + 56
+                  = 65 lakh
+    ```
+    - **This is the key figure.** The 30 lakh price tag on option (b) is misleading: a failed project does not make the requirement disappear, so the money is spent **and** the product still has to be bought. On expected cost, building is the **most** expensive of the three, not the cheapest.
+
+    Comparing all three on expected cost
+
+| Option | Expected cost | Certainty |
+|---|---|---|
+| **(c) Buy and modify, small changes** | **30 lakh** | moderate |
+| (c) Buy and modify, large changes | 54 lakh | moderate |
+| **(a) Buy** | **50 lakh** | **total** |
+| **(b) Build** | **65 lakh** | poor — 70% failure risk |
+
+    Recommendation
+    - **Choose (c), buy and modify**, provided the required customisation can be fixed as **"small"** in the contract. At 30 lakh it is cheaper than buying outright, and even its worst case (54 lakh) is only slightly above option (a).
+    - If the modification cannot be bounded — if "large" is likely — **choose (a), buy**. At a certain 50 lakh it beats (c)'s worst case of 54 lakh and avoids all project risk.
+    - **Reject (b), build.** A 70% failure probability makes its expected cost the highest of the three, and the schedule risk is on top of that.
+
+    What a CEO would weigh beyond the arithmetic
+    - **Time to delivery** — buy is immediate, build is slowest.
+    - **Fit to requirements** — build gives an exact fit, buy gives the vendor's design.
+    - **Source code and intellectual property** — who owns it, and can it be maintained in ten years?
+    - **Vendor lock-in** and the vendor's own survival.
+    - **In-house capability** — the 30% success rate is itself a statement about the team, and it should be improved before the next such decision.
+    - **Total cost of ownership** — licences, support, training and future changes, not just the purchase price.
+
+    Points to note
+    - The decisive technique is **expected monetary value**: `Σ (probability × cost)` for each branch, then choose the smallest. Quoting the headline 30 lakh for option (b) without weighting it by the 70% failure risk is the trap this question sets.
+    - Expected value is the right criterion only when the amounts are **survivable**. For a one-off decision that could bankrupt the company, the **worst case** matters more than the average.
 
 3. **Traversing the tree and calculate Pre-order and post-order from below Tree.** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 397]]*
 
-Answer:
-    For a standard binary tree with Root $R$, Left Subtree $L$, and Right Subtree $P$:
-    - Pre-order Traversal (Root $\to$ Left $\to$ Right): Visit root first, traverse left subtree recursively, then traverse right subtree recursively.
-    - Post-order Traversal (Left $\to$ Right $\to$ Root): Traverse left subtree recursively, traverse right subtree recursively, then visit root last.
-    - In-order Traversal (Left $\to$ Root $\to$ Right): Left subtree $\to$ Root $\to$ Right subtree.
+
+    Answer: (This is a data-structures question that appears inside the digital-logic file. **The tree figure was not captured with the question**, so the standard tree below is used to show the method — substitute your paper's tree and the procedure is identical.)
+
+    The three depth-first traversals
+    - All three visit every node exactly once. They differ **only in when the root is visited** relative to its subtrees.
+
+| Traversal | Order | Mnemonic |
+|---|---|---|
+| **Pre-order** | **Root** → Left → Right | root **first** |
+| **In-order** | Left → **Root** → Right | root **in the middle** |
+| **Post-order** | Left → Right → **Root** | root **last** |
+
+    Worked example
+    ```
+              A
+            /   \
+           B     C
+          / \   / \
+         D   E F   G
+    ```
+
+    **Pre-order (Root, Left, Right)**
+    ```
+    visit A                       -> A
+      go left to B: visit B       -> A B
+        go left to D: visit D     -> A B D
+        go right to E: visit E    -> A B D E
+      go right to C: visit C      -> A B D E C
+        go left to F: visit F     -> A B D E C F
+        go right to G: visit G    -> A B D E C F G
+    ```
+    - **Pre-order = `A, B, D, E, C, F, G`**
+
+    **Post-order (Left, Right, Root)**
+    ```
+    go left to B
+      go left to D: D has no children, visit D   -> D
+      go right to E: visit E                     -> D E
+      now visit B                                -> D E B
+    go right to C
+      go left to F: visit F                      -> D E B F
+      go right to G: visit G                     -> D E B F G
+      now visit C                                -> D E B F G C
+    finally visit the root A                     -> D E B F G C A
+    ```
+    - **Post-order = `D, E, B, F, G, C, A`**
+
+    - For completeness, **In-order = `D, B, E, A, F, C, G`** — and on a **binary search tree** this gives the keys in **sorted order**, which is the most useful property of the three.
+
+    The recursive algorithms
+    ```
+    PreOrder(node):                InOrder(node):               PostOrder(node):
+      if node == NULL: return        if node == NULL: return      if node == NULL: return
+      visit(node)                    InOrder(node.left)           PostOrder(node.left)
+      PreOrder(node.left)            visit(node)                  PostOrder(node.right)
+      PreOrder(node.right)           InOrder(node.right)          visit(node)
+    ```
+    - Notice that only **one line moves**. That is the whole difference between the three.
+
+    Complexity
+    - **Time `O(n)`** — every node is visited once.
+    - **Space `O(h)`** for the recursion stack, where `h` is the height: `O(log n)` for a balanced tree, `O(n)` for a skewed one.
+
+    Points to note
+    - **Pre-order** is used to **copy** a tree and to write a prefix expression; **post-order** is used to **delete** a tree (children must go before their parent) and to evaluate a postfix expression; **in-order** gives sorted output on a BST.
+    - A fourth traversal, **level order**, is breadth-first and uses a **queue**: here it would be `A, B, C, D, E, F, G`.
+    - Given any **two** of pre-order, in-order and post-order you can rebuild the tree uniquely — but pre-order and post-order **alone** are not enough.
 
 ## Combinational Circuits (Adders, Encoders, MUX) (24)
 
@@ -5743,12 +5911,23 @@ Answer: A `multiplexer (MUX)` selects one of many inputs and sends it to a singl
    - `Multiplexer` — in telephone/data communication, many subscriber lines share one trunk line; the MUX picks one channel at a time onto it. Inside a CPU it selects which register feeds the ALU.
    - `Demultiplexer` — at the far end of that trunk line, it sends each channel back to the correct subscriber; in a computer it (as a decoder) takes an address and enables exactly one memory chip.
 
-   ```mermaid
-   flowchart LR
-       A[4 sources] --> M[MUX]
-       M -->|one shared line| D[DEMUX]
-       D --> B[4 destinations]
    ```
+   A MULTIPLEXER and a DEMULTIPLEXER are always used as a pair
+
+     D0 --\                                                  /-- Y0
+     D1 ---\                                                /--- Y1
+     D2 ---/   [ MUX ]  ==== ONE shared line ====  [ DEMUX ] \--- Y2
+     D3 --/      4:1                                   1:4    \-- Y3
+                   ^                                      ^
+                   |                                      |
+              select S1 S0                           select S1 S0
+                   |                                      |
+                   +-------- same select value -----------+
+
+   4 sources   ->   one line   ->   4 destinations
+   ```
+
+   - The pair is always used together: the **MUX combines** many channels onto one line, and the **DEMUX separates** them again at the other end. Both must be given the **same select value at the same time**, or the data arrives at the wrong destination.
    - The pair is always used together: the MUX combines many channels onto one line, and the DEMUX separates them again at the other end. Both must be given the same select value at the same time.
 
 2. **Multiplexing:** *[Titas Gas Assistant Engineer (CSE) 24.05.2024 compact it 418 (ET: BUET)]*
@@ -6786,23 +6965,52 @@ Answer: (Answered in English, as required for IT topics.) The function is
 
 6. **(b) Use Algebraic manipulation to convert the following equation to sum-of-product form: y(z + \bar{w}) + x(\bar{z} + \bar{y})\bar{w} + (zw)(\overline{xy})** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 797 (ET: N/A)]*
 
-   Answer: The expression is F = y(z + w') + x(z' + y')w' + zw(xy)'
 
-   Step 1 — expand each term using the distributive law
-   ```
-   y(z + w')          = yz + yw'
-   x(z' + y')w'       = xz'w' + xy'w'
-   zw(xy)'            = zw(x' + y')        De Morgan: (xy)' = x' + y'
-                      = x'zw + y'zw
-   ```
+   Answer: The expression is
+   $$F = y(z + \bar{w}) + x(\bar{z} + \bar{y})\bar{w} + (zw)(\overline{xy})$$
 
-   Step 2 — collect all product terms (SOP form)
+   The laws used
+   - **Distributive law:** `a(b + c) = ab + ac`
+   - **De Morgan's theorem:** `(xy)' = x' + y'` and `(x + y)' = x'y'`
+
+   Step 1 — expand the first term
    ```
-   F = yz + yw' + xz'w' + xy'w' + x'zw + y'zw
+   y(z + w')  =  yz + yw'            distributive law
    ```
 
-   This is the final Sum-of-Products form. Each term is a product of literals; all terms are ORed together.
-   - No further simplification is guaranteed without a complete minterm list, since variables w, x, y, z appear in non-overlapping combinations across terms.
+   Step 2 — expand the second term
+   ```
+   x(z' + y')w'  =  (xz' + xy')w'    distributive law
+                 =  xz'w' + xy'w'    distributive again
+   ```
+
+   Step 3 — expand the third term, using De Morgan's theorem first
+   ```
+   (xy)'      =  x' + y'             De Morgan
+   zw(xy)'    =  zw(x' + y')
+              =  x'zw + y'zw         distributive law
+   ```
+
+   Step 4 — collect every product term and OR them together
+   $$F = yz + y\bar{w} + x\bar{z}\bar{w} + x\bar{y}\bar{w} + \bar{x}zw + \bar{y}zw$$
+
+   - This is the required **Sum-of-Products (SOP)** form: each term is a **product (AND)** of literals, and all the terms are **summed (ORed)** together.
+
+   Checking the form
+   ```
+   term 1 : y z         - a product of 2 literals
+   term 2 : y w'        - a product of 2 literals
+   term 3 : x z' w'     - a product of 3 literals
+   term 4 : x y' w'     - a product of 3 literals
+   term 5 : x' z w      - a product of 3 literals
+   term 6 : y' z w      - a product of 3 literals
+   all six ORed together  ->  valid SOP
+   ```
+
+   Points to note
+   - The question asks only to **convert to SOP**, not to minimise. SOP form and **minimal** SOP form are different things: minimising would require expanding every term to canonical minterms over `w, x, y, z` and then using a 4-variable K-map.
+   - **SOP vs POS:** a Sum of Products is an OR of ANDs (`AB + CD`); a Product of Sums is an AND of ORs (`(A+B)(C+D)`). Read which one the question wants.
+   - **De Morgan's theorem is the step most often skipped.** `(xy)'` is **not** `x'y'` — it is `x' + y'`. The bar over a product becomes a **sum** of bars, and vice versa.
 
 7. **Simplify the Boolean expression as possible: AB\bar{C}D + ABCD + \bar{A}BD** *[APSCL Assistant Engineer (ICT/MIS) 12.11.2021 compact it 867 (ET: BUET)]*
 
@@ -7070,28 +7278,58 @@ Answer: The expression is
 
 11. **(a) Simplify the following Boolean expression: (x+y+xy)(x+z)** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 890-891 (ET: N/A)]*
 
-    Answer: The expression is `(x + y + xy)(x + z)`.
 
-    Step 1 - simplify the first bracket
+    Answer: Simplify `(x + y + xy)(x + z)`.
+
+    Step 1 — simplify the first bracket
     ```
        x + y + xy
-       = x + y(1 + x)      // factor y out of y + xy
-       = x + y·1           // 1 + x = 1 (identity/annulment law)
-       = x + y
+     = x + y(1 + x)       factor y out of  y + xy
+     = x + y . 1          because 1 + x = 1   (annulment law for OR)
+     = x + y
+    ```
+    - A shorter route to the same place is the **absorption law**: `y + xy = y`, so `x + y + xy = x + y` directly.
+
+    Step 2 — multiply out the two brackets
+    ```
+       (x + y)(x + z)
+     = xx + xz + xy + yz        distributive law
+     = x  + xz + xy + yz        because xx = x   (idempotent law)
+     = x(1 + z + y) + yz        factor x out of the first three terms
+     = x . 1 + yz               because 1 + z + y = 1
+     = x + yz
     ```
 
-    Step 2 - simplify `(x + y)(x + z)` using the standard absorption identity
-    ```
-       (x + y)(x + z) = xx + xz + xy + yz
-                      = x + xz + xy + yz      // xx = x
-                      = x(1 + z + y) + yz     // factor x out
-                      = x·1 + yz              // 1 + z + y = 1
-                      = x + yz
-    ```
+    **Final answer:** `(x + y + xy)(x + z) = x + yz`
 
-    Final answer
-    - `(x + y + xy)(x + z) = x + yz`
-    - This is the well-known distribution identity `(x + y)(x + z) = x + yz`, used directly once the first bracket is reduced to `x + y`.
+    Verification by truth table
+
+| x | y | z | `x+y+xy` | `x+z` | product | `x + yz` |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | **0** | **0** |
+| 0 | 0 | 1 | 0 | 1 | **0** | **0** |
+| 0 | 1 | 0 | 1 | 0 | **0** | **0** |
+| 0 | 1 | 1 | 1 | 1 | **1** | **1** |
+| 1 | 0 | 0 | 1 | 1 | **1** | **1** |
+| 1 | 0 | 1 | 1 | 1 | **1** | **1** |
+| 1 | 1 | 0 | 1 | 1 | **1** | **1** |
+| 1 | 1 | 1 | 1 | 1 | **1** | **1** |
+
+    - The last two columns match in all 8 rows, so the simplification is correct.
+
+    The laws used
+
+| Law | Statement |
+|---|---|
+| Absorption | `y + xy = y` and `y(y + x) = y` |
+| Annulment (OR) | `1 + x = 1` |
+| Idempotent | `xx = x` and `x + x = x` |
+| Distributive | `x(y + z) = xy + xz` |
+| **Distribution (the useful identity)** | **`(x + y)(x + z) = x + yz`** |
+
+    Points to note
+    - The identity **`(x + y)(x + z) = x + yz`** is worth memorising — it is the OR-form of the distributive law and has no equivalent in ordinary algebra, where `(x+y)(x+z) ≠ x + yz`.
+    - Simplification matters practically: `x + yz` needs **one AND and one OR gate**, while the original expression needs five gates. Fewer gates means lower cost, less power and less propagation delay.
 
 12. **Simply the following function: ABCD + \bar{A}BD + AB\bar{C}D** *[DPDC ( Technical part) JAM (ICT) 2020 compact it 972 (ET: BUET)]*
 
@@ -8997,39 +9235,125 @@ Answer: 2's complement is the standard way computers store negative numbers. The
 
 2. **X = 00110, Y = 11100 are represented in 5-bit signed 2's complement system. Then their sum X + Y in 6-bit signed 2's complemented representation is? (05)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 310]]*
 
-Answer:
-    Step 1: Determine Decimal Values:
-    - $X = 00110_2 \implies$ Sign bit is $0$ (Positive) $\implies +(0110_2) = +6_{10}$.
-    - $Y = 11100_2 \implies$ Sign bit is $1$ (Negative).
-      To find magnitude, take 2's complement: Invert bits ($00011$) $+ 1 = 00100_2 = 4_{10}$.
-      So $Y = -4_{10}$.
 
-    Step 2: Calculate Sum:
-    $$X + Y = +6 + (-4) = +2_{10}$$
+    Answer: **The answer is `000010`.**
 
-    Step 3: Represent $+2_{10}$ in 6-bit Signed 2's Complement:
-    - $+2_{10} = 000010_2$.
-    - (Using 6-bit binary sign-extension addition: $000110 + 111100 = 1000010 \implies$ discard overflow carry bit $\implies$ 000010).
+    What 2's complement representation means
+    - The **leftmost bit is the sign bit**: `0` = positive, `1` = negative.
+    - For a **negative** number, the magnitude is found by taking the **2's complement** — invert every bit, then add 1.
 
-    Final Answer: 000010
+    Step 1 — find the decimal value of X
+    ```
+    X = 00110   sign bit = 0  ->  POSITIVE
+    magnitude   = 0110  =  4 + 2  =  6
+    X = +6
+    ```
+
+    Step 2 — find the decimal value of Y
+    ```
+    Y = 11100   sign bit = 1  ->  NEGATIVE
+    take the 2's complement to get the magnitude:
+        invert 11100  ->  00011
+        add 1         ->  00100  =  4
+    Y = -4
+    ```
+
+    Step 3 — add them
+    $$X + Y = (+6) + (-4) = +2$$
+
+    Step 4 — write +2 in **6-bit** signed 2's complement
+    ```
+    +2  =  000010
+    ```
+
+    Verification — do the addition directly in binary
+    ```
+    Sign-extend both to 6 bits (copy the sign bit leftward):
+        X = 00110  ->  000110
+        Y = 11100  ->  111100
+
+          000110
+        + 111100
+        ---------
+        1000010        7 bits
+         ^
+         discard this carry out of the sign position
+
+        =  000010   =  +2        correct
+    ```
+    - **Sign extension** is what makes this work: a positive number is padded with `0`s and a negative number with `1`s. Padding `Y` with a `0` instead would turn −4 into +28 and give the wrong answer.
+
+    **Final answer: `000010`**
+
+    Points to note
+    - In 2's complement, **addition and subtraction use the same circuit** — there is no separate "subtract" hardware, and no separate `+0` and `−0`. That is exactly why computers use it instead of sign-magnitude or 1's complement.
+    - The carry out of the sign bit is **discarded**, and on its own it does **not** mean overflow. Real overflow is detected when the carry **into** the sign bit differs from the carry **out** of it — which does not happen here.
+    - Range check: an `n`-bit 2's complement number spans `−2ⁿ⁻¹ … +2ⁿ⁻¹ − 1`. For 6 bits that is **−32 to +31**, and +2 fits comfortably.
 
 3. **Convert the following octal number into decimal and hexadecimal: (651.124)_8.** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 397]]*
 
-Answer:
 
-    1. Conversion to Decimal:
-    $$\text{Integer part: } 6 \times 8^2 + 5 \times 8^1 + 1 \times 8^0 = 6 \times 64 + 5 \times 8 + 1 = 384 + 40 + 1 = 425$$
-    $$\text{Fractional part: } 1 \times 8^{-1} + 2 \times 8^{-2} + 4 \times 8^{-3} = \frac{1}{8} + \frac{2}{64} + \frac{4}{512} = 0.125 + 0.03125 + 0.0078125 = 0.1640625$$
-    - Decimal Value: $(425.1640625)_{10}$
+    Answer: Convert **(651.124)₈** to decimal and to hexadecimal.
 
-    2. Conversion to Hexadecimal:
-    - Convert each octal digit to 3-bit binary:
-      $$6 \to 110, \quad 5 \to 101, \quad 1 \to 001, \quad . \quad 1 \to 001, \quad 2 \to 010, \quad 4 \to 100$$
-      $$(651.124)_8 = (110101001.001010100)_2$$
-    - Regroup into 4-bit nibbles:
-      - Integer: $0001 \quad 1010 \quad 1001 \implies 1 \quad \text{A} \quad 9$
-      - Fractional: $0010 \quad 1010 \quad 1000 \implies 2 \quad \text{A} \quad 8$
-    - Hexadecimal Value: $(1\text{A}9.2\text{A}8)_{16}$ (or $(1\text{A}9.2\text{A})_{16}$)
+    **1. Octal → Decimal** — use positional weights, powers of 8
+    ```
+    Integer part:
+      6 x 8^2  +  5 x 8^1  +  1 x 8^0
+    = 6 x 64   +  5 x 8    +  1 x 1
+    = 384      +  40       +  1
+    = 425
+
+    Fractional part:
+      1 x 8^-1  +  2 x 8^-2  +  4 x 8^-3
+    = 1/8       +  2/64      +  4/512
+    = 0.125     +  0.03125   +  0.0078125
+    = 0.1640625
+    ```
+    - **Decimal value = `(425.1640625)₁₀`**
+
+    **2. Octal → Hexadecimal** — go through binary, because 8 = 2³ and 16 = 2⁴
+
+    Step A — replace each octal digit with **3 bits**
+    ```
+      6    5    1   .   1    2    4
+     110  101  001  .  001  010  100
+
+    (651.124)8 = (110101001.001010100)2
+    ```
+
+    Step B — regroup into **4-bit** nibbles, **outward from the binary point**
+    - Integer part: group **right to left**, pad the **left** with zeros.
+    - Fractional part: group **left to right**, pad the **right** with zeros.
+    ```
+    integer   110101001  ->  0001 1010 1001  ->  1   A   9
+                              ^^^^ padded left
+
+    fraction  .001010100 ->  .0010 1010 0000 ->  .2  A   0
+                                        ^^^^ padded RIGHT
+    ```
+    - **Hexadecimal value = `(1A9.2A0)₁₆ = (1A9.2A)₁₆`** — the trailing zero may be dropped, exactly as a trailing zero is dropped in decimal.
+
+    Verification of the fraction, directly from decimal
+    ```
+    0.1640625 x 16 = 2.625   -> digit 2, carry 0.625
+    0.625     x 16 = 10.0    -> digit A, remainder 0  -> stop
+
+    0.1640625 = 0.2A (hex)     confirms the regrouping above
+    ```
+
+    Summary
+
+| Base | Value |
+|---|---|
+| Octal | `(651.124)₈` |
+| Binary | `(110101001.001010100)₂` |
+| **Decimal** | **`(425.1640625)₁₀`** |
+| **Hexadecimal** | **`(1A9.2A)₁₆`** |
+
+    Points to note
+    - **The padding direction is where marks are lost.** The integer part pads on the **left** and the fractional part pads on the **right**, because in both cases the padding must be the side **away** from the binary point — adding zeros there does not change the value.
+    - Going through **binary** is always faster than octal → decimal → hexadecimal, because 3 and 4 both divide evenly into powers of 2. Never convert through decimal unless the question asks for the decimal value anyway.
+    - Quick check: 425 ÷ 16 = 26 remainder 9; 26 ÷ 16 = 1 remainder 10 (A); 1 ÷ 16 = 0 remainder 1 → **1A9** ✓
 
 ## Finite State Machines (FSM) (1)
 
@@ -9067,15 +9391,24 @@ Answer: The number of flip-flops needed depends on the number of **distinct stat
    ```
 
    State diagram (compressed)
-   ```mermaid
-   stateDiagram-v2
-       [*] --> RED_1
-       RED_1 --> RED_2 : clock
-       RED_2 --> RED_10 : ... 10 states total
-       RED_10 --> YELLOW_1 : clock
-       YELLOW_1 --> YELLOW_4 : ... 4 states total
-       YELLOW_4 --> GREEN_1 : clock
-       GREEN_1 --> GREEN_8 : ... 8 states total
-       GREEN_8 --> RED_1 : clock
+   ```
+   State diagram (compressed - 22 states in one cycle, one state per 10 seconds)
+
+        [start]
+           |
+           v
+      +--> RED_1 -> RED_2 -> ... -> RED_10        10 states, 100 s
+      |                                 |
+      |                                 v
+      |    YELLOW_1 -> ... -> YELLOW_4             4 states,  40 s
+      |                           |
+      |                           v
+      |    GREEN_1 -> ... -> GREEN_8               8 states,  80 s
+      |                          |
+      +--------------------------+
+                 (back to RED_1)
+
+   Every transition is driven by ONE input: the clock tick.
+   Total = 10 + 4 + 8 = 22 states, so ceil(log2 22) = 5 flip-flops.
    ```
    - Common mistake: answering `3` flip-flops (one per colour) — the only input is the clock, so the FSM must count ticks within a colour, giving 22 states, not 3.
