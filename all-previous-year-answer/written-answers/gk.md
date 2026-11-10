@@ -1722,104 +1722,220 @@ Answer: **ঢাকা, বাংলাদেশ** — সদর দপ্তর
 
 1. **সবুজ গ্রিন হাউস গ্যাসের প্রভাবের LDC এর ভূমিকা কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
 
-Answer:
-   - নগণ্য নির্গমন: স্বল্পোন্নত দেশগুলো (LDC) বৈশ্বিক গ্রিনহাউস গ্যাস নির্গমনের মাত্র ১%-এরও কম অংশের জন্য দায়ী।
-   - চরম ঝুঁকিপূর্ণ শিকার: ভৌগোলিক অবস্থান ও আর্থিক সীমাবদ্ধতার কারণে জলবায়ু পরিবর্তনজনিত দুর্যোগ (বন্যা, ঘূর্ণিঝড়, খরা, সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি)-র প্রথম ও প্রধান শিকারে পরিণত হচ্ছে এলডিসি দেশগুলো।
-   - আন্তর্জাতিক প্ল্যাটফর্মে ভূমিকা: এলডিসি গ্রুপ কপ (COP) সম্মেলনে জলবায়ু ক্ষতিপূরণ (Loss and Damage Fund), অভিযোজন তহবিল এবং প্রযুক্তি স্থানান্তরের জন্য জোরালো দাবি উপস্থাপন করে।
+
+Answer: এলডিসিগুলোর ভূমিকা একটি **প্যারাডক্স** — তারা সমস্যা তৈরিতে প্রায় কোনো ভূমিকাই রাখে না, কিন্তু ক্ষতির বোঝা সবচেয়ে বেশি বহন করে এবং বিচার চাওয়ার ক্ষেত্রে সবচেয়ে উচ্চকণ্ঠ।
+
+- **নির্গমনে ভূমিকা প্রায় শূন্য:** বিশ্বের **৪৫টির মতো স্বল্পোন্নত দেশে** মানবজাতির প্রায় **১৩ শতাংশ মানুষ** বাস করে, অথচ বৈশ্বিক গ্রিনহাউস গ্যাস নির্গমনে তাদের অংশ **১ শতাংশেরও কম**। মাথাপিছু নির্গমন উন্নত দেশগুলোর তুলনায় বহুগুণ কম।
+- **ক্ষতির শিকার সবচেয়ে বেশি:** নিচু উপকূল, মৌসুমি বৃষ্টিনির্ভর কৃষি, দুর্বল অবকাঠামো ও সীমিত অর্থ — এই চারটি কারণে বন্যা, ঘূর্ণিঝড়, খরা, লবণাক্ততা ও সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধির প্রথম ও সবচেয়ে বড় আঘাত তাদের ওপরেই পড়ে।
+- **আলোচনার টেবিলে ভূমিকা (এটাই মূল ভূমিকা):** এলডিসিগুলো জাতিসংঘের জলবায়ু সম্মেলনে **‘LDC Group’** নামে একটি যৌথ দরকষাকষি জোট হিসেবে কাজ করে। তাদের মূল দাবিগুলো —
+  - **ক্ষতিপূরণ:** **Loss and Damage Fund** — যে ক্ষতি আর ঠেকানো যায় না, তার জন্য তহবিল (COP27-এ নীতিগত সিদ্ধান্ত, COP28-এ চালু)।
+  - **অভিযোজন অর্থায়ন:** শুধু নির্গমন কমানো (mitigation) নয়, মানিয়ে নেওয়ার (adaptation) জন্যও সমান অর্থ।
+  - **প্রযুক্তি হস্তান্তর ও সক্ষমতা বৃদ্ধি**, এবং **ঋণ নয়, অনুদান** আকারে সহায়তা।
+  - **‘কমন বাট ডিফারেনশিয়েটেড রেসপনসিবিলিটি’ (CBDR)** নীতির স্বীকৃতি — অর্থাৎ দায় সবার, কিন্তু সমান নয়।
+- **নৈতিক শক্তি:** নিজেরা দূষণ না করেও ভুক্তভোগী হওয়ায় এলডিসিগুলোর দাবির পেছনে একটি শক্ত **নৈতিক যুক্তি** থাকে, যা আলোচনায় তাদের প্রকৃত অর্থনৈতিক ওজনের চেয়ে বেশি প্রভাব দেয়।
+- **বাংলাদেশ** দীর্ঘদিন এই গ্রুপের অন্যতম সক্রিয় কণ্ঠস্বর; ২০২০-২০২২ মেয়াদে বাংলাদেশ **Climate Vulnerable Forum (CVF)**-এর সভাপতিত্বও করেছে।
 
 2. **SDG কী? এর কয়টি লক্ষ্যমাত্রা রয়েছে? যে কোন ১০টি লক্ষ্যমাত্রার নাম লিখুন।** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1358 (ET: N/A)]*
 
+
 Answer:
-   - SDG (Sustainable Development Goals): জাতিসংঘ ঘোষিত ২০১৬-২০৩০ মেয়াদি ১৭টি সার্বজনীন টেকসই উন্নয়ন লক্ষ্যমাত্রা। এতে মোট ১৭টি গোল এবং ১৬৯টি সুনির্দিষ্ট লক্ষ্য (Targets) রয়েছে।
-   - ১০টি লক্ষ্যমাত্রার নাম:
-     - ১. দারিদ্র্য বিলুপ্তি (No Poverty)
-     - ২. ক্ষুধা মুক্তি (Zero Hunger)
-     - ৩. সুস্বাস্থ্য ও কল্যাণ (Good Health and Well-being)
-     - ৪. গুণগত শিক্ষা (Quality Education)
-     - ৫. জেন্ডার সমতা (Gender Equality)
-     - ৬. নিরাপদ পানি ও স্যানিটেশন (Clean Water and Sanitation)
-     - ৭. সাশ্রয়ী ও দূষণমুক্ত জ্বালানি (Affordable and Clean Energy)
-     - ৮. শোভন কাজ ও অর্থনৈতিক প্রবৃদ্ধি (Decent Work and Economic Growth)
-     - ৯. শিল্প, উদ্ভাবন ও অবকাঠামো (Industry, Innovation and Infrastructure)
-     - ১০. অসমতা হ্রাস (Reduced Inequalities)
+
+**SDG কী:** **Sustainable Development Goals (টেকসই উন্নয়ন অভীষ্ট)** হলো জাতিসংঘের গৃহীত একটি বৈশ্বিক উন্নয়ন পরিকল্পনা, যা **২০১৫ সালের সেপ্টেম্বরে** ‘Transforming Our World: the 2030 Agenda for Sustainable Development’ নামে গৃহীত হয় এবং **২০১৬ সালের ১ জানুয়ারি** থেকে কার্যকর হয়। মেয়াদ **২০১৬–২০৩০**। এটি আগের **MDG (Millennium Development Goals, ২০০০–২০১৫)**-এর উত্তরসূরি, তবে MDG ছিল মূলত উন্নয়নশীল দেশের জন্য, আর **SDG সব দেশের জন্য প্রযোজ্য**।
+
+**লক্ষ্যমাত্রার সংখ্যা:** মোট **১৭টি গোল (Goals)** এবং তার অধীনে **১৬৯টি টার্গেট (Targets)**, যেগুলোর অগ্রগতি মাপা হয় প্রায় **২৩১টি সূচক (Indicators)** দিয়ে।
+
+**১০টি লক্ষ্যমাত্রার নাম:**
+
+| # | লক্ষ্য (বাংলা) | English |
+|---|---|---|
+| ১ | দারিদ্র্যের অবসান | No Poverty |
+| ২ | ক্ষুধামুক্তি | Zero Hunger |
+| ৩ | সুস্বাস্থ্য ও কল্যাণ | Good Health and Well-being |
+| ৪ | মানসম্মত শিক্ষা | Quality Education |
+| ৫ | লিঙ্গ সমতা | Gender Equality |
+| ৬ | বিশুদ্ধ পানি ও স্যানিটেশন | Clean Water and Sanitation |
+| ৭ | সাশ্রয়ী ও পরিচ্ছন্ন জ্বালানি | Affordable and Clean Energy |
+| ৮ | শোভন কাজ ও অর্থনৈতিক প্রবৃদ্ধি | Decent Work and Economic Growth |
+| ৯ | শিল্প, উদ্ভাবন ও অবকাঠামো | Industry, Innovation and Infrastructure |
+| ১০ | অসমতা হ্রাস | Reduced Inequalities |
+
+- বাকি সাতটি: **১১.** টেকসই নগর ও জনপদ, **১২.** দায়িত্বশীল ভোগ ও উৎপাদন, **১৩.** জলবায়ু কর্মসূচি, **১৪.** জলজ জীবন, **১৫.** স্থলজ জীবন, **১৬.** শান্তি, ন্যায়বিচার ও শক্তিশালী প্রতিষ্ঠান, **১৭.** অভীষ্ট অর্জনে অংশীদারিত্ব।
+- **মূল স্লোগান:** *“Leave No One Behind”* — কাউকে পিছিয়ে রাখা যাবে না।
 
 3. **বিশ্বায়ন প্রক্রিয়ার মূল চালিকা শক্তি (Driving Forces of Globalization) গুলো কী কী?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
-Answer:
-    - ১. তথ্য ও যোগাযোগ প্রযুক্তি (ICT): ইন্টারনেট, স্যাটেলাইট ও টেলিযোগাযোগের মাধ্যমে তাৎক্ষণিক বৈশ্বিক তথ্য আদান-প্রদান।
-    - ২. আন্তর্জাতিক বাণিজ্য উদারীকরণ: মুক্ত বাণিজ্য চুক্তি ও বিশ্ব বাণিজ্য সংস্থার (WTO) মাধ্যমে শুল্ক হ্রাস।
-    - ৩. বহুজাতিক কর্পোরেশন (MNCs): উৎপাদন ও সাপ্লাই চেইনের বিশ্বায়ন।
-    - ৪. আর্থিক বাজারের একীভূতকরণ: পুঁজি, শেয়ার ও রেমিট্যান্সের অবাধ আন্তঃসীমান্ত প্রবাহ।
-    - ৫. উন্নত পরিবহন নেটওয়ার্ক: বিমান ও কন্টেইনার শিপিংয়ের মাধ্যমে পণ্যের দ্রুত পরিবহন।
+
+Answer: বিশ্বায়ন মানে পণ্য, পুঁজি, মানুষ, প্রযুক্তি ও তথ্যের অবাধ আন্তঃসীমান্ত চলাচলের মাধ্যমে বিশ্বের দেশগুলোর পরস্পরনির্ভরতা বেড়ে যাওয়া। এর পেছনের মূল চালিকা শক্তিগুলো —
+
+| # | চালিকা শক্তি | কীভাবে কাজ করে |
+|---|---|---|
+| ১ | **তথ্য ও যোগাযোগ প্রযুক্তি (ICT)** | ইন্টারনেট, স্যাটেলাইট, অপটিক্যাল ফাইবার ও মোবাইল নেটওয়ার্ক — দূরত্বের খরচ প্রায় শূন্যে নামিয়ে এনেছে। ঢাকায় বসে লন্ডনের কাজ করা এখন সম্ভব |
+| ২ | **পরিবহন বিপ্লব** | **কন্টেইনারাইজেশন**, বড় কার্গো জাহাজ ও সস্তা বিমান পরিবহন পণ্য পরিবহনের খরচ ব্যাপকভাবে কমিয়েছে |
+| ৩ | **বাণিজ্য উদারীকরণ** | **GATT → WTO** (১৯৯৫) এর অধীনে শুল্ক হ্রাস, কোটা অপসারণ, FTA ও আঞ্চলিক ব্লক (EU, ASEAN, NAFTA/USMCA) |
+| ৪ | **বহুজাতিক কোম্পানি (MNC)** | উৎপাদন ভেঙে বিভিন্ন দেশে ছড়িয়ে দেওয়া — **গ্লোবাল ভ্যালু চেইন**; নকশা এক দেশে, যন্ত্রাংশ আরেক দেশে, সংযোজন তৃতীয় দেশে |
+| ৫ | **আর্থিক বাজারের একীভবন** | পুঁজির অবাধ চলাচল, বৈদেশিক বিনিয়োগ (FDI), শেয়ারবাজার, রেমিট্যান্স ও ডিজিটাল পেমেন্ট |
+| ৬ | **রাজনৈতিক পরিবর্তন** | স্নায়ুযুদ্ধের অবসান (১৯৯১), চীনের অর্থনৈতিক উন্মুক্তকরণ (১৯৭৮), ভারতের উদারীকরণ (১৯৯১) — বিশাল নতুন বাজার যুক্ত হয়েছে |
+| ৭ | **শ্রমের অভিবাসন** | কর্মসংস্থানের খোঁজে সীমান্ত পেরোনো, যা দক্ষতা ও রেমিট্যান্স দুই-ই ছড়ায় |
+| ৮ | **সাংস্কৃতিক বিস্তার** | গণমাধ্যম, বিনোদন, সামাজিক মাধ্যম ও অভিন্ন ভোগ্যপণ্যের সংস্কৃতি চাহিদাকে একরূপ করে তোলে |
+
+- **মনে রাখুন:** প্রথম তিনটি (প্রযুক্তি, পরিবহন, নীতিগত উদারীকরণ) হলো **মৌলিক চালক**; বাকিগুলো মূলত এদেরই ফলাফল ও বিস্তার।
 
 4. **"সবুজ অর্থনীতি" কাকে বলে? কার্ল বুরকাতের মতে সবুজ অর্থনীতি কয়টি বিষয়ের উপর নির্ভর করে? কী কী?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
+
 Answer:
-    - সবুজ অর্থনীতি (Green Economy): যে অর্থনৈতিক কর্মকাণ্ড পরিবেশগত ঝুঁকি এবং কার্বন নির্গমন উল্লেখযোগ্য হারে হ্রাস করে টেকসই উন্নয়ন নিশ্চিত করে, তাকে সবুজ অর্থনীতি বলে।
-    - কার্ল বুরকাতের মতে ৬টি বিষয়ের উপর নির্ভর করে:
-      - ১. নবায়নযোগ্য জ্বালানি (Renewable Energy)
-      - ২. সবুজ ভবন ও নির্মাণ (Green Buildings)
-      - ৩. টেকসই পরিবহন ব্যবস্থা (Sustainable Transport)
-      - ৪. পানি ব্যবস্থাপনা (Water Management)
-      - ৫. বর্জ্য ব্যবস্থাপনা ও পুনর্ব্যবহার (Waste Management)
-      - ৬. টেকসই ভূমি ও কৃষি ব্যবস্থাপনা (Land Management)
+
+**সবুজ অর্থনীতি (Green Economy):** জাতিসংঘ পরিবেশ কর্মসূচি (UNEP)-এর সংজ্ঞা অনুযায়ী, সবুজ অর্থনীতি হলো এমন অর্থনীতি যা **মানুষের জীবনমান ও সামাজিক ন্যায্যতা বাড়ায়**, অথচ একই সঙ্গে **পরিবেশগত ঝুঁকি ও প্রাকৃতিক সম্পদের ঘাটতি উল্লেখযোগ্যভাবে কমায়**। সহজ কথায় — **কম কার্বন, সম্পদের দক্ষ ব্যবহার এবং সবার জন্য অন্তর্ভুক্তিমূলক** অর্থনীতি। এখানে প্রবৃদ্ধি আর পরিবেশ ধ্বংসকে আলাদা করে ফেলা (decoupling) হয়।
+
+**কার্ল বুরকার্টের (Karl Burkart) মতে — ৬টি বিষয়:**
+
+| # | খাত | ব্যাখ্যা |
+|---|---|---|
+| ১ | **নবায়নযোগ্য জ্বালানি** (Renewable Energy) | সৌর, বায়ু, ভূতাপীয়, জলবিদ্যুৎ, বায়োগ্যাস |
+| ২ | **সবুজ ভবন** (Green Buildings) | জ্বালানি-সাশ্রয়ী নকশা, পরিবেশবান্ধব নির্মাণসামগ্রী, LEED সনদ |
+| ৩ | **টেকসই পরিবহন** (Sustainable Transport) | বৈদ্যুতিক যান, গণপরিবহন, সাইকেল, রেল |
+| ৪ | **পানি ব্যবস্থাপনা** (Water Management) | পানি সংরক্ষণ, পরিশোধন, বৃষ্টির পানি সংগ্রহ, অপচয় রোধ |
+| ৫ | **বর্জ্য ব্যবস্থাপনা** (Waste Management) | পুনর্ব্যবহার, কম্পোস্টিং, বর্জ্য থেকে শক্তি, চক্রাকার অর্থনীতি |
+| ৬ | **ভূমি ব্যবস্থাপনা** (Land Management) | জৈব কৃষি, বনায়ন, মাটির উর্বরতা রক্ষা, জীববৈচিত্র্য সংরক্ষণ |
+
+- এই ছয় খাতকেই বলা হয় **‘সবুজ অর্থনীতির ছয় স্তম্ভ’** এবং এগুলোতে সৃষ্ট কর্মসংস্থানকে বলা হয় **গ্রিন জবস**।
+- মনে রাখার সহজ সূত্র: **জ্বালানি – ভবন – পরিবহন – পানি – বর্জ্য – ভূমি**।
 
 5. **What is the difference between a Green Economy and a Blue Economy?** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 313 (ET: N/A)]*
 
-Answer:
-    - Green Economy: Focuses on terrestrial sustainable development, reducing environmental risks through low-carbon industrialization, renewable energy (solar, wind), energy-efficient buildings, and waste recycling.
-    - Blue Economy: Focuses specifically on the sustainable use of ocean, marine, and coastal resources for economic growth (fisheries, offshore oil/gas, marine biotechnology, maritime trade, and eco-tourism) while preserving marine ecosystems.
+
+Answer: Both aim at **sustainable development**, but they differ in **where** the economic activity happens — on land or in the water.
+
+| Point | **Green Economy** | **Blue Economy** |
+|---|---|---|
+| **Domain** | Land-based (terrestrial) activity | Ocean, sea, coastal and inland water resources |
+| **Core idea** | Growth with **low carbon emissions**, efficient resource use and social fairness | Sustainable use of **marine resources** for growth, jobs and food, while keeping the ocean healthy |
+| **Main sectors** | Renewable energy, green buildings, clean transport, organic farming, recycling, forestry | Fisheries and aquaculture, shipping and ports, offshore oil and gas, marine renewable energy, sea-salt, marine biotechnology, coastal tourism |
+| **Key threat it fights** | Air pollution, carbon emissions, deforestation, land degradation | Overfishing, marine plastic pollution, oil spills, coral bleaching, coastal erosion |
+| **Promoted by** | **UNEP** (term popularised around the 2012 Rio+20 conference) | Highlighted at **Rio+20** and pushed by small island states and coastal nations |
+
+- **Simple way to remember:** green economy = **"sustainability on land"**; blue economy = **"sustainability at sea"**. The blue economy is often described as *the green economy applied to the ocean*.
+- **Why it matters for Bangladesh:** after winning maritime boundary cases against **Myanmar (2012)** and **India (2014)**, Bangladesh gained about **118,813 sq km** of sea area. The blue economy is therefore a national priority — fisheries, port services, ship-breaking, offshore gas and coastal tourism.
+- The two are **not rivals**; they overlap. Offshore wind power, for example, belongs to both.
 
 6. **অর্থনৈতিক কূটনীতি (Economic Diplomacy) কী? বাংলাদেশের অর্থনৈতিক কূটনীতি (Economic Diplomacy) এর চ্যালেঞ্জসমূহ কী কী?** *[সাধারণ জ্ঞান: আন্তর্জাতিক বিষয়াবলি, বিষয় কোড: ১০৪, মান: ৪০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
+
 Answer:
-    - অর্থনৈতিক কূটনীতি: জাতীয় অর্থনৈতিক সমৃদ্ধি অর্জনের লক্ষ্যে আন্তর্জাতিক অঙ্গনে বাণিজ্য প্রসার, সরাসরি বৈদেশিক বিনিয়োগ (FDI) আকর্ষণ, নতুন শ্রমবাজার অনুসন্ধান এবং অর্থনৈতিক চুক্তি সম্পাদনে রাষ্ট্রীয় কূটনীতির কৌশলগত প্রয়োগকে অর্থনৈতিক কূটনীতি বলে।
-    - বাংলাদেশের প্রধান চ্যালেঞ্জসমূহ:
-      - ২০২৬ সালে এলডিসি (LDC) থেকে উত্তরণের পর উন্নত দেশগুলোর শুল্কমুক্ত ও কোটামুক্ত বাজার সুবিধা হারানো।
-      - রপ্তানি আয়ের ক্ষেত্রে একক পণ্যের (তৈরি পোশাক) ওপর অতিরিক্ত নির্ভরতা।
-      - দক্ষ মানবসম্পদের ঘাটতি এবং প্রচলিত শ্রমবাজারগুলোতে ভিসা জটিলতা।
-      - বিদেশি বিনিয়োগ আকর্ষণে জটিল আমলাতান্ত্রিক দীর্ঘসূত্রিতা ও লজিস্টিক দুর্বলতা।
+
+**অর্থনৈতিক কূটনীতি (Economic Diplomacy):** জাতীয় অর্থনৈতিক স্বার্থ রক্ষা ও সমৃদ্ধি অর্জনের জন্য কূটনৈতিক হাতিয়ার ব্যবহার করাকে অর্থনৈতিক কূটনীতি বলে। সনাতন কূটনীতি যেখানে রাজনীতি ও নিরাপত্তা নিয়ে কাজ করে, অর্থনৈতিক কূটনীতি সেখানে কাজ করে — **রপ্তানি বাজার খোঁজা, বিদেশি বিনিয়োগ (FDI) আকর্ষণ, নতুন শ্রমবাজার সৃষ্টি, প্রযুক্তি ও উন্নয়ন সহায়তা আদায়, এবং বাণিজ্য চুক্তি (FTA/PTA/CEPA) সম্পাদন** নিয়ে। দূতাবাসগুলোতে নিযুক্ত **বাণিজ্যিক কাউন্সেলর (commercial counsellor)** এর প্রধান বাস্তব হাতিয়ার।
+
+**বাংলাদেশের চ্যালেঞ্জসমূহ:**
+
+- **এলডিসি উত্তরণ:** বাংলাদেশ **২০২৬ সালের ২৪ নভেম্বর** স্বল্পোন্নত দেশের তালিকা থেকে বেরোনোর কথা ছিল; প্রস্তুতির জন্য বাড়তি সময় চেয়ে আবেদনের পর জাতিসংঘ সাধারণ পরিষদ উত্তরণের তারিখ **২০২৯ সালের ২৪ নভেম্বর** পর্যন্ত **তিন বছর পিছিয়ে** দিয়েছে। উত্তরণের পর **শুল্কমুক্ত-কোটামুক্ত (DFQF)** বাজারসুবিধা ও ওষুধশিল্পের **ট্রিপস (TRIPS)** ছাড় হারানোর ঝুঁকি থেকেই যাচ্ছে।
+- **একক পণ্যনির্ভরতা:** রপ্তানি আয়ের প্রায় **৮০–৮৪ শতাংশই তৈরি পোশাক** — পণ্য ও বাজার বহুমুখীকরণ এখনো দুর্বল।
+- **চুক্তির ঘাটতি:** বাংলাদেশের কার্যকর **এফটিএ প্রায় নেই** বললেই চলে, অথচ প্রতিযোগী দেশগুলো একের পর এক চুক্তি করে ফেলছে।
+- **শ্রমবাজারের ঝুঁকি:** মধ্যপ্রাচ্যের কয়েকটি দেশের ওপর অতিনির্ভরতা, অদক্ষ শ্রমিকের আধিক্য, ভিসা ও নিয়োগ-জটিলতা এবং মজুরি কম।
+- **বিনিয়োগ পরিবেশ:** আমলাতান্ত্রিক জটিলতা, জ্বালানি সংকট, বন্দরের দীর্ঘ লিড-টাইম, দুর্বল **Ease of Doing Business** অবস্থান।
+- **প্রাতিষ্ঠানিক দুর্বলতা:** পররাষ্ট্র মন্ত্রণালয়, বাণিজ্য মন্ত্রণালয় ও বিডা-এর মধ্যে সমন্বয়ের ঘাটতি এবং দূতাবাসে প্রশিক্ষিত বাণিজ্য-কূটনীতিকের স্বল্পতা।
+- **বহিঃস্থ ধাক্কা:** বৈশ্বিক মূল্যস্ফীতি, ডলার সংকট, রিজার্ভের চাপ ও ভূরাজনৈতিক উত্তেজনা।
+
+*(তথ্য হালনাগাদ: ২০২৬।)*
 
 7. **জলবায়ু পরিবর্তন সমস্যা মোকাবেলায় G-7 এর ভূমিকা কী?** *[সাধারণ জ্ঞান: আন্তর্জাতিক বিষয়াবলি, বিষয় কোড: ১০৪, মান: ৪০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
-Answer:
-    - নির্গমন হ্রাস প্রতিশ্রুতি: ২০৫০ সালের মধ্যে নেট জিরো কার্বন নির্গমন অর্জনে কয়লাভিত্তিক বিদ্যুৎ কেন্দ্র বন্ধের অঙ্গীকার।
-    - জলবায়ু অর্থায়ন: উন্নয়নশীল দেশগুলোর জন্য প্রতি বছর ১০০ বিলিয়ন ডলার জলবায়ু সহায়তা তহবিল নিশ্চিতকরণ।
-    - 'ক্লাইমেট ক্লাব' গঠন: প্যারিস চুক্তির লক্ষ্যমাত্রা দ্রুত বাস্তবায়নে উন্নত ও উন্নয়নশীল দেশগুলোর মধ্যে যৌথ শিল্প ডিকার্বনাইজেশন ফোরাম প্রতিষ্ঠা।
+
+Answer: **G-7** (যুক্তরাষ্ট্র, যুক্তরাজ্য, কানাডা, ফ্রান্স, জার্মানি, ইতালি ও জাপান — সঙ্গে ইউরোপীয় ইউনিয়ন) বিশ্বের ধনী শিল্পোন্নত দেশগুলোর জোট। এরা মোট বৈশ্বিক নির্গমনের বড় অংশের জন্য দায়ী, তাই জলবায়ু প্রশ্নে এদের ভূমিকা গুরুত্বপূর্ণ।
+
+- **নির্গমন কমানোর অঙ্গীকার:** **২০৫০ সালের মধ্যে নেট-জিরো** এবং ২০৩০ সালের মধ্যে নির্গমন প্রায় অর্ধেকে নামানোর ঘোষণা। **২০২১ সালের কর্নওয়াল সম্মেলনে** বিদেশে নতুন **কয়লাভিত্তিক বিদ্যুৎকেন্দ্রে সরকারি অর্থায়ন বন্ধের** প্রতিশ্রুতি, এবং **২০২২ সালের এলমাউ সম্মেলনে** বিদ্যুৎখাত **২০৩৫ সালের মধ্যে প্রায় সম্পূর্ণ ডিকার্বনাইজ** করার অঙ্গীকার।
+- **জলবায়ু অর্থায়ন:** উন্নয়নশীল দেশগুলোর জন্য বছরে **১০০ বিলিয়ন ডলারের** প্রতিশ্রুত তহবিল পূরণে G-7 মূল দাতা। **Loss and Damage** তহবিল ও অভিযোজন অর্থায়নেও এরা প্রধান উৎস।
+- **‘ক্লাইমেট ক্লাব’ (Climate Club):** ২০২২ সালে জার্মানির উদ্যোগে গঠিত — ইস্পাত ও সিমেন্টের মতো ভারী শিল্পকে অভিন্ন নিয়মে ডিকার্বনাইজ করার যৌথ ফোরাম, যাতে কার্বন ফাঁস (carbon leakage) না ঘটে।
+- **JETP (Just Energy Transition Partnerships):** দক্ষিণ আফ্রিকা, ইন্দোনেশিয়া ও ভিয়েতনামের মতো দেশের কয়লা-নির্ভরতা থেকে সরে আসতে বড় অঙ্কের অর্থায়ন প্যাকেজ।
+- **PGII:** চীনের বেল্ট অ্যান্ড রোডের বিকল্প হিসেবে উন্নয়নশীল দেশে পরিচ্ছন্ন অবকাঠামোয় বিনিয়োগ উদ্যোগ।
+- **সমালোচনা:** প্রতিশ্রুতি ও বাস্তব অর্থছাড়ের মধ্যে বড় ফারাক, জীবাশ্ম জ্বালানিতে ভর্তুকি অব্যাহত থাকা, এবং অর্থ অনুদানের বদলে **ঋণ** আকারে আসা — এ তিন কারণে এলডিসি ও উন্নয়নশীল দেশগুলো G-7-এর ভূমিকাকে **‘যথেষ্ট নয়’** বলে মনে করে।
 
 8. **FTA এবং PTA এর পূর্ণরূপ লিখুন এবং এদের মধ্যে পার্থক্য কী?** *[সাধারণ জ্ঞান: আন্তর্জাতিক বিষয়াবলি, বিষয় কোড: ১০৪, মান: ৪০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
+
 Answer:
-    - পূর্ণরূপ:
-      - FTA: Free Trade Agreement (মুক্ত বাণিজ্য চুক্তি)
-      - PTA: Preferential Trade Agreement (অগ্রাধিকারমূলক বাণিজ্য চুক্তি)
-    - পার্থক্য:
-      - শুল্ক ছাড়ের পরিধি: PTA-তে কেবল নির্বাচিত নির্দিষ্ট কিছু পণ্যের ওপর পারস্পরিক শুল্ক হার কমানো বা ছাড় দেওয়া হয়; অন্যদিকে FTA-তে সদস্য দেশগুলোর মধ্যে প্রায় সকল পণ্যের ওপর থেকে শুল্ক ও কোটা সম্পূর্ণ তুলে নেওয়া হয়।
-      - বাণিজ্যের গভীরতা: PTA হলো মুক্ত বাণিজ্যের প্রাথমিক ধাপ, আর FTA হলো পূর্ণাঙ্গ মুক্ত বাণিজ্য ব্যবস্থা।
+
+**পূর্ণরূপ:**
+- **FTA — Free Trade Agreement** (মুক্ত বাণিজ্য চুক্তি)
+- **PTA — Preferential Trade Agreement** (অগ্রাধিকারমূলক বাণিজ্য চুক্তি)
+
+**পার্থক্য:**
+
+| বিষয় | **PTA** | **FTA** |
+|---|---|---|
+| **পণ্যের পরিধি** | শুধু **নির্দিষ্ট কিছু তালিকাভুক্ত পণ্যে** সুবিধা | **প্রায় সব পণ্যে** (সাধারণত ৯০ শতাংশের বেশি) সুবিধা |
+| **শুল্কের মাত্রা** | শুল্ক **কমানো** হয়, শূন্য করা হয় না | শুল্ক **শূন্য বা প্রায় শূন্যে** নামানো হয় |
+| **গভীরতা** | আঞ্চলিক একীভবনের **প্রাথমিক/নিচু ধাপ** | তার **পরের ধাপ**, অনেক বেশি গভীর |
+| **আলোচনার জটিলতা** | সহজ, দ্রুত সম্পন্ন হয় | কঠিন ও দীর্ঘ, কারণ সংবেদনশীল পণ্যও ঢোকে |
+| **পরিধি** | সাধারণত শুধু পণ্য | পণ্যের পাশাপাশি সেবা, বিনিয়োগ, মেধাস্বত্ব, উৎস-নিয়মও থাকতে পারে |
+| **উদাহরণ** | **SAPTA** (সার্ক, ১৯৯৫), **APTA**, বাংলাদেশ–ভুটান PTA (২০২০) | **SAFTA** (২০০৬), **NAFTA/USMCA**, **ASEAN FTA** |
+
+- **ক্রমধাপটি মনে রাখুন:** **PTA → FTA → কাস্টমস ইউনিয়ন → অভিন্ন বাজার (Common Market) → অর্থনৈতিক ইউনিয়ন**। যত উপরে যাওয়া যায়, একীভবন তত গভীর।
+- **বাংলাদেশের প্রথম দ্বিপাক্ষিক PTA হলো ভুটানের সঙ্গে**, স্বাক্ষরিত **৬ ডিসেম্বর ২০২০**।
+- পার্থক্য এক বাক্যে: **PTA কিছু পণ্যে কিছুটা ছাড়; FTA প্রায় সব পণ্যে পুরো ছাড়।**
 
 9. **How many goals of SDG?** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 529 (ET: MIST)]*
 
-Answer: 17 Goals (accompanied by 169 targets).
+
+Answer: **17 Goals**, supported by **169 targets** and measured through about **231 indicators**.
+
+- The **Sustainable Development Goals (SDGs)** were adopted by the UN General Assembly in **September 2015** as part of the *2030 Agenda for Sustainable Development*, and came into force on **1 January 2016**.
+- They run for **15 years (2016–2030)** and apply to **every country**, rich or poor — unlike the earlier **MDGs (2000–2015)**, which had **8 goals** and targeted developing countries only.
+- The goals cover three dimensions together: **social, economic and environmental** sustainability.
+- Guiding principle: **"Leave No One Behind."**
+- Quick memory check for the exam: **MDG = 8 goals / SDG = 17 goals / 169 targets.**
 
 10. **What is the function of Global Climate Fund?** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 529 (ET: MIST)]*
 
-Answer: The Green Climate Fund (GCF) assists developing countries in responding to climate change by financing projects that reduce greenhouse gas emissions (mitigation) and help vulnerable communities adapt to unavoidable climate impacts (adaptation).
+
+Answer: The **Green Climate Fund (GCF)** is the world's largest dedicated climate fund. Its job is to **channel money from developed countries to developing countries** so they can cut greenhouse gas emissions and cope with climate change.
+
+- **Set up:** created in **2010 at COP16 (Cancún)** under the **UNFCCC**, and made operational in **2015**. Its headquarters is in **Songdo, South Korea**.
+- **Two equal functions — a 50:50 split of its resources:**
+  - **Mitigation** — funding projects that **reduce or avoid emissions**: solar and wind power, energy efficiency, clean transport, forest protection.
+  - **Adaptation** — funding projects that help vulnerable communities **survive impacts that can no longer be avoided**: cyclone shelters, embankments, salt-tolerant crops, early-warning systems, safe drinking water.
+- **Extra roles:** at least **half of the adaptation money** is reserved for the most vulnerable groups — **LDCs, Small Island Developing States (SIDS) and African states**. It also supports **technology transfer** and **capacity building**, and uses public money to pull in **private investment**.
+- **How it works:** countries do not get cash directly. Projects are submitted through **Accredited Entities** (national banks, UN agencies, development banks) and each country has a **National Designated Authority (NDA)** that approves proposals. In Bangladesh the NDA is the **Economic Relations Division (ERD)**.
+- **Do not confuse it with** the **Global Environment Facility (GEF)**, the **Adaptation Fund**, or the new **Loss and Damage Fund** — all are separate climate finance channels.
 
 11. **Breifly explain SDG.** *[NPCBL Junior Assistant Manager (ICT) 2022 compact it 644 (ET: BUET)]*
 
-Answer: The Sustainable Development Goals (SDGs), adopted by the United Nations in 2015, are a collection of 17 global goals designed to end poverty, fight inequality, protect the planet, and ensure peace and prosperity for all by 2030, covering social, economic, and environmental sustainability.
+
+Answer: The **Sustainable Development Goals (SDGs)** are a set of **17 global goals with 169 targets**, adopted by all **193 UN member states** in **September 2015** and running from **2016 to 2030**. Together they form a shared plan to end poverty, protect the planet and give everyone a fair chance at a decent life.
+
+- **Why they exist:** they replaced the **Millennium Development Goals (MDGs, 2000–2015)**, which had only **8 goals** and applied mainly to poor countries. The SDGs are **universal** — rich countries must meet them too.
+- **Three dimensions, balanced together:** **economic growth**, **social inclusion** and **environmental protection**. Progress in one must not destroy another.
+- **The 17 goals in short:** no poverty; zero hunger; good health; quality education; gender equality; clean water and sanitation; affordable clean energy; decent work and growth; industry, innovation and infrastructure; reduced inequalities; sustainable cities; responsible consumption; climate action; life below water; life on land; peace, justice and strong institutions; and partnerships for the goals.
+- **How progress is tracked:** each country reports through **Voluntary National Reviews (VNRs)** at the UN's **High-Level Political Forum**, using about **231 indicators**.
+- **Core promise:** *"Leave No One Behind"* — reach the poorest and most excluded first.
+- **Bangladesh context:** an **SDG Affairs Unit** in the Prime Minister's Office coordinates the work, and SDG targets are built into the national Five-Year Plans.
 
 12. **Greenpeace বলতে কি বুঝ?** *[NSDA Assistant Programmer Date: 04-03-2022 compact it 658 (ET: N/A)]*
 
-Answer: গ্রিনপিস (Greenpeace) হলো ১৯৭১ সালে প্রতিষ্ঠিত নেদারল্যান্ডসভিত্তিক একটি বিশ্বখ্যাত আন্তর্জাতিক পরিবেশবাদী স্বাধীন বেসরকারি সংস্থা, যা বৈশ্বিক জলবায়ু পরিবর্তন প্রতিরোধ, বনভূমি ও সমুদ্র সংরক্ষণ, পারমাণবিক নিরস্ত্রীকরণ এবং পরিবেশ সুরক্ষায় অহিংস প্রচারণামূলক কার্যক্রম পরিচালনা করে।
+
+Answer: **গ্রিনপিস (Greenpeace)** হলো বিশ্বের অন্যতম পরিচিত **আন্তর্জাতিক পরিবেশবাদী বেসরকারি সংস্থা (NGO)**, যা **অহিংস প্রত্যক্ষ কর্মসূচির (non-violent direct action)** মাধ্যমে পরিবেশ ধ্বংসের বিরুদ্ধে প্রচার চালায়।
+
+- **প্রতিষ্ঠা:** **১৯৭১ সালে কানাডার ভ্যাঙ্কুভারে**। আলাস্কার আমচিটকা দ্বীপে মার্কিন পারমাণবিক পরীক্ষার প্রতিবাদে একদল কর্মী *ফিলিস কর্ম্যাক* নামের একটি পুরোনো মাছ ধরার নৌকা নিয়ে যাত্রা করেন — সেখান থেকেই সংগঠনের জন্ম। এর পূর্বসূরি সংগঠনটির নাম ছিল **‘Don’t Make a Wave Committee’**।
+- **সদর দপ্তর:** **গ্রিনপিস ইন্টারন্যাশনাল** ১৯৭৯ সালে গঠিত হয় এবং এর সদর দপ্তর **আমস্টারডাম, নেদারল্যান্ডস**-এ। বর্তমানে ৫৫-এর বেশি দেশে এর শাখা রয়েছে।
+- **কাজের ক্ষেত্র:** জলবায়ু পরিবর্তন ও জীবাশ্ম জ্বালানি বিরোধিতা, বন উজাড় রোধ, সমুদ্র ও তিমি সংরক্ষণ, অতিরিক্ত মাছ ধরা বন্ধ, পারমাণবিক নিরস্ত্রীকরণ, জিএমও ও বিষাক্ত রাসায়নিকের বিরুদ্ধে প্রচার, প্লাস্টিক দূষণ রোধ।
+- **বিশেষ বৈশিষ্ট্য:** এটি **সরকার, কর্পোরেশন বা রাজনৈতিক দলের কাছ থেকে অর্থ নেয় না** — চলে সাধারণ মানুষের ব্যক্তিগত অনুদানে। এই স্বাধীনতাই এর বড় শক্তি।
+- **বিখ্যাত ঘটনা:** ১৯৮৫ সালে ফরাসি গোয়েন্দা সংস্থা নিউজিল্যান্ডের বন্দরে গ্রিনপিসের জাহাজ **‘রেইনবো ওয়ারিয়র’** বিস্ফোরণে ডুবিয়ে দেয়, যাতে একজন আলোকচিত্রী নিহত হন — ঘটনাটি গ্রিনপিসকে বিশ্বব্যাপী পরিচিতি এনে দেয়।
 
 13. **১৪. শ্রীলংকার অর্থনৈতিক বিপর্যয়ের মূল কারণ কি?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
 
-Answer:
-    - মাত্রাতিরিক্ত অনুৎপাদনশীল বৈদেশিক ঋণ গ্রহণ।
-    - ২০১৯ সালের ইস্টার হামলা ও কোভিড মহামারির কারণে পর্যটন আয়ে চরম ধস।
-    - একতরফাভাবে রাসায়নিক সার নিষিদ্ধ করায় কৃষি উৎপাদনে বিপর্যয়।
-    - বৈদেশিক মুদ্রার রিজার্ভ নিঃশেষ হয়ে আমদানি ব্যয় পরিশোধে অক্ষমতা ও চরম মুদ্রাস্ফীতি।
+
+Answer: ২০২২ সালে শ্রীলঙ্কা স্বাধীনতার পর সবচেয়ে ভয়াবহ অর্থনৈতিক বিপর্যয়ে পড়ে — বৈদেশিক মুদ্রার রিজার্ভ প্রায় শূন্য হয়ে যায়, জ্বালানি ও ওষুধ আমদানি বন্ধ হয়, মূল্যস্ফীতি ৫০ শতাংশ ছাড়ায়, এবং এপ্রিল ২০২২-এ দেশটি **ইতিহাসে প্রথমবারের মতো ঋণখেলাপি (sovereign default)** ঘোষণা করে।
+
+**মূল কারণসমূহ:**
+
+- **অনুৎপাদনশীল খাতে বিপুল বিদেশি ঋণ:** হাম্বানটোটা বন্দর, মাত্তালা বিমানবন্দর, লোটাস টাওয়ারের মতো প্রকল্পে বিশাল ঋণ নেওয়া হয়, যেগুলো আয় করতে পারেনি। ফলে ঋণ শোধের জন্য নতুন ঋণ নিতে হয়।
+- **রাজস্ব আয়ে ধস:** ২০১৯ সালে নির্বাচনী প্রতিশ্রুতি রাখতে ভ্যাট **১৫% থেকে ৮%**-এ নামানো হয় ও আয়কর ব্যাপকভাবে কমানো হয় — সরকারের আয় এক ধাক্কায় বিরাট কমে যায়।
+- **বৈদেশিক আয়ের উৎস বন্ধ:** **২০১৯ সালের ইস্টার সানডে বোমা হামলা** ও তার পর **কোভিড-১৯** মহামারিতে পর্যটন খাত ধসে পড়ে; একই সঙ্গে প্রবাসী আয়ও কমে যায়।
+- **হঠাৎ রাসায়নিক সার নিষিদ্ধকরণ (২০২১):** রাতারাতি পুরো দেশকে ‘জৈব কৃষিতে’ নিয়ে যাওয়ার সিদ্ধান্তে **ধান ও চায়ের উৎপাদন ব্যাপকভাবে কমে** যায় — খাদ্য আমদানি বাড়ে, চা রপ্তানি আয় কমে। সিদ্ধান্তটি পরে বাতিল করা হয়।
+- **কৃত্রিমভাবে মুদ্রার মান ধরে রাখা:** রিজার্ভ খরচ করে রুপির বিনিময় হার ধরে রাখায় রিজার্ভ দ্রুত নিঃশেষ হয়।
+- **বাহ্যিক ধাক্কা:** ইউক্রেন যুদ্ধে জ্বালানি ও খাদ্যের বিশ্ববাজারে দাম বৃদ্ধি শেষ আঘাতটি দেয়।
+
+- **পরিণতি:** টানা বিদ্যুৎ বিভ্রাট, জ্বালানির দীর্ঘ লাইন, ব্যাপক গণআন্দোলন (*আরাগালয়া*), প্রেসিডেন্ট গোতাবায়া রাজাপাকসের পদত্যাগ ও দেশত্যাগ, এবং পরে **আইএমএফের বেলআউট** কর্মসূচি।
+- **বাংলাদেশের জন্য শিক্ষা:** ঋণ নিতে হবে **উৎপাদনশীল প্রকল্পে**, রাজস্ব আয়ের ভিত্তি শক্ত রাখতে হবে, রপ্তানি ও রেমিট্যান্সের উৎস বহুমুখী করতে হবে, এবং রিজার্ভ দিয়ে কৃত্রিমভাবে মুদ্রার মান ধরে রাখা চলবে না।
 
 ### World Geography (12)
 
@@ -1993,63 +2109,189 @@ Answer: **আফ্রিকা মহাদেশে।** দেশটির �
 
 1. **Concept of Westminster Government?** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 313 (ET: N/A)]*
 
-Answer: The Westminster system is a parliamentary system of government developed in the United Kingdom:
-    - Sovereign/Head of State is ceremonial (Monarch or President).
-    - Executive authority is exercised by a Prime Minister and Cabinet drawn directly from members of Parliament.
-    - The Cabinet is collectively responsible to the democratically elected lower house.
-    - Presence of an institutionalized parliamentary opposition to ensure government accountability.
+
+Answer: The **Westminster system** is a form of **parliamentary democracy** that grew up in Britain and is named after the **Palace of Westminster**, the home of the UK Parliament. Its central idea is that the **executive comes out of the legislature and stays answerable to it**.
+
+**Main features:**
+
+- **A ceremonial head of state.** A monarch or a president who reigns but does not rule. Real power lies with the elected government. (UK — the King; Bangladesh and India — the President.)
+- **A Prime Minister and Cabinet drawn from Parliament.** Ministers must be sitting members of the legislature, so there is **no separation of persons** between executive and legislature.
+- **Collective responsibility.** The Cabinet speaks with one voice in public. If a minister cannot support a Cabinet decision, they resign. The whole Cabinet falls if it loses the confidence of the lower house.
+- **Individual ministerial responsibility.** Each minister answers personally to Parliament for their ministry.
+- **A confidence rule.** The government survives only while it holds a majority in the lower house; a **no-confidence vote** removes it.
+- **An official Opposition** with a recognised leader and a **shadow cabinet**, whose job is to question the government and offer an alternative.
+- **A politically neutral, permanent civil service** that serves whichever party is in power.
+- **Question Hour / Prime Minister's Questions**, where ministers face direct questioning.
+
+**Contrast with the presidential system (USA):** there the president is elected separately, is both head of state and head of government, is not a member of Congress, and serves a fixed term regardless of whether the legislature agrees with them.
+
+- **Countries that use it:** the UK, Canada, Australia, New Zealand, India, **Bangladesh**, Pakistan, Malaysia and most Commonwealth states.
+- **Bangladesh** switched from a presidential to a Westminster-style parliamentary system through the **Twelfth Amendment, 1991**.
 
 2. **Who was Sir David Attenborough?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
 
-Answer: Sir David Attenborough is a world-renowned English broadcaster, natural historian, and environmental activist, famous for writing and presenting iconic BBC natural history documentary series including "Planet Earth", "Blue Planet", and "Life on Earth".
+
+Answer: **Sir David Attenborough** is a British broadcaster, naturalist and film-maker — the best-known voice in natural-history television anywhere in the world.
+
+- **Born 8 May 1926**, so he turned **100 in May 2026**. He joined the **BBC in 1952** and was Controller of BBC Two in the 1960s, where he introduced colour television to Britain, before returning full time to making programmes.
+- **Landmark series:** *Life on Earth* (1979) — the series that defined the genre — followed by *The Living Planet*, *The Trials of Life*, *The Blue Planet*, *Planet Earth*, *Frozen Planet*, *Our Planet*, *A Life on Our Planet* and *Blue Planet II*.
+- **Why he matters beyond television:** his programmes turned wildlife film-making into serious science communication, and in later life he became a powerful campaigner on **climate change, plastic pollution and biodiversity loss**. *Blue Planet II* is widely credited with pushing governments and companies to act on single-use plastic.
+- **Honours:** knighted in **1985**; holds a **BAFTA in black-and-white, colour, HD, 3D and 4K** — a record spanning the whole history of television; addressed the UN Security Council and COP climate summits on behalf of the natural world.
+- He is also the brother of the late actor and director **Lord Richard Attenborough**, who directed *Gandhi*.
+- Note on the wording: the question says *"was"*, but as of 2026 he is still alive.
 
 3. **পেট্রা শহরটি কোথায় অবস্থিত এবং এটি কারা নির্মাণ করে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
 
-Answer: পেট্রা শহরটি বর্তমান জর্ডানে অবস্থিত; এটি খ্রিস্টপূর্ব ৪র্থ শতকে নাবাতিয়ানরা (Nabataeans) লাল বেলেপাথরের পাহাড় কেটে নির্মাণ করে।
+
+Answer:
+
+- **অবস্থান:** পেট্রা (Petra) বর্তমান **জর্ডানের** দক্ষিণাঞ্চলে, **মা'আন (Ma'an) প্রদেশে**, আরাবা উপত্যকার পাশে পাহাড়ি এলাকায় অবস্থিত।
+- **নির্মাতা:** প্রাচীন আরব যাযাবর জাতি **নাবাতিয়ানরা (Nabataeans)** — খ্রিস্টপূর্ব প্রায় **৪র্থ শতক** থেকে তারা এটিকে নিজেদের রাজধানী হিসেবে গড়ে তোলে।
+
+- **কীভাবে তৈরি:** শহরটি ইট-পাথর গেঁথে বানানো নয় — **গোলাপি-লাল বেলেপাথরের পাহাড় কেটে ভেতরেই** মন্দির, সমাধি ও ঘরবাড়ি খোদাই করা হয়েছে। এ কারণেই এর ডাকনাম **‘রোজ সিটি’ (Rose City)** বা **‘গোলাপি শহর’**। স্থানীয় আরবি নাম **আল-বাত্‌রা**।
+- **কেন গুরুত্বপূর্ণ ছিল:** এটি ছিল আরব, মিশর, সিরিয়া ও ভূমধ্যসাগরের মধ্যে **মসলা, ধূপ ও সিল্ক রুটের** একটি প্রধান বাণিজ্যকেন্দ্র। মরুভূমির মাঝে পানি ধরে রাখার জন্য নাবাতিয়ানরা অসাধারণ **বাঁধ, খাল ও জলাধারের** ব্যবস্থা তৈরি করেছিল — এটিই ছিল তাদের সবচেয়ে বড় প্রকৌশল কৃতিত্ব।
+- **পতন:** ১০৬ খ্রিস্টাব্দে রোমানরা দখল করে; পরে ভূমিকম্প ও বাণিজ্যপথ সরে যাওয়ায় শহরটি পরিত্যক্ত হয় এবং শতাব্দীর পর শতাব্দী বিস্মৃত থাকে। **১৮১২ সালে** সুইস পর্যটক **ইয়োহান লুডভিগ বুর্কহার্ট** এটি পুনরাবিষ্কার করেন।
+- **স্বীকৃতি:** **১৯৮৫ সালে ইউনেস্কো বিশ্ব ঐতিহ্যের** তালিকাভুক্ত এবং **২০০৭ সালে ‘বিশ্বের নতুন সাত আশ্চর্যের’** একটি নির্বাচিত। এর সবচেয়ে বিখ্যাত স্থাপনা **আল-খাজনেহ (The Treasury)**।
 
 4. **বাংলাদেশের কোন নাগরিক লন্ডনের মেয়র নির্বাচিত হয়েছে এবং তিনি কতবার হয়েছে?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
 
-Answer: লন্ডনের মেয়র সাদিক খান (Sadiq Khan — পাকিস্তানি বংশোদ্ভূত ব্রিটিশ নাগরিক) টানা ৩ বার (২০১৬, ২০২১, ২০২৪) লন্ডনের মেয়র নির্বাচিত হয়েছেন। (লন্ডনের স্থানীয় বরো মেয়র হিসেবে বাংলাদেশি বংশোদ্ভূত একাধিক ব্যক্তি নির্বাচিত হয়েছেন)।
+
+Answer: প্রশ্নটির দুটি ভাগ আলাদা করে বোঝা দরকার, কারণ ‘লন্ডনের মেয়র’ বলতে দুটি আলাদা পদ বোঝায়।
+
+| পদ | কে | কতবার |
+|---|---|---|
+| **মেয়র অব লন্ডন** (পুরো গ্রেটার লন্ডনের নির্বাহী মেয়র) | **সাদিক খান** — **পাকিস্তানি** বংশোদ্ভূত ব্রিটিশ নাগরিক | **৩ বার** — ২০১৬, ২০২১, ২০২৪ |
+| **টাওয়ার হ্যামলেটসের নির্বাহী মেয়র** (লন্ডনের একটি বরো) | **লুৎফুর রহমান** — **বাংলাদেশি** বংশোদ্ভূত (সিলেটের বালাগঞ্জে জন্ম) | **৪ বার নির্বাচিত** — ২০১০, ২০১৪, ২০২২, ২০২৬ |
+
+- **সঠিক উত্তরটি কী:** গোটা লন্ডনের মেয়র পদে **কোনো বাংলাদেশি বংশোদ্ভূত ব্যক্তি আজ পর্যন্ত নির্বাচিত হননি**। বাংলাদেশি বংশোদ্ভূত হিসেবে যিনি লন্ডনে মেয়র হয়েছেন, তিনি **লুৎফুর রহমান** — লন্ডনের **টাওয়ার হ্যামলেটস** বরোর মেয়র।
+- **লুৎফুর রহমান সম্পর্কে:** ২০১০ সালে তিনি **ব্রিটেনের প্রথম সরাসরি নির্বাচিত মুসলিম নির্বাহী মেয়র** হন। ২০১৪ সালেও জেতেন, তবে ২০১৫ সালে নির্বাচনী আদালত সেই ফল বাতিল করে তাঁকে পাঁচ বছরের জন্য নিষিদ্ধ করে। নিষেধাজ্ঞা শেষে **অ্যাসপায়ার (Aspire)** দলের হয়ে **২০২২** সালে এবং আবার **২০২৬** সালে মেয়র নির্বাচিত হন।
+- **টাওয়ার হ্যামলেটস** লন্ডনের সেই এলাকা যেখানে বাংলাদেশি কমিউনিটি সবচেয়ে বড় — ব্রিক লেন ও বাংলাটাউন এখানেই।
+- পরীক্ষায় প্রশ্নটি প্রায়ই **সাদিক খান (৩ বার)** উত্তর হিসেবে চাওয়া হয়; তবে তিনি **বাংলাদেশি নন, পাকিস্তানি বংশোদ্ভূত** — এটি মনে রাখা জরুরি।
+
+*(তথ্য হালনাগাদ: ২০২৬।)*
 
 5. **Mention the day and month of celebration of International Mother's Day.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 322 (ET: BIBM)]*
 
-Answer: It is celebrated annually on the Second Sunday of May.
+
+Answer: **International Mother's Day is celebrated on the second Sunday of May** every year. The date therefore changes each year — for example **10 May 2026**.
+
+- **Origin:** the modern observance began in the **United States**. **Anna Jarvis** held the first Mother's Day service in **Grafton, West Virginia, in 1908**, in memory of her own mother. President **Woodrow Wilson** made it an official national holiday in **1914**, fixing it on the second Sunday of May.
+- **How it is marked:** children honour their mothers with cards, flowers (the **white carnation** is the traditional flower), gifts and meals.
+- **Not a fixed world date:** many countries celebrate on other days — the **UK and Ireland** keep *Mothering Sunday*, the fourth Sunday of Lent in March; several Arab countries mark it on **21 March**. **Bangladesh and India follow the second Sunday of May.**
+- **Do not confuse it with:**
+
+| Day | Date |
+|---|---|
+| **Mother's Day** | second Sunday of **May** |
+| **Father's Day** | third Sunday of **June** |
+| **International Women's Day** | **8 March** |
+| **International Mother Language Day** | **21 February** |
 
 6. **মেসোপটেমিয়া কোন দেশের সভ্যতা।** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 508 (ET: N/A)]*
 
-Answer: ইরাক (টাইগ্রিস ও ইউফ্রেটিস নদীর মধ্যবর্তী উর্বর অববাহিকায় গড়ে উঠেছিল)।
+
+Answer: **ইরাক।** আধুনিক ইরাকের ভূখণ্ডেই মেসোপটেমীয় সভ্যতা গড়ে উঠেছিল (এর কিছু অংশ আজকের সিরিয়া, তুরস্ক ও ইরানের সীমানাতেও পড়েছে)।
+
+- **নামের অর্থ:** গ্রিক শব্দ **‘মেসোপটেমিয়া’** মানে **‘দুই নদীর মধ্যবর্তী ভূমি’** — নদী দুটি **টাইগ্রিস (দজলা)** ও **ইউফ্রেটিস (ফোরাত)**। উর্বর পলিমাটির কারণে একে **‘উর্বর অর্ধচন্দ্র (Fertile Crescent)’**-এর কেন্দ্র বলা হয়।
+- **কেন গুরুত্বপূর্ণ:** এটিকে বলা হয় **‘সভ্যতার সূতিকাগার’ (Cradle of Civilization)** — পৃথিবীর প্রাচীনতম নগরসভ্যতা এখানেই গড়ে ওঠে।
+- **প্রধান পর্যায়গুলো:** **সুমেরীয় → আক্কাদীয় → ব্যাবিলনীয় → অ্যাসিরীয় → ক্যালডীয় (নব্য-ব্যাবিলনীয়)**।
+- **প্রধান অবদান:**
+  - **কিউনিফর্ম (Cuneiform)** — সুমেরীয়দের তৈরি পৃথিবীর প্রাচীনতম লিখন পদ্ধতি।
+  - **চাকার আবিষ্কার** ও লাঙলের ব্যবহার।
+  - **হাম্মুরাবির আইনসংহিতা** — লিখিত আইনের প্রাচীনতম নিদর্শনগুলোর একটি (ব্যাবিলন)।
+  - **৬০-ভিত্তিক গণনা পদ্ধতি** — এখান থেকেই ঘণ্টায় ৬০ মিনিট ও বৃত্তে ৩৬০ ডিগ্রি।
+  - **ব্যাবিলনের শূন্যোদ্যান** — প্রাচীন বিশ্বের সপ্তাশ্চর্যের একটি।
+  - **গিলগামেশের মহাকাব্য** — পৃথিবীর প্রাচীনতম সাহিত্যকর্মগুলোর একটি।
+- অন্য নদীকেন্দ্রিক সভ্যতা মনে রাখুন: **মিশরীয় → নীলনদ**, **সিন্ধু → সিন্ধু নদ**, **চীনা → হোয়াংহো**।
 
 7. **Who won the Nobel Prize in Physics in 2023?** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 521 (ET: MIST)]*
 
-Answer: Pierre Agostini, Ferenc Krausz, and Anne L'Huillier (for experimental methods that generate attosecond pulses of light).
+
+Answer: The **2023 Nobel Prize in Physics** was shared equally by three scientists — **Pierre Agostini**, **Ferenc Krausz** and **Anne L'Huillier**.
+
+- **For what:** *"for experimental methods that generate **attosecond pulses of light** for the study of electron dynamics in matter."*
+- **What an attosecond is:** one **attosecond = 10⁻¹⁸ second** — a billionth of a billionth of a second. There are about as many attoseconds in one second as there have been seconds since the universe began. Electrons move inside atoms on exactly this timescale, so before these pulses existed, electron motion was simply too fast to photograph.
+- **What each contributed:**
+  - **Anne L'Huillier (1987)** discovered that passing infrared laser light through a noble gas produces many **overtones (high harmonics)** of the light — the physical effect that makes attosecond pulses possible.
+  - **Pierre Agostini (2001)** produced and measured a **train of consecutive light pulses**, each lasting 250 attoseconds.
+  - **Ferenc Krausz (2001)** isolated a **single pulse** lasting 650 attoseconds.
+- **Why it matters:** these ultra-short flashes act like a camera with an unimaginably fast shutter, letting scientists watch electrons move and change energy. Applications include **electronics, molecular diagnostics and materials science**.
+- **Affiliations:** L'Huillier — Lund University, Sweden (only the **fifth woman** ever to win the physics Nobel); Agostini — Ohio State University, USA; Krausz — Max Planck Institute of Quantum Optics, Germany.
 
 8. **বিজ্ঞানে নোবেল বিজয়ী ২০২৩ পেয়েছে কোন বিষয়ের উপরে?** *[BCC Assistant Programmer 11.11.2023 compact it 547 (ET: N/A)]*
 
-Answer:
-    - চিকিৎসাবিজ্ঞানে: কার্যকরী mRNA কোভিড-১৯ ভ্যাকসিন তৈরির নিউক্লিওসাইড বেস পরিবর্তনের আবিষ্কারের জন্য।
-    - পদার্থবিজ্ঞানে: অ্যাটোসেকেন্ড আলোক তরঙ্গ উৎপাদনের পরীক্ষামূলক পদ্ধতির জন্য।
-    - রসায়নে: কোয়ান্টাম ডটস (Quantum Dots) আবিষ্কার ও সংশ্লেষণের জন্য।
+
+Answer: ২০২৩ সালে বিজ্ঞানের তিনটি শাখায় নোবেল পুরস্কার যে বিষয়গুলোর ওপর দেওয়া হয়েছে —
+
+| শাখা | বিষয় | বিজয়ী |
+|---|---|---|
+| **চিকিৎসাবিজ্ঞান** | **নিউক্লিওসাইড বেস পরিবর্তন** সংক্রান্ত আবিষ্কার, যা কার্যকর **mRNA কোভিড-১৯ টিকা** তৈরি সম্ভব করেছে | **কাতালিন কারিকো** ও **ড্রু ওয়াইসম্যান** |
+| **পদার্থবিজ্ঞান** | পদার্থের ভেতরে **ইলেকট্রনের গতি** পর্যবেক্ষণের জন্য **অ্যাটোসেকেন্ড আলোক স্পন্দন** তৈরির পরীক্ষামূলক পদ্ধতি | **পিয়েরে অ্যাগোস্তিনি**, **ফেরেন্স ক্রাউস**, **আন লুইলিয়ে** |
+| **রসায়ন** | **কোয়ান্টাম ডট (Quantum Dots)** আবিষ্কার ও সংশ্লেষণ | **মুঙ্গি বাওয়েন্ডি**, **লুই ব্রুস**, **আলেক্সেই একিমভ** |
+
+- **চিকিৎসা:** কারিকো ও ওয়াইসম্যান দেখান যে mRNA-এর একটি ক্ষারক (ইউরিডিন) সামান্য বদলে দিলে শরীরের রোগপ্রতিরোধ ব্যবস্থা অযথা প্রদাহ তৈরি করে না — এই আবিষ্কারের ওপর ভিত্তি করেই ফাইজার ও মডার্নার টিকা তৈরি হয়।
+- **পদার্থ:** এক অ্যাটোসেকেন্ড মানে সেকেন্ডের ১০⁻¹⁸ ভাগ — এত ছোট সময়ের আলোক স্পন্দন দিয়েই প্রথমবার পরমাণুর ভেতরে ইলেকট্রনের নড়াচড়া ‘ছবি তোলা’ সম্ভব হয়।
+- **রসায়ন:** কোয়ান্টাম ডট হলো ন্যানো-আকারের কণা, যাদের **আকার বদলালেই রঙ বদলে যায়**। এগুলো এখন QLED টিভির পর্দা, LED বাতি ও ক্যানসার শনাক্তকরণে ব্যবহৃত হয়।
 
 9. **Who is the inventor of IR 4.00?** *[BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
 
-Answer: Professor Klaus Schwab (Founder and Executive Chairman of the World Economic Forum, introduced the concept in 2015/2016).
+
+Answer: **প্রফেসর ক্লাউস শোয়াব (Klaus Schwab)** — জার্মান প্রকৌশলী ও অর্থনীতিবিদ, **ওয়ার্ল্ড ইকোনমিক ফোরাম (WEF)**-এর প্রতিষ্ঠাতা।
+
+- তিনি **‘চতুর্থ শিল্প বিপ্লব’ (Fourth Industrial Revolution / IR 4.0)** ধারণাটি জনপ্রিয় করেন **২০১৬ সালের দাভোস সম্মেলনে** এবং একই নামে একটি বই প্রকাশ করেন। অর্থাৎ তিনি এটির **‘আবিষ্কারক’ নন, ধারণাটির প্রবক্তা ও নামকরণকারী**।
+- **IR 4.0 কী:** ভৌত, ডিজিটাল ও জৈব জগতের সীমারেখা মুছে যাওয়া — যার মূল প্রযুক্তিগুলো হলো **কৃত্রিম বুদ্ধিমত্তা (AI), ইন্টারনেট অব থিংস (IoT), বিগ ডেটা, রোবোটিক্স, ক্লাউড কম্পিউটিং, থ্রিডি প্রিন্টিং, ব্লকচেইন ও বায়োটেকনোলজি**।
+- **চারটি শিল্প বিপ্লব একসঙ্গে মনে রাখুন:**
+
+| বিপ্লব | সময় | চালিকা শক্তি |
+|---|---|---|
+| **১ম** | ১৭৮৪ | বাষ্পীয় ইঞ্জিন, যান্ত্রিক উৎপাদন |
+| **২য়** | ১৮৭০ | বিদ্যুৎ, গণ-উৎপাদন, অ্যাসেম্বলি লাইন |
+| **৩য়** | ১৯৬৯ | কম্পিউটার, ইলেকট্রনিক্স, অটোমেশন (ডিজিটাল বিপ্লব) |
+| **৪র্থ** | বর্তমান | AI, IoT, সাইবার-ফিজিক্যাল সিস্টেম, বিগ ডেটা |
+
+- শব্দটির জার্মান পূর্বসূরি **‘Industrie 4.0’**, যা ২০১১ সালে জার্মান সরকারের একটি উৎপাদনবিষয়ক কর্মসূচিতে প্রথম ব্যবহৃত হয়।
 
 10. **একজন বিখ্যাত ব্যক্তির নাম লিখুন যিনি কৃষিতে গবেষণা করে শান্তিতে নোবেল পুরষ্কার জয় লাভ করেন?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 737 (ET: N/A)]*
 
-Answer: ড. নরম্যান বোরলগ (Dr. Norman Borlaug — 'সবুজ বিপ্লবের জনক', ১৯৭০ সালে শান্তিতে নোবেল পুরস্কার লাভ করেন)।
+
+Answer: **ড. নরম্যান আর্নেস্ট বোরলগ (Dr. Norman Ernest Borlaug)** — মার্কিন কৃষিবিজ্ঞানী, যিনি **১৯৭০ সালে শান্তিতে নোবেল পুরস্কার** পান।
+
+- **কেন পেলেন:** গম নিয়ে তাঁর গবেষণা বিশ্বজুড়ে খাদ্য উৎপাদন বহুগুণ বাড়িয়ে **কোটি কোটি মানুষকে দুর্ভিক্ষের হাত থেকে বাঁচিয়েছিল**। নোবেল কমিটির যুক্তি ছিল — **খাদ্যই শান্তির প্রথম শর্ত**, কারণ ক্ষুধা থেকেই অস্থিরতা ও সংঘাত জন্ম নেয়।
+- **তাঁর মূল আবিষ্কার:** মেক্সিকোতে গবেষণা করে তিনি **খাটো কাণ্ডের (semi-dwarf), রোগ-প্রতিরোধী ও উচ্চফলনশীল গমের জাত** উদ্ভাবন করেন। লম্বা গাছ বেশি ফলনের ভারে নুয়ে পড়ত; খাটো কাণ্ড সেই সমস্যা দূর করে এবং সার ও সেচের সঙ্গে মিলে ফলন কয়েক গুণ বাড়িয়ে দেয়।
+- **সবুজ বিপ্লব:** তাঁকে বলা হয় **‘সবুজ বিপ্লবের জনক’ (Father of the Green Revolution)**। ষাট ও সত্তরের দশকে **মেক্সিকো, ভারত ও পাকিস্তান** তাঁর জাত ব্যবহার করে খাদ্যে স্বয়ংসম্পূর্ণ হয়ে ওঠে — ভারত তখন আসন্ন দুর্ভিক্ষের মুখে দাঁড়িয়ে ছিল।
+- **অন্যান্য সম্মান:** মার্কিন **প্রেসিডেনশিয়াল মেডেল অব ফ্রিডম** ও **কংগ্রেশনাল গোল্ড মেডেল**ও পেয়েছেন — মাত্র কয়েকজন ব্যক্তির ঝুলিতেই নোবেলসহ এই তিনটি একসঙ্গে আছে।
+- **সমালোচনা:** সবুজ বিপ্লবে রাসায়নিক সার, কীটনাশক ও সেচের অতিরিক্ত ব্যবহার পরবর্তীতে মাটি, ভূগর্ভস্থ পানি ও জীববৈচিত্র্যের ক্ষতি করেছে — এ নিয়ে আজও বিতর্ক রয়েছে।
 
 11. **জার্মানির প্রধানমন্ত্রী সমমর্যাদার পদ কোনটি ও সর্বপ্রথম মহিলার নাম কি?** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 923 (ET: N/A)]*
 
-Answer:
-    - সমমর্যাদার পদ: ফেডারেল চ্যান্সেলর (Federal Chancellor / Bundeskanzler)।
-    - প্রথম নারী চ্যান্সেলর: আঙ্গেলা মেরকেল (Angela Merkel)।
 
+Answer:
+
+- **সমমর্যাদার পদ:** **ফেডারেল চ্যান্সেলর** — জার্মান ভাষায় **বুন্ডেসকানৎসলার (Bundeskanzler)**। ইনিই জার্মানির **সরকারপ্রধান**, অর্থাৎ অন্য দেশের প্রধানমন্ত্রীর সমতুল্য।
+- **প্রথম নারী চ্যান্সেলর:** **আঙ্গেলা মেরকেল (Angela Merkel)** — দায়িত্ব পালন করেন **২০০৫ থেকে ২০২১ সাল** পর্যন্ত, টানা **১৬ বছর**।
+
+- **জার্মানির শাসনকাঠামো:**
+
+| পদ | ভূমিকা |
+|---|---|
+| **ফেডারেল প্রেসিডেন্ট** (Bundespräsident) | রাষ্ট্রপ্রধান, মূলত **আনুষ্ঠানিক/প্রতীকী** |
+| **ফেডারেল চ্যান্সেলর** (Bundeskanzler) | **সরকারপ্রধান**, প্রকৃত নির্বাহী ক্ষমতার অধিকারী |
+| **বুন্ডেসটাগ** (Bundestag) | নির্বাচিত আইনসভার নিম্নকক্ষ — চ্যান্সেলরকে নির্বাচিত করে |
+| **বুন্ডেসরাট** (Bundesrat) | অঙ্গরাজ্যগুলোর প্রতিনিধিত্বকারী উচ্চকক্ষ |
+
+- **মেরকেল সম্পর্কে:** পূর্ব জার্মানিতে বেড়ে ওঠা, পেশায় **কোয়ান্টাম রসায়নবিদ** (পিএইচডি)। তিনি ছিলেন **প্রথম নারী চ্যান্সেলর** এবং **প্রথম পূর্ব জার্মান বংশোদ্ভূত চ্যান্সেলর**। ২০০৮-এর বৈশ্বিক আর্থিক সংকট, ইউরো সংকট ও ২০১৫ সালের শরণার্থী সংকটে নেতৃত্ব দেওয়ায় তাঁকে বহু বছর **ইউরোপের সবচেয়ে ক্ষমতাধর নেতা** বলা হতো; ফোর্বস তাঁকে বারবার বিশ্বের সবচেয়ে ক্ষমতাধর নারী হিসেবে তালিকাভুক্ত করে।
+- **সতর্কতা:** অস্ট্রিয়াতেও সরকারপ্রধানের পদের নাম **চ্যান্সেলর**; কিন্তু **সুইজারল্যান্ডে ‘চ্যান্সেলর’ একটি প্রশাসনিক পদ**, সরকারপ্রধান নয় — গুলিয়ে ফেলা যাবে না।
 
 12. **Which city was the first paperless city in the world?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
-    Answer: Dubai (United Arab Emirates) became the world's first 100% paperless government and city in December 2021.
-    - Achieved through the Dubai Paperless Strategy launched by the Digital Dubai authority.
-    - Eliminated over 336 million sheets of paper and digitized all internal and external government transactions.
+
+    Answer: **Dubai, in the United Arab Emirates.** In **December 2021** Dubai announced that its government had become **100% paperless** — the first city government in the world to do so.
+
+    - **How it was done:** through the **Dubai Paperless Strategy**, launched in 2018 by the **Digital Dubai** authority (originally Smart Dubai) under Sheikh Hamdan bin Mohammed. It ran in five phases, bringing every government department online one group at a time.
+    - **What it means in practice:** all **internal** government work and all **external** services to citizens, residents and businesses are handled digitally through the **DubaiNow** app and linked platforms. No customer needs to submit or receive a paper document to deal with the government.
+    - **Reported results:** more than **336 million sheets of paper** saved each year, roughly **14 million man-hours** of staff time freed, and savings of about **1.3 billion dirhams**. It also avoided cutting an estimated 130,000 trees.
+    - **Why it is an exam favourite:** it is a standard example of **e-governance** and **digital transformation** — the practical end-point of taking an entire administration online.
+    - **Careful with the wording:** Dubai is the first **city/government** to go fully paperless, not the first paperless *country*. **Estonia** is the usual example of the world's most advanced **digital/e-government** nation, and the first to offer **e-residency** and nationwide internet voting.
 
 ### Current Conflicts & Geopolitics (9)
 
