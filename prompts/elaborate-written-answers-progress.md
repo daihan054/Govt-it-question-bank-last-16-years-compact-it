@@ -27,10 +27,10 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **7 / 24** |
-| Questions elaborated | **1832 / 3500** |
-| Mermaid blocks removed | **175 / 259** |
-| Images in `written-answers/images/` | **59** |
+| Files done | **8 / 24** |
+| Questions elaborated | **2037 / 3500** |
+| Mermaid blocks removed | **213 / 259** |
+| Images in `written-answers/images/` | **69** |
 
 ## How to resume
 
@@ -66,8 +66,8 @@ For **every single question**, in this order:
 | 5 | 2 | c-programming.md | 303 | 18 | **done** | — |
 | 6 | 2 | computer-networks.md | 565 | 25 | **done** | — |
 | 7 | 3 | software-engineering.md | 158 | 71 | **done** | — |
-| 8 | 3 | computer-network-security.md | 205 | 38 | **next** | |
-| 9 | 3 | algorithm.md | 146 | 4 | todo | |
+| 8 | 3 | computer-network-security.md | 205 | 38 | **done** | — |
+| 9 | 3 | algorithm.md | 146 | 4 | **next** | |
 | 10 | 3 | cloud-computing.md | 39 | 8 | todo | |
 | 11 | 3 | compiler-and-toc.md | 26 | 6 | todo | |
 | 12 | 3 | programming-languages.md | 13 | 0 | todo | |
@@ -95,6 +95,7 @@ For **every single question**, in this order:
 | c-programming.md | 303 | 90 → **305** | 130 → **0** | 18 → **0** | 0 |
 | computer-networks.md | 565 | 183 → **286** | 208 → **0** | 25 → **0** | 0 |
 | software-engineering.md | 158 | 256 → **416** | 68 → **0** | 71 → **0** | 12 |
+| computer-network-security.md | 205 | 256 → **296** | 68 → **0** | 38 → **0** | 11 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -253,6 +254,34 @@ solving, so the method stands whatever numbers the original paper carried.
 Tooling added this file: `replace_mermaid.py` (replaces fenced mermaid blocks by index, preserving
 the fence indentation) and a rebuild of `splice.py`, `verify_answers.py` and `insert_answer.py`,
 which were lost when the scratchpad was cleared on reboot.
+
+GfG pages read for `computer-network-security.md`: Types of DoS Attacks · Dynamic ARP Inspection ·
+How to Avoid ARP Poisoning · Man in the Middle Attack · IP Security (IPsec) · Difference Between
+MD5 and SHA1 · Difference Between Virus, Worm and Trojan Horse · Public Key Encryption · Digital
+Signatures and Certificates · Data Encryption Standard (DES) · SSL/TLS Handshake · The CIA Triad ·
+Virtual Private Network (VPN) · What is DMZ · Firewall · Phishing · DNS resolution.
+
+Not on GfG, or needing a current source: Bangladesh's cyber-security legislation (ICT Act 2006 →
+DSA 2018 → CSA 2023 → Cyber Security Ordinance 2025 → the 2026 Act), the Critical Information
+Infrastructure gazette list, Smart Bangladesh's four pillars, Bangladesh's banking payment rails
+(BACH, BEFTN, RTGS, NPSB) and agent-banking figures, and the tourism / 50-years / education essays.
+All were answered from government, Bangladesh Bank and major-newspaper sources, with the reference
+date stated in the answer.
+
+Of the 38 mermaid blocks, **15 became GfG images** (MITM, DDoS botnet, public-key encryption,
+digital signature, DES, SSL handshake, CIA triad, VPN tunnel, DMZ architecture) and **23 became
+ASCII figures**, because they showed one question's own network — a particular bank's DMZ layout,
+a particular LAN with its firewall, a Diffie-Hellman MITM with two specific keys, a scenario's own
+secret-sharing protocol. 10 images were copied from `hand-note/images/`; one, `mitm-attack-gfg.jpg`,
+was already present in `written-answers/images/` but unreferenced, and is now used.
+
+Three answers carried `<!-- verify -->` markers from an earlier pass, all on facts that genuinely
+move: the **number of CII organisations** (29 gazetted in 2022, extended since; about 37 after the
+31 August 2026 gazette added Chattogram Port), the expansion of **"CTC"** (ambiguous as printed —
+most probably CTTC, the police Counter Terrorism and Transnational Crime unit), and the **name of
+the 2026 cyber law** (sources give both "Cyber Security Act, 2026" and "Cyber Protection Act,
+2026"). Each answer now states the position with its date and says what to check, instead of
+asserting a figure that will be wrong next year.
 
 ## Verification used
 
