@@ -27,7 +27,7 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **20 / 24** |
+| Files done | **21 / 24** |
 | Questions elaborated | **2922 / 3500** |
 | Mermaid blocks removed | **259 / 259** |
 | Images in `written-answers/images/` | **75** |
@@ -79,8 +79,8 @@ For **every single question**, in this order:
 | 18 | 4 | oop.md | 131 | 2 | **done** | — |
 | 19 | 4 | web-technology.md | 79 | 13 | **done** | — |
 | 20 | 4 | ms-office.md | 1 | 0 | **done** | — |
-| 21 | 5 | gk.md | 221 | 0 | **next** | |
-| 22 | 5 | math.md | 100 | 0 | todo | |
+| 21 | 5 | gk.md | 221 | 0 | done | 221 answers web-verified & expanded; median 17 -> 140 w; LDC graduation deferred to 2029, 2026 WC result, Ancelotti->Brazil, Lutfur Rahman corrected |
+| 22 | 5 | math.md | 100 | 0 | **next** | |
 | 23 | 5 | english.md | 116 | 0 | todo | |
 | 24 | 5 | bangla.md | 140 | 0 | todo | |
 
