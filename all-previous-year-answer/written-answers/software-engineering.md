@@ -40,13 +40,16 @@ Answer: Recommended model: the `Incremental model`, delivered in phases (`Agile/
       Increment 3 : fine calculation , reservations
       Increment 4 : reports , notifications , admin dashboard
    ```
-   ```mermaid
-   flowchart LR
-       A[Increment 1: Catalogue] --> B[Feedback]
-       B --> C[Increment 2: Issue/Return]
-       C --> D[Feedback]
-       D --> E[Increment 3: Fines]
    ```
+   Increment 1            Increment 2              Increment 3
+   Book catalogue  --->   Issue / Return    --->   Fine calculation
+        |                      |                        |
+     delivered              delivered                delivered
+        |                      |                        |
+     feedback  -------------> feedback  ------------> feedback
+   ```
+
+   *Each increment is a small, complete, working slice of the library system. The catalogue goes live first, so the librarians can already search books while the issue/return module is still being built.*
    Each increment is fully analysed, designed, coded, tested and delivered as working software; the librarian's feedback on one increment shapes the next.
 
    Two advantages of the chosen model
@@ -62,15 +65,9 @@ Answer: Recommended model: the `Incremental model`, delivered in phases (`Agile/
 Answer: The `Software Development Life Cycle (SDLC)` is the structured process a software product goes through, from the first idea to final retirement. It splits the work into ordered phases so that quality and cost stay under control.
 
    The phases
-   ```mermaid
-   flowchart TD
-       A[1. Planning] --> B[2. Requirement Analysis]
-       B --> C[3. Design]
-       C --> D[4. Implementation / Coding]
-       D --> E[5. Testing]
-       E --> F[6. Deployment]
-       F --> G[7. Maintenance]
-   ```
+   ![The six phases of the software development life cycle drawn as a chain: planning, requirement analysis, design, implementation, testing and deployment, each feeding into the next](images/sdlc-phases.webp)
+
+   *Read it top to bottom. Each phase takes the finished output of the phase above it as its own input, which is why a mistake caught late is so expensive to fix. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
 
    1. Planning and feasibility study — decide `what` to build and `whether it is worth building`; fix scope, budget, schedule, team. Checks `technical`, `economic`, `operational` and `legal` feasibility. Output: project plan, feasibility report.
 
@@ -129,14 +126,9 @@ Answer: Limitations of the Waterfall model
    | Testing only at the end | `Continuous testing`, TDD and CI on every commit |
 
    How Agile works
-   ```mermaid
-   flowchart LR
-       A[Product Backlog] --> B[Sprint Planning]
-       B --> C[Sprint: 1-4 weeks]
-       C --> D[Working increment]
-       D --> E[Review + Retrospective]
-       E --> A
-   ```
+   ![The Scrum cycle: the product backlog feeds sprint planning, which fills the sprint backlog; the sprint runs for one to four weeks with a daily stand-up and ends in a potentially shippable increment, a sprint review and a retrospective](images/scrum-cycle-gfg.webp)
+
+   *The loop never stops. Whatever is not finished in this sprint simply goes back to the product backlog and is re-prioritised for the next one. (Diagram: GeeksforGeeks, "Scrum (software development)".)*
    ```
       The four Agile values :
         Individuals and interactions  over  processes and tools
@@ -157,15 +149,9 @@ Answer: What SDLC is
    - `SDLC` stands for `Software Development Life Cycle`. It is the structured process a software product passes through from the first idea to final retirement, divided into ordered phases so that cost, time and quality stay under control.
 
    Steps of SDLC
-   ```mermaid
-   flowchart TD
-       A[1. Planning and feasibility] --> B[2. Requirement analysis]
-       B --> C[3. Design]
-       C --> D[4. Implementation / coding]
-       D --> E[5. Testing]
-       E --> F[6. Deployment]
-       F --> G[7. Maintenance]
-   ```
+   ![The six phases of the software development life cycle drawn as a chain: planning, requirement analysis, design, implementation, testing and deployment](images/sdlc-phases.webp)
+
+   *Every phase produces a document that the next phase depends on — the SRS from analysis, the design document from design, the code from implementation. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
    ```
       1. PLANNING AND FEASIBILITY
            Fix the scope, budget, schedule and team. Check technical,
@@ -224,15 +210,9 @@ Answer: What SDLC is
 Answer: `SDLC` — the `Software Development Life Cycle` — is the structured process a software product goes through from the first idea to final retirement, split into ordered phases so that cost, schedule and quality remain controllable.
 
    The steps
-   ```mermaid
-   flowchart TD
-       A[1. Planning and feasibility] --> B[2. Requirement analysis]
-       B --> C[3. Design]
-       C --> D[4. Coding]
-       D --> E[5. Testing]
-       E --> F[6. Deployment]
-       F --> G[7. Maintenance]
-   ```
+   ![The six phases of the software development life cycle drawn as a chain: planning and feasibility, requirement analysis, design, coding, testing and deployment](images/sdlc-phases.webp)
+
+   *The order matters: nothing is coded before the design is agreed, and nothing is designed before the requirements are signed off. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
    1. `Planning and feasibility` — fix scope, budget, schedule, team; check technical, economic, operational, schedule and legal feasibility. Output: project plan, feasibility report.
    2. `Requirement analysis` — gather user needs (interviews, questionnaires, observation); separate `functional` from `non-functional` requirements. Output: `SRS`, signed off by the customer.
    3. `Design` — high-level design fixes architecture, modules, database schema; low-level design fixes algorithms, interfaces, screens. Output: design document, ER/DFD/UML diagrams.
@@ -320,14 +300,20 @@ Answer: Differences between the Agile model and the Waterfall model
    | Risk discovery | `Late` — in testing | `Early` — at each sprint review |
    | Best suited to | Fixed, well-understood requirements | Unclear or changing requirements |
 
-   ```mermaid
-   flowchart LR
-       subgraph Waterfall
-       A[Requirements] --> B[Design] --> C[Code] --> D[Test] --> E[Deploy]
-       end
-       subgraph Agile
-       F[Backlog] --> G[Sprint] --> H[Increment] --> I[Review] --> F
-       end
+   ```
+   WATERFALL - one pass, no going back          AGILE - many short loops
+   ------------------------------------         -------------------------------
+   Requirements                                  Backlog
+        |                                           |
+     Design                                   +-> Sprint (1-4 weeks)
+        |                                     |     |
+      Code                                    |  Increment shipped
+        |                                     |     |
+      Test                                    +-- Feedback
+        |                                           |
+     Deploy                                      (repeat)
+
+   customer sees the product ONCE, at the end  customer sees it EVERY sprint
    ```
 
    What is white box testing
@@ -367,13 +353,9 @@ Answer: Chosen approach: the `Incremental approach` — the requirement is to "d
       Increment 2 : the next most valuable feature , on the same cycle.
       Increment 3 : and so on.
    ```
-   ```mermaid
-   flowchart LR
-       A[Increment 1: core] --> B[Deploy + feedback]
-       B --> C[Increment 2: next feature]
-       C --> D[Deploy + feedback]
-       D --> E[Increment 3]
-   ```
+   ![The incremental model: requirement analysis, design, coding and testing are repeated for each increment, and every increment adds working features on top of the previous delivery](images/incremental-model-gfg.webp)
+
+   *The first increment is a small but complete and usable system. Each later increment repeats the same four phases and adds the next slice of functionality. (Diagram: GeeksforGeeks, "Incremental Process Model".)*
 
    | Point | Waterfall | Incremental |
    |---|---|---|
@@ -415,13 +397,9 @@ Answer: (Answered in English, as required for IT topics.) What the Spiral model 
        Loop 3 : design           -> prototype 3
        Loop 4 : build and test   -> the release
     ```
-    ```mermaid
-    flowchart LR
-        A[1. Objectives and alternatives] --> B[2. Risk analysis and prototype]
-        B --> C[3. Develop and verify]
-        C --> D[4. Plan the next iteration]
-        D --> A
-    ```
+    ![The spiral model drawn as a spiral through four quadrants: determine objectives and alternatives, identify and resolve risks by building a prototype, develop and verify the next level product, and plan the next iteration](images/spiral-model.webp)
+
+    *The spiral grows outward: each loop costs more than the last but also removes more risk, and the project only continues to the next loop if the risk analysis says it should. (Diagram: GeeksforGeeks, "Software Engineering — Spiral Model".)*
 
     The four quadrants of every loop
     - `Determine objectives` — fix goals, alternatives and constraints for this cycle (cost, schedule, interfaces).
@@ -441,15 +419,9 @@ Answer: (Answered in English, as required for IT topics.) What the Spiral model 
 11. **Write down the step of SDLC?** *[EGCB Sub-Divisional Engineer (ICT) 28.01.2023 compact it 563 (ET: BUET)], [BRiCM Assistant Maintenance Engineer 24.02.2024 compact it 404 (ET: N/A)]*
 
 Answer: The steps of `SDLC` — the Software Development Life Cycle.
-    ```mermaid
-    flowchart TD
-        A[1. Planning and feasibility] --> B[2. Requirement analysis]
-        B --> C[3. Design]
-        C --> D[4. Coding]
-        D --> E[5. Testing]
-        E --> F[6. Deployment]
-        F --> G[7. Maintenance]
-    ```
+    ![The six phases of the software development life cycle: planning and feasibility, requirement analysis, design, coding, testing and deployment](images/sdlc-phases.webp)
+
+    *Each phase hands a finished deliverable to the next one, so the life cycle is a chain and not a loop. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
 
     1. Planning and feasibility study
     - Fix the scope, budget, schedule and team. Check `technical`, `economic`, `operational`, `schedule` and `legal` feasibility.
@@ -567,15 +539,9 @@ Answer: Definition
     ```
 
     The steps
-    ```mermaid
-    flowchart TD
-        A[1. Planning and feasibility] --> B[2. Requirement analysis]
-        B --> C[3. Design]
-        C --> D[4. Coding]
-        D --> E[5. Testing]
-        E --> F[6. Deployment]
-        F --> G[7. Maintenance]
-    ```
+    ![The six phases of the software development life cycle: planning and feasibility, requirement analysis, design, coding, testing and deployment](images/sdlc-phases.webp)
+
+    *The life cycle gives every project the same checkpoints, so progress can be measured and reviewed at the end of each phase. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
     ```
        1. PLANNING AND FEASIBILITY
             Scope, budget, schedule, team. Technical, economic,
@@ -631,15 +597,9 @@ Answer: What SDLC is
        6. DEPLOYMENT
        7. MAINTENANCE
     ```
-    ```mermaid
-    flowchart TD
-        A[1. Planning] --> B[2. Requirement analysis]
-        B --> C[3. Design]
-        C --> D[4. Implementation]
-        D --> E[5. Testing]
-        E --> F[6. Deployment]
-        F --> G[7. Maintenance]
-    ```
+    ![The six phases of the software development life cycle: planning, requirement analysis, design, implementation, testing and deployment](images/sdlc-phases.webp)
+
+    *Maintenance follows deployment and is usually the longest and most expensive phase of all, because the software keeps living long after it is released. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
 
     One line on each
     ```
@@ -712,14 +672,9 @@ Answer: What Agile is
 Answer: The `Waterfall model` is the classical `linear sequential` model of software development. Each phase must be finished and approved before the next begins, and the output of one phase is the input to the next — so progress flows steadily downward, like a waterfall.
 
     The steps
-    ```mermaid
-    flowchart TD
-        A[1. Requirement gathering and analysis] --> B[2. System design]
-        B --> C[3. Implementation / coding]
-        C --> D[4. Integration and testing]
-        D --> E[5. Deployment]
-        E --> F[6. Maintenance]
-    ```
+    ![The waterfall model: requirement gathering and analysis, system design, implementation, integration and testing, deployment and maintenance, flowing downward like a waterfall with no return path](images/waterfall-model-gfg.webp)
+
+    *The arrows only point downward — that is the whole idea of the waterfall, and also its biggest weakness. (Diagram: GeeksforGeeks, "Waterfall Model — Software Engineering".)*
     1. `Requirement gathering and analysis` — collect every requirement from the customer; the `SRS` is produced and formally signed off, then frozen.
     2. `System design` — `high-level design` fixes the architecture, modules and database schema; `low-level design` fixes each module's algorithms, interfaces and screens.
     3. `Implementation` — coding — the design is translated into code, module by module, each unit tested by its developer.
@@ -735,14 +690,9 @@ Answer: (Answered in English, as required for IT topics.) What the Waterfall mod
     - The `Waterfall model` is the classical `linear sequential` model of software development, proposed by Winston Royce in 1970. Each phase must be completed and approved before the next begins, and the output of one phase becomes the input to the next — progress flows downward like a waterfall, with no formal way back.
 
     The phases
-    ```mermaid
-    flowchart TD
-        A[1. Requirement analysis] --> B[2. System design]
-        B --> C[3. Implementation]
-        C --> D[4. Testing]
-        D --> E[5. Deployment]
-        E --> F[6. Maintenance]
-    ```
+    ![The waterfall model: requirement analysis, system design, implementation, testing, deployment and maintenance arranged as a one-way cascade](images/waterfall-model-gfg.webp)
+
+    *A phase begins only when the one above it is completely finished and signed off, which is why the model needs stable requirements. (Diagram: GeeksforGeeks, "Waterfall Model — Software Engineering".)*
     1. `Requirement gathering and analysis` — every requirement is collected and recorded; the SRS is signed off and then frozen.
     2. `System design` — high-level: architecture, modules, database schema; low-level: algorithms, interfaces, screen layouts.
     3. `Implementation` — the design is turned into code, module by module, each unit tested by its developer.
@@ -809,14 +759,9 @@ Answer: (Answered in English, as required for IT topics.) The Waterfall model in
     - The `Waterfall model` is the classical `linear sequential` model, proposed by Winston Royce in 1970. Every phase is completed and formally approved before the next begins, and the output of one phase is the input to the next. Progress flows downward only — hence the name.
 
     The phases
-    ```mermaid
-    flowchart TD
-        A[1. Requirement gathering and analysis] --> B[2. System design]
-        B --> C[3. Implementation]
-        C --> D[4. Integration and testing]
-        D --> E[5. Deployment]
-        E --> F[6. Maintenance]
-    ```
+    ![The waterfall model: requirement gathering and analysis, system design, implementation, integration and testing, deployment and maintenance, in a strict one-way sequence](images/waterfall-model-gfg.webp)
+
+    *Working software appears only near the very end, so a misunderstood requirement stays hidden for months. (Diagram: GeeksforGeeks, "Waterfall Model — Software Engineering".)*
     1. `Requirement gathering and analysis` — requirements collected via interviews, questionnaires and existing documents; `functional` separated from `non-functional`. Output: SRS, signed off and then frozen.
     2. `System design` — high-level (architecture, modules, database, technology) and low-level (algorithms, data structures, interfaces, screens). Output: design document, ER/DFD/UML diagrams.
     3. `Implementation` — code translated module by module, each unit tested by its developer.
@@ -848,15 +793,21 @@ Answer: How Agile differs from Waterfall
     | Progress measured by | Documents and phases completed | `Working software` |
 
     The structural difference
-    ```mermaid
-    flowchart LR
-        subgraph Waterfall
-        A[Requirements] --> B[Design] --> C[Code] --> D[Test] --> E[Deploy]
-        end
-        subgraph Agile
-        F[Backlog] --> G[Sprint 1-4 weeks] --> H[Working increment]
-        H --> I[Review] --> F
-        end
+    ```
+    WATERFALL                                    AGILE
+    ---------------------------------            ---------------------------------
+    Requirements -> Design -> Code ->            Backlog
+    Test -> Deploy    (one pass)                    |
+                                                 +-> Sprint (1-4 weeks)
+    requirements frozen at the start             |     |
+    customer sees it once, at the end            |  working increment
+    change is expensive                          |     |
+    heavy documentation                          +-- review + feedback
+                                                       (repeat)
+                                                 requirements may change
+                                                 customer sees it every sprint
+                                                 change is welcomed
+                                                 working software over documents
     ```
     ```
        WATERFALL does each phase ONCE, for the WHOLE product.
@@ -897,14 +848,18 @@ Answer: How Agile differs from Waterfall
 Answer: (Answered in English, as required for IT topics.) A `feasibility study` decides whether a proposed software project is `worth doing` before any money is committed to it. It is carried out in the planning phase and ends in a recommendation: proceed, revise the scope, or abandon.
 
     The seven steps
-    ```mermaid
-    flowchart TD
-        A[1. Information assessment] --> B[2. Information collection]
-        B --> C[3. Preliminary report]
-        C --> D[4. Formulate alternatives]
-        D --> E[5. Feasibility analysis]
-        E --> F[6. Evaluate and compare]
-        F --> G[7. Final report and decision]
+    ```
+    1. Information assessment   - what does the existing system do, what is wanted
+             |
+    2. Information collection   - interviews, documents, observation, site visits
+             |
+    3. Preliminary report       - first rough picture of the problem and the options
+             |
+    4. Formulate alternatives   - two or three different ways of solving it
+             |
+    5. Feasibility analysis     - TELOS: Technical, Economic, Legal,
+             |                           Operational, Schedule
+    6. Final report             - the recommended option, with cost and benefit
     ```
     1. `Information assessment` — understand the problem: what is wrong with the present system, what the new one should do, and the constraints of budget, time and law.
     2. `Information collection` — gather facts through interviews, questionnaires, observation, and study of existing documents and similar systems.
@@ -933,15 +888,9 @@ Answer: The `Software Development Life Cycle (SDLC)` is the structured process a
     ```
 
     The phases
-    ```mermaid
-    flowchart TD
-        A[1. Planning and feasibility] --> B[2. Requirement analysis]
-        B --> C[3. Design]
-        C --> D[4. Coding]
-        D --> E[5. Testing]
-        E --> F[6. Deployment]
-        F --> G[7. Maintenance]
-    ```
+    ![The six phases of the software development life cycle: planning and feasibility, requirement analysis, design, coding, testing and deployment](images/sdlc-phases.webp)
+
+    *The feasibility study sits inside the first phase: it answers "should we build this at all?" before any money is spent on design. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
     1. `Planning and feasibility` — scope, budget, schedule, team; technical/economic/operational/schedule/legal feasibility tested; project can still be stopped here, cheaply.
     2. `Requirement analysis` — functional vs non-functional requirements gathered; output the `SRS`, signed off by the customer.
     3. `Design` — high-level (architecture, modules, database) and low-level (algorithms, interfaces, screens).
@@ -986,12 +935,21 @@ Answer: What SDLC is
     Also part of the phase: a `design review` with the team/customer, a `traceability matrix` linking SRS requirements to design elements, and the `SDD` (Software Design Document) as output.
 
     The design must follow: `modularity` (independent pieces), `abstraction` (hide detail behind an interface), `high cohesion` (one job per module), `low coupling` (minimal inter-module dependence), `information hiding` and `reusability`.
-    ```mermaid
-    flowchart TD
-        A[SRS from analysis] --> B[High-level design: architecture, modules, database]
-        B --> C[Low-level design: algorithms, interfaces, screens]
-        C --> D[Design review and SDD]
-        D --> E[Coding phase]
+    ```
+    SRS (from the analysis phase)
+             |
+    HIGH-LEVEL DESIGN (HLD)         "what are the pieces?"
+      - overall architecture
+      - list of modules and how they talk to each other
+      - database tables and relationships
+      - technology choices
+             |
+    LOW-LEVEL DESIGN (LLD)          "how does each piece work?"
+      - algorithm and logic inside each module
+      - interface of each function
+      - screen layouts and report formats
+             |
+    Software Design Document (SDD)  -> handed to the coding phase
     ```
     - Why this phase carries such weight: a design error is `five times` costlier to fix than a requirement error and `ten times` costlier once coded. `Low coupling and high cohesion`, decided here, determine how expensive the system will be to maintain for life.
 
@@ -1025,14 +983,9 @@ Answer: (Answered in English, as required for IT topics.) The `Agile Manifesto` 
        11. Best designs emerge from SELF-ORGANISING TEAMS.
        12. The team REFLECTS and ADJUSTS regularly - the RETROSPECTIVE.
     ```
-    ```mermaid
-    flowchart LR
-        A[Product Backlog] --> B[Sprint Planning]
-        B --> C[Sprint: 1-4 weeks]
-        C --> D[Working increment]
-        D --> E[Review + Retrospective]
-        E --> A
-    ```
+    ![The Scrum cycle: product backlog, sprint planning, sprint backlog, a one to four week sprint with daily stand-ups, a shippable increment, sprint review and retrospective, looping back to the backlog](images/scrum-cycle-gfg.webp)
+
+    *The sprint length is fixed. If the work does not fit, the work is cut — never the sprint. (Diagram: GeeksforGeeks, "Scrum (software development)".)*
     - These are put into practice by frameworks such as `Scrum`, `Kanban` and `Extreme Programming`.
 
 25. **(খ) Software development এর Waterfall model এর অসুবিধাগুলো কী কী?** *[Software Assistant Programmer 13.10.2022 compact it 706 (ET: N/A)]*
@@ -1063,14 +1016,9 @@ Answer: (Answered in English, as required for IT topics.) Disadvantages of the W
 
 Answer: (Answered in English, as required for IT topics.) What a prototype is
     - A `prototype` is a working but incomplete model of a system, built quickly so users can `see and use` it before the real system is developed. Its purpose is to settle unclear requirements — users can rarely describe what they want, but they can always react to something in front of them.
-    ```mermaid
-    flowchart LR
-        A[Gather rough requirements] --> B[Build a quick prototype]
-        B --> C[Customer evaluates it]
-        C --> D{Satisfied?}
-        D -->|No| E[Refine requirements] --> B
-        D -->|Yes| F[Build the real system]
-    ```
+    ![The prototyping model: requirement gathering, quick design, build prototype, customer evaluation and refinement looping until the customer is satisfied, then engineer the final product](images/prototyping-model-gfg.webp)
+
+    *The loop between "build prototype" and "customer evaluates" is the heart of the model — it is repeated until the customer finally says "yes, this is what I meant". (Diagram: GeeksforGeeks, "Software Engineering — Prototyping Model".)*
     ```
        The cycle : build -> show -> get feedback -> refine -> repeat
        until the requirements are clear, THEN build the real product.
@@ -1113,20 +1061,39 @@ Answer: (Answered in English, as required for IT topics.) What a prototype is
 
 27. **What is full meaning of SDLC?** *[CAAB Assistant Programmer (AP) 2022 compact it 726 (ET: N/A)]*
 
-Answer: `SDLC` stands for `Software Development Life Cycle`.
-    - It is the structured process a software product follows from the first idea to final retirement, divided into ordered phases so that cost, schedule and quality stay under control.
-    ```
-       The phases :
 
-         1. Planning and feasibility study
-         2. Requirement analysis
-         3. Design
-         4. Implementation (coding)
-         5. Testing
-         6. Deployment
-         7. Maintenance
+    Answer: **`SDLC` stands for `Software Development Life Cycle`.**
+
+    What it means
+    - It is the **structured process a software product follows from the first idea to its final retirement**, divided into ordered phases with a defined deliverable at the end of each one.
+    - The purpose of dividing the work this way is control: cost, schedule and quality can be measured at each phase boundary instead of only at the end.
+    - Some books expand it as **System Development Life Cycle** — the same idea applied to a whole information system (hardware, people and procedures as well as software) rather than to software alone.
+
+    The phases
     ```
-    - Some books also expand the abbreviation as `System Development Life Cycle`, which is the same idea applied to a whole information system rather than to software alone.
+       1. Planning and feasibility study   - should we build it at all? scope, cost, risk
+       2. Requirement analysis             - what exactly must it do?   -> SRS
+       3. Design                           - how will it be built?      -> HLD + LLD
+       4. Implementation (coding)          - write the code
+       5. Testing                          - does it meet the SRS?
+       6. Deployment                       - release it to real users
+       7. Maintenance                      - fix, adapt and improve it in service
+    ```
+
+| Phase | Main deliverable |
+|---|---|
+| Planning and feasibility | feasibility report, project plan |
+| Requirement analysis | **SRS** (Software Requirement Specification) |
+| Design | design document (HLD and LLD), database schema |
+| Implementation | source code, unit-tested modules |
+| Testing | test reports, defect log |
+| Deployment | the running system, user manuals, training |
+| Maintenance | patches, upgrades, change requests |
+
+    Points to note
+    - The SDLC is the **skeleton**; Waterfall, Spiral, Incremental and Agile are different ways of **walking through** it. The phases are the same; what changes is how many times you repeat them and in what order.
+    - **Maintenance is the longest and most expensive phase**, usually taking more than half of the total lifetime cost — a fact most students underestimate.
+    - The cost of fixing a defect rises sharply with each phase it survives.
 
 28. **Difference between Waterfall Model and Spiral Model.** *[BDCCL Assistant Engineer (Network) 2022 compact it 741 (ET: N/A)]*
 
@@ -1147,10 +1114,9 @@ Answer: Difference between the Waterfall model and the Spiral model
     | Proposed by | Winston Royce, 1970 | Barry Boehm, 1986 |
 
     Waterfall
-    ```mermaid
-    flowchart TD
-        A[Requirements] --> B[Design] --> C[Coding] --> D[Testing] --> E[Deployment] --> F[Maintenance]
-    ```
+    ![The waterfall model: requirements, design, coding, testing, deployment and maintenance arranged as a one-way cascade](images/waterfall-model-gfg.webp)
+
+    *Six phases, each one finished and signed off before the next begins. (Diagram: GeeksforGeeks, "Waterfall Model — Software Engineering".)*
 
     Spiral — four quadrants per loop
     ```
@@ -1224,14 +1190,9 @@ Answer: The `Agile Manifesto` (2001) lists twelve principles, which follow from 
     ```
 
     How they appear in practice
-    ```mermaid
-    flowchart LR
-        A[Product Backlog] --> B[Sprint Planning]
-        B --> C[Sprint: 1-4 weeks]
-        C --> D[Working increment]
-        D --> E[Review + Retrospective]
-        E --> A
-    ```
+    ![The Scrum cycle: product backlog feeding sprint planning, a one to four week sprint, a working increment, then review and retrospective looping back](images/scrum-cycle-gfg.webp)
+
+    *Scrum delivers a potentially shippable increment at the end of every sprint, not only at the end of the project. (Diagram: GeeksforGeeks, "Scrum (software development)".)*
     ```
        Principles 1 and 3 -> an increment delivered every sprint
        Principle  2       -> the backlog is re-prioritised each sprint
@@ -1249,17 +1210,9 @@ Answer: The `Agile Manifesto` (2001) lists twelve principles, which follow from 
 Answer: The question refers to a diagram that was not captured with it, so the standard `prototype model` process is described. Any diagram of this model shows the same cycle.
 
     The process
-    ```mermaid
-    flowchart TD
-        A[1. Requirement gathering - rough] --> B[2. Quick design]
-        B --> C[3. Build the prototype]
-        C --> D[4. Customer evaluation]
-        D --> E{Satisfied?}
-        E -->|No| F[5. Refine requirements] --> B
-        E -->|Yes| G[6. Engineer the real product]
-        G --> H[7. Test and deliver]
-        H --> I[8. Maintenance]
-    ```
+    ![The prototyping model: requirement gathering, quick design, build the prototype, customer evaluation, refine, and finally engineer and maintain the product](images/prototyping-model-gfg.webp)
+
+    *Use it when the customer cannot describe what they want but will recognise it when they see it. (Diagram: GeeksforGeeks, "Software Engineering — Prototyping Model".)*
     1. `Requirement gathering` (rough) — agree broad objectives; details are deliberately left open.
     2. `Quick design` — a fast design covering only what the user will `see`; internal structure is ignored.
     3. `Build the prototype` — a working but incomplete model, built rapidly, not necessarily efficient.
@@ -1282,14 +1235,18 @@ Answer: The question refers to a diagram that was not captured with it, so the s
     - `Software evolution` is the continual process of developing a software product and then `changing it repeatedly` over its working life to keep it useful. A useful system is never finished — it must change or it becomes obsolete.
 
     The process
-    ```mermaid
-    flowchart TD
-        A[Existing system] --> B[Change requests]
-        B --> C[Impact analysis]
-        C --> D[Release planning]
-        D --> E[System implementation]
-        E --> F[Release the new system]
-        F --> A
+    ```
+    Existing system in use
+             |
+    Change requests          (bug reports, new rules, new hardware)
+             |
+    Impact analysis          which modules are affected, how much will it cost
+             |
+    Release planning         group the changes into one planned release
+             |
+    Implement the changes    code, review, regression-test
+             |
+    Release the new version  -> and the cycle starts again
     ```
     1. `Change requests` arrive from users, management, changed law, or defects found in operation.
     2. `Impact analysis` — what modules are affected, what it will cost, what it might break; poor-value requests are rejected here.
@@ -1309,16 +1266,9 @@ Answer: (Answered in English, as required for IT topics.) What SDLC is
     - `SDLC` — the `Software Development Life Cycle` — is the structured process a software product follows from the first idea to final retirement, divided into ordered phases so that cost, schedule and quality remain controllable.
 
     Diagram
-    ```mermaid
-    flowchart TD
-        A[1. Planning and feasibility] --> B[2. Requirement analysis]
-        B --> C[3. Design]
-        C --> D[4. Coding]
-        D --> E[5. Testing]
-        E --> F[6. Deployment]
-        F --> G[7. Maintenance]
-        G -.feedback.-> B
-    ```
+    ![The six phases of the software development life cycle: planning and feasibility, requirement analysis, design, coding, testing and deployment](images/sdlc-phases.webp)
+
+    *The same six phases appear in every model; what changes between models is how many times you go round them. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
     The major phases
     1. `Planning and feasibility` — fix scope, budget, schedule, team; test technical/economic/operational/schedule/legal feasibility.
     2. `Requirement analysis` — gather user needs; separate `functional` from `non-functional`. Output: `SRS`, signed off by the customer.
@@ -1334,14 +1284,9 @@ Answer: (Answered in English, as required for IT topics.) What SDLC is
 
 Answer: (Answered in English, as required for IT topics.) What the Agile method is
     - `Agile` is an approach in which software is built in short, repeated cycles called `sprints`, each producing `working software`, with the customer involved throughout. It was set out in the `Agile Manifesto` of 2001. It is a philosophy rather than a single method.
-    ```mermaid
-    flowchart LR
-        A[Product Backlog] --> B[Sprint Planning]
-        B --> C[Sprint: 1-4 weeks]
-        C --> D[Working increment]
-        D --> E[Review + Retrospective]
-        E --> A
-    ```
+    ![The Scrum cycle: product backlog, sprint planning, a one to four week sprint, a working increment, review and retrospective, looping back to the backlog](images/scrum-cycle-gfg.webp)
+
+    *Everything the team will ever build sits in one ordered list, the product backlog; a sprint simply takes the top few items. (Diagram: GeeksforGeeks, "Scrum (software development)".)*
     ```
        Every sprint contains ANALYSIS, DESIGN, CODING and TESTING - a
        complete mini life cycle, for a small slice of the product.
@@ -1375,13 +1320,9 @@ Answer: (Answered in English, as required for IT topics.) What the Agile method 
 
 Answer: What Agile is
     - `Agile` is an approach to software development in which the product is built in short, repeated cycles called `sprints`, each producing `working software`, with the customer involved throughout. It was defined in the `Agile Manifesto` of 2001 by 17 practitioners. It is a philosophy, not a single method.
-    ```mermaid
-    flowchart LR
-        A[Product Backlog] --> B[Sprint: 1-4 weeks]
-        B --> C[Working increment]
-        C --> D[Review + Retrospective]
-        D --> A
-    ```
+    ![The Scrum cycle: product backlog, a one to four week sprint, a working increment, then review and retrospective feeding back into the backlog](images/scrum-cycle-gfg.webp)
+
+    *The retrospective is about the team's own way of working — it is what makes the next sprint better than this one. (Diagram: GeeksforGeeks, "Scrum (software development)".)*
     ```
        Every sprint contains ANALYSIS, DESIGN, CODING and TESTING for a
        small slice of the product - a complete mini life cycle.
@@ -1428,15 +1369,9 @@ Answer: What SDLC is
     - `SDLC` stands for `Software Development Life Cycle`. It is the structured process a software product goes through from the first idea to final retirement, divided into ordered phases so that cost, schedule and quality remain controllable.
 
     The stages
-    ```mermaid
-    flowchart TD
-        A[1. Planning and feasibility] --> B[2. Requirement analysis]
-        B --> C[3. Design]
-        C --> D[4. Coding]
-        D --> E[5. Testing]
-        E --> F[6. Deployment]
-        F --> G[7. Maintenance]
-    ```
+    ![The six phases of the software development life cycle: planning and feasibility, requirement analysis, design, coding, testing and deployment](images/sdlc-phases.webp)
+
+    *Each phase has a clear entry condition and a clear deliverable, which is what makes progress measurable. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
     1. `Planning and feasibility` — scope, budget, schedule, team; technical/economic/operational/schedule/legal feasibility tested.
     2. `Requirement analysis` — functional and non-functional requirements gathered. Output: `SRS`, signed off by the customer.
     3. `Design` — high-level (architecture, modules, database) and low-level (algorithms, interfaces, screens).
@@ -1457,15 +1392,9 @@ Answer: What SDLC is
 36. **(ii) Software development এর ধাপসমূহ সংক্ষেপে বর্ণনা করুন।** *[BPSC Assistant Network Engineer 2020 compact it 960 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) The steps of software development — the `SDLC`.
-    ```mermaid
-    flowchart TD
-        A[1. Planning and feasibility] --> B[2. Requirement analysis]
-        B --> C[3. Design]
-        C --> D[4. Coding]
-        D --> E[5. Testing]
-        E --> F[6. Deployment]
-        F --> G[7. Maintenance]
-    ```
+    ![The six phases of the software development life cycle: planning and feasibility, requirement analysis, design, coding, testing and deployment](images/sdlc-phases.webp)
+
+    *Cost of fixing a defect rises sharply the further down this chain it is found — a requirement error caught in testing can cost a hundred times more than one caught in analysis. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
 
     1. Planning and feasibility study
     - Fix the scope, budget, schedule and team. Check `technical`, `economic`, `operational`, `schedule` and `legal` feasibility. A doomed project can still be stopped here, cheaply.
@@ -1511,13 +1440,9 @@ Answer: (Answered in English, as required for IT topics.) The steps of software 
 
 Answer: What Agile methodology is
     - `Agile` is an approach in which software is built in short, repeated cycles called `sprints`, each producing `working software`, with the customer involved throughout. It was set out in the `Agile Manifesto` of 2001.
-    ```mermaid
-    flowchart LR
-        A[Product Backlog] --> B[Sprint: 1-4 weeks]
-        B --> C[Working increment]
-        C --> D[Review + Retrospective]
-        D --> A
-    ```
+    ![The Scrum cycle: product backlog, a one to four week sprint, a working increment, then review and retrospective looping back to the backlog](images/scrum-cycle-gfg.webp)
+
+    *A sprint is time-boxed: it ends on its date whether or not everything planned is finished. (Diagram: GeeksforGeeks, "Scrum (software development)".)*
     Every sprint contains analysis, design, coding and testing for a small slice of the product — a complete mini life cycle. Its four values: `individuals and interactions` over processes and tools, `working software` over comprehensive documentation, `customer collaboration` over contract negotiation, `responding to change` over following a plan.
 
     Difference between the Agile model and the Waterfall model
@@ -1537,14 +1462,21 @@ Answer: What Agile methodology is
     | Best for | Fixed, well-understood requirements | Unclear or changing requirements |
 
     The structural difference
-    ```mermaid
-    flowchart LR
-        subgraph Waterfall
-        A[Requirements] --> B[Design] --> C[Code] --> D[Test] --> E[Deploy]
-        end
-        subgraph Agile
-        F[Backlog] --> G[Sprint] --> H[Increment] --> I[Review] --> F
-        end
+    ```
+    WATERFALL                                    AGILE
+    ---------------------------------            ---------------------------------
+    Requirements                                 Backlog
+         |                                          |
+       Design                                  +-> Sprint (1-4 weeks)
+         |                                      |     |
+        Code                                    |  working increment
+         |                                      |     |
+        Test                                    +-- review + feedback
+         |                                            (repeat)
+       Deploy
+
+    one long pass, fixed scope                   many short loops, flexible scope
+    customer sees it at the end                  customer sees it every sprint
     ```
     - The structural difference above (Waterfall runs each phase once for the whole product, Agile runs all phases every sprint for a small slice) explains why Agile finds errors while cheap and Waterfall finds them late, in testing, the expensive point.
     - Where each wins: `Waterfall` for fixed, published requirements, fixed-price tenders and safety-critical systems; `Agile` where requirements are unclear or changing and early delivery matters. Most large organisations run a `hybrid` — Waterfall planning up front, Agile sprints for the build.
@@ -1555,15 +1487,9 @@ Answer: What SDLC is
     - `SDLC` stands for `Software Development Life Cycle`. It is the structured process a software product follows from the first idea to final retirement, divided into ordered phases so that cost, schedule and quality remain controllable.
 
     The steps
-    ```mermaid
-    flowchart TD
-        A[1. Planning and feasibility] --> B[2. Requirement analysis]
-        B --> C[3. Design]
-        C --> D[4. Coding]
-        D --> E[5. Testing]
-        E --> F[6. Deployment]
-        F --> G[7. Maintenance]
-    ```
+    ![The six phases of the software development life cycle: planning and feasibility, requirement analysis, design, coding, testing and deployment](images/sdlc-phases.webp)
+
+    *The life cycle is the common skeleton; waterfall, spiral and agile are just different ways of walking through it. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
     ```
        1. PLANNING AND FEASIBILITY
             Fix the scope, budget, schedule and team. Test technical,
@@ -1609,15 +1535,9 @@ Answer: What SDLC is
 39. **(ক) Software Development Life Cycle (SDLC) এর বিভিন্ন ধাপগুলো উল্লেখ করুন ও সংক্ষেপে বর্ণনা করুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1086 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) The phases of the `Software Development Life Cycle (SDLC)`.
-    ```mermaid
-    flowchart TD
-        A[1. Planning and feasibility] --> B[2. Requirement analysis]
-        B --> C[3. Design]
-        C --> D[4. Coding]
-        D --> E[5. Testing]
-        E --> F[6. Deployment]
-        F --> G[7. Maintenance]
-    ```
+    ![The six phases of the software development life cycle: planning and feasibility, requirement analysis, design, coding, testing and deployment](images/sdlc-phases.webp)
+
+    *Deployment is not the end — maintenance follows and usually consumes more than half of the total lifetime cost. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
 
     1. `Planning and feasibility` — fix scope, budget, schedule, team; test `technical`, `economic`, `operational`, `schedule` and `legal` feasibility. Output: project plan, feasibility report.
     2. `Requirement analysis` — gather user needs; separate `functional` from `non-functional`. Output: `SRS`, signed off by the customer.
@@ -1639,14 +1559,9 @@ Answer: (Answered in English, as required for IT topics.) The phases of the `Sof
 
 Answer: (Answered in English, as required for IT topics.) The Agile model
     - `Agile` is an approach in which software is built in short, repeated cycles called `sprints`, each producing `working software`, with the customer involved throughout. It was defined in the `Agile Manifesto` of 2001.
-    ```mermaid
-    flowchart LR
-        A[Product Backlog] --> B[Sprint Planning]
-        B --> C[Sprint: 1-4 weeks]
-        C --> D[Working increment]
-        D --> E[Review + Retrospective]
-        E --> A
-    ```
+    ![The Scrum cycle: product backlog, sprint planning, a one to four week sprint, a working increment, review and retrospective, returning to the backlog](images/scrum-cycle-gfg.webp)
+
+    *Three roles keep the loop turning: the Product Owner orders the backlog, the Scrum Master removes obstacles, and the Development Team builds the increment. (Diagram: GeeksforGeeks, "Scrum (software development)".)*
     ```
        Every sprint contains ANALYSIS, DESIGN, CODING and TESTING for
        a small slice of the product - a complete mini life cycle.
@@ -1674,16 +1589,9 @@ Answer: (Answered in English, as required for IT topics.) The Agile model
 
 Answer: What Scrum is
     - `Scrum` is the most widely used `Agile` framework. Work is done in fixed-length cycles called `sprints`, usually 2 to 4 weeks long, each one producing a `potentially shippable increment` of working software.
-    ```mermaid
-    flowchart LR
-        A[Product Backlog] --> B[Sprint Planning]
-        B --> C[Sprint Backlog]
-        C --> D[Sprint: 2-4 weeks<br/>daily stand-up]
-        D --> E[Increment]
-        E --> F[Sprint Review]
-        F --> G[Retrospective]
-        G --> A
-    ```
+    ![The Scrum cycle: the product backlog feeds sprint planning, which fills the sprint backlog; a two to four week sprint with a daily stand-up produces an increment, followed by a sprint review and a retrospective](images/scrum-cycle-gfg.webp)
+
+    *Note the two backlogs: the product backlog holds everything that might ever be built, and the sprint backlog holds only what this sprint has committed to. (Diagram: GeeksforGeeks, "Scrum (software development)".)*
 
     The three roles
     ```
@@ -1737,14 +1645,9 @@ Answer: Structured model in software engineering
     - Design goal: `high cohesion` (each module does one job) and `low coupling` (minimal inter-module dependence), since these decide how expensive the system is to change later.
 
     Phases of the Waterfall life cycle
-    ```mermaid
-    flowchart TD
-        A[1. Requirement gathering and analysis] --> B[2. System design]
-        B --> C[3. Implementation / coding]
-        C --> D[4. Integration and testing]
-        D --> E[5. Deployment]
-        E --> F[6. Maintenance]
-    ```
+    ![The waterfall model: requirement gathering and analysis, system design, implementation, integration and testing, deployment and maintenance, in a strict downward sequence](images/waterfall-model-gfg.webp)
+
+    *Because each phase is signed off before the next starts, the model produces a thorough paper trail — useful where the law or a regulator demands it. (Diagram: GeeksforGeeks, "Waterfall Model — Software Engineering".)*
     1. `Requirement gathering and analysis` — collected, recorded; the SRS is signed off and frozen.
     2. `System design` — high-level (architecture, modules, database) and low-level (algorithms, interfaces, screens).
     3. `Implementation` — code written module by module, each unit tested.
@@ -1776,15 +1679,9 @@ Answer: The components of the Agile method for software development.
     4. The artefacts: `product backlog` (prioritised user stories), `sprint backlog` (items chosen for this sprint), `increment` (working software meeting the `Definition of Done`), `burndown chart` (work remaining vs days left).
 
     5. The events — the sprint cycle
-    ```mermaid
-    flowchart LR
-        A[Product Backlog] --> B[Sprint Planning]
-        B --> C[Sprint: 1-4 weeks<br/>daily stand-up]
-        C --> D[Increment]
-        D --> E[Sprint Review]
-        E --> F[Retrospective]
-        F --> A
-    ```
+    ![The Scrum cycle: product backlog, sprint planning, a one to four week sprint with a daily stand-up, an increment, a sprint review and a retrospective looping back](images/scrum-cycle-gfg.webp)
+
+    *The daily stand-up is 15 minutes and answers only three questions: what I did, what I will do, and what is blocking me. (Diagram: GeeksforGeeks, "Scrum (software development)".)*
 
     6. The engineering practices: `TDD` (test before code), `continuous integration` (build several times a day), `refactoring`, `pair programming`, `collective code ownership`, `automated testing`.
 
@@ -1823,16 +1720,9 @@ Answer: What Extreme Programming is
        PLANNING GAME        customer writes user stories and sets
                             priority ; developers estimate
     ```
-    ```mermaid
-    flowchart LR
-        A[User stories] --> B[Planning game]
-        B --> C[Write test first]
-        C --> D[Pair programming]
-        D --> E[Refactor]
-        E --> F[Continuous integration]
-        F --> G[Small release]
-        G --> A
-    ```
+    ![The Extreme Programming life cycle: user stories lead to a planning game and release planning, then short iterations of test-first development, pair programming, refactoring and continuous integration, ending in small frequent releases](images/xp-lifecycle.webp)
+
+    *XP's loops are the shortest of all the agile methods — an iteration can be a single week, and integration happens many times a day. (Diagram: GeeksforGeeks, "Extreme Programming (XP)".)*
 
     - Strengths: very high code quality (TDD plus continuous review), defects found while cheap, a design that stays clean, a customer who gets what they actually want.
     - Weaknesses: pair programming looks expensive and needs compatible developers; needs an on-site customer, which many organisations cannot supply; little documentation; needs a co-located, disciplined team.
@@ -1865,10 +1755,9 @@ Answer: Software engineering according to IEEE
     Two SDLC models described
 
     1. The Waterfall model
-    ```mermaid
-    flowchart TD
-        A[Requirements] --> B[Design] --> C[Coding] --> D[Testing] --> E[Deployment] --> F[Maintenance]
-    ```
+    ![The waterfall model: requirements, design, coding, testing, deployment and maintenance flowing downward with no return path](images/waterfall-model-gfg.webp)
+
+    *The classic sequential model — simple to plan and to measure, but unable to absorb a change of mind. (Diagram: GeeksforGeeks, "Waterfall Model — Software Engineering".)*
     - A `linear sequential` model, proposed by Winston Royce in 1970. Each phase is completed and formally approved before the next begins, and the output of one phase is the input to the next. There is no formal route back.
     ```
        ADVANTAGES
@@ -1886,10 +1775,9 @@ Answer: Software engineering according to IEEE
     ```
 
     2. The Agile model
-    ```mermaid
-    flowchart LR
-        A[Product Backlog] --> B[Sprint: 1-4 weeks] --> C[Working increment] --> D[Review] --> A
-    ```
+    ![The Scrum cycle: the product backlog feeds a one to four week sprint that produces a working increment, which is reviewed and feeds back into the backlog](images/scrum-cycle-gfg.webp)
+
+    *The same loop runs again and again until the product owner decides there is enough value to stop. (Diagram: GeeksforGeeks, "Scrum (software development)".)*
     - An `iterative and incremental` model set out in the Agile Manifesto of 2001. The product is built in short sprints, each producing working software, with the customer present throughout.
     ```
        FOUR VALUES
@@ -1915,41 +1803,95 @@ Answer: Software engineering according to IEEE
 
 46. **What is SDLC? Write down the Phases of SDLC?** *[ICB Asset Management Company Ltd Assistant Programmer; Date: 01 January 2024 Exam taker: FBS, DU; Marks: Non:50 Tech:50 [bitbox it book 317-318]]*
 
-Answer:
-    The Software Development Life Cycle (SDLC) is a structured framework that outlines the sequence of phases involved in planning, creating, testing, and deploying high-quality software systems.
 
-    Phases of SDLC:
-    - 1. Planning & Feasibility Study: Defines project scope, budget, business objectives, and technical/operational feasibility.
-    - 2. Requirement Analysis: Gathers, elicits, and documents functional and non-functional requirements into a Software Requirement Specification (SRS) document.
-    - 3. System & Architectural Design: Prepares high-level and low-level architectural blueprints, database schemas (ER diagrams), and UI/UX wireframes (Design Document Specification - DDS).
-    - 4. Implementation / Coding: Software developers translate design specifications into working source code using appropriate programming languages and frameworks.
-    - 5. Testing & Quality Assurance: Verifies and validates that the software is bug-free and satisfies requirements via Unit, Integration, System, and User Acceptance Testing (UAT).
-    - 6. Deployment: Releases the tested software into the production environment via automated CI/CD pipelines.
-    - 7. Maintenance & Support: Continuously monitors production systems, patches bugs, and applies software upgrades.
+    Answer:
+
+    What SDLC is
+    - The **Software Development Life Cycle (SDLC)** is a structured framework that sets out the sequence of phases a software project passes through — from the first idea, through building and testing, to release and long-term support.
+    - Each phase has a **defined input, a defined output and an exit criterion**, which is what makes cost, schedule and quality measurable instead of guessed.
+
+    ![The six core phases of the software development life cycle: planning, requirement analysis, design, implementation, testing and deployment, each feeding into the next](images/sdlc-phases.webp)
+
+    *Each phase takes the finished deliverable of the one before it as its own input, which is why a mistake caught late is so much more expensive to fix. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
+
+    The phases of SDLC
+
+| # | Phase | What happens | Deliverable |
+|---|---|---|---|
+| 1 | **Planning and feasibility study** | define the scope, budget and business objectives; check technical, economic, legal, operational and schedule feasibility | feasibility report, project plan |
+| 2 | **Requirement analysis** | elicit and document the functional and non-functional requirements from the stakeholders, and validate them | **SRS** |
+| 3 | **System and architectural design** | high-level design (architecture, modules, database/ER schema) and low-level design (algorithms, interfaces, UI wireframes) | design document (HLD + LLD) |
+| 4 | **Implementation / coding** | developers translate the design into working source code, following the coding standards; each module is unit-tested | source code, unit test results |
+| 5 | **Testing** | integration, system and acceptance testing against the SRS; defects logged, fixed and re-tested | test reports, defect log |
+| 6 | **Deployment** | release into the production environment, usually through a CI/CD pipeline; data migration, user training | the live system, user manuals |
+| 7 | **Maintenance and support** | monitor in production; corrective, adaptive, perfective and preventive maintenance | patches, upgrades, new releases |
+
+    Points to note
+    - The four kinds of maintenance are worth naming: **corrective** (fix faults), **adaptive** (keep up with a new OS or law), **perfective** (improve features), **preventive** (restructure before trouble starts).
+    - **Maintenance is the longest phase** and often costs more than all the earlier phases together.
+    - The SDLC is the common skeleton; **Waterfall, Spiral, Incremental and Agile** are different routes through these same phases.
 
 47. **(d) Compare Agile model and Waterfall model of software development. [5 marks]** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 337]]*
 
-Answer:
 
-    | Feature | Waterfall Model | Agile Model |
-    |---|---|---|
-    | Development Approach | Linear-sequential phase execution (Rigid plan) | Iterative and incremental sprint cycles |
-    | Requirement Flexibility | Requirements must be completely frozen upfront; difficult to accommodate changes | Embraces changing requirements even late in development |
-    | Customer Involvement | Customer involved only at beginning (requirements) and end (acceptance) | Continuous stakeholder collaboration throughout every sprint |
-    | Delivery Strategy | Single final product delivery at the very end of SDLC | Incremental working software increments delivered every 2–4 weeks |
-    | Testing Phase | Testing is conducted only after the entire coding phase completes | Continuous testing conducted concurrently within every sprint |
-    | Risk & Cost of Change | High risk; defect found late is extremely expensive to fix | Low risk; issues identified and corrected immediately in current iteration |
+    Answer: Both are SDLC models, but they take opposite positions on one question: **can the requirements be fixed before work starts?** Waterfall assumes yes; Agile assumes no.
+
+| Feature | Waterfall Model | Agile Model |
+|---|---|---|
+| **Approach** | linear and sequential — one pass through fixed phases | iterative and incremental — many short sprint cycles |
+| **Requirements** | must be frozen up front; a change is costly and formally controlled | expected to change; change is welcomed even late in development |
+| **Customer involvement** | only at the start (requirements) and the end (acceptance) | continuous — the customer reviews a working increment every sprint |
+| **Delivery** | one single delivery at the very end | a working increment every 2–4 weeks |
+| **Testing** | a separate phase, only after all coding is finished | continuous, inside every sprint |
+| **Working software seen** | late | early and often |
+| **Documentation** | heavy and formal; the contract rests on it | light; working software is preferred over documents |
+| **Team structure** | hierarchical, specialised roles, a project manager directs | small, cross-functional, self-organising |
+| **Risk of a late defect** | very high — a requirement error found in testing is extremely expensive | low — a problem is caught in the current iteration |
+| **Progress measured by** | phases completed, documents signed off | working features delivered |
+| **Cost and scope** | fixed scope; time and cost estimated against it | fixed time and cost; scope flexes |
+| **Best when** | requirements are stable and well understood; regulated or safety-critical work | requirements are unclear or changing; the market moves fast |
+| **Worst when** | the customer cannot specify everything in advance | the contract demands a fixed scope and full documentation up front |
+
+    The underlying trade-off
+    ```
+    WATERFALL : plan everything -> build once -> deliver once
+                predictable and auditable, but blind until the end
+
+    AGILE     : plan a little -> build a little -> show it -> repeat
+                adaptable and visible, but harder to fix a price in advance
+    ```
+
+    Points to note
+    - Agile is not "no planning" and Waterfall is not "no feedback". The real difference is **how often** the plan is revised.
+    - Most large organisations use a **hybrid**: a Waterfall-style contract and phase gates on the outside, with agile sprints inside each phase.
+    - One-line answer: **Waterfall is one long pass with the scope fixed; Agile is many short loops with the scope flexible.**
 
 48. **Which software development model is more suitable when a company has only a few months to complete a project: Agile or Waterfall? Justify your answer.** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 437]]*
 
-Answer:
-    When a company has only a few months to deliver a software project, **Agile (Scrum)** is significantly more suitable than Waterfall.
 
-    Justification:
-    - 1. Early Delivery of Minimum Viable Product (MVP): Agile delivers functional, high-priority core modules within the first 2-week sprint, ensuring the client has a working product early.
-    - 2. Mitigation of Deadline Slippage: In Waterfall, any unexpected delay during the design or coding phase postpones the entire testing and release. Agile prevents total project failure by adjusting sprint backlogs dynamically.
-    - 3. Rapid Feedback & Adaptability: Short sprint reviews allow immediate course correction based on client feedback, eliminating the risk of building unwanted features.
-    - 4. Continuous QA: Testing occurs alongside coding in every sprint, preventing bug accumulation and last-minute release bottlenecks.
+    Answer: With only a few months to deliver, **Agile (Scrum) is the more suitable model**.
+
+    Justification
+
+    1. **Something usable is delivered early.** Agile builds the highest-priority features first, so a working **Minimum Viable Product (MVP)** exists after the first sprint or two. Waterfall produces no running software until the testing phase near the very end — which, on a few-month project, may be after the deadline.
+
+    2. **A slip does not destroy the whole project.** In Waterfall the phases are a chain: a delay in design pushes coding, which pushes testing, which pushes release. In Agile each sprint is time-boxed, so a delay means **one sprint's scope is reduced**, not that the release date moves. The team can ship the most valuable subset on time.
+
+    3. **Feedback arrives in weeks, not months.** A sprint review every two weeks lets the client correct the direction immediately. On a short project there is no time to discover at the end that the wrong thing was built — and in Waterfall that is exactly when it is discovered.
+
+    4. **Testing happens alongside coding.** Defects are found and fixed within the sprint, so there is no large bug backlog waiting at the end. Waterfall concentrates all testing into one phase at the end, which is the phase that always overruns.
+
+    5. **Scope can flex while the date stays fixed.** This is the decisive point. A fixed deadline needs a model where **scope is the variable**. Agile fixes time and cost and flexes scope; Waterfall fixes scope and flexes time and cost — the wrong way round for a deadline-driven project.
+
+    6. **Priorities stay visible.** The product backlog is ordered by value, so if time runs out, what is missing is the least important work, not a randomly unfinished part.
+
+    When Waterfall would still be the right answer
+    - If the requirements are **completely fixed, fully documented and well understood**, the project is small, and the contract or regulator demands formal sign-off at each phase, Waterfall can be faster because it carries no sprint overhead and no re-planning.
+    - Agile also needs a **customer who is available** throughout. If the client cannot give regular feedback, much of its advantage disappears.
+
+    Points to note
+    - The one-line reason: **with a fixed deadline you need a model where the scope can flex, and that is Agile.**
+    - Say explicitly that Agile delivers an **MVP** early and that **testing runs inside each sprint** — those two points are what examiners look for.
 
 ## Software Testing & Evaluation (42)
 
@@ -2092,12 +2034,16 @@ Answer: Alpha, beta and gamma testing are the three stages of `acceptance testin
    - `Gamma testing` — the final stage, on the release candidate, confirming readiness to ship; only critical fixes are made. (Not standard ISTQB vocabulary — many books stop at alpha/beta.)
 
    The sequence
-   ```mermaid
-   flowchart LR
-       A[System testing] --> B[Alpha: developer site, internal]
-       B --> C[Beta: user site, real users]
-       C --> D[Gamma: release candidate check]
-       D --> E[Release]
+   ```
+   System testing done
+          |
+       ALPHA  - at the developer's site, by the in-house QA team
+          |     controlled environment, looks for major functional bugs
+       BETA   - at the user's site, by real outside users
+          |     real conditions, looks for usability and real-world problems
+       GAMMA  - final release-candidate check, no new features added
+          |
+       RELEASE
    ```
    - The key contrast to state: `alpha testing is controlled and observed; beta testing is uncontrolled and unobserved`. That is exactly why both are needed — alpha finds the defects that careful testing reveals, and beta finds the ones only real users in real conditions can produce.
 
@@ -2912,14 +2858,9 @@ Answer: What alpha testing is
        9. SIGN OFF and move to BETA testing.
     ```
 
-    ```mermaid
-    flowchart LR
-        A[System testing complete] --> B[Alpha cycle 1: QA team]
-        B --> C[Fix defects]
-        C --> D[Alpha cycle 2: business users]
-        D --> E[Sign off]
-        E --> F[Beta testing at user site]
-    ```
+    ![The alpha testing process: the build enters alpha after system testing, an internal QA cycle finds and fixes defects, a second cycle is run with business users, and the build exits alpha only when the exit criteria are met](images/alpha-testing-process-gfg.webp)
+
+    *Alpha testing normally runs in two cycles — first the QA team, then internal business users — and the product moves to beta only after the alpha exit criteria are met. (Diagram: GeeksforGeeks, "Alpha Testing — Software Testing".)*
 
     Alpha against beta
     ```
@@ -3274,15 +3215,20 @@ Answer: (Answered in English, as required for IT topics.) What Quality Control i
     - QC activities: code review and inspection, walkthroughs, all levels of testing (unit, integration, system, acceptance), defect logging and tracking, and checking documents against standards.
 
     How the quality review process works
-    ```mermaid
-    flowchart LR
-        A[Planning] --> B[Preparation]
-        B --> C[Review meeting]
-        C --> D[Rework]
-        D --> E[Follow-up]
-        E --> F{Exit criteria met?}
-        F -->|No| B
-        F -->|Yes| G[Approved]
+    ```
+    1. PLANNING        pick the document, choose the reviewers, set the entry criteria
+            |
+    2. PREPARATION     each reviewer reads the document alone and lists defects
+            |
+    3. REVIEW MEETING  the team walks the document, the recorder logs every defect
+            |          (defects are only LOGGED here, never fixed here)
+    4. REWORK          the author fixes every logged defect
+            |
+    5. FOLLOW-UP       the moderator checks every fix
+            |
+        exit criteria met?  --- no ---> back to step 2
+            |
+           yes -> document approved
     ```
     ```
        1. PLANNING
@@ -3640,13 +3586,18 @@ Answer: (Answered in English, as required for IT topics.) Alpha version
     | Also called | In-house acceptance testing | Field testing, pre-release |
 
     The sequence
-    ```mermaid
-    flowchart LR
-        A[System testing] --> B[ALPHA version: internal]
-        B --> C[Fix defects]
-        C --> D[BETA version: real users]
-        D --> E[Fix and finalise]
-        E --> F[Final release]
+    ```
+    System testing finished
+            |
+    ALPHA version  - internal: developers, QA and in-house staff
+            |        at the developer's site, controlled environment
+      fix the defects found
+            |
+    BETA version   - external: a selected group of real users
+            |        at their own sites, real data and real conditions
+      fix and finalise
+            |
+    FINAL RELEASE
     ```
     - The essential contrast: `alpha testing is controlled and observed; beta testing is uncontrolled and unobserved`. That is exactly why both are needed. Alpha finds what careful testing reveals; beta finds what only real users on real networks with real data can produce — slow connections, old browsers, unexpected input, and people using the product in ways nobody anticipated.
     - Some organisations add a `gamma version` — a final release-candidate check in which no new features are added and only critical defects are fixed.
@@ -3707,13 +3658,9 @@ Answer: (Answered in English, as required for IT topics.) Unit testing
     ```
 
     Where they sit in the sequence
-    ```mermaid
-    flowchart LR
-        A[UNIT: one module] --> B[INTEGRATION: modules together]
-        B --> C[SYSTEM: whole product vs SRS]
-        C --> D[ACCEPTANCE: alpha then BETA]
-        D --> E[Release]
-    ```
+    ![The four levels of software testing shown as a stack: unit testing of one module, integration testing of modules together, system testing of the whole product against the SRS, and acceptance testing by the customer](images/testing-levels.webp)
+
+    *Testing moves from the smallest piece to the whole product and finally to the customer's own judgement. A defect is cheapest to fix at the level where it is introduced. (Diagram: GeeksforGeeks, "Levels of Software Testing".)*
     - The reason all three are needed: unit testing proves each module is right `alone`; integration testing proves the assumptions modules make about `each other` are right; and beta testing proves the finished product survives `the real world`, which no controlled test environment can reproduce.
 
 28. **(i) Black Box testing and White Box testing এর মধ্যে পার্থক্য লিখুন।** *[BPSC Assistant Programmer (Ministry of Commerce) 2021 compact it 784 (ET: N/A)]*
@@ -4048,13 +3995,18 @@ Answer: Difference between alpha and beta testing
     ```
 
     The sequence
-    ```mermaid
-    flowchart LR
-        A[System testing] --> B[ALPHA: developer site, internal]
-        B --> C[Fix defects]
-        C --> D[BETA: user site, real users]
-        D --> E[Fix and finalise]
-        E --> F[Release]
+    ```
+    System testing finished
+            |
+    ALPHA  - developer's site, internal testers, controlled environment
+            |   goal: catch the major functional and stability bugs
+      fix the defects
+            |
+    BETA   - user's site, real external users, real conditions
+            |   goal: usability, compatibility and real-world feedback
+      fix and finalise
+            |
+    RELEASE
     ```
     - The essential contrast: `alpha testing is controlled and observed; beta testing is uncontrolled and unobserved`. That is precisely why both are needed — alpha finds the defects that careful, systematic testing reveals, and beta finds the ones that only real users in real conditions can produce.
     - Both are forms of `acceptance testing`, the last level before release. Some organisations add a `gamma` stage — a final check on the release candidate in which no new features are added and only critical defects are fixed.
@@ -4136,12 +4088,9 @@ Answer: The `implementation stage` is where code is written, so the tests conduc
     ```
 
     Where these sit relative to the later stages
-    ```mermaid
-    flowchart LR
-        A[IMPLEMENTATION<br/>unit, static, integration,<br/>regression, smoke] --> B[SYSTEM TESTING<br/>whole product vs SRS]
-        B --> C[ACCEPTANCE<br/>alpha, beta, UAT]
-        C --> D[MAINTENANCE<br/>regression after each change]
-    ```
+    ![The levels of software testing: unit testing during implementation, then integration, then system testing of the whole product against the SRS, then acceptance testing including alpha and beta](images/testing-levels.webp)
+
+    *The lower levels are done by developers and testers; the top level is done by, or on behalf of, the customer. (Diagram: GeeksforGeeks, "Levels of Software Testing".)*
     ```
        IMPLEMENTATION stage : UNIT , STATIC , INTEGRATION , REGRESSION ,
             SMOKE - all by DEVELOPERS, all WHITE or GREY box.
@@ -4559,13 +4508,18 @@ Answer: Alpha testing
     | Also called | In-house acceptance testing | Field testing, pre-release |
 
     The sequence
-    ```mermaid
-    flowchart LR
-        A[System testing] --> B[ALPHA: internal, developer site]
-        B --> C[Fix defects]
-        C --> D[BETA: real users, own site]
-        D --> E[Fix and finalise]
-        E --> F[Release]
+    ```
+    System testing finished
+            |
+    ALPHA  - internal, at the developer's site
+            |   simulated or controlled environment
+      fix the defects
+            |
+    BETA   - real users, at their own site
+            |   live environment, real data
+      fix and finalise
+            |
+    RELEASE
     ```
     - The essential contrast: `alpha testing is controlled and observed; beta testing is uncontrolled and unobserved`. That is why both are needed — alpha finds what systematic testing reveals, and beta finds what only real users, on real networks, with real data, and behaving unpredictably, can produce.
 
@@ -4836,8 +4790,41 @@ Answer: The test program below drives the sorting function and checks `two prope
 
 41. **(a) What is penetration testing for a network service? [2 marks]** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 332]]*
 
-Answer:
-    Penetration Testing (Ethical Hacking / Pen Testing) for a network service is an authorized simulated cyberattack performed on computer systems, network devices, and service ports to identify, safely exploit, and report security vulnerabilities (such as open ports, misconfigurations, and outdated protocols) before malicious attackers can exploit them.
+
+    Answer:
+
+    Definition
+    - **Penetration testing** (pen testing, or ethical hacking) of a network service is an **authorised, simulated cyber-attack** carried out against an organisation's network devices, servers and open service ports, in order to **find, safely exploit and report real security weaknesses before a genuine attacker does**.
+    - The word that matters is **authorised**: the same actions without written permission are a crime. A pen test always begins with a signed scope and rules of engagement.
+    - It goes one step further than a **vulnerability scan**. A scanner only reports that a weakness might exist; a penetration test actually **exploits** it to prove the weakness is real and to show how far an attacker could get.
+
+    What is tested in a network service test
+    - Open ports and the services listening on them.
+    - Outdated or unpatched software versions with known vulnerabilities.
+    - Misconfigurations — default credentials, anonymous access, weak permissions.
+    - Weak or obsolete protocols and cipher suites (Telnet, FTP, SMBv1, SSLv3).
+    - Firewall and router rule sets, and whether segmentation actually holds.
+    - DNS, mail and VPN service configuration.
+
+    The phases
+
+| # | Phase | What the tester does |
+|---|---|---|
+| 1 | **Reconnaissance** | gather public information about the target — domains, IP ranges, technologies |
+| 2 | **Scanning** | port scan the live hosts, identify the services and versions behind each open port |
+| 3 | **Gaining access** | exploit a found weakness to get in |
+| 4 | **Maintaining access** | see whether a foothold can be kept, and how far it can be extended |
+| 5 | **Analysis and reporting** | document every finding with its severity, the evidence, and a recommended fix |
+
+    Types, by how much the tester is told
+    - **Black box** — no prior knowledge; simulates an outside attacker.
+    - **White box** — full knowledge of the architecture, configuration and source; finds the most, fastest.
+    - **Grey box** — partial knowledge; simulates an attacker who has already gained a normal user's access.
+
+    Points to note
+    - The deliverable is the **report**, not the break-in: each finding with its severity, its business impact, and the fix.
+    - Common tools: `nmap` (port and service scanning), `Nessus`/`OpenVAS` (vulnerability scanning), `Metasploit` (exploitation), `Wireshark` (traffic analysis).
+    - A pen test is a **point-in-time** check. It must be repeated after major changes, because a network that was clean last quarter may not be clean today.
 
 42. **Match each testing scenario in the following table with the appropriate testing type from the options given below. (A) Unit Testing (B) Integration Testing (C) Acceptance Testing (D) System Testing (E) Regression Testing** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
 
@@ -4876,488 +4863,1510 @@ Answer:
 
 1. **An e-commerce platform has Customers, Orders, and Payment methods (Credit Card, Mobile Banking). Draw a Class Diagram showing attributes, methods, and relationships (inheritance, association). [SO IT 25-07-2026]**
 
+
 Answer:
-   ```mermaid
-   classDiagram
-       class Customer {
-           +int customerId
-           +String name
-           +placeOrder()
-       }
-       class Order {
-           +int orderId
-           +float totalAmount
-           +calculateTotal()
-       }
-       class Payment {
-           <<abstract>>
-           +float amount
-           +pay()
-       }
-       class CreditCard {
-           +String cardNumber
-           +pay()
-       }
-       class MobileBanking {
-           +String walletNumber
-           +pay()
-       }
-       Customer "1" --> "many" Order : places
-       Order "1" --> "1" Payment : paid by
-       Payment <|-- CreditCard
-       Payment <|-- MobileBanking
+
    ```
-   - Association: a Customer places many Orders (1-to-many); an Order is paid by exactly one Payment.
-   - Inheritance: CreditCard and MobileBanking both extend the abstract Payment class and override `pay()`.
+   +----------------------+          +----------------------+
+   |       Customer       |  1    *  |        Order         |
+   +----------------------+--------->+----------------------+
+   | +customerId : int    |  places  | +orderId : int       |
+   | +name : String       |          | +totalAmount : float |
+   +----------------------+          +----------------------+
+   | +placeOrder()        |          | +calculateTotal()    |
+   +----------------------+          +----------------------+
+                                                | 1
+                                       paid by  | 1
+                                                v
+                                     +----------------------+
+                                     |   Payment  {abstract}|
+                                     +----------------------+
+                                     | +amount : float      |
+                                     +----------------------+
+                                     | +pay()               |
+                                     +----------------------+
+                                                ^
+                                                | (inheritance)
+                                   +------------+------------+
+                                   |                         |
+                     +----------------------+   +-------------------------+
+                     |     CreditCard       |   |     MobileBanking       |
+                     +----------------------+   +-------------------------+
+                     | +cardNumber : String |   | +walletNumber : String  |
+                     +----------------------+   +-------------------------+
+                     | +pay()               |   | +pay()                  |
+                     +----------------------+   +-------------------------+
+   ```
+
+   *Reading the notation: `+` means public; the hollow triangle `^` points from the child to the parent, which is inheritance; the plain arrow with `1 ... *` is an association with its multiplicity.*
+
+   The classes
+
+| Class | Attributes | Methods |
+|---|---|---|
+| `Customer` | `customerId : int`, `name : String`, `email : String` | `placeOrder()`, `viewOrders()` |
+| `Order` | `orderId : int`, `orderDate : Date`, `totalAmount : float` | `calculateTotal()`, `cancel()` |
+| `Payment` *(abstract)* | `paymentId : int`, `amount : float`, `date : Date` | `pay()` *(abstract)* |
+| `CreditCard` | `cardNumber : String`, `expiryDate : Date`, `cvv : int` | `pay()` *(overridden)* |
+| `MobileBanking` | `walletNumber : String`, `provider : String` | `pay()` *(overridden)* |
+
+   The relationships asked for
+
+| Relationship | Between | Notation | Meaning |
+|---|---|---|---|
+| **Association** | Customer → Order | plain line, `1 … *` | one customer **places** many orders; each order belongs to one customer |
+| **Association** | Order → Payment | plain line, `1 … 1` | each order is **paid by** exactly one payment |
+| **Inheritance (generalisation)** | CreditCard → Payment | solid line, **hollow triangle** pointing at the parent | a credit card **is a** payment method |
+| **Inheritance (generalisation)** | MobileBanking → Payment | same | mobile banking **is a** payment method |
+
+   Why `Payment` is abstract
+   - Nobody ever makes a plain "Payment" — every payment is *some* concrete kind. `Payment` therefore declares `pay()` but gives no body, and each subclass supplies its own version. The order object simply calls `payment.pay()` and the right version runs. That is **polymorphism**, and it is why adding a new method such as `BankTransfer` needs **no change** to `Order`.
+
+   Points to note
+   - Multiplicity must be written on both ends: `1 … *` reads "one customer, many orders".
+   - A common mistake is drawing `CreditCard` as an *attribute* of `Order`. It must be a **class** inheriting from `Payment`, otherwise the inheritance the question asks for is not shown.
 
 2. **Draw a Use Case Diagram for an Online Banking System with two actors: Customer and Bank Admin.**
 
+
 Answer:
-   ```mermaid
-   flowchart LR
-       Customer((Customer))
-       Admin((Bank Admin))
-       UC1([Login])
-       UC2([View Balance])
-       UC3([Transfer Funds])
-       UC4([Manage Accounts])
-       Customer --> UC1
-       Customer --> UC2
-       Customer --> UC3
-       Admin --> UC1
-       Admin --> UC4
+
    ```
-   - Both actors sit outside the system boundary; each oval is a use case they can trigger. `Customer` handles day-to-day banking; `Bank Admin` handles account management. Both share `Login`.
+                   ONLINE BANKING SYSTEM
+        +--------------------------------------------+
+        |                                            |
+        |         (        Login        )            |
+   O    |                                            |    O
+  /|\---+-------> (   View Balance   )               |   /|\
+  / \   |                                            +----+----
+ Customer        (  Transfer Funds  )                |   / \
+        |                                            | Bank Admin
+        |         ( Manage Accounts ) <--------------+
+        |                                            |
+        +--------------------------------------------+
+
+   Customer    -> Login, View Balance, Transfer Funds
+   Bank Admin  -> Login, Manage Accounts
+   ```
+
+   *The stick figures are actors (outside the system), the ovals are use cases (what the system does for them), and the rectangle is the system boundary.*
+
+   The four parts of any use case diagram
+
+| Element | Drawn as | Meaning here |
+|---|---|---|
+| **Actor** | stick figure, **outside** the boundary | `Customer`, `Bank Admin` |
+| **Use case** | oval, **inside** the boundary | Login, View Balance, Transfer Funds, Manage Accounts |
+| **System boundary** | a rectangle around the use cases | the online banking system itself |
+| **Association** | a solid line from an actor to a use case | who can trigger what |
+
+   Who does what
+
+| Use case | Customer | Bank Admin | What it does |
+|---|---|---|---|
+| Login | ✔ | ✔ | authenticate with user ID and password/OTP |
+| View Balance | ✔ | | show the current balance and recent transactions |
+| Transfer Funds | ✔ | | move money to another account |
+| Manage Accounts | | ✔ | open, block, unblock and close customer accounts |
+
+   Relationships that can be added
+   - **`<<include>>`** — a use case that is *always* performed as part of another. "Transfer Funds" and "View Balance" both `<<include>>` "Login". Drawn as a **dashed arrow** pointing at the included use case.
+   - **`<<extend>>`** — optional behaviour that happens only in certain cases, for example "Print Receipt" extends "Transfer Funds". Dashed arrow pointing at the **base** use case.
+   - **Generalisation** — one actor is a special kind of another, for example a `Premium Customer` generalises `Customer`.
+
+   Points to note
+   - Actors are always **outside** the system boundary; use cases are always **inside** it.
+   - A use case is named with a **verb phrase** describing a goal the actor achieves ("Transfer Funds"), never with a screen name or a database operation.
+   - A use case diagram shows **what** the system does for whom. It shows no order, no decisions and no data — those belong in activity, sequence and class diagrams.
 
 3. **Draw a class diagram for an E-commerce website where customer can view different products, can pay either by card or cash.** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 401 (ET: BUET)]*
 
+
 Answer:
-   ```mermaid
-   classDiagram
-       class Customer {
-           +String name
-           +viewProduct()
-           +makePayment()
-       }
-       class Product {
-           +String name
-           +float price
-       }
-       class Payment {
-           <<abstract>>
-           +pay()
-       }
-       class CardPayment {
-           +pay()
-       }
-       class CashPayment {
-           +pay()
-       }
-       Customer --> Product : views
-       Customer --> Payment : makes
-       Payment <|-- CardPayment
-       Payment <|-- CashPayment
+
    ```
-   - Customer views many Products (association) and makes one Payment; CardPayment and CashPayment both inherit from the abstract Payment class.
+   +---------------------+   views   +---------------------+
+   |      Customer       |---------->|       Product       |
+   +---------------------+           +---------------------+
+   | +name : String      |           | +name : String      |
+   +---------------------+           | +price : float      |
+   | +viewProduct()      |           +---------------------+
+   | +makePayment()      |
+   +---------------------+
+              |  makes
+              v
+   +---------------------+
+   |  Payment {abstract} |
+   +---------------------+
+   | +pay()              |
+   +---------------------+
+              ^
+              | (inheritance)
+      +-------+-------+
+      |               |
+   +--------------+ +--------------+
+   | CardPayment  | | CashPayment  |
+   +--------------+ +--------------+
+   | +pay()       | | +pay()       |
+   +--------------+ +--------------+
+   ```
+
+   *`Payment` is abstract: it declares `pay()` but does not implement it. `CardPayment` and `CashPayment` each give their own version — this is polymorphism.*
+
+   The classes
+
+| Class | Attributes | Methods |
+|---|---|---|
+| `Customer` | `customerId : int`, `name : String`, `email : String` | `viewProduct()`, `makePayment()` |
+| `Product` | `productId : int`, `name : String`, `price : float`, `stock : int` | `getDetails()` |
+| `Payment` *(abstract)* | `amount : float`, `date : Date` | `pay()` *(abstract)* |
+| `CardPayment` | `cardNumber : String`, `expiry : Date` | `pay()` *(overridden)* |
+| `CashPayment` | `receivedBy : String` | `pay()` *(overridden)* |
+
+   The relationships
+
+| Relationship | Between | Multiplicity | Meaning |
+|---|---|---|---|
+| **Association** (`views`) | Customer → Product | `1 … *` | one customer views many products |
+| **Association** (`makes`) | Customer → Payment | `1 … *` | a customer makes payments |
+| **Generalisation** | CardPayment → Payment | — | card payment **is a** payment |
+| **Generalisation** | CashPayment → Payment | — | cash payment **is a** payment |
+
+   Why the inheritance matters here
+   - The question says the customer "can pay **either** by card **or** cash". That "either/or over a common idea" is exactly what inheritance models: one abstract `Payment` with two concrete children.
+   - `Customer` holds a reference of type `Payment` and calls `pay()`. At run time the correct `pay()` runs — card or cash. Adding `MobileBanking` later means adding **one class** and changing nothing else.
+
+   Points to note
+   - `{abstract}` (or an italic class name) marks a class that can never be instantiated on its own.
+   - If `Order` were also required, it would sit between `Customer` and `Product` with `Customer 1 — * Order` and `Order * — * Product`.
 
 4. **Consider the following buy a product description. Customer browses catalog, selects items to buy and then goes to check out. Customer fills in shipping information (address, receive time). System presents full pricing information and customer fills in credit card information. System authorizes purchase, confirms sale and sends confirming email to customer. Draw a use case diagram for the above system.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 424 (ET: BIBM)]*
 
+
 Answer:
-   ```mermaid
-   flowchart LR
-       Customer((Customer))
-       UC1([Browse Catalog])
-       UC2([Check Out])
-       UC3([Enter Shipping Info])
-       UC4([View Pricing])
-       UC5([Enter Payment Info])
-       UC6([Authorize Purchase])
-       Customer --> UC1
-       Customer --> UC2
-       UC2 -.include.-> UC3
-       UC2 -.include.-> UC4
-       UC2 -.include.-> UC5
-       UC5 --> UC6
+
    ```
-   - `Check Out` is the main use case and `includes` shipping info, pricing display and payment entry as sub-steps, ending in the `Authorize Purchase` step that triggers the confirmation email.
+                      ONLINE SHOPPING SYSTEM
+        +-------------------------------------------------+
+        |                                                 |
+        |   ( Browse Catalog )                            |
+   O    |                                                 |
+  /|\---+-> (   Check Out   )                             |
+  / \   |          :                                      |
+ Customer |        : <<include>>                          |
+        |          +--> ( Enter Shipping Info )           |
+        |          +--> ( View Pricing )                  |
+        |          +--> ( Enter Payment Info )            |
+        |                        |                        |
+        |                        v                        |
+        |              ( Authorize Purchase )             |
+        +-------------------------------------------------+
+   ```
+
+   *`<<include>>` means the base use case **always** runs the included one — checking out is not possible without shipping details, pricing and payment details. A dotted arrow is used for include and extend; a solid line joins an actor to a use case.*
+
+   How the description maps onto the diagram
+
+| Sentence in the question | Element |
+|---|---|
+| "Customer browses catalog, selects items to buy" | use case **Browse Catalog** |
+| "then goes to check out" | use case **Check Out** — the main one |
+| "fills in shipping information (address, receive time)" | **Enter Shipping Info**, `<<include>>`d by Check Out |
+| "System presents full pricing information" | **View Pricing**, `<<include>>`d by Check Out |
+| "customer fills in credit card information" | **Enter Payment Info**, `<<include>>`d by Check Out |
+| "System authorizes purchase, confirms sale and sends confirming email" | **Authorize Purchase**, which follows payment entry |
+
+   The actors
+   - **Customer** — the primary actor; everything is done for them.
+   - **Payment gateway / bank** — a **secondary actor**, because "System authorizes purchase" needs an outside authorisation. It is drawn on the right of the boundary.
+   - The confirming email is a system response inside **Authorize Purchase**, not a separate use case the customer triggers.
+
+   `<<include>>` versus `<<extend>>`
+
+| | `<<include>>` | `<<extend>>` |
+|---|---|---|
+| When it runs | **always**, every time the base case runs | **only sometimes**, under a condition |
+| Arrow points at | the **included** use case | the **base** use case |
+| Example here | Check Out `<<include>>` Enter Shipping Info | Check Out `<<extend>>` Apply Discount Coupon |
+
+   Points to note
+   - Shipping, pricing and payment are modelled as `<<include>>` because **checkout cannot complete without them** — that is the test for include.
+   - Do not turn every sentence into a use case. "Selects items to buy" is a step inside Browse Catalog, not a separate goal.
+   - A use case diagram shows no sequence. The order of steps belongs in an **activity** or **sequence** diagram.
 
 5. **Library management class diagram:** *[BGDCL Assistant Manager (CSE) 15.03.2024 compact it 380 (ET: BUET)]*
 
+
 Answer:
-   ```mermaid
-   classDiagram
-       class Member {
-           +int memberId
-           +String name
-           +borrowBook()
-       }
-       class Book {
-           +String title
-           +String isbn
-           +boolean isAvailable
-       }
-       class Librarian {
-           +issueBook()
-           +returnBook()
-       }
-       class Loan {
-           +Date issueDate
-           +Date dueDate
-       }
-       Member "1" --> "many" Loan : has
-       Loan "many" --> "1" Book : for
-       Librarian --> Loan : manages
+
    ```
-   - A Member can have many Loans (borrowed books); each Loan links to exactly one Book; the Librarian manages the loan records.
+   +----------------------+   1    *  +----------------------+
+   |       Member         |---------->|        Loan          |
+   +----------------------+   has     +----------------------+
+   | +memberId : int      |           | +issueDate : Date    |
+   | +name : String       |           | +dueDate : Date      |
+   +----------------------+           +----------------------+
+   | +borrowBook()        |                 |  *       ^
+   +----------------------+          for    |  1       | manages
+                                            v          |
+                               +----------------------+ |  +--------------------+
+                               |        Book          | +--|     Librarian      |
+                               +----------------------+    +--------------------+
+                               | +title : String      |    | +issueBook()       |
+                               | +isbn : String       |    | +returnBook()      |
+                               | +isAvailable : bool  |    +--------------------+
+                               +----------------------+
+   ```
+
+   *`Loan` is an association class: it exists only because a member borrowed a book, and it carries the data that belongs to the relationship itself — the issue date and the due date.*
+
+   The classes
+
+| Class | Attributes | Methods |
+|---|---|---|
+| `Member` | `memberId : int`, `name : String`, `address : String`, `membershipDate : Date` | `borrowBook()`, `returnBook()`, `searchBook()` |
+| `Book` | `isbn : String`, `title : String`, `author : String`, `isAvailable : boolean` | `getDetails()`, `markIssued()` |
+| `Loan` | `loanId : int`, `issueDate : Date`, `dueDate : Date`, `returnDate : Date` | `calculateFine()`, `isOverdue()` |
+| `Librarian` | `staffId : int`, `name : String` | `issueBook()`, `returnBook()`, `addBook()`, `removeBook()` |
+
+   The relationships
+
+| Relationship | Between | Multiplicity | Meaning |
+|---|---|---|---|
+| Association (`has`) | Member → Loan | `1 … *` | a member can have many loans over time |
+| Association (`for`) | Loan → Book | `* … 1` | each loan is for exactly one book |
+| Association (`manages`) | Librarian → Loan | `1 … *` | a librarian issues and receives loans |
+
+   Why `Loan` exists as a separate class
+   - A member borrows many books, and a book is borrowed by many members over time — a **many-to-many** relationship. The issue date, due date and fine belong to **neither** `Member` nor `Book`; they belong to the **act of borrowing**.
+   - So the many-to-many is broken into two one-to-many relationships through `Loan`, which carries exactly that data. This is the same idea as a junction table in database design.
+
+   Points to note
+   - `calculateFine()` belongs in `Loan`, because the fine depends on the due date and the return date — both of which live there. Putting it in `Member` would be **feature envy**.
+   - A fuller model would add `BookCopy` (several physical copies of one `Book` title), with the loan pointing at a copy rather than at the title.
 
 6. **Draw A class diagram. A token-ring based local area network (LAN) is a network consisting of nodes in which network packets are sent around. Every node has a unique name within the network, and refers to its next node. Different kinds of nodes exist: Workstations are originators of messages; servers and printers are network nodes that can receive messages. Packets contain an originator a destination and content, and are sent around on a network. A LAN is a circular configuration of nodes.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 438 (ET: BIBM)]*
 
+
 Answer:
-   ```mermaid
-   classDiagram
-       class Node {
-           +String name
-           +Node nextNode
-       }
-       class Workstation {
-           +sendPacket()
-       }
-       class Server {
-           +receivePacket()
-       }
-       class Printer {
-           +receivePacket()
-       }
-       class Packet {
-           +String originator
-           +String destination
-           +String content
-       }
-       class LAN {
-           +List~Node~ nodes
-       }
-       Node <|-- Workstation
-       Node <|-- Server
-       Node <|-- Printer
-       Node --> Node : next
-       LAN "1" --> "many" Node : contains
-       Workstation --> Packet : originates
+
    ```
-   - Each Node has a self-referencing `next` association, forming the ring; Workstation, Server and Printer all inherit from the common Node class.
+                        +------------------------+
+                        |          LAN           |
+                        +------------------------+
+                        | +nodes : List<Node>    |
+                        +------------------------+
+                                   | 1
+                          contains |
+                                   v *
+                        +------------------------+
+                        |          Node          |<--+
+                        +------------------------+   | next
+                        | +name : String         |---+  (a node points to
+                        | +nextNode : Node       |       the next node, which
+                        +------------------------+       forms the ring)
+                                   ^
+                                   | (inheritance)
+            +----------------------+----------------------+
+            |                      |                      |
+   +-----------------+   +-----------------+   +-----------------+
+   |   Workstation   |   |     Server      |   |     Printer     |
+   +-----------------+   +-----------------+   +-----------------+
+   | +sendPacket()   |   | +receivePacket()|   | +receivePacket()|
+   +-----------------+   +-----------------+   +-----------------+
+            | originates
+            v
+   +---------------------------+
+   |          Packet           |
+   +---------------------------+
+   | +originator : String      |
+   | +destination : String     |
+   | +content : String         |
+   +---------------------------+
+   ```
+
+   *The `nextNode` self-association is what makes it a **ring**: every node holds a reference to exactly one next node, and following them around returns you to the start.*
+
+   How each sentence of the question becomes part of the diagram
+
+| Sentence | Modelled as |
+|---|---|
+| "a network consisting of nodes" | `LAN` **1 — \*** `Node`, an aggregation |
+| "every node has a unique name" | attribute `name : String` in `Node`, marked `{unique}` |
+| "and refers to its next node" | **self-association** `Node → Node`, role `next`, multiplicity 1 |
+| "different kinds of nodes exist" | **generalisation**: `Workstation`, `Server`, `Printer` inherit from `Node` |
+| "workstations are originators of messages" | `Workstation.sendPacket()`; association `Workstation → Packet` |
+| "servers and printers can receive messages" | `receivePacket()` in `Server` and `Printer` |
+| "packets contain an originator, a destination and content" | class `Packet` with those three attributes |
+| "a LAN is a circular configuration of nodes" | the `next` self-association closes the ring |
+
+   The classes
+
+| Class | Attributes | Methods |
+|---|---|---|
+| `LAN` | `nodes : List<Node>` | `addNode()`, `removeNode()` |
+| `Node` *(abstract)* | `name : String {unique}`, `nextNode : Node` | `forward(Packet)` |
+| `Workstation` | — | `sendPacket(Packet)` |
+| `Server` | — | `receivePacket(Packet)` |
+| `Printer` | — | `receivePacket(Packet)` |
+| `Packet` | `originator : String`, `destination : String`, `content : String` | — |
+
+   Points to note
+   - The **self-association on `Node`** is the heart of this question. Without it the diagram shows a bag of nodes, not a **ring**.
+   - `Node` should be **abstract**: no plain "node" is ever created; every node is a workstation, a server or a printer.
+   - `name` carries a `{unique}` constraint, because the question says every node has a unique name within the network.
 
 7. **(খ) একটি লাইব্রেরি ব্যবস্থাপনা সিস্টেম এর জন্যে Use Case Diagram অঙ্কন করুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 621 (ET: N/A)]*
 
+
 Answer: (Answered in English, as required for IT topics.)
-   ```mermaid
-   flowchart LR
-       Member((Member))
-       Librarian((Librarian))
-       UC1([Search Book])
-       UC2([Borrow Book])
-       UC3([Return Book])
-       UC4([Add/Remove Book])
-       Member --> UC1
-       Member --> UC2
-       Member --> UC3
-       Librarian --> UC4
-       Librarian --> UC2
+
    ```
-   - `Member` searches, borrows and returns books; `Librarian` manages the book catalog and also processes the borrow action.
+                  LIBRARY MANAGEMENT SYSTEM
+        +---------------------------------------------+
+        |                                             |
+        |        (   Search Book   )                  |
+   O    |                                             |    O
+  /|\---+------> (   Borrow Book  ) <-----------------+---/|\
+  / \   |                                             |   / \
+ Member |        (   Return Book  )                   | Librarian
+        |                                             |
+        |        ( Add / Remove Book ) <--------------+
+        |                                             |
+        +---------------------------------------------+
+
+   Member     -> Search Book, Borrow Book, Return Book
+   Librarian  -> Borrow Book (issues it), Add / Remove Book
+   ```
+
+   *Both actors are joined to "Borrow Book" because the member requests it and the librarian performs it — one use case may have more than one actor.*
+
+   The actors and their use cases
+
+| Actor | Use cases |
+|---|---|
+| **Member** | Search Book, Borrow Book, Return Book, Reserve Book, View Account / Fine |
+| **Librarian** | Add Book, Remove Book, Issue Book, Receive Return, Collect Fine, Register Member, Generate Report |
+| **System / Administrator** (optional secondary actor) | send overdue reminder, calculate fine automatically |
+
+   What each use case does
+
+| Use case | Description |
+|---|---|
+| Search Book | find a book by title, author or ISBN and see whether a copy is available |
+| Borrow Book | a member requests a book; the librarian issues it; the system records the loan and the due date |
+| Return Book | the book comes back; the system closes the loan and computes any fine |
+| Reserve Book | a member reserves a title that is currently out |
+| Add / Remove Book | the librarian maintains the catalogue |
+| Collect Fine | the librarian takes payment for an overdue return |
+| Register Member | the librarian enrols a new member |
+
+   Relationships that can be shown
+   - **`<<include>>`** — Borrow Book, Return Book and Reserve Book all `<<include>>` **Login**, because none of them is possible without authentication.
+   - **`<<extend>>`** — **Collect Fine** `<<extend>>`s Return Book: it happens only when the book is overdue.
+   - **Generalisation** — a `Student Member` and a `Teacher Member` can both generalise `Member` if their borrowing limits differ.
+
+   Points to note
+   - Both actors are attached to **Borrow Book**, because one requests it and the other performs it. A use case may have more than one actor.
+   - Actors go **outside** the system boundary, use cases **inside** it.
+   - Name every use case with a **verb phrase** that is a goal — "Borrow Book", not "Loan Table".
 
 8. **How do you model the following situation with a UML class diagram the car fleet of a car rental contains multiple cars, one car belongs to exactly one car fleet.** *[BIWTA; Assistant Programmer 25.11.2022 compact it 763 (ET: N/A)]*
 
+
 Answer:
-   ```mermaid
-   classDiagram
-       class CarFleet {
-           +String fleetName
-       }
-       class Car {
-           +String plateNumber
-       }
-       CarFleet "1" *-- "many" Car : contains
+
    ```
-   - This is a `Composition` relationship (filled diamond): a Car belongs to exactly one CarFleet, and if the CarFleet is removed, its Cars are considered removed from the fleet as well — the "many" side (Car) cannot exist independently of the "1" side (CarFleet) in this model.
+   +----------------------+  1        many  +----------------------+
+   |       CarFleet       |<>--------------->|         Car          |
+   +----------------------+    contains      +----------------------+
+   | +fleetName : String  |                  | +plateNumber : String|
+   +----------------------+                  +----------------------+
+
+   multiplicity:  CarFleet  1  ------  many  Car
+                  Car       1  ------  1     CarFleet
+   ```
+
+   *The filled diamond `<>` on the CarFleet side means **composition**: a car belongs to exactly one fleet, and it has no independent existence outside a fleet. A hollow diamond would mean aggregation, where the part can exist on its own.*
+
+   Reading the question sentence by sentence
+
+| Sentence | What it fixes in the model |
+|---|---|
+| "the car fleet … **contains multiple cars**" | multiplicity **many (`*`)** on the `Car` end |
+| "**one car belongs to exactly one** car fleet" | multiplicity **1** on the `CarFleet` end |
+| "contains" / "belongs to" | a **whole–part** relationship, so a diamond, not a plain line |
+
+   Which diamond — composition or aggregation?
+
+| | Aggregation (hollow ◇) | Composition (filled ◆) |
+|---|---|---|
+| Meaning | "has-a", the part **can** exist on its own | "owns-a", the part **cannot** exist without the whole |
+| Lifetime | independent | the part dies with the whole |
+| Part shared? | may belong to several wholes | belongs to exactly **one** whole |
+| Example | a Department has Professors | a House has Rooms |
+
+   - The decisive words are "**belongs to exactly one** car fleet". A part that can belong to only one whole, with no independent existence in this model, is **composition** — the filled diamond, drawn on the `CarFleet` (whole) side.
+   - If the business rule were "a car may be moved between fleets, or exist unassigned", the correct answer would be **aggregation** with a hollow diamond. Stating that distinction is what earns the marks.
+
+   Fuller model
+   ```
+   +--------------------------+ 1        0..* +------------------------+
+   |        CarFleet          |◆--------------|          Car           |
+   +--------------------------+   contains    +------------------------+
+   | -fleetId : int           |               | -plateNumber : String  |
+   | -fleetName : String      |               | -model : String        |
+   | -location : String       |               | -isAvailable : boolean |
+   +--------------------------+               +------------------------+
+   | +addCar(Car)             |               | +rent()                |
+   | +removeCar(Car)          |               | +returnCar()           |
+   +--------------------------+               +------------------------+
+   ```
+
+   Points to note
+   - The diamond always sits on the **whole** side, never on the part side.
+   - Write both multiplicities. `1` beside `CarFleet` and `*` (or `0..*`) beside `Car` is exactly what the question's two sentences say.
 
 9. **(ক) Typical web-based login system এর জন্য sequence diagram আঁকুন।** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 778 (ET: N/A)]*
 
+
 Answer: (Answered in English, as required for IT topics.)
-   ```mermaid
-   sequenceDiagram
-       actor User
-       participant Browser
-       participant Server
-       participant Database
-       User->>Browser: Enter username & password
-       Browser->>Server: POST /login
-       Server->>Database: Check credentials
-       Database-->>Server: Valid/Invalid
-       alt Valid credentials
-           Server-->>Browser: Login success + session token
-       else Invalid credentials
-           Server-->>Browser: Login failed
-       end
+
    ```
-   - The sequence shows the time order of messages: the user submits credentials, the server checks them against the database, and returns success or failure based on the result.
+   User        Browser          Server         Database
+    |             |                |               |
+    |-- username  |                |               |
+    |   password ->|               |               |
+    |             |-- POST /login ->|              |
+    |             |                |-- check ----->|
+    |             |                |   credentials |
+    |             |                |<-- valid / ---|
+    |             |                |    invalid    |
+    |             |                |               |
+    |          [ valid ]           |               |
+    |             |<-- 200 OK + ---|               |
+    |             |    session     |               |
+    |<-- home ----|    token       |               |
+    |    page     |                |               |
+    |             |                |               |
+    |        [ invalid ]           |               |
+    |             |<-- 401 "Login -|               |
+    |<-- error ---|    failed"     |               |
+    |   message   |                |               |
+   ```
+
+   *Time runs downward. Each vertical line is an object's lifeline, each horizontal arrow is a message, and the two bracketed blocks are the alternative paths of the `alt` fragment.*
+
+   The participants
+
+| Participant | Role |
+|---|---|
+| **User** | the actor, drawn as a stick figure |
+| **Browser** | the client that renders the form and sends the request |
+| **Server** | the web application that handles `/login` |
+| **Database** | stores the user records and the hashed passwords |
+
+   The messages in order
+
+| # | From → To | Message | Notes |
+|---|---|---|---|
+| 1 | User → Browser | enters username and password | |
+| 2 | Browser → Server | `POST /login` over HTTPS | a **synchronous** call — solid arrowhead |
+| 3 | Server → Database | `SELECT user WHERE username = ?` | a parameterised query, to prevent SQL injection |
+| 4 | Database → Server | the user row, or nothing | **return** message — dashed arrow |
+| 5 | Server → Server | compare the **hash** of the entered password | a self-call, drawn as a small loop on the lifeline |
+| 6a | Server → Browser | `200 OK` + session cookie *(valid)* | inside the `alt` fragment |
+| 6b | Server → Browser | `401 Unauthorized` *(invalid)* | the other branch of the `alt` |
+| 7 | Browser → User | dashboard page, or the form with an error | |
+
+   Sequence-diagram notation used here
+
+| Notation | Meaning |
+|---|---|
+| vertical dashed line | **lifeline** — the participant's existence through time |
+| thin vertical bar on a lifeline | **activation** — the participant is busy doing something |
+| solid line, filled arrowhead | synchronous call (the caller waits) |
+| dashed line, open arrowhead | **return** message |
+| box labelled `alt` | **alternative** paths, one per condition |
+| box labelled `loop` | a repeated interaction, e.g. "retry up to 3 times" |
+
+   Points to note
+   - **Time runs downward**, and the horizontal order of lifelines carries no meaning at all. This is the single most important rule of a sequence diagram.
+   - The password is checked as a **hash**; the plain password is never stored and never logged.
+   - Give the **same error message** for a wrong username and a wrong password — a different message tells an attacker which usernames exist.
+   - A real design would add a `loop` fragment for failed-attempt counting and account lockout.
 
 10. **(c) Explain different type of relationships that are used in a UML diagram.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1134-1136 (ET: N/A)]*
 
-    Answer:
-    - Association: a general "uses" or "has" link between two classes, e.g. a Student is associated with a Course.
-    - Aggregation (hollow diamond): a "has-a" relationship where the part can exist independently of the whole, e.g. a Department has Professors, but a Professor can exist without that Department.
-    - Composition (filled diamond): a stronger "has-a" where the part cannot exist without the whole, e.g. a House has Rooms; the Rooms are destroyed if the House is destroyed.
-    - Inheritance / Generalization (hollow triangle arrow): an "is-a" relationship, e.g. a Car is a Vehicle.
-    - Dependency (dashed arrow): one class uses another temporarily, e.g. a method parameter, without a permanent structural link.
-    - Realization (dashed arrow with hollow triangle): a class implements an interface.
+
+    Answer: A UML class diagram shows classes **and the links between them**. UML defines six kinds of link, and the exam question is almost always about telling them apart.
+
+| # | Relationship | Notation | Meaning | Example |
+|---|---|---|---|---|
+| 1 | **Association** | plain **solid line** (an arrowhead if one-directional) | a general structural "uses" or "has" link between two classes | a `Student` is associated with a `Course` |
+| 2 | **Aggregation** | solid line with a **hollow diamond** at the whole | "has-a", where the **part can exist without the whole** | a `Department` has `Professor`s; a professor still exists if the department closes |
+| 3 | **Composition** | solid line with a **filled diamond** at the whole | a stronger "has-a": the **part cannot exist without the whole**, and dies with it | a `House` has `Room`s; destroy the house and the rooms are gone |
+| 4 | **Generalisation / Inheritance** | solid line with a **hollow triangle** pointing at the parent | "is-a" | a `Car` **is a** `Vehicle` |
+| 5 | **Realisation / Implementation** | **dashed** line with a **hollow triangle** pointing at the interface | a class implements an interface | `ArrayList` realises `List` |
+| 6 | **Dependency** | **dashed line with an open arrow** | a weak, temporary "uses" — usually a method parameter, a local variable or a return type | `OrderService` depends on `EmailSender` because one method takes it as a parameter |
+
+   How to remember the notation
+   ```
+   Association   A --------- B          plain line
+   Aggregation   A <>------- B          hollow diamond at the WHOLE (A)
+   Composition   A <#>------ B          filled diamond at the WHOLE (A)
+   Inheritance   A ------|>  B          hollow triangle pointing at the PARENT (B)
+   Realisation   A - - -|>  <<I>>       dashed + hollow triangle at the INTERFACE
+   Dependency    A - - - ->  B          dashed line, open arrow
+   ```
+   - **Triangle = is-a. Diamond = has-a. Dashed = weak or an interface.** Those three rules cover all six.
+
+   Aggregation versus composition — the pair most often confused
+
+| | Aggregation (hollow ◇) | Composition (filled ◆) |
+|---|---|---|
+| Lifetime | independent | the part dies with the whole |
+| Can the part be shared? | yes, by several wholes | no, exactly one owner |
+| Strength | weak "has-a" | strong "owns-a" |
+| Example | Library ◇— Book (the book survives the library) | Order ◆— OrderLine (a line has no meaning without its order) |
+
+   Multiplicity — written at each end of an association
+
+| Notation | Meaning |
+|---|---|
+| `1` | exactly one |
+| `0..1` | optional, at most one |
+| `*` or `0..*` | zero or many |
+| `1..*` | at least one |
+| `2..5` | between two and five |
+
+   Points to note
+   - Order of strength: **dependency < association < aggregation < composition**. Pick the weakest one that is still true — a weaker relationship means looser coupling.
+   - Generalisation and realisation both use a triangle; the difference is the **line**: solid for class inheritance, dashed for implementing an interface.
 
 11. **Write down the use case diagram for ATM.** *[Combined Bank (HBFC and BKB) Assistant Programmer 2018 compact it 1162-1163 (ET: N/A)]*
 
+
     Answer:
-    ```mermaid
-    flowchart LR
-        Customer((Customer))
-        Bank((Bank System))
-        UC1([Insert Card & Enter PIN])
-        UC2([Withdraw Cash])
-        UC3([Check Balance])
-        UC4([Deposit Cash])
-        UC5([Print Mini Statement])
-        Customer --> UC1
-        Customer --> UC2
-        Customer --> UC3
-        Customer --> UC4
-        Customer --> UC5
-        UC2 --> Bank
-        UC3 --> Bank
-        UC4 --> Bank
+
     ```
-    - The `Customer` actor interacts with the ATM for withdrawal, balance check, deposit and printing a statement; the ATM validates each transaction against the `Bank System`.
+                          ATM SYSTEM
+         +---------------------------------------------+
+         |                                             |
+         |   ( Insert Card & Enter PIN )               |
+    O    |                                             |
+   /|\---+-> (    Withdraw Cash    ) -----------+      |
+   / \   |                                      |      |
+ Customer|   (    Check Balance    ) -----------+----> [ Bank System ]
+         |                                      |      |
+         |   (    Deposit Cash     ) -----------+      |
+         |                                             |
+         |   (  Print Mini Statement )                 |
+         +---------------------------------------------+
+
+    Customer    -> all five use cases
+    Bank System -> Withdraw Cash, Check Balance, Deposit Cash
+                   (a secondary actor: it must authorise the money movement)
+    ```
+
+    *The Bank System is drawn on the right because it is a **secondary actor** — the ATM calls it, not the other way round. "Insert Card & Enter PIN" is usually `<<include>>`d by every other transaction.*
+
+    The actors
+
+| Actor | Type | Why |
+|---|---|---|
+| **Customer** | primary | the person the system exists to serve |
+| **Bank System** | secondary | the ATM calls it to authenticate and to move money; it never starts anything |
+| **Bank technician** | primary (optional) | refills cash, collects deposits, runs diagnostics |
+
+    The use cases
+
+| Use case | What happens |
+|---|---|
+| **Insert Card & Enter PIN** | read the card, take the PIN, send both to the bank for authentication |
+| **Withdraw Cash** | choose an amount, check balance and daily limit, dispense notes, debit the account |
+| **Check Balance** | display or print the current balance |
+| **Deposit Cash** | accept notes or an envelope, credit the account after verification |
+| **Print Mini Statement** | print the last few transactions |
+| **Change PIN** | set a new PIN after verifying the old one |
+| **Transfer Funds** | move money to another account in the same bank |
+
+    Relationships worth drawing
+    - **`<<include>>`** — Withdraw Cash, Check Balance, Deposit Cash and Print Mini Statement all `<<include>>` **Authenticate (Insert Card & Enter PIN)**. None of them can run without it, which is the test for *include*.
+    - **`<<extend>>`** — **Print Receipt** `<<extend>>`s Withdraw Cash: it happens only if the customer asks for one.
+    - Every money use case is associated with the **Bank System**, because the ATM cannot authorise a debit on its own.
+
+    Points to note
+    - Drawing **Authenticate** as a separate `<<include>>`d use case instead of repeating it in every transaction is exactly the kind of reuse the notation is for.
+    - Actors stay **outside** the boundary rectangle; use cases stay **inside**.
+    - Exception paths — wrong PIN three times, insufficient balance, machine out of cash — belong in the **written** use case description, not as extra ovals.
 
 12. **Draw UML diagram of composite design pattern.** *[BPDB Assistant Engineer (CSE) 2018 compact it 1215 (ET: N/A)]*
 
-    Answer:
-    ```mermaid
-    classDiagram
-        class Component {
-            <<interface>>
-            +operation()
-        }
-        class Leaf {
-            +operation()
-        }
-        class Composite {
-            +List~Component~ children
-            +operation()
-            +add(Component)
-        }
-        Component <|.. Leaf
-        Component <|.. Composite
-        Composite o-- Component : children
+
+    Answer: The **Composite** pattern is a **structural** design pattern that lets a client treat a **single object** and a **group of objects** in exactly the same way.
+
     ```
-    - `Composite` pattern lets a client treat a single object (`Leaf`) and a group of objects (`Composite`) uniformly through the common `Component` interface — the `Composite` holds a list of `Component` children and calls `operation()` on each of them.
+                  +-------------------------------+
+                  |   Component   <<interface>>   |<---------+
+                  +-------------------------------+          |
+                  | +operation()                  |          |
+                  +-------------------------------+          |
+                              ^                              |
+                              | (implements)                 | children
+             +----------------+-----------------+            | (aggregation)
+             |                                  |            |
+    +------------------+          +-------------------------+|
+    |      Leaf        |          |       Composite         |+
+    +------------------+          +-------------------------+
+    | +operation()     |          | +children : List<Component>
+    +------------------+          | +operation()            |
+                                  | +add(Component)         |
+                                  | +remove(Component)      |
+                                  +-------------------------+
+    ```
+
+    *The point of the pattern: `Composite` both **implements** `Component` and **holds** a list of `Component`s. So a composite can contain leaves or other composites, and the client calls `operation()` on all of them in exactly the same way — a file and a folder are treated alike.*
+
+    The participants
+
+| Participant | Role |
+|---|---|
+| **Component** | the common interface (or abstract class) declaring `operation()`; both leaves and composites implement it |
+| **Leaf** | an object with **no children** — the end of the tree. It does the real work in `operation()` |
+| **Composite** | an object that **holds a list of Components** and implements `operation()` by calling `operation()` on each child |
+| **Client** | talks only to `Component`, and never needs to know which kind it is holding |
+
+    The two relationships to notice
+    - `Leaf` and `Composite` both **realise** `Component` — dashed line with a hollow triangle.
+    - `Composite` **aggregates** `Component` — a hollow diamond, because the children are themselves `Component`s. **This loop back to the interface is what creates the tree.**
+
+    Code sketch
+    ```java
+    interface Component { void operation(); }
+
+    class Leaf implements Component {
+        private String name;
+        Leaf(String name) { this.name = name; }
+        public void operation() { System.out.println("Leaf: " + name); }
+    }
+
+    class Composite implements Component {
+        private List<Component> children = new ArrayList<>();
+        public void add(Component c)    { children.add(c); }
+        public void remove(Component c) { children.remove(c); }
+        public void operation() {
+            for (Component c : children) c.operation();   // same call on every child
+        }
+    }
+    ```
+
+    The classic example — a file system
+    - `File` is the **Leaf**, `Folder` is the **Composite**, and `getSize()` is the `operation()`. Asking a folder for its size makes it ask each child for its size; a child that is a file answers directly, a child that is a folder recurses. The client writes **one** line of code for both.
+
+    Points to note
+    - The whole benefit is **uniformity**: the client has no `if (isFolder)` test anywhere.
+    - Other real uses: GUI containers holding widgets and other containers, and an organisation chart of managers and employees.
+    - `add()` and `remove()` can be declared in `Component` for full transparency (but then `Leaf` must refuse them), or only in `Composite` for full type safety. Both designs appear in textbooks.
 
 13. **Write the use cases of withdrawing money for ATM card.** *[Agrani Bank Ltd. Officer (ICT) 2017 compact it 1223-1224 (ET: N/A)]*
 
-    Answer:
-    - Insert ATM card into the machine.
-    - Enter the correct PIN (main success scenario).
-    - Select "Withdraw Cash" and enter the amount.
-    - System checks the account balance and daily withdrawal limit.
-    - System dispenses cash and updates the account balance.
-    - System prints a receipt (optional) and ejects the card.
-    - Extension/exception cases: wrong PIN entered (retry, up to 3 attempts before the card is retained), insufficient balance (transaction rejected), machine out of cash (transaction cancelled).
+
+    Answer: A **use case** describes one complete goal an actor achieves with the system, written as a main success path plus its alternatives. Here is the full written use case for withdrawing money with an ATM card.
+
+| Field | Value |
+|---|---|
+| **Use case name** | Withdraw Cash |
+| **Primary actor** | Customer (card holder) |
+| **Secondary actor** | Bank System |
+| **Goal** | the customer receives cash and the account is debited correctly |
+| **Pre-condition** | the ATM is in service and loaded with cash; the customer holds a valid card |
+| **Post-condition (success)** | cash dispensed, account debited by the same amount, transaction recorded, card returned |
+| **Trigger** | the customer inserts the card |
+
+    Main success scenario
+    ```
+    1. The customer inserts the ATM card.
+    2. The system reads the card and asks for the PIN.
+    3. The customer enters the PIN.
+    4. The system sends card and PIN to the Bank System, which authenticates them.
+    5. The system displays the transaction menu.
+    6. The customer selects "Withdraw Cash".
+    7. The system asks for the amount.
+    8. The customer enters the amount.
+    9. The system checks the amount against the account balance, the daily
+       withdrawal limit, and the cash available in the machine.
+   10. The Bank System authorises the debit.
+   11. The system dispenses the cash and debits the account.
+   12. The system asks whether a receipt is wanted, and prints it if so.
+   13. The system ejects the card and returns to the idle screen.
+    ```
+
+    Alternative and exception flows
+
+| # | Condition | What the system does |
+|---|---|---|
+| 3a | Wrong PIN entered | show an error and allow a retry; after **3 failed attempts** the card is retained or blocked, and the transaction ends |
+| 8a | Amount is not a multiple of the note denomination | reject and ask again |
+| 9a | Insufficient balance | show "insufficient funds", offer another amount or cancel |
+| 9b | Daily withdrawal limit exceeded | show the limit and reject the amount |
+| 9c | Machine out of cash | show "service unavailable", return the card, end the transaction |
+| 10a | Bank System unreachable | cancel the transaction, return the card, **debit nothing** |
+| 11a | Cash jams during dispensing | reverse the debit automatically and log the incident |
+| — | Customer presses Cancel at any step | return the card and end the transaction with no debit |
+| — | Customer does not take the cash or the card | the machine retracts it after a timeout and logs it |
+
+    Related use cases
+    - `<<include>>` **Authenticate Card and PIN** — every ATM transaction needs it.
+    - `<<extend>>` **Print Receipt** — optional, only if the customer asks.
+
+    Points to note
+    - The rule that matters most: **debit and dispense must be one atomic transaction.** If either half fails, the other must be reversed — step 11a above.
+    - A use case must cover its **exception paths**. Listing only the happy path (steps 1–13) loses most of the marks.
+    - The use case describes **what** the system does, never how the screens or database tables are built.
 
 14. **Draw a high level use case diagram: Use case diagram for a visitor who want to login a page by using username password.** *[DESCO Assistant Engineer (CSE) 2016 compact it 1268 (ET: N/A)]*
 
+
     Answer:
-    ```mermaid
-    flowchart LR
-        Visitor((Visitor))
-        UC1([Enter Username & Password])
-        UC2([Validate Credentials])
-        UC3([Access Granted])
-        UC4([Access Denied])
-        Visitor --> UC1
-        UC1 --> UC2
-        UC2 -->|Valid| UC3
-        UC2 -->|Invalid| UC4
+
     ```
-    - The visitor enters credentials, the system validates them, and the outcome is either granting access to the page or denying it and prompting a retry.
+                        LOGIN SYSTEM
+         +------------------------------------------------+
+         |                                                |
+    O    |   ( Enter Username & Password )                |
+   /|\---+------------> |                                 |
+   / \   |              v                                 |
+ Visitor |   (    Validate Credentials    )               |
+         |         /              \                       |
+         |   valid/                \invalid               |
+         |       v                  v                     |
+         |  ( Access Granted )  ( Access Denied )         |
+         |                                                |
+         +------------------------------------------------+
+    ```
+
+    *At a "high level" the diagram shows only what the visitor can do and the two possible outcomes — no screens, no database tables and no error codes.*
+
+    The elements
+
+| Element | In this diagram |
+|---|---|
+| **Actor** | `Visitor` — outside the system boundary |
+| **System boundary** | the rectangle labelled "Login System" |
+| **Use cases** | Enter Username & Password, Validate Credentials, Access Granted, Access Denied |
+| **Association** | the solid line from Visitor to "Enter Username & Password" |
+
+    What "high level" means here
+    - A **high-level** use case diagram shows only the actor, the system boundary and the main goals. It deliberately leaves out screens, field names, database tables, error codes and the order of steps.
+    - So the whole login is **one goal** — "log in" — with two possible outcomes. Showing session tokens, password hashing or a lockout counter would be a **low-level** diagram and would be wrong for this question.
+
+    The flow in words
+    - The visitor enters a username and password → the system validates them against the stored (hashed) credentials → **valid**: access is granted and the visitor reaches the protected page; **invalid**: access is denied and the visitor is asked to try again.
+
+    Extensions a fuller diagram would add
+    - `<<extend>>` **Forgot Password** — only when the visitor clicks that link.
+    - `<<extend>>` **Lock Account** — only after a set number of failed attempts.
+    - `<<include>>` **Log the attempt** — performed on every login, successful or not.
+
+    Points to note
+    - Keep actors **outside** the boundary and use cases **inside**.
+    - A use case diagram shows **no sequence and no decision logic**. The valid/invalid split above is a readability aid; strictly, the two outcomes belong in the written use case description or in an **activity diagram**.
+    - Name each use case with a **verb phrase** stating a goal.
 
 ## Software Architecture & Design Patterns (MVC) (13)
 
 1. **Why is it essential to maintain proper MVC structure in web applications?** *[Islami Bank PLC Quality Assurance (QA) Engineer 14.03.2025 compact it 1333 (ET: BUET)]*
 
-Answer:
-   - It separates concerns: `Model` (data/business logic), `View` (presentation) and `Controller` (input handling) each change independently without breaking the others.
-   - Multiple developers can work on the UI and the business logic at the same time without conflicts.
-   - It makes the code easier to test, since business logic in the Model can be unit-tested without a UI.
-   - It improves maintainability and reusability — the same Model can serve multiple Views (e.g. a web page and a mobile app).
+
+Answer: Keeping a proper MVC structure matters because it is what keeps a web application **changeable**. Without it, the data access, the business rules and the HTML end up in one file, and every change risks breaking something unrelated.
+
+   The reasons, in order of importance
+
+   1. **Separation of concerns.** Each part has exactly one job — the `Model` holds the data and the business rules, the `View` only displays, the `Controller` only decides what to do with an input. Because of this, a change in one part rarely forces a change in the others. Redesigning the page does not touch the tax calculation.
+
+   2. **Parallel development.** A front-end developer can build the View while a back-end developer builds the Model, at the same time, without conflicting edits in the same file. On a team this alone is worth the structure.
+
+   3. **Testability.** Business logic that lives in the Model can be **unit-tested without a browser**. Logic mixed into a page can only be tested by clicking through the UI, which is slow, fragile and usually skipped.
+
+   4. **Reusability — one Model, many Views.** The same Model can serve a web page, a mobile app and a public JSON API. If the rules were written inside the HTML, each client would need its own copy, and the copies would drift apart.
+
+   5. **Maintainability and onboarding.** The structure is predictable: anyone joining the project knows where to look for a validation rule or a page template. Bug-fixing becomes a search in one known place instead of the whole codebase.
+
+   6. **Security.** Input validation and authorisation sit in one layer (Controller/Model) instead of being scattered through the views, so a check cannot be forgotten on one page.
+
+   7. **Framework support.** Laravel, Django, Rails, Spring MVC and ASP.NET MVC all assume this layout. Following it means routing, validation, ORM and templating work as designed; fighting it means losing those features.
+
+   What happens without it
+   - Database queries inside HTML pages, business rules duplicated in several pages, no way to unit test, and a redesign that forces the logic to be rewritten. This is the "big ball of mud" that MVC exists to prevent.
+
+   Points to note
+   - The rule that matters most in practice: **the View must never talk to the Model directly, and the Model must never know a View exists.** Every message goes through the Controller.
+   - Keep controllers thin. A controller that grows business logic has quietly become the Model, and the benefits are lost.
 
 2. **What is MVC? Write down the MVC design pattern.** *[WZPGCL Assistant Engineer (CSE) 27.05.2023 compact it 502 (ET: N/A)]*
 
-Answer: `MVC (Model-View-Controller)` is an architectural pattern that splits an application into three interconnected parts.
-   ```mermaid
-   flowchart LR
-       User -->|input| Controller
-       Controller -->|updates| Model
-       Model -->|notifies| View
-       View -->|renders to| User
-       Controller -->|selects| View
+
+Answer: **MVC (Model-View-Controller)** is an architectural pattern that splits an application into **three** connected parts, each with one clear responsibility, so that each can be changed without disturbing the others.
+
+   ![The Model-View-Controller pattern: the user's input goes to the controller, the controller updates the model, the model notifies the view, and the view renders the result back to the user](images/mvc-architecture.webp)
+
+   *Each part has exactly one job: the **Model** holds the data and the business rules, the **View** only displays, and the **Controller** only decides what to do with an input. (Diagram: GeeksforGeeks, "MVC Design Pattern".)*
+
+   The three components
+
+| Component | Responsibility | What it must NOT do | Example in a shop site |
+|---|---|---|---|
+| **Model** | holds the data and the business rules; talks to the database; answers requests for information | know anything about HTML or about which View exists | `Product`, `Order`, `Customer`; "discount is 10% above 5000 Tk" |
+| **View** | displays the Model's data to the user; passes user input to the Controller. It is **passive** | change data, or contain business rules | the product page, the cart page, the invoice template |
+| **Controller** | receives the input, interprets it, updates the Model, chooses which View to render | format output, or hold business rules | `checkout()`, `login()`, `addToCart()` |
+
+   The flow of one request
    ```
-   - `Model`: holds the application's data and business logic.
-   - `View`: displays the data to the user (the UI).
-   - `Controller`: receives user input, updates the Model, and chooses which View to render.
+   1. The user acts on the VIEW          (clicks "Place order")
+   2. The View passes the input to the CONTROLLER
+   3. The Controller interprets it and updates the MODEL
+   4. The Model notifies the View that the data changed
+   5. The View asks the Model for the data it needs
+   6. The View renders the new page back to the user
+   ```
+
+   Advantages
+   - Clear separation of concerns, so the code stays maintainable.
+   - UI and business logic can be developed **in parallel** by different people.
+   - Easier **unit testing**, because the Model can be tested with no UI at all.
+   - **One Model can serve several Views** — web, mobile and API.
+
+   Disadvantages
+   - Extra structure is overkill for a very small application.
+   - Needs more design and planning up front.
+   - Harder for beginners to learn than putting everything in one file.
+
+   Points to note
+   - Frameworks that use it: Laravel and CodeIgniter (PHP), Django (Python, which calls it MVT), Spring MVC (Java), ASP.NET MVC, Ruby on Rails.
+   - Related patterns: **MVP** (a Presenter sits between, and the View is fully passive) and **MVVM** (a ViewModel with two-way data binding, used in Angular and WPF).
 
 3. **Name of few architecture in design pattern.** *[WZPGCL Assistant Engineer (CSE) 27.05.2023 compact it 503 (ET: N/A)]*
 
-Answer:
-   - MVC (Model-View-Controller)
-   - MVVM (Model-View-ViewModel)
-   - Layered / N-tier Architecture
-   - Microservices Architecture
-   - Client-Server Architecture
-   - Event-Driven Architecture
+
+Answer: The question asks for **architectural patterns** — the large-scale patterns that decide how a whole system is organised, as opposed to the small object-level design patterns such as Singleton or Observer.
+
+   Common architectural patterns
+
+| # | Pattern | Idea in one line | Typical use |
+|---|---|---|---|
+| 1 | **MVC** (Model-View-Controller) | split into data, display and input handling | web applications — Laravel, Django, Spring MVC |
+| 2 | **MVP** (Model-View-Presenter) | like MVC but the View is fully passive; the Presenter does all the talking | older Android apps, desktop apps |
+| 3 | **MVVM** (Model-View-ViewModel) | a ViewModel with two-way data binding to the View | Angular, WPF, modern Android |
+| 4 | **Layered / N-tier** | stacked layers (presentation → business → data), each talking only to the one below | enterprise and banking systems |
+| 5 | **Client–Server** | a central server provides a service, many clients consume it | email, databases, the web itself |
+| 6 | **Microservices** | many small, independently deployable services, each owning its own data | large systems needing independent scaling |
+| 7 | **Event-driven** | components communicate by publishing and subscribing to events | real-time systems, notification pipelines |
+| 8 | **Repository** | one central store that all components read from and write to | compilers, IDEs, data warehouses |
+| 9 | **Pipe and filter** | data passes through a chain of independent processing steps | Unix shell pipelines, ETL, compilers |
+| 10 | **Broker / Service-Oriented (SOA)** | a broker routes requests to the right service | distributed enterprise systems |
+| 11 | **Peer-to-peer** | every node is both client and server | BitTorrent, blockchain |
+| 12 | **Monolithic** | the whole application built and deployed as one unit | small and medium applications |
+
+   The short answer if only a few names are wanted
+   - **MVC, MVVM, Layered (N-tier), Client–Server, Microservices, Event-driven.**
+
+   Points to note
+   - Do not mix the two levels. **Architectural patterns** shape the whole system (MVC, layered, microservices); **design patterns** shape a few classes (Singleton, Factory, Observer, Strategy).
+   - One system usually uses several at once: a microservice can be internally layered, and each service can use MVC.
 
 4. **What is software design pattern? What are the advantages?** *[Milk Vita Assistant Manager (CSE/MIS) 2023 compact it 471 (ET: N/A)]*
 
-Answer: A software design pattern is a reusable, general solution to a commonly occurring problem in software design — not finished code, but a template that can be applied to many situations.
-   Advantages:
-   - Saves time by reusing proven solutions instead of solving a common problem from scratch.
-   - Makes the code more maintainable and easier for other developers to understand, since patterns use a shared vocabulary.
-   - Improves code flexibility and reusability.
+
+Answer:
+
+   What a software design pattern is
+   - A **design pattern** is a **reusable, proven, general solution to a problem that keeps coming up** in software design.
+   - It is **not finished code** and not a library you can import. It is a **template** — a description of the problem, the solution's structure, and the trade-offs — that you adapt to your own situation.
+   - Patterns came out of the observation that experienced designers kept solving the same problems the same way. The 1994 "Gang of Four" book collected 23 of them and gave each a name.
+
+   The three categories
+
+| Category | What it deals with | Examples |
+|---|---|---|
+| **Creational** | how objects are created | Singleton, Factory Method, Abstract Factory, Builder, Prototype |
+| **Structural** | how classes and objects are composed into larger structures | Adapter, Decorator, Facade, Composite, Proxy, Bridge, Flyweight |
+| **Behavioural** | how objects communicate and share responsibility | Observer, Strategy, Command, Template Method, Iterator, State, Chain of Responsibility |
+
+   Advantages
+   - **Proven solutions, not guesses.** The pattern has already been tried in many systems, so its failure modes are known.
+   - **Saves time.** You do not re-solve a standard problem from first principles.
+   - **A shared vocabulary.** Saying "use an Observer here" conveys a whole design in two words. This is the single biggest practical benefit on a team.
+   - **More flexible and maintainable code.** Most patterns exist precisely to isolate the part that is likely to change.
+   - **Easier to understand and hand over.** A new developer who knows the patterns recognises the structure immediately.
+   - **Better reusability** of both the design and the classes built from it.
+   - **Supports good design principles** — patterns are concrete ways of achieving loose coupling and high cohesion.
+
+   Disadvantages worth one line
+   - Applying a pattern where it is not needed adds classes and indirection for nothing. A pattern is a tool for a specific problem, not a mark of quality.
+
+   Points to note
+   - Exam-ready definition: *a reusable template solution to a recurring design problem, describing the problem, the solution and the consequences.*
+   - Know the three categories and two or three examples from each — that is what most questions ask for.
 
 5. **Define design pattern. Write about singleton pattern.** *[BREB Assistant Programmer 18.02.2023 compact it 469 (ET: N/A)]*
 
-Answer: A design pattern is a reusable, proven solution template for a common software design problem.
-   The `Singleton pattern` ensures a class has only one instance in the whole application and provides one global point of access to it — commonly used for things like a database connection or a configuration manager.
+
+Answer:
+
+   What a design pattern is
+   - A **design pattern** is a reusable, proven **template solution** to a design problem that occurs again and again. It is a description of a structure to adapt, not code to copy. Patterns fall into three groups: **creational**, **structural** and **behavioural**.
+
+   The Singleton pattern
+   - **Category:** creational.
+   - **Intent:** make sure a class has **exactly one instance** in the whole application, and give one global point of access to it.
+   - **How it works, in three rules:**
+     1. the constructor is made **private**, so nobody outside can write `new`;
+     2. the class keeps **one private static reference** to its own single instance;
+     3. a **public static method** (`getInstance()`) returns that instance, creating it the first time only.
+
    ```java
    class DatabaseConnection {
-       private static DatabaseConnection instance;
-       private DatabaseConnection() {}
+       private static DatabaseConnection instance;   // the single instance
+
+       private DatabaseConnection() { }              // nobody else can create one
+
        public static DatabaseConnection getInstance() {
-           if (instance == null) instance = new DatabaseConnection();
+           if (instance == null) {                   // created on first use only
+               instance = new DatabaseConnection();
+           }
            return instance;
+       }
+   }
+
+   // usage - both variables point to the SAME object
+   DatabaseConnection a = DatabaseConnection.getInstance();
+   DatabaseConnection b = DatabaseConnection.getInstance();
+   // a == b  is true
+   ```
+
+   Thread safety — the part that is usually missed
+   - The version above is **lazy** and **not thread-safe**: two threads can both find `instance == null` and create two objects. The common fixes:
+
+| Approach | How | Note |
+|---|---|---|
+| Synchronized method | `public static synchronized getInstance()` | safe, but every call pays the lock cost |
+| Eager initialisation | `private static final X instance = new X();` | safe via class loading, but created even if never used |
+| Double-checked locking | check null, lock, check again | fast; the field **must** be `volatile` |
+| Static inner holder class | the JVM loads the holder only on first use | lazy **and** thread-safe, no locking |
+| `enum` singleton | `enum X { INSTANCE; }` | simplest; also safe against serialisation and reflection |
+
+   Where it is used
+   - Database connection or connection pool, configuration manager, logger, cache, thread pool, device driver handle — anything where **two copies would be wrong or wasteful**.
+
+   Drawbacks
+   - It is **global state**, so it creates tight coupling: many classes come to depend on it.
+   - It makes **unit testing hard**, because the single instance carries state between tests and cannot easily be replaced by a fake.
+   - Careless implementations break under **multithreading**.
+
+   Points to note
+   - "One instance" is the whole point — if two objects would be harmless, you do not need a Singleton.
+   - In modern code, **dependency injection** is often preferred: you still have one instance, but the container supplies it, so it can be replaced in tests.
+
+6. **We are going to create a Shape interface and concrete classes implementing the Shape interface. A facade class ShapeMaker is defined as a next step. ShapeMaker class uses the concrete classes to delegate user calls to these classes. FacadePatternDemo, our demo class, will use ShapeMaker class to show the results.** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 450 (ET: BUET)]*
+
+
+Answer: What is described is the **Facade design pattern** — a **structural** pattern that puts **one simplified interface in front of a complicated subsystem**.
+
+   ```
+                 +-------------------------+
+                 |  Shape   <<interface>>  |
+                 +-------------------------+
+                 | +draw()                 |
+                 +-------------------------+
+                             ^
+                             | (implements)
+                  +----------+----------+
+                  |                     |
+           +--------------+      +--------------+
+           |    Circle    |      |    Square    |
+           +--------------+      +--------------+
+           | +draw()      |      | +draw()      |
+           +--------------+      +--------------+
+                  ^                     ^
+                  |                     |
+                  +----------+----------+
+                             | uses
+                 +-------------------------+
+                 |       ShapeMaker        |   <- the FACADE
+                 +-------------------------+
+                 | +drawCircle()           |
+                 | +drawSquare()           |
+                 +-------------------------+
+                             ^
+                             | calls only this
+                        +---------+
+                        | Client  |
+                        +---------+
+   ```
+
+   *The facade's whole purpose: the client talks **only** to `ShapeMaker` and never has to know that `Circle` and `Square` exist. One simple door in front of a complicated room.*
+
+   The parts in this question
+
+| Part | Role in the pattern |
+|---|---|
+| `Shape` | the **subsystem interface** — declares `draw()` |
+| `Circle`, `Square` | the **concrete subsystem classes** that do the real work |
+| `ShapeMaker` | the **Facade** — one simple class the client talks to |
+| `FacadePatternDemo` | the **Client** — uses only `ShapeMaker` |
+
+   Code
+   ```java
+   interface Shape { void draw(); }
+
+   class Circle implements Shape {
+       public void draw() { System.out.println("Circle::draw()"); }
+   }
+   class Square implements Shape {
+       public void draw() { System.out.println("Square::draw()"); }
+   }
+
+   class ShapeMaker {                       // THE FACADE
+       private Shape circle = new Circle();
+       private Shape square = new Square();
+
+       public void drawCircle() { circle.draw(); }
+       public void drawSquare() { square.draw(); }
+   }
+
+   public class FacadePatternDemo {         // THE CLIENT
+       public static void main(String[] args) {
+           ShapeMaker shapeMaker = new ShapeMaker();
+           shapeMaker.drawCircle();
+           shapeMaker.drawSquare();
        }
    }
    ```
 
-6. **We are going to create a Shape interface and concrete classes implementing the Shape interface. A facade class ShapeMaker is defined as a next step. ShapeMaker class uses the concrete classes to delegate user calls to these classes. FacadePatternDemo, our demo class, will use ShapeMaker class to show the results.** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 450 (ET: BUET)]*
-
-Answer: This describes the `Facade design pattern`, which provides one simplified interface to a set of more complex subsystem classes.
-   ```mermaid
-   classDiagram
-       class Shape {
-           <<interface>>
-           +draw()
-       }
-       class Circle { +draw() }
-       class Square { +draw() }
-       class ShapeMaker {
-           +drawCircle()
-           +drawSquare()
-       }
-       Shape <|.. Circle
-       Shape <|.. Square
-       ShapeMaker --> Circle
-       ShapeMaker --> Square
+   Output
    ```
-   - The client (`FacadePatternDemo`) only talks to `ShapeMaker`, without knowing that `ShapeMaker` internally creates and calls `Circle` or `Square` — this hides the subsystem's complexity behind one simple facade.
+   Circle::draw()
+   Square::draw()
+   ```
+
+   Why the pattern is useful here
+   - The client never writes `new Circle()` and never imports `Shape`. It knows **one** class.
+   - A new shape can be added, or an existing one replaced, by changing **only** `ShapeMaker`. No client code changes.
+   - It reduces coupling between the client and the subsystem — which is exactly what the pattern is for.
+
+   Points to note
+   - A facade **does not hide** the subsystem; a client that needs the full power can still use `Circle` directly. It only offers an easier door.
+   - Do not confuse it with **Adapter** (changes an interface so two incompatible things fit) or **Proxy** (same interface, but controls access). Facade **simplifies**; Adapter **converts**; Proxy **guards**.
 
 7. **Imagine a scenario where new child classes are introduced frequently from a basic class. The method calling sequences for every child class are the same but the implementation is different among the child classes. Here which design pattern would you like to apply? Explain the reasons with examples to support your answer.** *[BPSC (Ministry of Home Affairs) Assistant Engineer 17.05.2022 compact it 639 (ET: N/A)]*
 
-Answer: The `Template Method pattern` fits this scenario.
-   - It defines the overall algorithm's skeleton (the fixed calling sequence) in a base class method, while letting subclasses override individual steps with their own implementation.
-   - Example: a base class `ReportGenerator` has a method `generate()` that calls `fetchData()`, `formatData()`, `exportReport()` in that fixed order; each subclass (`PDFReport`, `ExcelReport`) overrides `formatData()` and `exportReport()` differently, but the calling sequence never changes.
-   - This is preferred over the Strategy pattern here because the `sequence itself is fixed and shared` — only individual step implementations vary, which is exactly the Template Method's use case.
+
+Answer: The **Template Method pattern** fits this scenario.
+
+   Why it fits — read the clues in the question
+   - *"The method calling sequence for every child class is the same"* → the **algorithm's skeleton is fixed**.
+   - *"the implementation is different among the child classes"* → the **individual steps vary**.
+   - *"new child classes are introduced frequently"* → adding a new variation must not require editing existing code.
+   - A pattern that fixes the order once in a base class and leaves the steps to subclasses is exactly the Template Method.
+
+   How it works
+   - A **base class** defines a method — the *template method* — that calls the steps in a fixed order. The template method is usually `final`, so no subclass can change the order.
+   - Each step is an abstract (or default) method. **Subclasses override the steps**, never the order.
+
+   ```java
+   abstract class ReportGenerator {
+
+       // THE TEMPLATE METHOD - the fixed sequence, final so it cannot be changed
+       public final void generate() {
+           fetchData();
+           formatData();
+           exportReport();
+       }
+
+       protected void fetchData() {                  // a common default step
+           System.out.println("Fetching data from the database...");
+       }
+
+       protected abstract void formatData();         // varies per subclass
+       protected abstract void exportReport();       // varies per subclass
+   }
+
+   class PDFReport extends ReportGenerator {
+       protected void formatData()   { System.out.println("Formatting as PDF tables"); }
+       protected void exportReport() { System.out.println("Writing report.pdf"); }
+   }
+
+   class ExcelReport extends ReportGenerator {
+       protected void formatData()   { System.out.println("Formatting as Excel sheets"); }
+       protected void exportReport() { System.out.println("Writing report.xlsx"); }
+   }
+   ```
+
+   Using it
+   ```java
+   ReportGenerator r = new PDFReport();
+   r.generate();
+   ```
+   ```
+   Fetching data from the database...
+   Formatting as PDF tables
+   Writing report.pdf
+   ```
+   - Adding a `CSVReport` means writing one new class. **No existing class is touched** — this is the Open/Closed Principle in action.
+
+   Why not the alternatives
+
+| Pattern | Why it does not fit here |
+|---|---|
+| **Strategy** | it swaps a *whole* algorithm at runtime through composition. Here the algorithm's **order is fixed and shared** — only the steps differ — so inheritance with a fixed skeleton is the better match. |
+| **Factory Method** | it decides *which object to create*, not how a fixed sequence of steps runs. |
+| **Abstract Factory** | it creates families of related objects; there is no family of objects here. |
+| **Decorator** | it adds behaviour around an object at runtime; here the behaviour is chosen by subclass, not wrapped. |
+
+   Points to note
+   - The two patterns are often confused. One line to separate them: **Template Method fixes the order and varies the steps (inheritance); Strategy varies the whole algorithm (composition).**
+   - Mark the template method `final`. If a subclass can reorder the steps, the pattern's guarantee is gone.
+   - It is a **behavioural** pattern, and the classic real example is a framework calling your code — `onCreate()`, `onStart()`, `onResume()` in Android.
 
 8. **(ক) 'ATM machine' এর Software Structure আঁকুন।** *[Software Assistant Programmer 13.10.2022 compact it 710 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.)
-   ```mermaid
-   flowchart TD
-       UI[User Interface Layer] --> Controller[Transaction Controller]
-       Controller --> Auth[Authentication Module]
-       Controller --> Trans[Transaction Module]
-       Trans --> DB[(Bank Database)]
-       Controller --> Hardware[Card Reader / Cash Dispenser]
+
+Answer: (Answered in English, as required for IT topics.) An ATM's software is built as a **layered structure**: each layer talks only to the layer directly below it.
+
    ```
-   - The UI layer takes user input; the Controller coordinates authentication and transaction modules; the Transaction module talks to the bank's database, while the Controller also drives the physical hardware (card reader, cash dispenser).
+   +----------------------------------------------------+
+   |            USER INTERFACE LAYER                    |
+   |   screen, keypad, menus, receipts                  |
+   +----------------------------------------------------+
+                          |
+                          v
+   +----------------------------------------------------+
+   |          TRANSACTION CONTROLLER                    |
+   |   decides what happens next, enforces the rules    |
+   +----------------------------------------------------+
+        |                  |                    |
+        v                  v                    v
+   +-------------+  +----------------+  +--------------------+
+   |   AUTH      |  |  TRANSACTION   |  |   HARDWARE LAYER   |
+   |  MODULE     |  |    MODULE      |  |  card reader,      |
+   | card + PIN  |  | withdraw,      |  |  cash dispenser,   |
+   |             |  | deposit,       |  |  printer           |
+   +-------------+  | balance        |  +--------------------+
+                    +----------------+
+                          |
+                          v
+                  +--------------------+
+                  |   BANK DATABASE    |
+                  |  (over a secure    |
+                  |   network link)    |
+                  +--------------------+
+   ```
+
+   *Layered structure: each layer talks only to the layer directly below it, so the screen design can change without touching the transaction rules, and the hardware can be replaced without touching either.*
+
+   What each layer does
+
+| Layer | Responsibility | Typical components |
+|---|---|---|
+| **User interface** | show menus, read the keypad, print receipts. It holds **no business rules** | screen manager, keypad handler, receipt formatter, language selection |
+| **Transaction controller** | the brain: decides what happens next, enforces the rules, keeps the session state | session manager, menu logic, timeout handling, transaction sequencing |
+| **Authentication module** | verify card and PIN, count failed attempts, retain or block a card | card validator, PIN encryption, attempt counter |
+| **Transaction module** | carry out withdraw, deposit, balance enquiry, transfer, mini statement | each transaction type as its own component; limit and balance checks |
+| **Hardware abstraction layer** | drive the physical devices through a uniform interface | card reader driver, cash dispenser driver, note counter, printer driver, camera |
+| **Communication / security layer** | talk to the bank host over an encrypted link | message formatting (ISO 8583), encryption, timeout and retry |
+| **Bank database** | the real accounts — **outside the ATM**, reached over the network | account balances, transaction log |
+
+   Why it is built in layers
+   - **The screen design can change** — new language, new layout — without touching any transaction rule.
+   - **The hardware can be replaced** — a new dispenser or printer — by changing only its driver in the hardware layer.
+   - **Security is concentrated.** PIN handling and encryption live in one place, where they can be audited, instead of being spread through the code.
+   - **Each layer can be tested on its own**, with the layer below replaced by a simulator. This matters because a real ATM cannot be used as a test rig.
+
+   Points to note
+   - The **account data is not inside the ATM**. The ATM holds only the session; every balance and every debit comes from the bank host over an encrypted link.
+   - The most important rule in the whole design: **dispensing cash and debiting the account must be one atomic transaction.** If the dispenser jams after the debit, the debit must be reversed automatically.
+   - A real ATM also runs a **journal/audit log** and an **error and recovery module** alongside these layers.
 
 9. **(ii) Design the communication for the user login system for an MVC pattern framework.** *[NESCO Assistant Manager (ICT) 2021 compact it 907 (ET: BUET)]*
 
+
 Answer: (Answered in English, as required for IT topics.)
-   ```mermaid
-   sequenceDiagram
-       actor User
-       participant View
-       participant Controller
-       participant Model
-       User->>View: Enter username/password
-       View->>Controller: submitLogin(credentials)
-       Controller->>Model: validateUser(credentials)
-       Model-->>Controller: valid / invalid
-       Controller-->>View: show result
-       View-->>User: display success or error
+
    ```
-   - The View only forwards user input to the Controller; the Controller asks the Model to validate credentials against stored data, then tells the View what to display — the View never touches the Model directly.
+   User            View          Controller         Model
+    |               |                |                |
+    |-- username ->|                 |                |
+    |   password    |                |                |
+    |               |-- submitLogin ->|               |
+    |               |   (credentials) |               |
+    |               |                 |-- validate -->|
+    |               |                 |    User()     |
+    |               |                 |<-- valid / ---|
+    |               |                 |    invalid    |
+    |               |<-- show result -|                |
+    |<-- success or |                 |                |
+    |   error page  |                 |                |
+   ```
+
+   *Notice what never happens: the **View never talks to the Model directly**, and the Model never knows a View exists. Every message passes through the Controller, which is what keeps the three parts replaceable.*
+
+   The communication, step by step
+
+| # | From → To | Message | What happens |
+|---|---|---|---|
+| 1 | User → **View** | types username and password, clicks Login | the login form collects the input |
+| 2 | View → **Controller** | `submitLogin(username, password)` | the View only forwards; it makes no decision |
+| 3 | Controller → Controller | basic input checks | empty fields, length, format, CSRF token |
+| 4 | Controller → **Model** | `validateUser(username, password)` | the Controller asks; it does not query the database itself |
+| 5 | Model → database | look up the user, compare the **hashed** password | all business rules live here: is the account locked, expired, verified? |
+| 6 | Model → **Controller** | `valid` + the user object, or `invalid` | a plain result, with no HTML in it |
+| 7 | Controller → **View** | choose the View and pass the data | on success: create the session, redirect to the dashboard. On failure: increment the failed-attempt count, pass an error message |
+| 8 | View → **User** | renders the dashboard, or the form with an error | the View only formats; it changes nothing |
+
+   Who is responsible for what
+
+| Component | In this login system |
+|---|---|
+| **Model** | `User` entity; `validateUser()`; password hashing and comparison; account-lock rules; database access |
+| **View** | `login.blade.php` / `login.html`; the form; the error message area; the dashboard page |
+| **Controller** | `AuthController`: `showLoginForm()`, `login()`, `logout()`; input validation; session creation; redirect decisions |
+
+   Design rules this communication follows
+   - The **View never queries the Model directly** — otherwise business rules leak into the pages.
+   - The **Model never knows which View exists** — so the same login logic serves the web page and a mobile API.
+   - The **Controller holds no business rules** — it only routes, validates input and chooses a View. A controller that starts checking account-lock rules has become the Model.
+
+   Points to note
+   - Never return a different error message for "wrong user" and "wrong password" — that tells an attacker which usernames exist.
+   - The password is compared as a **hash**; the plain password is never stored and never logged.
+   - On success, regenerate the session ID to prevent session fixation.
 
 10. **(i) MVC framework কী? এর সুবিধাগুলো লিখুন।** *[BPSC Assistant Network Engineer 2020 compact it 960 (ET: N/A)]*
 
-    Answer: (Answered in English, as required for IT topics.) MVC (Model-View-Controller) is an architectural framework that separates an application into a Model (data/logic), View (presentation) and Controller (input handling).
-    Advantages:
-    - Clear separation of concerns makes the code easier to maintain and extend.
-    - Multiple developers can work on the View and the Model in parallel.
-    - The same Model can support multiple Views (web, mobile).
-    - Easier unit testing, since business logic is isolated in the Model.
+
+    Answer: (Answered in English, as required for IT topics.)
+
+    What the MVC framework is
+    - **MVC (Model-View-Controller)** is an architectural pattern — and the base of many web frameworks — that divides an application into **three** parts, each with one responsibility:
+      - **Model** — the data and the business rules; it talks to the database and answers questions about the data. It knows nothing about the screen.
+      - **View** — the presentation layer; it only displays what it is given. It holds no business rules.
+      - **Controller** — receives the user's input, decides what to do, asks the Model to act, and chooses which View to render.
+
+    The flow of one request
+    ```
+    User -> VIEW -> CONTROLLER -> MODEL -> (database)
+                         |          |
+                         |          +-- returns data
+                         +-- picks the VIEW and passes the data -> rendered page -> User
+    ```
+
+    Advantages
+
+| # | Advantage | Why it follows from the structure |
+|---|---|---|
+| 1 | **Separation of concerns** | each part has one job, so a change in one rarely touches the others |
+| 2 | **Easier maintenance** | a bug has a predictable home — a rule is in the Model, a layout problem is in the View |
+| 3 | **Parallel development** | the UI team and the logic team work at the same time without editing the same files |
+| 4 | **Testability** | the Model can be unit-tested with no browser and no UI |
+| 5 | **Reusability** | one Model can serve a web page, a mobile app and a JSON API |
+| 6 | **Multiple views of the same data** | a table, a chart and a PDF can all read the same Model |
+| 7 | **Faster development with a framework** | routing, validation, ORM and templating come ready-made |
+| 8 | **Better security** | validation and authorisation live in one layer instead of being scattered |
+| 9 | **Easier onboarding** | the folder structure is standard, so a new developer knows where to look |
+| 10 | **SEO-friendly URLs** | MVC frameworks route clean URLs by default |
+
+    Disadvantages, in one line
+    - Too heavy for a very small application, needs planning up front, and has a learning curve.
+
+    Points to note
+    - Frameworks built on it: **Laravel, CodeIgniter** (PHP), **Django** (Python, called MVT), **Spring MVC** (Java), **ASP.NET MVC**, **Ruby on Rails**.
+    - The rule that holds it together: the **View never talks to the Model directly**.
 
 11. **MVC framework কী? MVC Framework এর সুবিধাসমূহ লিখুন?** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1021 (ET: N/A)]*
 
-    Answer: (Answered in English, as required for IT topics.) MVC (Model-View-Controller) is a design pattern/framework that divides an application into three parts: Model (data and business rules), View (the user interface) and Controller (handles user input and updates the Model/View).
-    Advantages:
-    - Separation of concerns leads to cleaner, more maintainable code.
-    - Faster parallel development, since UI and logic teams can work independently.
-    - Improved reusability — one Model can drive several different Views.
-    - Simplified testing of business logic without needing the UI.
+
+    Answer: (Answered in English, as required for IT topics.)
+
+    What the MVC framework is
+    - **MVC** stands for **Model-View-Controller**. It is a design pattern — and the foundation of most web frameworks — that divides an application into **three** parts so that the data, the display and the control logic can each be changed on their own.
+
+| Part | Holds | Example in a bank application |
+|---|---|---|
+| **Model** | the data and all business rules; database access | `Account`, `Transaction`; "a withdrawal cannot exceed the balance" |
+| **View** | the user interface; display only | the balance page, the transfer form, the statement template |
+| **Controller** | receives input, decides what to do, picks the View | `transfer()`, `login()`, `showStatement()` |
+
+    How one request travels
+    ```
+    1. user acts on the VIEW
+    2. the VIEW hands the input to the CONTROLLER
+    3. the CONTROLLER updates or queries the MODEL
+    4. the MODEL applies the business rules and returns the result
+    5. the CONTROLLER chooses a VIEW and gives it the data
+    6. the VIEW renders the page back to the user
+    ```
+
+    Advantages
+    - **Separation of concerns** — the single biggest benefit. Each part has one job, so a change to the page design does not touch the interest calculation.
+    - **Cleaner, more maintainable code**, with a predictable place for everything.
+    - **Faster parallel development** — the UI team and the logic team work at the same time.
+    - **Reusability** — the same Model can drive a web page, a mobile app and a public API.
+    - **Easier testing** — the business logic in the Model is unit-testable without any UI.
+    - **Multiple views of one Model** — table, chart and PDF from the same data.
+    - **Better security** — input validation and authorisation sit in one layer, so a check cannot be forgotten on one page.
+    - **Framework support** — routing, ORM, validation and templating all come ready-made.
+    - **Easier onboarding**, because the structure is a standard one every developer recognises.
+
+    Disadvantages, briefly
+    - Unnecessary complexity for a very small site; more files to navigate; a learning curve for beginners.
+
+    Points to note
+    - Examples of MVC frameworks: **Laravel, CodeIgniter, Django, Spring MVC, ASP.NET MVC, Ruby on Rails**.
+    - Keep the controller **thin**. Once a controller starts holding business rules, the separation is already broken.
 
 12. **What is MVC? Write down the MVC design pattern.** *[Pubali Bank Ltd. Senior Officer (SD) 2018 compact it 1175-1176 (ET: N/A)]*
 
-    Answer: MVC (Model-View-Controller) is an architectural pattern that separates an application's data, UI, and control logic into three components.
-    ```mermaid
-    flowchart LR
-        User -->|input| Controller
-        Controller -->|updates| Model
-        Model -->|notifies| View
-        View -->|renders to| User
+
+    Answer: **MVC (Model-View-Controller)** is an architectural pattern that separates an application's **data**, its **user interface** and its **control logic** into three components, each able to change without forcing changes in the other two.
+
+    ![The Model-View-Controller pattern: user input goes to the controller, the controller updates the model, the model notifies the view, and the view renders back to the user](images/mvc-architecture.webp)
+
+    *MVC separates **what the data is** (Model) from **how it looks** (View) and **what to do about an input** (Controller), so a change to one rarely forces a change to the others. (Diagram: GeeksforGeeks, "MVC Design Pattern".)*
+
+    The three components
+
+| Component | Responsibility | Must not |
+|---|---|---|
+| **Model** | manages the data and the business rules; reads and writes the database; answers requests for information | contain any HTML, or know which View exists |
+| **View** | displays the Model's data and passes the user's input onward; it is **passive** | change data or hold business rules |
+| **Controller** | interprets the input, updates the Model, selects the View to render | hold business rules or format output |
+
+    The pattern, step by step
     ```
-    - `Model` manages data and business rules; `View` displays it; `Controller` accepts input and coordinates between Model and View — keeping each part independently changeable.
+    1. the user acts on the VIEW
+    2. the VIEW sends the input to the CONTROLLER
+    3. the CONTROLLER updates the MODEL
+    4. the MODEL notifies the VIEW that the data changed
+    5. the VIEW asks the MODEL for the data it needs
+    6. the VIEW renders the updated page to the user
+    ```
+
+    Why it is used
+    - **Separation of concerns** → maintainable code.
+    - **Parallel development** → UI and logic teams work at the same time.
+    - **Testability** → the Model is unit-testable without a UI.
+    - **Reusability** → one Model serves a web page, a mobile app and an API.
+
+    Limitations
+    - Too much structure for a tiny application; needs design effort up front; a learning curve.
+
+    Points to note
+    - Used by **Laravel, CodeIgniter, Django, Spring MVC, ASP.NET MVC** and **Ruby on Rails**.
+    - Related patterns: **MVP**, where a Presenter does all the work and the View is completely passive, and **MVVM**, which adds two-way data binding through a ViewModel.
 
 13. **Explain desin pattern MVC with appropriate figure.** *[NESCO Manager (Software) 2018 compact it 1209 (ET: N/A)]*
 
-    Answer:
-    ```mermaid
-    flowchart LR
-        User -->|1: request| Controller
-        Controller -->|2: update| Model
-        Model -->|3: notify| View
-        View -->|4: fetch data| Model
-        View -->|5: display| User
+
+    Answer: **MVC (Model-View-Controller)** is an architectural design pattern that divides an application into three parts — the **Model** (data and business rules), the **View** (what the user sees) and the **Controller** (what to do with the user's input) — so that each one can be changed independently.
+
     ```
-    - Step 1: the user's action reaches the Controller. Step 2: the Controller updates the Model based on that action. Step 3-4: the View is notified and pulls the updated data from the Model. Step 5: the View renders the result back to the user — each component has one clear job, so a change in the UI (View) never requires touching the business logic (Model).
+                       (1) request
+         User  ------------------------>  CONTROLLER
+           ^                                  |
+           |                                  | (2) update
+           |                                  v
+           |                               MODEL
+           |                                  |
+           |                                  | (3) notify "data changed"
+           |                                  v
+           |     (5) display               VIEW
+           +--------------------------------  |
+                                              | (4) fetch the data it needs
+                                              +----> MODEL
+    ```
+
+    *The five numbered steps are one full round trip. The controller never formats anything and the view never changes anything — that separation is the whole value of the pattern.*
+
+    The figure explained, step by step
+    - **Step 1 — request.** The user clicks a button or submits a form. The action is routed to the **Controller**, not to the Model and not to a page.
+    - **Step 2 — update.** The Controller interprets the request, validates the input, and asks the **Model** to do the work — save a record, run a calculation, fetch a list.
+    - **Step 3 — notify.** The Model applies the business rules, updates the database, and announces that its data has changed. It does **not** know which View will show the result.
+    - **Step 4 — fetch.** The **View** pulls exactly the data it needs from the Model. (In the "push" variant the Controller hands the data to the View instead — both are accepted.)
+    - **Step 5 — display.** The View renders the page and the user sees the result. The View only formats; it changes nothing.
+
+    What each part may and may not do
+
+| Component | Holds | Never holds |
+|---|---|---|
+| **Model** | data, validation rules, business logic, database access | HTML, knowledge of any View |
+| **View** | templates, layout, formatting | business rules, database queries |
+| **Controller** | routing, input validation, session handling, choosing a View | business rules, output formatting |
+
+    Why this separation is valuable
+    - A redesign of the page touches only the **View**.
+    - A change to a business rule touches only the **Model**.
+    - The Model can be **unit-tested** with no browser.
+    - **One Model, many Views** — web, mobile and API share the same rules.
+    - UI and logic developers can work **in parallel**.
+
+    Points to note
+    - The invariant that makes it work: **the View never changes the Model, and the Model never knows the View.**
+    - Implemented by **Laravel, Django, Spring MVC, ASP.NET MVC** and **Ruby on Rails**.
 
 ## Software Requirements Engineering (10)
 
 1. **What is the difference between functional and non-functional requirements? What is requirement validation?** *[Combined Bank Officer (IT) 03.01.2026 debug it (ET: N/A)]*
 
-Answer:
-   | Point | Functional Requirement | Non-Functional Requirement |
-   |---|---|---|
-   | Meaning | What the system should do | How well the system does it |
-   | Example | "User can log in with email and password" | "Login must respond within 2 seconds" |
-   | Deals with | Features and behavior | Performance, security, usability, reliability |
-   | Testing | Verified by functional testing | Verified by performance/security testing |
 
-   Requirement validation is the process of checking that the documented requirements actually describe what the customer wants — that they are complete, consistent, feasible and unambiguous — usually done through reviews or a requirements walkthrough with the customer before design begins.
+Answer: The question has two parts — the comparison, then requirement validation.
+
+   Part 1 — functional vs non-functional requirements
+   - A **functional requirement** says **what the system must do** — a feature or a behaviour.
+   - A **non-functional requirement** says **how well it must do it** — a quality or a constraint.
+   - A simple test: if you can write a pass/fail test case for *a feature*, it is functional. If the requirement needs a *number or a standard* to judge it (seconds, percent, users), it is non-functional.
+
+   | Point | Functional requirement | Non-functional requirement |
+   |---|---|---|
+   | Core question | What should the system do? | How well should it operate? |
+   | Focus | Features and behaviour | Quality attributes and constraints |
+   | Example | "A user can log in with email and password" | "Login must respond within 2 seconds" |
+   | Example | "The system shall generate a monthly sales report" | "The system shall be available 99.9% of the time" |
+   | How it is checked | Functional testing — does the feature work? | Performance, security and usability testing — measured against a target |
+   | Effect on design | Decides which modules exist | Strongly shapes the architecture and the technology choice |
+   | Written as | Use cases, user stories, workflows | Service-level targets, quality goals, constraints |
+   | If it is missing | The system cannot do its job | The system works but is slow, unsafe or unusable |
+
+   Common kinds of non-functional requirement
+   - **Performance** — response time, throughput
+   - **Scalability** — growth in users, data or requests
+   - **Availability** — uptime percentage
+   - **Reliability** — correct working and recovery after a failure
+   - **Security** — authentication, authorisation, encryption
+   - **Usability** — ease of use and accessibility
+   - **Maintainability** — how easily it can be changed and tested
+   - **Portability** — which platforms and environments it must run on
+
+   Part 2 — what is requirement validation
+   - **Requirement validation** is the step that checks the documented requirements really describe **what the customer actually wants**, before design begins.
+   - Note the difference from verification: *verification* asks "are we building the product right?", *validation* asks "are we building the right product?"
+
+   What is checked
+
+| Check | Question asked |
+|---|---|
+| Completeness | Is every needed function included? |
+| Consistency | Do any two requirements contradict each other? |
+| Unambiguity | Can this sentence be read in only one way? |
+| Verifiability | Can we write a test that proves it is met? |
+| Feasibility | Can it be built with the available technology, budget and time? |
+| Traceability | Can each requirement be traced back to a real business need? |
+
+   - How it is done: requirement **reviews and walkthroughs** with the customer, **prototyping**, **test-case generation** (if you cannot write a test for it, the requirement is not clear enough), and **checklists**.
+
+   Points to note
+   - Validation happens **before** design, because a requirement error found during testing can cost a hundred times more to fix than one found here.
+   - Non-functional requirements are the ones most often forgotten, and they are the ones that usually force an architecture to be rewritten.
 
 2. **Which of the following are not needed in software Requirement Specifications (SRS)?** *[BCIC Assistant Programmer 14.02.2025 compact it 1330 (ET: BUET)]*
    * (a) Functional Requirments
@@ -5365,63 +6374,373 @@ Answer:
    * (c) Testing Requirments
    * (d) Interface Requirments
 
-Answer: (c) Testing Requirements. An SRS documents `what` the system must do and its constraints — functional, non-functional and interface requirements all belong there. Detailed test plans and test cases are written later, in a separate `Test Plan` document, based on the SRS, not inside the SRS itself.
+
+Answer: **(c) Testing Requirements.**
+
+   Why
+   - An SRS records **what the system must do and the constraints on it** — not how it will be checked. Detailed test plans, test strategy and test cases are written **later**, in a separate **Test Plan** document, using the SRS as their input.
+   - So (a) functional, (b) non-functional and (d) interface requirements all belong in the SRS; (c) does not.
+
+   What a standard SRS does contain
+
+| Section | What goes in it |
+|---|---|
+| Introduction | purpose, scope, definitions, references, overview |
+| General description | who the users are, the product's environment, assumptions |
+| **Functional requirements** | every feature, its inputs, processing and outputs, by priority |
+| **Interface requirements** | user interface, software interfaces (APIs), hardware interfaces |
+| Performance requirements | response time, memory, number of concurrent users |
+| Design constraints | standards to follow, mandated hardware or algorithms |
+| **Non-functional attributes** | security, reliability, portability, scalability |
+| Preliminary schedule and budget | rough plan and cost |
+| Appendices | glossary, acronyms, references |
+
+   Points to note
+   - A clean one-line reason: *an SRS describes the product; a test plan describes how the product will be checked. They are two different documents written by two different teams at two different times.*
+   - The SRS is still the **source** of the test cases — testers read it to write them — but the test cases themselves live outside it.
+   - A good requirement must be **verifiable**, so an SRS does say *how well* something must perform ("within 2 seconds"). That is a requirement, not a test case.
 
 3. **(b) Which contents shoud be consider when you setup a new system?** *[BARC Programmer 04.08.2023 compact it 598 (ET: N/A)]*
 
-Answer:
-   - Business requirements and objectives of the new system.
-   - Hardware and software resources needed.
-   - Data to be stored and its sources/format.
-   - Security and access-control requirements.
-   - User training and change-management needs.
-   - Budget, timeline and expected return on investment. <!-- verify -->
+
+Answer: Setting up a new system means more than buying hardware. The contents below are the standard checklist, grouped so that nothing important is missed.
+
+   1. Business side
+   - The **objectives**: what business problem the new system solves, and how success will be measured.
+   - The **scope**: which departments, processes and locations are covered, and which are not.
+   - **Stakeholders**: who approves it, who uses it, who maintains it.
+   - **Feasibility**: is it technically, economically, operationally, legally and schedule-wise possible?
+
+   2. Requirements
+   - **Functional requirements** — the features the system must provide.
+   - **Non-functional requirements** — performance, availability, security, usability.
+   - **Interface requirements** — which existing systems it must exchange data with.
+
+   3. Technical resources
+   - **Hardware**: servers, storage, network, client machines, UPS, and room for growth.
+   - **Software**: operating system, database, application software and all licences.
+   - **Network**: bandwidth, cabling, firewalls, internet link, remote access.
+
+   4. Data
+   - What data must be stored, where it comes from, and in what format.
+   - **Data migration** from the old system: how it will be extracted, cleaned and loaded.
+   - **Backup and recovery**: how often, where stored, and how long to restore.
+
+   5. Security and compliance
+   - Authentication and **role-based access control** — who may see and change what.
+   - Encryption of sensitive data, audit logging, and any legal or regulatory rules that apply.
+
+   6. People and process
+   - **User training** and user manuals.
+   - **Change management** — how staff will be moved from the old way of working to the new.
+   - **Support plan** — who fixes problems after go-live, and how quickly.
+
+   7. Project control
+   - **Budget** — one-time cost plus the yearly running cost, and the expected return.
+   - **Timeline** with milestones.
+   - **Risks** and what will be done about each one.
+   - **Changeover strategy**: direct, parallel, pilot or phased.
+
+   Points to note
+   - The item most often forgotten is **data migration** from the old system — it is usually harder and slower than building the new system itself.
+   - Decide the **changeover strategy** early: running old and new in parallel is safest but costs the most; a direct switch is cheapest but has no way back.
 
 4. **You have been given a responsibility to elicit requirements from a customer, who tells you that he is too busy to meet with you. What should you do?** *[BPSC (Ministry of Home Affairs) Assistant Engineer 17.05.2022 compact it 639 (ET: N/A)]*
 
-Answer:
-   - Ask for a short, scheduled slot (even 15-20 minutes) instead of an open-ended meeting.
-   - Send a short written questionnaire or a list of specific questions the customer can answer asynchronously.
-   - Identify a delegate — a manager or end-user who knows the business process — who can represent the customer's needs.
-   - Use existing documents (old system manuals, reports, forms) to draft an initial requirement set, then get the customer to just confirm or correct it, which takes less of their time than starting from scratch.
+
+Answer: A busy customer is a normal situation in requirements elicitation, not a dead end. The goal is to get good requirements while using **as little of the customer's time as possible**, and to make every minute you do get count.
+
+   What to do, in order
+
+   1. **Do the homework first, so you arrive with questions, not blanks.**
+   - Read whatever already exists: the old system's manuals, screens and reports, blank and filled-in forms, standard operating procedures, legal rules, past complaint logs.
+   - From these, draft a first set of requirements yourself. It is far quicker for a customer to **correct a draft** than to produce one.
+
+   2. **Ask for a short, scheduled slot instead of an open meeting.**
+   - "Fifteen minutes on Tuesday at 10" is accepted far more often than "when can we meet?"
+   - Send the agenda and the questions **beforehand**, so the customer can think first and the meeting is only for answers.
+
+   3. **Use techniques that do not need the customer in the room.**
+   - A short, focused **questionnaire** they can answer when free.
+   - **Observation** — watch the real work being done, which also reveals things people forget to mention.
+   - **Document analysis** — forms and reports are themselves a specification of the data needed.
+
+   4. **Find a delegate who can speak for the customer.**
+   - A supervisor, senior operator or domain expert who does the work daily usually knows the process better than the busy executive does.
+   - Get this person formally named, so their answers count as decisions.
+
+   5. **Show something instead of asking something.**
+   - Build a quick **prototype** or draw the screens, and ask the customer only to react: "is this right?" Reacting takes seconds; describing takes an hour.
+
+   6. **Confirm everything in writing.**
+   - After every contact, send a short written summary and ask only for a yes/no. This creates the agreed record and costs the customer almost nothing.
+
+   7. **Escalate politely if it still fails.**
+   - Explain, in writing and without blame, that unclear requirements will cause rework, delay and extra cost, and ask the project sponsor to either free up time or appoint a delegate. Record the risk in the project risk register.
+
+   What **not** to do
+   - Do not guess the requirements and start building. Assumed requirements are the single biggest cause of failed projects.
+   - Do not wait silently for the customer to become free — the schedule keeps running.
+
+   Points to note
+   - The underlying principle: **reduce the cost of participation**. Draft, prototype and summarise so the customer only ever has to confirm or correct.
+   - Keep a written **assumptions list** for anything still unanswered, and send it with every status report — it protects both sides later.
 
 5. **(ক) Software development এর ক্ষেত্রে কত প্রকার requirements পাওয়া যায়। উদাহরণসহ requirements সমূহ লিখুন।** *[Software Assistant Programmer 13.10.2022 compact it 707 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.) Two main types of requirements:
-   - Functional Requirements: describe what the system should do, e.g. "the system shall allow a user to search for a book by title".
-   - Non-Functional Requirements: describe quality attributes/constraints, e.g. "the system shall support 1000 concurrent users" (performance), or "all passwords shall be encrypted" (security).
+
+Answer: (Answered in English, as required for IT topics.) Requirements are divided into **two main types**, and each of these is divided further.
+
+   1. Functional requirements — **what the system must do**
+   - They describe the features, the behaviour, and the system's response to an input or an event.
+   - Examples:
+     - "The system shall allow a user to search for a book by title, author or ISBN."
+     - "The system shall send an email receipt after every successful payment."
+     - "Only a librarian shall be able to add or remove a book record."
+
+   2. Non-functional requirements — **how well the system must do it**
+   - They describe quality attributes and constraints. They do not add features, but they decide the architecture.
+
+| Type | What it fixes | Example |
+|---|---|---|
+| Performance | speed, response time, throughput | "A search shall return results within 2 seconds." |
+| Scalability | growth | "The system shall support 1000 concurrent users." |
+| Availability | uptime | "The system shall be available 99.9% of the time." |
+| Reliability | correct working, recovery | "No committed transaction shall be lost on a power failure." |
+| Security | protection of data | "All passwords shall be stored hashed, never in plain text." |
+| Usability | ease of use | "A new user shall complete a booking in under 3 minutes." |
+| Portability | where it runs | "The system shall run on Windows, Linux and Android browsers." |
+| Maintainability | ease of change | "Any module shall be replaceable without changing the others." |
+
+   Some books add a third group
+   - **Domain requirements** — rules that come from the business area itself rather than from any user, for example "interest shall be calculated using the Bangladesh Bank published rate" or "a student must have 75% attendance to sit the exam." Breaking one of these makes the system unusable in that domain even if every feature works.
+
+   Points to note
+   - Functional requirements are usually written as **use cases or user stories**; non-functional ones as **measurable targets**.
+   - A non-functional requirement with no number in it is useless. "The system should be fast" cannot be tested; "within 2 seconds under 500 concurrent users" can.
+   - Both types go into the **SRS**, written during the requirement analysis phase.
 
 6. **(খ) Software Requirement Specification (SRS) বলতে কি বুঝায়? Software Development এর কোন ধাপে SRS তৈরি করা হয়?** *[BPSC Assistant Programmer (ICT Ministry) 2021 compact it 768 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.) A Software Requirement Specification (SRS) is a document that fully describes what a software system should do, including its functional requirements, non-functional requirements, interfaces and constraints. It is written during the `Requirement Analysis` phase of the SDLC, right after the feasibility study and before design begins, and serves as the agreed contract between the customer and the development team.
+
+Answer: (Answered in English, as required for IT topics.)
+
+   What an SRS is
+   - A **Software Requirement Specification (SRS)** is the formal document that describes **completely and precisely what the software must do**, what quality it must meet, and what constraints it must respect.
+   - It is written in a way both sides can understand, and once signed it acts as the **agreement (contract) between the customer and the development team**: the customer agrees "this is what I asked for", and the team agrees "this is what we will build".
+   - Everything after it depends on it — the design is built from it, the test cases are written from it, and the final acceptance is judged against it.
+
+   What it contains
+
+| Section | Contents |
+|---|---|
+| Introduction | purpose, scope, definitions, references |
+| General description | users, operating environment, assumptions, dependencies |
+| Functional requirements | every feature with its inputs, processing and outputs, by priority |
+| Interface requirements | user interface, software (API) interfaces, hardware interfaces |
+| Performance requirements | response time, memory, number of users |
+| Design constraints | standards, mandated hardware or algorithms, security policy |
+| Non-functional attributes | security, reliability, portability, scalability |
+| Schedule and budget | preliminary plan and cost |
+| Appendices | glossary, acronyms, references |
+
+   Which phase it is made in
+   - The SRS is produced in the **Requirement Analysis** phase of the SDLC — **after** the planning and feasibility study, and **before** the design phase begins.
+   ```
+   Planning & feasibility  ->  REQUIREMENT ANALYSIS  ->  Design  ->  Coding  ->  Testing  ->  Deployment
+                                        |
+                                    SRS written here
+   ```
+
+   Qualities of a good SRS
+   - **Correct, complete, unambiguous, consistent, verifiable, modifiable and traceable.** If a requirement cannot be tested, it is not verifiable and does not belong in an SRS.
+
+   Points to note
+   - The SRS says **what**, never **how**. The moment it starts naming classes and algorithms it has become a design document.
+   - A test plan is **not** part of the SRS, although the test cases are derived from it.
 
 7. **Assume that you are going to implement an ecommerce site of "XYZ" company. The CEO of the company is Mr. X. You have to identify the following: (i) Stakeholder (ii) Functional requirements (iii) Non-functional requirements (iv) Deployment requirements** *[BPSC Workshop Maintenance Engineer (CSE) 2021 compact it 796 (ET: N/A)]*
 
-Answer:
-   - (i) Stakeholders: CEO (Mr. X), customers, product/inventory managers, payment gateway provider, delivery/logistics partner, IT support team.
-   - (ii) Functional requirements: browse/search products, add to cart, checkout, make payment, track order, manage inventory (admin).
-   - (iii) Non-functional requirements: the site should be secure (HTTPS, encrypted payment data), scalable to handle traffic spikes (e.g. sales events), and responsive across devices.
-   - (iv) Deployment requirements: cloud/web hosting with load balancing, a database server, SSL certificate, and a CDN for fast content delivery. <!-- verify -->
+
+Answer: An e-commerce site for "XYZ", with Mr. X as CEO.
+
+   (i) Stakeholders — everyone affected by, or able to affect, the system
+
+| Stakeholder | Interest in the system |
+|---|---|
+| **Mr. X, CEO** (sponsor) | approves budget and scope; wants sales and return on investment |
+| **Customers** (end users) | browse, order and pay easily and safely |
+| **Product / inventory manager** | add products, prices and stock; see what is selling |
+| **Order and delivery staff** | pick, pack and dispatch; update order status |
+| **Payment gateway provider** | integration and compliance with its rules |
+| **Courier / logistics partner** | receives shipment data, returns tracking data |
+| **IT support and developers** | deploy, monitor and maintain the system |
+| **Marketing team** | offers, discounts, campaign tracking |
+| **Regulators / bank** | data protection and payment compliance |
+
+   (ii) Functional requirements — what the system must do
+   - Customer can **register, log in** and manage a profile and address book.
+   - **Browse and search** products by category, name, price and brand, with filters.
+   - **Add to cart**, change quantity, remove items, save for later.
+   - **Checkout**: enter shipping address, choose delivery option, see the total.
+   - **Pay** by card, mobile banking (bKash/Nagad) or cash on delivery.
+   - Receive an **order confirmation** by email or SMS and **track the order**.
+   - Cancel an order and request a **return or refund**.
+   - Write a product **review and rating**.
+   - Admin: **manage products, prices, stock, discounts and orders**; view sales reports.
+
+   (iii) Non-functional requirements — how well it must do it
+
+| Type | Requirement |
+|---|---|
+| Performance | any page loads within 3 seconds under normal load |
+| Scalability | handles 10× normal traffic during a sale without failing |
+| Availability | 99.9% uptime; planned maintenance only at night |
+| Security | HTTPS everywhere, hashed passwords, PCI-DSS compliant payment handling, no card data stored on our servers |
+| Usability | responsive on mobile, tablet and desktop; checkout in 3 steps or fewer |
+| Reliability | no paid order is ever lost; payment and order creation are one atomic transaction |
+| Maintainability | modular code so a payment provider can be added without touching the catalogue |
+| Localisation | Bangla and English; prices in BDT |
+
+   (iv) Deployment requirements — what is needed to run it live
+   - **Hosting**: cloud servers (for example AWS or Azure) with auto-scaling, behind a **load balancer**.
+   - **Database server** with replication and automated daily backups, kept off-site.
+   - **SSL/TLS certificate** on the domain, with HTTPS forced.
+   - **CDN** for images and static files, so pages load fast across the country.
+   - **Separate environments**: development, staging and production, with a **CI/CD pipeline** that deploys only after tests pass.
+   - **Monitoring and alerting** (uptime, error rate, response time) plus centralised logs.
+   - **Payment gateway and SMS gateway** accounts configured with production keys.
+   - A **rollback plan** and a disaster-recovery procedure with a stated recovery time.
+
+   Points to note
+   - Stakeholders are not only users. Forgetting the courier partner or the payment provider is a classic mistake, and both impose real requirements.
+   - Part (iv) is about **running** the system, not building it — hosting, certificates, environments, monitoring and backup, never features.
 
 8. **Software Requirement Specification (SRS) বলতে কী বোঝেন? Software development -এর কোন স্তরে SRS প্রস্তুত করা হয়?** *[41th BCS 2021 compact it 881 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.) A Software Requirement Specification (SRS) is the formal document that captures everything the software must do (functional requirements) and the quality constraints it must meet (non-functional requirements), along with external interfaces. It is prepared in the `Requirement Analysis` stage of the SDLC, right after the initial feasibility study, so that the design and coding phases have a clear, agreed target to build against.
+
+Answer: (Answered in English, as required for IT topics.)
+
+   What an SRS is
+   - A **Software Requirement Specification (SRS)** is the formal document that captures **everything the software must do** (functional requirements), the **quality it must meet** (non-functional requirements), and the **interfaces and constraints** it must respect.
+   - It is the **agreed reference point** for the whole project: the customer signs it to say "this is what I want", the designers build from it, the testers write their test cases from it, and final acceptance is judged against it.
+   - It describes **what**, never **how**. Choosing the database or the algorithm belongs to design, not to the SRS.
+
+   Which stage it is prepared in
+   - The SRS is prepared in the **Requirement Analysis** stage of the SDLC — after the initial **planning and feasibility study**, and before **design** starts.
+   ```
+   Planning / feasibility
+            |
+   REQUIREMENT ANALYSIS   <- the SRS is written and signed here
+            |
+        Design
+            |
+        Coding
+            |
+        Testing          <- test cases trace back to the SRS
+            |
+      Deployment and maintenance
+   ```
+
+   Main contents
+
+| Section | Contents |
+|---|---|
+| Introduction | purpose, scope, definitions, references, overview |
+| General description | users, environment, assumptions, dependencies |
+| Functional requirements | each feature with inputs, processing, outputs, priority |
+| Interface requirements | user, software (API) and hardware interfaces |
+| Performance requirements | response time, memory, concurrent users |
+| Design constraints | standards, mandated hardware, security policy |
+| Non-functional attributes | security, reliability, portability, scalability |
+| Schedule and budget | preliminary plan and cost |
+| Appendices | glossary, acronyms, references |
+
+   Qualities of a good SRS
+   - **Complete** — nothing needed is missing.
+   - **Consistent** — no two requirements contradict each other.
+   - **Unambiguous** — each sentence has exactly one meaning.
+   - **Verifiable** — a test can prove whether it is met.
+   - **Modifiable** — organised so a change can be made cleanly.
+   - **Traceable** — each requirement links back to a business need and forward to a design element and a test case.
+
+   Points to note
+   - A requirement error that escapes this stage is the most expensive kind of all — fixing it after release can cost a hundred times more than fixing it here.
+   - The SRS is not a test plan. Test cases are derived from the SRS but written separately.
 
 9. **(ক) Feasibility Test কী? সফটওয়্যার উন্নয়নে উহার প্রয়োজনীয়তা বর্ণনা করুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1087 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.) A `feasibility study` (feasibility test) is an early investigation to decide whether a proposed project is worth pursuing before real money and effort are committed to it.
-   Why it is needed:
-   - It avoids wasting resources on a project that cannot succeed technically, financially, or operationally.
-   - It identifies major risks early, when they are still cheap to address.
-   - It gives management the information needed to decide: proceed, revise scope, or cancel the project.
+
+Answer: (Answered in English, as required for IT topics.)
+
+   What a feasibility study is
+   - A **feasibility study** (feasibility test) is an early investigation carried out **before serious money and effort are committed**, to answer one question: *should this project be attempted at all?*
+   - It takes place in the very first phase of the SDLC, alongside planning, and ends in a **feasibility report** that recommends one of three things: **go ahead**, **go ahead with a changed scope**, or **drop the project**.
+
+   The types of feasibility checked
+
+| Type | The question it answers |
+|---|---|
+| **Technical** | Do the technology, tools, hardware and skills exist to build and maintain it? |
+| **Economic** | Do the benefits outweigh the development and running cost? (cost–benefit analysis) |
+| **Operational** | Will the organisation's people and processes actually use and support it? |
+| **Legal** | Does it comply with the law, licences, copyright and data-protection rules? |
+| **Schedule** | Can it realistically be finished in the time available? |
+| (also seen) Market / cultural | Will the market accept it; will staff resist the change? |
+
+   Why it is needed in software development
+   - **It stops money being wasted on a doomed project.** Cancelling at the study stage costs days; cancelling after a year of development costs a year.
+   - **It exposes the big risks while they are still cheap to handle** — a missing skill, an unavailable interface, an impossible deadline.
+   - **It gives management a basis for the decision.** Without it, "should we build this?" is answered by opinion rather than by evidence.
+   - **It fixes a realistic scope, cost and schedule**, which the whole project plan is then built on.
+   - **It compares alternatives** — build, buy, or modify an existing product — before one is locked in.
+   - **It checks the project supports the organisation's actual objectives**, not just one department's wish.
+   - **It creates a written record** that every stakeholder has agreed to, which prevents arguments later.
+
+   Points to note
+   - A feasibility study is **not** requirement analysis. It asks *whether* to build; requirement analysis asks *what* to build.
+   - "Economically feasible" is the one most often decided wrongly, because the **running cost** after go-live — hosting, support, licences, training — is forgotten.
 
 10. **(খ) Feasibility Analysis এর বিভিন্ন ধাপসমূহের সংক্ষিপ্ত বিবরণ দিন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1087 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.) Feasibility analysis has four common types, usually studied together:
-   - Technical feasibility: can the required technology, tools and skills actually deliver the system?
-   - Economic feasibility: do the expected benefits outweigh the development and running cost (cost-benefit analysis)?
-   - Operational feasibility: will the organization's people and processes actually be able to use and support the new system?
-   - Schedule feasibility: can the project realistically be completed within the required time frame?
+
+Answer: (Answered in English, as required for IT topics.) "Feasibility analysis" is asked about in two ways. Both are given below, because exam questions use "ধাপ" for either.
+
+   A. The types of feasibility studied — the five standard areas
+
+| # | Type | What it examines |
+|---|---|---|
+| 1 | **Technical feasibility** | Is the required technology available and mature? Do we have the hardware, software and skills to build **and maintain** it? Can it integrate with the existing systems? |
+| 2 | **Economic feasibility** | A full **cost–benefit analysis**: development cost, hardware and licence cost, training, plus the yearly running cost, against the expected savings and income. Usually the deciding factor. |
+| 3 | **Operational feasibility** | Will the staff actually use it? Does it fit the way the organisation really works? Who will support it after go-live? Will there be resistance to the change? |
+| 4 | **Legal feasibility** | Data-protection law, licences, copyright, contracts, industry regulations, and any ethical constraint. Often the least considered — and the most damaging when missed. |
+| 5 | **Schedule feasibility** | Can it be finished in the time available? A system delivered after the deadline it was built for has no value. |
+
+   - Some texts add **market feasibility** (will customers accept the product) and **cultural/political feasibility** (will the change be resisted inside the organisation).
+   - Memory aid for the five core areas: **TELOS** — Technical, Economic, Legal, Operational, Schedule.
+
+   B. The steps of carrying out the study
+
+   ```
+   1. Information assessment
+        review the project idea; fix its goals, objectives and boundaries
+                |
+   2. Information collection
+        interviews, documents, site visits, vendor quotations, cost figures
+                |
+   3. Analysis of alternatives
+        two or three ways of solving it, each checked against all five areas
+                |
+   4. Report writing
+        the detailed feasibility report: findings, costs, risks, recommendation
+                |
+   5. Summary and decision
+        management reads the summary and decides: go / revise scope / cancel
+   ```
+
+   Points to note
+   - The output is a **feasibility report**, and its most important line is the **recommendation**, not the analysis.
+   - A common mistake is studying only technical feasibility. A system that *can* be built is useless if nobody will use it or if it costs more than it saves.
 
 ## Software Project Management & Organization (9)
 
@@ -5429,79 +6748,361 @@ Answer: (Answered in English, as required for IT topics.) Feasibility analysis h
 
 1. **সংগঠনিক নির্দেশকগুলো কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.) Organizational directives are the high-level rules, standards and guidelines set by an organization's management that a software project must follow — such as its chosen SDLC methodology, coding standards, security policy, and reporting structure — so that every project stays consistent with company-wide practice. <!-- verify -->
+
+Answer: (Answered in English, as required for IT topics.) "সাংগঠনিক নির্দেশক" is read here as **organisational directives** — the standing rules, standards and policies that an organisation's management lays down, which **every project inside that organisation must follow**. They are given to the project; the project does not choose them.
+
+   Why they exist
+   - They keep every project consistent, so that staff can move between projects, code can be reviewed by anyone, and audits always find the same things in the same places.
+
+   The usual directives
+
+| Area | Typical directive |
+|---|---|
+| **Process / methodology** | which SDLC model to use (Waterfall, Scrum, hybrid) and which phase gates must be passed |
+| **Documentation standards** | which documents are mandatory (SRS, design document, test plan) and in which template |
+| **Coding standards** | naming conventions, indentation, comment rules, the approved languages and frameworks |
+| **Quality standards** | code-review rules, minimum test coverage, defect-severity definitions, ISO/CMMI level to maintain |
+| **Security policy** | access control, password rules, encryption, how data is classified and handled |
+| **Configuration management** | which version control system, branching strategy, release numbering |
+| **Procurement** | approved vendors, licence policy, which open-source licences are allowed |
+| **Reporting and governance** | who reports to whom, how often status is reported, who may approve a change |
+| **HR and resourcing** | working hours, roles and designations, training requirements |
+| **Legal and regulatory** | data-protection law, industry regulation, record-retention rules |
+
+   How they affect a project
+   - They **constrain planning**: the methodology, the documents and the review gates are already decided.
+   - They **constrain design and coding**: approved technologies, security rules and coding standards are not negotiable.
+   - They are an **input to the project plan**, listed alongside the requirements — and a project that quietly ignores them usually fails its first audit.
+
+   Points to note
+   - Directives are organisation-wide and long-lived; **project plans** are project-specific and change often. Do not confuse the two.
+   - In the PMBOK vocabulary these are **Organisational Process Assets** and **Enterprise Environmental Factors** — the same idea under a different name.
 
 2. **Which you build about real life software project? What problems you faced during that time and how to solve this?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 299 (ET: BIBM)]*
 
-Answer: This is an open, experience-based question — describe one real or realistic project briefly, then the problems and fixes. A typical model answer:
-   - Project: a small inventory management system for a retail shop.
-   - Problem 1 — changing requirements: the client kept requesting new fields after design was frozen. Solved by switching from a rigid Waterfall approach to short Agile sprints, so changes could be absorbed each iteration.
-   - Problem 2 — unclear requirements: some features were vague at first. Solved by holding short requirement-review meetings with the client before starting each module.
-   - Problem 3 — integration issues near deadline: modules built by different developers didn't fit together smoothly. Solved by introducing continuous integration and daily build checks instead of one big integration at the end.
+
+Answer: This is an open, experience-based question. The examiner is not checking the project — they are checking whether you can **name a real problem, say what you did about it, and say what the result was**. Keep to one project, three problems, and a clear fix for each.
+
+   A model answer
+
+   The project
+   - A small **inventory and sales management system** for a retail shop: product catalogue, stock in/out, invoice printing and a daily sales report. Built by a team of three over about four months, using PHP/Laravel with MySQL.
+
+   Problem 1 — the requirements kept changing
+   - *What happened:* the owner kept asking for new fields and new reports after the design had been frozen. Each change forced rework of screens that were already finished.
+   - *What was done:* we stopped working in one long Waterfall pass and moved to **two-week iterations**. At the end of each iteration the owner saw working software and gave feedback, so a change was absorbed in the next iteration instead of breaking a finished design. We also kept a **written change log** so every request was visible, with its cost.
+   - *Result:* rework dropped sharply and the owner stopped feeling the need to "get everything in now".
+
+   Problem 2 — the requirements were vague in the first place
+   - *What happened:* "manage stock" meant very different things to the owner and to us. We discovered this only when the module was demonstrated.
+   - *What was done:* before building any module we held a **short requirement-review meeting**, wrote the rules down in plain Bangla, and had the owner confirm them. For screens we drew a **paper prototype** first — reacting to a picture is far easier for a non-technical customer than describing a process.
+   - *Result:* misunderstandings were caught in minutes instead of weeks.
+
+   Problem 3 — the parts did not fit together near the deadline
+   - *What happened:* three developers worked on separate modules and integrated them only at the end. Function signatures and data formats did not match, and the last week was spent firefighting.
+   - *What was done:* we set up **version control with a shared branch and daily merges**, plus an automated build that ran the tests on every push (**continuous integration**). Integration then happened every day in small pieces instead of once in a big one.
+   - *Result:* integration stopped being an event and became routine.
+
+   What I would do differently next time
+   - Write the **acceptance criteria** for each feature before coding it.
+   - Add **automated tests** from the first week, not the last.
+   - Agree a **change-control rule** with the customer at the start: every new request is welcome, but it is scheduled and costed, not inserted silently.
+
+   Points to note
+   - Answer the three parts in order: the project, the problems, the solutions. Do not spend the whole answer describing the project.
+   - Give **concrete, technical** fixes — iterations, prototypes, version control, CI — not vague ones like "we communicated better".
 
 3. **Project management related question (what are the approaches)** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 520 (ET: MIST)]*
 
-Answer: Common approaches to software project management:
-   - Waterfall / Predictive approach: plan the whole project upfront, execute in fixed sequential phases — suited to well-understood, stable requirements.
-   - Agile approach (Scrum, Kanban): iterative development in short cycles (sprints), with continuous customer feedback — suited to changing requirements.
-   - Hybrid approach: combines a Waterfall-style overall plan with Agile execution inside individual phases.
-   - Critical Path Method (CPM) / PERT: schedule-focused approaches that map task dependencies to find the shortest possible completion time.
+
+Answer: "Approach" here means the way a software project is planned, scheduled and controlled. The main approaches are below.
+
+   1. Predictive (plan-driven) approaches
+   - **Waterfall** — plan the whole project at the start and execute fixed sequential phases. Scope, cost and schedule are agreed up front and change is controlled tightly. Suits stable, well-understood requirements and projects where documentation or regulation demands it.
+   - **V-model** — Waterfall with each development phase paired to a test level (requirements ↔ acceptance test, design ↔ integration test, code ↔ unit test). Suits safety-critical work.
+   - **Incremental** — build and deliver the system in slices, each slice complete and usable.
+
+   2. Iterative / adaptive (agile) approaches
+   - **Scrum** — fixed-length sprints of 1–4 weeks, a prioritised product backlog, three roles (Product Owner, Scrum Master, Development Team), and a review and retrospective at the end of each sprint.
+   - **Kanban** — no sprints; a visual board with **work-in-progress limits**, pulling one item at a time. Suits support and maintenance work, where requests arrive unpredictably.
+   - **Extreme Programming (XP)** — very short iterations with engineering practices built in: test-first development, pair programming, continuous integration, refactoring.
+   - Suits changing requirements and projects where the customer is available and early delivery matters.
+
+   3. Hybrid
+   - A Waterfall-style **overall plan and phase gates** for contracts and budget, with **agile execution inside** each phase. This is what most large organisations actually do.
+
+   4. Schedule-and-risk techniques used inside any of the above
+   - **WBS (Work Breakdown Structure)** — split the work into small, estimable tasks.
+   - **CPM (Critical Path Method)** — map task dependencies, find the longest chain; any delay on it delays the whole project.
+   - **PERT** — like CPM but uses optimistic, most likely and pessimistic estimates to handle uncertainty.
+   - **Gantt chart** — tasks against a calendar, showing overlap and progress.
+   - **Earned Value Management** — compares planned value, earned value and actual cost to show whether the project is behind or over budget.
+
+   Choosing between them
+
+| Situation | Best approach |
+|---|---|
+| Requirements clear and stable, regulated industry | Waterfall / V-model |
+| Requirements likely to change, customer available | Scrum or XP |
+| Continuous stream of unplanned requests (support) | Kanban |
+| Large programme needing both a contract and flexibility | Hybrid |
+| Very large and high-risk, needs repeated risk review | Spiral |
+
+   Points to note
+   - The honest one-line answer: **plan-driven when you know what you are building; adaptive when you do not.**
+   - CPM, PERT and Gantt are **techniques**, not methodologies — they are used inside whichever approach is chosen.
 
 4. **(খ) User story ও Product backlog কী?** *[Software Assistant Programmer 13.10.2022 compact it 707 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.)
-   - A `user story` is a short, simple description of a feature written from the end user's point of view, in the form: "As a [user], I want [goal], so that [reason]." Example: "As a customer, I want to reset my password, so that I can regain access to my account."
-   - The `product backlog` is the complete, prioritized list of all user stories, features and fixes that could be built for the product; items are pulled from the top of this list into each sprint.
+
+Answer: (Answered in English, as required for IT topics.) Both come from Scrum. One is a single item of work; the other is the ordered list those items live in.
+
+   User story
+   - A **user story** is a short, plain-language description of one feature, written **from the end user's point of view** rather than the system's.
+   - The standard form:
+   ```
+   As a   <type of user>
+   I want <some goal>
+   So that <some reason / benefit>
+   ```
+   - Example: *"As a customer, I want to reset my password, so that I can regain access to my account."*
+   - It deliberately stays short. The story is a **promise to have a conversation**, not a specification — the detail is agreed with the team when the story is picked up.
+   - Each story carries **acceptance criteria** — the conditions that must be true for it to count as done. For the example above: an email with a reset link is sent; the link expires after 30 minutes; the old password stops working.
+   - A good story is judged by **INVEST**: Independent, Negotiable, Valuable, Estimable, Small, Testable.
+
+   Product backlog
+   - The **product backlog** is the **single, ordered list of everything that might ever be built** for the product — user stories, features, bug fixes, technical work.
+   - It is owned by one person, the **Product Owner**, who decides the order.
+   - It is **ordered by value**: the most valuable and best-understood items sit at the top, ready to be pulled into the next sprint; vague, far-off items sit at the bottom and may never be built.
+   - It is **living**. Items are added, removed, split and re-ordered continuously, in a meeting called **backlog refinement (grooming)**.
+   - Items near the top are small and estimated; items near the bottom may be a single line.
+
+   How the two fit together
+   ```
+   PRODUCT BACKLOG (everything, ordered by value)
+        |  sprint planning pulls the top items
+        v
+   SPRINT BACKLOG (what this sprint has committed to)
+        |  the sprint runs 1-4 weeks
+        v
+   INCREMENT (working software)
+        |  whatever is not finished goes back to the product backlog
+        +---------------------------------------------------------+
+   ```
+
+   Points to note
+   - Keep the two backlogs apart: the **product backlog** holds everything that might be built; the **sprint backlog** holds only what this sprint committed to.
+   - A user story is **not** a task. "Reset password" is a story; "create the email template" and "write the token table" are tasks under it.
 
 5. **Assume you are a project manager and your job is to develop an application which is similar to what you have developed is past only larger and complex. The customer has documented the requirements clearly. What team structure would you choose in this case and why?** *[Pubali Bank Limited; Assistant Engineer (SD) 2022 compact it 759 (ET: N/A)]*
 
-Answer: A `Chief Programmer Team` (or a hierarchical/centralized team structure) fits best here.
-   - Why: the requirements are already clear and well documented, and the project is large but similar to past work — so the risk is mainly `size and coordination`, not uncertainty about what to build. A chief programmer team, with one lead architect making key design decisions and a structured team under them, gives fast, consistent decisions and efficient reuse of the team's past experience.
-   - A more democratic/self-organizing (egoless) team would be preferred instead if the requirements were unclear or the problem were novel, since that structure is better at exploring alternatives — which is not needed here. <!-- verify -->
+
+Answer: A **Chief Programmer Team** — a centralised, hierarchical structure — is the right choice here.
+
+   What that structure looks like
+   ```
+                    CHIEF PROGRAMMER
+             (senior; makes all key design decisions,
+              writes the critical parts himself)
+                           |
+          +----------------+----------------+
+          |                |                |
+    BACKUP PROGRAMMER   LIBRARIAN      PROGRAMMERS / SPECIALISTS
+    (second-in-command,  (documents,   (code the modules assigned
+     can take over)       version       to them; report upward)
+                          control,
+                          test data)
+   ```
+   - Communication is **vertical**: members talk to the chief, not freely to each other. For n members the number of channels stays about n, instead of n(n−1)/2 in a fully connected team.
+
+   Why it fits **this** project
+   - **The requirements are clearly documented.** There is nothing to explore, so the team does not need the wide debate that a democratic structure is good at. What it needs is fast, consistent decisions.
+   - **It is similar to past work.** The organisation already knows the right design. One experienced lead can reuse that design directly instead of the team rediscovering it.
+   - **It is larger and more complex.** Size is the real risk here, and size is a **coordination** problem. In a democratic team of n people the communication channels grow as n(n−1)/2 and the team drowns in meetings; a hierarchy keeps the channels linear.
+   - **One architect keeps the design coherent.** Across many modules, a single decision-maker prevents the inconsistent interfaces that appear when each sub-team invents its own conventions.
+   - **Progress is easy to track and report**, which matters on a large project with a fixed scope and a deadline.
+
+   Why not the alternative
+   - A **democratic / egoless team** (everyone equal, decisions by consensus) is better when the problem is **new, unclear or research-like**, because it explores alternatives and raises morale. None of that is needed here, and on a large team it slows decisions badly.
+   - A **mixed control team** (small democratic groups, each with a leader reporting upward) is a reasonable compromise if the project is very large — it keeps the hierarchy between groups and the discussion inside them.
+
+   | | Chief programmer (hierarchical) | Democratic (egoless) |
+   |---|---|---|
+   | Best when | requirements clear, work familiar, team large | requirements unclear, problem novel, team small |
+   | Decisions | fast, by one person | slower, by consensus |
+   | Design consistency | high | can drift |
+   | Communication cost | low (linear) | high (quadratic) |
+   | Morale and learning | lower for juniors | higher |
+   | Key risk | the chief is a single point of failure | slow decisions, no clear owner |
+
+   Points to note
+   - Name the **backup programmer** explicitly — the one real weakness of this structure is that it depends on one person, and the backup role exists precisely to cover that.
+   - The reasoning the examiner wants: *clear requirements + familiar problem + large size → coordination matters more than exploration → centralised team.*
 
 6. **Qualification of a good team leader.** *[NESCO Manager (Software) 2018 compact it 1208-1209 (ET: N/A)]*
 
-Answer:
-   - Strong technical knowledge to guide and review the team's work.
-   - Good communication skills, to clearly convey goals and give constructive feedback.
-   - Ability to plan, prioritize and manage time/resources under deadlines.
-   - Conflict-resolution and people-management skills to keep the team motivated.
-   - Accountability — takes responsibility for the team's outcome, not just individual tasks.
+
+Answer: A team leader in software is judged on three things together — technical credibility, people skills, and delivery.
+
+   1. Technical qualifications
+   - **Solid technical knowledge** of the domain and the technology, deep enough to review designs and code and to be respected by the team.
+   - **Good judgement in design decisions** — able to choose between options and explain *why*, not just *what*.
+   - **Hands-on credibility** — can still do the work when needed; a leader who cannot read the code cannot lead the people who write it.
+
+   2. People and communication qualifications
+   - **Clear communication** — explains goals, priorities and decisions so there is no ambiguity, and listens as much as speaks.
+   - **Able to give feedback constructively**, correcting the work without attacking the person.
+   - **Conflict resolution** — handles disagreements early, before they become factions.
+   - **Motivation and empathy** — knows what each member wants to learn, and keeps morale up during difficult phases.
+   - **Delegation and trust** — assigns real responsibility instead of doing everything personally, and mentors juniors so the team grows.
+   - **Fairness** — credit is shared, blame is not shifted downward.
+
+   3. Management and delivery qualifications
+   - **Planning and estimation** — can break work down, estimate it honestly and build a realistic schedule.
+   - **Prioritisation under pressure** — decides what gets cut when time runs short.
+   - **Risk awareness** — spots problems early and escalates them instead of hoping.
+   - **Accountability** — owns the team's outcome. A good leader shields the team from outside noise and takes responsibility for failures publicly.
+   - **Decisiveness** — makes a call with incomplete information rather than letting the team stall.
+   - **Customer and stakeholder handling** — translates between business language and technical language in both directions.
+
+   4. Personal qualities
+   - Integrity and honesty about status — never reports a project as green when it is red.
+   - Adaptability when requirements or technology change.
+   - Continuous learning, and willingness to admit being wrong.
+
+   Points to note
+   - The single most important quality on a software team is **honest status reporting**. Almost every late project was reported as "on track" until very near the end.
+   - Technical skill alone is not leadership. A brilliant programmer who cannot delegate or communicate usually makes a poor team leader.
 
 7. **Write down pros and cons over qualification candidate.** *[NESCO Manager (Software) 2018 compact it 1210-1211 (ET: N/A)]*
 
-Answer: (Interpreting this as: pros and cons of hiring based on formal qualifications.) <!-- verify -->
-   Pros:
-   - Easier and faster to screen large numbers of applicants.
-   - A degree/certificate gives some assurance of baseline theoretical knowledge.
-   Cons:
-   - Qualifications do not always reflect real practical/coding skill.
-   - Can filter out capable self-taught candidates who lack a formal degree.
-   - Encourages hiring for credentials rather than for actual problem-solving ability.
+
+Answer: Read as: **the advantages and disadvantages of selecting candidates on the basis of formal qualifications** (degrees and certificates).
+
+   Pros of hiring on formal qualifications
+   - **Fast, cheap screening.** When 2,000 applications arrive for 10 posts, a degree requirement is an objective filter that can be applied immediately.
+   - **A baseline of theory is assured.** A CSE graduate has met data structures, algorithms, databases, operating systems and networking. Self-taught candidates often have practical gaps exactly there.
+   - **Objective and defensible.** For government and bank recruitment the criterion must be documented and challengeable in an audit; "degree and CGPA" is defensible, "he seemed smart" is not.
+   - **Evidence of persistence.** Finishing a four-year degree shows the candidate can work steadily at something difficult for a long time.
+   - **Easier to compare candidates** from different backgrounds on a common scale.
+   - **Required by some roles** — professional engineering, regulated and accredited work, and many foreign-funded projects require a recognised degree.
+
+   Cons of hiring on formal qualifications
+   - **A degree does not measure skill.** It says nothing about whether the person can actually write, debug and maintain working code.
+   - **Capable self-taught candidates are filtered out** before anyone sees their work, which in software is a real and common loss.
+   - **Curricula lag behind practice.** Cloud, DevOps, modern frameworks and security practice are often learned outside the classroom.
+   - **It encourages credential-chasing** rather than problem-solving ability, and rewards exam technique.
+   - **CGPA correlates weakly with job performance** in software, far more weakly than a work sample does.
+   - **It narrows diversity** of background and experience, which narrows the team's thinking.
+   - **It is easy to game** — certificates can be bought, and some are worth very little.
+
+   The balanced position
+
+| Stage | What it should test |
+|---|---|
+| Screening | formal qualification — fast, objective, defensible |
+| Technical test | a **work sample**: write or debug real code |
+| Technical interview | reasoning: design a small system, explain trade-offs |
+| Portfolio / projects | what the candidate has actually built |
+| Final interview | communication, teamwork, attitude |
+
+   - Use the qualification as a **filter**, never as the decision. The decision should rest on demonstrated ability.
+
+   Points to note
+   - Keep the structure: pros, cons, then a balanced recommendation. An answer that only attacks degrees, or only defends them, loses marks.
+   - For public-sector recruitment in Bangladesh the qualification requirement is usually **fixed by the recruitment rules**, so the practical advice is to add a work-sample test *after* the qualification filter, not to replace it.
 
 ### Version Control & Software Maintenance (2)
 
 1. **a) What is conflict in git? How to resolve it?** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1032 (ET: BUET)]*
 
-Answer: A `git merge conflict` happens when Git cannot automatically combine changes from two branches because both branches edited the same lines of the same file differently.
+
+Answer:
+
+   What a conflict is
+   - A **merge conflict** happens when Git **cannot decide by itself** how to combine two sets of changes. Git merges automatically whenever the two branches touched *different* parts of a file; it stops and asks you only when they touched **the same lines of the same file in different ways**.
+   - It also happens when one branch **deletes or renames** a file that the other branch edited.
+   - A conflict is normal and is not an error — it is Git refusing to guess.
+
+   What it looks like
    ```
    <<<<<<< HEAD
-   your version of the line
+   price = total * 1.15;          <- your version (the branch you are on)
    =======
-   their version of the line
-   >>>>>>> branch-name
+   price = total * 1.10;          <- their version (the branch being merged in)
+   >>>>>>> feature-tax
    ```
-   To resolve it: open the conflicted file, manually decide which version (or a combination) to keep, remove the `<<<<<<<`, `=======`, `>>>>>>>` markers, then `git add` the file and complete the merge with `git commit`.
+   - `<<<<<<< HEAD` opens your side, `=======` separates, `>>>>>>> branch` closes their side.
+
+   How to resolve it — the steps
+
+   ```
+   1. git status                 - lists every file marked "both modified"
+   2. open each conflicted file  - find every <<<<<<< block
+   3. decide what the code should be:
+         keep yours, keep theirs, or write a combination of the two
+   4. DELETE the three marker lines  <<<<<<<   =======   >>>>>>>
+   5. git add <file>             - marks that file as resolved
+   6. repeat 2-5 for every conflicted file
+   7. git commit                 - completes the merge (a merge commit)
+   8. git push
+   ```
+
+   Useful commands
+
+| Command | What it does |
+|---|---|
+| `git status` | shows which files are still conflicted |
+| `git diff` | shows the conflicting hunks |
+| `git merge --abort` | cancels the whole merge and returns to the state before it |
+| `git checkout --ours <file>` | takes your side of that file wholesale |
+| `git checkout --theirs <file>` | takes their side wholesale |
+| `git mergetool` | opens a three-way visual merge tool |
+| `git log --merge` | shows the commits that caused the conflict |
+
+   How to reduce conflicts
+   - **Pull often.** The longer a branch lives apart, the worse the conflict will be.
+   - **Keep branches short-lived and focused** on one change.
+   - **Commit your own work before merging** — uncommitted changes block the merge; `git stash` sets them aside if needed.
+   - **Agree on formatting** (indentation, line endings) so that reformatting does not create false conflicts.
+   - **Split large files**: two people editing one 5,000-line file will always collide.
+
+   Points to note
+   - Always **build and run the tests** after resolving. A conflict resolved so that it compiles can still be logically wrong.
+   - Never commit a file that still contains `<<<<<<<` — it is the single most common accident, and it breaks the build immediately.
+   - If the merge becomes a mess, `git merge --abort` is completely safe: it puts everything back the way it was.
 
 2. **b) Write down the difference between Patch and Upgrade.** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1032 (ET: BUET)]*
 
+
 Answer:
+
+   Definitions
+   - A **patch** is a small, targeted change released to **fix something that is wrong** — a bug, a crash, or a security hole — in a version that is already installed. The product's behaviour and features stay the same.
+   - An **upgrade** is a move to a **newer version** of the product that brings **new features and changes**, usually a major version step.
+
    | Point | Patch | Upgrade |
    |---|---|---|
-   | Purpose | Fixes a specific bug or security hole | Adds new features / major version change |
-   | Size | Small | Large |
-   | Frequency | Released often, as needed | Released periodically (major releases) |
-   | Risk | Low, targeted change | Higher, can change behavior significantly |
+   | Purpose | fixes a specific defect or security hole | adds new features, new capability, a new generation |
+   | Size | small — often a few files | large — often the whole product |
+   | Version number | changes the last digit: 2.4.1 → 2.4.2 | changes the major digit: 2.4 → 3.0 |
+   | Frequency | often, and urgently when it is a security fix | occasionally, on a planned release cycle |
+   | Behaviour change | none intended | expected; menus, APIs and formats may change |
+   | Downtime | short | longer; may need a migration window |
+   | Risk | low, because the change is small and targeted | higher — old features may be removed or behave differently |
+   | Cost | usually free within the support period | often paid, or needs a new licence |
+   | Testing needed | regression test the affected area | full regression test, plus data and integration testing |
+   | Reversible? | easy to roll back | harder — data may already be migrated |
+   | Example | a Windows security update; `2.4.1 → 2.4.2` | Windows 10 → Windows 11; `2.x → 3.0` |
+
+   Where each one sits in software maintenance
+   - A patch is normally **corrective maintenance** (fixing faults) or **preventive maintenance** (closing a hole before it is exploited).
+   - An upgrade is normally **perfective maintenance** (new and improved features) or **adaptive maintenance** (keeping up with a new OS, browser or law).
+
+   Points to note
+   - A **hotfix** is a patch released immediately, outside the normal schedule, usually for a production-stopping or security problem.
+   - A **service pack** sits between the two: a bundle of many patches, sometimes with small feature additions, but not a new version.
+   - Practical rule: **apply security patches at once; plan upgrades.** A patch is low risk and high urgency; an upgrade is the opposite.
 
 ## Software Design Principles (Coupling & Cohesion) (5)
 
@@ -5509,105 +7110,439 @@ Answer:
 
 1. **Write concepts of Coupling and Cohesion with Example?** *[Bangladesh Satellite Company Limited Assistant Engineer (CSE) 23.08.2025 compact it 1431 (ET: BUET)]*
 
-Answer:
-   - Coupling: how much one module depends on another. Low coupling is desired — a change in one module should rarely break another. Example: a `PaymentService` that talks to a `PaymentGateway` only through a defined interface (loose coupling) instead of reading the gateway's internal variables directly (tight coupling).
-   - Cohesion: how strongly the responsibilities inside one module are related to each other. High cohesion is desired — a module should do one well-defined job. Example: a `MathUtils` class that has only math functions (high cohesion), versus a class that mixes math, file I/O and networking (low cohesion).
-   - Goal of good design: `low coupling, high cohesion` — modules that are internally focused but loosely connected to one another.
+
+Answer: Coupling and cohesion are the two measures used to judge whether a design is modular. They are always discussed together, because a good design needs them to move in opposite directions.
+
+   Coupling — the links **between** modules
+   - **Coupling** is how much one module depends on another. **Low (loose) coupling is good**, because a change inside one module should not force a change in another.
+   - Types, from worst to best:
+
+| # | Type | What it means | Example |
+|---|---|---|---|
+| 1 | **Content** (worst) | one module reaches into another's internals or jumps into its code | module A directly changes a private variable of module B |
+| 2 | **Common** | several modules share the same global data | many modules read and write one global `config` structure |
+| 3 | **External** | modules depend on an outside format, device or protocol | two modules both hard-code the same file layout |
+| 4 | **Control** | one module passes a flag that steers what the other does | `process(data, 1)` where 1 secretly means "sort descending" |
+| 5 | **Stamp** | a whole record is passed when only one field is needed | passing the full `Student` object just to read `name` |
+| 6 | **Data** (best) | only the exact values needed are passed as parameters | `calculateTax(amount, rate)` |
+
+   - Example: a `PaymentService` that talks to the gateway **only through a defined interface** is loosely coupled — the gateway can be swapped without touching the service. If it read the gateway's internal variables directly, it would be tightly coupled and the swap would break it.
+
+   Cohesion — how well one module **holds together inside**
+   - **Cohesion** is how strongly the things inside one module belong together. **High cohesion is good** — a module should do **one** well-defined job.
+   - Types, from worst to best:
+
+| # | Type | Elements are grouped because… | Example |
+|---|---|---|---|
+| 1 | **Coincidental** (worst) | no reason at all | a `Utils` class holding "print a line" and "reverse a string" |
+| 2 | **Logical** | they are the same *kind* of activity | one module that reads input from tape, disk and network |
+| 3 | **Temporal** | they happen at the same *time* | a startup routine that initialises everything |
+| 4 | **Procedural** | they run one after another | compute GPA, print the record, compute cumulative GPA |
+| 5 | **Communicational** | they use the **same data** | update a record and then print that same record |
+| 6 | **Sequential** | one's **output** is the next's **input** | a data-cleaning pipeline |
+| 7 | **Functional** (best) | they all contribute to **one single task** | a `calculateInterest()` module that does only that |
+
+   - Example: a `MathUtils` class containing only mathematical functions has **high (functional) cohesion**. A class mixing maths, file I/O and networking has **low (coincidental) cohesion**.
+
+   The goal of good design
+   ```
+   LOW COUPLING  +  HIGH COHESION
+        |                |
+   modules barely    each module does
+   depend on         exactly one thing,
+   each other        and does it fully
+   ```
+   - Why it matters: low coupling limits how far a change ripples; high cohesion makes each module easy to understand, test and reuse. Together they are what make a system maintainable.
+
+   Points to note
+   - They pull in the same direction in practice: if you split responsibilities properly, cohesion rises **and** coupling falls.
+   - Quick test for cohesion: describe the module in one sentence. If the sentence needs an "and", cohesion is probably too low.
+   - Quick test for coupling: if changing module A forces you to open module B, they are too tightly coupled.
 
 2. **Software design table matching.......** *[Titas Gas Assistant Engineer (CSE) 24.05.2024 compact it 418 (ET: BUET)]*
 
+   Answer: The original question was a **matching exercise** and the two columns were not captured when this paper was collected — only the heading "Software design table matching" survives. The table below gives the matches that these papers ask for, so the question can still be revised from it.
+
+   Software design terms and their meanings
+
+| Term | Matches with |
+|---|---|
+| **Coupling** | the degree of interdependence **between** two modules — **low** is good |
+| **Cohesion** | how strongly the elements **inside** one module belong together — **high** is good |
+| **Modularization** | dividing a system into separate, self-contained modules |
+| **Abstraction** | showing only the essential features and hiding the detail |
+| **Information hiding** | keeping a module's internal data and implementation private |
+| **Encapsulation** | binding data and the operations on that data into one unit |
+| **Refinement** | expanding a high-level statement step by step into more detail |
+| **Architectural design** | deciding the overall structure: the major modules and how they connect |
+| **High-level design (HLD)** | architecture, module list, database schema, technology choice |
+| **Low-level design (LLD)** | the algorithm, logic and interface inside each module |
+| **Interface** | the agreed boundary across which two components exchange data |
+| **SRS** | the document produced by requirement analysis, the input to design |
+| **DFD** | shows how **data** moves through the system |
+| **ER diagram** | shows **entities** and the relationships between them |
+| **Structure chart** | shows the **hierarchy of modules** and the calls between them |
+| **Class diagram** | shows classes, attributes, methods and their relationships |
+
+   Design principles and what they mean
+
+| Principle | Meaning |
+|---|---|
+| **Single Responsibility** | a class should have exactly one reason to change |
+| **Open/Closed** | open for extension, closed for modification |
+| **Liskov Substitution** | a subclass must be usable anywhere its parent is used |
+| **Interface Segregation** | many small interfaces beat one large one |
+| **Dependency Inversion** | depend on abstractions, not on concrete classes |
+| **DRY** | every piece of knowledge has one single home |
+| **KISS** | keep the design as simple as the problem allows |
+| **YAGNI** | do not build what is not needed yet |
+
+   Coupling types, worst to best
+   - Content → Common → External → Control → Stamp → **Data (best)**
+
+   Cohesion types, worst to best
+   - Coincidental → Logical → Temporal → Procedural → Communicational → Sequential → **Functional (best)**
+
+   Points to note
+   - The one match that is asked most often: **low coupling and high cohesion** together are the definition of a good modular design.
+   - Watch the two pairs that are easy to swap: **coupling is between modules, cohesion is inside one module**; and **HLD is architecture, LLD is the logic inside a module**.
+
 3. **(ক) Modularization কী? উহার সুবিধা সম্পর্কে লিখুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 602 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.) Modularization is dividing a software system into separate, independent modules, each handling one specific piece of functionality.
-   Advantages:
-   - Each module can be understood, developed and tested in isolation.
-   - Different modules can be built in parallel by different teams.
-   - Easier to maintain — a fix in one module is less likely to affect others.
-   - Modules can be reused in other projects.
+
+Answer: (Answered in English, as required for IT topics.)
+
+   What modularization is
+   - **Modularization** is the design technique of dividing a software system into **separate, self-contained parts called modules**, where each module handles **one specific piece of functionality** and talks to the others only through a **well-defined interface**.
+   - The inside of a module is hidden from everything else — this is **information hiding**. Another module knows *what* it does, never *how* it does it.
+   - The aim is **low coupling** between modules and **high cohesion** inside each one.
+   ```
+   One large program                Modularised
+   +----------------------+         +---------+  +---------+  +---------+
+   |                      |         |  Login  |  | Billing |  | Report  |
+   |  everything mixed    |   ->    +---------+  +---------+  +---------+
+   |  together, 8000 lines|              \           |           /
+   |                      |               \          |          /
+   +----------------------+                +---- defined interfaces ----+
+   ```
+
+   Advantages
+   - **Easier to understand.** A reader can learn one 200-line module at a time instead of one 8,000-line program.
+   - **Independent development.** Different modules can be built by different people **in parallel**, which shortens the schedule.
+   - **Easier testing.** Each module can be unit-tested on its own, before the whole system exists.
+   - **Easier maintenance.** A fix is contained inside one module, so it is much less likely to break something far away.
+   - **Reusability.** A well-made module (login, PDF export, SMS sending) can be dropped into the next project unchanged.
+   - **Easier debugging.** A failure is localised: if billing is wrong, you open the billing module.
+   - **Replaceability.** A module can be rewritten or swapped — a new payment gateway, a new report engine — without touching the rest, as long as the interface stays the same.
+   - **Better teamwork and clearer ownership**, because each module has an owner.
+   - **Scalability.** Modules can be deployed and scaled separately, which is the whole idea behind microservices.
+   - **Controlled complexity.** The effort to build a system grows faster than its size; splitting it into modules keeps each piece small enough to manage.
+
+   Disadvantages worth one line
+   - More interfaces to design and document, some performance cost in crossing them, and poor module boundaries can make things worse rather than better.
+
+   Points to note
+   - Modularization is only as good as the **boundaries**. Splitting a program into ten modules that all share global data gives none of the benefits above.
+   - The measure of a good split is the pair **low coupling, high cohesion**.
 
 4. **(খ) Software interface কত প্রকার ও কী কী? Interfacing এর ক্ষেত্রে কী কী error পাওয়া যেতে পারে?** *[Software Assistant Programmer 13.10.2022 compact it 710 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.) Types of software interface:
-   - User Interface: interaction between the software and a human user.
-   - Software Interface: interaction between two software components, e.g. an API.
-   - Hardware Interface: interaction between software and a hardware device, e.g. a device driver.
-   Common interfacing errors:
-   - Interface misuse — calling a function with the wrong parameters or wrong order.
-   - Interface misunderstanding — one side assumes a different data format or unit than the other actually provides.
-   - Timing errors — one module expects data before the other module has produced it.
+
+Answer: (Answered in English, as required for IT topics.)
+
+   Part 1 — types of software interface
+   - An **interface** is the agreed boundary across which two parties exchange data or control. There are **three** main types.
+
+| # | Type | Between | Examples |
+|---|---|---|---|
+| 1 | **User interface (UI)** | the software and a **human** | screens, forms, menus, buttons, command line, voice, touch |
+| 2 | **Software interface** | one software component and **another** | an API, a library call, a web service (REST/SOAP), a database driver, a message queue |
+| 3 | **Hardware interface** | the software and a **device** | device drivers, printer and scanner interfaces, sensor and port protocols (USB, serial) |
+
+   - Some texts add a fourth, the **communication (network) interface** — the protocols by which two machines exchange data, such as HTTP or TCP sockets.
+   - All three are documented in the **Interface Requirements** section of the SRS.
+
+   Part 2 — errors that occur in interfacing
+   - These are **integration-time** errors: each module works perfectly on its own, and the fault appears only when they are joined. That is exactly why **integration testing** exists.
+
+| Error | What goes wrong | Example |
+|---|---|---|
+| **Interface misuse** | the caller uses the interface incorrectly | parameters passed in the wrong order, wrong number of arguments, wrong units (metres given where centimetres expected) |
+| **Interface misunderstanding** | the caller makes a wrong assumption about what the other side does | assuming a search returns a sorted list when it does not; assuming null is never returned |
+| **Timing errors** | the two sides run at different speeds | the consumer reads the buffer before the producer has filled it; a race condition on shared data |
+| **Format / data type mismatch** | the two sides encode the same thing differently | one sends a date as `dd-mm-yyyy`, the other expects `yyyy-mm-dd`; one uses UTF-8, the other ASCII |
+| **Protocol / sequence error** | the agreed order of calls is broken | calling `read()` before `open()`; not sending the expected acknowledgement |
+| **Error-handling mismatch** | failures are reported in a way the caller does not handle | one side returns an error code, the caller expects an exception — so the failure passes silently |
+| **Version mismatch** | the interface changed on one side only | a parameter was added to the API, but the old client still calls the old signature |
+
+   How these errors are reduced
+   - Write a **precise interface specification** — every parameter, its type, its unit, its valid range, and what happens on error.
+   - Do **integration testing**, and use **contract tests** or interface stubs.
+   - Use **strong typing** and compile-time checks where the language allows.
+   - **Version the interface** so old and new clients can coexist.
+
+   Points to note
+   - Remember the key distinction: a **protocol** is the rule between the *same* layer on two different machines; an **interface** is the rule between *adjacent* layers or components.
+   - The most dangerous error in the table is **error-handling mismatch**, because the system keeps running and gives wrong answers instead of failing visibly.
 
 ### UI Design Mistakes (1)
 
 1. **What is the common mistake of UI design?** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1036 (ET: BUET)]*
 
-Answer:
-   - Cluttered screens that show too much information at once and overwhelm the user.
-   - Inconsistent layout, colors and terminology across different screens.
-   - Unclear or unhelpful error messages.
-   - Poor accessibility — small text, low contrast, no keyboard navigation.
-   - Designing for the developer's convenience instead of the end user's actual workflow.
+
+Answer: The mistakes below are the ones that appear again and again in real interfaces. The thread running through all of them is the same: the interface was designed around the **system** or the **developer**, not around the **user's task**.
+
+   1. Showing too much at once
+   - **Cluttered screens** with every field, button and option visible together. The user cannot find the one thing they came for.
+   - **No visual hierarchy** — everything the same size and colour, so nothing stands out as the important action.
+   - Fix: show the common case, hide the rare one behind "Advanced"; make the primary action visually dominant; use white space.
+
+   2. Inconsistency
+   - Different layouts, colours, button positions or wording on different screens of the same product. "Delete", "Remove" and "Erase" used for the same operation.
+   - The user has to re-learn every screen instead of carrying one mental model.
+   - Fix: a style guide and shared components; one word for one concept.
+
+   3. Poor feedback
+   - The user clicks and **nothing visibly happens**, so they click again and the order is placed twice.
+   - No loading indicator, no confirmation after a save, no sign of what is selected.
+   - Fix: every action gets an immediate visible response; show progress for anything slow.
+
+   4. Unhelpful error messages
+   - `Error 0x80070057` or "Invalid input" tells the user nothing.
+   - Errors shown **after** submission instead of beside the field; the form clears what was typed.
+   - Fix: say what went wrong, which field, and what to do about it, in plain language; validate as the user types; never discard their input.
+
+   5. Ignoring accessibility
+   - Text too small, grey text on a light background, colour as the **only** way of showing meaning, no keyboard navigation, images without alternative text.
+   - Fix: adequate contrast, resizable text, full keyboard access, labels on every field, and never colour alone to convey information.
+
+   6. Designing for the developer, not the user
+   - The screens mirror the **database tables** rather than the user's workflow, so one simple task needs five screens.
+   - Technical jargon, internal codes and raw error text leaked onto the screen.
+   - Fix: design around the task the user is trying to finish, in the user's own vocabulary.
+
+   7. No forgiveness
+   - Destructive actions with **no confirmation and no undo**; losing a long form because the session timed out.
+   - Fix: confirm destructive actions, offer undo, auto-save drafts.
+
+   8. Ignoring the device and the context
+   - A desktop layout forced onto a phone, touch targets too small for a finger, pages too heavy for a slow connection.
+   - Fix: responsive design, finger-sized targets, test on real devices and real network speeds.
+
+   9. Not testing with real users
+   - The deepest mistake, and the cause of most of the others. Designers know where everything is; first-time users do not.
+   - Fix: watch five real users attempt a real task. It exposes more problems than any internal review.
+
+   Points to note
+   - A one-line summary for the exam: **clutter, inconsistency, missing feedback, unclear errors, poor accessibility, and a design that follows the database instead of the user's workflow.**
+   - The cheapest fix in all of user-interface work is **usability testing with five users**, done early.
 
 ## Software Cost Estimation & Build vs Buy Decisions (4)
 
 1. **If you are CEO of a software company. You need to develop an ERP software from following three options (i) Buy (ii) Build (iii) Open Source Modification** *[NWPGCL Assistant Manager (ICT) 12.01.2024 compact it 292 (ET: BUET)]*
 
-Answer: This is a decision-tree / expected-cost problem — choose the option with the lowest expected cost.
-   Given:
-   - Buy: fixed cost = 50 lac (certain, no probability involved).
-   - Build: 40 lac with 30% chance (easy) OR 50 lac with 70% chance (hard).
-   - Open Source Modification: 30 lac with 20% chance (small) OR 50 lac with 80% chance (large).
 
-   Expected cost = Σ (probability × cost)
-   - Build: $E = 0.30 \times 40 + 0.70 \times 50 = 12 + 35 = 47$ lac
-   - Open Source Modification: $E = 0.20 \times 30 + 0.80 \times 50 = 6 + 40 = 46$ lac
-   - Buy: $E = 50$ lac (no risk, single fixed value)
+Answer: This is a **decision-tree / expected-cost** problem. The rule is simple: for each option work out the **expected cost** = Σ (probability × cost), then choose the lowest.
 
-   Decision: Choose `Open Source Modification` — it has the lowest expected cost (46 lac), slightly better than Build (47 lac) and better than Buy (50 lac). <!-- verify -->
-   - Note for the exam: if the company instead wants a `zero-risk`, guaranteed cost (e.g. a fixed government budget), `Buy` at 50 lac is the safer choice, since Build and Open Source Modification both carry uncertainty about which cost will actually occur.
+   A note on the data: **the cost-and-probability table printed with this question was not captured** when the paper was collected — only the three option names survived. The figures used below are the ones that appear with this question in the standard collections; if your paper shows different numbers, keep the method and substitute them.
+
+   Assumed given data
+
+| Option | Outcome | Probability | Cost |
+|---|---|---|---|
+| **Buy** | fixed price, no uncertainty | 1.00 | 50 lac |
+| **Build** | development turns out easy | 0.30 | 40 lac |
+| | development turns out hard | 0.70 | 50 lac |
+| **Open-source modification** | the change needed is small | 0.20 | 30 lac |
+| | the change needed is large | 0.80 | 50 lac |
+
+   The decision tree
+   ```
+                        +--> BUY ------------------------- 50 lac  (certain)
+                        |
+   ERP software --------+--> BUILD ---+-- 0.30 --> 40 lac
+                        |             +-- 0.70 --> 50 lac
+                        |
+                        +--> OPEN SOURCE ---+-- 0.20 --> 30 lac
+                                            +-- 0.80 --> 50 lac
+   ```
+
+   Step 1 — expected cost of each branch
+   $$E(\text{Buy}) = 50 \text{ lac}$$
+   $$E(\text{Build}) = (0.30 \times 40) + (0.70 \times 50) = 12 + 35 = 47 \text{ lac}$$
+   $$E(\text{Open source}) = (0.20 \times 30) + (0.80 \times 50) = 6 + 40 = 46 \text{ lac}$$
+
+   Step 2 — compare
+
+| Option | Expected cost | Best case | Worst case | Certainty |
+|---|---|---|---|---|
+| Buy | **50 lac** | 50 | 50 | fully certain |
+| Build | **47 lac** | 40 | 50 | uncertain |
+| **Open-source modification** | **46 lac** | 30 | 50 | uncertain |
+
+   Decision
+   - On expected cost alone, choose **Open-source modification (46 lac)** — the lowest of the three, slightly better than Build (47 lac) and clearly better than Buy (50 lac).
+
+   What a CEO would weigh beyond the arithmetic
+   - **Risk appetite.** All three options have the same **worst case of 50 lac**, so open-source modification has the better expected value with no extra downside. That makes it the clear choice here. If its worst case had been *above* 50, a risk-averse CEO working to a fixed government budget could reasonably prefer **Buy** for its certainty.
+   - **Time to deliver.** Buy is fastest, build is slowest. An ERP needed this financial year may be worth paying extra for.
+   - **Control and fit.** Build gives an exact fit; buy gives the vendor's design; open-source modification sits in between and avoids licence fees.
+   - **Maintenance and lock-in.** A bought ERP depends on the vendor's roadmap and renewal pricing; open source keeps the source in your hands but needs in-house skill.
+   - **Total cost of ownership**, not the purchase price: licences, support, training, data migration and future changes.
+
+   Points to note
+   - A certain outcome is written with probability 1, so its expected cost is just its cost. Do not multiply it by anything.
+   - The probabilities on each branch must add up to 1. Check that before calculating — it is the quickest way to catch a misread table.
+   - Expected cost is the right criterion only when the decision is repeated or the amounts are survivable. For a one-off decision that could bankrupt the company, the **worst case** matters more than the average.
 
 2. **Given the following values, compute function point when all complexity adjustment factor (CAF) and weighting factors are average.** *[Combined Bank Assistant Programmer 09.06.2023 compact it 492 (ET: N/A)]*
 
-Answer: Function Point (FP) analysis measures software size from its functional components, each weighted by complexity.
-   Given: User Input = 50, User Output = 40, User Inquiries = 35, User Files (ILF) = 6, External Interface (EIF) = 4.
 
-   Standard average complexity weights:
-   | Component | Count | Avg. Weight | Subtotal |
-   |---|---|---|---|
-   | External Input | 50 | 4 | 200 |
-   | External Output | 40 | 5 | 200 |
-   | External Inquiry | 35 | 4 | 140 |
-   | Internal Logical File | 6 | 10 | 60 |
-   | External Interface File | 4 | 7 | 28 |
+Answer: **Function Point (FP)** analysis measures the size of software from the **functionality the user sees**, so it is independent of the programming language and of how the code is written.
 
-   Unadjusted Function Points (UFP) = $200 + 200 + 140 + 60 + 28 = 628$
+   The method has three steps: count the components → weight them → adjust for complexity.
 
-   Since the complexity adjustment factor is average (Value Adjustment Factor $VAF = 1$), the Adjusted Function Points:
-   $$FP = UFP \times VAF = 628 \times 1 = 628$$ <!-- verify -->
+   Given
+   ```
+   User Inputs  (EI)  = 50
+   User Outputs (EO)  = 40
+   User Inquiries(EQ) = 35
+   User Files   (ILF) =  6
+   External Interfaces(EIF) = 4
+   All weighting factors and all complexity adjustment factors are AVERAGE.
+   ```
+
+   Step 1 — the standard weight table (the average column is used here)
+
+| Component | Low | **Average** | High |
+|---|---|---|---|
+| External Input (EI) | 3 | **4** | 6 |
+| External Output (EO) | 4 | **5** | 7 |
+| External Inquiry (EQ) | 3 | **4** | 6 |
+| Internal Logical File (ILF) | 7 | **10** | 15 |
+| External Interface File (EIF) | 5 | **7** | 10 |
+
+   Step 2 — Unadjusted Function Points (UFP)
+
+| Component | Count | × Average weight | Subtotal |
+|---|---|---|---|
+| External Input | 50 | 4 | 200 |
+| External Output | 40 | 5 | 200 |
+| External Inquiry | 35 | 4 | 140 |
+| Internal Logical File | 6 | 10 | 60 |
+| External Interface File | 4 | 7 | 28 |
+| **UFP (Count-Total)** | | | **628** |
+
+   $$\text{UFP} = (50 \times 4) + (40 \times 5) + (35 \times 4) + (6 \times 10) + (4 \times 7) = 628$$
+
+   Step 3 — the Complexity Adjustment Factor (CAF)
+   - There are **14** general system characteristics (backup and recovery, data communication, performance, reusability, installation ease and so on). Each is rated **0 to 5**, where **3 = average**.
+   $$\text{CAF} = 0.65 + 0.01 \times \sum f_i$$
+   - All 14 factors average → $\sum f_i = 14 \times 3 = 42$
+   $$\text{CAF} = 0.65 + 0.01 \times 42 = 0.65 + 0.42 = 1.07$$
+
+   Step 4 — the adjusted Function Points
+   $$\text{FP} = \text{UFP} \times \text{CAF} = 628 \times 1.07 = \mathbf{671.96 \approx 672}$$
+
+   **Answer: UFP = 628, CAF = 1.07, FP ≈ 672.**
+
+   A note on the other reading
+   - Some textbooks and some exam keys read "all complexity adjustment factors are average" as meaning **CAF = 1**, giving FP = 628. Both appear in papers. The **standard formula** gives 1.07, so show the formula and the arithmetic — then either marking scheme can follow your working.
+   - Sanity check on the range: CAF can only lie between **0.65** (all factors 0) and **1.35** (all factors 5), so 1.07 is correctly in the middle.
+
+   Points to note
+   - Remember the average weights: **4, 5, 4, 10, 7** for EI, EO, EQ, ILF, EIF. They are the most asked numbers in this topic.
+   - From FP you can estimate effort: $\text{effort} = \text{FP} \div \text{productivity}$ (FP per person-month), and lines of code: $\text{LOC} = \text{FP} \times$ the language factor (about 53 for Java, 128 for C).
+   - FP is measured from the **requirements**, so it can be computed long before any code exists — which is exactly why it is used for early estimation.
 
 3. **Your company earn a contract to develop a system for a government agency. The project team is considering whether to build the system from scratch, or reuse existing partial-experience components, or buy an available software product and modify it to meet the requirement. As analyst you have made a decision tree as a figure.** *[BIWTA Assistant Engineer (CSE) 24.02.2023 compact it 459 (ET: BUET)]*
 
-Answer:
-   ```mermaid
-   flowchart TD
-       A[Development Decision] --> B[Build from Scratch]
-       A --> C[Reuse Existing Components]
-       A --> D[Buy & Modify Product]
-       B --> B1[Highest cost & time, full control]
-       C --> C1[Medium cost, some integration risk]
-       D --> D1[Lowest cost & time, less customization]
+
+Answer: The decision has three branches — **build**, **reuse** or **buy and modify** — and the analyst's job is to put a cost, a time and a risk on each one and pick the branch with the best expected outcome.
+
+   The decision tree
    ```
-   - Each branch of the tree is evaluated on estimated cost, time and risk; the analyst attaches a probability and cost to each outcome (as in a Buy/Build/Open-Source cost problem) and picks the branch with the lowest expected cost that still meets the agency's requirements.
-   - `Build` gives full control but the highest cost and risk; `Buy & Modify` is usually fastest and cheapest but may not fit every requirement; `Reuse` sits in between.
+                                  +--> BUILD FROM SCRATCH
+                                  |      highest cost, longest time, full control
+                                  |
+   Development decision ----------+--> REUSE EXISTING COMPONENTS
+                                  |      medium cost and time, integration risk
+                                  |
+                                  +--> BUY AND MODIFY A PRODUCT
+                                         lowest cost, shortest time, least control
+   ```
+
+   Comparing the three options
+
+| Option | Cost | Time to deliver | Control / customisation | Main risk |
+|---|---|---|---|---|
+| **Build from scratch** | highest | longest | full — it is exactly what you specified | schedule and budget overrun; every defect is yours to find and fix |
+| **Reuse existing components** | medium | medium | good — you write only the glue and the gaps | integration risk; the components may not fit together cleanly |
+| **Buy and modify a product** | lowest | shortest | least — you live with the vendor's design | vendor lock-in; a required change may simply be impossible |
+
+   How the tree is actually evaluated
+   - Each branch is given an **estimated cost** and a **probability** for each outcome (for example "completes on budget" and "overruns"), and the **expected cost** of the branch is the sum of (probability × cost) over its outcomes.
+   - The branch with the **lowest expected cost that still meets the requirements** is chosen.
+   ```
+   Example arithmetic for one branch:
+     Build:  0.6 chance of costing 380 units  +  0.4 chance of costing 450 units
+             expected cost = (0.6 x 380) + (0.4 x 450) = 228 + 180 = 408 units
+   ```
+
+   Factors that decide it in this particular case — a **government agency** contract
+   - **Fit to requirements.** Government rules, reporting formats and approval workflows are often unique. If no product fits, "buy" is not really an option.
+   - **Security and data residency.** Public data may be legally required to stay on government servers; many commercial products cannot satisfy that.
+   - **Long-term maintenance.** Who maintains it in ten years? A bought product depends on the vendor still existing.
+   - **Source-code ownership.** Government contracts often demand the source code and full intellectual property — which rules out most commercial products.
+   - **Procurement rules.** A purchase may need an open tender, which can take longer than building.
+   - **Our own experience.** The question says the team has **partial experience** with existing components, which raises the value of the reuse branch.
+
+   The usual recommendation
+   - Choose **reuse** when the components genuinely cover the stable, common parts (authentication, reporting, payment) — and build only the agency-specific logic. It gives most of the speed of buying with most of the control of building.
+   - Choose **build** only when the requirements are genuinely unique or when the law demands full ownership and control.
+   - Choose **buy and modify** when a product already fits closely and the deadline is short.
+
+   Points to note
+   - Compare **total cost of ownership**, not purchase price: licences, support, training, migration and the cost of future changes.
+   - "Cheapest" is not the criterion. The criterion is the **lowest expected cost among the options that actually meet the requirement**.
 
 4. **Which factors are to be consider as software pricing?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 678 (ET: N/A)]*
 
-Answer:
-   - Development effort/cost (estimated using models like `COCOMO` or `Function Points`).
-   - Maintenance and support cost after delivery.
-   - Market conditions and competitor pricing.
-   - Risk buffer for uncertain or changing requirements.
-   - Licensing model — one-time purchase, subscription, or per-user.
-   - Customer's budget and expected return on investment.
+
+Answer: An important idea first: **price is not the same as cost.** Cost is what it takes us to build the software; price is what we choose to charge. Price = cost + profit, **adjusted** by a number of business factors.
+
+   1. Cost-based factors
+   - **Development effort and cost** — the base figure, estimated with **COCOMO**, **Function Point** analysis or expert judgement: salaries, hardware, software licences, tools, office overhead.
+   - **Maintenance and support cost after delivery** — bug fixes, upgrades, a help desk, hosting. On a long-lived system this often exceeds the development cost and must be priced in.
+   - **Training, documentation and deployment cost** — user training, manuals, data migration, installation.
+   - **Overheads and profit margin** — the organisation's running cost plus the profit it needs.
+
+   2. Risk and uncertainty factors
+   - **Uncertainty in the estimate.** When the organisation is unsure of its own estimate it adds a **contingency** on top of its normal profit. The less certain the estimate, the larger the contingency.
+   - **Requirements volatility.** If the customer is likely to keep changing the requirements, the price is raised — or the contract is written to charge for changes separately.
+   - **Technical risk.** Unproven technology, a hard integration or a very tight schedule all raise the price.
+
+   3. Market and business factors
+   - **Market opportunity.** A developer may deliberately quote a **low price to enter a new market segment**, accepting a small profit now for larger contracts later.
+   - **Competition.** A tender against several bidders forces the price down; being the only capable supplier allows it to be higher.
+   - **The customer's budget and willingness to pay** — including the return on investment the customer expects to get.
+   - **"Pricing to win"** — quoting whatever the customer has budgeted rather than what the work costs, then fitting the scope to that price. Common, and dangerous if the scope is not controlled.
+
+   4. Contractual and legal factors
+   - **Contract type.** Fixed-price contracts carry the risk on the supplier, so they are priced higher; time-and-materials contracts move the risk to the customer and are priced lower.
+   - **Who owns the source code and the intellectual property.** If the customer takes full ownership, the supplier cannot resell the work and must charge more.
+   - **Licensing model** — one-time purchase, annual subscription, per-user, per-device, or usage-based.
+   - **Penalty and SLA clauses** — late-delivery penalties and uptime guarantees carry a cost and raise the price.
+
+   5. Product and organisational factors
+   - **Financial health of the developer.** A company short of cash may cut the price to win immediate work.
+   - **Number of expected customers.** A product sold to thousands can carry a low unit price; a one-off bespoke system carries the whole cost alone.
+   - **Expected product lifetime and upgrade path.**
+
+   Points to note
+   - The one-line answer: **price = estimated cost + profit, adjusted for risk, market opportunity, competition and contract terms.**
+   - The two factors examiners most want named are **market opportunity** (price low now to enter a market) and **cost-estimate uncertainty** (add a contingency).
+   - A **fixed-price** contract on volatile requirements is the classic way to lose money — either price the risk in, or control changes formally.
 
 ## IT Governance, Audit & Risk Management (4)
 
@@ -5630,163 +7565,608 @@ Answer:
 
 2. **A bank has association with two different service providers as their payment gateways. The bank hires Mr. X to audit the payment gateway based on risk and threat detection. Which possible scenarios Mr. X will face?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 443 (ET: BIBM)]*
 
-Answer:
-   - Inconsistent security standards between the two providers, creating a weak link.
-   - Data breach or downtime at one provider without a clear failover to the other.
-   - Reconciliation mismatches between transactions recorded by the two gateways.
-   - Compliance gaps — one provider may not fully meet PCI-DSS or Bangladesh Bank guidelines.
-   - Vendor lock-in and unclear SLA (Service Level Agreement) responsibility if a transaction fails between the two. <!-- verify -->
+
+Answer: Mr. X is auditing **two different payment gateways used by one bank**. The fact that there are *two* providers is the heart of the question: every risk below comes either from one provider alone or from the **seam between them**.
+
+   1. Inconsistent security standards between the two providers
+   - One may enforce TLS 1.3, strong tokenisation and full **PCI-DSS** compliance while the other still allows an older protocol or weaker encryption.
+   - The bank's real security is that of the **weaker** gateway — an attacker simply routes through the weak link. Mr. X must compare the two against the same checklist, not audit them separately.
+
+   2. Compliance gaps
+   - One provider may hold a current PCI-DSS certificate and the other an expired one, or may not meet **Bangladesh Bank's** ICT security guideline.
+   - Cross-border data residency is a second trap: a provider processing or storing card data abroad may breach local regulation.
+
+   3. Failover and availability
+   - If one gateway goes down, does traffic switch to the other **automatically**, and is the switch tested? An untested failover is the same as no failover.
+   - A half-completed switch during an outage can produce **duplicate charges** or lost transactions.
+
+   4. Reconciliation mismatches
+   - Two gateways mean two settlement files, two formats, two cut-off times and possibly two currencies.
+   - Mr. X will meet transactions that are **successful at the gateway but missing in the core banking system**, refunds recorded once in one place and twice in another, and end-of-day totals that do not agree.
+
+   5. Unclear SLA and responsibility
+   - When a payment fails **between** the two systems, which provider owns the incident? Who refunds the customer, and within how many days?
+   - Overlapping or vague SLAs are a classic audit finding, and so is the absence of any agreed incident-response time.
+
+   6. Access control and key management
+   - Two sets of API keys, merchant IDs and certificates, often held by different teams, with no single owner.
+   - Typical findings: keys never rotated, production keys sitting in source code or in a shared spreadsheet, and former employees still holding access.
+
+   7. Logging, monitoring and audit trail
+   - Two different log formats and two retention periods make it hard to reconstruct one customer's journey end to end.
+   - Without a correlated audit trail, fraud detection and dispute handling both break down.
+
+   8. Vendor and concentration risk
+   - **Lock-in**: a proprietary integration that cannot be moved quickly if the provider fails or raises its price.
+   - **Fourth-party risk**: each provider may itself depend on sub-processors the bank has never assessed.
+   - Financial instability of a provider is a direct risk to the bank's service.
+
+   9. Transaction integrity and fraud
+   - **Double posting** when a response is retried; **orphan transactions** debited at the gateway but never credited to the merchant.
+   - Different fraud-scoring rules at the two gateways let an attacker test cards on the weaker one.
+
+   What Mr. X should produce
+   - One **common control checklist** applied identically to both providers, a **risk register** with each finding rated by likelihood and impact, the **gap analysis** against PCI-DSS and Bangladesh Bank guidelines, and a prioritised remediation plan with owners and dates.
+
+   Points to note
+   - The single most valuable audit point here is this: **using two providers improves availability but doubles the attack surface**, and the bank's security level is set by the weaker of the two.
+   - Reconciliation between two gateways is the finding that appears most often in practice, and it is also the one that costs real money.
 
 3. **(ক) Software risk কত প্রকার ও কী কী? Risk management process চিত্রের মাধ্যমে বুঝিয়ে লিখুন।** *[Software Assistant Programmer 13.10.2022 compact it 709 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.) Three types of software risk:
-   - Project risk: threatens the project plan, e.g. schedule slip, budget overrun, staff turnover.
-   - Technical risk: threatens the quality/correctness of the software, e.g. an unproven technology, ambiguous specification.
-   - Business risk: threatens the viability of the software in the market, e.g. building a product nobody wants.
 
-   ```mermaid
-   flowchart LR
-       A[Risk Identification] --> B[Risk Analysis]
-       B --> C[Risk Prioritization]
-       C --> D[Risk Mitigation Planning]
-       D --> E[Risk Monitoring]
-       E --> A
-   ```
-   - The process is a continuous loop: risks are identified, analyzed for probability/impact, prioritized, mitigated, and then monitored throughout the project, feeding new risks back into identification.
+Answer: (Answered in English, as required for IT topics.)
+
+   What a software risk is
+   - A **risk** is a **possible** future problem — not a problem that has already happened. It has two defining features: **uncertainty** (it may or may not occur) and **loss** (if it occurs, something is damaged).
+
+   Types of software risk — **three** main kinds
+
+| # | Type | Threatens | Typical examples |
+|---|---|---|---|
+| 1 | **Project risk** | the **project plan** — budget, schedule, resources | schedule slippage, cost overrun, a key developer resigning, the customer not being available, unrealistic deadlines |
+| 2 | **Technical risk** | the **quality and correctness** of the product | ambiguous or changing specification, unproven technology, difficult integration, poor design, testing difficulties, technology becoming obsolete |
+| 3 | **Business risk** | the **viability** of the product | building a product nobody wants, losing management support, losing the budget, a competitor releasing first, the product not fitting the company's strategy |
+
+   - Schedule slippage is treated as the most serious project risk in software, because software is **intangible** — there is nothing physical to look at, so a project can be far behind before anyone notices.
+   - Technical risks usually come from the team's **limited knowledge** of the problem or the technology.
+
+   Risk management process
+
+   ![The risk management process as a closed loop: identify the risks, analyse them, prioritise them, plan the mitigation, and monitor, feeding back to identification](images/risk-management-process-gfg.webp)
+
+   *It is a loop, not a list. New risks appear as the project moves on, and old risks change their probability, so the whole cycle is repeated at every milestone. (Diagram: GeeksforGeeks, "Risk Management in Software Engineering".)*
+
+| Step | What is done | Output |
+|---|---|---|
+| **1. Risk identification** | systematically list what could go wrong, using checklists, brainstorming and past project data | a **risk register** |
+| **2. Risk analysis** | estimate each risk's **probability** and its **impact** | each risk scored |
+| **3. Risk prioritisation** | rank by **risk exposure = probability × impact (cost)**, so attention goes where it matters | an ordered list |
+| **4. Risk mitigation planning** | decide what to do: **avoid**, **reduce**, **transfer** (insure or outsource) or **accept**; write a contingency plan for the top risks | a mitigation plan |
+| **5. Risk monitoring** | track whether each risk is growing or shrinking, check whether the mitigation is working, and watch for **new** risks | updated register, fed back to step 1 |
+
+   - Example of risk exposure: a risk with a 40% chance of costing 500,000 Tk has an exposure of 0.4 × 500,000 = **200,000 Tk**. That number is what lets two very different risks be compared and ranked.
+   - This whole cycle is often called the **RMMM plan** — Risk Mitigation, Monitoring and Management.
+
+   Points to note
+   - It is a **loop, not a checklist.** The register is reviewed at every milestone, because risks change and new ones appear.
+   - "Risk" is not the same as "problem". Once it has happened it is no longer a risk — it is an issue, and it is handled by the contingency plan, not by the risk process.
 
 4. **Draw risk analysis digram.** *[NESCO Manager (Software) 2018 compact it 1210 (ET: N/A)]*
 
-Answer:
-   ```mermaid
-   flowchart LR
-       A[Identify Risk] --> B[Estimate Probability & Impact]
-       B --> C[Prioritize Risks]
-       C --> D[Plan Mitigation]
-       D --> E[Monitor & Review]
-       E --> A
+
+Answer: **Risk analysis** is the second step of risk management: every identified risk is given a **probability** and an **impact**, and the two together decide its priority.
+
+   ![The risk management process as a closed loop: identify the risk, estimate its probability and impact, prioritise, plan the mitigation, then monitor and review and start again](images/risk-management-process-gfg.webp)
+
+   *Risk analysis is the middle part of this loop: each identified risk is given a probability and an impact, and the two multiplied together give the **risk exposure** used to rank them. (Diagram: GeeksforGeeks, "Risk Management in Software Engineering".)*
+
+   The steps shown in the diagram
+
+| Step | What happens |
+|---|---|
+| **1. Identify the risk** | list everything that could go wrong — from checklists, brainstorming and past projects |
+| **2. Estimate probability and impact** | how likely is it (0 to 1, or low/medium/high) and how much would it cost if it happened |
+| **3. Prioritise** | rank by **risk exposure = probability × impact** |
+| **4. Plan the mitigation** | decide: avoid, reduce, transfer or accept; write a contingency plan for the top risks |
+| **5. Monitor and review** | has the probability changed? is the mitigation working? have new risks appeared? |
+| → | the loop returns to step 1 at every milestone |
+
+   The risk-exposure calculation
    ```
-   - Risks are first listed, then each one is scored by likelihood and impact, ranked, and given a mitigation plan; the cycle repeats as the project progresses since new risks can appear at any stage.
+   Risk exposure (RE) = probability of the risk x cost if it happens
+
+   Risk A : 40% chance of costing 500,000 Tk  ->  RE = 0.4 x 500,000 = 200,000 Tk
+   Risk B : 90% chance of costing 100,000 Tk  ->  RE =  0.9 x 100,000 =  90,000 Tk
+
+   Risk A is ranked ABOVE Risk B, even though B is far more likely.
+   ```
+
+   The risk matrix — the other common way to draw this
+
+```
+   IMPACT
+     High  |  Medium  |  High    |  Critical |
+   Medium  |  Low     |  Medium  |  High     |
+      Low  |  Low     |  Low     |  Medium   |
+           +----------+----------+-----------+
+              Low        Medium      High
+                      PROBABILITY
+```
+   - Risks in the **Critical** and **High** cells get a written mitigation plan and a named owner; the rest are simply monitored.
+
+   The four responses to a risk
+
+| Response | Meaning | Example |
+|---|---|---|
+| **Avoid** | change the plan so the risk cannot occur | drop the unproven technology |
+| **Reduce (mitigate)** | lower its probability or its impact | train the team; build a prototype first |
+| **Transfer** | move it to someone else | insurance, or a fixed-price contract with a supplier |
+| **Accept** | live with it, but prepare a contingency | keep a reserve budget and a fallback plan |
+
+   Points to note
+   - The output of risk analysis is a **prioritised risk register**, not just a list. Priority comes from **probability × impact**, and that product is the single most asked formula in this topic.
+   - A low-probability, catastrophic risk (total data loss) can outrank a high-probability, trivial one — which is exactly why the two factors are multiplied rather than judged separately.
 
 ## Data Flow Diagrams (DFD) (2)
 
 1. **(ক) Data Flow diagram (DFD) কী? DFD- তে কী কী Symbols ব্যবহার করা হয়?** *[Software Assistant Programmer 13.10.2022 compact it 707 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.) A Data Flow Diagram (DFD) is a graphical tool that shows how data moves through a system — where it comes from, which processes change it, where it is stored, and where it finally goes.
-   Four standard symbols:
-   - `Process` (circle / rounded rectangle) — a function that transforms input data into output data, e.g. "Validate Order".
-   - `External Entity` (rectangle) — a source or destination outside the system, e.g. "Customer".
-   - `Data Store` (open-ended rectangle) — a place where data is held, e.g. "Order Database".
-   - `Data Flow` (labeled arrow) — the path data moves along between the three symbols above.
+
+Answer: (Answered in English, as required for IT topics.)
+
+   What a DFD is
+   - A **Data Flow Diagram (DFD)** is a graphical tool that shows **how data moves through a system** — where it comes from, which processes transform it, where it is stored, and where it finally goes.
+   - It answers *what data goes where*, in a picture that a non-technical user can read and check. It is one of the main tools of structured analysis.
+   - A DFD shows **data flow only**. It deliberately shows **no decisions, no loops, no timing and no order** — that is the job of a flowchart, not a DFD.
+
+   The four standard symbols
+
+| Symbol | Name | Drawn as | Meaning | Example |
+|---|---|---|---|---|
+| ○ | **Process** | circle (Yourdon) or rounded rectangle (Gane–Sarson) | a function that **transforms** input data into output data; labelled with a verb phrase and a number | `1.0 Validate Order` |
+| ▭ | **External entity** | rectangle (square) | a source or destination of data that lies **outside** the system boundary; labelled with a noun | `Customer`, `Bank`, `Supplier` |
+| ▤ | **Data store** | open-ended rectangle, or two parallel lines | a place where data **rests** between processes; labelled `D1`, `D2` … | `D1 Order Database` |
+| → | **Data flow** | a labelled arrow | the **path and content** of data moving between the three symbols above | `Filled order form` |
+
+   ```
+   +------------+   order form   +---------------------+   valid order   ==================
+   |  Customer  |--------------->|  1.0 Validate Order |---------------> D1 | Order Database
+   +------------+                +---------------------+                ==================
+        ^                                                                       |
+        |                        +---------------------+                        |
+        +------------------------|  2.0 Send Receipt   |<-----------------------+
+             receipt             +---------------------+       order record
+   ```
+
+   Rules that must be followed
+   - A data flow must **touch at least one process**. Entity → entity, store → store, or entity → store directly is illegal.
+   - Every process must have **at least one input and at least one output**. A process with only inputs is a "black hole"; one with only outputs is a "miracle".
+   - Every arrow is **labelled with the data it carries**, never with a verb.
+   - Processes are **numbered** so they can be exploded into the next level.
+
+   Levels of DFD
+   - **Level 0 (Context diagram)** — the whole system as **one** process, with all the external entities around it. No data stores.
+   - **Level 1** — that single process broken into its main processes (1.0, 2.0, 3.0 …), now showing the data stores.
+   - **Level 2 and below** — each level-1 process exploded further (2.1, 2.2 …) until the detail is enough.
+   - The input and output flows of a process must **balance** with those of the diagram that explodes it.
+
+   Points to note
+   - **DFD ≠ flowchart.** A DFD shows data movement; a flowchart shows control flow with decisions and loops. Writing a diamond decision box in a DFD is the most common mistake.
+   - Two notations exist — **Yourdon–DeMarco** (circles) and **Gane–Sarson** (rounded rectangles). Either is accepted; just stay consistent.
 
 2. **১ জন ব্যক্তি ১টি Bank Account খোলার জন্য একটি form fillup করেন। এরপর তাতে Manager স্বাক্ষর করেন। এবার উক্ত Account-এ ঐ ব্যক্তি কিছু টাকা Deposit করলে Account সচল হয়। এই Process টি DFD এর মাধ্যমে প্রকাশ করুন।** *[NESCO Junior Assistant Manager (ICT) 2021 compact it 913 (ET: BUET)]*
 
 Answer: (Answered in English, as required for IT topics.)
-   ```mermaid
-   flowchart LR
-       Customer([Customer]) -->|Filled Form| P1[1.0 Verify Form]
-       P1 -->|Verified Form| Manager([Manager])
-       Manager -->|Signature| P2[2.0 Approve Account]
-       P2 -->|Account Record| D1[(Account DB)]
-       Customer -->|Deposit Amount| P3[3.0 Activate Account]
-       D1 --> P3
-       P3 -->|Updated Balance| D1
-       P3 -->|Active Account| Customer
    ```
+   +------------+  filled form   +------------------+  verified form  +-----------+
+   |  Customer  |--------------->|  1.0 Verify Form |---------------->|  Manager  |
+   | (external  |                +------------------+                 | (external |
+   |   entity)  |                                                     |  entity)  |
+   +------------+                                                     +-----------+
+         |                                                                  |
+         |                       +----------------------+   signature       |
+         |                       | 2.0 Approve Account  |<------------------+
+         |                       +----------------------+
+         |                                  | account record
+         |                                  v
+         |                       ==========================
+         |                        D1 |   Account  Database
+         |                       ==========================
+         |                            ^                |
+         | deposit amount             | updated        | current
+         |                            | balance        | balance
+         v                            |                v
+   +--------------------------------------------------------+
+   |              3.0  Activate Account                     |
+   +--------------------------------------------------------+
+                            | active account
+                            v
+                      +------------+
+                      |  Customer  |
+                      +------------+
+
+   Notation:  [ rectangle ] = external entity   ( or [n.0 ...] ) = process
+              == open box ==  = data store      ---->  = data flow
+   ```
+
+   *This is a level-1 DFD: it shows the three processes inside the "open an account" function, the one data store they share, and the two external entities. A DFD shows **what data moves where** — never the order in which things happen, and never any decision or loop.*
    - The customer fills a form, which Process 1.0 verifies; the Manager's signature drives Process 2.0, which stores the account in the Account DB; the customer's deposit then drives Process 3.0, which updates the balance and activates the account.
 
 ## Code Smells & Refactoring (2)
 
 1. **Give examples of the following code smells:** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1366 (ET: BUET)]*
 
-Answer:
-   - (a) Feature envy: a method in an `Invoice` class that mostly calls getters on a `Customer` object to compute a discount — it is more interested in `Customer`'s data than its own, so the logic belongs in `Customer` instead.
-   - (b) Dead code: a function like `oldCalculateTax()` left in the codebase after being replaced, and never called from anywhere.
-   - (c) Duplicate code: the same validation block copy-pasted in three different classes instead of being written once and reused.
-   - (d) Shotgun surgery: changing one business rule (e.g. the tax rate) forces edits in ten different files because the same logic is scattered everywhere instead of living in one place.
+
+Answer: A **code smell** is not a bug — the program runs correctly. It is a **surface sign in the code that something deeper in the design is wrong**, and that it will make future change painful. Each smell has a standard refactoring that removes it.
+
+   (a) Feature envy
+   - **What it is:** a method is more interested in **another class's data** than in its own. It spends most of its body calling getters on some other object.
+   - **Example:**
+   ```java
+   class Invoice {
+       double computeDiscount(Customer c) {
+           if (c.getMembershipYears() > 5 && c.getTotalPurchases() > 100000
+               && c.getRegion().equals("Dhaka")) {
+               return 0.15;
+           }
+           return 0.05;
+       }   // every line reads Customer, nothing reads Invoice
+   }
+   ```
+   - **Why it is bad:** the discount rule really belongs to `Customer`. As written, any change to `Customer`'s data breaks `Invoice`, which is unnecessary coupling.
+   - **Refactoring:** **Move Method** — move `computeDiscount()` into `Customer`, so `Invoice` just calls `customer.discountRate()`.
+
+   (b) Dead code
+   - **What it is:** code that is never executed — a method nobody calls, a variable nobody reads, a branch whose condition can never be true, or code left behind a permanently false feature flag.
+   - **Example:**
+   ```java
+   // replaced by calculateTaxV2() in 2021, still sitting in the file
+   private double oldCalculateTax(double amount) {
+       return amount * 0.10;
+   }
+   ```
+   - **Why it is bad:** every reader has to work out whether it matters, it still has to compile and be maintained, and it makes the class look bigger than it is.
+   - **Refactoring:** **delete it.** Version control already keeps the history, so nothing is lost. Remove it in small pieces and re-run the tests after each removal.
+
+   (c) Duplicate code
+   - **What it is:** the same block appearing in more than one place. It is the most common smell of all.
+   - **Example:** the same twelve lines of phone-number validation copy-pasted into `RegistrationController`, `ProfileController` and `OrderController`.
+   - **Why it is bad:** a fix must be made in every copy, and one copy is always missed. The copies then drift apart and the system behaves differently on different screens.
+   - **Refactoring:** **Extract Method** when the copies are in one class; **Pull Up Method** or a shared `Validator` class when they are in several. This is the **DRY** principle — every piece of knowledge should have one single home.
+
+   (d) Shotgun surgery
+   - **What it is:** one small change in the requirements forces **small edits in many different files**.
+   - **Example:** the VAT rate changes from 15% to 7.5%, and you must edit ten files because the number and the calculation are written out separately in each.
+   - **Why it is bad:** it is slow and it is dangerous — one of the ten places is always forgotten, and the bug appears months later.
+   - **Refactoring:** **Move Method / Move Field** to pull the scattered pieces into one class (for example a `TaxPolicy` class), so that the change has one single home.
+
+   Summary
+
+| Smell | The sign | The fix |
+|---|---|---|
+| Feature envy | a method uses another class's data more than its own | Move Method |
+| Dead code | nothing calls it, nothing reads it | delete it |
+| Duplicate code | the same block in several places | Extract Method / Pull Up Method |
+| Shotgun surgery | one change forces edits in many files | Move Method / Move Field into one class |
+
+   Points to note
+   - Feature envy and shotgun surgery are **opposites**: feature envy is one method reaching into one other class; shotgun surgery is one responsibility spread across many classes.
+   - Never refactor without tests. The whole point of refactoring is to change the structure **without changing the behaviour**, and only tests can prove that.
 
 2. **What is reverse engineering and forward engineering?** *[JGTDSL Assistant Engineer (CSE) 08.10.2021 compact it 860-861 (ET: N/A)]*
 
+
 Answer:
-   - `Forward engineering` is the normal development path — going from requirements and design down to working source code.
-   - `Reverse engineering` is going the other way — analyzing existing code (or a compiled program) to recover its design or requirements, used mainly to understand undocumented legacy systems.
-   - `Re-engineering` combines both: reverse engineer the old system to understand it, then forward engineer an improved version from that understanding.
+
+   Forward engineering
+   - **Forward engineering** is the normal, forward direction of development: start from **requirements**, produce a **design**, and from the design produce **working source code**.
+   ```
+   Requirements  ->  Design  ->  Code  ->  Running system
+   ```
+   - It is what every new project does. The abstraction level goes **down** at each step: from an idea, to a model, to concrete code.
+   - Example: writing an SRS, drawing the class and ER diagrams, then writing the Java and SQL from them.
+
+   Reverse engineering
+   - **Reverse engineering** is the opposite direction: start from an **existing system** — its source code, or even a compiled binary — and work **backwards** to recover its **design, structure and requirements**.
+   ```
+   Running system / code  ->  Design  ->  Requirements (recovered)
+   ```
+   - The abstraction level goes **up**: from code, to a model, to an understanding of what it was meant to do.
+   - **Why it is done:** the documentation was lost or never written; the original developers have left; a legacy system must be understood before it can be changed or replaced; a defect must be traced; a competitor's file format or protocol must be understood for interoperability; or malware must be analysed by a security team.
+   - **Typical steps:** collect the code and whatever documents exist → extract the program structure (call graphs, module dependencies) → recover the data structures and the control flow → draw the design models (class diagram, ER diagram, DFD) → write the recovered documentation.
+   - **Tools:** class-diagram generators from source, call-graph and dependency analysers, database schema extractors, decompilers and disassemblers.
+   - **Important:** reverse engineering **only recovers understanding; it does not change the system.**
+
+   Re-engineering — how the two meet
+   - **Re-engineering (software re-engineering)** is reverse engineering **plus** forward engineering: understand the old system, restructure it, then build an improved version from that understanding, keeping the same business function.
+   ```
+   Old system --reverse engineering--> recovered design --restructure-->
+                improved design --forward engineering--> New system
+   ```
+   - Example: a 20-year-old COBOL system on flat files is analysed, its data model recovered, redesigned onto a relational database, and rebuilt as a web application with the same business rules.
+
+   Comparison
+
+| Point | Forward engineering | Reverse engineering |
+|---|---|---|
+| Direction | requirements → code | code → design → requirements |
+| Abstraction | goes **down** (high to low) | goes **up** (low to high) |
+| Input | SRS and design documents | existing source code or binary |
+| Output | new working software | recovered design and documentation |
+| Purpose | build something new | understand something that exists |
+| Typical use | a new project | legacy systems, maintenance, security analysis |
+
+   Points to note
+   - Reverse engineering is legitimate and routine in maintenance, but the **legal position depends on the purpose**: understanding a system you own or are licensed to maintain, or achieving interoperability, is normally fine, while copying a competitor's protected design or breaking a licence agreement is not.
+   - Remember the one-line distinction: **forward engineering creates; reverse engineering understands; re-engineering does both to rebuild.**
 
 ## Open Source Software & Licensing (2)
 
 1. **Write down the advantages and disadvantages of Open source software with example.** *[RAKUB Assistant Network System Engineer 03.11.2023 compact it 549 (ET: BIBM)]*
 
-Answer:
-   Advantages:
-   - Source code is free and publicly available, e.g. `Linux`, `MySQL` — anyone can use, study, and modify it.
-   - Community-driven development means fast bug fixes and security patches.
-   - No vendor lock-in; software can be customized for specific needs.
-   Disadvantages:
-   - Little or no official support/warranty — help mainly comes from community forums.
-   - Documentation can be incomplete or inconsistent between versions.
-   - Quality and compatibility can vary because contributions come from many different people.
+
+Answer: **Open source software (OSS)** is software whose **source code is published**, so that anyone may read it, run it, modify it and redistribute it, under the terms of its licence.
+
+   Advantages
+   - **Free to acquire.** No licence fee, which matters enormously for schools, government offices and startups. Examples: **Linux**, **MySQL**, **PostgreSQL**, **Apache**, **Firefox**, **LibreOffice**, **Python**.
+   - **The source code is available.** You can read exactly what it does, fix a bug yourself, and are never blocked waiting for a vendor.
+   - **Full customisation.** The software can be adapted to a local need — Bangla language support, a local payment method, a government reporting format — which closed software rarely allows.
+   - **No vendor lock-in.** The vendor cannot raise the price, drop the product or force an upgrade. If the project is abandoned, the code can be forked and continued.
+   - **Fast fixes and large-scale review.** A big community finds and reports defects quickly, and many eyes on the code means security holes are often found and patched faster.
+   - **Transparency and trust.** Anyone can verify there is no hidden tracking or backdoor — one reason governments prefer OSS for sensitive systems.
+   - **Open standards and interoperability.** OSS usually uses open file formats, so data is not trapped.
+   - **Learning value.** Students can read production-quality code, which is impossible with proprietary software.
+
+   Disadvantages
+   - **No guaranteed support or warranty.** Help comes from forums and mailing lists. There is nobody contractually obliged to fix your problem by Monday. (Paid support can be bought — Red Hat for Linux — but then it is no longer free.)
+   - **Documentation is often incomplete** or out of date, and inconsistent between versions.
+   - **Uneven quality.** Contributions come from many people; some projects are excellent, others are abandoned half-finished.
+   - **Needs in-house skill.** The ability to modify the code is only useful if you have developers who can. Many organisations do not.
+   - **Compatibility problems.** Hardware drivers and file formats from proprietary vendors may be missing or imperfect.
+   - **Hidden costs.** Installation, integration, training and migration can cost more than the licence that was saved.
+   - **Licence obligations.** The **GPL** is "copyleft": if you distribute a modified version, you must publish your source too. Mixing licences carelessly creates real legal risk.
+   - **Security cuts both ways.** Open code is reviewed by defenders, but also read by attackers, and an unmaintained project may keep a known hole open for years.
+
+   Comparison with proprietary software
+
+| Point | Open source | Proprietary |
+|---|---|---|
+| Source code | public and modifiable | closed, owned by the vendor |
+| Cost | usually free | licence fee |
+| Support | community (paid support optional) | official vendor support |
+| Customisation | unlimited | only what the vendor allows |
+| Example OS | **Linux** | **Windows**, **macOS** |
+
+   Points to note
+   - "Open source" is not the same as "free of cost". It means **freedom to use, study, modify and share**; some open-source products are sold commercially.
+   - Common licences: **GPL** (copyleft — derivatives must also be open), **MIT** and **Apache 2.0** (permissive — derivatives may be closed).
 
 2. **Open source এবং Proprietary Software -এর মধ্যে পার্থক্য লিখুন। একটি Open source এবং একটি Proprietary Operating system এর উদাহরণ দিন।** *[41th BCS 2021 compact it 881-882 (ET: N/A)]*
 
+
 Answer: (Answered in English, as required for IT topics.)
+
+   Definitions
+   - **Open source software** — the source code is published, and the licence lets anyone **use, study, modify and redistribute** it.
+   - **Proprietary (closed source) software** — the source code is kept secret by the owner, and the user receives only the compiled program under a licence that limits what may be done with it.
+
    | Point | Open Source | Proprietary |
    |---|---|---|
-   | Source code | Public, can be modified | Closed, owned by the vendor |
-   | Cost | Usually free | Usually a paid license |
-   | Support | Community-based | Official vendor support |
-   | Example OS | `Linux` | `Windows` |
+   | Source code | published; anyone may read and modify it | closed; owned and kept secret by the vendor |
+   | Ownership | the community / the project, under an open licence | one company or individual |
+   | Cost | usually free of charge | usually a paid licence, per user or per device |
+   | Licence terms | permits use, modification and redistribution (GPL, MIT, Apache) | restricts copying, modifying and reselling (EULA) |
+   | Customisation | unlimited — you may change the code yourself | only what the vendor allows |
+   | Support | community forums, mailing lists; paid support optional | official vendor support, with a contract and an SLA |
+   | Updates | from the community, often rapid | from the vendor, on its own schedule |
+   | Security model | transparent — anyone can audit the code | "security through obscurity"; you trust the vendor |
+   | Vendor lock-in | none; the code can be forked | high; you depend on the vendor's pricing and plans |
+   | Documentation | varies, sometimes incomplete | usually professional and complete |
+   | Accountability | no warranty, no legal guarantee | contractual warranty and liability |
+   | Example OS | **Linux** (Ubuntu, Fedora, Debian) | **Windows** (also macOS) |
+   | Other examples | MySQL, Apache, Firefox, LibreOffice, Python | Oracle Database, MS Office, Adobe Photoshop |
+
+   The examples asked for
+   - **Open source operating system: `Linux`** (for example Ubuntu, Fedora, Debian, or Android, whose core is Linux).
+   - **Proprietary operating system: `Windows`** (macOS and iOS are also proprietary).
+
+   Points to note
+   - Open source does **not** mean free of cost, and proprietary does **not** mean paid. The real difference is **what the licence permits**, not the price. Red Hat Enterprise Linux is open source and sold commercially; Internet Explorer was proprietary and free.
+   - Choose open source when customisation, cost and avoiding lock-in matter and you have the in-house skill; choose proprietary when guaranteed support, accountability and a polished product matter more.
 
 ## CI/CD & DevOps Methodologies (1)
 
 1. **What is CI/DI development model?** *[Islami Bank PLC Quality Assurance (QA) Engineer 14.03.2025 compact it 1333 (ET: BUET)]*
 
-Answer: `CI/CD` stands for Continuous Integration / Continuous Delivery (or Deployment) — a DevOps practice that automates building, testing, and releasing software.
-   - `Continuous Integration (CI)`: developers merge code into a shared repository often; each merge triggers an automatic build and test run, so integration bugs are caught early.
-   - `Continuous Delivery / Deployment (CD)`: every change that passes CI is automatically packaged for release (Delivery) or pushed straight to production (Deployment) without manual steps.
-   ```mermaid
-   flowchart LR
-       A[Code Commit] --> B[Automated Build]
-       B --> C[Automated Tests]
-       C --> D[Continuous Delivery: Staging]
-       D --> E[Continuous Deployment: Production]
+
+Answer: **CI/CD** stands for **Continuous Integration / Continuous Delivery (or Continuous Deployment)**. It is the DevOps practice of **automating the build, test and release of software**, so that a change can go from a developer's machine to production safely and often — many times a day instead of once every few months.
+
+   Continuous Integration (CI)
+   - Developers **merge their work into the shared main branch frequently** — ideally several times a day, never letting a branch live for weeks.
+   - **Every merge automatically triggers a build and the full test suite.** If the build or any test fails, the team is told within minutes and fixing it is the top priority.
+   - The problem it solves: **integration hell**. When everyone integrates once at the end, hundreds of conflicts and interface mismatches surface together, at the worst possible moment. Integrating in small pieces every day makes each conflict tiny.
+
+   Continuous Delivery (CD)
+   - Every change that passes CI is **automatically packaged and deployed to a staging environment**, so that a release-ready build always exists.
+   - The final push to production is a **business decision made by a human**, usually one click.
+
+   Continuous Deployment (also CD)
+   - The stricter version: a change that passes every automated check goes **straight to production with no human step at all**.
+   - It requires very high confidence in the automated tests, plus monitoring and an automatic rollback.
+
+   The pipeline
    ```
+   Developer commits
+          |
+   [ CI ] automated build
+          |
+   [ CI ] unit tests, static analysis, security scan
+          |
+   [ CI ] integration tests, artifact built
+          |
+   [ CD ] deploy to STAGING  --  this is Continuous DELIVERY
+          |
+       approval?   ---- human click ----> PRODUCTION   (Continuous Delivery)
+          |
+          +-------- no human step -------> PRODUCTION   (Continuous Deployment)
+   ```
+
+   ![The DevOps life cycle as a continuous loop: plan, code, build, test, release, deploy, operate and monitor, with monitoring feeding back into planning](images/devops-lifecycle.webp)
+
+   *CI/CD is the automated part of this loop. Continuous Integration covers code → build → test on every commit; Continuous Delivery keeps the tested build always ready to ship; Continuous Deployment pushes it to production automatically. (Diagram: GeeksforGeeks, "DevOps Lifecycle".)*
+
+   Delivery vs Deployment — the one difference
+
+| | Continuous Delivery | Continuous Deployment |
+|---|---|---|
+| Automated up to | staging; production is one click | production, fully automatic |
+| Human approval | yes, before production | none |
+| Needed when | releases must be timed, or regulated | tests and monitoring are strong enough |
+
+   Benefits
+   - Bugs are found **minutes** after they are written, when they are cheapest to fix.
+   - Releases become small, frequent and low-risk instead of large and frightening.
+   - Manual, repetitive and error-prone release steps disappear.
+   - Faster feedback from real users, and a much shorter time to market.
+   - Rollback is easy, because each change is small and each build is versioned.
+
+   Common tools
+   - **Jenkins, GitLab CI, GitHub Actions, CircleCI, Travis CI, Azure DevOps** for the pipeline; **Docker** and **Kubernetes** for packaging and deployment; **Ansible** and **Terraform** for infrastructure.
+
+   Points to note
+   - "CI/DI" in the question is a typo for **CI/CD**.
+   - The one-line distinction worth memorising: **CI merges and tests every change; CD keeps every tested change ready to release (Delivery) or releases it automatically (Deployment).**
+   - CI without a good automated test suite is pointless — the pipeline would simply deliver untested code faster.
 
 ## UI/UX Design (1)
 
 1. **What is UI/UX? What is the difference between them?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 1123-1124 (ET: BREB)]*
 
+
 Answer:
-   - `UI (User Interface)`: the visual layer of a product — buttons, colors, typography, layout — everything the user sees and touches.
-   - `UX (User Experience)`: the overall feel of using the product — how easy, efficient, and satisfying the interaction is, including the whole flow from start to finish.
-   | Point | UI | UX |
+
+   What they are
+   - **UI (User Interface)** is **what the user sees and touches** — the screens, buttons, colours, typography, icons, spacing and layout. It is the visual and interactive surface of the product.
+   - **UX (User Experience)** is **how it feels to use the product** — whether the user can finish their task easily, quickly and without frustration. It covers the whole journey, from first discovery to support, not just the screen.
+   - A simple way to hold them apart: **UX decides what the flow should be; UI decides what that flow looks like.** UX is the plan of the house; UI is the paint, furniture and door handles.
+
+   | Point | UI (User Interface) | UX (User Experience) |
    |---|---|---|
-   | Focus | Look and feel | Overall usability and satisfaction |
-   | Deals with | Visual elements | User journey and interaction flow |
-   | Goal | Make it attractive | Make it usable and efficient |
-   | Example activity | Choosing colors, fonts, icons | User research, wireframes, journey maps |
+   | Focus | look and feel | overall usability and satisfaction |
+   | Deals with | visual elements: colour, font, icons, buttons, layout | the user journey, the task flow, research and structure |
+   | Question it answers | "Does it look right and respond well?" | "Can the user actually get the job done?" |
+   | Goal | make it attractive, clear and consistent | make it useful, usable and efficient |
+   | Typical activities | style guides, mockups, design systems, prototypes, animation | user research, personas, user journeys, information architecture, wireframes, usability testing |
+   | Typical deliverables | high-fidelity screens, component library | wireframes, flow diagrams, research findings, test reports |
+   | Tools | Figma, Adobe XD, Sketch, Illustrator | surveys, interviews, analytics, A/B tests, card sorting |
+   | Measured by | consistency, visual clarity, accessibility contrast | task success rate, time on task, error rate, satisfaction score |
+   | Comes | **after** the UX structure is decided | **first** |
+   | Skills | visual design, typography, colour theory | psychology, research, analysis, information architecture |
+
+   How they work together
+   ```
+   UX research  ->  user flow  ->  wireframe  ->  UI design  ->  prototype  ->  usability test
+     (UX)            (UX)           (UX)            (UI)          (both)         (UX)
+   ```
+   - **Good UI, bad UX:** a beautiful app in which nobody can find the checkout button.
+   - **Good UX, bad UI:** an app that works perfectly but looks so crude that users do not trust it.
+   - Both are needed. They are different skills and are often different people, but they must be designed together.
+
+   Points to note
+   - One-line answer for the exam: **UI is how it looks; UX is how it works and how it feels to use.**
+   - UX is decided **before** UI. Choosing colours before knowing the user's task is designing backwards.
 
 ## Software Design, Architecture & Patterns (1)
 
 1. **(b) What is design pattern? List the basic design patterns with example codes. [5 marks]** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 336]]*
 
-Answer:
-    A Software Design Pattern is a formalized, reusable template solution to a commonly occurring software design problem within a given context in object-oriented software engineering.
 
-    Three Primary Classifications of Design Patterns:
-    - 1. Creational Patterns (Object creation mechanisms):
-      - Singleton Pattern: Ensures a class has only one instance and provides a global access point.
+    Answer:
+
+    What a design pattern is
+    - A **software design pattern** is a **reusable, proven template solution** to a problem that occurs over and over again in object-oriented design.
+    - It is **not code you can import**. It is a description of the problem, the structure that solves it, and the trade-offs — which you adapt to your own situation.
+    - The 1994 "Gang of Four" book collected 23 such patterns and grouped them into **three** categories.
+
+    1. Creational patterns — *how objects are created*
+    - Singleton, Factory Method, Abstract Factory, Builder, Prototype.
+    - **Singleton** — guarantees a class has only **one** instance and gives one global point of access to it.
       ```java
       class DatabaseConnection {
           private static DatabaseConnection instance;
-          private DatabaseConnection() {} // Private constructor
+          private DatabaseConnection() { }              // private: nobody else can create one
           public static DatabaseConnection getInstance() {
               if (instance == null) instance = new DatabaseConnection();
               return instance;
           }
       }
       ```
-    - 2. Structural Patterns (Class and object composition):
-      - Adapter Pattern: Allows incompatible interfaces to work together by wrapping an existing class with a new interface.
-      - Decorator Pattern: Dynamically attaches additional responsibilities to an object.
-    - 3. Behavioral Patterns (Object communication and algorithms):
-      - Observer Pattern: Defines a one-to-many dependency where state changes in a subject automatically notify all registered observers.
-      - Strategy Pattern: Encapsulates interchangeable algorithms inside separate classes.
+    - **Factory Method** — lets a method decide which class to instantiate, so the caller does not have to.
+      ```java
+      interface Shape { void draw(); }
+      class Circle implements Shape { public void draw() { System.out.println("Circle"); } }
+      class Square implements Shape { public void draw() { System.out.println("Square"); } }
+
+      class ShapeFactory {
+          public Shape getShape(String type) {
+              if (type.equalsIgnoreCase("CIRCLE")) return new Circle();
+              if (type.equalsIgnoreCase("SQUARE")) return new Square();
+              return null;
+          }
+      }
+      // the caller never writes "new Circle()"
+      ```
+
+    2. Structural patterns — *how classes and objects are composed*
+    - Adapter, Decorator, Facade, Composite, Proxy, Bridge, Flyweight.
+    - **Adapter** — makes two incompatible interfaces work together by wrapping one of them.
+      ```java
+      interface NewPayment { void pay(double amount); }
+
+      class OldGateway {                        // the class we cannot change
+          void makePayment(String amountInTaka) { System.out.println("Paid " + amountInTaka); }
+      }
+
+      class PaymentAdapter implements NewPayment {
+          private OldGateway old = new OldGateway();
+          public void pay(double amount) {      // converts the call
+              old.makePayment(String.valueOf(amount));
+          }
+      }
+      ```
+    - **Decorator** — adds responsibility to one object at runtime, without changing its class or affecting other objects of the same class.
+
+    3. Behavioural patterns — *how objects communicate*
+    - Observer, Strategy, Command, Template Method, Iterator, State, Chain of Responsibility.
+    - **Observer** — defines a one-to-many dependency: when one subject changes state, every registered observer is notified automatically.
+      ```java
+      interface Observer { void update(String news); }
+
+      class Subscriber implements Observer {
+          private String name;
+          Subscriber(String name) { this.name = name; }
+          public void update(String news) { System.out.println(name + " got: " + news); }
+      }
+
+      class NewsChannel {
+          private List<Observer> observers = new ArrayList<>();
+          public void subscribe(Observer o) { observers.add(o); }
+          public void publish(String news) {
+              for (Observer o : observers) o.update(news);   // notify everyone
+          }
+      }
+      ```
+    - **Strategy** — puts each interchangeable algorithm in its own class so it can be swapped at runtime (for example, several sorting or payment strategies behind one interface).
+
+    Summary
+
+| Category | Deals with | Examples |
+|---|---|---|
+| **Creational** | object creation | Singleton, Factory Method, Abstract Factory, Builder, Prototype |
+| **Structural** | composition of classes and objects | Adapter, Decorator, Facade, Composite, Proxy |
+| **Behavioural** | communication between objects | Observer, Strategy, Command, Template Method, Iterator |
+
+    Points to note
+    - Advantages of using patterns: proven solutions, a **shared vocabulary** across the team, faster development, and code that is easier to extend and maintain.
+    - A pattern used where it is not needed only adds classes and indirection. Use one when the problem it solves is actually present.
