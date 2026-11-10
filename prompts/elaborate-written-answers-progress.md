@@ -27,9 +27,9 @@ For **every single question**, in this order:
 
 | | |
 |---|---|
-| Files done | **13 / 24** |
-| Questions elaborated | **2364 / 3500** |
-| Mermaid blocks removed | **231 / 259** |
+| Files done | **14 / 24** |
+| Questions elaborated | **2522 / 3500** |
+| Mermaid blocks removed | **233 / 259** |
 | Images in `written-answers/images/` | **75** |
 
 ## How to resume
@@ -72,8 +72,8 @@ For **every single question**, in this order:
 | 11 | 3 | compiler-and-toc.md | 26 | 6 | **done** | — |
 | 12 | 3 | programming-languages.md | 13 | 0 | **done** | — |
 | 13 | 4 | data-structure.md | 103 | 0 | **done** | — |
-| 14 | 4 | dld.md | 158 | 2 | **next** | |
-| 15 | 4 | electrical-and-electronics.md | 41 | 3 | todo | |
+| 14 | 4 | dld.md | 158 | 2 | **done** | — |
+| 15 | 4 | electrical-and-electronics.md | 41 | 3 | **next** | |
 | 16 | 4 | image-processing.md | 7 | 2 | todo | |
 | 17 | 4 | microprocessor-and-computer-architecture.md | 141 | 6 | todo | |
 | 18 | 4 | oop.md | 131 | 2 | todo | |
@@ -101,6 +101,7 @@ For **every single question**, in this order:
 | compiler-and-toc.md | 26 | 264 → **291** | 0 → **0** | 6 → **0** | 1 |
 | programming-languages.md | 13 | 250 → **327** | 5 → **0** | 0 → **0** | 0 |
 | data-structure.md | 103 | 364 → **376** | 11 → **0** | 0 → **0** | 0 |
+| dld.md | 158 | 334 → **342** | 5 → **0** | 2 → **0** | 0 |
 
 Every answer in `ai-and-ml.md` was written after reading the GfG article(s) for it.
 GfG pages read for this file: Types of Cyber Attacks · The CIA Triad · Social
@@ -362,6 +363,23 @@ Two questions in `## Tree Data Structures (BST, AVL, B-Tree, Heaps)` are **mispl
 about OOP abstraction and abstract-class-versus-interface, not about trees. The heading cannot be
 changed without breaking RULE 1, so each answer now opens by saying which subject it really
 belongs to, the same convention used for the strays in the other files.
+
+GfG pages read for `dld.md`: Introduction of K-Map (Karnaugh Map) · Why K-Map Uses the Sequence
+00, 01, 11, 10 · Number System and Base Conversions. Both mermaid blocks were question-specific —
+a MUX/DEMUX pair and a 22-state traffic-light FSM — so both became ASCII.
+
+**A wrong answer was found and corrected.** `## Number Systems & Codes (3)` question 3 converts
+`(651.124)₈` to hexadecimal and gave the fractional part as `.2A8`. The binary fraction is
+`.001010100`; regrouping into nibbles must pad on the **right**, giving `.0010 1010 0000` = `.2A0`
+= **`.2A`**. The previous answer had padded the last nibble as `1000` instead of `0000`. The
+corrected answer now shows the padding rule explicitly — integer part pads **left**, fractional
+part pads **right** — and verifies the result independently by multiplying the decimal fraction
+by 16.
+
+Both K-map answers were re-derived and confirmed correct, but their grouping explanations were
+rewritten: question 21 had listed **four** groups while its final expression used only three
+(the pair `ABC'` is redundant, because m13 is already inside the quad `C'D`), which would have
+taught a reader to produce a non-minimal cover.
 
 ## Verification used
 
