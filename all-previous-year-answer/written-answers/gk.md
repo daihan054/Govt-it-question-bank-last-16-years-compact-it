@@ -1478,100 +1478,245 @@ Answer: **৩টি ম্যাচ** — **২০২৪ টি-টোয়ে�
 
 1. **What is the name of the central bank of the United Kingdom?** [SO IT 25-07-2026]
 
-Answer: Bank of England.
+
+Answer: The **Bank of England**.
+
+- It is the **central bank of the United Kingdom**, founded in **1694** — one of the oldest central banks in the world, second only to Sweden's Riksbank. Its nickname is **"The Old Lady of Threadneedle Street"**, after its address in the City of London.
+- **Functions:** issuing banknotes, setting **monetary policy** (its **Monetary Policy Committee** sets the **Bank Rate** to meet a **2% inflation target**), acting as **banker to the government**, holding the foreign-exchange reserves, and supervising banks through the **Prudential Regulation Authority**.
+- Central banks worth remembering together: **US — Federal Reserve (the Fed)**; **Eurozone — European Central Bank (Frankfurt)**; **Japan — Bank of Japan**; **India — Reserve Bank of India**; **Bangladesh — Bangladesh Bank**; **China — People's Bank of China**.
 
 2. **Which international organization publishes the "World Economic Outlook" report?** [SO IT 25-07-2026]
 
-Answer: International Monetary Fund (IMF).
+
+Answer: The **International Monetary Fund (IMF)**.
+
+- The **World Economic Outlook (WEO)** is the IMF's flagship report on the global economy. It is published **twice a year** — in **April and October** — with shorter **updates in January and July**.
+- It contains **growth, inflation, trade and unemployment projections** for the world, for regions and for individual countries, and is the most widely cited source for global growth forecasts.
+- **The IMF's other main reports:** the **Global Financial Stability Report (GFSR)** on financial markets and the **Fiscal Monitor** on public finances.
+- **Do not confuse it with:** the **World Bank's "World Development Report"**, the WTO's trade forecasts, the UNDP's **Human Development Report**, or the World Economic Forum's **Global Competitiveness Report**.
+- IMF basics: founded at the **Bretton Woods Conference, 1944**; headquarters **Washington, D.C.**; about **191 member countries**; its job is to maintain **international monetary stability** and lend to countries facing balance-of-payments crises.
 
 3. **What is the name of the international organization that monitors global health standards and coordinates the response to pandemics?** *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
 
-Answer: World Health Organization (WHO).
+
+Answer: The **World Health Organization (WHO)**.
+
+- The WHO is the **specialised agency of the United Nations for international public health**. It was established on **7 April 1948** — a date observed every year as **World Health Day** — and its headquarters is in **Geneva, Switzerland**.
+- **Functions:** setting **international health standards and guidelines**, coordinating the global response to **epidemics and pandemics**, declaring a **Public Health Emergency of International Concern (PHEIC)**, running vaccination and disease-eradication programmes, and publishing the **World Health Report**.
+- Its legal instrument for outbreak response is the **International Health Regulations (IHR)**, which bind member states to report dangerous outbreaks.
+- **Major achievement:** the **eradication of smallpox**, certified in 1980 — the only human disease ever eradicated.
+- It has **six regional offices**; Bangladesh belongs to the **South-East Asia Regional Office (SEARO)** in New Delhi.
 
 4. **Where is the headquarters of the International Monetary Fund (IMF) located?** *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
 
-Answer: Washington, D.C., United States.
+
+Answer: **Washington, D.C., United States.**
+
+- The **International Monetary Fund (IMF)** was created at the **Bretton Woods Conference in July 1944** and began operations in **1945/1947**. It has about **191 member countries**.
+- **Purpose:** to ensure the **stability of the international monetary system** — exchange rates and international payments — and to lend to countries facing a **balance-of-payments crisis**, usually with conditions attached.
+- Its **sister institution**, the **World Bank**, is also headquartered in **Washington, D.C.** — the two were created together at Bretton Woods, which is why both are in the same city.
+- **The division of labour:** the **IMF** handles short-term **monetary and balance-of-payments** stability; the **World Bank** finances long-term **development projects**.
+- Other headquarters worth knowing: **WTO — Geneva**; **UN — New York**; **WHO, ILO, WIPO — Geneva**; **UNESCO — Paris**; **ADB — Manila**; **BIMSTEC — Dhaka**.
 
 5. **What is BIMSTEC?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 322 (ET: BIBM)]*
 
-Answer: BIMSTEC stands for Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation. It is a regional multilateral organization formed in 1997 comprising 7 member countries bordering the Bay of Bengal: Bangladesh, Bhutan, India, Myanmar, Nepal, Sri Lanka, and Thailand. Its permanent secretariat is in Dhaka, Bangladesh.
+
+Answer: **BIMSTEC — Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation.**
+
+- A **regional organisation of countries around the Bay of Bengal**, acting as a **bridge between South Asia and South-East Asia**.
+- **Founded:** **6 June 1997**, by the **Bangkok Declaration**. It began as **BIST-EC** (Bangladesh, India, Sri Lanka, Thailand); Myanmar joined to make it **BIMST-EC**, and **Nepal and Bhutan joined in 2004**, giving the present name.
+- **Seven members:** **Bangladesh, Bhutan, India, Myanmar, Nepal, Sri Lanka, Thailand** — five from South Asia and two from South-East Asia.
+- **Permanent Secretariat: Dhaka, Bangladesh** (established 2014) — the single most asked fact about BIMSTEC.
+- **Objectives:** economic growth, trade and investment, **multimodal connectivity**, energy, tourism, fisheries, agriculture, counter-terrorism, climate and disaster management, and technology cooperation.
+- **Why it matters:** with **SAARC effectively stalled**, BIMSTEC has become the more active regional platform. Note the difference: SAARC has eight members **including Pakistan**; BIMSTEC excludes Pakistan but includes **Myanmar and Thailand**.
 
 6. **UNDP works in different countries and territories to eradicate poverty while protecting the planet. The headquarters of UNDP is located in which country?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 429 (ET: BIBM)]*
 
-Answer: United States (located in New York City).
+
+Answer: The **United States** — the UNDP headquarters is in **New York City**.
+
+- **UNDP — United Nations Development Programme**, established in **1965**, works in about **170 countries and territories** to **eradicate poverty, reduce inequality and build resilience**, while protecting the planet.
+- Its best-known publication is the **Human Development Report**, which introduced the **Human Development Index (HDI)** in 1990 — a composite measure of **life expectancy, education and per-capita income**, devised by **Mahbub ul Haq** and **Amartya Sen**.
+- It is the UN's main body for coordinating **development assistance**, and it leads the UN's support for the **Sustainable Development Goals (SDGs)**.
+- In Bangladesh, UNDP has worked on governance, disaster management, climate adaptation and the **a2i (Access to Information)** digital-service programme.
+- Other UN agency headquarters: **UNICEF — New York**; **UNESCO — Paris**; **UNHCR, WHO, ILO — Geneva**; **FAO, WFP, IFAD — Rome**; **UNIDO, IAEA — Vienna**; **UNEP, UN-Habitat — Nairobi**.
 
 7. **On 17 November 2015, UNESCO declared International Day for Universal Access to Information. Which day is observed as International Information Day?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 429 (ET: BIBM)]*
 
-Answer: 28 September.
+
+Answer: **28 September**, observed as the **International Day for Universal Access to Information (IDUAI)**.
+
+- It was proclaimed by **UNESCO on 17 November 2015** at its 38th General Conference, and later adopted by the **UN General Assembly in 2019**, which made it a full UN international day.
+- **Purpose:** to promote the public's **right to seek and receive information held by public bodies** — a right rooted in **Article 19 of the Universal Declaration of Human Rights** (freedom of expression). Access to information is treated as essential to **transparency, accountability and the fight against corruption**.
+- It also supports **SDG 16.10**, which calls for public access to information and fundamental freedoms.
+- **In Bangladesh** the corresponding law is the **Right to Information Act, 2009**, enforced by the **Information Commission**; every public office must have a **designated officer** to receive such requests.
 
 8. **Which campaign works toward building an international consensus and a sustained global movement of leaders and citizens to eliminate nuclear weapons?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 430 (ET: BIBM)]*
 
-Answer: ICAN (International Campaign to Abolish Nuclear Weapons) / Global Zero.
+
+Answer: **ICAN — the International Campaign to Abolish Nuclear Weapons.**
+
+- ICAN is a **global coalition of non-governmental organisations** — now in over 100 countries — launched in **2007** in Australia, which campaigns for a binding international ban on nuclear weapons.
+- Its central achievement is the **Treaty on the Prohibition of Nuclear Weapons (TPNW)**, adopted at the UN in **2017** and in force since **22 January 2021**. It is the **first legally binding international agreement to comprehensively prohibit nuclear weapons**.
+- ICAN was awarded the **Nobel Peace Prize in 2017** for this work. **Bangladesh is a party to the TPNW.**
+- **A related campaign** sometimes given as an answer is **Global Zero** (founded 2008), which also works for the elimination of nuclear weapons — but the organisation with the Nobel Prize and the treaty is **ICAN**.
+- Other disarmament instruments worth knowing: the **NPT** (Non-Proliferation Treaty, 1968) and the **CTBT** (Comprehensive Nuclear-Test-Ban Treaty, 1996).
 
 9. **জাতিসংঘের নিরাপত্তা পরিষদের দায়িত্ব বর্ণনা করুন।** *[সাধারণ জ্ঞান: আন্তর্জাতিক বিষয়াবলি, বিষয় কোড: ১০৪, মান: ৪০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
-Answer:
-    - প্রধান দায়িত্ব: আন্তর্জাতিক শান্তি ও নিরাপত্তা রক্ষা করা (অনুচ্ছেদ ২৪)।
-    - বিরোধ নিষ্পত্তি: আন্তর্জাতিক বিরোধের তদন্ত এবং শান্তিপূর্ণ সমাধানের সুপারিশ প্রদান।
-    - বাধ্যতামূলক পদক্ষেপ: আগ্রাসী রাষ্ট্রের বিরুদ্ধে অর্থনৈতিক নিষেধাজ্ঞা, কূটনৈতিক সম্পর্ক ছিন্ন বা সামরিক পদক্ষেপ গ্রহণের নির্দেশ দেওয়া।
-    - শান্তিরক্ষা মিশন: সদস্য রাষ্ট্রগুলোতে জাতিসংঘের শান্তিরক্ষী বাহিনী মোতায়েন ও পরিচালনা করা।
+
+Answer: জাতিসংঘের **নিরাপত্তা পরিষদ (Security Council)** হলো সংস্থাটির **সবচেয়ে ক্ষমতাধর অঙ্গ**, কারণ এটিই একমাত্র অঙ্গ যার সিদ্ধান্ত সদস্য রাষ্ট্রগুলোর জন্য **আইনত বাধ্যতামূলক**।
+
+- **গঠন:** মোট **১৫ সদস্য** —
+  - **৫ জন স্থায়ী সদস্য (P5)**: **যুক্তরাষ্ট্র, যুক্তরাজ্য, ফ্রান্স, রাশিয়া ও চীন** — এদের রয়েছে **ভেটো ক্ষমতা**।
+  - **১০ জন অস্থায়ী সদস্য**, সাধারণ পরিষদ কর্তৃক **২ বছরের** জন্য নির্বাচিত।
+
+- **প্রধান দায়িত্বসমূহ:**
+  - **আন্তর্জাতিক শান্তি ও নিরাপত্তা রক্ষা** — জাতিসংঘ সনদের **অনুচ্ছেদ ২৪** অনুযায়ী এটিই এর মূল দায়িত্ব।
+  - **বিরোধ নিষ্পত্তি** — আন্তর্জাতিক বিরোধ তদন্ত করা এবং শান্তিপূর্ণ সমাধানের **সুপারিশ** করা (সনদের ষষ্ঠ অধ্যায়)।
+  - **বাধ্যতামূলক পদক্ষেপ** — আগ্রাসী রাষ্ট্রের বিরুদ্ধে **অর্থনৈতিক ও অস্ত্র নিষেধাজ্ঞা**, কূটনৈতিক সম্পর্ক ছিন্ন, এমনকি **সামরিক পদক্ষেপ** অনুমোদন (সপ্তম অধ্যায়)।
+  - **শান্তিরক্ষা মিশন** — জাতিসংঘ শান্তিরক্ষী বাহিনী গঠন, মোতায়েন ও মেয়াদ নির্ধারণ।
+  - **নতুন সদস্য ও মহাসচিব** — নতুন রাষ্ট্রের সদস্যপদ এবং **মহাসচিব নিয়োগের সুপারিশ** সাধারণ পরিষদে পাঠানো।
+  - **আন্তর্জাতিক বিচার আদালতের (ICJ) বিচারক নির্বাচন** — সাধারণ পরিষদের সঙ্গে যৌথভাবে।
+
+- **ভেটো:** যেকোনো একজন স্থায়ী সদস্য বিপক্ষে ভোট দিলে প্রস্তাবটি বাতিল হয়ে যায় — এটি পরিষদের **সবচেয়ে সমালোচিত দিক**, কারণ এর কারণেই অনেক গুরুত্বপূর্ণ সংকটে (যেমন সিরিয়া, ইউক্রেন, গাজা, রোহিঙ্গা) কার্যকর সিদ্ধান্ত নেওয়া যায়নি।
+- **বাংলাদেশ** অস্থায়ী সদস্য হিসেবে দায়িত্ব পালন করেছে **১৯৭৮–৭৯** ও **২০০০–০১** মেয়াদে।
 
 10. **5.3 What is the name of the central bank of the United Kingdom?** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
 
-Answer: Bank of England.
+
+Answer: The **Bank of England**.
+
+- Founded in **1694**, it is the **central bank of the United Kingdom** and one of the oldest in the world. It is nicknamed **"The Old Lady of Threadneedle Street"** after its address in the City of London.
+- **Main functions:** issuing banknotes; setting **monetary policy** through its **Monetary Policy Committee**, which sets the **Bank Rate** to meet a **2% inflation target**; acting as **banker to the government** and lender of last resort; managing the foreign-exchange reserves; and supervising banks through the **Prudential Regulation Authority**.
+- It was **nationalised in 1946** and given **operational independence** over interest rates in **1997**.
+- Central banks to remember together: **US — Federal Reserve**; **Eurozone — European Central Bank**; **Japan — Bank of Japan**; **India — Reserve Bank of India**; **China — People's Bank of China**; **Bangladesh — Bangladesh Bank**.
 
 11. **5.4 Which international organization publishes the "World Economic Outlook" report?** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
 
-Answer: International Monetary Fund (IMF).
+
+Answer: The **International Monetary Fund (IMF)**.
+
+- The **World Economic Outlook (WEO)** is the IMF's flagship survey of the global economy, published **twice a year in April and October**, with shorter **updates in January and July**.
+- It gives **growth, inflation, trade, debt and unemployment projections** for the world, for regions and for individual member countries, and is the most widely quoted source of global growth forecasts.
+- The IMF's two other main publications are the **Global Financial Stability Report** and the **Fiscal Monitor**.
+- **Do not confuse it with:** the **World Bank's World Development Report**, the UNDP's **Human Development Report**, or the World Economic Forum's **Global Competitiveness Report**.
+- IMF basics: created at **Bretton Woods (1944)**, headquartered in **Washington, D.C.**, with about **191 members**; its role is to safeguard **international monetary stability** and lend to countries in balance-of-payments difficulty.
 
 12. **Write down the names of new members of BRICS.** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 521 (ET: MIST)]*
 
-Answer: Egypt, Ethiopia, Iran, and the United Arab Emirates (UAE) officially joined BRICS on January 1, 2024.
+
+Answer: **Egypt, Ethiopia, Iran and the United Arab Emirates** joined **BRICS on 1 January 2024**.
+
+- **BRICS** began as **BRIC** — a term coined by economist **Jim O'Neill** in 2001 for **Brazil, Russia, India and China**. The group held its first summit in **2009**, and **South Africa** joined in **2010**, making it BRICS.
+- At the **2023 Johannesburg summit**, six countries were invited: the four above plus **Saudi Arabia** and **Argentina**. **Argentina declined** after a change of government, and **Saudi Arabia** was invited but has not formally confirmed membership — so the four named above are the confirmed new members.
+- **Indonesia** joined later as a full member, and several other states have been admitted as **partner countries**.
+- **Significance:** the expanded group covers a large share of the world's **population, land area, oil production and foreign-exchange reserves**, and is presented as a counterweight to Western-led institutions.
+- Its financial arm is the **New Development Bank (NDB)**, headquartered in **Shanghai**, set up in 2014.
+- **Caution:** membership is still changing — confirm the current list for the year being asked. *(Position as of 2026.)*
 
 13. **Main Purposes of UNESCO.** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 521 (ET: MIST)]*
 
-Answer:
-    - To promote world peace and security through international collaboration in education, science, and culture.
-    - To ensure universal access to quality education.
-    - To protect and preserve world cultural and natural heritage sites.
-    - To foster freedom of expression and digital media literacy.
+
+Answer: **UNESCO — United Nations Educational, Scientific and Cultural Organization**, founded in **1945**, headquartered in **Paris**.
+
+- Its founding idea is written into its constitution: *"Since wars begin in the minds of men, it is in the minds of men that the defences of peace must be constructed."*
+
+- **Main purposes:**
+  - **Peace and security through intellectual cooperation** — building understanding between nations through **education, science, culture and communication**, rather than through politics or arms.
+  - **Universal access to quality education** — promoting literacy, girls' education, teacher training and lifelong learning; it leads **SDG 4** on education.
+  - **Protecting world heritage** — designating and safeguarding **World Heritage Sites** (cultural and natural) under the **1972 World Heritage Convention**, and protecting **intangible cultural heritage**.
+  - **Advancing science and knowledge sharing** — oceanography, hydrology, biosphere reserves and science policy.
+  - **Freedom of expression and media development** — press freedom, journalist safety, and **media and information literacy**.
+  - **Preserving languages and cultural diversity.**
+
+- **Bangladesh connection:** UNESCO declared **21 February** as **International Mother Language Day** in 1999; it inscribed the **Sixty Dome Mosque of Bagerhat** and the **Paharpur Buddhist Vihara** (1985) and the **Sundarbans** (1997) as World Heritage Sites; and in 2017 it listed **Bangabandhu's 7 March speech** in the **Memory of the World Register**.
 
 14. **৯. পূর্ণরূপ লিখুন: UNIDO, ICJ, NATO** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 669 (ET: N/A)]*
 
+
 Answer:
-    - UNIDO: United Nations Industrial Development Organization
-    - ICJ: International Court of Justice
-    - NATO: North Atlantic Treaty Organization
+
+| সংক্ষেপ | পূর্ণরূপ | পরিচিতি |
+|---|---|---|
+| **UNIDO** | **United Nations Industrial Development Organization** | জাতিসংঘের শিল্প উন্নয়ন সংস্থা; প্রতিষ্ঠা **১৯৬৬**, সদর দপ্তর **ভিয়েনা, অস্ট্রিয়া**। উন্নয়নশীল দেশে **টেকসই শিল্পায়ন** প্রসারে কাজ করে |
+| **ICJ** | **International Court of Justice** | **আন্তর্জাতিক বিচার আদালত** — জাতিসংঘের প্রধান বিচারিক অঙ্গ; প্রতিষ্ঠা **১৯৪৫**, আসন **হেগ, নেদারল্যান্ডস (Peace Palace)**; **১৫ জন বিচারক**, মেয়াদ ৯ বছর। **রাষ্ট্রের বিরুদ্ধে রাষ্ট্রের** মামলা নিষ্পত্তি করে |
+| **NATO** | **North Atlantic Treaty Organization** | উত্তর আটলান্টিক চুক্তি সংস্থা; প্রতিষ্ঠা **৪ এপ্রিল ১৯৪৯** (ওয়াশিংটন চুক্তি), সদর দপ্তর **ব্রাসেলস, বেলজিয়াম**; **৩২ সদস্য**। মূল ভিত্তি **অনুচ্ছেদ ৫** — একের ওপর আক্রমণ মানে সবার ওপর আক্রমণ |
+
+- **ICJ ও ICC গুলিয়ে ফেলবেন না:** **ICJ** জাতিসংঘের অঙ্গ, **রাষ্ট্রের মধ্যকার** বিরোধ নিষ্পত্তি করে; **ICC (International Criminal Court)** আলাদা একটি সংস্থা (রোম সংবিধি, ২০০২), যা **ব্যক্তিকে** গণহত্যা ও যুদ্ধাপরাধের দায়ে বিচার করে। দুটোরই আসন **হেগ**-এ।
 
 15. **১০. ডি-৮ প্রতিষ্ঠিত হয় কোন সালে? এর সদস্য সংখ্যা কত? এর সদরদপ্তর কোথায়?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 669 (ET: N/A)]*
 
+
 Answer:
-    - প্রতিষ্ঠা: ১৯৯৭ সালের ১৫ জুন (ইস্তাম্বুল ঘোষণার মাধ্যমে)।
-    - সদস্য সংখ্যা: ৮টি (বাংলাদেশ, মিশর, ইন্দোনেশিয়া, ইরান, মালয়েশিয়া, নাইজেরিয়া, পাকিস্তান, তুরস্ক)।
-    - সদরদপ্তর: ইস্তাম্বুল, তুরস্ক।
+
+- **প্রতিষ্ঠা:** **১৫ জুন ১৯৯৭** — **ইস্তাম্বুল ঘোষণার** মাধ্যমে।
+- **সদস্য সংখ্যা:** **৮টি দেশ**।
+- **সদর দপ্তর:** **ইস্তাম্বুল, তুরস্ক**।
+
+- **D-8 — Developing Eight** হলো আটটি **মুসলিম-সংখ্যাগরিষ্ঠ উন্নয়নশীল দেশের** একটি অর্থনৈতিক সহযোগিতা সংস্থা। এর প্রধান উদ্যোক্তা ছিলেন তুরস্কের তৎকালীন প্রধানমন্ত্রী **নেকমেত্তিন এরবাকান**।
+- **আটটি সদস্য দেশ:** **বাংলাদেশ, মিশর, ইন্দোনেশিয়া, ইরান, মালয়েশিয়া, নাইজেরিয়া, পাকিস্তান ও তুরস্ক।** (মনে রাখার সহজ উপায়: **BEIIMNPT**)
+- **উদ্দেশ্য:** সদস্য দেশগুলোর মধ্যে **বাণিজ্য, বিনিয়োগ, কৃষি, শিল্প, জ্বালানি ও পরিবহন** খাতে সহযোগিতা বাড়ানো এবং বিশ্ব অর্থনীতিতে তাদের অবস্থান শক্তিশালী করা। সদস্য দেশগুলোর মোট জনসংখ্যা প্রায় **১১০ কোটি**।
+- **বাংলাদেশ D-8-এর প্রতিষ্ঠাতা সদস্য**, এবং ঢাকায় একাধিকবার D-8 শীর্ষ সম্মেলন অনুষ্ঠিত হয়েছে।
 
 16. **(খ) জাতিসংঘের প্রথম মহাসচিব কে ছিলেন?** *[Software Assistant Programmer 13.10.2022 compact it 712 (ET: N/A)]*
 
-Answer: ট্রিগভে লাই (Trygve Lie — নরওয়ের নাগরিক, ১৯৪৬-১৯৫২)।
+
+Answer: **ট্রিগভে লি (Trygve Lie)** — নরওয়ের নাগরিক, দায়িত্ব পালন করেন **১৯৪৬ থেকে ১৯৫২** সাল পর্যন্ত।
+
+- তিনি ছিলেন নরওয়ের সাবেক পররাষ্ট্রমন্ত্রী। **কোরীয় যুদ্ধে (১৯৫০)** জাতিসংঘের হস্তক্ষেপকে সমর্থন করায় সোভিয়েত ইউনিয়নের বিরোধিতার মুখে তিনি **১৯৫২ সালে পদত্যাগ** করেন।
+- **মহাসচিব নিয়োগ পদ্ধতি:** **নিরাপত্তা পরিষদের সুপারিশে সাধারণ পরিষদ** নিয়োগ দেয়; মেয়াদ **৫ বছর**, পুনর্নিয়োগযোগ্য। স্থায়ী ৫ সদস্যের যে কেউ ভেটো দিতে পারে, তাই প্রার্থীকে সবার কাছে গ্রহণযোগ্য হতে হয়।
+- **মহাসচিবদের ক্রম:** ১. ট্রিগভে লি (নরওয়ে) → ২. **দাগ হ্যামারশোল্ড** (সুইডেন, বিমান দুর্ঘটনায় নিহত, মরণোত্তর নোবেল শান্তি পুরস্কার) → ৩. **উ থান্ট** (মিয়ানমার, প্রথম এশীয়) → ৪. কুর্ট ওয়াল্ডহাইম (অস্ট্রিয়া) → ৫. হ্যাভিয়ের পেরেজ দ্য কুয়েলার (পেরু) → ৬. বুত্রোস বুত্রোস-ঘালি (মিশর) → ৭. **কফি আনান** (ঘানা, নোবেল শান্তি পুরস্কার ২০০১) → ৮. বান কি-মুন (দক্ষিণ কোরিয়া) → ৯. **আন্তোনিও গুতেরেস** (পর্তুগাল, ২০১৭ থেকে)।
 
 17. **(গ) জাতিসংঘের সর্বশেষ সদস্য রাষ্ট্রের নাম কি?** *[Software Assistant Programmer 13.10.2022 compact it 712 (ET: N/A)]*
 
-Answer: দক্ষিণ সুদান (South Sudan — ১৯৩তম সদস্য রাষ্ট্র, ২০১১ সালে সদস্যপদ লাভ করে)।
+
+Answer: **দক্ষিণ সুদান (South Sudan)** — জাতিসংঘের **১৯৩তম** এবং সর্বশেষ সদস্য রাষ্ট্র।
+
+- দক্ষিণ সুদান **৯ জুলাই ২০১১** তারিখে সুদান থেকে আলাদা হয়ে স্বাধীনতা লাভ করে, এবং **১৪ জুলাই ২০১১** তারিখে জাতিসংঘের সদস্যপদ পায়।
+- এর আগের সদস্য ছিল **মন্টিনিগ্রো** (২০০৬, ১৯২তম)।
+- **জাতিসংঘ প্রতিষ্ঠিত হয় ২৪ অক্টোবর ১৯৪৫** তারিখে, **৫১টি** প্রতিষ্ঠাতা সদস্য নিয়ে। দিনটি **জাতিসংঘ দিবস** হিসেবে পালিত হয়। সদর দপ্তর **নিউইয়র্ক**।
+- **বাংলাদেশ** সদস্যপদ পায় **১৭ সেপ্টেম্বর ১৯৭৪** তারিখে — **১৩৬তম** সদস্য হিসেবে।
+- **উল্লেখযোগ্য:** **ভ্যাটিকান সিটি** ও **ফিলিস্তিন** জাতিসংঘের পূর্ণ সদস্য নয় — এরা **পর্যবেক্ষক রাষ্ট্র (non-member observer state)**। তাইওয়ানও সদস্য নয়।
 
 18. **Short Question: a. SWIFT full form. b. Which international organization helps Rohingya? c. Where “Golden Gate” Situated?** *[Janata Bank Assistant System Administrator 2021 compact it 940 (ET: N/A)]*
 
+
 Answer:
-    - a. SWIFT: Society for Worldwide Interbank Financial Telecommunication
-    - b. International organization helping Rohingya: UNHCR (United Nations High Commissioner for Refugees), along with IOM and WFP.
-    - c. Location of Golden Gate: San Francisco, California, United States.
+
+   **(a) SWIFT**
+   - **Society for Worldwide Interbank Financial Telecommunication.**
+   - A **messaging network**, founded in **1973** and headquartered in **Belgium**, that banks use to send **secure, standardised instructions** for international payments. More than **11,000 institutions** in over 200 countries use it.
+   - **Important distinction:** SWIFT **does not move money** — it only carries the **message** telling banks to move it. Each member has a unique **SWIFT/BIC code**.
+   - Because almost all cross-border payments depend on it, **cutting a country off from SWIFT** has become a powerful sanction — as applied to several Russian banks in 2022.
+
+   **(b) The international organisation helping the Rohingya**
+   - **UNHCR — the United Nations High Commissioner for Refugees** is the lead agency, responsible for registration, protection and shelter.
+   - Working alongside it: **IOM** (International Organization for Migration) on camp management, **WFP** (World Food Programme) on food, **UNICEF** on children and education, and **WHO** on health, together with **BRAC**, MSF and other NGOs.
+   - Bangladesh hosts about **1.2 million** Rohingya, mostly at **Kutupalong, Cox's Bazar** — the **world's largest refugee camp**.
+
+   **(c) The Golden Gate**
+   - The **Golden Gate Bridge** is in **San Francisco, California, United States**. Opened in **1937**, it spans the **Golden Gate strait** connecting San Francisco Bay to the Pacific Ocean, and is famous for its **"International Orange"** colour.
 
 19. **১. CEDAW এর পূর্ণ রূপ কি?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
-Answer: Convention on the Elimination of All Forms of Discrimination Against Women.
+
+Answer: **CEDAW — Convention on the Elimination of All Forms of Discrimination Against Women** (নারীর প্রতি সকল প্রকার বৈষম্য বিলোপ সনদ)।
+
+- এটি জাতিসংঘ সাধারণ পরিষদে গৃহীত হয় **১৮ ডিসেম্বর ১৯৭৯** তারিখে এবং কার্যকর হয় **৩ সেপ্টেম্বর ১৯৮১** তারিখে। একে প্রায়ই **‘নারী অধিকারের আন্তর্জাতিক বিল (International Bill of Rights for Women)’** বলা হয়।
+- **বিষয়বস্তু:** মোট **৩০টি অনুচ্ছেদ**। এতে রাষ্ট্রকে রাজনৈতিক, অর্থনৈতিক, সামাজিক, সাংস্কৃতিক ও পারিবারিক — সব ক্ষেত্রে নারীর প্রতি বৈষম্য দূর করার আইনগত বাধ্যবাধকতা দেওয়া হয়েছে।
+- বাস্তবায়ন পর্যবেক্ষণ করে **CEDAW কমিটি** (২৩ জন বিশেষজ্ঞ), এবং সদস্য রাষ্ট্রগুলোকে নিয়মিত **প্রতিবেদন** জমা দিতে হয়।
+- **বাংলাদেশ** সনদটিতে স্বাক্ষর করে **১৯৮৪ সালে**, তবে **অনুচ্ছেদ ২ ও ১৬.১(গ)**-এ **সংরক্ষণ (reservation)** রেখেছে — যা উত্তরাধিকার ও পারিবারিক আইন সংশ্লিষ্ট; এ নিয়ে দীর্ঘদিনের বিতর্ক রয়েছে।
 
 20. **৫. CIRDAP এর সদর দপ্তর কোথায়?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
 
-Answer: ঢাকা, বাংলাদেশ (চামেলি হাউজ)।
+
+Answer: **ঢাকা, বাংলাদেশ** — সদর দপ্তরের নাম **‘চামেলী হাউস’**, ঢাকার তোপখানা রোডে অবস্থিত।
+
+- **CIRDAP — Centre on Integrated Rural Development for Asia and the Pacific** (এশিয়া ও প্রশান্ত মহাসাগরীয় অঞ্চলের সমন্বিত পল্লী উন্নয়ন কেন্দ্র)।
+- **প্রতিষ্ঠা:** **৬ জুলাই ১৯৭৯**, জাতিসংঘের খাদ্য ও কৃষি সংস্থা (**FAO**)-র উদ্যোগে। সদস্য দেশ **১৫টি**।
+- **কাজ:** এশিয়া-প্রশান্ত মহাসাগরীয় অঞ্চলে **সমন্বিত পল্লী উন্নয়ন** নিয়ে গবেষণা, প্রশিক্ষণ, তথ্য বিনিময় ও নীতি-পরামর্শ দেওয়া; দারিদ্র্য বিমোচন ও গ্রামীণ জীবনমান উন্নয়নে সহায়তা করা।
+- **গুরুত্ব:** এটি বাংলাদেশে সদর দপ্তরবিশিষ্ট **গুটিকয়েক আন্তর্জাতিক সংস্থার** একটি — এ কারণেই প্রশ্নটি বারবার আসে। ঢাকায় সদর দপ্তর রয়েছে এমন আরেকটি উল্লেখযোগ্য সংস্থা হলো **BIMSTEC**-এর স্থায়ী সচিবালয় (২০১৪ থেকে)।
 
 ### Global Economy & Development (13)
 
