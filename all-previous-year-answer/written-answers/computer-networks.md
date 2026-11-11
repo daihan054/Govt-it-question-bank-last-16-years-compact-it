@@ -325,6 +325,11 @@ Answer:
    - The number 1022 depends only on the prefix, not on which address inside the block you were given.
    - 192.168.1.0 **is not** a network address under a /22 mask — it is an ordinary host address. A "x.x.x.0" address is only special when the mask ends on an octet boundary.
 
+   What subnetting does to an address
+   ![One large network block being divided into several smaller subnets by borrowing bits from the host part of the address, each subnet getting its own network address, broadcast address and host range](images/subnetting-example.webp)
+
+   *Subnetting borrows bits from the **host** part and gives them to the **network** part. Every borrowed bit doubles the number of subnets and halves the hosts in each one. (Diagram: GeeksforGeeks, "Introduction of Subnetting".)*
+
 7. **Given IP address 10.0.0.100 and Subnet mask 255.255.240.0 which is network address?** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1449 (ET: N/A)]*
 
    Answer: Network address = **`10.0.0.0/20`**
@@ -1364,6 +1369,11 @@ Answer:
    - Each router builds a complete map of the area (the link-state database) and runs Dijkstra's shortest path first algorithm on it.
    - Metric is cost, based on bandwidth. It supports VLSM and CIDR, converges quickly, and sends only incremental updates rather than the whole table.
    - It uses areas (with Area 0 as the backbone) to keep large networks scalable, and authentication to secure routing updates.
+
+   Subnet and subnet mask
+   ![A network block split into subnets, with the subnet mask shown as the line that separates the network portion of the address from the host portion](images/subnetting-example.webp)
+
+   *The mask is simply a row of 1s over the network part and 0s over the host part. Counting the 0s tells you the hosts; counting the borrowed 1s tells you the subnets. (Diagram: GeeksforGeeks, "Introduction of Subnetting".)*
 
 29. **In HR department have 12 IP enable devices are available in our office and have a big IP block 172.16.5.0/24. To consider your HR department find a suitable IP block than also answer the following question.**
    **i. Subnet mask; ii. Number of usable IP address; iii. First and last IP Address of that block iv. Broadcast IP address** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 596 (ET: N/A)]*
@@ -4716,6 +4726,11 @@ Answer:
    - Simpler policy and management – QoS, firewall rules and DHCP scopes can be applied per subnet.
    - Scalability – a new department is added as a new subnet without renumbering the whole office.
 
+   What a subnet buys you
+   ![A single network block divided into several smaller subnets, each with its own address range and broadcast domain](images/subnetting-example.webp)
+
+   *Three practical benefits: broadcast traffic is confined to a smaller group, departments can be isolated from one another, and addresses stop being wasted on links that need only a handful. (Diagram: GeeksforGeeks, "Introduction of Subnetting".)*
+
 10. **Write Class A private IP range.** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
 
    Answer: The Class A private range is **`10.0.0.0 – 10.255.255.255`**.
@@ -4883,6 +4898,11 @@ Answer:
    - Access control – firewalls and ACLs permit or block traffic based on IP addresses.
    - Services – DNS maps a name to an IP, NAT translates private to public, and QoS policies are applied per address.
 
+   The two halves of an IP address
+   ![An IPv4 address split into a network identifier and a host identifier, with the subnet mask marking where the boundary between them falls](images/ipv4-network-id-host-id.webp)
+
+   *Every IPv4 address answers two questions at once: **which network** am I on (the network ID) and **which machine** on it am I (the host ID). The mask is what tells a router where to draw the line. (Diagram: GeeksforGeeks, "Introduction of Classful IP Addressing".)*
+
 15. **What is subnet mask? Why it is used?** *[Mongla Port Authority Assistant Programmer 2023 compact it 573 (ET: N/A)]*
 
 Answer:
@@ -4906,6 +4926,11 @@ Answer:
    Mask    255.255.255.0  -> 11111111.11111111.11111111.00000000
    AND     192.168.1.0    -> the network address
    ```
+
+   What the mask is for
+   ![An IPv4 address with its network portion and host portion marked, and the subnet mask aligned beneath showing ones over the network bits and zeros over the host bits](images/ipv4-network-id-host-id.webp)
+
+   *A router ANDs the destination address with the mask. The result is the network address, and that is what it looks up in the routing table — which is the whole reason the mask exists. (Diagram: GeeksforGeeks, "Introduction of Classful IP Addressing".)*
 
 16. **What is private IP range class A, B and C with maximum host of each class?** *[BREB Assistant Programmer 18.02.2023 compact it 470 (ET: N/A)]*
 
@@ -5331,6 +5356,11 @@ Answer: A subnet mask is used because an IP address alone does not say where the
    - To support VLSM and CIDR. Different masks on different segments let each subnet be sized to its actual need instead of wasting thousands of addresses.
 
    - To let routers forward correctly. A routing table stores network/mask pairs, and forwarding uses the longest prefix match, which is entirely a mask operation.
+
+   Why the mask matters
+   ![An IP address divided into network and host parts by its subnet mask](images/ipv4-network-id-host-id.webp)
+
+   *Without the mask an address is just 32 bits — the mask is what turns it into "this network, that host". (Diagram: GeeksforGeeks, "Introduction of Classful IP Addressing".)*
 
 27. **Write down the Private IP address ranges of Class A, Class B, and Class C.** *[Bangladesh Computer Council (BCC) Post: AP/Technical Writer (TW), ANE Marks: 80; Date: 18 Oct 2025 [bitbox it book 240]]*
 
@@ -5802,6 +5832,11 @@ Answer: The Domain Name System (DNS) is a hierarchical, decentralized naming sys
    - Step 5: The resolver queries the Authoritative Name Server, which returns the A-record (IP address).
    - Step 6: The recursive resolver caches the result and returns the IP address to the browser, enabling HTTP connection establishment.
 
+   The resolution chain
+   ![A DNS query passing from the client's resolver to a root server, then a top-level domain server, then the authoritative server, with the resulting IP address returned to the client](images/dns-resolution.webp)
+
+   *The hierarchy is walked only on a cache miss. Each answer carries a TTL, and until it expires the resolver answers from memory. (Diagram: GeeksforGeeks, "Domain Name System (DNS)".)*
+
 12. **Complete the following table by identifying the source IP address and destination IP address of each packet (P1-P5) based on the network diagram.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
 
     ```
@@ -5885,6 +5920,11 @@ Answer: The OSI (Open Systems Interconnection) model, made by ISO in 1984, split
 
    Memory aid (Layer 7 down to 1): All People Seem To Need Data Processing.
 
+   The seven layers at a glance
+   ![The OSI reference model drawn as seven stacked layers, from Physical at the bottom through Data Link, Network, Transport, Session and Presentation to Application at the top, with the job of each layer written beside it](images/osi-seven-layers.png)
+
+   *Read the stack from the bottom up. Each layer uses only the service of the layer directly below it and hands its result to the layer directly above, which is what lets one layer be replaced without disturbing the rest. (Diagram: GeeksforGeeks, "Layers of OSI Model".)*
+
 2. **OSI মডেলের ৭টি স্তরের কাজ কি? এই সমগ্র স্তরগুলোর ভূমিকা কি?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.)
@@ -5928,6 +5968,11 @@ The seven layers with examples:
 | 3 | Network | Logical addressing and routing between networks | IP, ICMP |
 | 2 | Data Link | Node-to-node delivery, framing, MAC addressing, error detection | Ethernet, ARP |
 | 1 | Physical | Sends raw bits as electrical, light or radio signals | Cables, Hubs |
+
+   The seven layers
+   ![The OSI reference model shown as seven stacked layers — Physical, Data Link, Network, Transport, Session, Presentation and Application — with the responsibility of each layer labelled](images/osi-seven-layers.png)
+
+   *A useful way to remember the order from the top down is "All People Seem To Need Data Processing". (Diagram: GeeksforGeeks, "Layers of OSI Model".)*
 
 4. **(b) Name the OSI layers and give one example of a cyber threat at any tree of those layers.** *[NPCBL Sub Assistant Engineer: Cyber Security Analyst Date: 11 July 2026 (ET: N/A)]*
 
@@ -6491,6 +6536,11 @@ Answer:
    - At the receiver the reverse happens — `decapsulation`. Physical rebuilds the bits, Data Link checks the CRC and strips the MAC header, Network checks the IP address and strips the IP header, Transport reorders the segments and acknowledges them, and the upper layers decrypt and present the data to the application.
    - Each layer only reads the header its peer layer wrote, which is why the layers stay independent of each other.
 
+   How the data actually travels
+   ![Data flowing down the OSI stack at the sending computer, where each layer adds its own header, crossing the physical medium, and then flowing up the stack at the receiving computer, where each layer strips the matching header](images/osi-data-flow.png)
+
+   *This is the heart of the model. The sender's data goes **down** the stack gaining a header at every layer — this is encapsulation — and the receiver's data goes **up** the stack losing one header at every layer. Layer 4 on one machine therefore talks, in effect, to layer 4 on the other. (Diagram: GeeksforGeeks, "Layers of OSI Model".)*
+
 18. **What is OSI model? Write different layers of OSI model.** *[DESCO Assistant Engineer (CSE) 10.09.2022 compact it 699 (ET: BUET)]*
 
 Answer:
@@ -6754,6 +6804,11 @@ The OSI layers
    - Upward at the receiver is `decapsulation`: every layer removes only its own header and passes the rest up.
    - Each layer communicates logically with its peer layer on the other machine, but the only physical transfer happens at Layer 1.
 
+   The hierarchy when data is sent and received
+   ![Encapsulation and de-encapsulation across the OSI model: the sending host passes data down through all seven layers adding a header at each step, and the receiving host passes it up removing one header at each step](images/osi-data-flow.png)
+
+   *Note what the unit of data is called at each stage — **data** at the top three layers, **segment** at Transport, **packet** at Network, **frame** at Data Link and **bits** at Physical. Exam questions very often ask for exactly that sequence. (Diagram: GeeksforGeeks, "Layers of OSI Model".)*
+
 27. **OSI model এর layer গুলোর নাম লিখ।** *[NPCBL Junior Technical Engineer 2019 compact it 1148 (ET: BUET)]*
 
    Answer: *(Answered in English, as required for IT topics.)*
@@ -6914,6 +6969,11 @@ Answer:
     - Layer 2 - Data Link Layer: Handles physical node-to-node frame delivery, MAC addressing, error detection (CRC), and media access control. PDU is Frame.
     - Layer 1 - Physical Layer: Transmits raw unstructured bit streams over physical transmission media (cables, connectors, electrical/optical signals).
 
+   The seven layers drawn out
+   ![The seven layers of the OSI model stacked from Physical at the bottom to Application at the top, each layer labelled with its main function](images/osi-seven-layers.png)
+
+   *When a question says "draw and explain", give the stack in order and one line of function per layer — that is what the marks are for. (Diagram: GeeksforGeeks, "Layers of OSI Model".)*
+
 ### TCP/IP Model (12)
 
 1. **In the TCP/IP model, how is data known in the different layers?** *[DPDC Assistant Engineer (CSE) 17.10.2025 compact it 1453 (ET: N/A)]*
@@ -6995,6 +7055,11 @@ Protocols by layer
 
    - ARP sits between the Internet and Network Access layers, because it maps an IP address to a MAC address.
 
+   The TCP/IP protocol suite
+   ![The four layers of the TCP/IP model — Network Access, Internet, Transport and Application — with the protocols that live in each one listed beside it](images/tcpip-four-layers.webp)
+
+   *TCP/IP is the model the internet is actually built on; OSI is the teaching model. Notice that TCP/IP's Application layer alone covers what OSI splits into Application, Presentation and Session. (Diagram: GeeksforGeeks, "TCP/IP Model".)*
+
 4. **Tabular representation of TCP/IP layer, functions of each layer, Associate protocols, device, and software in each layer. Different types of network firewalls. Explain NGFW compared to traditional firewall.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 301 (ET: BIBM)]*
 
 Answer:
@@ -7055,6 +7120,11 @@ Answer:
    - Network Access – merges the OSI Data Link and Physical layers; builds frames, adds MAC addresses and a CRC, and puts the signal on the wire.
 
    - Data unit names: Data -> Segment -> Packet -> Frame -> Bits.
+
+   The four layers and their protocols
+   ![The TCP/IP model shown as four layers — Network Access, Internet, Transport and Application — each annotated with the protocols and devices that operate at that layer](images/tcpip-four-layers.webp)
+
+   *Match each protocol to its layer as you revise: Ethernet and Wi-Fi at Network Access, IP and ICMP at Internet, TCP and UDP at Transport, HTTP, FTP, SMTP and DNS at Application. (Diagram: GeeksforGeeks, "TCP/IP Model".)*
 
 6. **How many TCP/IP layer? Write its Layer name?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
 
@@ -7125,6 +7195,11 @@ The four layers
    - Network Access – combines OSI layers 1 and 2. It builds frames, adds MAC addresses and a CRC, and transmits the signal.
 
    Data unit names: Data -> Segment -> Packet -> Frame -> Bits.
+
+   The model at a glance
+   ![The four-layer TCP/IP model stacked from Network Access at the bottom to Application at the top, with example protocols shown at each layer](images/tcpip-four-layers.webp)
+
+   *Four layers, bottom to top: Network Access, Internet, Transport, Application. (Diagram: GeeksforGeeks, "TCP/IP Model".)*
 
 8. **TCP/IP model এর Layer গুলোর কাজ লিখুন।** *[DESCO Sub-Assistant Engineer (CSE) 16.09.2022 compact it 698 (ET: DPI)]*
 
@@ -7267,6 +7342,11 @@ Answer:
    - Error detection – computes and checks the CRC in the FCS; a corrupted frame is discarded.
    - Frame filtering and forwarding – a switch reads the destination MAC and sends the frame only out of the correct port.
    - Collision handling – on shared media, detects a collision, sends a jam signal and applies binary exponential backoff.
+
+   The two models side by side
+   ![The seven-layer OSI model placed next to the four-layer TCP/IP model, with lines showing that OSI's Application, Presentation and Session layers all map onto TCP/IP's single Application layer, and that OSI's Data Link and Physical layers map onto TCP/IP's Network Access layer](images/osi-vs-tcpip.webp)
+
+   *The mapping is the whole answer: 7 layers against 4, with the top three and the bottom two of OSI each collapsing into one TCP/IP layer. Transport and Network/Internet line up one to one. (Diagram: GeeksforGeeks, "Difference between OSI and TCP/IP Model".)*
 
 2. **Difference between OSI model and TCP/IP model. Relation between Data, Segment, Packet and Bit in OSI model.** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 510 (ET: MIST)]*
 
@@ -7431,6 +7511,11 @@ Answer: The OSI model has `7 layers` and the TCP/IP model has `4 layers`.
    - OSI Transport and Network map one-to-one onto TCP/IP Transport and Internet.
    - Some books show a 5-layer TCP/IP model by keeping Physical and Data Link separate.
 
+   Both stacks drawn together
+   ![OSI's seven layers aligned against TCP/IP's four layers, showing which OSI layers merge into each TCP/IP layer](images/osi-vs-tcpip.webp)
+
+   *OSI has **7** layers, TCP/IP has **4**. Drawing them side by side is the quickest way to show the relationship. (Diagram: GeeksforGeeks, "Difference between OSI and TCP/IP Model".)*
+
 7. **Explain: ISO, OSI and TCP/IP model with figure.** *[ICT Ministry Assistant Programmer 2017 compact it 1241-1242 (ET: N/A)]*
 
 **Explain Functionality of OSI reference model.** *[BRiCM Assistant Maintenance Engineer; Date: 24 Feburary, 2025 Exam Taker: BRiCM; Exam Type: Written [bitbox it book 40]]*
@@ -7492,6 +7577,11 @@ Mapping and comparison
 | Protocols | None defined | TCP, IP, HTTP defined |
 | Design order | Model first | Protocols first |
 | In use | Reference only | The whole internet |
+
+   ISO's OSI model against the TCP/IP suite
+   ![A side-by-side comparison of the seven-layer OSI reference model and the four-layer TCP/IP protocol suite, with the corresponding layers aligned](images/osi-vs-tcpip.webp)
+
+   *ISO is the organisation, OSI is the model it published, and TCP/IP is the suite the internet really runs on — keep the three names apart in the answer. (Diagram: GeeksforGeeks, "Difference between OSI and TCP/IP Model".)*
 
 ### Off-topic / Misplaced Content (5)
 
@@ -7918,6 +8008,11 @@ Types by geographical area
    - By technology: `broadcast` (shared channel) and `point-to-point` (separate links, needs routing).
    - Special types: `WLAN`, `SAN`, `VPN`, and Internet / Intranet / Extranet.
 
+   The types by coverage area
+   ![Personal, local, metropolitan and wide area networks drawn in increasing order of the geographical area each one covers](images/network-types.webp)
+
+   *The classification is simply one of distance: PAN around one person, LAN inside one building, MAN across a city, WAN across countries. The internet is the largest WAN of all. (Diagram: GeeksforGeeks, "Types of Computer Networks".)*
+
 2. **(ক) IP address এবং MAC Address- এর মাঝে তুলনা করুন।** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
 Answer: (Answered in English, as required for IT topics.) Both are addresses, but they answer different questions: the **MAC address** says *which physical card*, and the **IP address** says *which network and which host on it*.
@@ -8100,6 +8195,11 @@ Types of network
 
    - Special-purpose: `WLAN` (802.11 radio), `SAN` (servers to storage), `VPN` (encrypted tunnel over the internet), `EPN` (all offices of one company).
 
+   Network types by area covered
+   ![A comparison of PAN, LAN, MAN and WAN showing the growing geographical reach of each](images/network-types.webp)
+
+   *Internetworking is what happens at the boundaries of these networks — joining two or more of them with routers so that they behave as one. (Diagram: GeeksforGeeks, "Types of Computer Networks".)*
+
 7. **Write short note: (i) web server (ii) ISP (iii) Router (iv) Search Engine** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 680 (ET: N/A)]*
 
 Answer:
@@ -8237,6 +8337,11 @@ Answer: A network works by breaking data into `packets`, addressing each packet,
                     switch -> router -> router
    Receiver app <- segment <- packet <- frame <- bits
    ```
+
+   The basic working model
+   ![A client-server network in which several client machines send requests to a central server over the network and receive its responses](images/client-server-model.png)
+
+   *Almost everything on the internet works this way: your browser is the client, the website runs on the server, and the network simply carries the request and the response. (Diagram: GeeksforGeeks, "Client-Server Model".)*
 
 13. **(খ) Address গুলির সংক্ষিপ্ত বর্ণনা দিন। (i) Port Number (ii) IP অ্যাড্রেস (iii) MAC অ্যাড্রেস।** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 775 (ET: N/A)]*
 
@@ -8429,6 +8534,11 @@ Answer: (Answered in English, as required for IT topics.) A computer network is 
    - By technology: `broadcast` (one shared channel) and `point-to-point` (separate links, needs routing).
    - By access: `Internet` (public), `Intranet` (private, staff only), `Extranet` (opened to selected partners), `VPN` (encrypted tunnel over the internet).
    - Special-purpose: `WLAN`, `SAN`, `EPN`, `HAN`.
+
+   নেটওয়ার্কের প্রকারভেদ
+   ![PAN, LAN, MAN and WAN drawn side by side in order of the area each type of network covers](images/network-types.webp)
+
+   *PAN → LAN → MAN → WAN — এই ক্রমে কেবল আওতার পরিধি বাড়ে। (Diagram: GeeksforGeeks, "Types of Computer Networks".)*
 
 19. **What is difference between MAC Address and IP Address?** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1018-1019 (ET: N/A)]*
 
@@ -8701,6 +8811,11 @@ Answer: Both are private networks built with internet technology (TCP/IP, HTTP, 
    - Relative to the internet: `Internet` is public and global, `Intranet` is private and staff-only, and `Extranet` lies between the two.
    - Every extranet is an extension of an intranet, but not every intranet has one.
 
+   Intranet against extranet
+   ![An intranet shown as a private network inside one organisation, and an extranet shown as that same network extended to selected outside partners while the public internet stays outside both](images/intranet-extranet.png)
+
+   *Three circles, one inside the other: intranet for staff only, extranet for staff plus trusted partners, internet for everyone. (Diagram: GeeksforGeeks, "Difference between Intranet and Extranet".)*
+
 32. **a) Briefly discuss what a computer network means.** *[Ministry of Finance Programmer 2013 compact it 1272 (ET: N/A)]*
 
 Answer: A computer network means an interconnected collection of two or more **autonomous** computing devices, joined by a transmission medium and following common protocols, so that they can exchange data and share resources.
@@ -8811,6 +8926,11 @@ Common record types
 | TXT | Free text; used for SPF, DKIM and domain verification |
 
    - DNS uses port 53: UDP for ordinary queries, TCP for zone transfers and for responses larger than 512 bytes.
+
+   How a name becomes an address
+   ![DNS resolution shown step by step: the resolver asks the root server, which points to the top-level domain server, which points to the authoritative name server, which finally returns the IP address](images/dns-resolution.webp)
+
+   *DNS is a hierarchy, and resolution walks down it — root, then `.com` or `.bd`, then the authoritative server for the domain itself. Each answer is cached so the walk is rarely needed twice. (Diagram: GeeksforGeeks, "Domain Name System (DNS)".)*
 
 3. **Why does the Domain Name System (DNS) primarily use UDP as its transport layer protocol instead of TCP? Describe the sequence of events that take place during the DNS name resolution process when a user enters www.companybd.com into a web browser and presses Enter.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1421 (ET: E-Zone)]*
 
@@ -8982,6 +9102,11 @@ Answer:
 | Zone | The normal domain zone | in-addr.arpa / ip6.arpa |
 | Main use | Browsing, any client connection | Mail validation, logging, diagnostics |
 
+   The resolution path
+   ![A DNS query travelling from the client's resolver to the root server, then the TLD server, then the authoritative server, with the IP address returned back along the chain](images/dns-resolution.webp)
+
+   *Forward lookup asks "what is the IP for this name"; reverse lookup asks "what name owns this IP" and uses the special `in-addr.arpa` zone. (Diagram: GeeksforGeeks, "Domain Name System (DNS)".)*
+
 10. **What is ICMP, SMTP, POP server, Boot loader and Clustering?** *[NSDA Assistant Maintenance Engineer Date: 04-03-2022 compact it 659 (ET: N/A)]*
 
 Answer:
@@ -9091,6 +9216,11 @@ Answer: The browser turns a URL into an IP address through DNS resolution, check
    ```
    - Caching at every level is what keeps this fast: most lookups never leave the machine, and few ever reach a root server.
 
+   From URL to IP address
+   ![A browser resolving a URL into an IP address by querying its DNS resolver, which in turn queries the root, TLD and authoritative name servers](images/dns-resolution.webp)
+
+   *The browser checks its own cache first, then the operating system cache, then the configured resolver — only if all of those miss does the full hierarchy get walked. (Diagram: GeeksforGeeks, "Domain Name System (DNS)".)*
+
 14. **(d) What is DNS? “TCP/IP is used in DNS”- justify the statement.** *[BPSC Workshop Maintenance Engineer (CSE) 2021 compact it 795 (ET: N/A)]*
 
 Answer:
@@ -9150,6 +9280,11 @@ Answer:
    Client <--answer-------- Resolver
    ```
    - Why the hierarchy matters: it distributes both the data and the load, allows each organisation to manage its own zone, and makes the system scale to billions of names. Caching means a root server is rarely troubled — most queries are answered from a cache long before that.
+
+   Hierarchical resolution
+   ![The hierarchical DNS lookup: resolver to root name server, to top-level domain name server, to authoritative name server, and the address returned to the client](images/dns-resolution.webp)
+
+   *Follow the arrows for `www.example.com`: root says "ask the .com server", the .com server says "ask example.com's name server", and that server finally gives the address. (Diagram: GeeksforGeeks, "Domain Name System (DNS)".)*
 
 16. **What is Web cashing? Why we use web cashing?** *[Sonali Bank Ltd. Officer IT 2021 compact it 908 (ET: N/A)]*
 
@@ -9490,6 +9625,11 @@ Summary
 | Switch | 2 | MAC | One per port | 1 (or one per VLAN) |
 | Router | 3 | IP | One per port | One per interface |
 
+   How the devices sit in a network
+   ![A network diagram showing repeaters, hubs, bridges, switches and routers connected together, with each device drawn at the point in the network where it belongs](images/network-devices-interconnect.jpg)
+
+   *Place each device by its OSI layer: repeater and hub at Layer 1, bridge and switch at Layer 2, router at Layer 3, gateway above that. The higher the layer, the more the device understands about the traffic it is carrying. (Diagram: GeeksforGeeks, "Network Devices".)*
+
 3. **How many collision domians are created when you segment a network with a 12-port switch?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
 
 Answer: A 12-port switch creates `12 collision domains` — one per port.
@@ -9795,6 +9935,11 @@ Answer: Three devices used to connect different LANs together.
 | Switch | 2 | Many segments and devices | No (yes with VLANs) |
 | Router | 3 | Different IP networks | Yes |
 
+   Devices that join LANs together
+   ![A network diagram showing how bridges, switches and routers interconnect separate local area networks](images/network-devices-interconnect.jpg)
+
+   *A bridge or switch joins LANs that use the same protocol; a router joins networks with different addresses; a gateway joins networks that use different protocols altogether. (Diagram: GeeksforGeeks, "Network Devices".)*
+
 15. **(ক) Hub এবং Switch কী? কোনটির ব্যবহার সুবিধাজনক সপক্ষে যুক্তি দিন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1098 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.)
@@ -9925,6 +10070,11 @@ Answer:
                 Layer 3       Layer 2
                 IP, NAT       MAC, VLAN
    ```
+
+   The three devices in one picture
+   ![A network layout showing a hub connecting a small group of computers, a switch connecting several such groups, and a router connecting the whole network to another network](images/network-devices-interconnect.jpg)
+
+   *Hub broadcasts to everyone, switch sends only to the right port, router chooses the path to another network — that one line answers most hub/switch/router questions. (Diagram: GeeksforGeeks, "Network Devices".)*
 
 ### Off-topic / Misplaced (4)
 
@@ -10106,6 +10256,11 @@ Comparison of Network Topologies:
 | Scalability & Installation | Easy to install; difficult to troubleshoot when scaled | Easy to install; reconfiguration disrupts network | Very easy to add/remove devices without affecting others | Highly scalable for large corporate networks |
 | Data Collision | High collision risk; uses CSMA/CD | No collisions due to token-based transmission | Minimal collision (switches manage collision domains) | Low collision within switched branch segments |
 
+   The star layout
+   ![A star topology where each computer has its own cable running to a central hub or switch](images/topology-star-gfg.webp)
+
+   *Compare the four by asking two questions of each: what happens when one cable breaks, and how much cable is needed in total. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
+
 ## Transport Layer (TCP & UDP) (22)
 
 1. **A client needs to send 4000\text{ bytes} of data to a database server. The client divides the data into packets of 500\text{ bytes} each. The sequence number of the first packet is 3001. After 2500\text{ bytes} have been successfully sent, 2 packets are lost/failed. Assuming TCP cumulative ACK, complete the following table:** [BSCCPL AME 21-08-2026 (BUET)]
@@ -10223,6 +10378,11 @@ Answer: TCP establishes a connection with a three-way handshake before any data 
    - Closing the connection takes four steps (FIN, ACK, FIN, ACK), because each direction is closed independently.
    - The SYN flood attack exploits this handshake: the attacker sends many SYNs and never sends the final ACK, filling the server's half-open connection table. SYN cookies are the standard defence.
 
+   The three-way handshake
+   ![A timing diagram of the TCP three-way handshake: the client sends SYN with its initial sequence number, the server replies with SYN-ACK, and the client answers with ACK, after which the connection is established](images/tcp-three-way-handshake.png)
+
+   *Three messages, three purposes: SYN proposes a sequence number, SYN-ACK acknowledges it and proposes the server's own, and the final ACK confirms that. Only then may data flow. (Diagram: GeeksforGeeks, "TCP 3-Way Handshake Process".)*
+
 4. **What is the deference between TCP and UDP?** *[BCC Assistant Network Engineer 18.10.2025 compact it 1441 (ET: BCC)]*
 
 Answer:
@@ -10283,6 +10443,11 @@ Answer: The three-way handshake is how TCP opens a connection and synchronises s
       Client  --- ACK ------------------->  Server   (then TIME-WAIT)
    ```
    - Closing takes four steps because TCP connections are full duplex, so each direction must be closed separately.
+
+   The handshake step by step
+   ![A TCP connection being opened: client to server SYN, server to client SYN plus ACK, client to server ACK](images/tcp-three-way-handshake.png)
+
+   *Both sides must learn and acknowledge the other's starting sequence number before a single byte of data is sent — that is what makes TCP connection-oriented. (Diagram: GeeksforGeeks, "TCP 3-Way Handshake Process".)*
 
 6. **Write a TCP/UDP used service name?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
 
@@ -10401,6 +10566,11 @@ Answer: The three-way handshake opens a TCP connection and synchronises sequence
    - Random ISNs stop an old delayed segment being accepted into a new connection, and make blind spoofing difficult.
    - Termination requires four steps (FIN, ACK, FIN, ACK) because each direction closes independently.
    - SYN flooding attacks this handshake by never sending step 3; SYN cookies defend against it.
+
+   The diagram
+   ![The three messages of the TCP connection setup drawn on a time line between client and server: SYN, SYN-ACK and ACK](images/tcp-three-way-handshake.png)
+
+   *Closing a connection, by contrast, takes **four** messages — FIN, ACK, FIN, ACK — because each direction is shut down separately. (Diagram: GeeksforGeeks, "TCP 3-Way Handshake Process".)*
 
 9. **Differecne between TCP and UDP.** *[NSDA Assistant Maintenance Engineer Date: 04-03-2022 compact it 658 (ET: N/A)]*
 
@@ -10550,6 +10720,11 @@ Answer: The TCP three-way handshake has three steps and is used to open a connec
    - Both directions must be synchronised, which needs four logical events: client SYN, server ACK, server SYN, client ACK. The server combines its ACK and its SYN into one segment, reducing four to three.
 
    - Note: a connection is closed with four steps (FIN, ACK, FIN, ACK), because each direction of the full-duplex connection is closed independently.
+
+   The three steps
+   ![A client and a server exchanging SYN, SYN-ACK and ACK to establish a TCP connection](images/tcp-three-way-handshake.png)
+
+   *Step 1 SYN, step 2 SYN-ACK, step 3 ACK — then the connection is in the ESTABLISHED state. (Diagram: GeeksforGeeks, "TCP 3-Way Handshake Process".)*
 
 14. **The primary function of the Transmission Control Protocol (TCP) is to turn an unreliable network into a reliable network that is free from lost and duplicate packets. What are the functions performed by TCP to make a network more reliable?** *[Sonali & Janata Bank Officer (IT) 2020 compact it 990 (ET: DU)]* *[Bangladesh Bank Recruitment Test 2020 (ET: N/A)]*
 
@@ -10796,6 +10971,11 @@ Answer:
    - Step 1 (SYN): The client sends a TCP segment with the SYN (Synchronize) flag set to 1 and an initial sequence number `seq = x` to initiate connection.
    - Step 2 (SYN-ACK): The server receives the SYN, allocates buffer resources, and replies with SYN = 1 and ACK (Acknowledgment) = 1, setting its own sequence number `seq = y` and acknowledgment number `ack = x + 1`.
    - Step 3 (ACK): The client confirms receipt by sending an ACK segment with `ack = y + 1` and `seq = x + 1`. The connection enters the ESTABLISHED state on both sides, allowing application data to flow.
+
+   Handshaking in picture form
+   ![The TCP three-way handshake shown as a sequence of three arrows between client and server, labelled SYN, SYN-ACK and ACK](images/tcp-three-way-handshake.png)
+
+   *A half-open connection — SYN received but the final ACK never sent — is exactly what a SYN-flood attack exploits. (Diagram: GeeksforGeeks, "TCP 3-Way Handshake Process".)*
 
 21. **b) Draw the TCP/IP and OSI reference Model diagram.** *[National Skills Development Authority – NSDA Post: Assistant Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:100 GK:60, T:40 [bitbox it book 379]]*
 
@@ -11223,6 +11403,11 @@ Answer:
    - The classic shortest-path algorithm used in routing is `Dijkstra's algorithm`, employed by the link-state protocols OSPF and IS-IS.
    - Distance-vector protocols such as RIP use the `Bellman-Ford` algorithm instead, which also finds shortest paths but converges more slowly and can suffer from the count-to-infinity problem.
 
+   How a router picks a path
+   ![A router comparing several possible routes to the same destination network and selecting the best one for its routing table based on metric and administrative distance](images/routing-best-path.webp)
+
+   *Routing is deciding **which way to go**; forwarding is the act of moving one packet out of the chosen interface. Static routing is set by hand, dynamic routing is learnt from neighbours by a protocol such as RIP, OSPF or BGP. (Diagram: GeeksforGeeks, "What is Routing?".)*
+
 9. **(b) Distinguish between routing and forwarding. What are the advantages of net specific routing over host specific routing?** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 490 (ET: N/A)]*
 
 Answer:
@@ -11406,6 +11591,11 @@ Static routing vs dynamic routing
    - Most production networks combine the two: a dynamic protocol inside the organisation, and a static default route towards the ISP.
    - A floating static route (a static route with a deliberately high administrative distance) is a common way to provide a backup path that only activates when the dynamic route disappears.
 
+   Choosing the best route
+   ![A network in which a router evaluates competing paths to the same destination and installs the lowest-cost one in its routing table](images/routing-best-path.webp)
+
+   *Static routing costs no bandwidth and no CPU but must be edited by hand after every change; dynamic routing adapts automatically but spends bandwidth on update messages. (Diagram: GeeksforGeeks, "What is Routing?".)*
+
 14. **Name of the Algorithm RIP, OSPF and EIGRP routing protocol.** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 838 (ET: N/A)]*
 
 Answer: The algorithm used by each protocol.
@@ -11585,6 +11775,11 @@ Answer:
    - Link state: "tell everyone what you know about yourself."
    - That single difference explains the rest of the table — the algorithm each can use, the convergence speed, the loop behaviour and the resource cost.
    - EIGRP is a hybrid: distance vector in principle, but its DUAL algorithm and pre-computed feasible successors give it link-state-like convergence.
+
+   Best-path selection
+   ![A router weighing several candidate routes to one destination and choosing the one with the best metric](images/routing-best-path.webp)
+
+   *Distance-vector routers know only what their neighbours tell them (RIP, hop count); link-state routers build a full map of the area and run Dijkstra on it (OSPF, cost). (Diagram: GeeksforGeeks, "What is Routing?".)*
 
 
 19. **OSPF & Dijkstra Algorithm: What is Link-State Advertisement (LSA) used for in OSPF? How does Dijkstra's shortest path algorithm work in OSPF routing?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
@@ -11835,6 +12030,11 @@ Choosing between them
 | Mobility | Wi-Fi or cellular |
 | Remote area, no infrastructure | Satellite |
 
+   The families of transmission media
+   ![Transmission media divided into guided media — twisted pair, coaxial cable and optical fibre — and unguided media such as radio waves, microwaves and infrared](images/transmission-media-types.webp)
+
+   *The first split is guided versus unguided: guided media carry the signal along a physical conductor, unguided media send it through open space. (Diagram: GeeksforGeeks, "Types of Transmission Media".)*
+
 6. **Difference between Guided and Unguided media. Difference between STP and UTP. Why using benefit UTP instead of STP?** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 523 (ET: MIST)]*
 
 Answer:
@@ -11871,6 +12071,11 @@ Answer:
    (c) Why UTP is preferred over STP
    - `Lower cost` (cable + connectors), `easier installation` (thinner, flexible, no grounding scheme needed), `no grounding risk` (a badly earthed STP shield can turn into an antenna or ground loop), `sufficient performance` (twisting alone gives enough noise rejection for 1-10 Gbps in a normal office), and `standard RJ45` tools every technician already has.
    - STP is still preferred where interference is genuinely severe: near motors, welding equipment, X-ray machines, or long runs beside power cables.
+
+   Guided and unguided media
+   ![A classification chart of transmission media showing guided media (twisted pair, coaxial, fibre) on one branch and unguided media (radio, microwave, infrared) on the other](images/transmission-media-types.webp)
+
+   *STP is simply UTP with a metal shield around the pairs, which buys resistance to interference at the cost of money, weight and stiffness. (Diagram: GeeksforGeeks, "Types of Transmission Media".)*
 
 7. **What is the main benefit of broadband transmission system compared to baseband? What is the attenuation of transmission media? Distinguish between twisted pair, co-axial cable and fiber optics in tabular form.** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
 
@@ -11986,6 +12191,11 @@ Answer: (Answered in English, as required for IT topics.)
    - Well suited to CATV and HFC broadband distribution, where it is still in wide use.
 
    - Summary of when each is chosen: fibre for backbone and long distance, twisted pair for the last hundred metres to the desk, coaxial for television and cable-broadband distribution.
+
+   ফাইবারের গঠন
+   ![The cross-section of an optical fibre showing the glass core at the centre, the cladding of lower refractive index around it, and the protective outer jacket](images/optical-fiber-structure.png)
+
+   *আলো কোরের ভেতরে পূর্ণ অভ্যন্তরীণ প্রতিফলনের মাধ্যমে চলে, কারণ ক্ল্যাডিংয়ের প্রতিসরাঙ্ক কোরের চেয়ে কম — এ কারণেই ফাইবারে ক্ষয় কম এবং ব্যান্ডউইথ বেশি। (Diagram: GeeksforGeeks, "Optical Fiber Cable".)*
 
 10. **What happens when you use cables longer than the prescribed length in a network?** *[BOF Assistant Programmer 2022 compact it 732 (ET: MIST)]*
 
@@ -12461,6 +12671,11 @@ Answer:
    - Examples: smart electricity meter, fitness band, smart traffic light, agricultural soil-moisture sensor, remote patient monitor.
    - Benefits are automation, real-time monitoring and better decisions from data. The main concerns are security, privacy and the cost of managing a very large number of devices.
 
+   The layers of an IoT system
+   ![The architecture of an Internet of Things system drawn in layers: sensing devices at the bottom, a network and gateway layer above them, a data processing layer, and the application layer on top](images/iot-architecture.webp)
+
+   *Four layers, bottom to top: **sense** the physical world, **carry** the readings over a network, **process** them, and **present** them to a user or an automated action. (Diagram: GeeksforGeeks, "IoT Architecture".)*
+
 4. **How to work WiMax technology?** *[Mongla Port Authority Assistant Programmer 2023 compact it 571 (ET: N/A)]*
 
 Answer:
@@ -12542,6 +12757,11 @@ Answer:
    - Cloud / data storage and processing — stores the incoming data, runs analytics and machine learning on it.
    - User interface — a mobile app or dashboard where the user sees the data and sends control commands.
    - Security layer — device authentication, encryption and firmware update, which must run across all the layers above.
+
+   The components in place
+   ![An IoT architecture showing the sensor and device layer, the connectivity and gateway layer, the data processing layer and the application layer](images/iot-architecture.webp)
+
+   *The basic components map straight onto those layers — sensors and actuators, connectivity, a gateway, cloud processing, analytics, and the user application. (Diagram: GeeksforGeeks, "IoT Architecture".)*
 
 7. **(a) Write down the features of 4G wireless networks.** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (ICT) 13.09.2022 compact it 695 (ET: N/A)]*
 
@@ -12636,6 +12856,11 @@ Answer:
 | Data rate | Very low | Moderate to high |
 | Topology | Usually fixed after deployment | Changes constantly as nodes move |
 | Example | Soil moisture monitoring in a field | Laptops sharing files directly with no router |
+
+   Wi-Fi in infrastructure mode
+   ![A Wi-Fi basic service set in infrastructure mode: several wireless stations associated with one access point, which connects them onward to the wired network](images/wifi-infrastructure-bss.png)
+
+   *এটিই **infrastructure mode** — সব স্টেশন অ্যাক্সেস পয়েন্টের মাধ্যমে কথা বলে। **Ad hoc** মোডে কোনো অ্যাক্সেস পয়েন্ট থাকে না, ডিভাইসগুলো সরাসরি একে অপরের সঙ্গে যুক্ত হয়। (Diagram: GeeksforGeeks, "Wireless LAN (WLAN)".)*
 
 10. **Call Drop কী? এর কারণ গুলো উল্লেখ করুন।** *[BTRC Sub-Assistant Director (Technical) 2021 compact it 810 (ET: IBA)]*
 
@@ -12752,6 +12977,11 @@ Answer:
     - If idle, wait for a DIFS interval and then a random backoff time before transmitting.
     - Optionally exchange RTS and CTS to reserve the medium.
     - The receiver sends an explicit ACK, since the sender cannot tell by itself whether the frame arrived.
+
+   The wireless cell
+   ![Wireless stations associated with a single access point forming one basic service set, with the access point bridging them to the wired LAN](images/wifi-infrastructure-bss.png)
+
+   *CSMA/CD needs to **hear** a collision while transmitting, which a radio cannot do on its own frequency; and the hidden-terminal problem means two stations may not hear each other at all. So wireless avoids collisions in advance with CSMA/CA instead of detecting them. (Diagram: GeeksforGeeks, "Wireless LAN (WLAN)".)*
 
 15. **Write about 5G disadvantages: (a) Increased High Costs (b) Draining Battery of devices. (c) Increased infrastructure development cost** *[Rupali Bank Limited Assistant Network Engineer (ANE) 2021 compact it 928 (ET: CTI)]*
 
@@ -13111,6 +13341,11 @@ Comparison of TDM, FDM and WDM
    - Synchronous TDM — every source gets a slot in every frame, whether or not it has data. Simple, but empty slots waste bandwidth.
    - Statistical (asynchronous) TDM — slots are given only to sources that actually have data, so an address must be carried with each slot. Far more efficient with bursty traffic.
 
+   The mux and demux pair
+   ![Several input lines feeding a multiplexer that sends their combined traffic over a single link to a demultiplexer, which separates it back into the original lines](images/multiplexing-mux-demux.png)
+
+   *In TDM the multiplexer visits each input in a fixed rotation and takes one slot of data from it, so a channel with nothing to send still burns its slot — that is the weakness synchronous TDM has and statistical TDM fixes. (Diagram: GeeksforGeeks, "Multiplexing in Computer Networks".)*
+
 5. **Describe the different types of Multiplexing.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 554 (ET: BIBM)]*
 
 Answer: Multiplexing is the technique of sending several signals over one shared communication link, so that an expensive medium is used efficiently. The device at the sending end is the MUX and at the receiving end the DEMUX.
@@ -13152,6 +13387,11 @@ Answer: Multiplexing is the technique of sending several signals over one shared
 
    Why multiplexing is used
    - The medium is expensive; one fibre or one radio channel can serve hundreds of users. It cuts cost, uses spectrum efficiently, and makes long-distance links economic.
+
+   What a multiplexer actually does
+   ![A multiplexer combining several separate input channels onto one shared transmission link, and a demultiplexer at the far end splitting the combined signal back into the original separate channels](images/multiplexing-mux-demux.png)
+
+   *One link, many conversations. **FDM** gives each channel its own slice of frequency and they all run at once; **TDM** gives each channel its own slice of time and they take turns; **WDM** is FDM done with wavelengths of light on a fibre. (Diagram: GeeksforGeeks, "Multiplexing in Computer Networks".)*
 
 6. **What technique allows simultaneous transmission of multiple signals across a single data link?** *[BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
 
@@ -13407,6 +13647,11 @@ Answer:
 
    - Example: a T-1 line carries 24 voice channels of 64 kbps each. Frame = 24 × 8 + 1 = 193 bits, sent 8000 times a second, giving 1.544 Mbps.
 
+   Multiplexing in one picture
+   ![A multiplexer merging multiple channels onto one line and a demultiplexer recovering them at the receiving end](images/multiplexing-mux-demux.png)
+
+   *Time Division Multiplexing slices the link into repeating time slots and gives each source one slot per frame. (Diagram: GeeksforGeeks, "Multiplexing in Computer Networks".)*
+
 14. **(a) Distinguish between Frequency Division Multiplexing (FDM) and Time Division Multiplexing (TDM).** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 888 (ET: N/A)]*
 
 Answer:
@@ -13435,6 +13680,11 @@ Answer:
    each user owns a frequency      each user owns a time slot
    ```
    - One-line summary: FDM shares the spectrum permanently, TDM shares the clock in turns. WDM is FDM applied to light, and OFDM is FDM with orthogonal subcarriers that need no guard band.
+
+   FDM against TDM
+   ![A multiplexer and demultiplexer joined by a single shared link, carrying traffic from several input channels](images/multiplexing-mux-demux.png)
+
+   *FDM divides the **bandwidth**, TDM divides the **time**. FDM suits analogue signals, TDM suits digital ones. (Diagram: GeeksforGeeks, "Multiplexing in Computer Networks".)*
 
 15. **TDM math: rate= 1.536 Mbps, message size= 960000, Slot=32, end to end circuit Switch time=800ms, calculate transfer time.** *[Sonali Bank Ltd. Officer IT 2021 compact it 910 (ET: N/A)]*
 
@@ -13756,6 +14006,11 @@ Types of NAT
    - Advantages: conserves public addresses, hides the internal topology, allows internal renumbering without changing anything external, and lets one public address serve hundreds of hosts.
    - Drawbacks: breaks end-to-end connectivity, complicates peer-to-peer applications, VoIP and IPsec, needs application-layer gateways for protocols that embed addresses (FTP, SIP), adds router CPU load and state, and obscures which internal host generated traffic in external logs.
 
+   NAT in a topology diagram
+   ![A NAT router sitting between a private network of hosts with addresses such as 192.168.1.x and the public internet, rewriting the private source address of every outgoing packet into one public address](images/nat-working.webp)
+
+   *Everything on the left of the router is private and invisible from the internet; everything on the right sees only the router's single public address. The translation table is what lets the replies find their way back. (Diagram: GeeksforGeeks, "Network Address Translation (NAT)".)*
+
 4. **Explain NAT? Differenc between IPv4 and IPv6.** *[RAKUB Assistant Network System Engineer 03.11.2023 compact it 549 (ET: BIBM)]*
 
 Answer:
@@ -13901,6 +14156,11 @@ Translation table
    Types
    - Static NAT (one to one, fixed), dynamic NAT (many to a pool) and PAT / NAT overload (many to one, distinguished by port). PAT is what home routers use.
 
+   ছবিসহ ব্যাখ্যা
+   ![A NAT-enabled router translating the private source addresses of an internal LAN into a single public IP address before the packets leave for the internet](images/nat-working.webp)
+
+   *ভেতরের প্রাইভেট ঠিকানা বাইরে যাওয়ার সময় রাউটারের পাবলিক ঠিকানায় বদলে যায়, আর ফেরার পথে অনুবাদ টেবিল দেখে আবার সঠিক কম্পিউটারে পৌঁছে দেওয়া হয়। (Diagram: GeeksforGeeks, "Network Address Translation (NAT)".)*
+
 8. **(b) What is NAT? Mention its advantages.** *[BPSC Workshop Maintenance Engineer (CSE) 2021 compact it 794 (ET: N/A)]*
 
 Answer:
@@ -13973,6 +14233,11 @@ Translation table
 
    Disadvantages worth mentioning
    - Breaks end-to-end connectivity, complicates VoIP, peer-to-peer and IPsec, requires ALGs for FTP and SIP, and adds state and CPU load to the router. IPv6 removes the need for NAT entirely.
+
+   The topology
+   ![A private network behind a NAT router, with the router rewriting internal addresses to one public address on the internet side and keeping a table to reverse the change for replies](images/nat-working.webp)
+
+   *NAT exists because IPv4 ran out of addresses: one public address can serve a whole office. The side effect — hiding the internal hosts — is also a modest security benefit. (Diagram: GeeksforGeeks, "Network Address Translation (NAT)".)*
 
 10. **Why do we need NAT? Draw a topology diagram to explain NAT.** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 841 (ET: N/A)]*
 
@@ -14151,6 +14416,11 @@ Translation table structure
 
    - Key point: the unique `source port` is what allows many internal hosts to share a single public address. Rows 1 and 2 above show two hosts that chose the same internal port, yet the router keeps them separate by allocating different global ports.
 
+   The translation process
+   ![A NAT box rewriting the source IP address of outgoing packets and restoring the original address on the replies, using an address translation table](images/nat-working.webp)
+
+   *Trace one packet across the box in each direction and the whole idea becomes obvious: out goes private→public, back comes public→private, with the table as the memory in between. (Diagram: GeeksforGeeks, "Network Address Translation (NAT)".)*
+
 
 14. **What is Port Address Translation (PAT) and how does it work?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
@@ -14286,6 +14556,11 @@ Answer:
 | Performance | Lowest | Medium | Highest |
 | Example | Keyboard to CPU | Walkie-talkie | Telephone |
 
+   The three transmission modes
+   ![Simplex, half-duplex and full-duplex transmission drawn as arrows between two devices: one arrow in a single direction, two arrows that take turns, and two arrows running at the same time](images/transmission-modes.webp)
+
+   *Simplex is a one-way street, half-duplex is a one-lane bridge taking turns, and full-duplex is a two-lane road with traffic in both directions at once. (Diagram: GeeksforGeeks, "Transmission Modes in Computer Networks".)*
+
 2. **How many types of modes are used in data transferring through networks? Briefly explain those modes. Differentiate between TCP vs UDP.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 338 (ET: BIBM)]*
 
 Answer:
@@ -14345,6 +14620,11 @@ Answer:
    - Transmission medium — the physical path the message travels on. It may be guided such as twisted pair, coaxial cable or optical fibre, or unguided such as radio, microwave or infrared.
    - Protocol — the set of rules both sides agree on. Without a common protocol two connected devices still cannot understand each other, in the same way that two people speaking different languages cannot talk.
 
+   The five components
+   ![The five components of a data communication system — message, sender, receiver, transmission medium and protocol — drawn as a sender and receiver joined by a medium carrying a message under an agreed protocol](images/data-communication-components.png)
+
+   *Remember all five, because the protocol is the one candidates forget: without an agreed set of rules the other four are useless. (Diagram: GeeksforGeeks, "Components of Data Communication System".)*
+
 4. **(a) Differentiate between half-duplex and full duplex transmission.** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 489 (ET: N/A)]*
 
 Answer:
@@ -14374,6 +14654,11 @@ Answer:
 | Example | Keyboard to CPU, TV and radio broadcast, printer | Walkie-talkie, CB radio, hub-based Ethernet | Telephone call, mobile call, switched Ethernet |
 
    - Note on terminology: duplex means two-way. Half duplex is two-way but alternating; full duplex is two-way at the same time. When a question says only duplex, it normally means full duplex.
+
+   তিন ধরনের মোড
+   ![Simplex, half-duplex and full-duplex communication shown as directional arrows between two devices](images/transmission-modes.webp)
+
+   *সিমপ্লেক্স — কেবল একদিকে (টিভি সম্প্রচার); হাফ-ডুপ্লেক্স — দুদিকে, তবে পালা করে (ওয়াকিটকি); ফুল-ডুপ্লেক্স — একই সঙ্গে দুদিকে (টেলিফোন)। (Diagram: GeeksforGeeks, "Transmission Modes in Computer Networks".)*
 
 6. **What is the difference between Synchronous and Asynchronous transmission?** *[CAAB Assistant Maintenance Engineer (AME) 2022 compact it 723 (ET: N/A)], [RAKUB Assistant Network System Engineer 03.11.2023 compact it 550 (ET: BIBM)]*
 
@@ -14444,6 +14729,11 @@ Answer:
    - Receiver — converts the received signal back into data.
    - Destination — takes the data and uses it.
    - The five components in the standard five-part answer are message, sender, receiver, medium and protocol; the block model above shows how they are connected in practice.
+
+   The system drawn out
+   ![A data communication system showing the message travelling from sender to receiver across a transmission medium, governed by a protocol understood by both ends](images/data-communication-components.png)
+
+   *Message, sender, receiver, medium, protocol — five parts, and the diagram is worth as many marks as the description. (Diagram: GeeksforGeeks, "Components of Data Communication System".)*
 
 9. **Write down the Data Communication elements.** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
 
@@ -14528,6 +14818,11 @@ Answer:
     - Receiver — the device that takes the message off the medium and uses it.
     - Transmission medium — the physical channel between them. Guided media are twisted pair, coaxial cable and optical fibre; unguided media are radio wave, microwave and infrared.
     - Protocol — the common set of rules. It fixes the syntax (format of the data), the semantics (meaning of each field) and the timing (when and how fast to send). Two devices connected by a wire still cannot communicate if they do not follow the same protocol.
+
+   পাঁচটি উপাদান
+   ![The five components of a data communication system: message, sender, receiver, transmission medium and protocol](images/data-communication-components.png)
+
+   *বার্তা, প্রেরক, প্রাপক, মাধ্যম ও প্রোটোকল — এই পাঁচটির একটি বাদ গেলেই যোগাযোগ সম্ভব নয়। (Diagram: GeeksforGeeks, "Components of Data Communication System".)*
 
 11. **(খ) Data Communication কত প্রকার? উদাহরণসহ সংক্ষিপ্ত বর্ণনা দিন।** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 704 (ET: N/A)]*
 
@@ -14737,6 +15032,11 @@ Answer:
     By number of receivers
     - Unicast — one to one. Multicast — one to a group. Broadcast — one to all.
 
+   A general model
+   ![A general communication model with a source, transmitter, transmission system, receiver and destination arranged in a line](images/data-communication-components.png)
+
+   *Draw the chain first, then hang the three transmission modes off it — that structure answers both halves of the question. (Diagram: GeeksforGeeks, "Components of Data Communication System".)*
+
 16. **Write down the problem of asynchronous data transmission? How to solve this Problem using synchronous data transmission?** *[WZPDCL Assistant Engineer (CSE) 2019 compact it 1152 (ET: KUET)]*
 
 Answer:
@@ -14772,6 +15072,11 @@ Answer:
 
     Full duplex
     - Both devices can send and receive at the same time, using either two separate paths or one path split by frequency. The capacity is shared between the two directions. Example: telephone call, switched Ethernet.
+
+   Simplex, half duplex and full duplex
+   ![The three transmission modes shown as arrows: one-way for simplex, alternating two-way for half duplex, simultaneous two-way for full duplex](images/transmission-modes.webp)
+
+   *Everyday examples fix them in memory: keyboard to computer, walkie-talkie, telephone. (Diagram: GeeksforGeeks, "Transmission Modes in Computer Networks".)*
 
 ## Data Rate & Channel Capacity (Nyquist, Shannon) (16)
 
@@ -16202,6 +16507,11 @@ Answer:
 
    CRC = 111 and the transmitted message is 11100111
 
+   How CRC works
+   ![A CRC calculation: the sender appends zeros to the data, divides by the generator polynomial using modulo-2 division, and sends the remainder as the CRC; the receiver divides the whole received frame by the same generator and expects a zero remainder](images/crc-working.webp)
+
+   *The whole method is one long binary division. The sender keeps the remainder and sends it along; the receiver repeats the division and a non-zero remainder means the frame was corrupted. (Diagram: GeeksforGeeks, "Modulo 2 Binary Division (XOR or CRC Division)".)*
+
 10. **A telephone line normally has a bandwidth of 3000 Hz (300 to 3300 Hz) assigned for data communication. The SNR is usually 3162. What will be the capacity for this channel?** *[Combined Bank Assistant Programmer 09.06.2023 compact it 497 (ET: N/A)]*
 
 Answer:
@@ -16332,6 +16642,11 @@ Answer:
    - Common standards: **CRC-16** (older serial links), **CRC-32** (Ethernet, ZIP, PNG).
    - CRC only **detects** errors; it cannot correct them. Recovery is by **retransmission**, which is why it is paired with ARQ protocols at the Data Link or Transport layer.
 
+   The technique
+   ![Cyclic redundancy check shown as a modulo-2 binary division of the data by a generator polynomial, with the remainder transmitted as the check bits](images/crc-working.webp)
+
+   *The answer is **CRC — Cyclic Redundancy Check**, and the binary division it uses is modulo-2, which is simply XOR with no carries. (Diagram: GeeksforGeeks, "Modulo 2 Binary Division (XOR or CRC Division)".)*
+
 12. **Explain parity method for error detection. Write down the bit strings of “Delta” using ASCII.** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 (ET: BIBM)]*
 
 Answer:
@@ -16440,6 +16755,11 @@ Answer:
 
     The message that should be transmitted is 11001001011
 
+   The division to perform
+   ![A CRC computation in which the message is shifted left by the degree of the generator polynomial and divided by it modulo 2, the remainder becoming the CRC bits appended to the message](images/crc-working.webp)
+
+   *With generator x³+1 the divisor is `1001`, so three zeros are appended to the message before dividing and the three-bit remainder is what gets transmitted. (Diagram: GeeksforGeeks, "Modulo 2 Binary Division (XOR or CRC Division)".)*
+
 15. **Networking Related Math: (just figure is given)** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
     Answer: *(Only a figure was printed with this question, and it could not be recovered. The three kinds of "figure-based" networking sums that appear in these papers are worked below.)*
@@ -16516,6 +16836,15 @@ Answer:
 | Typical use | Almost all LANs today | Backbone links, WAN cores, wireless mesh |
 
    - Example: an office LAN with PCs connected to a switch is star. Router-to-router links in an ISP backbone are mesh.
+
+   Star against mesh
+   ![A star topology in which every node connects to one central hub](images/topology-star-gfg.webp)
+
+   *In a star, every device has exactly one cable, running to the central hub or switch — cheap and easy to manage, but the hub is a single point of failure. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
+
+   ![A mesh topology in which every node is connected directly to every other node](images/topology-mesh-gfg.webp)
+
+   *In a full mesh, every device is wired to every other device. It survives any single cable failure, but n devices need n(n−1)/2 links, so the cost grows very fast. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
 
 2. **(b) Define network topology and classify it.** *[Cadet College (Combined) Lecturer ICT 11.05.2025 compact it 1446 (ET: N/A)]*
 
@@ -16628,6 +16957,23 @@ Answer:
    - All nodes attach to a single backbone cable via a drop line and tap; both ends carry a terminator to absorb the signal (stop reflection).
    - A transmitted signal travels both directions along the backbone and reaches every node; each node checks the destination MAC and only the match keeps the frame.
    - Since the cable is shared, simultaneous transmissions collide, so bus Ethernet uses CSMA/CD (listen before sending; on collision, stop, random backoff, retry). Only one node transmits at a time, so bandwidth is shared and performance drops as nodes are added — why bus topology is obsolete today.
+
+   The four topologies drawn out
+   ![A bus topology in which all nodes tap into one shared backbone cable](images/topology-bus-gfg.webp)
+
+   *Bus — one shared backbone. Cheapest to lay, but a single break in the backbone takes the whole network down. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
+
+   ![A ring topology in which nodes are connected in a closed loop and data travels from one node to the next](images/topology-ring-gfg.webp)
+
+   *Ring — a closed loop, with data passed from neighbour to neighbour in one direction. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
+
+   ![A star topology in which every node has its own cable to a central hub or switch](images/topology-star-gfg.webp)
+
+   *Star — every node on its own cable to a central device, which is why one failed cable affects only one machine. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
+
+   ![A tree topology in which several star groups are connected to a common backbone, forming a hierarchy](images/topology-tree-gfg.webp)
+
+   *Tree — stars joined to a backbone, giving a hierarchy that scales well across floors and buildings. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
 
 5. **What is Personal Area Network? What is needed component and explain?** *[Mongla Port Authority Assistant Programmer 2023 compact it 572 (ET: N/A)]*
 
@@ -16939,6 +17285,27 @@ Answer:
       - Mesh Topology: Every device connects via dedicated point-to-point links to other devices (Full mesh: `n*(n-1)/2` links; Partial mesh). Offers highest redundancy, fault tolerance, and security, but requires expensive cabling.
       - Tree (Hierarchical) Topology: Combines multiple star topologies connected to a central bus backbone in a parent-child hierarchy. Scalable and easy to manage hierarchically.
       - Hybrid Topology: Combination of two or more distinct topologies (e.g., Star-Bus or Star-Ring) used in enterprise networks.
+
+   The common topologies
+   ![A bus topology with all nodes attached to a single backbone cable](images/topology-bus-gfg.webp)
+
+   *Bus: one backbone, terminators at both ends, cheap but fragile. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
+
+   ![A ring topology with nodes joined in a closed circular path](images/topology-ring-gfg.webp)
+
+   *Ring: data circulates in one direction; a token often controls who may transmit. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
+
+   ![A star topology with all nodes cabled to one central hub](images/topology-star-gfg.webp)
+
+   *Star: the most common layout in real offices today. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
+
+   ![A mesh topology with a direct link between every pair of nodes](images/topology-mesh-gfg.webp)
+
+   *Mesh: maximum reliability at maximum cost — used for backbones, not for desks. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
+
+   ![A tree topology in which star-connected groups hang from a shared backbone](images/topology-tree-gfg.webp)
+
+   *Tree: a hierarchy of stars, which is how most campus networks are actually built. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
 
 ## IPv6 Addressing (15)
 
@@ -17422,6 +17789,11 @@ Answer:
    - Application quality. Voice, video and trading applications depend on low jitter, not only on low delay. A stable 100 ms is far better than a delay swinging between 20 ms and 150 ms, because the playout buffer can be kept small.
    - Fairness. When all flows see a similar stable RTT they converge to a fair share; flows with very different RTTs are treated unfairly by standard TCP.
 
+   Stop-and-wait, the simplest flow control
+   ![A stop-and-wait exchange in which the sender transmits one frame and then waits for its acknowledgement before sending the next, with a timeout causing retransmission if the acknowledgement is lost](images/stop-and-wait-arq.png)
+
+   *Flow control protects the **receiver** from being overrun; congestion control protects the **network** from being overloaded. Stop-and-wait is flow control at its simplest — one frame outstanding at a time, which is safe but wastes the link on a long path. (Diagram: GeeksforGeeks, "Stop and Wait ARQ".)*
+
 3. **(খ) Congestion কী? Network-এ কীভাবে Congestion নিয়ন্ত্রণ করা যায়? আলোচনা করুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 415 (ET: N/A)]*
 
 Answer:
@@ -17447,6 +17819,11 @@ Answer:
    - Load shedding and priority dropping — discard the least important packets when the queue is already full.
 
    - Avoid confusing it with flow control: congestion control protects the network, flow control protects the receiver.
+
+   কনজেশন নিয়ন্ত্রণের একটি পদ্ধতি
+   ![The leaky bucket algorithm shown as a bucket with a hole: bursty traffic pours in at the top and leaves at a fixed, smooth rate through the hole at the bottom, with overflow discarded](images/leaky-bucket.webp)
+
+   *লিকি বাকেট অ্যালগরিদম বার্স্টি ট্রাফিককে একটি স্থির হারে বের করে দেয়; বালতি ভরে গেলে বাড়তি প্যাকেট ফেলে দেওয়া হয়। (Diagram: GeeksforGeeks, "Leaky Bucket Algorithm".)*
 
 4. **Unit of data link layer?** *[BCC Assistant Programmer 11.11.2023 compact it 547 (ET: N/A)]*
 
@@ -17595,6 +17972,11 @@ Answer:
 
    - To use the link fully the window would need to be N ≥ (Tt + 2Tp) / Tt = 450/50 = 9 packets.
 
+   The sliding window idea
+   ![A sliding window protocol in which several frames may be sent before any acknowledgement arrives, the window moving forward as acknowledgements come back](images/stop-and-wait-arq.png)
+
+   *Stop-and-wait keeps exactly one frame in flight; a sliding window keeps a whole window of them, which is what fills a long, fast link. The useful measure is the **bandwidth-delay product** — how many bits the link can hold at once. (Diagram: GeeksforGeeks, "Stop and Wait ARQ".)*
+
 8. **What is the piggybacking and MAC Address?** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 921 (ET: N/A)]*
 
 Answer:
@@ -17636,6 +18018,11 @@ Answer:
    - Explicit Congestion Notification (ECN), which marks packets instead of dropping them.
    - Random Early Detection (RED) at the router, dropping a few packets before the queue is full.
    - Load shedding, discarding low-priority packets when the queue is already full.
+
+   ট্রাফিক শেপিং
+   ![The leaky bucket algorithm: irregular incoming traffic is buffered in a bucket and released at a constant output rate, with anything beyond the bucket's capacity dropped](images/leaky-bucket.webp)
+
+   *কনজেশন নিয়ন্ত্রণের দুটি পরিচিত অ্যালগরিদম — **লিকি বাকেট** (সব সময় স্থির হার) ও **টোকেন বাকেট** (জমানো টোকেন থাকলে বার্স্ট অনুমোদিত)। (Diagram: GeeksforGeeks, "Leaky Bucket Algorithm".)*
 
 10. **Two OSI layers which known as “flow Control” which are those? Write them and explain.** *[Bangladesh Bank Assistant Programmer 2019 compact it 1156 (ET: DU)]*
 
@@ -17725,6 +18112,11 @@ Answer:
         - Non-Designated / Blocking Port (BP): Redundant ports placed into blocking mode to break the loop.
       - Topology Pruning: Logically blocks redundant paths while keeping them in standby. If an active link fails, STP recalculates and unblocks the standby port automatically.
 
+   Why STP is needed
+   ![A switched network in which a root bridge has been elected and one port on the redundant path has been placed in the blocking state, breaking the physical loop while keeping it available as a backup](images/stp-root-bridge.jpg)
+
+   *A loop in a switched LAN causes a broadcast storm, because frames have no TTL at Layer 2. STP elects a root bridge and blocks just enough ports to leave a single active path — and unblocks them if a link fails. (Diagram: GeeksforGeeks, "Spanning Tree Protocol".)*
+
 14. **Excessive broadcast traffic in LAN. What is the cause and solution?** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
     Answer: Excessive broadcast traffic in a LAN (often escalating into a broadcast storm) occurs when broadcast frames consume excessive bandwidth and switch CPU cycles, degrading network performance.
@@ -17770,6 +18162,11 @@ Answer:
     - Result:
       - Stop-and-Wait Efficiency = 1.575%
       - Minimum window size for 100% efficiency = 64 frames.
+
+   Why the delay matters
+   ![A diagram of the bandwidth-delay product: the link visualised as a pipe whose capacity in bits equals the data rate multiplied by the round-trip propagation delay](images/bandwidth-delay-product.png)
+
+   *Think of the link as a pipe. Bandwidth is how wide it is, propagation delay is how long it is, and their product is how many bits it holds. A satellite hop is a very long pipe, so stop-and-wait leaves it almost empty. (Diagram: GeeksforGeeks, "Bandwidth-Delay Product".)*
 
 ## Physical Layer & Optical Fiber (Attenuation & Power Budget) (13)
 
@@ -17890,6 +18287,11 @@ Answer:
    - Electrically isolated, so it is safe near high-voltage lines.
    - Drawbacks: the glass is brittle, splicing needs skilled work and a fusion splicer, and the equipment cost is higher than copper.
 
+   ক্যাবলের গঠন
+   ![The layered structure of a fibre optic cable: the glass core at the centre, the cladding surrounding it, a buffer coating, strength members and the outer jacket](images/optical-fiber-structure.png)
+
+   *মাঝখানে **কোর**, তার চারপাশে কম প্রতিসরাঙ্কের **ক্ল্যাডিং**, তারপর সুরক্ষার জন্য **বাফার ও জ্যাকেট** — এই গঠনই পূর্ণ অভ্যন্তরীণ প্রতিফলন সম্ভব করে। (Diagram: GeeksforGeeks, "Optical Fiber Cable".)*
+
 5. **Write down the Working principle of Optical Fibre.** *[MGMCL Assistant Manager (ICT) 20.05.2022 compact it 649 (ET: BUET)]*
 
 Answer:
@@ -17913,6 +18315,11 @@ Answer:
    - The light travels down the core by total internal reflection.
    - At the far end a photodiode (PIN or APD) converts the light back into an electrical signal.
    - For long links, optical amplifiers such as EDFA or regenerators are placed along the route to make up for attenuation.
+
+   The working principle
+   ![A fibre optic cable in cross-section, showing light bouncing along the core by total internal reflection because the cladding has a lower refractive index](images/optical-fiber-structure.png)
+
+   *Light entering the core at less than the critical angle is reflected back in rather than escaping, so it zig-zags the whole length of the fibre instead of leaking away. (Diagram: GeeksforGeeks, "Optical Fiber Cable".)*
 
 6. **Define the attenuation and dispersion in an optical fiber. Draw the block diagram of a long-haul optical fiber communication system.** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 675 (ET: N/A)]*
 
@@ -17992,6 +18399,11 @@ Answer:
    - Data encoding is normally on-off keying: light present means binary 1, light absent means binary 0. The laser switches billions of times per second.
    - Transmission steps: electrical data → laser or LED converts it to light → light travels by total internal reflection → optical amplifiers restore power on long routes → photodiode converts the light back to an electrical signal → the receiver circuit regenerates the bits.
    - Many wavelengths can be sent down the same fiber at the same time using WDM, which multiplies the capacity without laying more cable.
+
+   How the light is guided
+   ![The core and cladding of an optical fibre, with a light ray undergoing repeated total internal reflection at the boundary between them](images/optical-fiber-structure.png)
+
+   *Single-mode fibre has a very narrow core and carries one ray path, which is why it goes furthest; multimode fibre has a wide core, many paths, and therefore modal dispersion. (Diagram: GeeksforGeeks, "Optical Fiber Cable".)*
 
 8. **How can you do fix the signal attenuation problems?** *[BOF Assistant Programmer 2022 compact it 734 (ET: MIST)]*
 
@@ -18451,6 +18863,23 @@ Answer:
    - If the lease expires with no answer, the client gives up the address and restarts with DHCPDISCOVER.
    - DHCPRELEASE is sent when the client shuts down cleanly, returning the address to the pool.
    - If the server is on another subnet, a DHCP relay agent on the router forwards the broadcast to it, because routers do not pass broadcasts.
+
+   The DORA exchange
+   ![Step one of DHCP: the client broadcasts a DHCP DISCOVER message looking for any DHCP server on the network](images/dhcp-1-discover.webp)
+
+   ***D — Discover.** The client has no address yet, so it must broadcast. (Diagram: GeeksforGeeks, "Dynamic Host Configuration Protocol (DHCP)".)*
+
+   ![Step two of DHCP: a server replies with a DHCP OFFER containing an available IP address and the lease terms](images/dhcp-2-offer.webp)
+
+   ***O — Offer.** Any server that heard the discover may offer an address. (Diagram: GeeksforGeeks, "Dynamic Host Configuration Protocol (DHCP)".)*
+
+   ![Step three of DHCP: the client broadcasts a DHCP REQUEST naming the offer it has chosen to accept](images/dhcp-3-request.webp)
+
+   ***R — Request.** The request is still a broadcast, so the servers whose offers were refused learn to release the addresses they had reserved. (Diagram: GeeksforGeeks, "Dynamic Host Configuration Protocol (DHCP)".)*
+
+   ![Step four of DHCP: the chosen server sends a DHCP ACK confirming the lease, after which the client may use the address](images/dhcp-4-ack.webp)
+
+   ***A — Acknowledge.** Only after the ACK may the client use the address, and the lease timer starts running. (Diagram: GeeksforGeeks, "Dynamic Host Configuration Protocol (DHCP)".)*
 
 7. **What is APIPA?** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 840 (ET: N/A)]*
 
@@ -19043,6 +19472,11 @@ Answer:
 
    - Note the direction rule: SMTP is a push protocol and is used for every hop up to the receiver's mailbox. POP3 and IMAP are pull protocols and are used only for the last step, from the mailbox to the reader.
 
+   The path an email takes
+   ![An email travelling from the sender's client to the sender's mail server by SMTP, on to the recipient's mail server by SMTP, and finally pulled down to the recipient's client by POP3 or IMAP](images/smtp-model.webp)
+
+   *SMTP pushes mail **out and across**; POP3 and IMAP pull it **down** to the reader. That is why an email needs two different protocols to complete its journey. (Diagram: GeeksforGeeks, "Simple Mail Transfer Protocol (SMTP)".)*
+
 2. **Difference between: (i) SMTP and SNMP (ii) HTTP and HTTPs** *[RAKUB Assistant Network System Engineer 03.11.2023 compact it 550 (ET: BIBM)]*
 
 Answer:
@@ -19071,6 +19505,11 @@ Answer:
 | Browser display | Marked "Not secure" | Padlock icon |
 | Speed | Slightly faster, no handshake | A small handshake cost, now negligible with TLS 1.3 and HTTP/2 |
 | Use | Obsolete for real sites | Required for login, payment, and in practice for every site today |
+
+   A request and its response
+   ![An HTTP exchange in which the browser sends a request message with a method, a URL and headers, and the server returns a response message with a status code, headers and the page body](images/http-request-response.webp)
+
+   *HTTP is request–response and stateless. **HTTPS is the same protocol wrapped in TLS**, so the request and response are encrypted in transit and the server's certificate proves who it is. (Diagram: GeeksforGeeks, "HTTP Full Form".)*
 
 3. **Which protocol is used for email received?** *[BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
 
@@ -19387,6 +19826,11 @@ Answer:
     - Message transfer — DATA begins the message; the headers and body follow and are ended by a line containing only a full stop.
     - Close — the server accepts with code 250 and the sender sends QUIT.
     - Before all this, the sending server queries DNS for the MX record of the recipient's domain to find which server to contact. If that server is unreachable the mail stays in the queue and delivery is retried for several days.
+
+   How SMTP works
+   ![The SMTP model showing the user agent, the sending mail transfer agent, the receiving mail transfer agent and the recipient's mailbox, with SMTP used on both hops between the servers](images/smtp-model.webp)
+
+   *SMTP is a push protocol and uses port 25 between servers (587 for submission from a client). POP3 uses 110 and IMAP 143, both of them pull protocols. (Diagram: GeeksforGeeks, "Simple Mail Transfer Protocol (SMTP)".)*
 
 ## Application Layer & Well-Known Port Numbers (6)
 
@@ -19872,6 +20316,11 @@ Answer:
 
    - Other classifications worth a line: by architecture there is client-server and peer-to-peer; by medium there is wired and wireless; and a VPN is a private network built over a public one.
 
+   Sampling and quantisation
+   ![An analogue signal being sampled at regular intervals and each sample rounded to the nearest quantisation level before being coded into bits](images/pcm-quantization.png)
+
+   *Pulse amplitude modulation stops after the first step — the pulses still have continuously variable heights. PCM goes on to quantise and encode them, which is what makes the result truly digital. (Diagram: GeeksforGeeks, "Pulse Code Modulation (PCM)".)*
+
 6. **Consider an audio signal with spectral component limited to the frequency band to 3300Hz. Assume that a sampling rate of 8000s/s with be used to generate a signal power to average needs to be 30dB.** *[NWPGCL Assistant Engineer (CSE) 2019 compact it 1154 (ET: RUET)]*
    a) What the minimum number of bit per sample?
    b) Calculate the minimum channel bandwidth required for transmission of such a PCM signal.
@@ -19934,6 +20383,11 @@ Answer:
 
    - If a multilevel scheme with L levels were used, the bandwidth would fall to B = R / (2 log2 L); for example 4 levels would need only 10 kHz.
 
+   The three steps of PCM
+   ![Pulse code modulation shown as sampling an analogue waveform at regular intervals, quantising each sample to the nearest allowed level, and encoding each level as a binary code word](images/pcm-quantization.png)
+
+   *Sample → quantise → encode. Sampling must obey Nyquist (at least twice the highest frequency); quantising is where the irreversible error, called quantisation noise, is introduced. (Diagram: GeeksforGeeks, "Pulse Code Modulation (PCM)".)*
+
 ## Switching Techniques (Circuit vs Packet Switching) (5)
 
 1. **Why is packet switching more suitable for internet communication?** *[NPCBL Sub Assistant Engineer: Cyber Security Analyst Date: 11 July 2026 (ET: N/A)]*
@@ -19974,6 +20428,11 @@ Answer:
    - It joins together links of very different speeds and technologies, which a single reserved circuit cannot do.
    - Modern note: even voice has moved onto packet switching as VoIP, because the efficiency gain outweighs the loss of guaranteed delay, and QoS mechanisms restore enough predictability.
 
+   How circuit switching works
+   ![A circuit-switched network in which a dedicated end-to-end path is reserved through the intermediate switches for the whole duration of the call](images/circuit-switching.webp)
+
+   *The whole path is booked in advance and held even while nobody is speaking. Packet switching reserves nothing: each packet is forwarded independently and the line is shared, which is why the internet is packet-switched. (Diagram: GeeksforGeeks, "Circuit Switching in Computer Network".)*
+
 3. **(c) Compare circuit switching and packet switching.** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1353 (ET: N/A)]*, *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 72]]*
 
 Answer:
@@ -19991,6 +20450,11 @@ Answer:
 | Charging model | By connection time | By volume of data |
 | Suitable for | Continuous, constant-rate traffic such as voice | Bursty data traffic |
 | Example | PSTN telephone call | Internet, email, web |
+
+   The circuit-switched path
+   ![A reserved physical path running through several switches from the calling party to the called party, held for the entire conversation](images/circuit-switching.webp)
+
+   *Circuit switching gives a guaranteed, constant data rate but wastes capacity when the line goes quiet; packet switching uses every idle moment but gives no guarantee of delay. (Diagram: GeeksforGeeks, "Circuit Switching in Computer Network".)*
 
 4. **Do you prefer packet switching compared to circuit switching in communication network? If Yes, why? How does packet switching work step by step? What applications use packet switching?** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 536 (ET: MIST)]*
 
@@ -20267,6 +20731,11 @@ Answer:
    - Disadvantages: every fragment carries a full header, so overhead rises, and the small fragment size is kept even on later networks with a large MTU.
    - IP uses non-transparent fragmentation.
 
+   Fragmentation in one picture
+   ![A large IP datagram being split into smaller fragments as it crosses a network with a smaller MTU, each fragment carrying the same identification field with its own offset and a more-fragments flag](images/ip-fragmentation.webp)
+
+   *Three header fields do all the work: **Identification** says which original datagram a fragment belongs to, **Fragment Offset** says where it goes, and the **More Fragments** flag says whether another one follows. (Diagram: GeeksforGeeks, "Fragmentation in IP".)*
+
 2. **(b) Describe briefly the TCP/IP tunneling using appropriate diagram.** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 482 (ET: N/A)]*
 
 Answer:
@@ -20323,6 +20792,11 @@ Answer:
    - Advantage: two private networks behave as if directly connected, and with IPsec the traffic is also encrypted.
    - Disadvantage: the extra headers reduce the usable MTU, which often causes fragmentation, and encapsulation adds processing overhead.
 
+   Tunnelling
+   ![An IPv6 packet encapsulated inside an IPv4 packet so that it can cross an IPv4-only network, and decapsulated again at the far end of the tunnel](images/ipv6-tunneling.webp)
+
+   *A tunnel is simply one packet carried inside another. The outer header gets it across the foreign network; the far end strips the outer header and the original packet continues as if nothing had happened. (Diagram: GeeksforGeeks, "Tunneling in Computer Networks".)*
+
 3. **Why network need packet fragmentation? Define different types of packet fragmentation with necessary diagram.** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 666 (ET: N/A)]*
 
 Answer:
@@ -20353,6 +20827,11 @@ Answer:
    - IP uses non-transparent fragmentation. Three header fields make it work: Identification, which is the same in every fragment of one packet; Fragment Offset, which gives the position in units of 8 bytes; and the MF (More Fragments) flag, which is 1 in every fragment except the last.
    - If the DF (Do not Fragment) bit is set, the router drops the packet instead and returns an ICMP "fragmentation needed" message, which is how Path MTU Discovery works.
    - IPv6 removed router fragmentation completely; only the source host may fragment.
+
+   Why fragmentation happens
+   ![An IP packet larger than a link's maximum transmission unit being divided into several smaller fragments, each with its own header and offset](images/ip-fragmentation.webp)
+
+   *In **transparent** fragmentation the next router reassembles the pieces, so the rest of the path never knows; in **non-transparent** fragmentation they stay fragmented until the final destination, which is what IPv4 on the internet actually does. (Diagram: GeeksforGeeks, "Fragmentation in IP".)*
 
 4. **Suppose a 22-byte packet is to be transmitted through a network of \text{MTU} = 3\text{ byte}. The elementary fragment size is 1\text{ byte}. Show the segment numbering of the above packet. Packet number is 217.** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 667 (ET: N/A)]*
 
@@ -20433,6 +20912,11 @@ Answer:
    - Examples: LEO — Starlink, OneWeb, Iridium; MEO — GPS, Galileo, GLONASS; GEO — Bangabandhu-1, Intelsat, most TV broadcast satellites; HEO — the Russian Molniya series.
    - The trade-off in one line: the higher the orbit, the fewer satellites needed but the greater the delay and the launch cost.
 
+   What is inside a satellite
+   ![The main subsystems of a communication satellite: the transponder and antenna subsystem, the power subsystem with its solar panels and batteries, the attitude and orbit control subsystem, and telemetry, tracking and command](images/satellite-subsystem.png)
+
+   *An **active** satellite carries a transponder and amplifies the signal before retransmitting it; a **passive** satellite merely reflects whatever hits it. Every modern communication satellite is active. (Diagram: GeeksforGeeks, "Satellite Communication".)*
+
 3. **Satellite ভিত্তিক যোগাযোগের একটি অসুবিধা লিখুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 825 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.)
@@ -20485,6 +20969,11 @@ Answer:
    - The reason: a GEO satellite at 35,786 km sees about 42 percent of the globe, so three footprints overlap and cover all of it except the polar regions above roughly 75 degrees latitude.
    - To include the poles as well, a fourth satellite or a separate polar or highly elliptical orbit system is needed.
    - A LEO system needs far more — Iridium uses 66 satellites and Starlink uses thousands — because each LEO satellite covers a much smaller area and passes overhead in only a few minutes.
+
+   The satellite itself
+   ![A communication satellite's subsystems — antennas and transponders, power supply, attitude control, and telemetry tracking and command](images/satellite-subsystem.png)
+
+   *Three geostationary satellites spaced 120° apart give near-global coverage, leaving only the extreme polar regions uncovered — which is why polar-orbit constellations exist. (Diagram: GeeksforGeeks, "Satellite Communication".)*
 
 ## Analog Modulation & Radio Receivers (3)
 
@@ -20591,6 +21080,15 @@ Answer:
    (c) Lower interference — FM
    - Most natural and man-made interference, such as lightning and motor sparks, is amplitude noise, which FM ignores. FM also has the capture effect, where the stronger of two signals on the same channel completely suppresses the weaker one, so no mixing is heard.
 
+   AM against FM
+   ![Amplitude modulation: the amplitude of the carrier wave follows the shape of the message signal while its frequency stays constant](images/modulation-am.png)
+
+   *In **AM** the message rides on the carrier's **height**. That makes AM simple and long-ranged, but noise also changes amplitude, so AM is noisy. (Diagram: GeeksforGeeks, "Types of Modulation".)*
+
+   ![Frequency modulation: the frequency of the carrier wave varies with the message signal while its amplitude stays constant](images/modulation-fm.png)
+
+   *In **FM** the message rides on the carrier's **frequency**, and the amplitude is ignored at the receiver — which is exactly why FM sounds clean. FM needs more bandwidth in exchange. (Diagram: GeeksforGeeks, "Types of Modulation".)*
+
 3. **A sinusoidal modulating waveform of amplitude 5V and frequency of 2 kHz is applied to FM generator, which has a frequency sensitivity of 40Hz/volt. Calculate the frequency deviation, modulation index and bandwidth.** *[BOF Assistant Programmer 2022 compact it 734 (ET: MIST)]*
 
 Answer:
@@ -20661,6 +21159,11 @@ Answer:
 
    - Short way to state it: FHSS dodges interference by changing frequency; DSSS survives interference by spreading the signal so thin that the interference cannot destroy it.
 
+   Direct-sequence spread spectrum
+   ![A DSSS transmitter block diagram in which the data stream is multiplied by a high-rate pseudo-noise chipping code before modulation, spreading the signal across a wide band](images/dsss-block.png)
+
+   *DSSS spreads the signal by multiplying it with a fast chipping code, so it occupies a wide band continuously. FHSS instead keeps a narrow band but **hops** it from frequency to frequency on a schedule both ends know. (Diagram: GeeksforGeeks, "Spread Spectrum".)*
+
 3. **What is CDMA? Briefly explain.** *[BREB Assistant Junior Engineer (IT) 2019 compact it 1122 (ET: BREB)]*
 
 Answer:
@@ -20677,6 +21180,11 @@ Answer:
    - Advantages: high capacity, built-in security because the code is needed to decode, soft handover, resistance to interference and multipath, and no hard limit on the number of users.
    - Disadvantages: the near-far problem needing strict power control, self-interference as the load grows, and more complex and costly handsets.
    - Used in IS-95 and CDMA2000 cellular networks, in the WCDMA air interface of 3G, and in GPS.
+
+   How the spreading works
+   ![The direct-sequence spread spectrum chain: data multiplied by a pseudo-random chip sequence, then modulated onto the carrier and transmitted over a wide bandwidth](images/dsss-block.png)
+
+   *CDMA is DSSS used for multiple access: every user gets a different, mutually orthogonal code, so all of them can transmit on the same frequency at the same time and each receiver recovers only its own. (Diagram: GeeksforGeeks, "Spread Spectrum".)*
 
 ## Line Coding & Digital Encoding (2)
 
@@ -20722,6 +21230,11 @@ Answer:
 ```
    - Only one polarity is used, which is why it is called unipolar. The return to zero in every 1 gives some self-synchronisation, but a long run of 0s still gives no transition at all, and the scheme has a large DC component and poor bandwidth efficiency.
 
+   The waveforms
+   ![Line coding waveforms for an example bit stream shown one above the other for NRZ, RZ, Manchester and differential Manchester encoding](images/line-coding.png)
+
+   *Draw the bit stream along the top as a ruler, then draw each scheme beneath it so the transitions line up with the bit boundaries. (Diagram: GeeksforGeeks, "Line Coding".)*
+
 2. **What is Line coding? What is the different line coding techniques?** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 869-870 (ET: N/A)]*
 
 Answer:
@@ -20751,6 +21264,11 @@ Answer:
 | Multitransition | MLT-3 | Cycles through three levels; used in 100BASE-TX Ethernet |
 
    - Practical examples: Manchester in classic 10 Mbps Ethernet, MLT-3 with 4B/5B in 100BASE-TX, AMI in T1 lines, and 2B1Q in ISDN.
+
+   The common line codes
+   ![Several line coding schemes drawn as voltage waveforms for the same bit stream: unipolar NRZ, polar NRZ-L and NRZ-I, RZ, Manchester and differential Manchester](images/line-coding.png)
+
+   *Compare the schemes on three points: is there a DC component, can the receiver recover the clock from the signal, and how much bandwidth does it need. Manchester wins on clock recovery and loses on bandwidth. (Diagram: GeeksforGeeks, "Line Coding".)*
 
 ## Address Resolution (ARP & RARP) (2)
 
@@ -20800,6 +21318,11 @@ Answer:
    - ARP has no authentication, so ARP spoofing is possible, where an attacker claims to own the gateway's IP and intercepts traffic. Dynamic ARP Inspection and static entries are the defences.
    - Note on layer: ARP sits between layer 3 and layer 2. It is usually grouped with the network layer in the TCP/IP suite because it serves IP, and IPv6 replaces it with the Neighbor Discovery Protocol.
 
+   How ARP finds a MAC address
+   ![A host broadcasting an ARP request asking which machine owns a given IP address, and the owning machine replying directly with its MAC address](images/arp-overview.webp)
+
+   *The request is a **broadcast** — every machine on the LAN hears it — but the reply is a **unicast** straight back to the asker. The result is stored in the ARP cache so the question need not be asked again for a while. (Diagram: GeeksforGeeks, "What is ARP (Address Resolution Protocol)?".)*
+
 2. **What is ARP? Briefly explain ARP.** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 841-842 (ET: N/A)]*
 
 Answer:
@@ -20821,6 +21344,11 @@ Answer:
    - Inverse ARP — used in Frame Relay to find the IP at the far end of a virtual circuit.
 
    - Security note: ARP has no authentication, so ARP spoofing or poisoning lets an attacker impersonate the gateway and mount a man-in-the-middle attack. IPv6 does not use ARP; it uses the Neighbor Discovery Protocol instead.
+
+   ARP in one picture
+   ![An ARP request broadcast across a local network and the matching ARP reply returned by the host that owns the requested IP address](images/arp-overview.webp)
+
+   *ARP maps **IP to MAC**; RARP does the reverse and maps MAC to IP. Remember which way round each one goes. (Diagram: GeeksforGeeks, "What is ARP (Address Resolution Protocol)?".)*
 
 ## VLANs & Subnetting Comparison (2)
 
@@ -20871,6 +21399,11 @@ Answer:
 | Security | Weaker — anyone plugging into the port joins that VLAN | Stronger — the device or user must be recognised first |
 | Typical use | Most small and medium networks | Large campuses, hot-desking offices, BYOD and guest networks |
 
+   VLANs on one switch
+   ![A single physical switch carrying two VLANs, with ports assigned to different VLAN IDs so that the hosts in one VLAN cannot reach the other without a router](images/vlan-configuration.webp)
+
+   *A VLAN splits one physical switch into several logical switches. Broadcast traffic stays inside its own VLAN, and traffic between VLANs must pass through a router or a Layer-3 switch. (Diagram: GeeksforGeeks, "Virtual LAN (VLAN)".)*
+
 ## High Availability & Redundancy Protocols (VRRP, HSRP) (1)
 
 1. **State the network protocol of VRRP?** *[DESCO Sub-Assistant Engineer 20.06.2025 compact it 1359 (ET: BUET)]*
@@ -20891,3 +21424,8 @@ Answer:
    Comparison with HSRP
    - HSRP is Cisco proprietary, uses UDP port 1985 and multicast 224.0.0.2, and calls its roles Active and Standby.
    - VRRP is the open standard equivalent and works across vendors. GLBP is a third option that also load balances across the gateways.
+
+   How a virtual gateway works
+   ![Two routers sharing one virtual IP address as the default gateway for a LAN, with the active router answering for it and the standby router taking over if the active one fails](images/hsrp-virtual-ip.png)
+
+   *The hosts are configured with a **virtual** gateway address that does not belong to either router. Whichever router is active owns that address; if it dies, the standby claims it and the hosts notice nothing. VRRP is the open standard, HSRP the Cisco equivalent. (Diagram: GeeksforGeeks, "Hot Standby Router Protocol (HSRP)".)*
