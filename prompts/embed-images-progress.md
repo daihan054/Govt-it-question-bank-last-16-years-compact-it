@@ -1,0 +1,94 @@
+# RESUME STATE — embedding images into `all-previous-year-answer/written-answers/`
+
+*If context was lost, trust this file over any recollection.*
+
+## The task (user instruction)
+
+> "shob gula written answers er jegula te image add kora dorkar shegula te image
+> add koro. Read the answer and fetch relevant image from internet then embed.
+> Looping mechanism is same as above, md file → work → commit → push → update
+> progress → next md file."
+
+Read every answer in `all-previous-year-answer/written-answers/`. Wherever a real
+diagram would make the answer easier to understand, source that diagram and embed
+it. One file at a time: work → verify → commit → push → update this file → next.
+
+## Rules (inherited from CLAUDE.md and the elaboration plan)
+
+- **Images are downloaded locally** into `all-previous-year-answer/written-answers/images/`
+  and referenced as `images/<name>.<ext>`. **Never** an `https://` image source.
+- **`hand-note/images/` is checked first** — 331 GfG images are already downloaded
+  and verified there, and the topics overlap heavily. Copy rather than re-download.
+- **Only generic concept diagrams get an image.** A structure that belongs to one
+  exam question (that question's own ER diagram, its own K-map, its own array)
+  stays as the markdown table or ASCII figure it already is.
+- **Never embed a wrong-but-available image** just to have one.
+- Markdown shape (house convention, 3-space indent to match the answer body):
+
+```
+   <short lead-in line>
+   ![<full descriptive sentence of what the diagram shows>](images/<name>.webp)
+
+   *<teaching caption>. (Diagram: GeeksforGeeks, "<article title>".)*
+```
+
+- **Hard invariants:** question lines byte-identical to baseline `238df65`;
+  no `^\d+\.\s` at column 0 inside an answer (Bengali digits count too);
+  code fences balanced; headings, counts and TOC untouched.
+- **Commits:** `git commit -m "<chapter>.md" -m "Committed by Daihan"`, then push.
+  No Claude/AI attribution anywhere.
+
+## Tooling (scratchpad)
+
+| Script | Use |
+|---|---|
+| `gfg.sh <article-url>` | list full-size `media.geeksforgeeks.org` asset URLs on a GfG page |
+| `dl.sh <url> <dest>` | download with referer, verify it really is an image, else delete |
+| `insert_img.py <md> <spec>` | insert blocks anchored on a unique existing line (`<<<AFTER <line prefix>`) |
+| `verify_answers.py 238df65 <file>` | full invariant check incl. every `images/…` resolving |
+
+## Progress
+
+- Images in `written-answers/images/` at start: **75**
+- Image references at start: **136**, in 7 of 24 files
+
+| # | File | Q | imgs before | imgs after | status |
+|---|---|---:|---:|---:|---|
+| 1 | computer-networks.md | 565 | 0 | **110** | done |
+| 2 | data-structure.md | 103 | 0 | | **doing** |
+| 3 | dld.md | 158 | 0 | | todo |
+| 4 | oop.md | 131 | 0 | | todo |
+| 5 | web-technology.md | 79 | 0 | | todo |
+| 6 | algorithm.md | 146 | 0 | | todo |
+| 7 | microprocessor-and-computer-architecture.md | 141 | 0 | | todo |
+| 8 | c-programming.md | 303 | 0 | | todo |
+| 9 | computer-fundamental.md | 208 | 4 | | todo |
+| 10 | electrical-and-electronics.md | 41 | 0 | | todo |
+| 11 | image-processing.md | 7 | 0 | | todo |
+| 12 | programming-languages.md | 13 | 0 | | todo |
+| 13 | compiler-and-toc.md | 26 | 1 | | todo |
+| 14 | cloud-computing.md | 39 | 6 | | todo |
+| 15 | ms-office.md | 1 | 0 | | todo |
+| 16 | ai-and-ml.md | 70 | 17 | | todo |
+| 17 | database.md | 312 | 34 | | todo |
+| 18 | operating-system.md | 217 | 18 | | todo |
+| 19 | software-engineering.md | 158 | 42 | | todo |
+| 20 | computer-network-security.md | 205 | 14 | | todo |
+| 21 | math.md | 100 | 0 | | todo |
+| 22 | gk.md | 221 | 0 | | todo |
+| 23 | english.md | 116 | 0 | | todo |
+| 24 | bangla.md | 140 | 0 | | todo |
+
+## Notes per file
+
+**computer-networks.md** — 110 image references placed (0 before), using 50 distinct
+images. 44 copied from `hand-note/images/`, 5 topology diagrams downloaded fresh from
+GfG. Covered: OSI stack and encapsulation, TCP/IP model, OSI-vs-TCP/IP, network devices,
+all five topologies, TCP three-way handshake, circuit switching, ARP, network types,
+client-server, intranet/extranet, DNS resolution, DHCP DORA (4-step), NAT, transmission
+media, optical fibre, transmission modes, data-communication components, CRC, SMTP, HTTP,
+leaky bucket, STP, multiplexing, routing best path, IoT, Wi-Fi BSS, satellite, PCM, line
+coding, AM/FM, DSSS, VLAN, IP fragmentation, tunnelling, HSRP, subnetting, network/host
+ID split, stop-and-wait, bandwidth-delay product.
+Subnetting *calculations* were deliberately left without images — those are per-question
+numeric work, not generic concepts.
