@@ -2533,6 +2533,11 @@ Answer:
 - **RADAR**-এর পূর্ণরূপ **RAdio Detection And Ranging**। এটি বিমান চলাচল নিয়ন্ত্রণ, আবহাওয়া পূর্বাভাস (ঘূর্ণিঝড় শনাক্তকরণ), জাহাজ চলাচল ও প্রতিরক্ষায় ব্যবহৃত হয়।
 - বেতার তরঙ্গ **মোবাইল ফোন, ওয়াই-ফাই, ব্লুটুথ, জিপিএস ও স্যাটেলাইট যোগাযোগেও** ব্যবহৃত হয়।
 
+   তরঙ্গের পরিবারটি
+   ![The electromagnetic spectrum arranged from long wavelength to short — radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays — with their wavelengths and frequencies marked](images/em-spectrum-gfg.png)
+
+   *বেতার তরঙ্গ তড়িৎ-চুম্বকীয় বর্ণালির **সবচেয়ে দীর্ঘ তরঙ্গদৈর্ঘ্যের** (এবং সবচেয়ে কম কম্পাঙ্কের) অংশ — ছবির একেবারে বাঁ প্রান্ত। রেডিও, টেলিভিশন, রাডার ও মোবাইল ফোন সবই এই অংশটিই ব্যবহার করে, কেবল আলাদা আলাদা কম্পাঙ্কে। কম্পাঙ্ক যত বাড়ে তরঙ্গদৈর্ঘ্য তত কমে, আর শক্তি তত বাড়ে — তাই ডান প্রান্তের গামা রশ্মি ক্ষতিকর, বাঁ প্রান্তের বেতার তরঙ্গ নয়। (Diagram: GeeksforGeeks, "Electromagnetic Spectrum".)*
+
 3. **বিজ্ঞান ও প্রযুক্তি ন্যানো টেকনোলজি কী? কৃষি ক্ষেত্রে ন্যানো টেকনোলজির প্রয়োগ সম্পর্কে লিখুন।** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1349 (ET: N/A)]*
 
 
@@ -2689,6 +2694,11 @@ Answer: The statement is true. The **transistor**, invented in **1947** at **Bel
 - **It changed society, not just technology.** It enabled portable electronics (the pocket transistor radio was the first consumer hit), global communication, automation of industry and the whole information age.
 
 **In one line:** the transistor turned electronics from room-sized, fragile machines into fingernail-sized, reliable chips — and every digital device humanity uses today sits on top of that single invention.
+
+   The switch that made everything else possible
+   ![A bipolar junction transistor's structure, with its emitter, base and collector regions and the two junctions between them](images/bjt-structure-gfg.png)
+
+   *A transistor is a tiny three-terminal device in which a small current (or voltage) at one terminal controls a much larger current between the other two — so it can act either as an **amplifier** or as a **switch**. That second use is the one that changed the world: a switch with no moving parts, no heat of a vacuum tube, and a size that keeps shrinking. Every logic gate, every memory cell and every processor is built from them — which is why a modern chip holds billions, and why computers went from room-sized to pocket-sized in one lifetime. (Diagram: GeeksforGeeks, "Transistor".)*
 
 11. **What is the hardest substance available on earth?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 430 (ET: BIBM)]*
 
