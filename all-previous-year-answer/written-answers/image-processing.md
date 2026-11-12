@@ -46,6 +46,11 @@ Answer: (Answered in English, as required for IT topics.) `Vector graphics` desc
 
    - A logo stays `vector` so it prints sharp on a business card and a billboard from the same file; a photograph must be `raster`, since no equation can describe the millions of subtly different colours in a real scene.
 
+   দুটি গ্রাফিক্সের পার্থক্য চোখে দেখুন
+   ![A raster image and a vector image of the same shape enlarged side by side, the raster version breaking into visible square pixels while the vector version stays perfectly smooth](images/raster-vs-vector-gfg.webp)
+
+   *বড় করলেই পার্থক্যটা ধরা পড়ে। **Raster** ছবি পিক্সেলের গ্রিড — বড় করলে পিক্সেলগুলো চোখে পড়ে এবং ছবি ঝাপসা হয়ে যায় (JPEG, PNG, BMP, GIF)। **Vector** ছবি গাণিতিক সমীকরণে আঁকা রেখা ও বক্ররেখা — যত বড়ই করুন, কম্পিউটার আবার হিসাব করে আঁকে, তাই কখনো ভাঙে না (SVG, AI, EPS)। তাই লোগো ও ব্যানার vector-এ, আর আলোকচিত্র raster-এ রাখা হয়। (Diagram: GeeksforGeeks, "Vector vs Raster Graphics".)*
+
 2. **(b) Differentiate between vector graphics and raster graphics. What are the applications of computer Graphics?** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 888-889 (ET: N/A)]*
 
 Answer: `Vector graphics` describes an image with mathematical objects — points, lines, curves and polygons — each with coordinates, colour and thickness. It is redrawn from equations at any size, so it scales with `no loss of quality`. Formats: `SVG, AI, EPS, PDF, CDR`.
@@ -77,6 +82,11 @@ Answer: `Vector graphics` describes an image with mathematical objects — point
    - `Desktop publishing` — layout of books, posters, packaging.
 
    - In practice both are combined: an advertisement uses `vector` for the sharp logo/text and `raster` for the photograph.
+
+   Scaling is the test
+   ![The same graphic shown as a raster image, which pixelates when enlarged, and as a vector image, which remains sharp at any size](images/raster-vs-vector-gfg.webp)
+
+   ***Raster** — a fixed grid of coloured pixels; resolution-dependent, large files, perfect for photographs and anything with continuous tone. **Vector** — a description in terms of points, lines and curves; resolution-independent, tiny files, perfect for logos, typefaces, maps and technical drawings. Computer graphics applications: CAD, animation, games, GIS, medical imaging, data visualisation and user interfaces. (Diagram: GeeksforGeeks, "Vector vs Raster Graphics".)*
 
 3. **Raster Image কাকে বলে?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 944 (ET: N/A)]*
 
@@ -119,6 +129,11 @@ Answer: (Answered in English, as required for IT topics.) A `raster image` is an
    ```
 
    - Raster images come from digital cameras, scanners, screenshots and painting programs — anything capturing real-world detail. The alternative, `vector` graphics, stores mathematical shapes instead of pixels and scales without loss; raster suits photographs, vector suits logos and diagrams.
+
+   Raster image কী
+   ![A raster image made of a grid of pixels, shown pixelating under magnification beside a smooth vector equivalent](images/raster-vs-vector-gfg.webp)
+
+   *যে ছবি সারি ও কলামে সাজানো অসংখ্য **পিক্সেলের** সমষ্টি, তাকে raster বা bitmap image বলে। প্রতিটি পিক্সেলে একটি রঙের মান থাকে, আর ছবির মান নির্ভর করে **resolution**-এর উপর (যেমন ১৯২০ × ১০৮০)। ক্যামেরার তোলা সব ছবিই raster। (Diagram: GeeksforGeeks, "Vector vs Raster Graphics".)*
 
 ## Color Models (1)
 
@@ -342,3 +357,12 @@ Answer: `Morphological operations` process the `shape` of objects in a binary (o
    | Closing | Dilate then erode | Roughly unchanged | Small holes, narrow gaps, inward notches |
 
    - Both are `idempotent` (applying twice = applying once), so they are used as shape filters. `Top-hat = A - opening(A)` extracts small bright details; `bottom-hat = closing(A) - A` does the same for dark details — both correct uneven illumination.
+
+   The two basic operations
+   ![A binary image before and after erosion, the white foreground object shrinking as the structuring element removes boundary pixels](images/erosion-gfg.png)
+
+   ***Erosion** shrinks the foreground: a pixel survives only if the structuring element fits entirely inside the object. It removes small specks of noise and thin connections — but also thins the object itself. (Diagram: GeeksforGeeks, "Erosion and Dilation of Images using OpenCV".)*
+
+   ![A binary image before and after dilation, the white foreground object growing as the structuring element adds pixels around its boundary](images/dilation-gfg.png)
+
+   ***Dilation** grows the foreground: a pixel is set if the structuring element touches the object anywhere. It fills small holes and joins broken parts — but also fattens the object. **Opening** = erosion then dilation (removes small noise, keeps the original size); **Closing** = dilation then erosion (fills small holes and gaps, keeps the original size). (Diagram: GeeksforGeeks, "Erosion and Dilation of Images using OpenCV".)*
