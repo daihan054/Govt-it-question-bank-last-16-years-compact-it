@@ -330,6 +330,11 @@ Answer: A computer's power supply uses a `step-down transformer`.
 
    - Short exam answer: `a step-down transformer` — specifically a `high-frequency ferrite-core step-down transformer` inside the SMPS.
 
+   How a transformer changes voltage
+   ![A transformer with primary and secondary coils wound on a common iron core, the changing flux in the core inducing a voltage in the secondary proportional to the turns ratio](images/transformer-working-gfg.jpg)
+
+   *A computer's power supply uses a **step-down** transformer: more turns on the primary than the secondary, so the output voltage falls and the current rises. The relationship is **Vp/Vs = Np/Ns**, and because a transformer needs a **changing** flux it works only on AC — which is the reason mains power is AC at all. (Diagram: GeeksforGeeks, "Transformer".)*
+
 2. **What is the name of AC current to DC current?** *[BRiCM Assistant Maintenance Engineer 24.02.2024 compact it 404 (ET: N/A)]*
 
 Answer: The process of converting AC to DC is called `rectification`, and the circuit that does it is a `rectifier`.
@@ -380,6 +385,11 @@ Answer: The process of converting AC to DC is called `rectification`, and the ci
 
    - Short answer: the conversion is called `rectification` and the device is a `rectifier`. Everyday examples are the mobile phone charger, the laptop adapter and the SMPS inside a computer, all of which contain a bridge rectifier.
 
+   The device that does it
+   ![A bridge rectifier circuit with four diodes converting both halves of an alternating input into a unidirectional output](images/full-wave-rectifier-gfg.png)
+
+   *The device is a **rectifier**. A **half-wave** rectifier uses one diode and throws away half the input; a **full-wave bridge** uses four and keeps both halves, so it delivers roughly twice the average output with far less ripple. (Diagram: GeeksforGeeks, "Full Wave Rectifier".)*
+
 3. **How to AC converted into DC?** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 595 (ET: N/A)]*
 
 Answer: AC is converted to DC by `rectification`. A complete supply has four stages.
@@ -420,6 +430,11 @@ Answer: AC is converted to DC by `rectification`. A complete supply has four sta
    - Used in every computer power supply, mobile charger and laptop adapter; the high-frequency transformer is tiny, and efficiency reaches 80-90% versus 50-60% for a linear supply.
 
    - Summary: `rectifier` makes the current one-directional, `filter` smooths it, `regulator` keeps it steady — all three are needed.
+
+   AC to DC in stages
+   ![A full-wave bridge rectifier in which four diodes conduct in alternate pairs so that both halves of the AC input appear as a positive output](images/full-wave-rectifier-gfg.png)
+
+   *Four steps turn mains AC into usable DC: a **transformer** steps the voltage down, a **rectifier** (this bridge of four diodes) flips the negative half-cycles up, a **filter capacitor** smooths the ripple, and a **regulator** holds the output steady under load. (Diagram: GeeksforGeeks, "Full Wave Rectifier".)*
 
 ### Power Systems & Frequency (3)
 
@@ -651,6 +666,11 @@ Answer: `BJT` stands for `Bipolar Junction Transistor`.
    ```
    - Uses: amplification, switching, oscillators, and as the basis of the TTL logic family.
 
+   What the letters stand for
+   ![A bipolar junction transistor drawn as two junctions sharing a thin base region, with emitter and collector terminals on either side](images/bjt-structure-gfg.png)
+
+   ***BJT = Bipolar Junction Transistor.** "Bipolar" because **both** electrons and holes carry the current — unlike a FET, where only one type does. The two types are **NPN** and **PNP**. (Diagram: GeeksforGeeks, "Bipolar Junction Transistor".)*
+
 2. **How many terminals does a BJT have?** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1450 (ET: N/A)]*
 
 Answer: A BJT has `three` terminals.
@@ -679,6 +699,11 @@ Answer: A BJT has `three` terminals.
    ```
       IE = IB + IC            Kirchhoff's current law at the transistor
    ```
+
+   The three terminals
+   ![A bipolar junction transistor represented as two back-to-back diodes, with the emitter on one side, the collector on the other and the base at the junction between them](images/bjt-structure-gfg.png)
+
+   *A BJT has **three** terminals — **emitter**, **base** and **collector** — and two p-n junctions, which is why it can be modelled as two diodes back to back. The base region is made very thin and lightly doped on purpose: that is what lets most of the carriers injected by the emitter sweep straight through to the collector, giving current gain. (Diagram: GeeksforGeeks, "Bipolar Junction Transistor".)*
 
 3. **In an NPN transistor, the current flows from _____** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1450 (ET: N/A)]*
 
@@ -802,6 +827,11 @@ Answer: The collector current is related to the base current by the `current gai
 
    - Points to note: `beta varies` widely between individual transistors of the same type, and it also changes with temperature and with the collector current. Practical amplifier circuits therefore use `emitter degeneration` and a stable bias network so the operating point does not depend on beta.
 
+   Where the gain comes from
+   ![A BJT drawn as two back-to-back junctions with emitter, base and collector terminals](images/bjt-structure-gfg.png)
+
+   *In the active region **Ic = β·Ib**, where β (also written h_fe) is typically 50–300. The three currents always satisfy **Ie = Ib + Ic**, so a small base current controls a much larger collector current — which is exactly what amplification means. (Diagram: GeeksforGeeks, "Bipolar Junction Transistor".)*
+
 6. **N-Channel MOS operating in the linear region. Calculate the current passing through the channel of the transistor. Given: \mu_n C_{ox} (W/L) = 1.3\text{ mA/V}^2, V_{GS} = 2.5\text{ V}, V_t = 0.95\text{ V}. Assume reasonable values for missing parameters if necessary.** *[Dhaka WASA Assistant Maintenance Engineer (Network) 04.07.2025 compact it 1439 (ET: BUET)]*
 
 Answer: An NMOS transistor in the `linear` (triode) region behaves like a voltage-controlled resistor. The drain current is
@@ -923,6 +953,11 @@ Answer: Part 1 — the three regions of BJT operation
    | Carriers | Both electrons and holes | One type only (unipolar) |
    | Noise | Higher | Lower |
    | Gain | Higher | Lower |
+
+   The three regions of operation
+   ![A bipolar junction transistor shown as two junctions, the biasing of which determines whether the device is cut off, active or saturated](images/bjt-structure-gfg.png)
+
+   *The two junctions decide everything. **Cut-off** — both junctions reverse biased: no current, the transistor is an open switch. **Active** — emitter junction forward, collector junction reverse: Ic = β·Ib, the region used for **amplification**. **Saturation** — both junctions forward biased: maximum current, Vce near zero, the transistor is a closed switch. Digital circuits use only cut-off and saturation; analogue amplifiers live in the active region. (Diagram: GeeksforGeeks, "Bipolar Junction Transistor".)*
 
 8. **(a) Draw and explain the operation of NMOS transistor.** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (CSE) 13.09.2022 compact it 688 (ET: N/A)]*
 
@@ -1076,6 +1111,11 @@ Answer: A `PN junction diode` is formed by joining a `P-type` semiconductor (ric
 
    - Uses: rectification (AC to DC), clipping/clamping, reverse-polarity protection, and special forms — the `Zener` diode (voltage regulation) and the `LED` (light emission).
 
+   The junction and its two biases
+   ![A p-n junction diode showing the p-type and n-type regions, the depletion region formed at the junction, and the device under forward bias conducting current and under reverse bias blocking it](images/pn-junction-diode-gfg.webp)
+
+   *Where p-type and n-type silicon meet, electrons and holes recombine and leave a **depletion region** with a built-in potential barrier (≈ 0.7 V for silicon, 0.3 V for germanium). **Forward bias** — p side to positive — shrinks that barrier and current flows. **Reverse bias** widens it and only a tiny leakage current passes. That one-way behaviour is the whole of the diode. (Diagram: GeeksforGeeks, "P-N Junction Diode".)*
+
 2. **Determine the current passing through a 10\text{ k}\Omega resistor. Assume a forward voltage drop of 0.75\text{ V} across the diode.** *[Dhaka WASA Assistant Maintenance Engineer (Network) 04.07.2025 compact it 1439 (ET: BUET)]*
 
 Answer: A diode in series with a resistor forms a simple series circuit. The diode drops a fixed forward voltage, and the rest of the supply appears across the resistor.
@@ -1175,6 +1215,11 @@ Answer: `Diode` — a two-terminal semiconductor device that lets current flow i
 
    - Used together in a switching power supply: the inductor stores energy while the switch is on, and the diode gives it a path to the load when the switch turns off.
 
+   What a diode is
+   ![A p-n junction with its depletion region, shown conducting under forward bias and blocking under reverse bias](images/pn-junction-diode-gfg.webp)
+
+   *A **diode** is a two-terminal semiconductor device that conducts in one direction only. An **inductor** is a passive coil that stores energy in a magnetic field and opposes any **change** in current — the two are unrelated except that both appear in the same power supply. (Diagram: GeeksforGeeks, "P-N Junction Diode".)*
+
 4. **How does LED differ from Laser Diod? What are the function of Diode?** *[BTRC Assistant Director (Technical) 2021 compact it 808 (ET: IBA)]*
 
 Answer: Both an `LED` and a `laser diode` are forward-biased PN junctions that emit light when electrons and holes recombine, but they differ in `how` the light is produced.
@@ -1197,6 +1242,11 @@ Answer: Both an `LED` and a `laser diode` are forward-biased PN junctions that e
    | Uses | Indicators, displays, lighting, short-haul fibre | Long-haul fibre, CD/DVD, barcode readers, surgery |
 
    Functions of a diode: `rectification` (AC to DC — the main use), `voltage regulation` (Zener, held in reverse breakdown), `clipping`/`clamping` (shaping a waveform), `protection` (blocks a reversed supply; a free-wheeling diode absorbs an inductive spike), `switching` (fast on/off element), `light emission/detection` (LED, laser diode, photodiode, solar cell), `tuning` (varactor as a voltage-controlled capacitor), and `demodulation` (recovering audio from an AM carrier).
+
+   The same junction, different jobs
+   ![A p-n junction diode under forward and reverse bias, with the depletion region marked](images/pn-junction-diode-gfg.webp)
+
+   *An **LED** is a forward-biased junction in which recombination releases photons — light that is incoherent and spreads out. A **laser diode** adds an optical cavity so the light is **coherent, monochromatic and tightly focused**, which is what makes it usable in fibre optics and optical drives. The diode's own functions: rectification, clipping, clamping, voltage regulation (Zener) and switching. (Diagram: GeeksforGeeks, "P-N Junction Diode".)*
 
 5. **Consider a circuit consisting of a 12 V DC source, a 330 Ohm resistor, and two parallel-connected diodes, as shown in the circuit diagram.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
 (i) If the current through the diode branch is I0 = 20 mA, calculate the output voltage V0. (ii) Explain why two diodes are connected in parallel in this circuit.
@@ -1601,6 +1651,11 @@ Answer: (Answered in English, as required for IT topics.) RLC circuit
    - Other roles: `oscillator` (with an RLC or crystal feedback network), `voltage regulator` (series-pass transistor), `current source`, `buffer` (emitter follower), and modulation/demodulation in communication circuits.
    - The two meet in a `tuned amplifier`: an RLC circuit selects one frequency and the transistor amplifies it — the basis of a radio receiver.
 
+   ট্রানজিস্টরের ভূমিকা
+   ![A bipolar junction transistor represented as two junctions with emitter, base and collector terminals](images/bjt-structure-gfg.png)
+
+   *বৈদ্যুতিক সার্কিটে ট্রানজিস্টরের দুটি প্রধান ভূমিকা — **সুইচ** (cut-off ও saturation অঞ্চলে কাজ করে, যা সব ডিজিটাল সার্কিটের ভিত্তি) এবং **অ্যামপ্লিফায়ার** (active অঞ্চলে কাজ করে, ছোট সংকেতকে বড় করে)। **RLC সার্কিট** হলো রোধ, আবেশক ও ধারক নিয়ে গঠিত বর্তনী, যা একটি নির্দিষ্ট কম্পাঙ্কে **অনুনাদ (resonance)** দেখায় — তাই একে টিউনিং ও ফিল্টারে ব্যবহার করা হয়। (Diagram: GeeksforGeeks, "Bipolar Junction Transistor".)*
+
 ## Operational Amplifiers (Op-Amp) (2)
 
 1. **Assuming Ideal Op Amps, Find The Voltage Gain V_o/V_i of the following circuit.** *[BTCL Assistant Manager (Technical) 2021 compact it 764 (ET: BUET)]*
@@ -1718,6 +1773,11 @@ Answer: (Answered in English, as required for IT topics.) Main characteristics o
       After filter    ‾‾‾\_/‾‾‾      nearly flat, with a small ripple
    ```
    - The `regulator` (a zener diode or an IC such as 7805/7812) then holds the output fixed. Modern equipment uses an `SMPS` instead: rectify, chop at 20-100 kHz, pass through a small ferrite transformer, rectify again — tiny and 80-90% efficient versus 50-60% for a linear supply.
+
+   অপ-অ্যাম্পের পর DC পাওয়ার
+   ![A full-wave bridge rectifier turning both halves of an alternating input into a unidirectional output](images/full-wave-rectifier-gfg.png)
+
+   *আদর্শ Op-Amp-এর প্রধান বৈশিষ্ট্য — অসীম **ওপেন-লুপ গেইন**, অসীম **ইনপুট ইম্পিডেন্স**, শূন্য **আউটপুট ইম্পিডেন্স**, অসীম **ব্যান্ডউইথ** এবং শূন্য **অফসেট ভোল্টেজ**। আর **AC থেকে DC** পেতে চারটি ধাপ লাগে — ট্রান্সফরমার (ভোল্টেজ কমানো) → রেক্টিফায়ার (একমুখী করা) → ফিল্টার (ঢেউ মসৃণ করা) → রেগুলেটর (স্থির রাখা)। (Diagram: GeeksforGeeks, "Full Wave Rectifier".)*
 
 ## Sensor Circuits & Automated Control Systems (2)
 
