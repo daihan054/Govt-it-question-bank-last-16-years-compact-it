@@ -14772,6 +14772,11 @@ Answer:
    - The rule in one line: **the compiler must be able to work out the size at compile time**, either from an explicit number or by counting an initializer.
    - For a size decided at **run time**, use `malloc()`: `int *a = malloc(n * sizeof(int));`
 
+   An array in memory
+   ![An array stored as a contiguous block of memory cells with consecutive indices, each element located from the base address plus index times element size](images/c-array-access-gfg.webp)
+
+   *Declaring `int a[] = {1,2,3};` is legal because the initialiser fixes the size. Declaring `int a[];` with no size and no initialiser is **not** — the compiler cannot know how much memory to reserve, so it is an incomplete type. (Diagram: GeeksforGeeks, "Arrays in C".)*
+
 5. **(ক) Local variable এবং Global variable এর মধ্যে পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 601 (ET: N/A)]*
 
 Answer:
@@ -14807,6 +14812,11 @@ Answer:
    - If a local variable has the same name as a global one, the local shadows the global inside that block.
    - Global variables should be used sparingly, because any function can change them, which makes bugs hard to trace.
 
+   ভেরিয়েবল কোথায় বাঁচে
+   ![C storage classes auto, register, static and extern shown with their storage location, default value, scope and lifetime](images/c-storage-classes-gfg.webp)
+
+   ***Local variable** — ফাংশনের ভেতরে ঘোষিত, কেবল সেই ফাংশনেই দেখা যায়, ফাংশন শেষ হলেই নষ্ট হয়ে যায়, প্রাথমিক মান অনির্ধারিত (garbage)। **Global variable** — সব ফাংশনের বাইরে ঘোষিত, পুরো প্রোগ্রামে দেখা যায়, প্রোগ্রাম শেষ না হওয়া পর্যন্ত টিকে থাকে, প্রাথমিক মান **0**। (Diagram: GeeksforGeeks, "Storage Classes in C".)*
+
 6. **(খ) আমি কী ৩২৬৭৮ মান সংরক্ষণ করতে ‘int’ ডাটা টাইপ ব্যবহার করতে পারি? না পারলে কেন?** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 617 (ET: N/A)]*
 
 Answer: Yes, 32678 can be stored in an `int`, but the margin depends on the machine.
@@ -14826,6 +14836,11 @@ Answer: Yes, 32678 can be stored in an `int`, but the margin depends on the mach
    | unsigned short | 2 bytes | 0 to 65,535 | Yes |
 
    - Practical advice: since the C standard only guarantees `int` to be at least 16 bits, a value this close to the 16-bit limit is safer stored in a `long int`, or checked with `sizeof(int)` and `<limits.h>` first.
+
+   int-এর সীমা কোথায়
+   ![C data types shown with their categories, and the size and range of each primary type](images/c-data-types-gfg.webp)
+
+   *২ বাইটের `int`-এর সীমা **−32,768 থেকে +32,767**, তাই **32,678 ধরা গেলেও 32,768 বা তার বেশি ধরা যায় না** — overflow হয়ে ঋণাত্মক মান দেখাবে। সমাধান: `unsigned int` (0–65,535) বা `long int` ব্যবহার করা। আধুনিক ৩২-বিট `int`-এ অবশ্য সমস্যা হয় না। (Diagram: GeeksforGeeks, "C Data Types".)*
 
 7. **(গ) ‘++i’ এবং ‘i++’ অভিব্যক্তি দুটির মধ্যে পার্থক্য কী? উদাহরণসহ ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 617 (ET: N/A)]*
 
@@ -14895,6 +14910,15 @@ Answer: The main difference is the data type of the members — an array holds e
    - Use an array when many items of one kind must be stored; use a structure when one entity has several different attributes.
    - The two combine naturally: `struct Student class[50];` is an array of structures.
 
+   Array against structure
+   ![An array as a contiguous block of identical elements accessed by index](images/c-array-access-gfg.webp)
+
+   ***Array** — many items of the **same** type, reached by **index**, laid out contiguously. (Diagram: GeeksforGeeks, "Arrays in C".)*
+
+   ![C data types classified into primary, derived and user-defined groups, with structure and union among the user-defined types](images/c-data-types-gfg.webp)
+
+   ***Structure** — items of **different** types grouped under one name and reached by the **member operator** `.`, so it models a real-world record such as a student with a name, a roll number and a CGPA. (Diagram: GeeksforGeeks, "C Data Types".)*
+
 9. **Difference between array and structure data type.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 679 (ET: N/A)]*
 
 Answer:
@@ -14944,6 +14968,11 @@ Answer: Programming errors fall into four types.
     | Logical | Nothing automatic | Yes, fully | Wrong output |
 
     - Logical errors are the hardest to find, because nothing warns you — only comparing the output with the expected result reveals them.
+
+   The stages where things go wrong
+   ![The C build pipeline from source file through preprocessor, compiler, assembler and linker to the final executable](images/c-compilation-gfg.png)
+
+   *Four kinds worth naming: **syntax** errors (caught by the compiler), **linker** errors (a function declared but never defined), **run-time** errors (division by zero, bad pointer) and **logical** errors — which the computer never complains about at all, because the program runs perfectly and simply computes the wrong answer. (Diagram: GeeksforGeeks, "Compiling a C Program: Behind the Scenes".)*
 
 11. **Write the syntax of while and do while loop.** *[CAAB Assistant Programmer (AP) 2022 compact it 726 (ET: N/A)]*
 
@@ -15020,6 +15049,11 @@ Answer: Programming errors fall into four types.
    Points to note
    - Writing `while (condition);` with a stray semicolon creates an **empty body** and usually an infinite loop. In `do-while` the semicolon is required; in `while` it is a bug.
    - All three loops — `for`, `while`, `do-while` — are interchangeable. Choose by intent: `for` for a known count, `while` for a condition, `do-while` when the body must run first.
+
+   while against do-while
+   ![Flowcharts of the while loop, which checks its condition before executing the body, and the do-while loop, which executes the body first and then checks](images/c-loops-gfg.webp)
+
+   *The difference is where the diamond sits. `while` puts the test **first**; `do-while` puts it **last** — and so is the right choice for a menu that must be displayed once before the user can choose to quit. Note the semicolon after `while (condition);` in do-while. (Diagram: GeeksforGeeks, "C Loops".)*
 
 12. **What is nested structure in C programming? Explain with example.** *[SPCB Sub-Assistant Programmer 2022 compact it 741 (ET: N/A)]*
 
@@ -15161,6 +15195,11 @@ Answer: The built-in (primary) data types of C are:
 
     - These sizes are typical but not guaranteed by the standard; they depend on the compiler and architecture. Use `sizeof()` and `<limits.h>` to check.
     - Beyond these, C provides derived types (array, pointer, function) and user-defined types (`struct`, `union`, `enum`, `typedef`).
+
+   The built-in types
+   ![C data types classified into primary, derived and user-defined categories](images/c-data-types-gfg.webp)
+
+   *The default (primary) types are **int, char, float, double** and **void**. Typical sizes on a 64-bit system: char 1 byte, int 4, float 4, double 8 — but the standard guarantees only minimum ranges, which is why `sizeof` exists. (Diagram: GeeksforGeeks, "C Data Types".)*
 
 15. **Write the difference between Structure and Array.** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 922 (ET: N/A)]*
 
@@ -15380,6 +15419,11 @@ Answer: Errors made while coding fall into four categories.
 
     - Prevention: compile with warnings enabled (`gcc -Wall`), validate all input, use a debugger, and dry-run the logic on paper before coding.
 
+   ভুলগুলো কোন ধাপে ধরা পড়ে
+   ![The compilation pipeline of a C program, from preprocessing through compiling and assembling to linking](images/c-compilation-gfg.png)
+
+   *চার ধরনের ভুল — **Syntax error** (ব্যাকরণগত, কম্পাইলার ধরে ফেলে), **Linker error** (ফাংশন ঘোষিত কিন্তু সংজ্ঞায়িত নয়), **Runtime error** (চলার সময় — শূন্য দিয়ে ভাগ, ভুল পয়েন্টার) এবং **Logical error** (প্রোগ্রাম চলে, কিন্তু ভুল ফল দেয় — সবচেয়ে বিপজ্জনক, কারণ কেউ অভিযোগ করে না)। (Diagram: GeeksforGeeks, "Compiling a C Program: Behind the Scenes".)*
+
 20. **উদাহরণসহ i++ and ++i এর মধ্যে পার্থক্য লিখুন। Nested if কী?** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1082 (ET: N/A)]*
 
 Answer:
@@ -15453,6 +15497,11 @@ Answer: The key difference is memory. A structure gives every member its own spa
 
     - In the union, writing `u.c` corrupts `u.i`, because both occupy the same bytes.
     - Unions are used in embedded systems and protocol parsing, where a field may hold one of several types depending on a separate tag.
+
+   Structure বনাম Union
+   ![C data types with structure and union shown among the user-defined types](images/c-data-types-gfg.webp)
+
+   *সবচেয়ে বড় পার্থক্য **মেমরিতে**: `struct`-এর প্রতিটি সদস্যের জন্য আলাদা জায়গা বরাদ্দ হয় (মোট আকার = সব সদস্যের যোগফল), কিন্তু `union`-এর সব সদস্য **একই জায়গা ভাগ করে নেয়** (আকার = সবচেয়ে বড় সদস্যের আকার)। তাই union-এ একসঙ্গে কেবল **একটি** সদস্যের মানই বৈধ থাকে। (Diagram: GeeksforGeeks, "C Data Types".)*
 
 22. **Which of the following is the correct order of evaluation?** *[BREB Assistant Hardware & Network Engineer 2019 compact it 1124 (ET: BREB)]*
 
@@ -15560,6 +15609,11 @@ Answer: A data type tells the compiler what kind of value a variable holds and h
     - Actual sizes depend on the compiler and machine, so `sizeof()` should be used rather than assuming them.
     - Choosing the right type matters: using `int` where `char` suffices wastes memory, and using `float` where `double` is needed loses precision.
 
+   The data types of C
+   ![A classification chart of C data types, branching into primary types such as int, char, float and double, derived types such as array, pointer and function, and user-defined types such as structure, union and enum](images/c-data-types-gfg.webp)
+
+   *Four families: **primary** (int, char, float, double, void), **derived** (array, pointer, function), **user-defined** (struct, union, enum, typedef) and the **void** type. Each primary type has size modifiers — short, long, signed, unsigned — which change its range, not its meaning. (Diagram: GeeksforGeeks, "C Data Types".)*
+
 25. **Explain in details the different forms of looping statement in C language.** *[Multiple Ministry Assistant Programmer 2017 compact it 1233-1235 (ET: N/A)]*
 
 Answer: A loop repeats a block of statements while a condition holds. C provides three loop statements.
@@ -15619,6 +15673,11 @@ Answer: A loop repeats a block of statements while a condition holds. C provides
 
     - Nested loops are loops inside loops, used for matrices and pattern printing. The inner loop completes fully for each single pass of the outer loop.
 
+   The three loops
+   ![The three looping constructs of C drawn as flowcharts: the for loop with its initialisation, condition and update, the while loop testing before the body, and the do-while loop testing after the body](images/c-loops-gfg.webp)
+
+   ***for** — when the number of repetitions is known in advance; initialisation, condition and update sit together on one line. **while** — entry-controlled, tests **before** the body, so it may run **zero** times. **do-while** — exit-controlled, tests **after** the body, so it always runs **at least once**. (Diagram: GeeksforGeeks, "C Loops".)*
+
 
 26. **Describe run time error vs compile time error.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
@@ -15636,6 +15695,11 @@ Answer: A loop repeats a block of statements while a condition holds. C provides
       `int x = 10` (missing semicolon) or using an undeclared variable `y = 5;`.
     - Example of Run-Time Error:
       `int a = 10 / 0;` (division by zero) or accessing `arr[100]` on an array of size 10.
+
+   Where each error is caught
+   ![The stages of turning C source into an executable: preprocessing, compiling, assembling and linking, with the object and executable files produced along the way](images/c-compilation-gfg.png)
+
+   *A **compile-time error** is caught by the compiler before any machine code exists — a missing semicolon, an undeclared variable, a type mismatch. A **run-time error** happens only while the finished program is executing — division by zero, dereferencing a null pointer, running off the end of an array. The first stops the build; the second crashes the user. (Diagram: GeeksforGeeks, "Compiling a C Program: Behind the Scenes".)*
 
 ## Flowcharts & Algorithms (16)
 
@@ -16667,6 +16731,11 @@ Answer: Walk through the string one character at a time. Each digit's numeric va
    - Complexity: **O(n)** time, **O(1)** space. The alternative — reverse the string and `strcmp` — also works but needs **O(n)** extra memory.
    - `scanf("%s", str)` stops at the first space. Use **`fgets(str, sizeof(str), stdin)`** to read a phrase.
 
+   The array behind the string
+   ![A string stored as consecutive characters in an array with a terminating null character](images/c-string-gfg.webp)
+
+   *A palindrome check is just two indices walking towards each other — one from 0, one from `strlen(s) - 1` — comparing as they go. (Diagram: GeeksforGeeks, "Strings in C".)*
+
 3. **Write a C program upper case to lower case conversion.** *[Dhaka Mass Transit Company Limited (DMTCL) Assistant Engineer (ICT) 27.01.2023 compact it 475 (ET: N/A)]*
 
    Answer: In ASCII a lowercase letter is exactly **32 more** than its uppercase counterpart.
@@ -17012,6 +17081,11 @@ Answer: `'\0'` is the null character, and its purpose is to mark the END of a st
    | `'0'` | The digit character zero | 48 |
    | `NULL` | Null pointer constant | `((void*)0)` |
 
+   Why the null character matters
+   ![A C string stored as an array of characters ending with the null character backslash zero, which marks where the string stops](images/c-string-gfg.webp)
+
+   *C has no string type — a string is just a `char` array, and `'\0'` is the **only** marker of where it ends. Every library function (`strlen`, `strcpy`, `printf("%s")`) walks forward until it meets that byte. This is why `char s[5] = "hello";` is a bug: there is no room for the terminator, and the functions run off the end. (Diagram: GeeksforGeeks, "Strings in C".)*
+
 9. **(c) Write down a program to find length of a string without using any library function.** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 892 (ET: N/A)]*
 
    Answer: Count characters until the **null terminator** `'\0'` is reached.
@@ -17083,6 +17157,11 @@ Answer: `'\0'` is the null character, and its purpose is to mark the END of a st
    - Complexity: **O(n)** time, **O(1)** space.
    - The library equivalent is **`strlen()`** from `<string.h>`, which returns a `size_t` — printed with `%zu`, not `%d`.
    - `while (str[count] != '\0')` can be written simply as `while (str[count])`, since `'\0'` is zero and therefore false.
+
+   What strlen is really doing
+   ![A character array holding a string, terminated by the null character, with the index of each character marked](images/c-string-gfg.webp)
+
+   *Counting the length means walking from index 0 until `str[i] == '\0'` and returning `i`. The terminator itself is **not** counted, which is why a string of n characters needs an array of n+1 bytes. (Diagram: GeeksforGeeks, "Strings in C".)*
 
 10. **Write a program to read a character “lower case ” and convert it into upper case.** *[BAUST Assistant Programmer 2021 compact it 918-919 (ET: N/A)]*
 
@@ -17710,6 +17789,11 @@ Answer: The five most used file management functions in C are:
 
    - `fopen()` returns `NULL` when the file cannot be opened, so the return value must always be checked before use.
 
+   Where files sit among the types
+   ![C data types including the derived and user-defined families, with pointer types among them](images/c-data-types-gfg.webp)
+
+   *The five essential functions are **`fopen`** (open and get a `FILE *`), **`fclose`** (close and flush), **`fprintf`/`fscanf`** (formatted write and read), **`fgets`/`fputs`** (line read and write) and **`fread`/`fwrite`** (binary block transfer). `FILE *` is itself a pointer to a structure, which is why file handling and pointers are always taught together. (Diagram: GeeksforGeeks, "C Data Types".)*
+
 2. **Write a function in Python programming language which takes a filename as parameter, orders first 10 line in output.** *[BCC Assistant Programmer 12.02.2021 compact it 814 (ET: BUET)]*
 
 Answer: Read the file, take the first 10 lines, sort them and print the result.
@@ -17887,6 +17971,11 @@ Answer: A pointer is a variable that stores the memory address of another variab
 
    - Risks to note: dereferencing a NULL or uninitialised pointer crashes the program, and forgetting to `free()` allocated memory causes a memory leak.
 
+   পয়েন্টার আসলে কী
+   ![A pointer variable holding the memory address of another variable, with an arrow from the pointer to the location it points at](images/c-pointer-gfg.png)
+
+   *পয়েন্টার এমন একটি চলক যা অন্য চলকের **ঠিকানা** ধরে রাখে। `&` দিয়ে ঠিকানা নেওয়া হয় এবং `*` দিয়ে সেই ঠিকানার **মান** পড়া হয়। সুবিধা — ফাংশনে বড় ডেটা অনুলিপি না করে পাঠানো যায়, ডায়নামিক মেমরি ব্যবহার করা যায়, অ্যারে ও স্ট্রিং দক্ষভাবে ব্যবহার করা যায়, এবং ফাংশন থেকে একাধিক মান ফেরত দেওয়া যায়। (Diagram: GeeksforGeeks, "C Pointers".)*
+
 2. **(গ) পয়েন্টার কী? Malloc( ) এবং Calloc( ) এর মধ্যে পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 619 (ET: N/A)]*
 
 Answer: A pointer is a variable that holds the memory address of another variable. It is declared with `*` and is used with `&` to take an address and `*` to read the value at that address.
@@ -17917,6 +18006,11 @@ Answer: A pointer is a variable that holds the memory address of another variabl
    Related functions
    - `realloc(ptr, newSize)` — resizes an already allocated block, keeping the existing contents.
    - `free(ptr)` — releases the memory back to the system. Every successful `malloc` or `calloc` must be matched by exactly one `free`, otherwise memory leaks.
+
+   ঠিকানা ধরে রাখা
+   ![A pointer holding the address of another variable, shown with an arrow pointing to that variable's memory cell](images/c-pointer-gfg.png)
+
+   *`malloc(n)` এক টুকরো **অপ্রাথমিকীকৃত** মেমরি দেয়; `calloc(count, size)` দুটি আর্গুমেন্ট নেয় এবং পুরো ব্লক **শূন্য দিয়ে ভরে** দেয়। দুটোই ব্যর্থ হলে `NULL` ফেরত দেয়, তাই ব্যবহারের আগে পরীক্ষা করা জরুরি। (Diagram: GeeksforGeeks, "C Pointers".)*
 
 3. **Describe Dynamic memory allocation in programming in C?** *[SPCB Sub-Assistant Programmer 2022 compact it 738 (ET: N/A)]*
 
@@ -17969,6 +18063,11 @@ Answer: Dynamic memory allocation means reserving memory while the program is RU
 
    - Static vs dynamic: static memory lives on the stack, is freed automatically and has a fixed size; dynamic memory lives on the heap, must be freed manually and can be sized at run time.
 
+   Dynamic memory needs a pointer
+   ![A pointer variable holding the address of a memory location it refers to](images/c-pointer-gfg.png)
+
+   *Memory taken with `malloc`, `calloc` or `realloc` lives on the **heap** and has no name — the only way to reach it is through a pointer. It also has no automatic end of life, so every allocation must be matched by a `free()`, or the program leaks. `malloc` leaves the block uninitialised; `calloc` takes a count and a size and zeroes it. (Diagram: GeeksforGeeks, "C Pointers".)*
+
 4. **(a) What is the difference between array and pointer?** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 891-892 (ET: N/A)]*
 
 Answer:
@@ -17997,6 +18096,15 @@ Answer:
    - That is why an array passed to a function arrives as a pointer, and why `sizeof` inside the function no longer gives the array size — the length must be passed separately.
 
    - Key distinction to remember: an array name is a constant address that cannot be changed, while a pointer is a variable that can be pointed anywhere.
+
+   Array against pointer
+   ![A pointer variable storing the address of another variable and referring to it with an arrow](images/c-pointer-gfg.png)
+
+   *A pointer is a **variable** that holds an address and can be reassigned. (Diagram: GeeksforGeeks, "C Pointers".)*
+
+   ![An array laid out as a contiguous block of memory cells, each element reachable from the base address by its index](images/c-array-access-gfg.webp)
+
+   *An array name is a **constant** address — you cannot assign to it, `sizeof` gives the whole block rather than one address, and the memory is allocated at declaration rather than at run time. They behave alike in expressions, which is what makes the difference easy to miss. (Diagram: GeeksforGeeks, "Arrays in C".)*
 
 ## Command Line Arguments & Basic Programs (1)
 
