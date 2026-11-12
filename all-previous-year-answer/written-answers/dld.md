@@ -197,6 +197,11 @@ Answer: A `universal gate` is one that can build every other logic gate by itsel
    - In CMOS a NAND uses 4 transistors while an AND uses 6, so a NAND-only design is actually smaller.
    - NOR is universal for the same reason, but NAND is preferred in CMOS because it is faster — the series transistors are the fast n-channel type.
 
+   Why one gate is enough
+   ![Logic gate symbols and truth tables for AND, OR, NOT, NAND and NOR, showing how NAND combines an AND operation with an inversion](images/logic-gates-gfg.webp)
+
+   *A gate is **universal** if the three basic gates can be built out of it alone. With NAND: tie both inputs together and you have **NOT**; follow a NAND with that NOT and you have **AND**; invert both inputs before a NAND and De Morgan gives you **OR**. (Diagram: GeeksforGeeks, "Logic Gates".)*
+
 4. **Implement OR gate and AND gate using minimum number of NAND and NOR gate.** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 399 (ET: BUET)]*
 
 Answer: The idea in both cases is De Morgan's theorem, plus the fact that a NAND or NOR with its inputs tied together acts as an inverter.
@@ -388,6 +393,11 @@ Answer: (Answered in English, as required for IT topics.) Basic gates
 
     Practical advantage
     - Only one type of gate is manufactured, lowering cost. In CMOS, NAND (4 transistors) is cheaper than AND (6 transistors), so NAND-only design saves silicon area as well.
+
+   গেইটের প্রতীক ও আচরণ
+   ![Symbols and truth tables of the basic and universal logic gates: AND, OR, NOT, NAND, NOR, XOR, XNOR](images/logic-gates-gfg.webp)
+
+   *NAND ও NOR-কে সার্বজনীন বলা হয়, কারণ এদের যেকোনো একটি দিয়েই AND, OR ও NOT — তিনটিই বানানো যায়, ফলে যেকোনো বুলিয়ান ফাংশন বাস্তবায়ন সম্ভব। (Diagram: GeeksforGeeks, "Logic Gates".)*
 
 7. **X = \bar{A}BC + A\bar{B}C + AB\bar{C} + ABC সমীকরণটির সরলীকৃত মান NAND এবং NOR গেইট দ্বারা বাস্তবায়ন করুন।** *[18th NTRCA Assistant Teacher (ICT) 12.07.2024 compact it 407 (ET: N/A)]*
 
@@ -729,6 +739,11 @@ Answer: A `logic gate` is an electronic circuit that takes one or more binary in
     - By duality, a product of sums (OR-AND) circuit converts to NOR-NOR the same way.
 
     - Practical value: only one gate type has to be manufactured, and in CMOS a NAND (4 transistors) is smaller than an AND (6 transistors), so universal-gate design is cheaper as well as simpler.
+
+   The gates to start from
+   ![A reference chart of logic gate symbols, Boolean expressions and truth tables for AND, OR, NOT, NAND, NOR, XOR and XNOR](images/logic-gates-gfg.webp)
+
+   *The proof is always the same three constructions — NOT, then AND, then OR — done once with NAND only and once with NOR only. (Diagram: GeeksforGeeks, "Logic Gates".)*
 
 12. **Implementation the following two Boolean functions using NAND gate only: (a) F = A + (B' + C)(D' + BE') (b) F = ((A + B) + CD)E** *[NWPGCL Junior Assistant Manager (IT) 2022 compact it 731 (ET: N/A)]*
 
@@ -1501,6 +1516,11 @@ Answer: XOR gate (Exclusive-OR)
    - `XNOR` — equality comparison, so it is the building block of a digital comparator, and parity checking of even parity.
    - For more than two inputs, XOR outputs 1 when an `odd` number of inputs are 1, which is exactly what a parity generator needs.
 
+   XOR and XNOR
+   ![Logic gate symbols and truth tables, including the XOR gate which outputs 1 when its inputs differ and the XNOR gate which outputs 1 when they are the same](images/logic-gates-gfg.webp)
+
+   ***XOR** answers "are the inputs different?"; **XNOR** answers "are they the same?". That is why XOR is the core of an adder and XNOR of a comparator. (Diagram: GeeksforGeeks, "Logic Gates".)*
+
 2. **NOR গেইট এর দুটি ইনপুট a, b হলে আউটপুট x কত?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) For a two-input NOR gate with inputs a and b, the output is
@@ -1824,6 +1844,11 @@ Answer: A `logic gate` is an electronic circuit that takes one or more binary in
 
     - These three are `functionally complete`: any Boolean function can be written with them alone. That is why NAND and NOR are called universal — each can produce all three by itself.
 
+   The gates and what they do
+   ![The standard logic gate symbols — AND, OR, NOT, NAND, NOR, XOR and XNOR — each drawn with its Boolean expression and its truth table beside it](images/logic-gates-gfg.webp)
+
+   *Three gates are enough to build anything: **AND** (output 1 only when every input is 1), **OR** (output 1 when any input is 1) and **NOT** (output is the opposite of the input). Everything else is a combination of these. (Diagram: GeeksforGeeks, "Logic Gates".)*
+
 8. **(i) Logic gate কী? মৌলিক Logic gate কয়টি ও কী কী? সত্যক সারণিসহ আলোচনা করুন।** *[BPSC Assistant Network Engineer 2020 compact it 958-959 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) A `logic gate` is an electronic circuit that takes one or more binary inputs (0 or 1) and gives one binary output, following a rule of Boolean algebra. Gates are the basic building blocks of every digital circuit — adders, registers, memories and processors are all made of them.
@@ -1900,6 +1925,11 @@ Answer: (Answered in English, as required for IT topics.) A `logic gate` is an e
     ```
 
     - The three basic gates are `functionally complete`: any Boolean function can be built from them alone. NAND and NOR are called `universal` because each one by itself can produce all three.
+
+   গেইটগুলোর প্রতীক ও সত্যক সারণি
+   ![Logic gate symbols for AND, OR, NOT, NAND, NOR, XOR and XNOR together with their Boolean expressions and truth tables](images/logic-gates-gfg.webp)
+
+   *মৌলিক গেইট তিনটি — **AND, OR, NOT**। এদের সমন্বয়েই NAND, NOR, XOR ও XNOR তৈরি হয়, আর ওই দুটি সার্বজনীন গেইট দিয়ে আবার যেকোনো বর্তনী বানানো যায়। (Diagram: GeeksforGeeks, "Logic Gates".)*
 
 9. **Draw a circuit to relaise the following expression using AND, OR gates and inverter: $F = \bar{A}BC + A\bar{B}C + AB\bar{C}$** *[Sonali & Janata Bank Officer (IT/ICT) 2019 compact it 1104 (ET: AUST)]*
 
@@ -2047,6 +2077,11 @@ Answer: A `logic gate` takes one or more binary inputs and gives one binary outp
     - `AND` — enabling a signal, masking bits. `OR` — combining alarm conditions, setting bits.
     - `NOT` — complementing a signal. `NAND` and `NOR` — universal, so whole circuits are built from one of them.
     - `XOR` — the sum bit of an adder, parity generation, bit comparison. `XNOR` — equality comparison, so it forms a digital comparator.
+
+   All seven gates together
+   ![A chart of the seven logic gates with symbol, Boolean expression and truth table for AND, OR, NOT, NAND, NOR, XOR and XNOR](images/logic-gates-gfg.webp)
+
+   *Read the chart in pairs: NAND is AND with a bubble, NOR is OR with a bubble, XNOR is XOR with a bubble — the bubble always means "then invert". (Diagram: GeeksforGeeks, "Logic Gates".)*
 
 11. **Why binary logic is used for digital system?** *[Bangladesh Water Development Board Assistant Programmer 2018 compact it 1188 (ET: N/A)]*
 
@@ -2462,6 +2497,11 @@ Answer: (Answered in English, as required for IT topics.) Code
    ```
    - `Balanced ternary` uses the digits -1, 0 and +1 and can represent negative numbers without a separate sign bit. The Soviet computer `Setun` (1958) used it.
    - Ternary is not used in practice because a transistor has two natural clean states, on and off. A third distinct level would need tighter voltage margins and would lose the noise immunity that makes binary reliable.
+
+   সংখ্যা পদ্ধতিগুলো একসঙ্গে
+   ![Binary, octal, decimal and hexadecimal number systems compared, with their bases and digit sets](images/number-system-gfg.webp)
+
+   ***BCD**-তে প্রতিটি দশমিক অঙ্ককে আলাদা করে ৪ বিটে লেখা হয় (৯ = 1001), আর বিশুদ্ধ **Binary**-তে পুরো সংখ্যাটিকে একবারে বাইনারিতে রূপান্তর করা হয় — এখানেই দুটির মূল পার্থক্য। (Diagram: GeeksforGeeks, "Number System and Base Conversions".)*
 
 7. **(9\text{D.AB}6)_{16} ও (306.51)_{10} যোগ করুন এবং ফলাফল বাইনারীতে প্রকাশ করুন। (110101) কোন সংখ্যা পদ্ধতির সংখ্যা হতে পারে বলে মনে করেন?** *[18th NTRCA Assistant Teacher (ICT) 12.07.2024 compact it 407 (ET: N/A)]*
 
@@ -3385,6 +3425,11 @@ Answer: Binary number system
     - Memory addresses, colour codes (`#FF8000`), MAC addresses, error codes and machine-code dumps are all written in hex for this reason.
     - Unlike decimal, no calculation is needed to move between hex and binary — which is exactly why base 16 was chosen rather than base 10.
 
+   The four number systems
+   ![A comparison of the binary, octal, decimal and hexadecimal number systems, showing the base, the digits each one uses and the equivalent values side by side](images/number-system-gfg.webp)
+
+   *Base 2 uses 0–1, base 8 uses 0–7, base 10 uses 0–9, base 16 uses 0–9 and A–F. Because 8 = 2³ and 16 = 2⁴, octal and hex are just binary read in groups of three and four bits — which is why conversion between them needs no division at all. (Diagram: GeeksforGeeks, "Number System and Base Conversions".)*
+
 26. **b) Why does the computer require number conversion?** *[Ministry of Finance Programmer 2013 compact it 1270 (ET: N/A)]*
    i. $(11101)_2$ to Decimal number
    ii. $(\text{AB8C})_{16}$ to Decimal number
@@ -3398,6 +3443,11 @@ Answer: Binary number system
     4. `Hex/octal convert with no arithmetic` — since 16=2^4 and 8=2^3, one hex digit is exactly 4 bits (one octal digit 3 bits), so a programmer can read the bit pattern at a glance — essential for debugging and flag bits.
     5. `Different formats need different codes` — text uses ASCII/Unicode, displays use BCD, encoders use Gray code, negative numbers use 2's complement, reals use IEEE 754 — all conversions from the plain decimal value supplied.
     - Summary: `the machine needs binary, the user needs decimal, the programmer needs hexadecimal` — number conversion lets all three work on the same data.
+
+   Why conversion is needed at all
+   ![The binary, octal, decimal and hexadecimal systems shown side by side with their bases and digits](images/number-system-gfg.webp)
+
+   *A computer can only store two voltage levels, so internally everything is binary. Humans count in decimal, and programmers read long binary strings as hex because one hex digit is exactly four bits. Conversion is simply the translation between those three habits. (Diagram: GeeksforGeeks, "Number System and Base Conversions".)*
 
 ## Karnaugh Map (K-Map) (24)
 
@@ -3475,6 +3525,11 @@ Answer: F(A,B,C,D) = Sigma m(0, 3, 5, 7, 8, 10, 11, 12, 13, 14, 15)
    ```
 
    - Points to remember: loops must be `powers of two` in size (1, 2, 4, 8), as large as possible, and they may `overlap` and `wrap around` the edges. A cell already covered may be used again, which is what makes m7 and m8 appear in two loops.
+
+   The map layout
+   ![A four-variable Karnaugh map with its cells labelled in Gray code order and minterm positions marked](images/kmap-gfg.webp)
+
+   *Rules for grouping: groups must be rectangles of size 1, 2, 4, 8 or 16; they may wrap around the edges and corners; they may overlap; and every 1 must be covered by at least one group. (Diagram: GeeksforGeeks, "Introduction of K-Map (Karnaugh Map)".)*
 
 2. **Simplification using K-map?** *[DPDC Assistant Engineer (CSE) 17.10.2025 compact it 1453 (ET: N/A)]*
 
@@ -3559,6 +3614,11 @@ Answer: The question is `incomplete` — the Boolean function to be simplified w
    ```
 
    - The check that should always be made at the end: `substitute a few input combinations into both the original and the simplified expression` and confirm they agree, especially one combination that should give 0.
+
+   How the grid is read
+   ![A Karnaugh map grid with Gray-code row and column labels, showing how adjacent cells differ by a single variable](images/kmap-gfg.webp)
+
+   *Always write the column order as 00, 01, **11, 10** — not 00, 01, 10, 11. Getting that order wrong is the single commonest K-map mistake. (Diagram: GeeksforGeeks, "Introduction of K-Map (Karnaugh Map)".)*
 
 3. **(a) Consider the following logic circuit-** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1350 (ET: N/A)]*
  * **(i) Derive the Boolean expression algebraically for T1 through T4. Derive F1 and F2 as function of the three inputs A, B and C.**
@@ -4700,6 +4760,11 @@ Answer: (Answered in English, as required for IT topics.) Minterm
 
     - The map `wraps around` horizontally, which is what allows m0 and m2 to be grouped even though they sit at opposite ends of the row. Forgetting this wrap-around is the commonest K-map mistake.
 
+   What a K-map is
+   ![A Karnaugh map drawn as a grid of cells labelled in Gray code, with adjacent cells differing in only one variable and groups of ones circled to form simplified product terms](images/kmap-gfg.webp)
+
+   *The whole power of a K-map comes from the **Gray-code** labelling: neighbouring cells differ in exactly one variable, so circling two adjacent 1s cancels that variable. A group of 2 removes one variable, 4 removes two, 8 removes three. (Diagram: GeeksforGeeks, "Introduction of K-Map (Karnaugh Map)".)*
+
 18. **Simplify the expression: $F(A,B,C) = \bar{A}\bar{B}\bar{C} + \bar{A}B + AB\bar{C} + AC$, using k-map.** *[DESCO Sub-Assistant Engineer (CSE) 2019 compact it 1119 (ET: BUET)]*
 
 Answer: F(A,B,C) = A'B'C' + A'B + ABC' + AC
@@ -5181,6 +5246,11 @@ Answer: A `full adder` adds three one-bit inputs — A, B and a carry from the p
 
    - Gate count with basic gates: 3 inverters + 4 three-input AND + 3 two-input AND + 1 four-input OR + 1 three-input OR = 12 gates. (In practice a smaller 5-gate XOR-based design — `Sum = A⊕B⊕Cin`, `Cout = AB + Cin(A⊕B)` — is used instead, since it has a shorter carry path.)
 
+   The full adder circuit
+   ![A full adder built from two XOR gates, two AND gates and an OR gate, taking inputs A, B and Carry-in and producing Sum and Carry-out](images/full-adder-gfg.webp)
+
+   *Sum = A ⊕ B ⊕ Cin, Carry = AB + Cin(A ⊕ B). Read the circuit and you can see those two expressions in the wiring. (Diagram: GeeksforGeeks, "Full Adder in Digital Logic".)*
+
 2. **What is half adder?** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1450 (ET: N/A)]*
 
 Answer: A `half adder` is a combinational circuit that adds `two` one-bit binary numbers and produces two outputs — a `Sum` and a `Carry`.
@@ -5377,6 +5447,11 @@ Answer: A `full adder` adds three bits — A, B and `Cin` — giving a `Sum` and
    1  1   1  | 0  | 1  |  1  | 0  |      1
    ```
    - Matches the full adder truth table exactly. Note: `C1 and C2 can never both be 1` (C1=1 needs A=B=1, which forces S1=0 hence C2=0), so the OR gate could equally be an XOR gate.
+
+   Full adder from two half adders
+   ![A full adder drawn as two half adders in series with an OR gate combining their carry outputs](images/full-adder-gfg.webp)
+
+   *The first half adder adds A and B; the second adds that partial sum to Cin; the OR gate collects the two carries, because a carry can be produced by either stage but never by both. (Diagram: GeeksforGeeks, "Full Adder in Digital Logic".)*
 
 5. **Truth Table from the following circuit (2-bit input A, B full adder with carry bit C_{in}).** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 314 (ET: N/A)]*
 
@@ -5728,6 +5803,11 @@ Answer: Half adder — logic diagram
 
     - Point worth noting: `C1 and C2 can never both be 1` — C1 = 1 requires A = B = 1, which forces S1 = 0 and hence C2 = 0. So the OR gate could equally be an XOR gate without changing the result.
 
+   Half adder inside the full adder
+   ![A full adder constructed from two half-adder blocks and an OR gate, with A, B and Carry-in as inputs and Sum and Carry-out as outputs](images/full-adder-gfg.webp)
+
+   *A half adder has **two** inputs and cannot accept a carry from a previous stage; a full adder has **three** and can, which is why only full adders can be chained into a multi-bit adder. (Diagram: GeeksforGeeks, "Full Adder in Digital Logic".)*
+
 10. **Half adder এর সাহায্যে Full adder বাস্তবায়ন করুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1080 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) A `full adder` adds three bits — A, B and a carry-in `Cin` — while a `half adder` (Sum=A⊕B, Carry=A.B) adds only two. Two half adders and one OR gate build a full adder.
@@ -5779,6 +5859,11 @@ Answer: (Answered in English, as required for IT topics.) A `full adder` adds th
     1  1   1  | 0  | 1  |  1  | 0  |  1
     ```
     - The Sum and Cout columns match the full adder truth table exactly. Note: `C1 and C2 are never both 1` (C1=1 needs A=B=1, forcing S1=0 hence C2=0), so the OR gate could equally be an XOR gate.
+
+   দুটি হাফ অ্যাডার দিয়ে ফুল অ্যাডার
+   ![A full adder formed by cascading two half adders and combining their carry outputs with an OR gate](images/full-adder-gfg.webp)
+
+   *প্রথম হাফ অ্যাডার A ও B যোগ করে; দ্বিতীয়টি সেই যোগফলের সঙ্গে Cin যোগ করে; দুটি ক্যারি OR গেইটে মিলিয়ে চূড়ান্ত Cout পাওয়া যায়। (Diagram: GeeksforGeeks, "Full Adder in Digital Logic".)*
 
 11. **দুটি 1-bit full adder এর মাধ্যমে 2-bit full adder তৈরি করুন।** *[NPCBL Junior Technical Engineer 2019 compact it 1149 (ET: BUET)]*
 
@@ -5929,6 +6014,11 @@ Answer: A `multiplexer (MUX)` selects one of many inputs and sends it to a singl
 
    - The pair is always used together: the **MUX combines** many channels onto one line, and the **DEMUX separates** them again at the other end. Both must be given the **same select value at the same time**, or the data arrives at the wrong destination.
    - The pair is always used together: the MUX combines many channels onto one line, and the DEMUX separates them again at the other end. Both must be given the same select value at the same time.
+
+   What a multiplexer does
+   ![A multiplexer with several data inputs, a set of select lines and one output, the select lines choosing which input is connected through to the output](images/multiplexer-gfg.webp)
+
+   *A **MUX** is many-to-one: 2ⁿ data inputs, n select lines, one output. A **DEMUX** is the mirror image — one input, n select lines, 2ⁿ outputs. MUX gathers, DEMUX distributes. (Diagram: GeeksforGeeks, "Multiplexers in Digital Logic".)*
 
 2. **Multiplexing:** *[Titas Gas Assistant Engineer (CSE) 24.05.2024 compact it 418 (ET: BUET)]*
 ```
@@ -6178,6 +6268,11 @@ Answer: (Answered in English, as required for IT topics.) A `4:1 multiplexer` ha
 
     - Uses: data selection in a CPU, sharing one transmission line among several sources, parallel-to-serial conversion, and implementing any Boolean function of 3 variables directly from its truth table.
 
+   4:1 মাল্টিপ্লেক্সার
+   ![A multiplexer with four data inputs, two select lines and a single output, the select combination deciding which input reaches the output](images/multiplexer-gfg.webp)
+
+   *দুটি সিলেকশন লাইনের চারটি সমন্বয় (00, 01, 10, 11) চারটি ইনপুটের ঠিক একটিকে আউটপুটে পাঠায়। সূত্র: Y = S̄₁S̄₀I₀ + S̄₁S₀I₁ + S₁S̄₀I₂ + S₁S₀I₃। (Diagram: GeeksforGeeks, "Multiplexers in Digital Logic".)*
+
 6. **Design a 8\times 1 MUX and explain working procedure.** *[Microcredit Regulatory Authority (MRA) Assistant Maintenance Engineer 2022 compact it 720 (ET: N/A)]*
 
 Answer: An `8x1 multiplexer` selects one of eight data inputs `I0-I7` and passes it to a single output `Y`. It needs `3 selection lines` `S2 S1 S0`, since 2^3 = 8.
@@ -6253,6 +6348,11 @@ Answer: An `8x1 multiplexer` selects one of eight data inputs `I0-I7` and passes
     ```
 
     - Uses: selecting one of eight registers in a CPU, sharing one line among eight sources in communication, parallel-to-serial conversion, and implementing any Boolean function of 4 variables (three on the select lines, the fourth fed to the data inputs).
+
+   The 8:1 multiplexer
+   ![A multiplexer routing one of several inputs to its single output under the control of its select lines](images/multiplexer-gfg.webp)
+
+   *An 8×1 MUX needs **three** select lines, because 2³ = 8. In general n select lines handle 2ⁿ inputs. (Diagram: GeeksforGeeks, "Multiplexers in Digital Logic".)*
 
 7. **Circuit of the following figure uses 4:1 Multiplexer, what is output of the function f?** *[RAKUB Maintenance Engineer (PO) 05.10.2021 compact it 857 (ET: N/A)]*
 
@@ -6448,6 +6548,11 @@ Answer: (Answered in English, as required for IT topics.) A `4:1 multiplexer` ha
 
     - Uses: choosing one register in a CPU, sharing one transmission line among several sources, parallel-to-serial conversion, and building any Boolean function of three variables straight from its truth table.
 
+   সিলেকশন লাইনের কাজ
+   ![A four-input multiplexer with two select lines determining which of the four inputs is passed to the output](images/multiplexer-gfg.webp)
+
+   *সিলেকশন লাইনগুলোই ঠিক করে কোন ইনপুটটি আউটপুটে যাবে — এরা ঠিকানা (address) হিসেবে কাজ করে। (Diagram: GeeksforGeeks, "Multiplexers in Digital Logic".)*
+
 10. **(খ) Multiplexer কি? চিত্রসহ একটি Multiplexer এর গঠন ও কাজ বর্ণনা করুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1098 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) A `multiplexer (MUX)` is a combinational circuit that has `many data inputs and one output`. Selection lines decide which input is connected to the output at that moment. It is also called a `data selector`.
@@ -6509,6 +6614,11 @@ Answer: (Answered in English, as required for IT topics.) A `multiplexer (MUX)` 
     ```
 
     Applications: selecting one of several registers to feed the ALU, sharing one transmission line among many sources, `parallel-to-serial` conversion, and implementing any Boolean function directly from its truth table (a MUX is a universal combinational circuit). Its reverse, the `demultiplexer`, takes one input to many outputs.
+
+   মাল্টিপ্লেক্সারের গঠন
+   ![A multiplexer block with multiple data inputs, select lines and one output](images/multiplexer-gfg.webp)
+
+   *মাল্টিপ্লেক্সারকে বলা হয় **ডেটা সিলেক্টর** — অনেকগুলো লাইনের মধ্য থেকে একটিকে বেছে নিয়ে একটিমাত্র লাইনে পাঠায়, ফলে দামি ট্রান্সমিশন লাইনের সংখ্যা কমে। (Diagram: GeeksforGeeks, "Multiplexers in Digital Logic".)*
 
 11. **চিত্রে প্রদর্শিত 7 segment display দেওয়া আছে এখন 7 ও 2 display এর জন্য কোন LED High হবে?** *[NPCBL Junior Technical Engineer 2019 compact it 1149 (ET: BUET)]*
 
@@ -6709,6 +6819,11 @@ Answer: `De Morgan's laws` say how a complement is distributed over an AND or an
    ```
 
    - Why it matters: these laws are what make `NAND and NOR universal gates` (e.g. `A+B = (A'.B')'` builds an OR from NAND alone), and they extend to any number of variables: `(A.B.C)' = A'+B'+C'`.
+
+   The gates behind the law
+   ![Logic gate symbols and truth tables for AND, OR, NOT, NAND and NOR](images/logic-gates-gfg.webp)
+
+   *De Morgan in words: **the complement of a product is the sum of the complements**, and vice versa. In symbols, (A·B)′ = A′ + B′ and (A + B)′ = A′·B′. In gates, a NAND equals an OR with inverted inputs, and a NOR equals an AND with inverted inputs. (Diagram: GeeksforGeeks, "Logic Gates".)*
 
 2. **AB + (A(\overline{BC}))(AC + \overline{B}C)** *[NPCBL Junior Assistant Manager (ICT) 2022 compact it 643 (ET: BUET)]*
 
@@ -7463,6 +7578,11 @@ Answer: (Answered in English, as required for IT topics.) `De Morgan's laws` sta
     - They convert a two-level AND-OR circuit into an all-NAND circuit with no change of structure.
     - They also let a designer move bubbles across a circuit diagram, which is how real schematics are simplified.
 
+   গেইটে ডি মরগান
+   ![Truth tables and symbols for the AND, OR, NOT, NAND and NOR gates](images/logic-gates-gfg.webp)
+
+   *ডি মরগানের সূত্র দুটি গেইটের ভাষায়: **NAND = inverted-input OR**, আর **NOR = inverted-input AND**। ছবিটির সত্যক সারণি মিলিয়ে দেখলেই প্রমাণ হয়ে যায়। (Diagram: GeeksforGeeks, "Logic Gates".)*
+
 14. **(ক) বুলিয়ান অ্যালজেবরার সাহায্যে সরল করুন: $\overline{x+y(x+z)}$** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1073 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) The expression is
@@ -7919,6 +8039,11 @@ Answer: Both store one bit of data. The difference is `when` each responds to it
     - Why flip-flops dominate practical design: a latch stays open for a whole half-cycle, so a new value can race forward through several stages in one clock period, giving unpredictable results. The flip-flop's edge trigger allows exactly one stage of movement per cycle, which is what makes a synchronous system analysable.
     - Latches are still used where area and power matter more than timing safety, for example in low-power pipelines — and every flip-flop is itself made of two of them.
 
+   The master-slave construction
+   ![Two latches connected in series with complementary clock inputs, forming an edge-triggered flip-flop](images/master-slave-jk-gfg.jpg)
+
+   *Latch = transparent while enabled, flip-flop = opaque except at the clock edge. That single difference is what makes synchronous design possible. (Diagram: GeeksforGeeks, "Master-Slave JK Flip Flop".)*
+
 3. **(ii) R-S Flip-flop এর সত্যস্য সারণি ও বৈশিষ্ট আলোচনা করুন।** *[BPSC Assistant Network Engineer 2020 compact it 959-960 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) An `SR flip-flop` (Set-Reset) is the most basic memory element. `S` sets the output to 1 and `R` resets it to 0.
@@ -7982,6 +8107,11 @@ Answer: (Answered in English, as required for IT topics.) An `SR flip-flop` (Set
    - `Hold state` (S=R=0): previous output retained. `Forbidden state` (S=R=1): both outputs go to the same value; when inputs return to 0 0 the final state depends on which gate is fractionally faster — an unpredictable `race condition`.
    - `Level-triggered` in its basic form; adding a clock and edge detection gives an edge-triggered flip-flop. Common use: debouncing a mechanical switch.
    - The forbidden state is why the `JK flip-flop` exists — feeding Q, Q' back so J=K=1 `toggles` instead of being invalid. Tying J,K together gives `T`; tying `R=S'` gives `D`.
+
+   ফ্লিপ-ফ্লপের গঠন
+   ![A master-slave flip-flop made of two gated latches driven by opposite clock phases](images/master-slave-jk-gfg.jpg)
+
+   *R-S ফ্লিপ-ফ্লপে R=1, S=1 অবস্থাটি **নিষিদ্ধ (invalid)**, কারণ তখন Q ও Q̄ দুটোই একই মান নিয়ে ফেলে। JK ফ্লিপ-ফ্লপ সেই অবস্থাকে **toggle**-এ রূপান্তরিত করে সমস্যাটি দূর করে। (Diagram: GeeksforGeeks, "Master-Slave JK Flip Flop".)*
 
 4. **(গ) Flip-Flop কী? একটি Multiplexer এর কার্যপদ্ধতি ব্যাখ্যা করুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1075 (ET: N/A)]*
 
@@ -8155,6 +8285,11 @@ Answer: Both a `latch` and a `flip-flop` are 1-bit memory elements. The differen
 
     - Why the flip-flop is used in real designs: in a synchronous system, all stages must update together. A latch stays open for a whole half-cycle, so a new value can `race` through two or three stages in one clock period and corrupt the state. The edge trigger closes that window.
 
+   Why the clock is the difference
+   ![A master-slave JK flip-flop built from two gated latches in series, the first enabled on one clock level and the second on the opposite level, so the output changes only on the clock edge](images/master-slave-jk-gfg.jpg)
+
+   *A **latch** is level-triggered — it follows its inputs for as long as the enable line is active. A **flip-flop** is edge-triggered — it samples its inputs only at the instant the clock changes. The master-slave arrangement above is the classic way of turning two latches into one edge-triggered flip-flop. (Diagram: GeeksforGeeks, "Master-Slave JK Flip Flop".)*
+
 7. **What is the difference between latch and flip-flop?** *[Bangladesh Bank Assistant Maintenance Engineer 2017 compact it 1227 (ET: N/A)]*
 
 Answer: Both store one bit of data. The difference is `when` each responds to its input.
@@ -8257,6 +8392,11 @@ Answer: A `ring counter` is a shift register whose output is fed back to its inp
    - `Wasteful of flip-flops`: 4 flip-flops give only 4 states instead of 16.
    - Not `self-starting` — a wrong pattern circulates forever, so the reset circuit is essential.
    - A `Johnson counter` (twisted ring) feeds back `Q3'` instead of Q3 and doubles the count to 2n = 8 states with the same four flip-flops.
+
+   The ring counter idea
+   ![A shift register made of flip-flops in series, each one passing its stored bit to the next on every clock pulse](images/shift-register-gfg.png)
+
+   *A ring counter is a shift register with its output fed back to its input. Load a single 1 into it and that 1 walks round the ring, so an n-bit ring counter has exactly n states — no decoding gates needed. (Diagram: GeeksforGeeks, "Shift Registers in Digital Logic".)*
 
 2. **Given a 100MHz clock signal derive a circuit using T-flip flops of generate 50MHz and 25MHz clock signals. Draw a timing diagram for all the three clock signal.** *[Titas Gas Assistant Engineer (CSE) 2021 compact it 823-824 (ET: BUET)]*
 
@@ -8426,6 +8566,11 @@ Answer: (Answered in English, as required for IT topics.) A `MOD-6` counter has 
    Points to note
    - State 110 exists only a few nanoseconds before clear — this short pulse, a `glitch`/`spike`, is the main drawback of the reset method. A `synchronous` version (same clock to all flip-flops, T derived from logic) avoids it, at the cost of more gates. The same technique gives any modulus, e.g. MOD-10 clears on 1010 with `CLEAR=(Q3.Q1)'`.
 
+   MOD-6 কাউন্টার
+   ![A decade counter made of flip-flops with a reset gate that detects the terminal count and clears the chain](images/decade-counter-gfg.png)
+
+   *MOD-6 কাউন্টারের জন্য ৩টি ফ্লিপ-ফ্লপ লাগে (২³ = ৮ ≥ ৬), আর একটি গেইট **110** (= ৬) প্যাটার্ন শনাক্ত করে কাউন্টারটিকে শূন্যে ফিরিয়ে দেয়। (Diagram: GeeksforGeeks, "Counters in Digital Logic".)*
+
 5. **Ripple counter কী? একটি তিন বিটের Asynchronous up ripple counter এর গঠন লিখুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1077-1078 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) A `ripple counter` is an `asynchronous` counter in which only the first flip-flop receives the external clock; each later flip-flop is clocked by the output of the one before it, so the count `ripples` from LSB to MSB. It is built from `toggle` flip-flops (JK with J=K=1, or D with D tied to Q'). An `n-bit` ripple counter has `2^n` states and divides the input frequency by 2^n.
@@ -8475,6 +8620,11 @@ Answer: (Answered in English, as required for IT topics.) A `ripple counter` is 
     Advantages: simple, no combinational next-state logic, no clock distribution network, fewer gates, lower cost/power.
 
     Disadvantages: delays `add up` (MSB settles after `n × t_pd`, limiting speed), and outputs show short-lived `glitches` while the ripple travels, so the count must not be read during that time. A `synchronous` counter (all flip-flops share one clock) removes both problems at the cost of extra logic.
+
+   রিপল কাউন্টারের গঠন
+   ![A ripple counter in which the output of each flip-flop provides the clock for the next, so the count propagates through the chain](images/decade-counter-gfg.png)
+
+   *Ripple (asynchronous) কাউন্টারে প্রথম ফ্লিপ-ফ্লপই কেবল মূল clock পায়; বাকিগুলো আগেরটির আউটপুট থেকে clock নেয়। তাই গণনা ধাপে ধাপে "গড়িয়ে" যায় এবং propagation delay জমতে থাকে — এটিই এর প্রধান সীমাবদ্ধতা। (Diagram: GeeksforGeeks, "Counters in Digital Logic".)*
 
 6. **(c) Draw the circuit diagram of a mod-10 asynchronous ripple up counter and explain its operation.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1132-1134 (ET: N/A)]*
 
@@ -8549,6 +8699,11 @@ Answer: A `mod-10` (decade) counter counts 0000 to 1001 and then returns to 0000
     Points to note
     - State 1010 exists only a few nanoseconds before clear takes effect — this `glitch` is the main drawback, so outputs must not be decoded during that instant.
     - The counter also acts as a `decade frequency divider` (7490 IC is the classic implementation). A `synchronous` version, deriving J/K from logic on a shared clock, removes the glitch and ripple delay.
+
+   A mod-10 ripple counter
+   ![A decade counter built from four flip-flops in ripple configuration, with a NAND gate detecting the count of ten and resetting the counter back to zero](images/decade-counter-gfg.png)
+
+   *Four flip-flops would naturally count to 16. A NAND gate watches for the binary pattern **1010** (decimal 10) and immediately clears every flip-flop, so the counter cycles 0–9 and starts again. (Diagram: GeeksforGeeks, "Counters in Digital Logic".)*
 
 7. **What is synchronous? Why sequential circuit use synchronization.** *[Bangladesh Water Development Board Assistant Programmer 2018 compact it 1189 (ET: N/A)]*
 
@@ -8628,6 +8783,15 @@ Answer: Combinational circuit
 
    - The two are used together: a real digital system is combinational logic that computes the next state, wrapped around flip-flops that remember it. That is exactly what a `finite state machine` is.
 
+   The two circuit families
+   ![A combinational circuit block whose output depends only on its present inputs, with no feedback path](images/combinational-circuit-gfg.webp)
+
+   ***Combinational:* output is a pure function of the present input. No memory, no clock, no feedback — adders, multiplexers, decoders and encoders. (Diagram: GeeksforGeeks, "Difference between Combinational and Sequential Circuit".)*
+
+   ![A sequential circuit block in which the output is fed back into a memory element, so the next output depends on both the present input and the stored state](images/sequential-circuit-gfg.webp)
+
+   ***Sequential:* output depends on the present input **and** the stored state, so the circuit needs memory and usually a clock — flip-flops, registers, counters. The feedback loop is the visible difference. (Diagram: GeeksforGeeks, "Difference between Combinational and Sequential Circuit".)*
+
 2. **(খ) Combinational এবং Sequential circuit এর মধ্যে পার্থক্য ডায়াগ্রাম সহকারে লিখুন।** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 773 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) Combinational circuit
@@ -8674,6 +8838,15 @@ Answer: (Answered in English, as required for IT topics.) Combinational circuit
    | Examples | Adder, MUX, decoder | Counter, register, FSM |
 
    - The two are always used together. A practical digital system is combinational logic that computes the `next state` from the `present state` and the inputs, wrapped around flip-flops that remember the state — which is exactly the definition of a finite state machine.
+
+   ডায়াগ্রামসহ পার্থক্য
+   ![A combinational circuit with inputs feeding directly to outputs and no feedback](images/combinational-circuit-gfg.webp)
+
+   ***Combinational* — আউটপুট কেবল বর্তমান ইনপুটের উপর নির্ভর করে; কোনো মেমরি বা ফিডব্যাক নেই। (Diagram: GeeksforGeeks, "Difference between Combinational and Sequential Circuit".)*
+
+   ![A sequential circuit with a memory element and a feedback path from output back to input](images/sequential-circuit-gfg.webp)
+
+   ***Sequential* — আউটপুট বর্তমান ইনপুট **ও** পূর্বের অবস্থার (state) উপর নির্ভর করে; তাই মেমরি উপাদান ও ফিডব্যাক লুপ থাকে। (Diagram: GeeksforGeeks, "Difference between Combinational and Sequential Circuit".)*
 
 3. **Main difference between Combinational and Sequential circuits.** *[WZPDCL Assistant Engineer (CSE) 2019 compact it 1151 (ET: KUET)]*
 
@@ -8723,6 +8896,15 @@ Answer: The main difference is `memory`. A combinational circuit has none; a seq
 
     - Types of sequential circuit: `synchronous`, where every flip-flop shares one clock, and `asynchronous` (ripple), where one flip-flop clocks the next.
     - The two are always used together: a real system is combinational logic computing the next state, wrapped around flip-flops that remember it — the definition of a finite state machine.
+
+   Feedback is the whole difference
+   ![A combinational circuit without feedback, its output a direct function of its inputs](images/combinational-circuit-gfg.webp)
+
+   *No feedback → combinational. (Diagram: GeeksforGeeks, "Difference between Combinational and Sequential Circuit".)*
+
+   ![A sequential circuit whose output is routed back through a memory element to influence the next output](images/sequential-circuit-gfg.webp)
+
+   *Feedback through memory → sequential. (Diagram: GeeksforGeeks, "Difference between Combinational and Sequential Circuit".)*
 
 ## Logic Families (TTL vs CMOS) (6)
 
