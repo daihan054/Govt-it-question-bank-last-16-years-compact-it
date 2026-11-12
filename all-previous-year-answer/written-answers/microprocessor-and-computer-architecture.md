@@ -84,6 +84,11 @@ Answer: What a microcontroller is
 
    - Practical note: the line has blurred. Modern x86 processors decode their CISC instructions internally into RISC-like `micro-operations`, so they are CISC on the outside and RISC on the inside. RISC still wins clearly on power efficiency, which is why every phone uses ARM.
 
+   What is on the chip
+   ![A computer's main components — processor, memory and input-output units — connected by the system bus](images/computer-components-gfg.webp)
+
+   *A **microprocessor** is only the CPU: memory, timers and I/O are separate chips on a board around it, which makes the system powerful and expandable. A **microcontroller** puts CPU, RAM, ROM, timers, I/O ports and ADC on **one** chip — less powerful, but cheap, small and low-power, which is why it runs washing machines and not desktops. (Diagram: GeeksforGeeks, "Basic Computer Components".)*
+
 2. **(ক) Microprocessor এবং Microcontroller এর মাঝে দুইটি পার্থক্য লিখুন।** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
 Answer: (Answered in English, as required for IT topics.) A `microprocessor` contains only the CPU — the ALU, control unit and registers. A `microcontroller` contains the CPU `plus` memory, I/O ports and timers, all on one chip.
@@ -177,6 +182,11 @@ Answer: A `microprocessor` contains only the CPU — the ALU, control unit and r
     | Used in | PC, laptop, server | Washing machine, car ECU, IoT device |
 
     - The clearest one-line statement: a `microprocessor is the brain alone and needs a body built around it`; a `microcontroller is brain plus body already on a single chip`.
+
+   Separate chips or one chip
+   ![The components of a computer system — CPU, memory and I/O — joined by buses](images/computer-components-gfg.webp)
+
+   *Microprocessor = **CPU alone** (a computer on a board); microcontroller = **a whole computer on a chip**. (Diagram: GeeksforGeeks, "Basic Computer Components".)*
 
 4. **Microcontroller এবং Microprocessor এর মধ্যে Hardware Related পার্থক্য গুলো লিখুন।** *[NWPGCL Assistant Manager(ICT) 2020 compact it 1041 (ET: DPI)]*
 
@@ -407,6 +417,11 @@ Answer: (Answered in English, as required for IT topics.) A `flag register` is a
     | DF (Direction) | 10 | `STD` / `CLD` | Direction of string operations |
 
     - The essential distinction to state: `status flags are set BY the processor to report a result; control flags are set BY the programmer to control the processor.`
+
+   Flag Register কোথায় থাকে
+   ![The 8086 architecture with the Execution Unit containing the ALU, the general-purpose registers and the flag register that records the status of each operation](images/8086-architecture-gfg.jpg)
+
+   *8086-এর Flag Register **১৬ বিটের**, যার ৯টি বিট ব্যবহৃত হয় — ৬টি **status flag** (Carry, Parity, Auxiliary, Zero, Sign, Overflow) এবং ৩টি **control flag** (Trap, Interrupt, Direction)। Control flag-গুলো প্রোগ্রামার নিজে সেট করেন প্রসেসরের আচরণ নিয়ন্ত্রণ করতে। (Diagram: GeeksforGeeks, "Architecture of 8086".)*
 
 2. **Explain four type of register.** *[Microcredit Regulatory Authority (MRA) Assistant Maintenance Engineer 2022 compact it 719 (ET: N/A)]*
 
@@ -747,6 +762,11 @@ Answer: (Answered in English, as required for IT topics.) The `Arithmetic Logic 
 
    - Points to note: the ALU has no memory of its own — it is purely combinational, and all values come from and return to registers. Modern processors contain several ALUs plus a separate `Floating Point Unit (FPU)`, so more than one operation can be executed per clock cycle.
 
+   ALU কোথায় বসে
+   ![A CPU block diagram with the arithmetic logic unit receiving operands from registers, performing the operation selected by the control unit, and writing the result back with status flags](images/von-neumann-gfg.webp)
+
+   *ALU রেজিস্টার থেকে দুটি অপারেন্ড নেয়, Control Unit-এর নির্দেশ অনুযায়ী যোগ-বিয়োগ বা AND/OR/NOT চালায়, ফলাফল রেজিস্টারে ফেরত পাঠায় এবং **flag register**-এ Zero, Carry, Sign, Overflow-এর মতো অবস্থাসূচক বিট বসিয়ে দেয়। (Diagram: GeeksforGeeks, "Von Neumann Architecture".)*
+
 2. **CPU এর অর্থ কি? এর কয়টি অংশ ও কি কি?** *[BPSC Computer Operator 2021 compact it 780 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) `CPU` stands for `Central Processing Unit`. It is the part of the computer that carries out the instructions of a program — fetching them from memory, decoding them and executing them. It is called the `brain` of the computer.
@@ -816,6 +836,11 @@ Answer: (Answered in English, as required for IT topics.) `CPU` stands for `Cent
     ```
 
     - Some textbooks count only `two` parts — the ALU and the control unit — treating the registers as belonging to the memory unit. Both answers are accepted; stating all three is safer, as long as the reason is given.
+
+   CPU-এর ভেতরে কী আছে
+   ![The internal organisation of a CPU showing the control unit, the arithmetic logic unit and the register set, connected to memory and input-output units by the system bus](images/von-neumann-gfg.webp)
+
+   *CPU-এর তিনটি অংশ — **ALU** (গাণিতিক ও যৌক্তিক কাজ), **Control Unit** (নির্দেশ ডিকোড করে বাকি সব অংশকে সংকেত দেয়), আর **Register set** (কাজ চলাকালীন সবচেয়ে দ্রুত অস্থায়ী সংরক্ষণ)। (Diagram: GeeksforGeeks, "Von Neumann Architecture".)*
 
 3. **Central Processing Unit (CPU) -এর প্রধান কাজ কী? একটি চিত্রের সাহায্যে CPU-এর বিভিন্ন অংশ বর্ণনা করুন?** *[41th BCS 2021 compact it 884 (ET: N/A)]*
 
@@ -914,6 +939,11 @@ Answer: (Answered in English, as required for IT topics.) Main function of the C
 
     - Performance depends on `clock speed x instructions per cycle x number of cores`, and on how well the cache keeps the ALU supplied with data.
 
+   CPU-এর কাজের চিত্র
+   ![A CPU block diagram with control unit, ALU, registers and the buses linking them to memory and I/O](images/von-neumann-gfg.webp)
+
+   *CPU-এর মূল কাজ **Fetch → Decode → Execute → Store** — মেমরি থেকে নির্দেশ আনা, তার অর্থ বোঝা, কাজটি সম্পাদন করা এবং ফল সংরক্ষণ করা। এই চক্রটিই প্রতি সেকেন্ডে কোটি কোটিবার ঘোরে। (Diagram: GeeksforGeeks, "Von Neumann Architecture".)*
+
 4. **Explain the functions of ALU and Control Unit of a Computer.** *[Multiple Ministry Assistant Programmer 2017 compact it 1229 (ET: N/A)]*
 
 Answer: The `ALU` and the `control unit` are the two working parts of the CPU — the ALU does the computing, the control unit decides what is computed and when.
@@ -957,6 +987,11 @@ Answer: The `ALU` and the `control unit` are the two working parts of the CPU �
     | Does calculation | Yes | No |
 
     - Together with the `registers`, these two make up the CPU. The ALU is the workshop, the control unit is the supervisor, and the registers are the workbench.
+
+   The two units at work
+   ![A CPU showing the control unit directing the flow of data and the ALU performing arithmetic and logic operations on values held in registers](images/von-neumann-gfg.webp)
+
+   *The **control unit** does not compute anything — it fetches, decodes and issues control signals. The **ALU** computes but decides nothing. Together with the registers they form the processor. (Diagram: GeeksforGeeks, "Von Neumann Architecture".)*
 
 5. **a) Describe the central processing parts of a computer with a diagram.** *[Ministry of Finance Programmer 2013 compact it 1270 (ET: N/A)]*
 
@@ -1054,6 +1089,11 @@ Answer: The `central processing unit (CPU)` executes the instructions of a progr
     ```
 
     - CPU performance depends on `clock speed x instructions per cycle x number of cores`, and on how well the cache hides the latency of main memory.
+
+   The central processing parts
+   ![The von Neumann organisation: a CPU containing a control unit, ALU and registers, connected by buses to a single memory holding both instructions and data, plus input and output units](images/von-neumann-gfg.webp)
+
+   *Note what the diagram implies: instructions and data share **one** memory and **one** bus, which is why the processor can starve waiting for memory — the von Neumann bottleneck. (Diagram: GeeksforGeeks, "Von Neumann Architecture".)*
 
 ### Microprocessor Definition & Functions (4)
 
@@ -1262,6 +1302,11 @@ Answer: A `microprocessor` is a single integrated circuit containing the complet
 
     - Characteristics used to describe a microprocessor: `word size` (8, 16, 32, 64 bits), `clock speed`, `address bus width`, `instruction set` (RISC or CISC), `number of cores` and `cache size`.
 
+   The components inside
+   ![A microprocessor's internal blocks: the arithmetic logic unit, the control unit and the register array, linked to the address, data and control buses](images/von-neumann-gfg.webp)
+
+   *A microprocessor is the whole CPU on one chip: **ALU + control unit + registers**, talking to the outside world through the **address bus** (where), the **data bus** (what) and the **control bus** (read or write). (Diagram: GeeksforGeeks, "Von Neumann Architecture".)*
+
 ### Bus Architecture (System/Data/USB) (4)
 
 1. **Maximum three word complete this below section:** *[Bangladesh Submarine Cables PLC (BSCPLC) Assistant Manager (Engineering) 13.12.2024 compact it 431 (ET: BUET)]*
@@ -1396,6 +1441,11 @@ Answer: (Answered in English, as required for IT topics.) A `bus` is a set of pa
     ```
     - Bus performance is measured by its `width` (bits) and its `clock speed`, whose product is the bandwidth. A wide, fast bus stops a fast CPU from being starved of data.
 
+   RAM ও I/O-র সঙ্গে প্রসেসরের সংযোগ
+   ![A microcomputer with the CPU connected to memory and I/O devices through the address, data and control buses](images/computer-components-gfg.webp)
+
+   *মাইক্রোকম্পিউটারে তিনটি বাস — **Address bus** (কোথায়), **Data bus** (কী), **Control bus** (পড়া না লেখা)। প্রসেসর, RAM ও I/O — সবাই এই একই তিনটি বাসে যুক্ত থাকে। (Diagram: GeeksforGeeks, "Basic Computer Components".)*
+
 3. **(ক) System bus কী? বিভিন্ন প্রকার System bus সম্পর্কে সচিত্র আলোচনা করুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1076 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) A `system bus` is the set of parallel conducting lines that carries information between the CPU, memory and I/O devices. It is the shared communication path of the whole computer.
@@ -1494,6 +1544,11 @@ Answer: (Answered in English, as required for IT topics.) A `system bus` is the 
     ```
 
     - Bus performance is `width x clock speed = bandwidth`. A narrow or slow bus becomes the bottleneck of the whole machine, which is why the bus is often the limiting factor rather than the CPU itself.
+
+   The three buses
+   ![A computer system in which the processor, memory and input-output units are joined by the address, data and control buses](images/computer-components-gfg.webp)
+
+   *The system bus has three parts: the **address bus** (unidirectional — says *where*, and its width fixes how much memory can be addressed), the **data bus** (bidirectional — carries *what*, and its width is the processor's word size), and the **control bus** (carries read/write, interrupt and clock signals). (Diagram: GeeksforGeeks, "Basic Computer Components".)*
 
 4. **Write down the necessary components of a USB bus with block diagram.** *[ICT Ministry Assistant Programmer 2017 compact it 1237 (ET: N/A)]*
 
@@ -1814,6 +1869,11 @@ Answer: A `CPU` is a general-purpose processor built to run a few complex tasks 
 
    - They are used `together`, not as alternatives: the CPU runs the operating system and the program logic and decides what to do, then hands the heavy uniform number-crunching to the GPU. The CPU is the manager, the GPU is the workforce.
 
+   Why a GPU looks so different
+   ![A CPU with a few large powerful cores shown beside a GPU with thousands of small simple cores arranged in a grid](images/gpu-cores-gfg.webp)
+
+   *A **CPU** has a few very capable cores optimised for **latency** — finishing one complicated task quickly. A **GPU** has thousands of simple cores optimised for **throughput** — doing the same simple operation on thousands of data items at once. That is why graphics, matrix maths and deep learning run on GPUs. (Diagram: GeeksforGeeks, "Difference between CPU and GPU".)*
+
 2. **GPU stands for __________?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
 
 Answer: `GPU` stands for `Graphics Processing Unit`.
@@ -1878,6 +1938,11 @@ Answer: A `GPU (Graphics Processing Unit)` is a specialised processor with thous
     ```
 
     - The CPU and GPU work `together`: the CPU runs the operating system and decides what to do, then hands the large uniform number-crunching to the GPU.
+
+   What the many cores are for
+   ![A GPU's grid of many small cores contrasted with a CPU's handful of large cores](images/gpu-cores-gfg.webp)
+
+   *The GPU renders graphics by computing millions of pixels in parallel — and the same parallelism serves video encoding, scientific simulation, cryptocurrency mining and AI training. (Diagram: GeeksforGeeks, "Difference between CPU and GPU".)*
 
 ### I/O & Peripheral Interfacing (DMA, PPI, SPI) (3)
 
@@ -2043,6 +2108,11 @@ Answer: What DMA is
 
     - Note: since the DMAC writes to memory behind the CPU's back, the cache may hold stale copies — solved with cache-coherency hardware or non-cacheable DMA buffers.
 
+   DMA takes the CPU out of the loop
+   ![Direct memory access, in which a DMA controller transfers data between an I/O device and main memory directly, with the CPU only starting the transfer and being interrupted when it completes](images/dma-gfg.webp)
+
+   *Without DMA every word must pass **through** the CPU, so a disk transfer consumes the processor entirely. With DMA the controller is told source, destination and length, takes the bus, moves the block itself, and raises a single interrupt at the end — leaving the CPU free for the whole transfer. That is why every high-speed device uses it. (Diagram: GeeksforGeeks, "Direct Memory Access (DMA)".)*
+
 3. **What is SPI (Serial Peripheral Interface)? What are the advantages over parallel interface?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 1276 (ET: N/A)]*
 
 Answer: What SPI is
@@ -2161,6 +2231,11 @@ Answer: (Answered in English, as required for IT topics.) The 8086 architecture 
 
     - Short answer for the exam: the two parts are the `Bus Interface Unit (BIU)` and the `Execution Unit (EU)`.
 
+   8086-এর অভ্যন্তরীণ গঠন
+   ![The internal architecture of the Intel 8086 microprocessor, divided into the Bus Interface Unit with its segment registers and instruction queue, and the Execution Unit with the ALU, general registers and flag register](images/8086-architecture-gfg.jpg)
+
+   *8086-এর দুটি প্রধান অংশ — **BIU (Bus Interface Unit)**: মেমরি থেকে নির্দেশ ও ডেটা আনে, সেগমেন্ট রেজিস্টার ও ৬ বাইটের instruction queue রাখে; এবং **EU (Execution Unit)**: নির্দেশ ডিকোড করে ALU দিয়ে চালায়। দুটি অংশ একসঙ্গে কাজ করে বলেই 8086-এ **pipelining** সম্ভব হয়। (Diagram: GeeksforGeeks, "Architecture of 8086".)*
+
 2. **What are the difference between 8086 and 8088 microprocessors? Mention the flags of 8086 micriprocessor.** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 1273-1275 (ET: N/A)]*
 
 Answer: Differences between the 8086 and 8088
@@ -2212,6 +2287,11 @@ Answer: Differences between the 8086 and 8088
 
     - The register is saved/restored by `PUSHF`/`POPF` and pushed automatically on an interrupt, so flags survive an ISR; `status flags are set BY the processor to report a result, control flags are set BY the programmer to control it`.
 
+   The 8086 block diagram
+   ![The Intel 8086 architecture showing the Bus Interface Unit with segment registers and the instruction queue alongside the Execution Unit with its ALU, general-purpose registers and flags](images/8086-architecture-gfg.jpg)
+
+   *8086 and 8088 are the **same internally**; only the external data bus differs — 16 bits on the 8086, 8 bits on the 8088, with a 4-byte queue instead of 6. The flag register is 16 bits wide and holds six status flags and three control flags. (Diagram: GeeksforGeeks, "Architecture of 8086".)*
+
 ### Cache Memory (1)
 
 1. **(d) What is cache memory? Explain the concepts of cache memory.** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 73-74]]*
@@ -2233,6 +2313,11 @@ Answer:
       1. Compulsory Miss (Cold Miss): First access to a memory block.
       2. Capacity Miss: Cache cannot contain all blocks needed during execution.
       3. Conflict Miss (Collision): Multiple memory blocks map to the exact same cache set in direct-mapped or set-associative caches.
+
+   Cache in the hierarchy
+   ![Cache memory sitting between the CPU and main memory, supplying data on a hit and fetching a block from memory on a miss](images/cache-memory-gfg.webp)
+
+   *Cache is a small, very fast memory that keeps copies of frequently used main-memory blocks. Levels are numbered by distance from the core: **L1** (smallest and fastest, per core), **L2**, then **L3** (largest, usually shared). (Diagram: GeeksforGeeks, "Cache Memory in Computer Organization".)*
 
 ## Memory Hierarchy & Storage (27)
 
@@ -2269,6 +2354,11 @@ Answer: The four form a `memory hierarchy`: as you move away from the CPU, stora
    | Holds | Recently used data | Running programs | Firmware, BIOS | All files, permanently |
 
    - Why the hierarchy works: the `principle of locality`. Programs reuse the same instructions and data repeatedly (temporal locality) and access neighbouring addresses (spatial locality), so a small fast cache satisfies most requests and the slow levels are reached rarely.
+
+   The hierarchy, fastest at the top
+   ![The memory hierarchy drawn as a pyramid: registers at the apex, then cache, then main memory, then secondary storage at the base, with speed and cost per bit falling and capacity rising as you descend](images/memory-hierarchy-gfg.webp)
+
+   *One rule governs the whole pyramid: as you go **down**, memory gets **bigger and cheaper but slower**. Registers are measured in bytes and picoseconds, secondary storage in terabytes and milliseconds. Every level exists only to hide the slowness of the level below it. (Diagram: GeeksforGeeks, "Memory Hierarchy Design".)*
 
 2. **Difference between SRAM & DRAM also write Differences Cache Memory vs Flash Memory.** *[BUET Assistant Programmer 21.06.2025 compact it 1434 (ET: BUET)]*
 
@@ -2445,6 +2535,11 @@ Answer: (Answered in English, as required for IT topics.) Computer memory
 
    - Why the hierarchy exists: fast memory is expensive and slow memory is cheap, so a computer uses a little of the fast kind and a lot of the slow kind. It works because of the `principle of locality` — programs keep reusing the same small set of instructions and data, so the fast levels satisfy most requests.
 
+   স্মৃতির স্তরবিন্যাস
+   ![The memory hierarchy as a pyramid from registers and cache at the top down through main memory to secondary storage](images/memory-hierarchy-gfg.webp)
+
+   *কম্পিউটারের স্মৃতির দুটি বড় ভাগ — **প্রাইমারি** (RAM, ROM, cache; CPU সরাসরি পড়তে পারে) ও **সেকেন্ডারি** (HDD, SSD, optical, flash; স্থায়ী কিন্তু ধীর)। উপরের দিকে গেলে গতি ও দাম বাড়ে, ধারণক্ষমতা কমে। (Diagram: GeeksforGeeks, "Memory Hierarchy Design".)*
+
 6. **Write down the difference between RAM and ROM.** *[DESCO Sub-Assistant Engineer 20.05.2023 compact it 581 (ET: DESCO)], [DMLC Assistant Teacher (ICT) 2021 compact it 826 (ET: N/A)]*
 
 Answer: `RAM` is the computer's working memory — fast, read/write and volatile. `ROM` holds permanent firmware — non-volatile and normally read only.
@@ -2505,6 +2600,11 @@ Answer: These four are successive levels of the `memory hierarchy`. Moving away 
    | CPU can execute from it | Yes | Yes | Yes | No |
 
    - Why the hierarchy works: the `principle of locality` — a program reuses the same instructions/data (temporal) and accesses neighbouring addresses (spatial), so a small fast level satisfies most requests and the slow levels are reached only occasionally.
+
+   Where each one sits
+   ![A memory hierarchy pyramid with CPU registers at the top, followed by cache, main memory and secondary storage, annotated with relative speed, cost and capacity](images/memory-hierarchy-gfg.webp)
+
+   *Order by access time: **register (< 1 ns) → cache (1–10 ns) → main memory (~100 ns) → secondary storage (ms)**. Each step down is roughly an order of magnitude slower and an order of magnitude cheaper per bit. (Diagram: GeeksforGeeks, "Memory Hierarchy Design".)*
 
 8. **What do you mean by memory organization? Write the different between SRAM and DRAM.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 558 (ET: BIBM)]*
 
@@ -2692,6 +2792,11 @@ Answer: Classification of memory
     | Purpose | Temporary working storage | Permanent instructions |
 
     - How they cooperate at start-up: RAM is empty at power-on, so the CPU begins fetching from `ROM`. The BIOS there tests the hardware and loads the operating system from disk into `RAM`, and from that point the machine runs out of RAM.
+
+   The classification
+   ![A memory hierarchy pyramid showing registers, cache, main memory and secondary storage in order of decreasing speed](images/memory-hierarchy-gfg.webp)
+
+   ***RAM** is volatile and read-write — it loses everything at power-off. **ROM** is non-volatile and read-mostly — it keeps the firmware that starts the machine. (Diagram: GeeksforGeeks, "Memory Hierarchy Design".)*
 
 12. **(গ) Primary Memory and Secondary Memory এর উদাহরণসহ তুলনামূলক আলোচনা করুন।** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 705 (ET: N/A)]*
 
@@ -3358,6 +3463,11 @@ Answer: In order from `fastest access time` at the top to `slowest` at the botto
 
     - Why the hierarchy works: the `principle of locality`. A program reuses the same instructions and data (temporal locality) and reads neighbouring addresses (spatial locality), so a small fast level answers most requests and the slow levels are reached rarely.
 
+   Fastest to slowest
+   ![The memory pyramid ordered by access time, registers at the top and secondary storage at the base](images/memory-hierarchy-gfg.webp)
+
+   *Register → L1 cache → L2 cache → L3 cache → main memory (RAM) → SSD → HDD → magnetic tape. (Diagram: GeeksforGeeks, "Memory Hierarchy Design".)*
+
 26. **Difference between ROM and RAM.** *[ICT Ministry Assistant Programmer 2017 compact it 1240-1241 (ET: N/A)]*
 
 Answer: `ROM` holds permanent firmware — non-volatile and normally read only. `RAM` is the working memory — fast, read/write and volatile.
@@ -3407,6 +3517,11 @@ Answer: `ROM` holds permanent firmware — non-volatile and normally read only. 
     - RAM latency has more than one part — the memory chip's own access time, the memory controller/bus delay, and fixed overheads like row activation and command timing.
     - Doubling the clock speed only shrinks the clock-cycle-dependent part; the fixed, non-frequency-dependent delays stay the same.
     - So doubling RAM speed improves latency, but by less than half in practice — the exact gain depends on how much of the total delay was actually clock-speed dependent.
+
+   Why the gap is bridged with cache
+   ![A memory hierarchy in which a small fast cache sits between the fast CPU and the much slower main memory](images/memory-hierarchy-gfg.webp)
+
+   *The processor-memory speed gap is the central problem of computer architecture. The answer is a **small, fast cache** holding the data most recently and most frequently used — which works only because real programs obey the **principle of locality**. (Diagram: GeeksforGeeks, "Memory Hierarchy Design".)*
 
 ## RAID Architecture & Storage (15)
 
@@ -3485,6 +3600,11 @@ Answer: Striping with parity is done in `RAID 5`.
    - This is why RAID 5 is excellent for reads but poor for write-heavy work such as a busy database, where RAID 10 is preferred.
 
    - Short answer: `RAID 5` — block-level striping with distributed parity. If the question means `dedicated` parity, the answer is RAID 3 or RAID 4; if it means `double` parity, RAID 6.
+
+   Where parity lives
+   ![RAID 5 with data blocks striped across the disks and the parity block for each stripe placed on a different disk](images/raid-5-gfg.png)
+
+   *Striping **with** parity is **RAID 5** (one parity block per stripe, rotated) and **RAID 6** (two). RAID 3 and 4 also use parity but keep it on one dedicated disk, which becomes a bottleneck. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
 
 3. **Concept of RAID, Relevance in Database, Uses in Database, is it possible?** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 319 (ET: N/A)]*
 
@@ -3664,6 +3784,19 @@ Answer: What RAID is
 
    - Remember: `RAID is not a backup`. It survives disk failure only, not deletion, corruption, ransomware or fire.
 
+   What each level does
+   ![Blocks striped across disks in RAID 0 for parallel access](images/raid-0-gfg.png)
+
+   ***Level 0** — striping only. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
+
+   ![Mirrored disks holding identical copies in RAID 1](images/raid-1-gfg.png)
+
+   ***Level 1** — mirroring only. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
+
+   ![Striping with parity spread across every disk in RAID 5](images/raid-5-gfg.png)
+
+   ***Level 5** — striping plus distributed parity; **Level 6** adds a second parity block and survives two failures; **Level 10** mirrors striped sets for both speed and safety. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
+
 7. **What is RAID technology? Why it's important Server in data center?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 555 (ET: BIBM)]*
 
 Answer: What RAID technology is
@@ -3734,6 +3867,15 @@ Answer: Comparison of RAID 1 and RAID 5
    - Write-heavy systems (database, transaction log, mail server) -> `RAID 1` (or RAID 10): RAID 5's 4-op write penalty is too slow, its rebuilds are long and stress every disk (risking a 2nd failure), and it has a "write hole" without a battery-backed cache.
    - Read-heavy, capacity-first systems (file server, archive, media library) -> `RAID 5`: 75-80% usable capacity vs RAID 1's 50%, with equally good reads.
    - Practical rule: RAID 1 for OS/database log, RAID 5 (or RAID 6 on large drives) for bulk data; RAID 10 combines both strengths and is the standard for production databases where budget allows.
+
+   RAID 1 against RAID 5
+   ![Mirrored pairs of disks storing identical data in RAID 1](images/raid-1-gfg.png)
+
+   ***RAID 1* — simple, fast writes, instant rebuild, but half the capacity is spent on the mirror. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
+
+   ![Striped data with rotating parity blocks in RAID 5](images/raid-5-gfg.png)
+
+   ***RAID 5* — far better capacity efficiency and good read speed, but every write has to update parity (the "write penalty") and a rebuild is slow and risky on large disks. Choose RAID 1 for small, write-heavy volumes such as a database log; RAID 5 for large, read-heavy storage. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
 
 9. **What is RAID?** *[BKSP Assistant Programmer 03.12.2022 compact it 730 (ET: N/A)]*
 
@@ -3863,6 +4005,19 @@ Answer: What RAID is
     | Best for | OS drives, transaction logs, write-heavy work | File servers, archives, read-heavy work |
 
     - Practical choice: `RAID 1` (or RAID 10) where writes are frequent and rebuild speed matters; `RAID 5` where capacity per taka matters and the workload is mostly reads. On large modern drives many administrators now prefer `RAID 6` over RAID 5, because a rebuild lasts many hours and a second failure during it would be fatal.
+
+   RAID levels compared
+   ![Data blocks striped across multiple disks without redundancy in RAID 0](images/raid-0-gfg.png)
+
+   ***RAID 0:* speed and capacity, no safety. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
+
+   ![Identical copies of every block written to a pair of mirrored disks in RAID 1](images/raid-1-gfg.png)
+
+   ***RAID 1:* safety by duplication, at half the usable capacity. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
+
+   ![Striped data with parity blocks distributed across all disks in RAID 5](images/raid-5-gfg.png)
+
+   ***RAID 5:* safety by parity, at the cost of only one disk — the practical compromise. RAID 1 wins on write speed and rebuild simplicity, RAID 5 on usable capacity. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
 
 11. **What is RAID technology? Describe about the advantages of RAID technology.** *[BITAC Assistant Maintenance Engineer (ICT) 2021 compact it 820 (ET: BUET)]*
 
@@ -4052,6 +4207,19 @@ Answer: What a RAID level is
 
     - Related levels: `RAID 6` adds a second parity block (survives two failures); `RAID 10` mirrors then stripes (RAID 1's safety with RAID 0's speed) — the usual choice for database servers.
 
+   The three levels you must know
+   ![RAID 0 striping data blocks across several disks with no redundancy, so capacity and speed are maximised but any single disk failure destroys the array](images/raid-0-gfg.png)
+
+   ***RAID 0 — striping.** Blocks are spread across the disks, so reads and writes run in parallel. No parity, no mirror: **zero** fault tolerance, but 100 % of the capacity is usable. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
+
+   ![RAID 1 mirroring, where every block is written identically to two disks so either copy can serve a read and the array survives a disk failure](images/raid-1-gfg.png)
+
+   ***RAID 1 — mirroring.** Every block is written twice. Excellent redundancy and fast reads, but only **50 %** of the raw capacity is usable. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
+
+   ![RAID 5 striping data with distributed parity, the parity block for each stripe stored on a different disk so that any one failed disk can be rebuilt](images/raid-5-gfg.png)
+
+   ***RAID 5 — striping with distributed parity.** Needs at least 3 disks, survives **one** failure, and loses only one disk's worth of capacity to parity. The usual choice for servers. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
+
 15. **Describe RAID level.** *[Dutch Bangla Bank Ltd. Probationary Officer (Software) 2018 compact it 1199 (ET: N/A)]*
 
 Answer: A `RAID level` defines how data is arranged across the disks of an array. Each level is a different trade-off between `performance`, `capacity` and `fault tolerance`, built from three techniques: `striping`, `mirroring` and `parity`.
@@ -4220,6 +4388,11 @@ Answer: What cache memory is
    ```
 
    - Point worth stating: the whole memory hierarchy rests on the hit ratio. A drop from 95 per cent to 90 per cent doubles the miss cost and roughly halves the benefit of the cache, which is why cache design receives so much attention in processor architecture.
+
+   How cache sits between CPU and RAM
+   ![Cache memory placed between the processor and main memory, holding copies of recently used blocks so that a hit is served quickly and a miss has to go to main memory](images/cache-memory-gfg.webp)
+
+   *A **hit** means the word was already in the cache and is returned in a few nanoseconds. A **miss** means it was not, so the block must be fetched from main memory and installed — costing roughly ten times as long. The **hit ratio** is what decides effective memory speed. (Diagram: GeeksforGeeks, "Cache Memory in Computer Organization".)*
 
 3. **Write advantage and disadvantage of direct mapping and associative mapping between cache memory and main memory.** *[BCIC Assistant Programmer 14.02.2025 compact it 1330 (ET: BUET)]*
 
@@ -4438,6 +4611,11 @@ Answer: Concept of cache memory
 
    - Summary: cache memory does not make the CPU or the RAM faster. It makes the `average` memory access fast, by ensuring that the slow level is reached only a few times in a hundred.
 
+   Why cache improves performance
+   ![A small fast cache between the CPU and main memory, storing the blocks the processor is most likely to need next](images/cache-memory-gfg.webp)
+
+   *Average access time = H × Tc + (1 − H) × Tm. With a 90 % hit ratio, a 10 ns cache and a 100 ns memory, the effective time is 0.9 × 10 + 0.1 × 100 = **19 ns** — nearly five times faster than RAM alone, from a cache a thousand times smaller. (Diagram: GeeksforGeeks, "Cache Memory in Computer Organization".)*
+
 7. **Suppose we have a 16 KB of data in a direct mapped cache with 4 word blocks. Determine the size of the tag, index and offset fields if we are using a 32-bit architecture.** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 439 (ET: BIBM)]*
 
 Answer: Given
@@ -4567,6 +4745,11 @@ Answer: `Cache memory` is a small, very fast memory between the CPU and main mem
    ```
 
    - The essential point: cache memory does not make the CPU or the RAM faster. It makes the `average` access fast, by ensuring that the slow level is reached only a few times in every hundred requests.
+
+   What cache is for
+   ![Cache memory positioned between the processor and main memory to shorten average access time](images/cache-memory-gfg.webp)
+
+   *Cache exists to exploit **locality of reference** — programs reuse the same data (temporal locality) and use neighbouring data (spatial locality), so a small recent-and-nearby copy satisfies most requests. (Diagram: GeeksforGeeks, "Cache Memory in Computer Organization".)*
 
 9. **Some of the factors determine the performance of a computer system. Cache memory is one of them. Why cache memory is one of the factors to determine the performance of a computer system?** *[BTRC Assistant Director (Technical) 2021 compact it 807 (ET: IBA)]*
 
@@ -4748,6 +4931,11 @@ Answer: (Answered in English, as required for IT topics.) What cache memory is
 
     - The essential point: cache and main memory are not alternatives but `two levels of one hierarchy`. Cache supplies speed, main memory supplies capacity, and the hierarchy works because locality lets a small fast level answer almost every request.
 
+   ক্যাশ ও মূল মেমরি
+   ![Cache memory between the CPU and main memory, far smaller but far faster](images/cache-memory-gfg.webp)
+
+   *Cache আকারে ছোট (KB–MB) কিন্তু অনেক দ্রুত এবং দামি; Main memory বড় (GB) কিন্তু ধীর ও সস্তা। Cache-এ থাকে কেবল সম্প্রতি ও ঘন ঘন ব্যবহৃত অংশের **অনুলিপি** — মূল তথ্য থাকে RAM-এ। (Diagram: GeeksforGeeks, "Cache Memory in Computer Organization".)*
+
 13. **If main memory access time is 100ns, cache access time is 50 ns, cache hit rate is 90% then what is the average time to read from memory?** *[Bangladesh Bank Assistant Maintenance Engineer 2017 compact it 1228 (ET: N/A)]*
 
 Answer: The average access time is the weighted mean of the time taken on a hit and on a miss.
@@ -4895,6 +5083,11 @@ Answer: The cache increases processing speed by making sure the CPU almost never
 
     - The essential statement: cache memory does not make the CPU or the RAM any faster. It makes the `average` memory access fast, by ensuring that the slow level is reached only a few times in every hundred requests.
 
+   The speed-up mechanism
+   ![A cache holding recently used memory blocks so the processor rarely has to wait for main memory](images/cache-memory-gfg.webp)
+
+   *Without cache the CPU would idle for most of every memory access. With it, the great majority of accesses are hits and the processor keeps working. (Diagram: GeeksforGeeks, "Cache Memory in Computer Organization".)*
+
 ## Secondary Storage (HDD vs SSD) (10)
 
 1. **Storage technology selection directly impacts banking operations. Server A will host the Core Banking Database. Server B will host 10 years of immutable archive data. Compare Hard Disk Drives (HDD) and Solid State Drives (SSD).** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
@@ -5009,6 +5202,11 @@ Answer: Definition
    - NVMe over PCIe replaces the old SATA/AHCI stack with deep parallel queues, raising throughput to several gigabytes per second.
 
    - Practical consequence: an SSD's advantage over an HDD is largest in `random` access — roughly a hundredfold — and smallest in long sequential transfers, where it is three or four times faster. Since operating systems and databases do mostly random access, the real-world difference is enormous.
+
+   Where SSDs sit
+   ![The memory hierarchy pyramid, with solid-state and hard-disk storage occupying the large, slow, non-volatile base beneath main memory](images/memory-hierarchy-gfg.webp)
+
+   *An SSD stores bits as **trapped charge in NAND flash cells** — no platters, no heads, no seek time. Reading is a matter of sensing a cell; writing must happen in pages, and erasing only in whole blocks, which is why SSDs need **wear levelling** and a controller with a flash translation layer. (Diagram: GeeksforGeeks, "Memory Hierarchy Design".)*
 
 3. **Write two SSD characteristics?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1462 (ET: N/A)]*
 
@@ -5623,6 +5821,11 @@ Answer: A `single-cycle` implementation completes one whole instruction per cloc
 
    - Summary: a single-cycle design wastes time on every instruction because the clock must suit the worst one. Pipelining sets the clock by the `slowest stage` instead, and overlaps instructions so the hardware is never idle — buying a large gain in throughput at the cost of managing hazards.
 
+   Why pipelining is faster
+   ![Instruction pipelining shown as overlapping stages, where while one instruction is being executed the next is being decoded and a third is being fetched, so a result emerges every clock cycle](images/pipelining-gfg.webp)
+
+   *Without a pipeline each instruction must finish before the next begins, so the hardware for four of the five stages is idle at any moment. A pipeline keeps every stage busy on a different instruction, so after the pipeline fills, **one instruction completes per clock cycle** — the ideal speed-up is the number of stages. (Diagram: GeeksforGeeks, "Instruction Pipelining".)*
+
 2. **Write down the names of different stages of instruction pipelining in a multi-cycle datapath architecture. What is a data-hazard in a pipelined datapath?** *[BPSC (Ministry) Network/Website Manager (CSE) 21.05.2025 compact it 1340 (ET: N/A)]*
 
 Answer: Stages of instruction pipelining
@@ -5725,6 +5928,11 @@ Answer: Stages of instruction pipelining
            instructions fetched after it may be wrong. Solved by branch
            prediction; a misprediction flushes the pipeline.
    ```
+
+   The classic five stages
+   ![A five-stage instruction pipeline with instruction fetch, instruction decode, execute, memory access and write-back overlapping across successive clock cycles](images/pipelining-gfg.webp)
+
+   *The five stages are **IF** (instruction fetch), **ID** (decode and read registers), **EX** (execute in the ALU), **MEM** (memory access) and **WB** (write back). Three things spoil the ideal: **structural**, **data** and **control** hazards. (Diagram: GeeksforGeeks, "Instruction Pipelining".)*
 
 3. **(c) Fill in the gaps RISC or CISC:** *[Titas Gas Assistant Engineer (CSE) 24.05.2024 compact it 416 (ET: BUET)]*
    * (i) Pipelining is less efficient due to instruction complexity and variability ______
@@ -6016,6 +6224,11 @@ Answer: How computer architecture is characterized
    - Between the stages sit the `pipeline registers` IF/ID, ID/EX, EX/MEM and MEM/WB, which carry the instruction's data and control signals forward.
    - Ideal speed-up is 5; the hazards that reduce it are `structural`, `data` (solved by forwarding, or a stall after a load) and `control` (solved by branch prediction).
 
+   The DLX pipeline
+   ![Overlapping pipeline stages across clock cycles, each instruction moving one stage forward every cycle](images/pipelining-gfg.webp)
+
+   *DLX uses exactly those five stages — IF, ID, EX, MEM, WB — and it is the textbook model on which almost every RISC pipeline question is based. (Diagram: GeeksforGeeks, "Instruction Pipelining".)*
+
 7. **“Pentium processor has a superscalar architecture.” Explain the meaning of statement.** *[Multiple Ministry Assistant Programmer 2017 compact it 1233 (ET: N/A)]*
 
 Answer: A `superscalar` processor can `issue and execute more than one instruction in the same clock cycle`, because it contains several parallel execution units. A plain pipelined processor completes at most one instruction per cycle; a superscalar one completes several.
@@ -6068,6 +6281,11 @@ Answer: A `superscalar` processor can `issue and execute more than one instructi
    - `Branch prediction`, since a mispredicted branch now wastes several instructions per cycle rather than one.
 
    - Summary of the statement: saying the Pentium is superscalar means it has `more than one instruction pipeline` and can start two instructions in the same cycle, so its instructions-per-cycle can exceed 1 — the first x86 processor able to do so.
+
+   Beyond one instruction per cycle
+   ![An instruction pipeline with stages overlapping so that several instructions are in flight at once](images/pipelining-gfg.webp)
+
+   *A plain pipeline completes **one** instruction per cycle. A **superscalar** processor has several pipelines side by side and issues more than one instruction per cycle — which is what the Pentium introduced with its U and V pipes. (Diagram: GeeksforGeeks, "Instruction Pipelining".)*
 
 8. **Using pipeline calculate the value of fetch and execution cycle.** *[BTCL Assistant Manager (Technical) 2017 compact it 1255 (ET: N/A)]*
 
@@ -6257,6 +6475,11 @@ Answer: What pipelining is
                    a few dozen processors
    ```
    - For larger systems, `directory-based` coherence is used instead: a directory records which caches hold each block, so invalidations are sent only to those caches as point-to-point messages rather than broadcast to all.
+
+   Pipelining in one picture
+   ![Successive instructions occupying different pipeline stages in the same clock cycle](images/pipelining-gfg.webp)
+
+   *An instruction in machine code splits into an **opcode** (what to do) and **operands** (what to do it to). The pipeline decodes that split in the ID stage. (Diagram: GeeksforGeeks, "Instruction Pipelining".)*
 
 ## Assembly Language & Addressing Modes (8)
 
@@ -7483,6 +7706,11 @@ Answer: `Core` and `thread` are processor terms rather than networking ones, tho
 
    - Which meaning the question wants depends on context. In a hardware or CPU question, `core versus thread` means physical versus logical processors. In a network design question, `core` means the backbone layer.
 
+   Core against thread
+   ![A process with multiple threads sharing the same address space while holding separate stacks and registers](images/threads-process-gfg.png)
+
+   ***Core** = a real execution unit that can run instructions. **Thread** = a software stream of execution scheduled onto a core. A 4-core, 8-thread CPU has four real cores, each presenting itself to the OS as two logical processors. (Diagram: GeeksforGeeks, "Thread in Operating System".)*
+
 2. **Core i5 and i7 Microprocessor এর মধ্যে হার্ডওয়্যারগত মূল পার্থক্য কী?** *[DESCO Sub-Assistant Engineer (CSE) 16.09.2022 compact it 698 (ET: DPI)]*
 
 Answer: (Answered in English, as required for IT topics.) The `i5` and `i7` labels denote performance tiers within one generation; the hardware differences are:
@@ -7534,6 +7762,11 @@ Answer: What hyper-threading is
    | Cost in silicon | High | Small |
 
    - Terminology: `Hyper-Threading` is Intel's brand name; AMD calls the same idea `SMT`. "8 cores, 16 threads" means 8 physical cores each running 2 threads.
+
+   Threads inside a process
+   ![A process containing several threads that share its code, data and open files but each keep their own registers and stack](images/threads-process-gfg.png)
+
+   *A **core** is physical hardware; a **thread** is a stream of instructions. **Hyper-threading** gives one physical core two sets of architectural registers, so when one thread stalls on a memory access the other can use the idle execution units. It is not two cores — typical gain is 20–30 %, not 100 %. (Diagram: GeeksforGeeks, "Thread in Operating System".)*
 
 4. **Now a day, core i3, i5, i7 and i9 CPUs are aavailable. The higher the number is that means powerful processor. What is hyper threading? What does 2 core and 4 thread means?** *[BTRC Assistant Director (Technical) 2021 compact it 808 (ET: IBA)]*
 
@@ -7698,6 +7931,11 @@ Answer: `RISC` stands for `Reduced Instruction Set Computer`.
 
    - Practical note: modern x86 processors decode their CISC instructions internally into RISC-like `micro-operations`, so they are CISC at the interface and RISC in the execution core. RISC still wins decisively on `performance per watt`, which is why it dominates mobile and now, with Apple's M-series, the laptop market as well.
 
+   What "reduced" means
+   ![RISC and CISC compared on instruction complexity, length and cycles per instruction](images/risc-vs-cisc-gfg.webp)
+
+   *"Reduced" refers to the **complexity of each instruction**, not to their number. Two defining characteristics: a **load/store architecture** (only those two instructions touch memory) and **fixed-length instructions** that decode in one cycle. (Diagram: GeeksforGeeks, "Computer Organization | RISC and CISC".)*
+
 2. **Difference between RISC and CISC.** *[NPCBL Executive Trainee (IT) 2022 compact it 644 (ET: BUET)]*
 
 Answer: `RISC` (Reduced Instruction Set Computer) uses a small set of simple, uniform instructions; `CISC` (Complex Instruction Set Computer) uses a large set of powerful, varied ones.
@@ -7722,6 +7960,11 @@ Answer: `RISC` (Reduced Instruction Set Computer) uses a small set of simple, un
 
    - Practical note: modern x86 decodes CISC instructions into RISC-like micro-operations internally — CISC at the interface, RISC in the core. RISC wins decisively on performance/watt, hence its dominance in mobile and now Apple's M-series laptops.
 
+   The two philosophies
+   ![A comparison of RISC and CISC architectures, contrasting a small set of fixed-length single-cycle instructions with many complex variable-length multi-cycle instructions](images/risc-vs-cisc-gfg.webp)
+
+   ***RISC** — few, simple, fixed-length instructions, almost all finishing in one cycle; many registers; load/store only to memory; complexity pushed into the **compiler**. **CISC** — many complex, variable-length instructions that may take several cycles and work directly on memory; complexity kept in the **hardware**. (Diagram: GeeksforGeeks, "Computer Organization | RISC and CISC".)*
+
 3. **(ক) CISC and RISC processor বলতে কি বোঝেন?** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1072 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) CISC processor
@@ -7743,6 +7986,11 @@ Answer: (Answered in English, as required for IT topics.) CISC processor
    | Used in | Desktop/server | Mobile, embedded, Apple M-series |
 
    - Modern reality: x86 decodes CISC instructions into RISC-like micro-ops internally — CISC at the interface, RISC in the core. RISC's performance-per-watt advantage is why ARM dominates mobile and has moved into laptops/servers.
+
+   দুটি ঘরানা
+   ![RISC and CISC architectures compared on instruction count, instruction length, cycles per instruction, register count and addressing modes](images/risc-vs-cisc-gfg.webp)
+
+   ***RISC* (Reduced Instruction Set Computer) — অল্প ও সরল নির্দেশ, সমান দৈর্ঘ্য, বেশি রেজিস্টার, pipelining সহজ (ARM, MIPS, RISC-V)। **CISC** (Complex Instruction Set Computer) — অনেক ও জটিল নির্দেশ, ভিন্ন দৈর্ঘ্য, কম রেজিস্টার (Intel x86)। (Diagram: GeeksforGeeks, "Computer Organization | RISC and CISC".)*
 
 4. **What is CISC and RISC?** *[BREB Assistant Hardware & Network Engineer 2019 compact it 1124 (ET: BREB)]*
 
@@ -7807,6 +8055,11 @@ Answer: `CISC` and `RISC` are the two design philosophies for a processor's inst
    - The CISC version is shorter in code but takes many cycles and cannot be pipelined cleanly. The RISC version is longer but each instruction is one cycle and the pipeline stays full, so the total time is usually similar or better.
 
    - The modern reality: x86 processors `decode` CISC instructions into RISC-like `micro-operations` internally, so they are CISC at the interface and RISC in the execution core. RISC's decisive advantage is `performance per watt`, which is why ARM dominates mobile devices and now, with Apple's M-series, laptops as well.
+
+   Side by side
+   ![A table-style comparison of RISC and CISC processor characteristics](images/risc-vs-cisc-gfg.webp)
+
+   *Modern reality blurs the line: x86 chips are CISC on the outside but translate instructions into RISC-like micro-operations internally. (Diagram: GeeksforGeeks, "Computer Organization | RISC and CISC".)*
 
 ## 8085 Microprocessor & Edge Computing (3)
 
