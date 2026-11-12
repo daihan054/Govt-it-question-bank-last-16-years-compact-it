@@ -75,8 +75,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 19 | software-engineering.md | 158 | 42 | **106** | done |
 | 20 | computer-network-security.md | 205 | 14 | **109** | done |
 | 21 | math.md | 100 | 0 | **4** | done |
-| 22 | gk.md | 221 | 0 | | **doing** |
-| 23 | english.md | 116 | 0 | | todo |
+| 22 | gk.md | 221 | 0 | **2** | done |
+| 23 | english.md | 116 | 0 | | **doing** |
 | 24 | bangla.md | 140 | 0 | | todo |
 
 ## Notes per file
@@ -206,3 +206,5 @@ architecture. SQL query-writing questions keep their queries as the answer.
 - **computer-network-security.md** — 87 image blocks (two passes), 14 → **109** refs. ARP spoofing, DNS poisoning, MitM, DDoS botnet, active/passive attack, phishing, symmetric-vs-asymmetric, public key, RSA, hash function, digital signature, Caesar cipher, firewall, IDS, proxy, malware types, SQL injection, XSS, CSRF, SSL/TLS handshake, CIA triad, VPN tunnel, IPsec architecture + tunnel mode. Downloaded 10 new GfG images; a terminal-screenshot 'SQL injection' asset was fetched and deleted before the right diagram was found. The first pass missed 13 blocks because question numbering restarts inside each `### Theory` sub-heading — re-run with `###` keys.
 
 - **math.md** — only **4** refs, deliberately. Almost every question is a worked calculation whose figure belongs to that question alone, so it stays as the existing step-by-step working. The one genuinely generic diagram is the Venn picture of union and intersection; it goes on the set-definition question and two set-identity questions, where it explains inclusion–exclusion rather than restating one problem's numbers. A disjoint-sets asset was downloaded by mistake and replaced with the correct A ∩ B shading.
+
+- **gk.md** — only **2** refs, deliberately. 218 of the 221 questions are factual recall (who, when, where, how many); the honest illustration for those would be a photograph of a person, place or monument, which is neither a teaching diagram nor safe to redistribute. Two questions do rest on a real concept diagram: radio waves (the electromagnetic spectrum) and the transistor. Both got one.
