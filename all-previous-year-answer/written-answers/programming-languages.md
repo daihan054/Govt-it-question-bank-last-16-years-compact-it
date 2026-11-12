@@ -311,6 +311,15 @@
    - Textbook RSA as written above is **not** safe on its own: real implementations always add **padding (OAEP for encryption, PSS for signatures)**, because raw RSA is deterministic and therefore leaks information.
    - **ECC** (elliptic-curve cryptography) gives the same security as RSA with far smaller keys — a 256-bit ECC key is about as strong as a 3072-bit RSA key — so new systems increasingly prefer it.
 
+   The key pair in use
+   ![Public-key encryption in which the sender encrypts with the recipient's public key and only the matching private key can decrypt the message](images/public-key-encryption-gfg.jpg)
+
+   *RSA is **asymmetric**: two mathematically linked keys, one published and one kept secret. Encrypt with the public key and only the private key opens it (confidentiality); encrypt with the private key and anyone can verify it came from you (digital signature). (Diagram: GeeksforGeeks, "Public Key Encryption".)*
+
+   ![The RSA algorithm worked through with small numbers: choosing two primes, computing n and φ(n), selecting e, deriving d, and encrypting and decrypting a message](images/rsa-example-gfg.webp)
+
+   *The steps, in order: pick two large primes **p** and **q**; compute **n = p·q** and **φ(n) = (p−1)(q−1)**; choose **e** coprime to φ(n); find **d** such that **e·d ≡ 1 (mod φ(n))**. Then **C = Mᵉ mod n** encrypts and **M = Cᵈ mod n** decrypts. Its security rests on the fact that factoring a large **n** back into p and q is computationally infeasible. (Diagram: GeeksforGeeks, "RSA Algorithm in Cryptography".)*
+
 ### English Grammar Correction (1)
 
 1. **Change the following sentences as directed:** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 330]]*
@@ -401,6 +410,11 @@ Answer: What the .NET Framework is
    - `Managed code` runs under the CLR (memory, type safety, security handled for you); `unmanaged code` manages its own memory.
    - Successor: `.NET Core`/`.NET` (5, 6, 7+) is cross-platform and open source; the classic Framework is Windows-only and gets no new features.
 
+   The pieces of the framework
+   ![The .NET Framework architecture showing the Common Language Runtime at the base, the Framework Class Library above it, and the application models — ASP.NET, Windows Forms, WPF and ADO.NET — built on top](images/dotnet-components-gfg.jpg)
+
+   *Two things make up the framework: the **CLR** (Common Language Runtime), which executes the code and manages memory, security and exceptions, and the **FCL** (Framework Class Library), the enormous set of ready-made classes every .NET language shares. On top of those sit the application models — ASP.NET for the web, Windows Forms and WPF for the desktop, ADO.NET for data. (Diagram: GeeksforGeeks, "Introduction to .NET Framework".)*
+
 2. **What is CLR in .NET framework? List the components of .NET Framework.** *[Bangladesh Television Assistant Programmer 2019 compact it 1066 (ET: N/A)]*, *[Investment Corporation Bangladesh Assistant Programmer 2017 compact it 1216 (ET: N/A)]*
 
 Answer: What CLR is
@@ -453,6 +467,11 @@ Answer: What CLR is
    ```
    - The CLR is to .NET what the `JVM` is to Java, but the JVM targets one language on many platforms, while the CLR was designed for `many languages` on one platform (though `.NET Core` made it cross-platform too).
 
+   What the CLR actually does
+   ![The .NET compilation and execution flow: source code in any .NET language compiled to Common Intermediate Language, then just-in-time compiled by the CLR into native machine code at run time](images/dotnet-clr-flow-gfg.jpg)
+
+   *The **CLR** is .NET's virtual machine. C#, VB.NET and F# all compile not to machine code but to **CIL** (Common Intermediate Language) packaged in an assembly; at run time the CLR's **JIT compiler** turns that into native instructions for the actual processor. That indirection is what gives .NET language interoperability, automatic **garbage collection**, type safety and exception handling. (Diagram: GeeksforGeeks, "Introduction to .NET Framework".)*
+
 3. **List the components of .NET Framework.** *[Combined Bank (HBFC and BKB) Assistant Programmer 2018 compact it 1162 (ET: N/A)]*
 
 Answer: The components of the .NET Framework
@@ -494,6 +513,11 @@ Answer: The components of the .NET Framework
       +------------------------------------------------+
    ```
    - The pair examiners often ask to distinguish: `CTS` is the complete type system; `CLS` is the smaller subset of rules that guarantees cross-language interoperability — every CLS rule is a CTS rule, not the reverse.
+
+   The component stack
+   ![The layered components of the .NET Framework, from the CLR through the class library to the application frameworks](images/dotnet-components-gfg.jpg)
+
+   *Listed bottom-up: **CLR**, **CTS** (Common Type System) and **CLS** (Common Language Specification), **FCL / BCL**, then ADO.NET, ASP.NET, Windows Forms, WPF and WCF. (Diagram: GeeksforGeeks, "Introduction to .NET Framework".)*
 
 4. **Write down the component of .NET Framework.** *[Pubali Bank Ltd. Senior Officer (SD) 2018 compact it 1175 (ET: N/A)]*
 
@@ -560,6 +584,11 @@ Answer: The components of the .NET Framework
       native machine code , with the GARBAGE COLLECTOR managing memory
    ```
    - The `CLR` is the one component to name first if only one is asked for — everything else either feeds it (CIL, assemblies) or is used by code running on it (BCL, FCL).
+
+   The parts in one picture
+   ![The .NET Framework shown as layers with the runtime at the bottom and the application models at the top](images/dotnet-components-gfg.jpg)
+
+   *If the examiner wants a list, give the CLR and the class library first — everything else is built on those two. (Diagram: GeeksforGeeks, "Introduction to .NET Framework".)*
 
 5. **What is garbage collection? Write down the difference between garbage collection in .NET 4 and earlier version of .NET** *[Bangladesh Development Bank Senior Officer (IT) 2017 compact it 1219 (ET: N/A)]*
 
@@ -633,6 +662,11 @@ Answer: What garbage collection is
 
    - Two practical points: the GC manages `managed memory` only — unmanaged resources (files, sockets, DB connections) still need `Dispose()`/`using`. And calling `GC.Collect()` manually is usually a mistake, since it forces a full collection that the GC's own heuristics would normally avoid.
 
+   Where garbage collection happens
+   ![The .NET execution flow in which source is compiled to intermediate language and the CLR JIT-compiles and runs it, managing memory automatically](images/dotnet-clr-flow-gfg.jpg)
+
+   ***Garbage collection** is the CLR reclaiming heap memory that no live reference points to, so the programmer never calls `free()` and cannot leak in the C sense. It works in **generations** — objects that survive a collection are promoted, because most objects die young. (Diagram: GeeksforGeeks, "Introduction to .NET Framework".)*
+
 6. **What is .NET framework? Write the main components of .NET framework?** *[Agrani Bank Ltd. Officer (ICT) 2017 compact it 1224 (ET: N/A)]*
 
 Answer: What the .NET Framework is
@@ -672,3 +706,8 @@ Answer: What the .NET Framework is
       +------------------------------------------------+
    ```
    - `Managed code` runs under the CLR, which handles its memory, types and security; `unmanaged code` manages its own. The classic `.NET Framework` is Windows-only with no new features; its successor `.NET Core`/`.NET` (5, 6, 7+) is open source and cross-platform.
+
+   The framework at a glance
+   ![The .NET Framework architecture with the Common Language Runtime, the Framework Class Library and the application frameworks layered above](images/dotnet-components-gfg.jpg)
+
+   *.NET Framework is Microsoft's managed execution platform: write in any .NET language, compile to a common intermediate language, and let one runtime execute it with memory and security handled for you. (Diagram: GeeksforGeeks, "Introduction to .NET Framework".)*
