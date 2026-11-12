@@ -56,8 +56,8 @@ it. One file at a time: work → verify → commit → push → update this file
 |---|---|---:|---:|---:|---|
 | 1 | computer-networks.md | 565 | 0 | **110** | done |
 | 2 | data-structure.md | 103 | 0 | **57** | done |
-| 3 | dld.md | 158 | 0 | | **doing** |
-| 4 | oop.md | 131 | 0 | | todo |
+| 3 | dld.md | 158 | 0 | **37** | done |
+| 4 | oop.md | 131 | 0 | | **doing** |
 | 5 | web-technology.md | 79 | 0 | | todo |
 | 6 | algorithm.md | 146 | 0 | | todo |
 | 7 | microprocessor-and-computer-architecture.md | 141 | 0 | | todo |
@@ -101,3 +101,11 @@ linked lists, array-vs-linked-list memory layout, BST property, max/min heap, he
 array mapping, hash function, separate chaining, linear/non-linear classification.
 Expression-conversion and numeric traversal questions were left without images — they
 are per-question working, not generic concepts.
+
+**dld.md** — 37 image references placed (0 before), 10 distinct images. 7 copied from
+`hand-note/images/`, 3 downloaded fresh (multiplexer, combinational circuit, sequential
+circuit). Covered: logic gate symbols and truth tables, universal-gate proofs, number
+systems, K-map grid and Gray-code labelling, full adder, multiplexer, De Morgan in gate
+form, master-slave flip-flop, shift/ring counter, decade counter, combinational vs
+sequential. K-map *simplifications*, base conversions and Boolean *simplifications* were
+left without images — each is that question's own working.
