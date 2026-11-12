@@ -67,8 +67,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 11 | image-processing.md | 7 | 0 | **5** | done |
 | 12 | programming-languages.md | 13 | 0 | **8** | done |
 | 13 | compiler-and-toc.md | 26 | 1 | **17** | done |
-| 14 | cloud-computing.md | 39 | 6 | | **doing** |
-| 15 | ms-office.md | 1 | 0 | | todo |
+| 14 | cloud-computing.md | 39 | 6 | **27** | done |
+| 15 | ms-office.md | 1 | 0 | | **doing** |
 | 16 | ai-and-ml.md | 70 | 17 | | todo |
 | 17 | database.md | 312 | 34 | | todo |
 | 18 | operating-system.md | 217 | 18 | | todo |
@@ -176,3 +176,9 @@ from `hand-note/images/`. Covered: compiler vs interpreter, the six compiler pha
 which phase catches which error, lexical analysis and tokens, parsing, linker vs loader,
 derivation trees and grammar ambiguity, the Chomsky hierarchy and DFA/NFA. DFA design
 questions keep their own state diagrams as ASCII.
+
+**cloud-computing.md** — 27 image references (6 before), 6 distinct images, all from
+`hand-note/images/`. Covered: IaaS/PaaS/SaaS responsibility split, cloud architecture
+front end and back end, virtualisation and the hypervisor, type 1 vs type 2 hypervisors,
+VM vs container and Docker, load balancing for scalability, elasticity, high availability
+and cluster vs grid. The VM resource-allocation calculation was left as working.
