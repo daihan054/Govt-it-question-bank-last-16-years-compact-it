@@ -631,6 +631,11 @@ Answer: (Answered in English, as required for IT topics.) What an HTML element i
    ```
    - The `<html>`, `<head>`, `<title>` and `<body>` elements are the minimum a valid page needs. Everything visible goes inside `<body>`; `<head>` holds information about the page — the character set, the title, and links to stylesheets.
 
+   Element কীভাবে গঠিত হয়
+   ![An HTML document showing opening and closing tags nested inside one another, with the root element, container elements and child elements labelled](images/html-page-structure-gfg.webp)
+
+   *একটি **element** = শুরুর ট্যাগ + ভেতরের কনটেন্ট + শেষের ট্যাগ, যেমন `<p>Hello</p>`। কিছু element-এর কনটেন্ট থাকে না (`<br>`, `<img>`) — এদের বলে **empty** বা **void element**। (Diagram: GeeksforGeeks, "DOM (Document Object Model)".)*
+
 9. **(খ) Static ও Dynamic ওয়েবসাইটের মধ্যে পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 607 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) Difference between static and dynamic websites
@@ -814,6 +819,11 @@ Answer: (Answered in English, as required for IT topics.) Structure of an HTML w
     ```
     - The four required elements are `<html>`, `<head>`, `<title>` and `<body>`. `<title>` is the only one the HTML specification actually makes mandatory inside the head.
     - The tree structure this creates is exactly what the browser builds as the `DOM`: `<html>` is the root, `<head>` and `<body>` are its children and each other's siblings, and every nested element becomes a child node. JavaScript then manipulates that same tree.
+
+   একটি HTML পেজের গঠন
+   ![An HTML document with its root html element enclosing a head containing the title and a body containing a div with a heading, a paragraph and a list, with arrows marking the root element, the container elements and the child elements](images/html-page-structure-gfg.webp)
+
+   *প্রতিটি HTML পেজের কাঠামো একই — সবচেয়ে বাইরে **root element** `<html>`, তার ভেতরে দুটি অংশ: `<head>` (title, meta, CSS লিংক — ব্রাউজারের জন্য তথ্য) এবং `<body>` (যা পর্দায় দেখা যায়)। ভেতরের ট্যাগগুলো **container** ও **child element** হিসেবে একটির ভেতরে আরেকটি বসে। (Diagram: GeeksforGeeks, "DOM (Document Object Model)".)*
 
 11. **(খ) নিচের লিস্টটি তৈরি করার জন্য HTML কোড লিখুন :** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 609 (ET: N/A)]*
     1. Fruits
@@ -1060,6 +1070,11 @@ Answer: (Answered in English, as required for IT topics.) The page below contain
                  clicking - only by choosing another.
     ```
     - Two details that carry marks. Every input needs a `name`, because the `name` is what is sent to the server — an input without one submits nothing. And every input should have a `<label for="id">`: clicking the label then selects the control, and a screen reader reads the label with the field, which is what makes the form accessible.
+
+   The page skeleton to build on
+   ![An HTML document structure with the root element, head and body, and nested container and child elements](images/html-page-structure-gfg.webp)
+
+   *Write the skeleton first, then drop the hyperlink, the ordered list, the unordered list and the table inside `<body>` — that order avoids forgetting a closing tag. (Diagram: GeeksforGeeks, "DOM (Document Object Model)".)*
 
 13. **(ক) HTML এবং CSS কী? সংক্ষেপে ব্যাখ্যা করুন। শুধুমাত্র HTML এবং CSS ব্যবহার করে Web Site তৈরির ক্ষেত্রে সীমাবদ্ধতা আলোচনা করুন।** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 705 (ET: N/A)]*
 
@@ -2782,6 +2797,11 @@ Answer: The minimum HTML tags used in a web page
     ```
     - The point worth stating at the end: an HTML comment hides text from the `display`, not from the `visitor`. Anything that must genuinely be hidden has to be kept on the server — in a server-side comment or outside the delivered file entirely.
 
+   The minimum skeleton
+   ![An HTML page with the html root element containing a head with the title and a body with the visible content, each level of nesting marked](images/html-page-structure-gfg.webp)
+
+   *The smallest valid page needs `<!DOCTYPE html>`, `<html>`, `<head>` with `<title>`, and `<body>`. Comments are written `<!-- like this -->` and are ignored by the browser. (Diagram: GeeksforGeeks, "DOM (Document Object Model)".)*
+
 ### Web Services (SOAP vs REST) (1)
 
 1. **What are SOAP and RESTful APIs? Discuss the differences between them in terms of architecture, format, and usage.** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 223]]*
@@ -2801,6 +2821,11 @@ Answer:
     | State Management | Can be configured as stateful or stateless | Strictly Stateless (every request carries complete context) |
     | Security Standard | Built-in WS-Security, ACID transaction compliance | Relies on transport-layer TLS/HTTPS, OAuth 2.0, and JWT tokens |
     | Best Suited For | Enterprise banking, payment gateways, legacy telecommunications | Modern web apps, mobile backends, cloud microservices |
+
+   REST over plain HTTP
+   ![A client issuing an HTTP request to a REST endpoint and receiving a JSON response](images/rest-api-gfg.webp)
+
+   *Compare them on four points — **format** (JSON vs XML only), **protocol** (any, but in practice HTTP vs HTTP/SMTP/more), **contract** (none required vs WSDL), and **weight** (light vs heavy). REST suits public web and mobile APIs; SOAP survives where formal contracts, transactions and WS-Security are required, such as banking and telecom integrations. (Diagram: GeeksforGeeks, "REST API Introduction".)*
 
 ### General English Translation (1)
 
@@ -3622,6 +3647,11 @@ Answer: An element is fetched by its `id` with `document.getElementById()`, and 
    ```
    - One further note: `id` must be `unique` in a document. If two elements share an id the HTML is invalid, and `getElementById` returns only the first — a bug that is very hard to see, because nothing reports an error.
 
+   Finding a node in the tree
+   ![The DOM tree built from an HTML document, with Document at the top and element nodes branching below it](images/dom-tree-gfg.webp)
+
+   *`document.getElementById("id")` jumps straight to one node; `getElementsByClassName`, `getElementsByTagName` and `querySelectorAll` return collections. (Diagram: GeeksforGeeks, "DOM (Document Object Model)".)*
+
 8. **if-else ব্যবহার করে Javascript দিয়ে নিচের কোডটি সম্পন্ন কর, যেন Output ডান পাশের মত আসে।** *[PGCB Sub-Assistant Engineer (CSE) 30.09.2021 compact it 865 (ET: BUET)]*
 ```html
 <html>
@@ -3874,6 +3904,11 @@ Answer: All three are jQuery AJAX methods, but they differ in `flexibility` and 
    ```
    - One caution about `fetch()`: unlike `$.ajax()`, it does `not` treat an HTTP `404` or `500` as an error — the promise resolves, and `res.ok` must be checked explicitly. That difference catches out developers moving from jQuery.
 
+   What these jQuery calls do underneath
+   ![The AJAX request-response cycle between browser and server, with JavaScript updating only part of the page when the data returns](images/ajax-working-gfg.webp)
+
+   *All three are AJAX wrappers of different widths: **`$.ajax()`** is the full, configurable call; **`$.get()`** is a shorthand for a GET request; **`$.load()`** fetches HTML and injects it straight into a selected element. (Diagram: GeeksforGeeks, "What is AJAX?".)*
+
 10. **How do you change the value of a HTML element using HTML DOM?** *[Combined 5 Banks Assistant Maintenance Engineer 2019 compact it 1058 (ET: AUST)]*
 
 Answer: The value of an HTML element is changed through the DOM by selecting the element and then assigning to the appropriate property. `Which` property depends on the kind of element.
@@ -4000,6 +4035,11 @@ Answer: The value of an HTML element is changed through the DOM by selecting the
     ```
     - The jQuery equivalents, for comparison: `$("#demo").html("New text")`, `$("#demo").text("New text")` and `$("#nameBox").val("Rahim")`. The distinction between `.html()` and `.text()` is exactly the `innerHTML` and `textContent` distinction, with the same security implication.
 
+   What the DOM actually is
+   ![An HTML document on the left and the DOM tree it produces on the right, with Document at the root, then HTML, then Head and Body, and their child elements beneath](images/dom-tree-gfg.webp)
+
+   *The browser turns the HTML text into a **tree of objects**. JavaScript never edits the file — it edits that tree, and the browser repaints. `document.getElementById("x").innerHTML = "new"` walks to a node and replaces its content. (Diagram: GeeksforGeeks, "DOM (Document Object Model)".)*
+
 11. **Difference among $.ajax(), $.load() and $.get().** *[Combined Bank (HBFC and BKB) Assistant Programmer 2018 compact it 1162 (ET: N/A)]*
 
 Answer: The three are all jQuery AJAX methods, differing in `flexibility` and in `what they do with the response`.
@@ -4091,6 +4131,11 @@ Answer: The three are all jQuery AJAX methods, differing in `flexibility` and in
     ```
     - Which to use: `$.ajax()` when a POST, a timeout, custom headers or real error handling is needed; `$.get()` or `$.getJSON()` for a quick data fetch; `.load()` to drop a block of HTML into a container.
     - The modern alternative: the browser's own `fetch()` with `async/await` needs no library at all. One difference to remember — `fetch()` does `not` treat a `404` or `500` as an error, so `res.ok` must be checked explicitly, whereas `$.ajax()` calls its `error` handler automatically.
+
+   The common engine
+   ![An asynchronous JavaScript request to the server and a partial page update when the response arrives](images/ajax-working-gfg.webp)
+
+   *Power versus convenience: `$.ajax()` gives every option, `$.get()` gives a one-line GET, `$.load()` gives a one-line "fetch and insert". (Diagram: GeeksforGeeks, "What is AJAX?".)*
 
 12. **How to change html attribute through html DOM?** *[Combined Bank (HBFC and BKB) Assistant Programmer 2018 compact it 1163 (ET: N/A)]*, *[Investment Corporation Bangladesh Assistant Programmer 2017 compact it 1216 (ET: N/A)]*
 
@@ -4224,6 +4269,11 @@ Answer: An attribute is changed through the DOM either by assigning to the match
     ```
     - Note that every attribute value is a `string`. `d.dataset.price` gives `"1500"`, so `Number()` or `parseInt()` is needed before arithmetic — otherwise `d.dataset.price + 1` produces `"15001"`.
     - The jQuery equivalents: `$("#pic").attr("src", "new.jpg")`, `$("#pic").removeAttr("width")`, `$("#box").prop("disabled", true)` and `$("#prod").data("id")`. jQuery draws the same distinction — `attr()` for attributes, `prop()` for boolean properties.
+
+   The tree you are changing
+   ![An HTML page and its corresponding DOM tree, showing Document, HTML, Head and Body nodes with their children](images/dom-tree-gfg.webp)
+
+   *Content is changed with `innerHTML`, attributes with `setAttribute()` or direct property access (`img.src = "..."`), and style with `element.style.property`. All three reach into the same tree. (Diagram: GeeksforGeeks, "DOM (Document Object Model)".)*
 
 13. **Suppose you've a javaScript code name as “bankScript” write the code for loading in HTML using JS.** *[Pubali Bank Ltd. Senior Officer (SD) 2018 compact it 1173 (ET: N/A)]*
 
@@ -4747,6 +4797,11 @@ Answer: What AJAX is
     ```
     - The security point that must be stated: an AJAX endpoint is a `public URL`. Anyone can call it directly with `curl`, without the page. So `authentication, authorisation and input validation must all be enforced on the server` — the fact that the only caller is your own JavaScript proves nothing.
 
+   How AJAX works
+   ![An AJAX exchange: the browser's JavaScript sends an XMLHttpRequest to the server in the background, the server returns data such as JSON, and JavaScript updates part of the page without reloading it](images/ajax-working-gfg.webp)
+
+   *The point of AJAX is the words **asynchronous** and **partial**: the request goes out in the background, the user keeps working, and when the data comes back only the affected part of the page is redrawn. No full reload, so no flicker. (Diagram: GeeksforGeeks, "What is AJAX?".)*
+
 ## HTTP Protocol (10)
 
 1. **What do the following specific HTTP status codes mean? Write down the exact standard text phrase for each: (a) 200 (b) 403 (c) 503** [SO IT 25-07-2026]
@@ -4926,6 +4981,11 @@ Answer: Two key differences between `GET` and `POST`.
    ```
    - One point that must be stated plainly: `POST is not encryption`. The data is hidden from the address bar but travels as plain text on the wire exactly as a GET does. Only `HTTPS` protects it. A password sent by POST over plain HTTP is just as readable to anyone on the network.
 
+   A request and its reply
+   ![An HTTP exchange in which the browser sends a request containing a method, a path and headers, and the server returns a response with a status code, headers and a body](images/http-request-response.webp)
+
+   ***GET** puts the data in the URL's query string — visible, bookmarkable, length-limited, and therefore wrong for passwords. **POST** puts it in the request body — not visible in the URL, no practical length limit, and not cached or re-sent by a simple refresh. (Diagram: GeeksforGeeks, "HTTP Full Form".)*
+
 3. **6.7 What do the following specific HTTP status codes mean? Write down the exact standard text phrase for each: (a) 200 (b) 403 (c) 503** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
 
 Answer: The three codes with their exact standard reason phrases.
@@ -5102,6 +5162,11 @@ Answer: (Answered in English, as required for IT topics.) Difference between the
       with a CSRF TOKEN.
    ```
    - One point candidates often get wrong: `POST is not encryption`. It merely keeps the data out of the address bar; on the wire it travels as plain text exactly as a GET does. Only `HTTPS` protects it, so a password sent by POST over plain HTTP is just as readable to anyone on the network.
+
+   GET ও POST
+   ![An HTTP request message with its method, URL and headers, and the server's response with status code, headers and body](images/http-request-response.webp)
+
+   ***GET** — ডেটা URL-এর সঙ্গে যায় (`?name=value`), তাই ঠিকানায় দেখা যায় ও বুকমার্ক করা যায়; অনুসন্ধান বা পেজ আনার জন্য। **POST** — ডেটা request body-তে যায়, URL-এ দেখা যায় না; লগইন, ফাইল আপলোড বা ডেটা পরিবর্তনের জন্য। (Diagram: GeeksforGeeks, "HTTP Full Form".)*
 
 5. **What is cookie? What is its purpose?** *[BPSC (Ministry of Home Affairs) Assistant Engineer 17.05.2022 compact it 637 (ET: N/A)]*
 
@@ -5321,6 +5386,11 @@ Answer: Difference between HTTP and HTTPS
    - Two points that are widely misunderstood. First, `HTTPS does not mean the site is trustworthy` — it means the connection is private and the domain is verified. A phishing site can obtain a free certificate and show a padlock, so the padlock proves `who you are talking to`, not `that they are honest`. Second, `HTTPS is now effectively mandatory`: browsers mark HTTP pages "Not secure", `HTTP/2`, geolocation and service workers refuse to work without it, and free certificates from `Let's Encrypt` remove the old cost objection entirely.
    - The related mechanism worth naming: `HSTS` (HTTP Strict Transport Security), a response header that tells the browser to use HTTPS for that domain in future and refuse to fall back — closing the window in which a first plain-HTTP request could be intercepted.
 
+   The same protocol, one layer added
+   ![The HTTP request-response cycle between a browser and a web server](images/http-request-response.webp)
+
+   *HTTPS **is** HTTP — with TLS underneath it. The request and response are encrypted, the server's certificate proves its identity, and the default port moves from **80** to **443**. (Diagram: GeeksforGeeks, "HTTP Full Form".)*
+
 7. **(গ) URL কী? একটি URL ক্লিক করার পর Web Page Show করার পূর্ব পর্যন্ত যে কয়টি Step হয় সেগুলির নাম লিখুন।** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 705 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) What a URL is
@@ -5451,6 +5521,15 @@ Answer: (Answered in English, as required for IT topics.) What a URL is
    ```
    - Where the time actually goes: `DNS` and the `TCP/TLS handshakes` cost a full network round trip each, which is why `keep-alive`, `HTTP/2` connection reuse and a `CDN` — which shortens the distance — make a far larger difference than optimising the server code. And step 10 is usually the slowest of all: a page requesting eighty images is limited by the number of parallel connections, not by the server.
 
+   From URL to rendered page
+   ![A DNS query resolving a domain name to an IP address through the root, TLD and authoritative name servers](images/dns-resolution.webp)
+
+   ***Step 1 — resolve the name.** The browser checks its cache, then the OS cache, then asks a DNS resolver, which walks the root → TLD → authoritative chain. (Diagram: GeeksforGeeks, "Domain Name System (DNS)".)*
+
+   ![An HTTP request sent to the resolved server and the response carrying the page back](images/http-request-response.webp)
+
+   ***Steps 2–4 — connect, request, render.** TCP handshake (plus TLS for HTTPS), then the HTTP request, then the response — and the browser parses the HTML into a DOM tree, fetches the CSS, JS and images, and paints the page. (Diagram: GeeksforGeeks, "HTTP Full Form".)*
+
 8. **(c) Explain the difference between Stateless and Stateful protocols. Which type of protocol http is?** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 885-886 (ET: N/A)]*
 
 Answer: Stateless and stateful protocols
@@ -5543,6 +5622,11 @@ Answer: Stateless and stateful protocols
       independent.
    ```
    - The modern design preference follows the same logic: `REST` deliberately requires each request to be `self-contained`, because that is what allows a service to be scaled by simply adding servers. `Stateful` protocols such as `FTP` and `SSH` are used where a genuine ongoing session is needed — a file transfer or an interactive shell — and they pay for it in scalability.
+
+   Why HTTP is stateless
+   ![A browser sending an HTTP request and receiving a response, each exchange independent of the last](images/http-request-response.webp)
+
+   *HTTP keeps no memory between requests — every request must carry everything the server needs. Cookies, sessions and tokens exist precisely to bolt state onto a stateless protocol. (Diagram: GeeksforGeeks, "HTTP Full Form".)*
 
 9. **What is the difference between http session and http cookies?** *[NESCO Junior Assistant Manager (ICT) 2021 compact it 911 (ET: BUET)]*
 
@@ -5893,6 +5977,11 @@ Answer: What an API is
    ```
    - The security point worth stating: an API endpoint is a `public URL`. Anyone can call it directly with `curl`, without your application, so `authentication` (an API key or `OAuth 2.0`), `authorisation`, `input validation` and `rate limiting` all have to be enforced on the `server`.
 
+   What an API does
+   ![A client application sending an HTTP request to a REST API endpoint on a server, which returns the requested data as JSON](images/rest-api-gfg.webp)
+
+   *An **API** is a contract between two pieces of software: "send me a request in this shape and I will send back a response in that shape." The caller never sees the database or the code behind it — only the agreed interface. (Diagram: GeeksforGeeks, "REST API Introduction".)*
+
 3. **What is an API?** *[BBA Assistant Programmer 12.07.2025 compact it 1432 (ET: BUET)]*
 
 Answer: What an API is
@@ -6055,6 +6144,11 @@ Answer: Difference between a REST API and a SOAP API
    - Why banks still run SOAP: `WS-Security` signs and encrypts the `message` itself rather than the connection, so it remains protected while passing through intermediaries; and `WS-AtomicTransaction` provides a distributed two-phase commit. REST has no equivalent of either, and for a funds transfer crossing several systems those guarantees are the whole point.
    - The third option worth naming: `GraphQL`, where the client specifies exactly which fields it wants in a single request. It removes REST's problems of `over-fetching` (receiving fields you do not need) and `under-fetching` (having to make several calls), at the cost of losing simple HTTP caching.
 
+   REST in one picture
+   ![A REST API exchange: an HTTP request naming a resource and a method, and a JSON response returned by the server](images/rest-api-gfg.webp)
+
+   ***REST** is an architectural style over plain HTTP — resources in the URL, verbs as HTTP methods (GET, POST, PUT, DELETE), usually JSON, stateless, light. **SOAP** is a strict protocol — XML only, a WSDL contract, built-in standards for security and transactions, heavier but stronger guarantees. (Diagram: GeeksforGeeks, "REST API Introduction".)*
+
 5. **What is API? Explain with example.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 679 (ET: N/A)]*
 
 Answer: What an API is
@@ -6157,6 +6251,11 @@ Answer: What an API is
    ```
    - The security point: an API endpoint is a `public URL`. Anyone can call it directly with `curl`, without your application, so `authentication` (an API key or `OAuth 2.0`), `authorisation`, `input validation` and `rate limiting` must all be enforced on the `server`.
 
+   An API in action
+   ![A client calling a REST endpoint over HTTP and receiving a JSON response from the server](images/rest-api-gfg.webp)
+
+   *A everyday example: a weather app calls `GET /weather?city=Dhaka` on a weather service and receives `{"temp": 31, "humidity": 78}`. The app knows nothing about how that number was produced. (Diagram: GeeksforGeeks, "REST API Introduction".)*
+
 6. **What is the two prime advantages of RESTful API?** *[Pubali Bank Limited; Assistant Engineer (SD) 2022 compact it 756 (ET: N/A)]*
 
 Answer: The two prime advantages of a RESTful API are `statelessness`, which gives scalability, and its `uniform interface over standard HTTP`, which gives simplicity and interoperability.
@@ -6245,6 +6344,11 @@ Answer: The two prime advantages of a RESTful API are `statelessness`, which giv
            GraphQL exists to solve exactly this
    ```
    - If only `two` are to be named, `statelessness` and the `uniform HTTP interface` are the right answer, because every other benefit follows from them: caching, horizontal scaling and crash resilience all come from statelessness, and language independence, testability and small payloads all come from using plain HTTP and JSON.
+
+   Why REST won on the web
+   ![A client-server REST exchange over HTTP returning JSON](images/rest-api-gfg.webp)
+
+   *Two advantages above all: it is **light and fast** (JSON over ordinary HTTP, no envelope), and it is **stateless and cacheable**, so it scales horizontally without sticky sessions. (Diagram: GeeksforGeeks, "REST API Introduction".)*
 
 7. **What is API?** *[PGCB Sub-Assistant Engineer (CSE) 30.09.2021 compact it 865 (ET: BUET)]*
 
@@ -6753,6 +6857,11 @@ Answer: (Answered in English, as required for IT topics.) The distinction
    ```
    - The one-line summary: `server-side scripting is authoritative, client-side scripting is advisory`. A real application uses both — the client for responsiveness, the server for every decision that matters.
 
+   Where the code runs
+   ![A three-tier architecture separating the client-side presentation layer, the server-side application layer and the database layer](images/three-tier-gfg.webp)
+
+   *Client-side scripting runs in the **browser** — instant feedback, no round trip, but fully visible and alterable by the user. Server-side scripting runs on the **server** — the source stays hidden, it can reach the database, and it is the only place security decisions may be made. (Diagram: GeeksforGeeks, "Three-Tier Architecture".)*
+
 3. **(খ) PHP কি? Web Development এ Java Script এর প্রয়োজনীয়তা সম্পর্কে বিবরণ দিন।** *[BPSC Assistant Programmer (ICT Ministry) 2021 compact it 771 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) What PHP is
@@ -6977,6 +7086,11 @@ Answer: The resources needed to access a web-enabled application, grouped by lay
    ```
    - The single point that distinguishes a web-enabled application from a desktop one: `nothing is installed on the client`. The browser is the only client software required, which is why the same application serves Windows, Linux, macOS, Android and iOS without any per-platform work — and it is why the `browser` and the `connection` are the only resources the user has to supply.
 
+   What a web application needs
+   ![The presentation, application and data tiers of a web application and the connections between them](images/three-tier-gfg.webp)
+
+   *Resources in layers: a **client** (browser), a **network** connection, a **web server**, an **application runtime** (PHP, Node, Java), a **database**, plus a domain name, DNS and hosting to make it reachable. (Diagram: GeeksforGeeks, "Three-Tier Architecture".)*
+
 5. **Apache কোন ধরনের Server এক কথায় লিখ?** *[PGCB Sub-Assistant Engineer (CSE) 30.09.2021 compact it 866 (ET: BUET)]*
 
 Answer: `Apache` is a `web server`.
@@ -7162,6 +7276,11 @@ Answer: What an application framework is
    ```
    - The judgement to state: for anything with a `login and a database`, a framework is the right choice, and the deciding reason is `security` rather than speed. Hand-written authentication, escaping and CSRF protection are where real applications fail, and a framework gets all three right by default. For a static brochure site, a framework adds cost with no benefit.
 
+   Why frameworks exist
+   ![The Model-View-Controller pattern, with the controller receiving the request, the model handling data and business rules, and the view rendering the response](images/mvc-architecture.webp)
+
+   *A framework hands you the structure — usually **MVC** — plus routing, templating, database access, session handling, validation and protection against common attacks. Without one, every project rewrites the same plumbing and gets the security details wrong in a new way each time. (Diagram: GeeksforGeeks, "MVC Framework Introduction".)*
+
 7. **(b) Draw three tier architecture of web technology.** *[BPSC Assistant Programmer (ICT) 2019 compact it 1142 (ET: N/A)]*
 
 Answer: Three-tier architecture of web technology
@@ -7299,6 +7418,11 @@ Answer: Three-tier architecture of web technology
    ```
    - Where the tiers physically run in practice: tier 1 on the user's device, tier 2 and tier 3 on `separate servers` — which is what allows the database to sit behind its own firewall, reachable only from the application servers. Putting tiers 2 and 3 on one machine still counts as three-tier logically, but it forfeits that protection.
 
+   Three-tier architecture
+   ![A three-tier web architecture with the presentation tier in the browser, the application or business-logic tier on the web server, and the data tier in the database server behind it](images/three-tier-gfg.webp)
+
+   *Three separate layers, each replaceable without touching the others: **presentation** (what the user sees), **application** (the rules and processing), **data** (storage and retrieval). The browser never talks to the database directly, which is both a security boundary and a scaling boundary. (Diagram: GeeksforGeeks, "Three-Tier Architecture".)*
+
 ## CSS & Styling (Inline, Internal, External) (4)
 
 1. **(ক) CSS কী? CSS এর প্রকারভেদসমূহ উদাহরণসহ আলোচনা করুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 411 (ET: N/A)]*
@@ -7422,6 +7546,11 @@ Answer: (Answered in English, as required for IT topics.) What CSS is
       </style>
    ```
    - `@import` works, but it is `slower` than `<link>`: the browser cannot start downloading the imported file until it has parsed the file that imports it, so the requests are serialised rather than parallel. `<link>` is preferred.
+
+   CSS যেভাবে জায়গা হিসাব করে
+   ![The CSS box model showing content, padding, border and margin as concentric layers around an element](images/css-box-model-gfg.png)
+
+   *CSS-এর প্রতিটি উপাদানকে একটি **বাক্স** হিসেবে ধরা হয়, আর সেই বাক্সের চারটি স্তর — content, padding, border, margin। লেআউটের প্রায় সব সমস্যা এই মডেলটি বুঝলেই মিটে যায়। (Diagram: GeeksforGeeks, "CSS Box Model".)*
 
 2. **What is CSS? What is CSS framework? Write down 3 CSS framework name?** *[BEPZA Programmer 03.11.2023 compact it 562 (ET: N/A)]*
 
@@ -7623,6 +7752,11 @@ Answer: (Answered in English, as required for IT topics.) The CSS box model
    ```
    - One further asymmetry worth stating: a `click` inside the padding counts as clicking the element, but a click in the margin does not. So a button made larger with `padding` gains a bigger clickable target, while the same button made larger with `margin` gains only empty space around it.
 
+   The box model
+   ![The CSS box model drawn as four nested rectangles: the content box at the centre, surrounded by padding, then the border, then the margin](images/css-box-model-gfg.png)
+
+   ***Padding* সীমানার **ভেতরে** — কনটেন্ট ও বর্ডারের মাঝের ফাঁকা জায়গা, তাই উপাদানের ব্যাকগ্রাউন্ড রং এখানেও দেখা যায়। **Margin** সীমানার **বাইরে** — এই উপাদান ও পাশের উপাদানের মাঝের ফাঁক, যা সব সময় স্বচ্ছ। ক্রমটি মনে রাখুন: **content → padding → border → margin**। (Diagram: GeeksforGeeks, "CSS Box Model".)*
+
 4. **(খ) CSS কী? কতভাবে একজন Website develop কারী তার page-এ CSS ব্যবহার করতে পারে।** *[Software Assistant Programmer 13.10.2022 compact it 708 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) What CSS is
@@ -7727,6 +7861,11 @@ Answer: (Answered in English, as required for IT topics.) What CSS is
       simply cascade by position, and this is a common exam trap.
    ```
    - Which a developer should actually choose: `external` for everything, with `internal` only for a page-specific override and `inline` only where nothing else is possible, such as an HTML email. The reason is not style but engineering — one cached file, one place to change, and HTML that a person can read.
+
+   প্রতিটি উপাদান একটি বাক্স
+   ![Concentric layers of the CSS box model: content, padding, border and margin](images/css-box-model-gfg.png)
+
+   *CSS প্রয়োগের তিনটি উপায় — **Inline** (ট্যাগের ভেতরে `style=""`), **Internal** (`<head>`-এ `<style>`), **External** (আলাদা `.css` ফাইল, `<link>` দিয়ে যুক্ত)। অগ্রাধিকার: Inline > Internal > External। (Diagram: GeeksforGeeks, "CSS Box Model".)*
 
 ## Web Security & Browser Same-Origin Policy (Iframe) (2)
 
