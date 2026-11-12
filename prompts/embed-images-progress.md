@@ -61,8 +61,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 5 | web-technology.md | 79 | 0 | **28** | done |
 | 6 | algorithm.md | 146 | 0 | **66** | done |
 | 7 | microprocessor-and-computer-architecture.md | 141 | 0 | **52** | done |
-| 8 | c-programming.md | 303 | 0 | | **doing** |
-| 9 | computer-fundamental.md | 208 | 4 | | todo |
+| 8 | c-programming.md | 303 | 0 | **22** | done |
+| 9 | computer-fundamental.md | 208 | 4 | | **doing** |
 | 10 | electrical-and-electronics.md | 41 | 0 | | todo |
 | 11 | image-processing.md | 7 | 0 | | todo |
 | 12 | programming-languages.md | 13 | 0 | | todo |
@@ -139,3 +139,11 @@ Covered: von Neumann CPU organisation, 8086 internal architecture and flag regis
 memory hierarchy, cache hit/miss, RAID 0/1/5, instruction pipelining, RISC vs CISC,
 CPU vs GPU cores, DMA, system buses, threads vs cores, SSD placement. CPU-cycle and
 cache-address calculations were left as working.
+
+**c-programming.md** — 22 image references placed (0 before), 7 distinct images, all
+copied from `hand-note/images/`. Deliberately restrained: 280 of the 303 questions are
+coding exercises or output traces, where the code **is** the answer and a stock diagram
+would add nothing. Images were placed only on the conceptual questions: C data types,
+the three loop forms, storage classes and variable scope, the compilation pipeline and
+where each class of error is caught, pointers, arrays in memory, strings and the null
+terminator, struct vs union.
