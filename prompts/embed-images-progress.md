@@ -62,8 +62,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 6 | algorithm.md | 146 | 0 | **66** | done |
 | 7 | microprocessor-and-computer-architecture.md | 141 | 0 | **52** | done |
 | 8 | c-programming.md | 303 | 0 | **22** | done |
-| 9 | computer-fundamental.md | 208 | 4 | | **doing** |
-| 10 | electrical-and-electronics.md | 41 | 0 | | todo |
+| 9 | computer-fundamental.md | 208 | 4 | **31** | done |
+| 10 | electrical-and-electronics.md | 41 | 0 | | **doing** |
 | 11 | image-processing.md | 7 | 0 | | todo |
 | 12 | programming-languages.md | 13 | 0 | | todo |
 | 13 | compiler-and-toc.md | 26 | 1 | | todo |
@@ -147,3 +147,9 @@ would add nothing. Images were placed only on the conceptual questions: C data t
 the three loop forms, storage classes and variable scope, the compilation pipeline and
 where each class of error is caught, pointers, arrays in memory, strings and the null
 terminator, struct vs union.
+
+**computer-fundamental.md** — 31 image references (4 before), 8 distinct images, all from
+`hand-note/images/`. Covered: computer functional units, input/output device families,
+the boot sequence and where BIOS/UEFI/CMOS act, blockchain hash chaining, cloud service
+models, digital signatures, IoT architecture for IR 4.0, system vs application software.
+Acronym lists, Bangla/English grammar and GK strays in this file were left alone.
