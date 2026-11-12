@@ -68,6 +68,11 @@ Answer:
    | Level | Depth of a node, root at level 0 | B is at level 1 |
    | Subtree | A node together with all its descendants | B, D, E, G, H |
 
+   The vocabulary on one picture
+   ![A labelled tree diagram showing the root at the top, internal nodes with children below it, leaf nodes at the bottom with no children, and the levels and height marked along the side](images/tree-terminology-gfg.webp)
+
+   *Fix three words and the rest follow: the **root** has no parent, a **leaf** has no child, and anything with at least one child is an **internal node**. Height is counted in edges on the longest root-to-leaf path. (Diagram: GeeksforGeeks, "Tree Data Structure".)*
+
 2. **In BSCPL, all branches manage their records using a preorder traversal system, while data collection follows an inorder traversal system. The branches report their management sequence as 1, 5, 7, 6, 3, 4, 2, whereas the corresponding data collection sequence is 7, 5, 6, 1, 4, 3, 2. Based on these two traversal sequences, construct the complete binary tree representing the branch hierarchy and show the tree clearly.** [BSCCPL AME 21-08-2026 (BUET)]
 
 Answer: A binary tree can be reconstructed uniquely from its `preorder` and `inorder` traversals, because preorder identifies the root and inorder shows what lies to its left and right.
@@ -567,6 +572,11 @@ Answer: (Answered in English, as required for IT topics.)
 
    - The first three are depth-first and are naturally recursive, using O(h) stack space. Level order is breadth-first and uses a queue, needing O(w) space where w is the maximum width. All four visit every node exactly once, so each is `O(n)` in time.
 
+   ট্রি ট্রাভার্সালের ধারণা
+   ![A binary tree with the inorder traversal path drawn through it, visiting the left subtree, then the node itself, then the right subtree](images/inorder-traversal-gfg.webp)
+
+   *তিনটি ট্রাভার্সালের পার্থক্য কেবল **মূল নোডটি কখন পড়া হয়** তাতে — Preorder: নোড → বাম → ডান; Inorder: বাম → নোড → ডান; Postorder: বাম → ডান → নোড। (Diagram: GeeksforGeeks, "Tree Traversal Techniques".)*
+
 10. **6.12 Define the following terms used in tree data structures: (i) Tree, (ii) Leaf Node, (iii) Internal Node, and (iv) Height of a Tree. Provide a suitable example to illustrate each term.** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
 
 Answer:
@@ -673,6 +683,11 @@ Answer:
     - `Huffman trees` for data compression.
     - Decision trees in machine learning; syntax trees in parsers; B-trees and B+ trees (a generalisation) for database indexes and file systems.
 
+   A binary tree
+   ![A binary tree in which every node has at most two children, drawn with its root, internal nodes and leaves](images/tree-terminology-gfg.webp)
+
+   *"Binary" means a strict limit of two children per node — a left child and a right child — and either of them may be absent. (Diagram: GeeksforGeeks, "Tree Data Structure".)*
+
 12. **What is Pre-order and Post order?** *[WZPGCL Assistant Engineer (CSE) 27.05.2023 compact it 502 (ET: N/A)]*
 
 Answer: Preorder and postorder are two of the three depth-first ways of visiting every node in a binary tree. They differ only in `when the root is visited`.
@@ -728,6 +743,11 @@ Answer: Preorder and postorder are two of the three depth-first ways of visiting
 
     - The third order, `inorder` (Left, Root, Right), gives D, B, E, A, F, C, G, and on a binary search tree it produces the values in sorted order.
     - All three are O(n) in time and O(h) in stack space, where h is the height.
+
+   Where the node is visited
+   ![A binary tree annotated with the inorder traversal sequence, showing the left subtree visited first, then the root, then the right subtree](images/inorder-traversal-gfg.webp)
+
+   *Pre-, in- and post- all refer to **when the root is processed**: before its subtrees, between them, or after both. (Diagram: GeeksforGeeks, "Tree Traversal Techniques".)*
 
 13. **Explain with example Post order traversal.** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 508 (ET: N/A)]*
 
@@ -792,6 +812,11 @@ Answer: Postorder traversal visits the nodes in the order `Left subtree, Right s
     - `Postfix (Reverse Polish) notation` is exactly the postorder of an expression tree.
     - Calculating directory sizes, where subdirectory sizes are needed first.
     - Complexity: `O(n)` time, `O(h)` space for the recursion stack.
+
+   Traversal order
+   ![A binary tree with its traversal path marked, visiting the left subtree first, then the right subtree, and the node itself last](images/inorder-traversal-gfg.webp)
+
+   *In postorder the root comes **last**, which is why it is the traversal used to delete a tree or to evaluate an expression tree. (Diagram: GeeksforGeeks, "Tree Traversal Techniques".)*
 
 14. **(b) Draw a binary tree of 15 elements in (a) Preorder (b) In-order (c) Post order traversals.** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 485 (ET: N/A)]*
 
@@ -928,6 +953,11 @@ Answer: (Answered in English, as required for IT topics.)
     - `Database indexes` — MySQL InnoDB, PostgreSQL, Oracle and SQL Server all use B-trees or B+ trees for their primary and secondary indexes.
     - `File systems` — NTFS, HFS+, ext4 (HTree), XFS, Btrfs.
     - Key-value stores and any large sorted index that does not fit in memory; multilevel indexing and range queries in a DBMS.
+
+   B-tree-এর গঠন
+   ![A B-tree in which each node holds several keys in sorted order and has one more child pointer than it has keys, keeping all leaves at the same depth](images/btree-example-gfg.webp)
+
+   *B-tree-র প্রতিটি নোডে একাধিক key থাকে এবং সব leaf একই গভীরতায় থাকে। একটি নোড মানে ডিস্কের একটি ব্লক — তাই কম ডিস্ক-রিডে অনেক key যাচাই করা যায়, আর এ কারণেই ডেটাবেস ও ফাইল সিস্টেমের ইনডেক্স B-tree দিয়েই তৈরি হয়। (Diagram: GeeksforGeeks, "Introduction of B-Tree".)*
 
 17. **(গ) নিচের ছবির Tree এর Inorder, Preorder এবং Postorder Traversal লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 622 (ET: N/A)]*
 
@@ -1352,6 +1382,11 @@ Answer: The convention stated is that a tree with a single node has height `1`, 
 
     Why this matters
     - BST search/insert/delete cost `O(h)` — `O(log n)` at minimum height, but `O(n)` (no better than a linked list) at maximum height, exactly the skewed case produced by inserting already-sorted data. This is why `self-balancing` trees (AVL, Red-Black) exist.
+
+   Height against the number of nodes
+   ![A binary tree labelled with its levels, showing that level i can hold at most 2^i nodes and that the tree's height determines how many nodes it can contain](images/tree-terminology-gfg.webp)
+
+   *The two extremes are a **complete** tree, where every level is packed and the height is ⌊log₂n⌋, and a **skewed** tree, which is really a linked list and has height n−1. (Diagram: GeeksforGeeks, "Tree Data Structure".)*
 
 23. **(iii) Maximum and Minimum no of Nodes for a binary tree of height 7 where the root is considered as height 0.** *[NESCO Assistant Manager (ICT) 2021 compact it 908 (ET: BUET)]*
 
@@ -1817,6 +1852,15 @@ Answer: A stack is a linear data structure that follows the `LIFO` (Last In, Fir
 
    Applications
    - Function call management (the call stack) and recursion; expression conversion and evaluation (infix to postfix); balanced-parentheses checking; undo and redo; browser back button; backtracking algorithms; and depth-first search.
+
+   Push and pop
+   ![A stack with elements added one above another and the top pointer moving upward as a new element is pushed onto it](images/stack-push.webp)
+
+   ***Push** puts a new item on the top and moves the top pointer up. If the stack is already full, that is **stack overflow**. (Diagram: GeeksforGeeks, "Stack Data Structure".)*
+
+   ![A stack with its topmost element being removed and the top pointer moving down to the element beneath it](images/stack-pop.webp)
+
+   ***Pop** takes the top item off and moves the top pointer down. Popping an empty stack is **stack underflow**. Both operations are O(1). (Diagram: GeeksforGeeks, "Stack Data Structure".)*
 
 2. **Implementation of Stack using two Queues?** *[BCIC Assistant Programmer 14.02.2025 compact it 1326 (ET: BUET)]*
 
@@ -2309,6 +2353,15 @@ Answer: (Answered in English, as required for IT topics.) A stack is a LIFO stru
 
     - All stack operations are `O(1)` in both array and linked-list implementations, which is why the stack is used wherever constant-time insertion and removal at one end are required: the function call stack, expression evaluation, undo/redo and backtracking.
 
+   স্ট্যাকের দুটি মূল অপারেশন
+   ![An element being pushed onto the top of a stack, with the top pointer moving up](images/stack-push.webp)
+
+   ***PUSH** — উপরে নতুন উপাদান বসে, top এক ধাপ উপরে ওঠে। (Diagram: GeeksforGeeks, "Stack Data Structure".)*
+
+   ![The topmost element of a stack being removed, with the top pointer moving down](images/stack-pop.webp)
+
+   ***POP** — উপরের উপাদানটি বেরিয়ে যায়, top এক ধাপ নিচে নামে। সংযোজন ও বিয়োজন দুটোই একই প্রান্ত অর্থাৎ **top** দিয়ে হয় বলে স্ট্যাককে **LIFO** বলা হয়। (Diagram: GeeksforGeeks, "Stack Data Structure".)*
+
 9. **(ক) নিম্নলিখিত Expression টি evaluate করুন: 3\;2 * 2 \uparrow 5\;3 - 8\;4 / * -** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 774 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) This is a postfix expression, evaluated with a stack.
@@ -2724,6 +2777,11 @@ Answer: (Answered in English, as required for IT topics.)
     - Complexity: `O(1)` time and `O(1)` extra space.
     - The counterpart operation is `POP`, which reads stack[top] and then decrements top, after checking for `Stack Underflow` when top = −1.
 
+   PUSH অপারেশন
+   ![A new element being placed on the top of a stack while the top pointer is incremented](images/stack-push.webp)
+
+   *প্রথমে overflow পরীক্ষা (`top == size-1`?), তারপর `top++`, তারপর `stack[top] = item` — এই তিন ধাপই PUSH-এর পুরো প্রক্রিয়া। (Diagram: GeeksforGeeks, "Stack Data Structure".)*
+
 15. **Write prefix and postfix notations from the statement like $((A+B)*C-(D-E)^F)$** *[Bangladesh Bank Assistant Programmer 2016 compact it 1264 (ET: N/A)]*
 
 Answer:
@@ -2864,6 +2922,15 @@ Answer:
    - BFS explores a graph level by level — nodes discovered first must be expanded first, so a queue holds the frontier. This is how shortest path in an unweighted graph is found.
    - Related queue applications: I/O buffering, message queues, the OS ready queue.
 
+   The two shapes side by side
+   ![A stack in which elements are added and removed at the same end, the top](images/stack-push.webp)
+
+   ***Stack — LIFO.** One open end. The last plate placed on the pile is the first one taken off. (Diagram: GeeksforGeeks, "Stack Data Structure".)*
+
+   ![A queue with a front pointer at one end and a rear pointer at the other, elements entering at the rear and leaving from the front](images/queue-front-rear.webp)
+
+   ***Queue — FIFO.** Two open ends: insert at the **rear**, delete from the **front**, exactly like a queue at a ticket counter. (Diagram: GeeksforGeeks, "Queue Data Structure".)*
+
 2. **(খ) Stack ও Queue এর মধ্যে পার্থক্য লিখুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 410 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.)
@@ -2896,6 +2963,15 @@ Answer: (Answered in English, as required for IT topics.)
    ```
 
    - Simple memory aid: in a stack, the last plate you put down is the first you pick up. In a queue, the first person to arrive at the counter is the first to be served.
+
+   দুটি গঠনের তুলনা
+   ![A stack where insertion and deletion both happen at the top](images/stack-push.webp)
+
+   ***Stack:* একটি মাত্র মুখ (top); শেষে ঢোকা উপাদানই আগে বের হয় — **LIFO**. (Diagram: GeeksforGeeks, "Stack Data Structure".)*
+
+   ![A queue with separate front and rear pointers, insertion at the rear and deletion at the front](images/queue-front-rear.webp)
+
+   ***Queue:* দুটি মুখ — পেছনে (rear) ঢোকে, সামনে (front) বের হয় — **FIFO**. (Diagram: GeeksforGeeks, "Queue Data Structure".)*
 
 3. **Write down the difference between Stack and Queue.** *[DESCO Sub-Assistant Engineer 20.05.2023 compact it 581 (ET: DESCO)], [Bangladesh Livestock Research Institute Assistant Maintenance Engineer 20.05.2023 compact it 499 (ET: N/A)]*
 
@@ -3012,6 +3088,15 @@ Answer:
     - Use `LIFO` when the most recent item must be handled first: undo, function returns, bracket matching.
     - Use `FIFO` when fairness and order matter: serving customers, printing, packet transmission, level-by-level graph traversal.
 
+   LIFO and FIFO
+   ![A stack showing last-in-first-out behaviour, with both operations at the top](images/stack-push.webp)
+
+   ***LIFO** belongs to the stack: function calls, undo history, backtracking. (Diagram: GeeksforGeeks, "Stack Data Structure".)*
+
+   ![A queue showing first-in-first-out behaviour, entering at the rear and leaving at the front](images/queue-front-rear.webp)
+
+   ***FIFO** belongs to the queue: print jobs, CPU ready queue, packet buffers. (Diagram: GeeksforGeeks, "Queue Data Structure".)*
+
 ## Linked List (15)
 
 ### Linked List Fundamentals & Operations (9)
@@ -3100,6 +3185,11 @@ Answer: A singly linked list is a linear data structure in which elements, calle
    Disadvantages
    - `No random access` — reaching the nth element is O(n); extra memory is needed for the pointer in every node; traversal is `forward only`; and cache performance is poorer since nodes are scattered.
 
+   A singly linked list
+   ![A singly linked list drawn as a chain of nodes, each holding a data field and a pointer to the next node, with the head pointer at the front and NULL at the end](images/linked-list-singly.webp)
+
+   *Each node carries its data plus the address of the next node. The list is reached only through the **head**, and the final node's pointer is **NULL**, which is how the end is recognised. (Diagram: GeeksforGeeks, "Linked List Data Structure".)*
+
 2. **Explain the difference between a singly linked list and a doubly linked list data structure.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 426 (ET: BIBM)]*
 
 Answer:
@@ -3161,6 +3251,15 @@ Answer:
 
    Circular variants
    - Either list can be made `circular` by linking the last node's `next` back to the head, letting traversal begin anywhere and continue indefinitely — useful for round-robin scheduling and playlists.
+
+   Singly against doubly
+   ![A singly linked list in which each node points only to the next node](images/linked-list-singly.webp)
+
+   ***Singly linked:* one pointer per node, so traversal is forward only and deleting a node needs its predecessor. (Diagram: GeeksforGeeks, "Linked List Data Structure".)*
+
+   ![A doubly linked list in which each node has a pointer to the next node and another to the previous node](images/linked-list-doubly-gfg.webp)
+
+   ***Doubly linked:* two pointers per node, so you can walk in both directions and delete a node knowing only the node itself — at the cost of one extra pointer's memory per node. (Diagram: GeeksforGeeks, "Doubly Linked List".)*
 
 3. **(ক) Linked list কী? উহার প্রকারভেদ চিত্রসহ বর্ণনা করুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 408 (ET: N/A)]*
 
@@ -3231,6 +3330,19 @@ Answer: (Answered in English, as required for IT topics.)
    | Doubly | 2 | Both ways | More | Undo/redo, LRU cache, browser history |
    | Circular singly | 1 | Forward, endless | Least | Round-robin scheduling |
    | Circular doubly | 2 | Both ways, endless | Most | Playlists, Fibonacci heap |
+
+   প্রকারভেদ চিত্রসহ
+   ![A singly linked list where each node points to the next and the last node points to NULL](images/linked-list-singly.webp)
+
+   ***Singly Linked List** — এক দিকেই চলা যায়, শেষ নোডের পয়েন্টার NULL। (Diagram: GeeksforGeeks, "Linked List Data Structure".)*
+
+   ![A doubly linked list in which every node keeps a pointer to both its next and its previous node](images/linked-list-doubly-gfg.webp)
+
+   ***Doubly Linked List** — প্রতিটি নোডে দুটি পয়েন্টার, তাই সামনে-পেছনে দুদিকেই চলা যায়। (Diagram: GeeksforGeeks, "Doubly Linked List".)*
+
+   ![A circular linked list in which the last node points back to the first node instead of to NULL](images/linked-list-circular-gfg.webp)
+
+   ***Circular Linked List** — শেষ নোড আবার প্রথম নোডকে নির্দেশ করে, তাই কোথাও NULL নেই; রাউন্ড-রবিন শিডিউলিংয়ে এটি কাজে লাগে। (Diagram: GeeksforGeeks, "Circular Linked List".)*
 
 4. **অথবা, (ক) Linked List কী? উদাহরণসহ বর্ণনা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 604 (ET: N/A)]*
 
@@ -3574,6 +3686,19 @@ Answer:
     | Reaching the tail from the head | O(n) | O(n), or O(1) with a tail pointer | O(n) |
     | Typical use | Stacks, queues | Undo/redo, LRU | Round-robin scheduling, playlists |
 
+   The three kinds
+   ![A singly linked list, a chain of nodes each pointing to the next with NULL at the end](images/linked-list-singly.webp)
+
+   ***Singly** — forward only. (Diagram: GeeksforGeeks, "Linked List Data Structure".)*
+
+   ![A doubly linked list with forward and backward pointers in every node](images/linked-list-doubly-gfg.webp)
+
+   ***Doubly** — forward and backward. (Diagram: GeeksforGeeks, "Doubly Linked List".)*
+
+   ![A circular linked list whose last node links back to the head](images/linked-list-circular-gfg.webp)
+
+   ***Circular** — no end at all; the tail points back to the head. (Diagram: GeeksforGeeks, "Circular Linked List".)*
+
 8. **In a doubly linked list write the function of Traversing from the tail.** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1032 (ET: BUET)]*
 
 Answer: Traversing a doubly linked list from the tail is possible because every node stores a `prev` pointer holding the address of its predecessor. This is the operation a singly linked list cannot perform at all.
@@ -3783,6 +3908,15 @@ Answer:
    - Use an `array` when the size is known, random access by index is frequent, and binary search or matrix arithmetic is required.
    - Use a `linked list` when the size is unpredictable and insertions and deletions are frequent, particularly at the front — which is exactly why stacks, queues and hash-table chaining are built on linked lists.
 
+   The two layouts
+   ![An array drawn as a block of contiguous memory cells with consecutive indices, each cell reachable directly from the base address](images/c-array-access-gfg.webp)
+
+   ***Array:* one continuous block. Element *i* sits at `base + i × size`, so any element is reachable in **O(1)** — but the size is fixed and inserting in the middle means shifting everything after it. (Diagram: GeeksforGeeks, "Arrays in C".)*
+
+   ![A linked list drawn as separate nodes scattered in memory, joined by pointers from each node to the next](images/linked-list-singly.webp)
+
+   ***Linked list:* nodes anywhere in memory, joined by pointers. Insertion and deletion are **O(1)** once you are at the spot, but reaching the spot takes **O(n)** because there is no arithmetic shortcut. (Diagram: GeeksforGeeks, "Linked List Data Structure".)*
+
 2. **(খ) উদাহরণসহ Array এবং Linked List এর মধ্যে পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 622 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.)
@@ -3854,6 +3988,15 @@ Answer: (Answered in English, as required for IT topics.)
    When to use which
    - `Array` — the size is known, random access is frequent, or binary search and matrix operations are needed.
    - `Linked list` — the size varies unpredictably, and insertions or deletions are frequent, especially at the front.
+
+   দুটি গঠন পাশাপাশি
+   ![An array as a contiguous block of memory with indexed cells](images/c-array-access-gfg.webp)
+
+   ***Array* — পরপর সাজানো মেমরি, তাই index দিয়ে সরাসরি O(1) সময়ে পৌঁছানো যায়; কিন্তু আকার আগেই ঠিক করতে হয়। (Diagram: GeeksforGeeks, "Arrays in C".)*
+
+   ![A linked list as separate nodes connected by pointers](images/linked-list-singly.webp)
+
+   ***Linked List* — নোডগুলো মেমরিতে ছড়ানো, পয়েন্টার দিয়ে যুক্ত; আকার চাহিদামতো বাড়ে-কমে, কিন্তু নির্দিষ্ট উপাদানে পৌঁছাতে শুরু থেকে হাঁটতে হয়। (Diagram: GeeksforGeeks, "Linked List Data Structure".)*
 
 3. **(b) Explain the advantages and disadvantages of Linked lists over arrays.** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (ICT) 13.09.2022 compact it 692 (ET: N/A)]*
 
@@ -3981,6 +4124,15 @@ Answer:
 
     The trade-off in one sentence
     - An array buys `fast access` at the cost of `expensive insertion`; a linked list buys `fast insertion` at the cost of `slow access`. Which is better depends entirely on which operation the program performs more often.
+
+   Memory layout is the whole difference
+   ![Contiguous array cells addressed by index](images/c-array-access-gfg.webp)
+
+   *Contiguous memory buys random access and cache friendliness. (Diagram: GeeksforGeeks, "Arrays in C".)*
+
+   ![Linked list nodes joined by pointers rather than by adjacency](images/linked-list-singly.webp)
+
+   *Pointer-joined memory buys cheap insertion and a size that grows at run time. (Diagram: GeeksforGeeks, "Linked List Data Structure".)*
 
 6. **(ii) For which data structure operations, Linked List is better than Array? (Insert, Delete, Search).** *[NESCO Assistant Manager (ICT) 2021 compact it 908 (ET: BUET)]*
 
@@ -4232,6 +4384,11 @@ Answer: (Answered in English, as required for IT topics.)
    | Traversal | O(n) | O(n) |
 
    - The worst case occurs when data is inserted already sorted, producing a chain. `AVL` and `Red-Black` trees fix this by rebalancing after every insertion and deletion, guaranteeing O(log n).
+
+   The BST property
+   ![A binary search tree in which every key in a node's left subtree is smaller than the node and every key in its right subtree is larger](images/bst-example-gfg.webp)
+
+   *One rule governs everything: **left < node < right**, at every node. That is why search, insert and delete all walk a single root-to-leaf path and cost O(h). (Diagram: GeeksforGeeks, "Binary Search Tree".)*
 
 4. **Construct a Binary Search tree, then post order, ....... (Approximate)** *[MGMCL Assistant Manager (ICT) 20.05.2022 compact it 649 (ET: BUET)]*
 
@@ -4499,6 +4656,11 @@ Answer: Searching a BST exploits its ordering: at every node, half the remaining
    - Space: `O(h)` for the recursive version (the call stack) and `O(1)` for the iterative version.
    - The worst case appears when values are inserted already sorted, producing a chain. AVL and Red-Black trees rebalance automatically and guarantee O(log n).
 
+   Searching a BST
+   ![A binary search tree being searched by comparing the target with the current node and moving left or right accordingly](images/bst-50-30-70-gfg.webp)
+
+   *Compare, then go one way only. Every comparison throws away an entire subtree, which is exactly what makes the search logarithmic in a balanced tree. (Diagram: GeeksforGeeks, "Binary Search Tree".)*
+
 8. **Complexity of BST (Binary Search Tree) best and worst case.** *[Pubali Bank Ltd. Senior Officer (SD) 2018 compact it 1175 (ET: N/A)]*
 
 Answer: Every BST operation walks down a single path from the root, so its cost is proportional to the `height h` of the tree. Everything therefore depends on how balanced the tree is.
@@ -4615,6 +4777,11 @@ Answer:
 
    Remedy
    - `Self-balancing` trees rebalance with rotations after every insertion and deletion, guaranteeing O(log n) in all cases: `AVL` (strict height balance), `Red-Black` (used by C++ `std::map` and Java `TreeMap`), and `B-trees` for disk-based indexes.
+
+   Why the shape decides the cost
+   ![A binary search tree with keys arranged so that smaller keys go left and larger keys go right from every node](images/bst-example-gfg.webp)
+
+   *Balanced, the height is **log n** and every operation is O(log n). Fed sorted data, the tree degenerates into a chain of height **n** and every operation becomes O(n) — which is the whole motivation for AVL and red-black trees. (Diagram: GeeksforGeeks, "Binary Search Tree".)*
 
 ## Priority Queues & Heaps (Min/Max Heap) (8)
 
@@ -4848,6 +5015,15 @@ Answer: (Answered in English, as required for IT topics.)
    - `Dijkstra` and `Prim` — a min heap supplies the next nearest vertex in O(log n), reducing Dijkstra from O(V²) to O(E log V).
    - `Huffman coding`, `kth largest/smallest element`, and `median maintenance in a stream` (two heaps, one per half).
 
+   হিপের দুই রূপ
+   ![A max heap drawn as a complete binary tree in which every parent is greater than or equal to both of its children, so the largest key sits at the root](images/max-heap-gfg.webp)
+
+   ***Max Heap* — প্রতিটি parent তার child-দের চেয়ে বড়, তাই সবচেয়ে বড় উপাদানটি root-এ। (Diagram: GeeksforGeeks, "Heap Data Structure".)*
+
+   ![A min heap drawn as a complete binary tree in which every parent is smaller than or equal to both of its children, so the smallest key sits at the root](images/min-heap-gfg.webp)
+
+   ***Min Heap* — প্রতিটি parent তার child-দের চেয়ে ছোট, তাই সবচেয়ে ছোট উপাদানটি root-এ। **Priority Queue**, **Heap Sort** ও **Dijkstra**-র মতো অ্যালগরিদমে হিপ ব্যবহৃত হয়। (Diagram: GeeksforGeeks, "Heap Data Structure".)*
+
 4. **Write down the properties of Max heap. Also write down the heapsort algorithm.** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (CSE) 13.09.2022 compact it 686 (ET: N/A)]*
 
 Answer:
@@ -4971,6 +5147,15 @@ Answer:
    | Stable? | No |
 
    - Heap sort guarantees `O(n log n)` worst case with `O(1)` extra space — better worst case than quick sort (O(n²)) and better space than merge sort (O(n)), though quick sort is usually faster in practice.
+
+   The max-heap property
+   ![A complete binary tree satisfying the max-heap property, with every parent at least as large as its children and the maximum at the root](images/max-heap-gfg.webp)
+
+   *Two conditions define a heap: it is a **complete** binary tree (filled left to right), and every parent dominates its children. The completeness is what lets it live in a plain array with children at 2i+1 and 2i+2. (Diagram: GeeksforGeeks, "Heap Data Structure".)*
+
+   ![A heap shown both as a binary tree and as the flat array that stores it, with the index relationship between parent and child marked](images/heap-sort-array-tree-gfg.webp)
+
+   *Heap sort repeatedly swaps the root with the last element, shrinks the heap by one and re-heapifies — giving O(n log n) with no extra memory. (Diagram: GeeksforGeeks, "Heap Sort".)*
 
 5. **Given an array of 6 elements: \{15, 19, 10, 7, 17, 16\}. Draw heap tree and again draw the tree after deletion of element 7 from this tree.** *[PGCB Assistant Engineer (CSE) 30.09.2021 compact it 863 (ET: BUET)]*
 
@@ -5291,6 +5476,15 @@ Answer: A heap with 11 nodes has 4 levels: levels 0, 1 and 2 are full (1 + 2 + 4
    - Index rules used throughout: `left = 2i + 1`, `right = 2i + 2`, `parent = (i − 1)/2`.
    - Because the tree is complete, the array has no empty slots at all — which is precisely why heaps are stored as arrays rather than with pointers.
 
+   Max heap and min heap
+   ![A max heap as a complete binary tree with the largest value at the root](images/max-heap-gfg.webp)
+
+   *Max heap: root holds the largest key. (Diagram: GeeksforGeeks, "Heap Data Structure".)*
+
+   ![A min heap as a complete binary tree with the smallest value at the root](images/min-heap-gfg.webp)
+
+   *Min heap: root holds the smallest key. With 11 nodes the tree has 4 levels, the last one partly filled from the left. (Diagram: GeeksforGeeks, "Heap Data Structure".)*
+
 ## Hashing & Hash Tables (7)
 
 1. **(b) What is hash table? What are the advantages of using hash table?** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1356 (ET: N/A)]*
@@ -5326,6 +5520,11 @@ Answer:
    - `Flexible keys` — strings, objects and composite values can all be hashed, not just integers.
    - `Wide language support` — Python `dict`, Java `HashMap`, C++ `unordered_map`.
    - `Dynamic sizing` via rehashing, keeping the load factor (ideally ≤ 0.7) low for a good space–time balance.
+
+   How a hash table finds a slot
+   ![A hash table in which keys are passed through a hash function that converts each one into an index, and the value is stored in the bucket at that index](images/hash-function-gfg.webp)
+
+   *The hash function turns a key straight into an address, so lookup needs no searching at all — average **O(1)**. The price is that two keys can map to the same slot, which is a **collision**. (Diagram: GeeksforGeeks, "Hashing Data Structure".)*
 
 2. **Consider a hash table of size 13 strong entries with integer keys. Suppose the hash function is h(k) = k \bmod 13. Insert in the given order entries with keys 10, 3, 6, 16, 17, 19 in to the hash table using linear probing to resolve collisions. Show all the work.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 434 (ET: BIBM)]*
 
@@ -5451,6 +5650,15 @@ Answer: (Answered in English, as required for IT topics.)
    ```
    - Advantage: every digit of the key influences the result, and it handles very long keys such as account numbers and phone numbers well. Disadvantage: the part size must be chosen to suit the table size.
 
+   হ্যাশিং ও সংঘর্ষ সমাধান
+   ![A hash function mapping keys onto indexes of a hash table](images/hash-function-gfg.webp)
+
+   *হ্যাশ ফাংশন key-কে সরাসরি index-এ রূপান্তর করে — তাই খোঁজার দরকার পড়ে না। (Diagram: GeeksforGeeks, "Hashing Data Structure".)*
+
+   ![Separate chaining collision resolution, where every bucket of the hash table holds a linked list of all the keys that hashed to that index](images/hash-separate-chaining-gfg.webp)
+
+   ***Separate chaining** — একই index-এ একাধিক key এলে সেগুলো একটি linked list-এ জমা হয়। বিকল্প পদ্ধতি **open addressing** (linear probing, quadratic probing, double hashing)। (Diagram: GeeksforGeeks, "Separate Chaining Collision Handling".)*
+
 4. **Separate chaining hash function math.** *[Sonali & Janata Bank Ltd. Assistant Database Administrator 2022 compact it 663 (ET: N/A)]*
 
 Answer: The specific data was not printed, so a complete worked example is used.
@@ -5519,6 +5727,11 @@ Answer: The specific data was not printed, so a complete worked example is used.
    | Worst | `O(n)` — every key hashes to the same slot |
 
    - The average chain length is exactly α, so keeping α near 1 keeps chaining efficient; doubling the table size and rehashing restores performance when α grows too large.
+
+   Separate chaining
+   ![A hash table using separate chaining, in which each index points to a linked list containing every key that hashed to that index](images/hash-separate-chaining-gfg.webp)
+
+   *Each bucket becomes the head of a list. Performance depends on the **load factor** α = n/m: while α stays small the lists stay short and lookup stays close to O(1). (Diagram: GeeksforGeeks, "Separate Chaining Collision Handling".)*
 
 5. **You are giving to store a set of objects and you want to use a data structure. Where the expected running time to search an item is O(1). Which data structure is suitable to serve your purpose?** *[BCC Assistant Programmer 12.02.2021 compact it 815 (ET: BUET)]*
 
@@ -5704,6 +5917,11 @@ Answer:
     - The honest statement is **`O(1)` *average*, `O(n)` worst case.** Writing just `O(1)` loses the mark.
     - A **good** hash function spreads keys **uniformly** over the buckets and is **cheap** to compute. A poor one makes everything collide and the table becomes a linked list.
 
+   The idea in one picture
+   ![Keys being converted by a hash function into table indexes where their values are stored](images/hash-function-gfg.webp)
+
+   *A hash table trades memory for speed: give it spare slots and it answers in constant time; let it fill up and it degrades towards a linear search. (Diagram: GeeksforGeeks, "Hashing Data Structure".)*
+
 ## Queue (6)
 
 1. **Why is a Circular Queue preferred over a Linear Queue in many operating systems? Explain with one example.** [SO IT 25-07-2026]
@@ -5725,6 +5943,11 @@ Answer:
    | Rear pointer | Moves only forward | Wraps around (modulo) |
    | Element shifting | Needed to reclaim space | Not needed |
    | Best for | Simple tasks | OS buffers, scheduling |
+
+   Why the queue is bent into a circle
+   ![A circular queue drawn as a ring of slots with front and rear pointers that wrap around to the beginning when they reach the end of the array](images/circular-queue-gfg.webp)
+
+   *In a linear queue the rear eventually reaches the end of the array and refuses new items even though the slots at the front are free — the space is wasted. A circular queue wraps the pointers with `(rear + 1) % size`, so every freed slot comes back into use. That is why OS ready queues and device buffers are circular. (Diagram: GeeksforGeeks, "Introduction to Circular Queue".)*
 
 2. **FIFO is used which data structure?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1452 (ET: N/A)]*
 
@@ -5850,6 +6073,11 @@ Answer:
    After dequeue():   front = (0+1)%5 = 1  (10 removed, slot 0 freed)
    After enqueue(50): rear = (4+1)%5 = 0   (wraps! slot 0 reused)
    ```
+
+   The circular layout
+   ![A circular queue in which the last position is logically followed by the first, with front and rear pointers moving round the ring](images/circular-queue-gfg.webp)
+
+   *Implementation is an ordinary array plus modulo arithmetic: `rear = (rear + 1) % size` on enqueue and `front = (front + 1) % size` on dequeue. Keeping one slot empty, or a separate counter, is what distinguishes "full" from "empty". (Diagram: GeeksforGeeks, "Introduction to Circular Queue".)*
 
 5. **Circular Queue and Priority Queue কীভাবে কাজ করে?** *[NESCO Junior Assistant Manager (ICT) 2021 compact it 912-913 (ET: BUET)]*
 
@@ -5987,6 +6215,11 @@ Answer:
    - In a **linear** queue `rear == N − 1` means full **even if the front slots are empty** — space is wasted. A **circular queue** fixes this with `rear = (rear + 1) % N`.
    - The mirror operation, **dequeue**, is: check underflow (`front == -1`), read `Queue[front]`, then `front = front + 1`; and if `front > rear`, reset both to −1.
 
+   Front and rear
+   ![A queue with its front pointer at the removal end and its rear pointer at the insertion end](images/queue-front-rear.webp)
+
+   *Two ends, two jobs: **enqueue** at the rear, **dequeue** at the front. Both are O(1). (Diagram: GeeksforGeeks, "Queue Data Structure".)*
+
 ## Data Structure Fundamentals (6)
 
 1. **(ক) ডাটা স্ট্রাকচার কী? Linear এবং non-linear data structures উদাহরণসহ ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 621 (ET: N/A)]*
@@ -6011,6 +6244,11 @@ Answer:
    | Traversal | Single pass | Multiple passes |
    | Memory | Contiguous or linked | Nodes with multiple links |
    | Examples | Array, Stack, Queue | Tree, Graph |
+
+   ডেটা স্ট্রাকচারের শ্রেণিবিভাগ
+   ![A classification chart of data structures, branching into linear structures such as arrays, stacks, queues and linked lists, and non-linear structures such as trees and graphs](images/ds-classification-gfg.jpg)
+
+   ***Linear* — উপাদানগুলো একটির পর একটি সাজানো, প্রতিটির ঠিক একজন পূর্ববর্তী ও একজন পরবর্তী (Array, Stack, Queue, Linked List)। **Non-linear** — একটি উপাদানের সঙ্গে একাধিক উপাদান যুক্ত থাকতে পারে (Tree, Graph)। (Diagram: GeeksforGeeks, "Introduction to Data Structures".)*
 
 2. **Linear Data Structure এবং Non Linear Data Structure বলতে কি বুঝায়?** *[NWPGCL Assistant Manager(ICT) 2020 compact it 1040 (ET: DPI)]*
 
@@ -6061,6 +6299,11 @@ Answer:
    - The quickest test: **can you visit every element by walking straight ahead once?** If yes it is linear; if you must branch or come back, it is non-linear.
    - A **hash table** sits awkwardly between the two — it is stored in a linear array but has no meaningful order, so textbooks classify it either way.
    - A **tree** is a special kind of **graph** — connected, with no cycle, and `V − 1` edges.
+
+   দুই শ্রেণির ছবি
+   ![Data structures classified into linear types — array, stack, queue, linked list — and non-linear types such as tree and graph](images/ds-classification-gfg.jpg)
+
+   *স্মরণ রাখার সহজ সূত্র: **একটি সরলরেখায় সাজানো যায় কি না** — যায় মানে linear, না গেলে non-linear। (Diagram: GeeksforGeeks, "Introduction to Data Structures".)*
 
 3. **What are the operations performed on a data structure? What is Prefix, Postfix and Infix operation?** *[Sonali & Janata Bank Officer (IT/ICT) 2019 compact it 1105 (ET: AUST)]*
 
@@ -6193,6 +6436,11 @@ Answer:
    - **A plain BST is only `O(log n)` while it stays balanced.** Inserting sorted data turns it into a linked list and search degrades to **`O(n)`** — which is exactly why **AVL** and **Red-Black** trees exist, as they rebalance automatically and guarantee the `O(log n)`.
    - **B-trees** are the structure behind almost every database index, because they keep the height tiny and so minimise **disk reads**, which is what actually costs time there.
 
+   Linear and non-linear side by side
+   ![Data structures classified as linear (array, stack, queue, linked list) or non-linear (tree, graph)](images/ds-classification-gfg.jpg)
+
+   *Trees and graphs are the standard non-linear examples; a file system directory tree is the everyday one. (Diagram: GeeksforGeeks, "Introduction to Data Structures".)*
+
 6. **Difference between linear and nonlinear data structure.** *[Palli Sanchay Bank Assistant Database Administrator 2018 compact it 1169 (ET: N/A)]*
 
 
@@ -6233,6 +6481,11 @@ Answer:
    - The quickest test: **can you visit every element by walking straight ahead once?** Yes → linear. If you must branch, or come back to a fork, it is non-linear.
    - A **hash table** is the awkward case: it lives in a linear array but has no meaningful order, so books classify it either way.
    - A **tree** is a special **graph** — connected, acyclic, with exactly `V − 1` edges.
+
+   The classification
+   ![A tree chart dividing data structures into linear and non-linear categories, with arrays, stacks, queues and linked lists on one side and trees and graphs on the other](images/ds-classification-gfg.jpg)
+
+   *A linear structure can be traversed completely in one pass; a non-linear one cannot, because a node may have many neighbours and the traversal has to choose. (Diagram: GeeksforGeeks, "Introduction to Data Structures".)*
 
 ## Tree Data Structures (BST, AVL, B-Tree, Heaps) (2)
 
@@ -6414,6 +6667,15 @@ Answer: Both are **linear** structures and both are **abstract data types**. The
     - Both can be built on an **array** (fixed size, `O(1)`) or a **linked list** (grows as needed, `O(1)`, but one pointer of extra memory per node).
     - A **deque** (double-ended queue) generalises both: it allows insertion and removal at **both** ends, so it can act as a stack or a queue.
 
+   Stack against queue
+   ![A stack where elements are pushed and popped at the same end](images/stack-push.webp)
+
+   ***Stack — LIFO,* one end only. (Diagram: GeeksforGeeks, "Stack Data Structure".)*
+
+   ![A queue with insertion at the rear and removal at the front](images/queue-front-rear.webp)
+
+   ***Queue — FIFO,* two ends. Both give O(1) insert and delete; the difference is purely which element comes out next. (Diagram: GeeksforGeeks, "Queue Data Structure".)*
+
 2. **Different data structures are used based on how data needs to be accessed and processed. Compare Stack and Queue in terms of how they handle data. Then, provide two real-life scenarios — one where a Stack is the most appropriate solution, and one where a Queue would be more effective.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 355]]*
 
 Answer:
@@ -6426,3 +6688,8 @@ Answer:
       - When a user navigates from Page A $\to$ Page B $\to$ Page C, each URL is pushed onto a navigation stack. When the user clicks the "Back" button, the browser pops the most recently visited URL (Page C) to return to Page B. A stack is essential because the most recent operation must be reversed first.
     - 2. Queue Scenario — Shared Printer Spooling & Customer Service Ticket System:
       - In an office network where 20 employees submit print jobs to a shared printer simultaneously, the print requests are placed in a FIFO print queue. The document submitted first is printed first. A queue ensures fairness and prevents job starvation.
+
+   Choosing by access pattern
+   ![A classification of data structures into linear and non-linear families](images/ds-classification-gfg.jpg)
+
+   *Pick by the operation you do most: random access by index → **array**; frequent insertion and deletion → **linked list**; last-in-first-out → **stack**; first-in-first-out → **queue**; ordered search → **BST**; key lookup → **hash table**. (Diagram: GeeksforGeeks, "Introduction to Data Structures".)*
