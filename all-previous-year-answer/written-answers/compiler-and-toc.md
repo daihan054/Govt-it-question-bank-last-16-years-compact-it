@@ -315,6 +315,11 @@ Answer:
    - Key theorem: every NFA has an equivalent DFA, built by the subset construction. An NFA with `n` states may need up to `2ⁿ` DFA states, which is the price paid for the DFA's speed.
    - Practical consequence: a designer draws an NFA because it is easy, then converts it to a DFA for implementation.
 
+   The machine and the hierarchy
+   ![The Chomsky hierarchy with regular languages recognised by finite automata, context-free by pushdown automata, context-sensitive by linear bounded automata and recursively enumerable by Turing machines](images/chomsky-hierarchy-gfg.webp)
+
+   *A finite automaton is the 5-tuple **(Q, Σ, δ, q₀, F)** — states, input alphabet, transition function, start state and accepting states. **DFA**: exactly one transition per state per symbol, no ε-moves, so it is deterministic. **NFA**: zero, one or many transitions per symbol, ε-moves allowed. They recognise exactly the same languages — every NFA can be converted to a DFA by subset construction — but the NFA is often far smaller and easier to design. (Diagram: GeeksforGeeks, "Chomsky Hierarchy in Theory of Computation".)*
+
 ## Compiler vs Interpreter (7)
 
 1. **b) Write down the difference between Interpreter and Compiler?** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1036 (ET: BUET)], [BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 672 (ET: N/A)], [CAAB Assistant Programmer (AP) 2022 compact it 725 (ET: N/A)], [PGCB Sub-Assistant Engineer (CSE) 30.09.2021 compact it 865 (ET: BUET)], [Combined Bank Officer (IT) 03.01.2026 debug it (ET: N/A)], [BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 678 (ET: N/A)]*
@@ -335,6 +340,11 @@ Answer: A compiler translates the WHOLE program into machine code before running
 
    - Java uses both: `javac` compiles source to bytecode, then the JVM interprets or JIT-compiles that bytecode — which is why Java is called "compiled and interpreted".
    - Rule of thumb: use a compiler when execution speed matters, an interpreter when quick development and portability matter.
+
+   The two translators side by side
+   ![A compiler translating the whole source program into machine code once before execution, next to an interpreter translating and executing the source one statement at a time](images/compiler-vs-interpreter-gfg.png)
+
+   *A **compiler** reads the whole program, reports every error together, and produces a separate executable — slow to build, fast to run, and the source need not be present afterwards (C, C++). An **interpreter** translates and runs **line by line**, stops at the first error, and needs the source and the interpreter every time — slower to run, but far easier to debug and test (Python, JavaScript, PHP). (Diagram: GeeksforGeeks, "Compiler vs Interpreter".)*
 
 2. **What are Compilers and Interpreters? Briefly describe their role and differences. Write some key points on the advantages and disadvantages of Open Source Software.** *[Senior Officer IT (Job ID: 10225) Date: 22-05-2026 (ET: N/A)]*
 
@@ -374,6 +384,11 @@ Answer:
    - Compatibility problems with proprietary formats and hardware drivers.
    - Some projects are abandoned by their maintainers.
    - Hidden costs in training, integration and support can offset the free licence.
+
+   Where each one sits
+   ![A compiler producing an executable from the entire source program, beside an interpreter executing the source statement by statement](images/compiler-vs-interpreter-gfg.png)
+
+   *Both translate high-level source into something the machine can run; they differ only in **when** and **how much** they translate at a time. Hybrids exist: Java compiles to bytecode and then interprets or JIT-compiles it. (Diagram: GeeksforGeeks, "Compiler vs Interpreter".)*
 
 3. **(a) Difference between interpreter and compiler. Write down the phases of a compiler.** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 488 (ET: N/A)]*
 
@@ -425,6 +440,11 @@ Answer:
 
    - Two supporting components run alongside all six phases: the symbol table manager, which stores identifier names, types and scopes, and the error handler.
 
+   The phases of a compiler
+   ![The phases of compilation: lexical analysis, syntax analysis, semantic analysis, intermediate code generation, code optimisation and code generation, with the symbol table and error handler alongside every phase](images/compiler-phases-gfg.webp)
+
+   *Six phases in two halves. The **front end** — lexical analysis (source → tokens), syntax analysis (tokens → parse tree), semantic analysis (type checking) — understands the program. The **back end** — intermediate code, optimisation, final code generation — produces the output. The **symbol table** and the **error handler** run alongside all six. (Diagram: GeeksforGeeks, "Phases of a Compiler".)*
+
 4. **Define an Interpreted language.** *[Titas Gas Assistant Engineer (CSE) 2021 compact it 823 (ET: BUET)]*
 
 Answer: An interpreted language is a programming language whose programs are executed directly by an interpreter, which reads and runs the source code one statement at a time, without producing a separate compiled executable file.
@@ -442,6 +462,11 @@ Answer: An interpreted language is a programming language whose programs are exe
 
    - Modern reality: the line has blurred. Python compiles source to `.pyc` bytecode, which is then interpreted. Java compiles to bytecode which the JVM interprets and JIT-compiles. So "interpreted" describes the usual execution model, not an absolute property of the language.
    - Contrast: a compiled language such as C is translated fully to machine code before running, giving speed at the cost of a build step and platform-specific binaries.
+
+   What "interpreted" means
+   ![An interpreter reading source code and executing it one statement at a time, with no separate executable produced](images/compiler-vs-interpreter-gfg.png)
+
+   *An interpreted language is one whose standard implementation **executes the source directly** rather than compiling it to a native binary first. The property belongs to the implementation, not the language — there are C interpreters and Python compilers. (Diagram: GeeksforGeeks, "Compiler vs Interpreter".)*
 
 5. **Difference between compiler and interpreter with example?** *[Bangladesh Competition Commission Programmer 2019 compact it 1059 (ET: DU)]*
 
@@ -476,6 +501,11 @@ Answer:
 
    - Java sits in between: `javac Hello.java` compiles to `Hello.class` bytecode, then `java Hello` has the JVM interpret and JIT-compile it. This gives both portability and reasonable speed.
 
+   One pass or many
+   ![A compiler and an interpreter shown processing the same source program in different ways](images/compiler-vs-interpreter-gfg.png)
+
+   *Examples to quote: compiled — **C, C++, Go, Rust**; interpreted — **Python, JavaScript, Ruby, PHP**; hybrid — **Java, C#**. (Diagram: GeeksforGeeks, "Compiler vs Interpreter".)*
+
 6. **Compiler and Interpreter-এর মধ্যে পার্থক্য লিখুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1080 (ET: N/A)]*
 
 Answer:
@@ -495,6 +525,11 @@ Answer:
    - Both start the same way — both convert source text into tokens and both usually build a parse tree. They diverge only at the point of execution.
    - Java deliberately uses both stages, which is why it is described as "write once, run anywhere".
 
+   দুটি অনুবাদকের পার্থক্য
+   ![A compiler translating an entire program before running it, beside an interpreter translating and running it line by line](images/compiler-vs-interpreter-gfg.png)
+
+   ***Compiler** — পুরো প্রোগ্রাম একবারে অনুবাদ করে, সব ভুল একসঙ্গে জানায়, আলাদা executable তৈরি করে; চালানো দ্রুত। **Interpreter** — এক লাইন করে অনুবাদ ও চালায়, প্রথম ভুলেই থেমে যায়, আলাদা ফাইল তৈরি করে না; চালানো ধীর কিন্তু ডিবাগ করা সহজ। (Diagram: GeeksforGeeks, "Compiler vs Interpreter".)*
+
 7. **Difference between Interpreter and Compiler.** *[Palli Sanchay Bank Assistant Database Administrator 2018 compact it 1169 (ET: N/A)]*
 
 Answer:
@@ -513,6 +548,11 @@ Answer:
 
    - Both perform lexical and syntax analysis; the difference lies in whether machine code is produced in advance or execution is done directly from the parsed form.
    - A modern hybrid is the JIT (Just-In-Time) compiler used by Java and JavaScript engines, which interprets first and compiles the hot code paths while the program runs — combining the fast start of an interpreter with the speed of a compiler.
+
+   Compiler against interpreter
+   ![The compiler path producing an executable and the interpreter path executing source directly](images/compiler-vs-interpreter-gfg.png)
+
+   *Four points of difference worth memorising: **when** translation happens, **how errors are reported**, whether an **object file** is produced, and **execution speed**. (Diagram: GeeksforGeeks, "Compiler vs Interpreter".)*
 
 ## Grammar & Ambiguity (5)
 
@@ -557,6 +597,11 @@ Answer: A grammar is ambiguous if a single string has MORE THAN ONE parse tree (
    F → id
    ```
    - Now `*` binds tighter than `+` because `T` sits below `E`, and both are left-associative. Only one parse tree exists for `id + id * id`, matching the value 14.
+
+   Two trees for one string
+   ![A derivation tree showing how a string is produced from a grammar's start symbol by repeatedly applying production rules](images/derivation-tree-gfg.webp)
+
+   *A grammar is **ambiguous** when a single string has **more than one** parse tree (equivalently, more than one leftmost derivation). For `id + id * id` the grammar allows both `(id+id)*id` and `id+(id*id)` — two different meanings for the same text, which is fatal in a programming language. The cure is to rewrite the grammar with precedence and associativity built in. (Diagram: GeeksforGeeks, "Derivation Tree".)*
 
 2. **6.15 Consider the grammar: E \to E + E \mid E * E \mid id. Show that the grammar is ambiguous for the string: id + id * id.** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
 
@@ -648,6 +693,11 @@ Answer: A palindrome reads the same forwards and backwards. The grammar is built
 
    - Why a CFG is needed: the language of palindromes is NOT regular. A finite automaton has finite memory and cannot remember an arbitrarily long first half to compare with the second. This is proved with the pumping lemma.
    - A pushdown automaton can accept it, by pushing the first half onto a stack and popping while matching the second half.
+
+   Where this grammar sits
+   ![The Chomsky hierarchy drawn as nested sets: regular languages inside context-free, inside context-sensitive, inside recursively enumerable, with the machine that recognises each](images/chomsky-hierarchy-gfg.webp)
+
+   *A palindrome language needs a **context-free grammar** and a **pushdown automaton** — a finite automaton cannot do it, because checking that the second half mirrors the first requires unbounded memory. That is the standard proof that CFGs are strictly more powerful than regular expressions. (Diagram: GeeksforGeeks, "Chomsky Hierarchy in Theory of Computation".)*
 
 4. **Context free Grammar: (like as....)** *[PGCB Assistant Engineer (CSE) 30.09.2021 compact it 864 (ET: BUET)]*
 
@@ -744,6 +794,11 @@ Answer:
 
    - Note the language of this grammar is `{ bⁿ a bⁿ } ∪ { bⁿ b bⁿ }` — strings with an equal number of `b`s on both sides of a single middle symbol. Like the palindrome language, it needs a CFG rather than a regular expression, because the two counts must be matched.
 
+   How a derivation tree is drawn
+   ![A parse tree with the start symbol at the root, non-terminals at the internal nodes and the derived string read off the leaves from left to right](images/derivation-tree-gfg.webp)
+
+   *The start symbol sits at the root, every internal node is a non-terminal expanded by one production, and reading the **leaves left to right** gives the derived string. (Diagram: GeeksforGeeks, "Derivation Tree".)*
+
 ## Lexical Analysis & Compiler Phases (5)
 
 1. **(a) How does a compiler handle comments in source code?** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 483 (ET: N/A)]*
@@ -767,6 +822,11 @@ Answer: Comments are removed during lexical analysis, the very first phase of th
    - An unterminated `/*` is a lexical error, because the scanner reaches end of file while still inside the comment state.
    - Nested block comments are not allowed in C; `/* /* */ */` ends at the first `*/`.
    - Documentation comments such as Javadoc are an exception — a separate tool reads them, but the compiler itself still discards them.
+
+   Where comments are removed
+   ![The compiler phases from lexical analysis through syntax and semantic analysis to code generation, with the symbol table and error handler spanning them](images/compiler-phases-gfg.webp)
+
+   *Comments never reach the compiler proper. The **lexical analyser** (or the preprocessor, in C) strips them along with whitespace while producing the token stream, so by the time the parser runs they no longer exist. That is why a comment can never cause a syntax error — unless the comment itself is unterminated. (Diagram: GeeksforGeeks, "Phases of a Compiler".)*
 
 2. **What is the total number of tokens that will be generated by the logical analyzer for the C statement given below? You can disigned the spaces:** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 447 (ET: BUET)]*
    Power=bpdb*(nuclear+coal+hydro)
@@ -800,6 +860,11 @@ Answer: The C statement was not printed with the question, so the counting metho
 
    Second example — `int a = b + 5;`
    - `int`, `a`, `=`, `b`, `+`, `5`, `;` → 7 tokens. Spaces are ignored, so `int a=b+5;` gives exactly the same count.
+
+   What a token is
+   ![The lexical analysis phase converting a stream of characters into tokens, feeding the syntax analyser](images/compiler-phases-gfg.webp)
+
+   *The lexical analyser groups characters into **tokens** — keywords, identifiers, constants, operators and punctuation. `int a = b + 10;` yields nine: `int`, `a`, `=`, `b`, `+`, `10`, `;` … counting each operator and separator individually is exactly what these questions test. (Diagram: GeeksforGeeks, "Phases of a Compiler".)*
 
 3. **Why we optimize algorithm when it runs in compile time?** *[JGTDSL Assistant Engineer (CSE) 08.10.2021 compact it 858 (ET: N/A)]*
 
@@ -854,6 +919,11 @@ Answer: A semantic error is an error of MEANING. The statement follows the gramm
 
    - Key distinction to state clearly: a syntax error breaks the grammar rules; a semantic error obeys the grammar but violates the meaning rules. `int x = "hello";` is perfectly well-formed as a declaration — the problem is only that the types do not match.
 
+   Which phase catches which error
+   ![The six phases of a compiler with the error handler operating alongside each of them](images/compiler-phases-gfg.webp)
+
+   *A **semantic error** is one the **semantic analysis** phase catches: the program is grammatically perfect but meaningless — assigning a string to an int, calling an undeclared function, passing the wrong number of arguments, using an undeclared variable. Syntax analysis has already passed by then; the sentence is well formed but does not mean anything legal. (Diagram: GeeksforGeeks, "Phases of a Compiler".)*
+
 5. **(খ) Parsing কী? Top-down parsing and bottom-up parsing সম্পর্কে লিখুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1070 (ET: N/A)]*
 
 Answer: Parsing, or syntax analysis, is the second phase of a compiler. It takes the token stream from the lexical analyzer and checks whether it can be produced by the grammar of the language, building a parse tree in the process. If no tree can be built, a syntax error is reported.
@@ -883,6 +953,11 @@ Answer: Parsing, or syntax analysis, is the second phase of a compiler. It takes
    | Examples | Recursive descent, LL(1) | SLR, LALR, CLR, YACC |
 
    - In practice, hand-written compilers often use recursive descent for readability, while production compilers use LALR(1) generated by a parser generator.
+
+   Parsing is the second phase
+   ![The compiler pipeline with syntax analysis building a parse tree from the token stream produced by lexical analysis](images/compiler-phases-gfg.webp)
+
+   *Parsing checks the token stream against the grammar and builds a **parse tree**. **Top-down** parsing starts at the start symbol and works towards the input (recursive descent, LL) — easy to write by hand but cannot handle left recursion. **Bottom-up** parsing starts from the input and reduces towards the start symbol (shift-reduce, LR) — more powerful, and what parser generators produce. (Diagram: GeeksforGeeks, "Phases of a Compiler".)*
 
 ## Linker & Loader (1)
 
@@ -952,6 +1027,11 @@ Answer: The linker and the loader are the last two system programs in the path f
    | Part of | The toolchain (`ld`) | The operating system |
 
    - Two kinds of linking: static linking copies library code into the executable, making it larger but self-contained; dynamic linking leaves it to the loader, giving smaller files and shared library updates.
+
+   Where linking and loading happen
+   ![The path from source code through the compiler and assembler to object files, then through the linker to an executable, and finally into memory through the loader](images/compiler-flow-gfg.png)
+
+   *The **linker** works **before** the program runs: it joins the object files and library code into one executable and resolves every external reference — which function lives at which address. The **loader** works **when** the program runs: it copies the executable into memory, allocates the stack and heap, fixes up addresses and jumps to the entry point. Linker = build time, loader = run time. (Diagram: GeeksforGeeks, "Compiling a C Program".)*
 
 ## Compiler Design & Theory of Computation (1)
 
