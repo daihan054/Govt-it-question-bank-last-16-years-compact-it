@@ -65,8 +65,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 9 | computer-fundamental.md | 208 | 4 | **31** | done |
 | 10 | electrical-and-electronics.md | 41 | 0 | **12** | done |
 | 11 | image-processing.md | 7 | 0 | **5** | done |
-| 12 | programming-languages.md | 13 | 0 | | **doing** |
-| 13 | compiler-and-toc.md | 26 | 1 | | todo |
+| 12 | programming-languages.md | 13 | 0 | **8** | done |
+| 13 | compiler-and-toc.md | 26 | 1 | | **doing** |
 | 14 | cloud-computing.md | 39 | 6 | | todo |
 | 15 | ms-office.md | 1 | 0 | | todo |
 | 16 | ai-and-ml.md | 70 | 17 | | todo |
@@ -165,3 +165,8 @@ calculations (Thevenin, Norton, ADC/DAC maths) were left as working.
 fresh (raster vs vector, erosion, dilation). Covered: raster/vector scaling behaviour and
 morphological erosion/dilation with opening and closing. The Butterworth filter and Canny
 questions were left textual — no faithful GfG figure was available for them.
+
+**programming-languages.md** — 8 image references placed (0 before), 4 distinct images.
+2 copied from `hand-note/images/` (public-key encryption, RSA worked example), 2
+downloaded fresh (.NET component stack, CLR compilation flow). Covered: .NET Framework
+components, CLR and JIT compilation, garbage collection, RSA and public-key cryptography.
