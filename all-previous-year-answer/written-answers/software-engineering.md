@@ -253,6 +253,11 @@ Answer: Agile is better than Waterfall in the situations that dominate modern so
 
    - Honest answer: Agile is better `for most modern projects`, not all — it needs a committed customer, a skilled team and tolerance for light documentation. Without those, Agile fails in its own way.
 
+   Why agile usually wins
+   ![Agile development as a repeating cycle of short iterations, each delivering a working increment of the product](images/agile-model-gfg.webp)
+
+   *Three reasons: **feedback arrives early**, because working software ships every sprint; **change is cheap**, because only the current sprint is planned in detail; and **risk is spread**, because integration and testing happen continuously instead of once at the end. Waterfall still wins where requirements genuinely cannot change — contracts, safety-critical and regulated systems. (Diagram: GeeksforGeeks, "Agile Development Models".)*
+
 7. **a) What are the advantages and disadvantages of the Agile Model compared to the Waterfall Model in software development?** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1345 (ET: N/A)]*
 
 Answer: Advantages of Agile over Waterfall
@@ -282,6 +287,11 @@ Answer: Advantages of Agile over Waterfall
    - `Poor fit for safety-critical or heavily regulated work`, and `less predictable for large systems` needing the architecture right from the start.
 
    - The middle path used in practice is a `hybrid`: Waterfall-style planning and architecture up front to satisfy the contract, then Agile sprints for the build — how large organisations, including banks, usually work.
+
+   The iterative loop
+   ![The agile model shown as a series of short iterations, each containing planning, design, development, testing and review](images/agile-model-gfg.webp)
+
+   *Advantages: fast delivery, continuous customer involvement, easy change, early defect detection, high morale. Disadvantages: hard to predict total cost and time, light documentation, needs experienced and co-located people, and it can drift without strong discipline. (Diagram: GeeksforGeeks, "Agile Development Models".)*
 
 8. **Write down the differences between Agile model and Waterfall model in Software development. What is white box testing?** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1340 (ET: N/A)]*
 
@@ -341,6 +351,15 @@ Answer: Differences between the Agile model and the Waterfall model
 
    - Finds: dead code, uncovered branches, wrong loop boundaries, logic errors, security holes. Misses: `missing requirements` — if a feature was never coded, there is no code to cover.
    - Contrast: `black box` testing looks only at inputs/outputs from the `SRS`, ignoring the code; `white box` works from the code; `grey box` combines both. Complements, not alternatives.
+
+   The two models side by side
+   ![The agile development model drawn as repeated short iterations, each one carrying requirements, design, coding, testing and release before the next begins](images/agile-model-gfg.webp)
+
+   *Agile replaces one long pass with many short ones. Each iteration (sprint) is a complete miniature project ending in working software, so the customer sees something real every two to four weeks and can change direction cheaply. (Diagram: GeeksforGeeks, "Agile Development Models".)*
+
+   ![The waterfall model as a fixed downward sequence of phases — requirements, design, implementation, testing, deployment and maintenance — where each phase must finish before the next begins](images/waterfall-model-gfg.webp)
+
+   *Waterfall fixes everything up front and tests only at the end, so a requirement that was wrong in month one is discovered in month nine. That single property is the whole argument between the two models. (Diagram: GeeksforGeeks, "Waterfall Model".)*
 
 9. **You are asked to lead a team of software engineers to develop an application software system for your company and deploy it as fast as possible. You need to gather user requirements, design, develop, test and then deploy the system. Between Waterfall Approach and Incremental Approach, which software development approach will you take for your software project? Explain your answer.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 338 (ET: BIBM)]*
 
@@ -525,6 +544,11 @@ Answer: Preferred model: `Agile`, for most modern projects — with the exceptio
     ```
     - The practical middle path most large organisations use is a `hybrid`: Waterfall-style planning, architecture and contract up front, then Agile sprints for the build. Banks and government projects in Bangladesh usually work this way rather than adopting either model in its pure form.
 
+   The choice, drawn
+   ![The agile model as repeated short iterations delivering working software each time](images/agile-model-gfg.webp)
+
+   *Choose **agile** when requirements are unclear or likely to change, the customer is available, and the team is small and skilled — a startup product, an internal web application. Choose **waterfall** when requirements are fixed and documented, the contract is milestone-based, or the domain is regulated — a tender-based government system. (Diagram: GeeksforGeeks, "Agile Development Models".)*
+
 13. **Define SDLC? Write the steps of SDLC?** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 507 (ET: N/A)]*
 
 Answer: Definition
@@ -667,6 +691,11 @@ Answer: What Agile is
 
     - Frameworks that implement Agile: `Scrum`, `Kanban`, `Extreme Programming` and `SAFe` (for large organisations). Agile is the philosophy; these are the methods that put it into practice.
 
+   Agile at a glance
+   ![Agile development drawn as repeated short cycles, each producing a working increment](images/agile-model-gfg.webp)
+
+   *The four values of the Agile Manifesto: **individuals and interactions** over processes and tools; **working software** over comprehensive documentation; **customer collaboration** over contract negotiation; **responding to change** over following a plan. The right-hand items still have value — the left-hand ones have more. (Diagram: GeeksforGeeks, "Agile Development Models".)*
+
 16. **(a) Write down the steps of Waterfall model.** *[BARC Programmer 04.08.2023 compact it 598 (ET: N/A)]*
 
 Answer: The `Waterfall model` is the classical `linear sequential` model of software development. Each phase must be finished and approved before the next begins, and the output of one phase is the input to the next — so progress flows steadily downward, like a waterfall.
@@ -752,6 +781,11 @@ Answer: (Answered in English, as required for IT topics.) What software maintena
     Why it is difficult and costly: the original developers have usually `left` with the knowledge; documentation is often out of date; years of patches degrade the structure (`software ageing`); a change in one module can break another unpredictably.
 
     Cost is reduced by building `high cohesion, low coupling` and an automated test suite during development, and by `refactoring` regularly and using version control and a formal change process during maintenance. Related terms: `re-engineering` (rebuilding an old system's structure while keeping its function) and `reverse engineering` (recovering the design from code when documentation is lost).
+
+   রক্ষণাবেক্ষণের ধরনগুলো
+   ![The categories of software maintenance — corrective, adaptive, perfective and preventive — with their relative share of maintenance effort](images/software-maintenance-gfg.webp)
+
+   *চার ধরনের maintenance — **Corrective** (ত্রুটি সারানো), **Adaptive** (নতুন OS, হার্ডওয়্যার বা আইনের সঙ্গে খাপ খাওয়ানো), **Perfective** (কার্যক্ষমতা ও নতুন সুবিধা যোগ করা), **Preventive** (ভবিষ্যতের সমস্যা ঠেকাতে কোড পরিষ্কার করা)। লক্ষ্য করার বিষয় — মোট খরচের বড় অংশই perfective ও adaptive, নিছক বাগ সারানো নয়। (Diagram: GeeksforGeeks, "Software Maintenance".)*
 
 19. **(ক) Waterfall model বিস্তারিত বর্ণনা করুন। এই model এর সুবিধা এবং সীমাবদ্ধতাগুলো উল্লেখ করুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 620 (ET: N/A)]*
 
@@ -843,6 +877,11 @@ Answer: How Agile differs from Waterfall
 
     - Where each one wins: `Waterfall` for fixed, published requirements, fixed-price tenders, and safety-critical or heavily regulated systems. `Agile` where requirements are unclear or changing, the customer can stay involved, and early delivery matters. Large organisations usually run a `hybrid` — Waterfall planning and contract up front, Agile sprints for the build.
 
+   How the two differ
+   ![Short repeated agile iterations, each one a complete cycle of plan, build and test](images/agile-model-gfg.webp)
+
+   ***Agile** — iterative, incremental, welcomes change, continuous testing, working software every sprint, customer involved throughout. **Waterfall** — sequential, phase-gated, change is expensive, testing only after implementation, software delivered once at the end, customer involved mainly at the start. (Diagram: GeeksforGeeks, "Agile Development Models".)*
+
 21. **Software engineering এ ফিজিবিলিটি স্ট্যাড্যির ৭টি ধাপ বর্ণনা কর।** *[BTCL Junior Assistant Manager 2022 compact it 640 (ET: BUET)]*
 
 Answer: (Answered in English, as required for IT topics.) A `feasibility study` decides whether a proposed software project is `worth doing` before any money is committed to it. It is carried out in the planning phase and ends in a recommendation: proceed, revise the scope, or abandon.
@@ -870,6 +909,11 @@ Answer: (Answered in English, as required for IT topics.) A `feasibility study` 
     7. `Final report and recommendation` — the feasibility report, with a clear `go` / `revise` / `no go` recommendation.
 
     - Why it matters: this is the cheapest point at which a bad project can be stopped — cancelling here costs weeks; discovering the same problem after deployment costs the whole project budget. (Textbooks vary on the count — five to eight steps — but the five kinds of feasibility are standard.)
+
+   কোথায় ফিজিবিলিটি স্টাডি বসে
+   ![The SDLC phases in order, beginning with planning and feasibility study before requirement analysis](images/sdlc-phases.webp)
+
+   *ফিজিবিলিটি স্টাডি SDLC-র **একেবারে শুরুতে**, planning পর্যায়ে হয় — প্রকল্পটি আদৌ করা সম্ভব কি না, লাভজনক কি না, তা নির্ধারণ করে। পাঁচটি সাধারণ দিক — **technical, economic, legal, operational, schedule** feasibility। (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
 
 22. **Explain software development life cycle (SDLC).** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 678 (ET: N/A)]*
 
@@ -953,6 +997,11 @@ Answer: What SDLC is
     ```
     - Why this phase carries such weight: a design error is `five times` costlier to fix than a requirement error and `ten times` costlier once coded. `Low coupling and high cohesion`, decided here, determine how expensive the system will be to maintain for life.
 
+   The life cycle in full
+   ![The phases of the software development life cycle — planning, requirement analysis, design, implementation, testing, deployment and maintenance — shown in order as a cycle](images/sdlc-phases.webp)
+
+   *SDLC is the structured path every software project follows from idea to retirement. The **design phase** turns the SRS into a blueprint: **architectural design** (the modules and how they connect), **interface design** (screens and APIs), **data design** (the database schema), and **detailed design** (the logic inside each module). Its output is the design document the coders build from. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
+
 24. **(ক) Software development এর Agile পদ্ধতির মূলনীতিগুলো লিখুন।** *[Software Assistant Programmer 13.10.2022 compact it 706 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) The `Agile Manifesto` (2001) states four `values` and twelve `principles`. The principles are the working rules that follow from the values.
@@ -1011,6 +1060,11 @@ Answer: (Answered in English, as required for IT topics.) Disadvantages of the W
 
     Waterfall is still correct for requirements fixed and published (a gazetted pay scale), a tender demanding a full specification, safety-critical systems, or small/short projects.
     - `Incremental`/`Agile` deliver working software early so feedback is cheap; `Spiral` adds risk analysis each loop; the `V-model` pairs each phase with its test level from the start.
+
+   Where waterfall breaks
+   ![The waterfall model as a strict top-down sequence of phases, each completed before the next starts](images/waterfall-model-gfg.webp)
+
+   *অসুবিধাগুলো সবই এই একমুখী কাঠামো থেকে আসে — পেছনে ফেরা কঠিন, requirement শুরুতেই চূড়ান্ত করতে হয়, কার্যকর সফটওয়্যার দেখা যায় একেবারে শেষে, testing দেরিতে হওয়ায় ত্রুটি ধরা পড়ে দেরিতে এবং সারানো ব্যয়বহুল হয়, আর বড় ও দীর্ঘমেয়াদি প্রকল্পে ঝুঁকি বেশি। (Diagram: GeeksforGeeks, "Waterfall Model".)*
 
 26. **(খ) System/Model Prototype বলতে কী বুঝায়? Product ও Process এর মধ্যে সম্পর্ক কী?** *[Software Assistant Programmer 13.10.2022 compact it 710 (ET: N/A)]*
 
@@ -1094,6 +1148,11 @@ Answer: (Answered in English, as required for IT topics.) What a prototype is
     - The SDLC is the **skeleton**; Waterfall, Spiral, Incremental and Agile are different ways of **walking through** it. The phases are the same; what changes is how many times you repeat them and in what order.
     - **Maintenance is the longest and most expensive phase**, usually taking more than half of the total lifetime cost — a fact most students underestimate.
     - The cost of fixing a defect rises sharply with each phase it survives.
+
+   The seven phases
+   ![The SDLC phases in sequence: planning, requirement analysis, design, coding, testing, deployment and maintenance](images/sdlc-phases.webp)
+
+   ***SDLC = Software Development Life Cycle.*** It is the agreed sequence of phases a project passes through, so that work is planned, reviewed and documented instead of improvised. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
 
 28. **Difference between Waterfall Model and Spiral Model.** *[BDCCL Assistant Engineer (Network) 2022 compact it 741 (ET: N/A)]*
 
@@ -1866,6 +1925,11 @@ Answer: Software engineering according to IEEE
     - Most large organisations use a **hybrid**: a Waterfall-style contract and phase gates on the outside, with agile sprints inside each phase.
     - One-line answer: **Waterfall is one long pass with the scope fixed; Agile is many short loops with the scope flexible.**
 
+   The comparison, drawn
+   ![Agile development as a repeating cycle of short delivery iterations](images/agile-model-gfg.webp)
+
+   *Compare them on five axes: **flexibility**, **delivery** (continuous vs one-time), **customer involvement**, **documentation**, and **when testing happens**. Those five cover almost every mark this question carries. (Diagram: GeeksforGeeks, "Agile Development Models".)*
+
 48. **Which software development model is more suitable when a company has only a few months to complete a project: Agile or Waterfall? Justify your answer.** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 437]]*
 
 
@@ -1892,6 +1956,11 @@ Answer: Software engineering according to IEEE
     Points to note
     - The one-line reason: **with a fixed deadline you need a model where the scope can flex, and that is Agile.**
     - Say explicitly that Agile delivers an **MVP** early and that **testing runs inside each sprint** — those two points are what examiners look for.
+
+   For a short deadline
+   ![The agile model with its short, repeated iterations each delivering a usable increment](images/agile-model-gfg.webp)
+
+   *With only a few months and shifting requirements, pick **Agile (Scrum)**: it delivers a usable increment each sprint, so even if the deadline arrives early you ship something working rather than a half-finished waterfall. The alternatives — RAD or the incremental model — share the same property. (Diagram: GeeksforGeeks, "Agile Development Models".)*
 
 ## Software Testing & Evaluation (42)
 
@@ -1933,6 +2002,11 @@ Answer: Difference between unit testing and integration testing
    Example (banking app): `unit test` — `calculateInterest()` alone (principal 1000, rate 5, time 1 -> expect 50, plus boundary cases). `Integration test` — the same function called by `AccountModule` writing to `DatabaseModule`: does the amount arrive in the right format and currency field?
 
    - The reason both are needed: `every unit can pass its own tests and the system can still fail`. Unit tests prove each module is right alone; integration tests prove the assumptions modules make about each other are right — interface mismatches are the commonest defect in large systems, and unit testing cannot detect them by definition.
+
+   The four levels of testing
+   ![The levels of software testing stacked in order — unit testing, integration testing, system testing and acceptance testing — each covering a wider part of the system than the one below](images/testing-levels.webp)
+
+   ***Unit testing** checks one function or class alone, with its neighbours replaced by stubs; it is written by the developer and runs in milliseconds. **Integration testing** checks that two or more already-working units talk to each other correctly — the defects it finds live in the interfaces, not inside the units. Unit first, integration second: there is no point testing a conversation between modules that do not work individually. (Diagram: GeeksforGeeks, "Levels of Software Testing".)*
 
 2. **ফরম্যাটিভ মূল্যায়ন (Formative Evaluation) বলতে কী বুঝায়?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
 
@@ -2013,6 +2087,15 @@ Answer: Verification and validation
 
    - `Black box` tests `what` the software does (from the SRS); `white box` tests `how` (from the code); `grey box` is in between. They are complements: white box cannot find a missing requirement (no code to cover); black box cannot find dead code.
 
+   Verification against validation
+   ![The V-model with the development phases descending on the left and the matching test levels ascending on the right, each test level verifying its paired development phase](images/v-model-gfg.webp)
+
+   *The V-model is the clearest picture of the difference. Going **down** the left side is **verification** — "are we building the product right?", checking each document against the one before it by review and inspection, with no code running. Coming **up** the right side is **validation** — "are we building the right product?", running the software against real requirements. (Diagram: GeeksforGeeks, "SDLC V-Model".)*
+
+   ![Black-box testing, where the tester supplies inputs and checks outputs without any view of the internal code](images/black-box-testing-gfg.webp)
+
+   ***Black-box** testing checks behaviour only — the tester sees inputs and outputs, not the code, and designs cases from the requirements (equivalence partitioning, boundary value analysis). **White-box** testing uses knowledge of the code to exercise its paths, branches and conditions (statement, branch and path coverage). (Diagram: GeeksforGeeks, "Black Box Testing".)*
+
 4. **Difference between Alpha tests, Beta test, gamma test in software development.** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 399 (ET: BUET)]*
 
 Answer: Alpha, beta and gamma testing are the three stages of `acceptance testing`, in that order.
@@ -2046,6 +2129,11 @@ Answer: Alpha, beta and gamma testing are the three stages of `acceptance testin
        RELEASE
    ```
    - The key contrast to state: `alpha testing is controlled and observed; beta testing is uncontrolled and unobserved`. That is exactly why both are needed — alpha finds the defects that careful testing reveals, and beta finds the ones only real users in real conditions can produce.
+
+   Who tests, and where
+   ![The alpha testing process, carried out by the developing organisation's own testers in a controlled in-house environment before release to customers](images/alpha-testing-process-gfg.webp)
+
+   ***Alpha** — in-house, by the company's own testers, in a controlled environment, before release; both white and black box. **Beta** — outside, by real users in their own environment, on a near-final build; feedback comes back as reports. **Gamma** — the final check on a product already considered ready to ship, where only the essential requirements are verified and no new features are added. (Diagram: GeeksforGeeks, "Alpha Testing".)*
 
 5. **What do you understand about software quality assurance (SQA)? While purchasing a software system for your company, as a SQA team leader what aspects will you look into for a quality software.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 330 (ET: BIBM)]*
 
@@ -2217,6 +2305,11 @@ Answer: The five named tests, with their classification.
    ```
    - The rule to apply to any test named in such a question: if it checks `what the system does`, it is functional; if it checks `how well the system does it`, it is non-functional. Regression is the exception, because it describes `when` tests are run rather than what they check.
 
+   Matching the scenario to the level
+   ![The levels of software testing — unit, integration, system, acceptance — with each level's scope](images/testing-levels.webp)
+
+   *Quick mapping: one function → **unit**; two modules talking → **integration**; "did my change break anything else?" → **regression**; "is this build stable enough to test?" → **smoke**; "does it hold up under heavy traffic?" → **load**. (Diagram: GeeksforGeeks, "Levels of Software Testing".)*
+
 8. **(ক) Software Quality Assurance বলতে কী বোঝায়? উহার Attribute গুলো আলোচনা করুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 408 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) What Software Quality Assurance is
@@ -2326,6 +2419,11 @@ Answer: Difference between unit testing and integration testing
    ```
    - The reason both are required: `every unit can pass its own tests and the system can still fail`. Unit tests prove each module is correct alone; integration tests prove the assumptions modules make about each other are correct. Interface mismatches are the commonest defect in large systems, and unit testing cannot detect them by definition.
 
+   Where each level sits
+   ![Unit, integration, system and acceptance testing drawn as widening levels of software testing](images/testing-levels.webp)
+
+   ***Unit** — smallest piece, by the developer, white box, stubs and drivers. **Integration** — the connections between units, by developers or testers, grey box, done top-down, bottom-up, sandwich or big-bang. The scope grows at every level above them. (Diagram: GeeksforGeeks, "Levels of Software Testing".)*
+
 10. **What is Software testing? Difference between Black box testing and White box testing.** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 507 (ET: N/A)]*
 
 Answer: What software testing is
@@ -2389,6 +2487,11 @@ Answer: What software testing is
     ```
 
     - Why both are needed, stated plainly: `white box testing cannot find a missing requirement` — if a required feature was never coded, there is no code to cover, so no amount of coverage will reveal its absence. `Black box testing cannot find dead code` or an untested branch. The two are complements, and `grey box` testing, with partial knowledge of the internals, sits between them and is used heavily in security work.
+
+   Testing from outside and from inside
+   ![Black-box testing: the tester feeds inputs to the system and checks the outputs without seeing the internal structure](images/black-box-testing-gfg.webp)
+
+   ***Black box** — the internal code is invisible; cases come from the requirements; done by testers; finds missing or wrong functionality. **White box** — the code is visible; cases come from the control flow; done by developers; finds dead code, wrong logic and untested branches. **Grey box** sits between the two: partial knowledge of the internals, used mainly for integration and security testing. (Diagram: GeeksforGeeks, "Black Box Testing".)*
 
 11. **Define test plan and Test case.** *[Pubali Bank Limited Software Quality Assurance 18.03.2023 compact it 567 (ET: N/A)]*
 
@@ -2507,6 +2610,11 @@ Answer: The main difference is `knowledge of the internal code`.
     ```
     - The point that decides most exam answers: `white box testing cannot detect a missing requirement`. A feature that was never coded has no code to cover, so 100 per cent coverage proves nothing about it. `Black box testing cannot detect dead code` or an untested branch. The two are complements, and `grey box` testing — partial knowledge of the internals — sits between them and is used heavily in security testing.
 
+   The one-line difference
+   ![A black-box test treating the program as a closed box with only inputs and outputs visible](images/black-box-testing-gfg.webp)
+
+   *The main difference is **visibility of the code**. Black box tests *what* the software does; white box tests *how* it does it. Everything else — who performs it, where the cases come from, what defects it finds — follows from that one fact. (Diagram: GeeksforGeeks, "Black Box Testing".)*
+
 13. **Verification and validation are two process areas at CMMI level 3. For both of these areas (a) provide a definition (b) a description of how you can fulfill these areas in your software testing activities.** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 444 (ET: BIBM)]*
 
 Answer: (a) Definitions
@@ -2607,6 +2715,11 @@ Answer: (a) Definitions
 
     - Why both are needed, and why CMMI treats them as separate process areas: a product can pass `verification` completely and fail `validation`. If the SRS captured the wrong requirement, the code will match the specification perfectly and still be useless to the user. Verification checks `conformance`; validation checks `usefulness`. At CMMI maturity level 3 both must be defined, planned and measured — not left to whatever the testers happen to do.
 
+   Where each sits
+   ![The V-model pairing each development phase on the left with its corresponding test level on the right](images/v-model-gfg.webp)
+
+   *The V-model makes the CMMI pairing visible: requirements ↔ acceptance testing, system design ↔ system testing, architectural design ↔ integration testing, module design ↔ unit testing. Each right-hand level validates the left-hand document opposite it. (Diagram: GeeksforGeeks, "SDLC V-Model".)*
+
 14. **অথবা, (ক) Software testing কী? উহার গুরুত্ব আলোচনা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 603 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) What software testing is
@@ -2667,6 +2780,11 @@ Answer: (Answered in English, as required for IT topics.) What software testing 
     ```
     - The conclusion to state plainly: testing does not `create` quality — quality comes from good requirements, good design and good coding. Testing `measures` quality and prevents defective work from reaching the user. That is why `SQA` (preventive, process-oriented) and `testing` (detective, product-oriented) are both needed, and neither replaces the other.
 
+   টেস্টিং-এর বিস্তার
+   ![The main categories of software testing, functional and non-functional, with their sub-types](images/testing-types-gfg.webp)
+
+   *Software testing হলো সফটওয়্যার চালিয়ে বা পরীক্ষা করে যাচাই করা যে তা চাহিদা অনুযায়ী কাজ করছে এবং ত্রুটিমুক্ত। গুরুত্ব — ত্রুটি আগে ধরা পড়লে সারাতে খরচ কম, ব্যবহারকারীর আস্থা বাড়ে, নিরাপত্তা ও মান নিশ্চিত হয়, এবং রক্ষণাবেক্ষণ সহজ হয়। (Diagram: GeeksforGeeks, "Types of Software Testing".)*
+
 15. **অথবা, (ক) Black-box এবং White-box testing এর মধ্যে পার্থক্যগুলো লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 621 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) Differences between black-box and white-box testing
@@ -2723,6 +2841,11 @@ Answer: (Answered in English, as required for IT topics.) Differences between bl
     ```
 
     - The point that settles most answers: `white box testing cannot detect a missing requirement`, because a feature that was never coded has no code to cover — 100 per cent coverage proves nothing about it. `Black box testing cannot detect dead code` or an untested branch. They are complements, not alternatives, and `grey box` testing — with partial knowledge of the internals — sits between them and is used heavily in security testing.
+
+   দুই ধরনের টেস্টিং
+   ![Black-box testing, where inputs go in and outputs are checked with no view of the code inside](images/black-box-testing-gfg.webp)
+
+   ***Black-box** — ভেতরের কোড দেখা যায় না, requirement থেকে টেস্ট কেস তৈরি হয়, টেস্টার করেন, functional ত্রুটি ধরা পড়ে। **White-box** — কোড দেখে টেস্ট কেস তৈরি হয়, ডেভেলপার করেন, logic ও branch-এর ত্রুটি ধরা পড়ে, এবং coverage মাপা যায়। (Diagram: GeeksforGeeks, "Black Box Testing".)*
 
 16. **What is software testing? Discuss effective and exhaustive testing.** *[BPSC (Ministry of Home Affairs) Assistant Engineer 17.05.2022 compact it 637 (ET: N/A)]*
 
@@ -2805,6 +2928,11 @@ Answer: What software testing is
        +---------------+---------------------+---------------------+
     ```
     - The conclusion to state: since exhaustive testing is impossible, the aim is never "test everything" but "`test the right things`". `Equivalence partitioning` reduces the number of cases; `boundary value analysis` chooses the ones most likely to fail; and `risk-based prioritisation` decides where to spend the remaining effort.
+
+   What can and cannot be tested
+   ![The categories of software testing, functional and non-functional, and their sub-types](images/testing-types-gfg.webp)
+
+   ***Exhaustive testing** means running every possible input and path — and it is impossible in practice: even a program with two 32-bit integer inputs has about 1.8 × 10¹⁹ combinations. **Effective testing** accepts that and spends the limited time where defects are most likely: boundaries, equivalence classes, risky modules, and paths the users actually take. (Diagram: GeeksforGeeks, "Types of Software Testing".)*
 
 17. **How alpha testing is performed in software development?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 670 (ET: N/A)]*
 
@@ -2949,6 +3077,11 @@ Answer: Black box testing
 
     - They are complements, not alternatives. `Grey box` testing, with partial knowledge of the internals, sits between them and is used heavily in security testing.
 
+   Both, drawn
+   ![Black-box testing with the internal structure hidden, inputs supplied and outputs verified](images/black-box-testing-gfg.webp)
+
+   *Black box techniques: equivalence partitioning, boundary value analysis, decision tables, state transition testing. White box techniques: statement coverage, branch coverage, path coverage, condition coverage. (Diagram: GeeksforGeeks, "Black Box Testing".)*
+
 19. **(a) Explain software validation, Verification and Modularity.** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (ICT) 13.09.2022 compact it 696 (ET: N/A)]*
 
 Answer: Verification
@@ -3035,6 +3168,11 @@ Answer: Verification
 
     - How the three connect: `modularity` makes `verification` practical, because a small module can actually be reviewed and unit tested. And `validation` remains necessary however good the modules are, because correct modules assembled to the wrong specification still give the wrong product.
 
+   The V-model answer
+   ![The V-model showing verification activities down the left arm and validation activities up the right arm](images/v-model-gfg.webp)
+
+   ***Verification** — static checks that each stage's output matches its input document: reviews, walkthroughs, inspections. **Validation** — dynamic checks that the finished software does what the user actually needs: unit, integration, system and acceptance testing. **Modularity** — dividing the system into independent modules with high cohesion and low coupling, so each can be built, tested and changed on its own. (Diagram: GeeksforGeeks, "SDLC V-Model".)*
+
 20. **(b) Explain the diference between black-box and White-box testing.** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (ICT) 13.09.2022 compact it 696 (ET: N/A)]*
 
 Answer: Difference between black-box and white-box testing
@@ -3091,6 +3229,11 @@ Answer: Difference between black-box and white-box testing
     ```
 
     - The decisive point: `white box testing cannot detect a missing requirement`, because a feature that was never coded has no code to cover — even 100 per cent coverage proves nothing about it. `Black box testing cannot detect dead code` or an untested branch. The two are complements; `grey box` testing, with partial knowledge of the internals, sits between them and is used heavily in security testing.
+
+   The difference in one picture
+   ![A program tested as a black box: only its inputs and outputs are visible to the tester](images/black-box-testing-gfg.webp)
+
+   *Remember the pairing: black box ↔ requirements ↔ tester ↔ behaviour; white box ↔ code ↔ developer ↔ structure. (Diagram: GeeksforGeeks, "Black Box Testing".)*
 
 21. **Software testing কত প্রকার ও কী কী? Testing এর ক্ষেত্রে Boundary Value Analysis (BVA) এবং Equivalence Partitioning কীভাবে কাজ করে?** *[Software Assistant Programmer 13.10.2022 compact it 708 (ET: N/A)]*
 
@@ -3195,6 +3338,11 @@ Answer: (Answered in English, as required for IT topics.) Types of software test
             Plus one typical value from the middle : 35
     ```
     - The reason both exist: `exhaustive testing is impossible`, so the whole craft is choosing a small sample most likely to expose defects. Equivalence partitioning cuts the sample size; boundary value analysis makes the remaining cases the most productive ones.
+
+   কত প্রকার টেস্টিং
+   ![The types of software testing, divided into functional and non-functional testing with their sub-types](images/testing-types-gfg.webp)
+
+   *বড় ভাগ দুটি — **Functional** (unit, integration, system, acceptance, regression, smoke) এবং **Non-functional** (performance, load, stress, usability, security, compatibility)। **BVA** সীমানার ঠিক আগে, ঠিক পরে ও সীমানার উপরের মানগুলো পরীক্ষা করে; **Equivalence Partitioning** ইনপুটকে এমন শ্রেণিতে ভাগ করে যেখানে একটি মান পাস করলে বাকিগুলোও করবে — দুটি একসঙ্গে ব্যবহার করলে কম টেস্ট কেসে বেশি ত্রুটি ধরা পড়ে। (Diagram: GeeksforGeeks, "Types of Software Testing".)*
 
 22. **(খ) Quality Control কাকে বলে? Quality review process কীভাবে কাজ করে?** *[Software Assistant Programmer 13.10.2022 compact it 710 (ET: N/A)]*
 
@@ -3443,6 +3591,11 @@ Answer: Grey-box testing
     - Frameworks: `JUnit` for Java, `NUnit` for .NET, `pytest` for Python, `Google Test` for C++. These make the tests automatic, so the whole suite is re-run on every build as a `regression` check.
     - Why it matters most: a defect found in unit testing costs about a tenth of what the same defect costs in system testing, and a hundredth of what it costs after release. A maintained unit-test suite is also what makes `refactoring` safe — without it, developers stop improving the code and the system ossifies.
 
+   The level this belongs to
+   ![The four levels of software testing from unit through integration and system to acceptance](images/testing-levels.webp)
+
+   ***Grey-box testing** mixes the two views: the tester knows some of the internal structure — the database schema, the API contract — but tests through the external interface. It is the natural fit for integration and security testing. **Unit testing** sits at the bottom level: one module, in isolation, by the developer who wrote it. (Diagram: GeeksforGeeks, "Levels of Software Testing".)*
+
 25. **Integration testing of pharmaceutical automation software?** *[BIWTA; Assistant Programmer 25.11.2022 compact it 763 (ET: N/A)]*
 
 Answer: What integration testing is
@@ -3543,6 +3696,11 @@ Answer: What integration testing is
     ```
     - The point that distinguishes this domain: in ordinary business software an integration defect produces a wrong report; here it can produce a wrong `dose`. So the test design concentrates on `units of measurement`, `alarm and interlock paths`, `audit trail completeness` and `safe failure`, and every one of those is tested with negative cases, not merely happy paths.
 
+   The level being asked about
+   ![Unit, integration, system and acceptance testing shown as successive levels](images/testing-levels.webp)
+
+   *In pharmaceutical automation the integration points are exactly where the risk lives — the dosing module talking to the sensor driver, the batch record writing to the database, the label printer receiving the right batch number. Integration testing exercises those interfaces with both valid and invalid data, and in a regulated domain each run must be documented for audit. (Diagram: GeeksforGeeks, "Levels of Software Testing".)*
+
 26. **(ক) Software এর \alpha-version ও \beta-version কি?** *[BPSC Assistant Programmer (ICT Ministry) 2021 compact it 767 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) Alpha version
@@ -3601,6 +3759,11 @@ Answer: (Answered in English, as required for IT topics.) Alpha version
     ```
     - The essential contrast: `alpha testing is controlled and observed; beta testing is uncontrolled and unobserved`. That is exactly why both are needed. Alpha finds what careful testing reveals; beta finds what only real users on real networks with real data can produce — slow connections, old browsers, unexpected input, and people using the product in ways nobody anticipated.
     - Some organisations add a `gamma version` — a final release-candidate check in which no new features are added and only critical defects are fixed.
+
+   দুই সংস্করণের অর্থ
+   ![In-house alpha testing performed before the software goes out for beta testing](images/alpha-testing-process-gfg.webp)
+
+   ***Alpha-version** — প্রতিষ্ঠানের ভেতরে নিজেদের টেস্টারদের দিয়ে পরীক্ষিত প্রাথমিক সংস্করণ; অনেক ত্রুটি থাকতে পারে। **Beta-version** — প্রায়-চূড়ান্ত সংস্করণ, সীমিত সংখ্যক প্রকৃত ব্যবহারকারীর কাছে পাঠানো হয় যাতে বাস্তব পরিবেশে অবশিষ্ট ত্রুটি ধরা পড়ে। (Diagram: GeeksforGeeks, "Alpha Testing".)*
 
 27. **(গ) Unit testing, Integration testing এবং Beta testing বলতে কি বুঝায়?** *[BPSC Assistant Programmer (ICT Ministry) 2021 compact it 768 (ET: N/A)]*
 
@@ -3720,6 +3883,11 @@ Answer: (Answered in English, as required for IT topics.) Difference between Bla
 
     - The decisive point: `white box testing cannot detect a missing requirement` — a feature never coded has no code to cover, so even 100 per cent coverage says nothing about it. `Black box testing cannot detect dead code` or an unexercised branch. They are complements; `grey box` testing, with partial knowledge of the internals, sits between them and is used heavily in security testing.
 
+   পার্থক্যটি এক নজরে
+   ![Black-box testing, where the program's internals are hidden and only input and output matter](images/black-box-testing-gfg.webp)
+
+   *মূল পার্থক্য — **কোড দেখা যায় কি না**। Black box আচরণ পরীক্ষা করে, White box গঠন পরীক্ষা করে। বাকি সব পার্থক্য এই একটি কারণ থেকেই আসে। (Diagram: GeeksforGeeks, "Black Box Testing".)*
+
 29. **(a) Distinguish between black box and white box testing. Give examples of both type of testing** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 804 (ET: N/A)]*
 
 Answer: Distinction between black box and white box testing
@@ -3804,6 +3972,11 @@ Answer: Distinction between black box and white box testing
 
     - Why both are required: white box testing `cannot find a missing requirement`, because a feature that was never coded has no code to cover. Black box testing `cannot find dead code` or an untested branch. `Grey box` testing sits between them — partial knowledge of the architecture and database, used heavily in security and API testing.
 
+   The distinction, with examples
+   ![The black-box view of a program: inputs in, outputs checked, internals invisible](images/black-box-testing-gfg.webp)
+
+   *Black box example: entering an invalid email in a signup form and checking the error message. White box example: writing unit tests that force every branch of a discount-calculation function to execute at least once. (Diagram: GeeksforGeeks, "Black Box Testing".)*
+
 30. **Software development এ Black Box Testing বলতে কি বুঝায়?** *[PGCB Sub-Assistant Engineer (CSE) 30.09.2021 compact it 866 (ET: BUET)]*
 
 Answer: (Answered in English, as required for IT topics.) What black box testing is
@@ -3867,6 +4040,11 @@ Answer: (Answered in English, as required for IT topics.) What black box testing
     - It cannot locate the cause of a failure, only its symptom.
 
     - The contrast to state: `white box` testing works from the code and measures `coverage`, finding logic errors and dead code but never a missing requirement. `Grey box` testing sits between the two, with partial knowledge of the architecture and database, and is used heavily in security and API testing. Black box and white box are complements, not alternatives.
+
+   ব্ল্যাক বক্স টেস্টিং
+   ![Black-box testing: the tester supplies input and checks output without seeing the code](images/black-box-testing-gfg.webp)
+
+   *ব্ল্যাক বক্স টেস্টিং-এ সফটওয়্যারের ভেতরের কোড বা গঠন সম্পর্কে কিছু না জেনেই কেবল **ইনপুট দিয়ে আউটপুট মিলিয়ে** দেখা হয়। টেস্ট কেস তৈরি হয় requirement থেকে। কৌশল — equivalence partitioning, boundary value analysis, decision table। (Diagram: GeeksforGeeks, "Black Box Testing".)*
 
 31. **Briefly describe Unit testing, Smoke testing and Stress testing in software engineering.** *[BPSC Assistant Programmer (Ministry of Health) 2021 compact it 914 (ET: N/A)]*
 
@@ -3947,6 +4125,11 @@ Answer: Unit testing
     ```
     - How the three relate in a project's flow: `unit tests` run on every commit, a `smoke test` gates every build, and `stress testing` is done once the system is functionally stable — there is no value in stress testing a build that cannot pass its smoke test.
 
+   Placing the three
+   ![The levels of software testing: unit, integration, system and acceptance](images/testing-levels.webp)
+
+   ***Unit testing** — one module alone, white box, by the developer. **Smoke testing** — a quick, shallow run of the main functions on a new build to decide whether it is worth testing at all ("build verification"). **Stress testing** — pushing the system past its stated limits to see how it fails and whether it recovers. (Diagram: GeeksforGeeks, "Levels of Software Testing".)*
+
 32. **Write different between Alpha and Beta testing.** *[BREB Assistant General Manager (IT) 2021 compact it 933-934 (ET: N/A)]*
 
 Answer: Difference between alpha and beta testing
@@ -4010,6 +4193,11 @@ Answer: Difference between alpha and beta testing
     ```
     - The essential contrast: `alpha testing is controlled and observed; beta testing is uncontrolled and unobserved`. That is precisely why both are needed — alpha finds the defects that careful, systematic testing reveals, and beta finds the ones that only real users in real conditions can produce.
     - Both are forms of `acceptance testing`, the last level before release. Some organisations add a `gamma` stage — a final check on the release candidate in which no new features are added and only critical defects are fixed.
+
+   Inside or outside
+   ![Alpha testing performed in-house by the developing organisation before the software is released to users](images/alpha-testing-process-gfg.webp)
+
+   ***Alpha** — developer's site, controlled, by internal testers, defects fixed directly. **Beta** — user's site, uncontrolled, by real customers, defects reported back and fixed in a later release. (Diagram: GeeksforGeeks, "Alpha Testing".)*
 
 33. **Testing is an activity that is performed to verify correct behavior of a program. Testing should be conducted in all the stages of program development. Describe different types of tests conducted in the implementation stage.** *[Sonali & Janata Bank Officer (IT) 2020 compact it 980 (ET: DU)]* *[Bangladesh Bank Recruitment Test 2020 (ET: N/A)]*
 
@@ -4523,6 +4711,11 @@ Answer: Alpha testing
     ```
     - The essential contrast: `alpha testing is controlled and observed; beta testing is uncontrolled and unobserved`. That is why both are needed — alpha finds what systematic testing reveals, and beta finds what only real users, on real networks, with real data, and behaving unpredictably, can produce.
 
+   The last two stages before release
+   ![The alpha testing process carried out in-house before beta release](images/alpha-testing-process-gfg.webp)
+
+   *Alpha testing happens **inside** the company, near the end of development; beta testing happens **outside**, with a limited group of real users, just before general release. (Diagram: GeeksforGeeks, "Alpha Testing".)*
+
 38. **A program sorts an array of integer. Write down the code that tests the sorting algorithm of written in a program.** *[Combined Bank (HBFC and BKB) Assistant Programmer 2018 compact it 1163-1164 (ET: N/A)]*
 
 Answer: The test program below drives the sorting function and checks `two properties` on every case: the output is in order, and it contains exactly the same elements as the input. Checking the order alone is not enough — a function returning all zeros is "sorted" but wrong.
@@ -4683,6 +4876,11 @@ Answer: Difference between black box and white box testing
     ```
 
     - The decisive point: `white box testing cannot detect a missing requirement` — a feature never coded has no code to cover, so even full coverage says nothing about it. `Black box testing cannot detect dead code` or an unexercised branch. They are complements, not alternatives; `grey box` testing, with partial knowledge of the architecture and database, sits between them and is used heavily in security and API testing.
+
+   Visible code or not
+   ![A program under black-box test, its internal structure hidden from the tester](images/black-box-testing-gfg.webp)
+
+   *One table answers this: **basis of test cases**, **knowledge of code**, **who performs it**, **level it applies to**, and **type of defect found**. (Diagram: GeeksforGeeks, "Black Box Testing".)*
 
 40. **A program sorts an array of integer. Write down the code that tests the sorting algorithm of written** *[Bangladesh Development Bank Senior Officer (IT) 2017 compact it 1219 (ET: N/A)]*
 
@@ -4979,6 +5177,11 @@ Answer:
    - A use case is named with a **verb phrase** describing a goal the actor achieves ("Transfer Funds"), never with a screen name or a database operation.
    - A use case diagram shows **what** the system does for whom. It shows no order, no decisions and no data — those belong in activity, sequence and class diagrams.
 
+   The notation a use case diagram uses
+   ![Use case diagram notation: actors drawn as stick figures outside the system boundary, use cases as ovals inside it, joined by association lines, with include and extend relationships shown as dashed arrows](images/use-case-notations-gfg.webp)
+
+   *Four symbols and nothing more: a **stick figure** for each actor, an **oval** for each use case, a **rectangle** for the system boundary, and **lines** joining actors to the use cases they take part in. `<<include>>` marks behaviour that always happens as part of another use case; `<<extend>>` marks behaviour that happens only sometimes. (Diagram: GeeksforGeeks, "Use Case Diagram".)*
+
 3. **Draw a class diagram for an E-commerce website where customer can view different products, can pay either by card or cash.** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 401 (ET: BUET)]*
 
 
@@ -5145,6 +5348,11 @@ Answer:
    - `calculateFine()` belongs in `Loan`, because the fine depends on the due date and the return date — both of which live there. Putting it in `Member` would be **feature envy**.
    - A fuller model would add `BookCopy` (several physical copies of one `Book` title), with the loan pointing at a copy rather than at the title.
 
+   How a class box is drawn
+   ![UML class notation: a rectangle divided into three compartments holding the class name, its attributes and its operations, with visibility markers plus, minus and hash](images/uml-class-notation.webp)
+
+   *Every class is a three-part box: **name**, **attributes**, **operations**. Visibility is marked `+` public, `-` private, `#` protected. Multiplicity (`1`, `0..*`, `1..*`) is written at the ends of the association line. Get the notation right and any class-diagram question becomes a matter of listing the right classes. (Diagram: GeeksforGeeks, "Class Diagram".)*
+
 6. **Draw A class diagram. A token-ring based local area network (LAN) is a network consisting of nodes in which network packets are sent around. Every node has a unique name within the network, and refers to its next node. Different kinds of nodes exist: Workstations are originators of messages; servers and printers are network nodes that can receive messages. Packets contain an originator a destination and content, and are sent around on a network. A LAN is a circular configuration of nodes.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 438 (ET: BIBM)]*
 
 
@@ -5271,6 +5479,11 @@ Answer: (Answered in English, as required for IT topics.)
    - Actors go **outside** the system boundary, use cases **inside** it.
    - Name every use case with a **verb phrase** that is a goal — "Borrow Book", not "Loan Table".
 
+   ইউজ কেস ডায়াগ্রামের চিহ্নগুলো
+   ![Use case diagram notation with actors as stick figures, use cases as ovals, the system boundary as a rectangle, and include and extend relationships](images/use-case-notations-gfg.webp)
+
+   *চারটি উপাদান — **Actor** (কাঠি-মানুষ), **Use case** (ডিম্বাকৃতি), **System boundary** (আয়তক্ষেত্র) এবং **সংযোগ রেখা**। `<<include>>` মানে সবসময় ঘটে, `<<extend>>` মানে শর্তসাপেক্ষে ঘটে। (Diagram: GeeksforGeeks, "Use Case Diagram".)*
+
 8. **How do you model the following situation with a UML class diagram the car fleet of a car rental contains multiple cars, one car belongs to exactly one car fleet.** *[BIWTA; Assistant Programmer 25.11.2022 compact it 763 (ET: N/A)]*
 
 
@@ -5396,6 +5609,11 @@ Answer: (Answered in English, as required for IT topics.)
    - Give the **same error message** for a wrong username and a wrong password — a different message tells an attacker which usernames exist.
    - A real design would add a `loop` fragment for failed-attempt counting and account lockout.
 
+   How a sequence diagram is laid out
+   ![A UML sequence diagram with objects across the top, vertical dashed lifelines beneath them, activation bars showing when each object is active, and horizontal arrows for the messages passing between them in time order](images/uml-sequence-example.webp)
+
+   *A sequence diagram reads **downwards in time**. Objects sit across the top; each has a dashed **lifeline** below it; a thin rectangle on a lifeline is an **activation**, the period the object is doing something; solid arrows are calls and dashed arrows are returns. For a login: `User → UI: enter credentials`, `UI → Controller: validate()`, `Controller → Database: query user`, `Database → Controller: record`, `Controller → UI: success/failure`, `UI → User: show page or error`. (Diagram: GeeksforGeeks, "Sequence Diagram".)*
+
 10. **(c) Explain different type of relationships that are used in a UML diagram.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1134-1136 (ET: N/A)]*
 
 
@@ -5443,6 +5661,15 @@ Answer: (Answered in English, as required for IT topics.)
    Points to note
    - Order of strength: **dependency < association < aggregation < composition**. Pick the weakest one that is still true — a weaker relationship means looser coupling.
    - Generalisation and realisation both use a triangle; the difference is the **line**: solid for class inheritance, dashed for implementing an interface.
+
+   The relationships, drawn
+   ![The relationships used in a UML class diagram — association, aggregation, composition, generalisation (inheritance) and dependency — each with the arrowhead and line style that denotes it](images/uml-class-relationships.webp)
+
+   *Learn them by their notation. **Association** — a plain line, "a Customer places an Order". **Aggregation** — a hollow diamond at the whole, a weak "has-a": a Department has Teachers, but the Teachers survive the Department. **Composition** — a filled diamond, a strong "has-a": an Order has OrderLines that die with it. **Generalisation** — a hollow triangle pointing at the parent, "is-a". **Dependency** — a dashed arrow, "uses temporarily". (Diagram: GeeksforGeeks, "Relationships in UML Class Diagram".)*
+
+   ![The main UML diagram types, split into structural diagrams such as class and component, and behavioural diagrams such as use case, sequence and activity](images/uml-diagram-types.webp)
+
+   *UML's fourteen diagram types fall into two families: **structural** (class, object, component, deployment, package) and **behavioural** (use case, sequence, activity, state, communication). (Diagram: GeeksforGeeks, "Unified Modeling Language (UML) Diagrams".)*
 
 11. **Write down the use case diagram for ATM.** *[Combined Bank (HBFC and BKB) Assistant Programmer 2018 compact it 1162-1163 (ET: N/A)]*
 
@@ -5500,6 +5727,11 @@ Answer: (Answered in English, as required for IT topics.)
     - Drawing **Authenticate** as a separate `<<include>>`d use case instead of repeating it in every transaction is exactly the kind of reuse the notation is for.
     - Actors stay **outside** the boundary rectangle; use cases stay **inside**.
     - Exception paths — wrong PIN three times, insufficient balance, machine out of cash — belong in the **written** use case description, not as extra ovals.
+
+   The symbols to use
+   ![Use case diagram notation — actors, use cases, system boundary, and include and extend relationships](images/use-case-notations-gfg.webp)
+
+   *For an ATM the actors are the **Customer** and the **Bank**; the use cases are Insert Card, Enter PIN, Withdraw Cash, Deposit, Check Balance, Print Receipt. "Enter PIN" is `<<include>>`d by every transaction; "Print Receipt" is an `<<extend>>` because the customer may decline it. (Diagram: GeeksforGeeks, "Use Case Diagram".)*
 
 12. **Draw UML diagram of composite design pattern.** *[BPDB Assistant Engineer (CSE) 2018 compact it 1215 (ET: N/A)]*
 
@@ -5703,6 +5935,11 @@ Answer: Keeping a proper MVC structure matters because it is what keeps a web ap
    Points to note
    - The rule that matters most in practice: **the View must never talk to the Model directly, and the Model must never know a View exists.** Every message goes through the Controller.
    - Keep controllers thin. A controller that grows business logic has quietly become the Model, and the benefits are lost.
+
+   The three parts and why they stay apart
+   ![The MVC architecture: the model holding data and business rules, the view displaying it to the user, and the controller receiving user input and updating the model and view](images/mvc-architecture.webp)
+
+   ***Model** = data and business rules, **View** = what the user sees, **Controller** = the part that takes input and decides what happens. Keeping them apart pays off in four ways: a designer can change the View without touching logic; the same Model can serve a web page and a mobile API; each part can be unit-tested alone; and several developers can work in parallel without colliding. Mix them and every change touches every file. (Diagram: GeeksforGeeks, "MVC Design Pattern".)*
 
 2. **What is MVC? Write down the MVC design pattern.** *[WZPGCL Assistant Engineer (CSE) 27.05.2023 compact it 502 (ET: N/A)]*
 
@@ -6142,6 +6379,11 @@ Answer: (Answered in English, as required for IT topics.)
    - The password is compared as a **hash**; the plain password is never stored and never logged.
    - On success, regenerate the session ID to prevent session fixation.
 
+   The flow to design
+   ![MVC showing the controller receiving input, the model holding data and the view presenting results](images/mvc-architecture.webp)
+
+   *A login in MVC: the **View** shows the form; the **Controller** receives the posted username and password; the **Controller** asks the **Model** to check them against the user table; the Model returns true or false; the Controller either starts a session and redirects to the dashboard View, or returns the login View with an error message. No SQL in the View, no HTML in the Model. (Diagram: GeeksforGeeks, "MVC Design Pattern".)*
+
 10. **(i) MVC framework কী? এর সুবিধাগুলো লিখুন।** *[BPSC Assistant Network Engineer 2020 compact it 960 (ET: N/A)]*
 
 
@@ -6182,6 +6424,11 @@ Answer: (Answered in English, as required for IT topics.)
     Points to note
     - Frameworks built on it: **Laravel, CodeIgniter** (PHP), **Django** (Python, called MVT), **Spring MVC** (Java), **ASP.NET MVC**, **Ruby on Rails**.
     - The rule that holds it together: the **View never talks to the Model directly**.
+
+   MVC কাঠামো
+   ![The MVC pattern with model, view and controller and the flow of a request between them](images/mvc-architecture.webp)
+
+   *সুবিধা — কাজ ভাগ হয়ে যায় (separation of concerns), একই Model একাধিক View-তে ব্যবহার করা যায়, আলাদা আলাদা অংশ আলাদাভাবে পরীক্ষা করা যায়, দল সমান্তরালে কাজ করতে পারে, এবং পরিবর্তন করলে তার প্রভাব এক জায়গাতেই সীমাবদ্ধ থাকে। (Diagram: GeeksforGeeks, "MVC Design Pattern".)*
 
 11. **MVC framework কী? MVC Framework এর সুবিধাসমূহ লিখুন?** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1021 (ET: N/A)]*
 
@@ -6224,6 +6471,11 @@ Answer: (Answered in English, as required for IT topics.)
     Points to note
     - Examples of MVC frameworks: **Laravel, CodeIgniter, Django, Spring MVC, ASP.NET MVC, Ruby on Rails**.
     - Keep the controller **thin**. Once a controller starts holding business rules, the separation is already broken.
+
+   কাঠামোটি দেখে নিন
+   ![Model, view and controller with the request flowing from the user through the controller to the model and back out through the view](images/mvc-architecture.webp)
+
+   *MVC একটি architectural pattern যা অ্যাপ্লিকেশনকে তিনটি দায়িত্বে ভাগ করে — তথ্য (Model), উপস্থাপন (View) এবং নিয়ন্ত্রণ (Controller)। Laravel, Django, ASP.NET MVC, Spring MVC — সবই এই কাঠামোর উপর দাঁড়ানো। (Diagram: GeeksforGeeks, "MVC Design Pattern".)*
 
 12. **What is MVC? Write down the MVC design pattern.** *[Pubali Bank Ltd. Senior Officer (SD) 2018 compact it 1175-1176 (ET: N/A)]*
 
@@ -6314,6 +6566,11 @@ Answer: (Answered in English, as required for IT topics.)
     - The invariant that makes it work: **the View never changes the Model, and the Model never knows the View.**
     - Implemented by **Laravel, Django, Spring MVC, ASP.NET MVC** and **Ruby on Rails**.
 
+   MVC with its figure
+   ![MVC with the controller handling user requests, the model managing data, and the view rendering the response](images/mvc-architecture.webp)
+
+   *Follow one request through: the user clicks → the **Controller** receives it → the Controller asks the **Model** for data → the Model queries the database and returns objects → the Controller hands them to the **View** → the View renders HTML → the user sees the page. The View never talks to the database, and the Model never produces HTML. (Diagram: GeeksforGeeks, "MVC Design Pattern".)*
+
 ## Software Requirements Engineering (10)
 
 1. **What is the difference between functional and non-functional requirements? What is requirement validation?** *[Combined Bank Officer (IT) 03.01.2026 debug it (ET: N/A)]*
@@ -6367,6 +6624,15 @@ Answer: The question has two parts — the comparison, then requirement validati
    Points to note
    - Validation happens **before** design, because a requirement error found during testing can cost a hundred times more to fix than one found here.
    - Non-functional requirements are the ones most often forgotten, and they are the ones that usually force an architecture to be rewritten.
+
+   The two kinds of requirement
+   ![Software requirements divided into functional requirements, non-functional requirements and domain requirements, with examples of each](images/requirement-types.webp)
+
+   *A **functional** requirement says what the system must **do** — "the system shall email a receipt after payment". A **non-functional** requirement says how well it must do it — speed, security, availability, usability, portability. Functional requirements fail visibly; non-functional ones fail as complaints. **Requirement validation** is the check, before design starts, that each written requirement is correct, complete, consistent, unambiguous, realistic and testable — done through reviews, prototyping and test-case generation. (Diagram: GeeksforGeeks, "Types of Software Requirements".)*
+
+   ![The requirements engineering process: elicitation, specification, analysis and negotiation, validation, and management, drawn as a cycle](images/requirements-engineering-process.webp)
+
+   *Validation is the fourth step of that cycle — it comes after the SRS is written and before the design work begins. (Diagram: GeeksforGeeks, "Requirements Engineering Process".)*
 
 2. **Which of the following are not needed in software Requirement Specifications (SRS)?** *[BCIC Assistant Programmer 14.02.2025 compact it 1330 (ET: BUET)]*
    * (a) Functional Requirments
@@ -6486,6 +6752,11 @@ Answer: A busy customer is a normal situation in requirements elicitation, not a
    - The underlying principle: **reduce the cost of participation**. Draft, prototype and summarise so the customer only ever has to confirm or correct.
    - Keep a written **assumptions list** for anything still unanswered, and send it with every status report — it protects both sides later.
 
+   Where elicitation sits
+   ![The requirements engineering process — elicitation, specification, analysis, validation, management — drawn as a repeating cycle](images/requirements-engineering-process.webp)
+
+   *When the customer cannot say what he wants, elicitation techniques do the work for him: **interviews**, **observing the existing manual process**, **studying the current documents and forms**, **prototyping** (show a mock screen and let him react), **brainstorming workshops**, and **questionnaires** for a large user base. Prototyping is the strongest of these — people recognise what they want far more easily than they can describe it. (Diagram: GeeksforGeeks, "Requirements Engineering Process".)*
+
 5. **(ক) Software development এর ক্ষেত্রে কত প্রকার requirements পাওয়া যায়। উদাহরণসহ requirements সমূহ লিখুন।** *[Software Assistant Programmer 13.10.2022 compact it 707 (ET: N/A)]*
 
 
@@ -6519,6 +6790,11 @@ Answer: (Answered in English, as required for IT topics.) Requirements are divid
    - Functional requirements are usually written as **use cases or user stories**; non-functional ones as **measurable targets**.
    - A non-functional requirement with no number in it is useless. "The system should be fast" cannot be tested; "within 2 seconds under 500 concurrent users" can.
    - Both types go into the **SRS**, written during the requirement analysis phase.
+
+   কত প্রকার requirement
+   ![Software requirements split into functional, non-functional and domain requirements with examples](images/requirement-types.webp)
+
+   *তিন ভাগে — **Functional** (সিস্টেম কী করবে: "ব্যবহারকারী লগইন করতে পারবেন"), **Non-functional** (কতটা ভালোভাবে করবে: গতি, নিরাপত্তা, নির্ভরযোগ্যতা, ব্যবহারযোগ্যতা), এবং **Domain requirement** (ঐ ব্যবসা-ক্ষেত্রের নিজস্ব নিয়ম: ব্যাংকের সুদ গণনার নিয়ম)। (Diagram: GeeksforGeeks, "Types of Software Requirements".)*
 
 6. **(খ) Software Requirement Specification (SRS) বলতে কি বুঝায়? Software Development এর কোন ধাপে SRS তৈরি করা হয়?** *[BPSC Assistant Programmer (ICT Ministry) 2021 compact it 768 (ET: N/A)]*
 
@@ -6558,6 +6834,11 @@ Answer: (Answered in English, as required for IT topics.)
    Points to note
    - The SRS says **what**, never **how**. The moment it starts naming classes and algorithms it has become a design document.
    - A test plan is **not** part of the SRS, although the test cases are derived from it.
+
+   SRS কোথায় তৈরি হয়
+   ![The requirements engineering process as a cycle of elicitation, specification, analysis, validation and management](images/requirements-engineering-process.webp)
+
+   ***SRS (Software Requirement Specification)** হলো সেই দলিল যেখানে সিস্টেমের সব functional ও non-functional requirement লিখিতভাবে থাকে — গ্রাহক ও ডেভেলপার দুই পক্ষের মধ্যে চুক্তির মতো কাজ করে। এটি তৈরি হয় SDLC-র **requirement analysis** ধাপে, অর্থাৎ design শুরুর ঠিক আগে। (Diagram: GeeksforGeeks, "Requirements Engineering Process".)*
 
 7. **Assume that you are going to implement an ecommerce site of "XYZ" company. The CEO of the company is Mr. X. You have to identify the following: (i) Stakeholder (ii) Functional requirements (iii) Non-functional requirements (iv) Deployment requirements** *[BPSC Workshop Maintenance Engineer (CSE) 2021 compact it 796 (ET: N/A)]*
 
@@ -6667,6 +6948,11 @@ Answer: (Answered in English, as required for IT topics.)
    Points to note
    - A requirement error that escapes this stage is the most expensive kind of all — fixing it after release can cost a hundred times more than fixing it here.
    - The SRS is not a test plan. Test cases are derived from the SRS but written separately.
+
+   প্রক্রিয়াটির কোন ধাপে
+   ![Elicitation, specification, analysis, validation and management shown as the requirements engineering cycle](images/requirements-engineering-process.webp)
+
+   *SRS একটি সম্পূর্ণ দলিল — ভূমিকা, সামগ্রিক বর্ণনা, নির্দিষ্ট requirement, বাহ্যিক interface, এবং non-functional শর্তাবলি। ভালো SRS-এর গুণ — সম্পূর্ণ, সঙ্গতিপূর্ণ, দ্ব্যর্থহীন, যাচাইযোগ্য ও পরিবর্তনযোগ্য। (Diagram: GeeksforGeeks, "Requirements Engineering Process".)*
 
 9. **(ক) Feasibility Test কী? সফটওয়্যার উন্নয়নে উহার প্রয়োজনীয়তা বর্ণনা করুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1087 (ET: N/A)]*
 
@@ -7245,6 +7531,11 @@ Answer: (Answered in English, as required for IT topics.)
    - Modularization is only as good as the **boundaries**. Splitting a program into ten modules that all share global data gives none of the benefits above.
    - The measure of a good split is the pair **low coupling, high cohesion**.
 
+   মডিউলারাইজেশনের লক্ষ্য
+   ![Cohesion — how well the parts inside one module belong together](images/cohesion.webp)
+
+   ***Modularization** হলো বড় সিস্টেমকে ছোট ছোট স্বাধীন মডিউলে ভাগ করা, যেখানে প্রতিটি মডিউল একটি নির্দিষ্ট কাজ করে। সুবিধা — আলাদাভাবে তৈরি ও পরীক্ষা করা যায়, পুনঃব্যবহার করা যায়, রক্ষণাবেক্ষণ সহজ হয়, একাধিক ডেভেলপার সমান্তরালে কাজ করতে পারেন, এবং একটি মডিউলের পরিবর্তন অন্যটিকে ভাঙে না। ভালো মডিউলারাইজেশনের মাপকাঠি — **উচ্চ cohesion, নিম্ন coupling**। (Diagram: GeeksforGeeks, "Coupling and Cohesion".)*
+
 4. **(খ) Software interface কত প্রকার ও কী কী? Interfacing এর ক্ষেত্রে কী কী error পাওয়া যেতে পারে?** *[Software Assistant Programmer 13.10.2022 compact it 710 (ET: N/A)]*
 
 
@@ -7336,6 +7627,15 @@ Answer: The mistakes below are the ones that appear again and again in real inte
    Points to note
    - A one-line summary for the exam: **clutter, inconsistency, missing feedback, unclear errors, poor accessibility, and a design that follows the database instead of the user's workflow.**
    - The cheapest fix in all of user-interface work is **usability testing with five users**, done early.
+
+   The two measures, drawn
+   ![Coupling: the degree of interdependence between separate software modules, shown as the connections running between them](images/coupling.webp)
+
+   ***Coupling** measures how much one module depends on another — how many connections run **between** modules. Low coupling is good: a change inside one module then does not force changes elsewhere. Worst to best: content, common, external, control, stamp, data coupling. (Diagram: GeeksforGeeks, "Coupling and Cohesion".)*
+
+   ![Cohesion: how closely the elements inside a single module belong together and serve one purpose](images/cohesion.webp)
+
+   ***Cohesion** measures how strongly the pieces **inside** one module belong together. High cohesion is good: the module does one job and does it completely. Worst to best: coincidental, logical, temporal, procedural, communicational, sequential, functional cohesion. The design rule is one line — **high cohesion, low coupling**. (Diagram: GeeksforGeeks, "Coupling and Cohesion".)*
 
 ## Software Cost Estimation & Build vs Buy Decisions (4)
 
@@ -7506,6 +7806,11 @@ Answer: The decision has three branches — **build**, **reuse** or **buy and mo
    - Compare **total cost of ownership**, not purchase price: licences, support, training, migration and the cost of future changes.
    - "Cheapest" is not the criterion. The criterion is the **lowest expected cost among the options that actually meet the requirement**.
 
+   Estimating before deciding
+   ![COCOMO's organic, semi-detached and embedded project classes with their effort equations](images/cocomo-types.webp)
+
+   *A build-versus-buy decision needs a number on the "build" side, and that number comes from an estimation model: **COCOMO** from estimated size, or **function points** from the counted inputs, outputs, enquiries, files and interfaces. Compare that against the licence plus customisation plus annual maintenance cost of buying. (Diagram: GeeksforGeeks, "COCOMO Model".)*
+
 4. **Which factors are to be consider as software pricing?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 678 (ET: N/A)]*
 
 
@@ -7543,6 +7848,11 @@ Answer: An important idea first: **price is not the same as cost.** Cost is what
    - The one-line answer: **price = estimated cost + profit, adjusted for risk, market opportunity, competition and contract terms.**
    - The two factors examiners most want named are **market opportunity** (price low now to enter a market) and **cost-estimate uncertainty** (add a contingency).
    - A **fixed-price** contract on volatile requirements is the classic way to lose money — either price the risk in, or control changes formally.
+
+   Where the cost model fits
+   ![The three COCOMO project types — organic, semi-detached and embedded — with the effort and duration formula for each](images/cocomo-types.webp)
+
+   *Pricing is driven by **size** (lines of code or function points), **project type** (COCOMO's organic, semi-detached or embedded), **team experience and productivity**, **schedule pressure** (a compressed deadline costs more, not less), **required reliability and security**, **tools and platform**, plus the market factors — competition, the customer's budget, the value of winning the contract, and the risk of change. (Diagram: GeeksforGeeks, "COCOMO Model".)*
 
 ## IT Governance, Audit & Risk Management (4)
 
@@ -7754,6 +8064,11 @@ Answer: (Answered in English, as required for IT topics.)
    Points to note
    - **DFD ≠ flowchart.** A DFD shows data movement; a flowchart shows control flow with decisions and loops. Writing a diamond decision box in a DFD is the most common mistake.
    - Two notations exist — **Yourdon–DeMarco** (circles) and **Gane–Sarson** (rounded rectangles). Either is accepted; just stay consistent.
+
+   DFD-র চিহ্নগুলো
+   ![The symbols used in a data flow diagram — the external entity, the process, the data store and the data flow arrow — in both Yourdon and Gane–Sarson notation](images/dfd-symbols.webp)
+
+   *চারটি চিহ্ন — **External entity** (বর্গক্ষেত্র: সিস্টেমের বাইরের উৎস বা গন্তব্য), **Process** (বৃত্ত বা গোলাকার আয়তক্ষেত্র: যে কাজটি তথ্য রূপান্তর করে), **Data store** (দুই রেখার মাঝে নাম: যেখানে তথ্য জমা থাকে), এবং **Data flow** (তীর: তথ্য কোন দিকে যাচ্ছে)। **Level 0 (context diagram)**-এ পুরো সিস্টেম একটিই process, আর নিচের লেভেলগুলোতে সেটি ভেঙে বিস্তারিত দেখানো হয়। (Diagram: GeeksforGeeks, "Data Flow Diagrams".)*
 
 2. **১ জন ব্যক্তি ১টি Bank Account খোলার জন্য একটি form fillup করেন। এরপর তাতে Manager স্বাক্ষর করেন। এবার উক্ত Account-এ ঐ ব্যক্তি কিছু টাকা Deposit করলে Account সচল হয়। এই Process টি DFD এর মাধ্যমে প্রকাশ করুন।** *[NESCO Junior Assistant Manager (ICT) 2021 compact it 913 (ET: BUET)]*
 
