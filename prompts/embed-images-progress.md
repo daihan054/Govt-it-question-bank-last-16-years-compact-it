@@ -72,8 +72,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 16 | ai-and-ml.md | 70 | 17 | **49** | done |
 | 17 | database.md | 312 | 34 | **66** | done |
 | 18 | operating-system.md | 217 | 18 | **54** | done |
-| 19 | software-engineering.md | 158 | 42 | | **doing** |
-| 20 | computer-network-security.md | 205 | 14 | | todo |
+| 19 | software-engineering.md | 158 | 42 | **106** | done |
+| 20 | computer-network-security.md | 205 | 14 | | **doing** |
 | 21 | math.md | 100 | 0 | | todo |
 | 22 | gk.md | 221 | 0 | | todo |
 | 23 | english.md | 116 | 0 | | todo |
@@ -200,3 +200,5 @@ and fragmentation, the CAP theorem for SQL vs NoSQL vs NewSQL, and the three-lev
 architecture. SQL query-writing questions keep their queries as the answer.
 
 - **operating-system.md** — 33 new image blocks, 18 → **54** refs. CPU scheduling (algorithms + scheduling queues), deadlock (resource-allocation graph on 5 questions), paging/page-table/TLB, virtual memory & thrashing, threads + semaphore, OS structure/system call/OS functions, inode, and Linux architecture on the permission and shell questions. Calculation questions (Gantt charts, page-fault traces, Banker's algorithm, specific command outputs) left as tables/ASCII.
+
+- **software-engineering.md** — 44 new image blocks (59 images), 42 → **106** refs. Agile vs waterfall, SDLC phases, software maintenance types, the V-model for verification/validation, black-box testing (9 questions), testing levels, testing types, alpha/beta, UML class relationships + class notation + use-case notation + sequence layout, MVC on 5 more questions, requirement types + requirements-engineering process, coupling/cohesion, COCOMO. Downloaded 6 new GfG images (v-model, agile model, use-case notations, software maintenance, testing types, black-box). A wrong 'coupling-cohesion' asset was fetched and deleted — hand-note's coupling.webp/cohesion.webp used instead. Question-specific drawings (draw the class diagram for X, draw the DFD for Y, function-point calculation) left as ASCII/tables.
