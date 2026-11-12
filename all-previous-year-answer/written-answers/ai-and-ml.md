@@ -2019,6 +2019,11 @@ Answer: **Data Mining**
    | Accuracy check | Easy, compare with the true label | Hard, no true label exists |
    | Human effort | High — labelling costs time and money | Low — raw data is used as it is |
 
+   Classification both ways
+   ![Supervised and unsupervised branches of machine learning shown with their characteristic tasks](images/ml-types-gfg.webp)
+
+   ***Data mining** is the broader activity of discovering patterns in large datasets; machine learning supplies many of its tools. **Supervised classification** trains on records whose class is already known; **unsupervised classification** (clustering) is given no classes and must invent the groups. (Diagram: GeeksforGeeks, "Types of Machine Learning".)*
+
 3. **Briefly explain supervised learning, unsupervised learning & reinforcement learning.** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1341 (ET: N/A)]*
 
 Answer: The three differ mainly in what the model is given to learn from — labelled data, unlabelled data, or rewards from an environment.
@@ -2049,6 +2054,11 @@ Answer: The three differ mainly in what the model is given to learn from — lab
    Points to note
    - A quick exam rule: **labels present → supervised; no labels → unsupervised; rewards instead of labels → reinforcement.**
    - A fourth type, `semi-supervised learning`, mixes a small labelled set with a large unlabelled one, and is used when labelling is expensive — which is the usual real-world case.
+
+   The three paradigms
+   ![The types of machine learning drawn as branches: supervised learning with labelled data, unsupervised learning with unlabelled data, and reinforcement learning driven by rewards from an environment](images/ml-types-gfg.webp)
+
+   ***Supervised** — the data carries the right answers, so the model learns the mapping input → label (classification, regression). **Unsupervised** — no labels at all, so the model finds structure by itself (clustering, dimensionality reduction). **Reinforcement** — no dataset; an agent acts in an environment and learns from **rewards and penalties**. (Diagram: GeeksforGeeks, "Types of Machine Learning".)*
 
 4. **(b) What is the difference between supervised and unsupervised learning? Explain with examples.** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 887 (ET: N/A)], [SGFL Assistant General Engineer 2021 compact it 936 (ET: BUET)], [DPDC Junior Assistant Manager (JAM) 27.06.2025 compact it 1440 (ET: BUET)]*
 
@@ -2087,6 +2097,15 @@ Answer: The difference comes down to one question: **does the training data come
    - Supervised learning answers **"which label?"**; unsupervised learning answers **"what groups exist?"**
    - A common trap: classification and clustering both put items into groups. Classification uses groups **fixed in advance by the labels**; clustering **discovers** the groups from the data itself.
    - Labelling is the practical bottleneck in real projects, which is why most industrial data sits unlabelled and why semi-supervised methods are popular.
+
+   Labelled against unlabelled
+   ![Supervised, unsupervised and reinforcement learning compared, with labelled training data on one branch and unlabelled data on another](images/ml-types-gfg.webp)
+
+   *The question to ask of any dataset is simply: **does it come with answers?** With labels the problem is supervised; without them it is unsupervised. Everything else follows from that. (Diagram: GeeksforGeeks, "Types of Machine Learning".)*
+
+   ![K-means clustering grouping unlabelled points around cluster centroids, with each point assigned to its nearest centroid](images/kmeans-gfg.webp)
+
+   *The classic unsupervised example: **k-means** is given only the points and finds the groups itself by alternating "assign each point to the nearest centroid" and "move each centroid to the mean of its points". (Diagram: GeeksforGeeks, "K means Clustering".)*
 
 5. **Given some features of diabetic patient dataset with some labeled data. From this it can be predict whether this patient is diabetic or not. Is this supervised learning or unsupervised learning problem. Explain in one sentence.** *[Bangladesh Submarine Cables PLC (BSCPLC) Assistant Manager (Engineering) 13.12.2024 compact it 433 (ET: BUET)]*
 
@@ -2142,6 +2161,11 @@ Answer: `Machine learning` is a branch of Artificial Intelligence in which syste
    Points to note
    - Machine learning sits **inside** AI, and deep learning sits inside machine learning: `AI ⊃ ML ⊃ DL`. Examiners often ask for this nesting along with the definition.
    - ML needs three things together: enough `data`, a suitable `algorithm`, and enough `computing power`. If any one is missing, an ordinary rule-based program is often the better choice.
+
+   What machine learning covers
+   ![Machine learning branching into supervised, unsupervised and reinforcement learning with their typical tasks](images/ml-types-gfg.webp)
+
+   *Three applications worth naming: **spam filtering** (supervised classification), **customer segmentation** (unsupervised clustering) and **game playing or robot control** (reinforcement learning). (Diagram: GeeksforGeeks, "Types of Machine Learning".)*
 
 ## Model Evaluation & Datasets (6)
 
@@ -2600,6 +2624,11 @@ Answer: `ChatGPT` is a conversational AI chatbot developed by `OpenAI`. It is bu
    Points to note
    - The risks are new as well. Because it acts without asking at every step, a wrong plan can cause real damage — a wrong booking, a wrong payment, a deleted file. Serious deployments therefore keep a `human in the loop` for any action that cannot be undone.
 
+   What makes an agent
+   ![An intelligent agent perceiving its environment through sensors, deciding by means of its internal program, and acting on the environment through actuators](images/ai-agent-gfg.webp)
+
+   *A **traditional chatbot** answers the message in front of it and stops. An **agentic AI** has a goal: it perceives, plans a sequence of steps, **uses tools**, observes the result and adapts — looping until the goal is met. The difference is autonomy over several steps rather than a single reply. (Diagram: GeeksforGeeks, "Agents in Artificial Intelligence".)*
+
 ## Supervised Learning (Decision Trees) (4)
 
 1. **What is Machine Learning? Mention some real-life applications.** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
@@ -2857,6 +2886,11 @@ Answer: `Reinforcement Learning (RL)` is the type of machine learning in which a
    - The drawbacks: RL needs an enormous number of training trials, converges slowly, and is computationally expensive. It also needs a safe environment or a simulator to practise in — you cannot let a real car learn by crashing.
    - Designing the reward is the hardest part. A badly chosen reward makes the agent find a loophole instead of doing the intended job, which is called `reward hacking`.
 
+   The reinforcement learning loop
+   ![An agent observing the state of an environment, taking an action, and receiving a reward and a new state, repeating the cycle to learn a policy that maximises long-term reward](images/reinforcement-learning-gfg.webp)
+
+   *There is no training set. The **agent** observes a **state**, chooses an **action**, and the **environment** returns a **reward** and a new state. Over many episodes the agent learns a **policy** that maximises cumulative reward — balancing **exploration** of new actions against **exploitation** of what already works. (Diagram: GeeksforGeeks, "Reinforcement Learning".)*
+
 3. **Weak and strong learner ensemble learning in Machine learning.** *[GTCL Assistant Engineer (CSE) 2022 compact it 686 (ET: BUET)]*
 
 Answer: `Ensemble learning` combines several machine learning models so that the group performs better than any single model alone. Aggregating predictions from different models reduces errors, handles variance, and produces a more robust result.
@@ -2909,6 +2943,15 @@ Answer: `Ensemble learning` combines several machine learning models so that the
 
    Points to note
    - The cost is interpretability and speed. One decision tree can be drawn on a page and explained to an auditor; a forest of 500 trees cannot, and it takes far longer to train and to run.
+
+   Weak learners made strong
+   ![Bagging, in which several models are trained in parallel on bootstrap samples and their predictions combined by voting or averaging](images/bagging-gfg.webp)
+
+   ***Bagging** trains many models **in parallel** on different bootstrap samples and averages them. It attacks **variance** — random forest is bagging applied to decision trees. (Diagram: GeeksforGeeks, "Bagging vs Boosting".)*
+
+   ![Boosting, in which models are trained one after another, each new model concentrating on the examples its predecessors got wrong](images/boosting-gfg.webp)
+
+   ***Boosting** trains models **sequentially**, each one concentrating on the mistakes of the last. It attacks **bias** — AdaBoost, Gradient Boosting and XGBoost all work this way. A **weak learner** is any model slightly better than guessing; ensembling turns a crowd of them into a strong one. (Diagram: GeeksforGeeks, "Bagging vs Boosting".)*
 
 ## Overfitting, Underfitting & Model Generalization (3)
 
@@ -3191,3 +3234,8 @@ Answer: In agglomerative hierarchical clustering every point starts as its own c
    - The first two points grouped are P3 (0.66, 0.89) and P4 (0.49, 0.64), merging at a distance of 0.3023.
    - The new cluster is {P3, P4}. In the next round, single linkage takes the shortest distance from either P3 or P4 to each remaining point, and the process repeats until one cluster is left.
    - On a dendrogram this merge appears at height 0.3023 — the lowest join, showing these two points are the most similar.
+
+   How k-means converges
+   ![K-means clustering: points assigned to the nearest centroid, centroids moved to the mean of their assigned points, and the two steps repeated until the assignment stops changing](images/kmeans-gfg.webp)
+
+   *Two steps repeated until nothing changes: **assign** every point to its nearest centroid, then **move** every centroid to the mean of the points assigned to it. The result depends on the initial centroids, which is why k-means is usually run several times — and **k** itself is chosen by the elbow or silhouette method. (Diagram: GeeksforGeeks, "K means Clustering".)*
