@@ -911,6 +911,11 @@ Answer: Linux defines `three` classes of user for every file and directory.
     - One user stands outside the scheme: `root`, the superuser, whose UID is 0. Root bypasses every permission check, which is why administrative work is done with `sudo` rather than by logging in as root.
     - A fourth, finer mechanism exists for unusual cases: `ACLs` (`setfacl` and `getfacl`), which grant permission to a named individual outside the three classes.
 
+   Owner, group and others
+   ![Linux architecture with the kernel above the hardware and the shell and utilities above the kernel](images/linux-architecture.webp)
+
+   *Linux grants file permissions to exactly three classes: the **user (owner)**, the **group**, and **others**. `ls -l` shows them as the nine characters after the file type — `rwxr-x---` — in that order. (Diagram: GeeksforGeeks, "Architecture of Linux Operating System".)*
+
 13. **You need to find the total number of linux of the .c and .h file in the current directory formulas the linux commands to display this......... (Approximate)** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 448 (ET: BUET)]*
 
 Answer: The task is to count the total number of `lines` in all `.c` and `.h` files in the current directory.
@@ -2176,6 +2181,11 @@ Answer: `Bash` stands for `Bourne Again SHell`. It is a `command-line interprete
     ```
 
     - The essential definition to state: bash is a `Unix shell and command language` that acts as the interface between the user and the kernel, usable both `interactively` at a prompt and as a `scripting language` for automating tasks.
+
+   Where the shell sits
+   ![The Linux architecture in layers: hardware, kernel, shell and utilities, and user applications](images/linux-architecture.webp)
+
+   ***Bash** (Bourne Again SHell) is the default **shell** on most Linux systems — the command interpreter that reads what you type, asks the kernel to do it, and prints the result. It is both an interactive prompt and a scripting language, and the diagram shows exactly where it sits: between the user and the kernel. (Diagram: GeeksforGeeks, "Architecture of Linux Operating System".)*
 
 29. **Linux Command: Write a code for listing home directory files with all details and human readable size got to Home directory, list directory files with 10-15 are display only 10^{\text{th}} to 15^{\text{th}} lines of words of them. Write the instructions in a way that they execute together and shows the result.** *[BGDCL (Bakhrabad Gas) Assistant Engineer (CSE) 19.11.2021 compact it 878 (ET: BUET)]*
 
@@ -3795,6 +3805,11 @@ Answer: (Answered in English, as required for IT topics.) Several commands creat
    - The same thing can be written symbolically: `chmod u=rwx,g=rx,o= filename`. The numeric form is shorter, which is why it is used more.
    - **Never use 777.** It lets any user on the system modify or replace your file, and on a web server it is a classic route to a site being defaced.
 
+   The three classes of user
+   ![The layered architecture of Linux: hardware at the base, then the kernel, then the shell and system utilities, with user applications on top](images/linux-architecture.webp)
+
+   *`chmod 750` sets permissions in three octal digits, one per class: **owner 7 = rwx**, **group 5 = r-x**, **others 0 = ---**. Each digit is the sum of read 4, write 2 and execute 1. So the owner may read, write and run the file; the group may read and run it; everyone else is shut out entirely. (Diagram: GeeksforGeeks, "Architecture of Linux Operating System".)*
+
 50. **Write the Linux command to set owner permission to r-w-x, group permission to r-x, and others to no permission.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
    Answer: The required permissions are **owner `rwx`, group `r-x`, others `---`**, which is numerically **750**.
@@ -4515,6 +4530,11 @@ Answer: Definition of CPU scheduling
    - `Preemptive priority` is best on this data, because P2 and P5 — the two most important processes — do not have to wait behind P1's 10 ms burst.
    - Note that the total elapsed time is `19 ms under all three`. Scheduling never changes the amount of work; it only changes who waits for whom.
    - Both priority forms risk `starving` a low-priority process such as P4. The standard cure is `ageing` — raising a process's priority the longer it waits.
+
+   What CPU scheduling is
+   ![CPU scheduling algorithms and the rule each one uses to choose the next process to run](images/cpu-scheduling-gfg.png)
+
+   *CPU scheduling is the OS deciding **which ready process gets the processor next**. It exists because processes alternate between CPU bursts and I/O waits, and leaving the CPU idle during a wait would waste most of its capacity. (Diagram: GeeksforGeeks, "CPU Scheduling in Operating Systems".)*
 
 7. **Process burst time and priority given. Draw Gantt chart and find average waiting time for preemptive priority scheduling.** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1339 (ET: N/A)]*
 
@@ -5630,6 +5650,11 @@ Answer: The three algorithms. The burst times are not printed with the question,
     ```
     - The trade-off to state: `SJF minimises average waiting time but can starve long jobs; RR guarantees fairness and responsiveness at the cost of turnaround time; FCFS is simplest but suffers the convoy effect.`
 
+   What each algorithm chooses
+   ![The main CPU scheduling algorithms and the rule each uses to select the next process](images/cpu-scheduling-gfg.png)
+
+   *Note the quantum trade-off in round robin: too **large** and RR degenerates into FCFS; too **small** and the CPU spends its time switching rather than working. (Diagram: GeeksforGeeks, "CPU Scheduling in Operating Systems".)*
+
 21. **(b) Turnaround time of FCFS and SJF** *[National University Assistant Programmer 2020 compact it 978 (ET: DU)]*
 
 Answer: `Turnaround time` is the total time a process spends in the system.
@@ -5772,6 +5797,11 @@ Answer: `Scheduling` is what makes multiprogramming work: it decides which of th
 
     - Essential point: the `short-term scheduler` determines responsiveness; the `long-term scheduler` sets how much work is in the system; the `medium-term scheduler` is the safety valve that relieves memory pressure.
 
+   Where scheduling happens
+   ![An operating system's job, ready and device queues with processes migrating between them under the control of the schedulers](images/scheduling-queues.webp)
+
+   *The scheduling **criteria** to list: CPU utilisation and throughput (maximise), turnaround time, waiting time and response time (minimise), plus fairness and the absence of starvation. (Diagram: GeeksforGeeks, "Process Schedulers in Operating System".)*
+
 23. **(c) Explain the following Scheduling algorithm: (i) Round Robin (ii) FCFS (iii) Priority scheduling** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1026 (ET: N/A)]*
 
 Answer: (i) Round Robin
@@ -5862,6 +5892,11 @@ Answer: (i) Round Robin
     | Response time | `Best` | Poor | Good for high priority |
     | Overhead | High — many switches | Lowest | Moderate |
     | Best for | Interactive, time sharing | Batch | Real-time systems |
+
+   The scheduling algorithms side by side
+   ![CPU scheduling algorithms compared — first come first served, shortest job first, priority scheduling and round robin — each shown with how it picks the next process from the ready queue](images/cpu-scheduling-gfg.png)
+
+   ***FCFS** — strictly in arrival order; simple but suffers the **convoy effect**, one long job delaying everybody. **SJF** — shortest burst first; gives the minimum possible average waiting time but can starve long jobs and needs burst times known in advance. **Round Robin** — each process gets one **time quantum** and then goes to the back of the queue; fair and responsive, which is why interactive systems use it, at the cost of context-switch overhead. (Diagram: GeeksforGeeks, "CPU Scheduling in Operating Systems".)*
 
 24. **Calculate the average waiting time and total turn around time in: (i) Non Preemptive SJF (ii) Preemptive SJF** *[Sundharban Gas Assistant Programmer 2020 compact it 1047 (ET: N/A)]*
 
@@ -6049,6 +6084,15 @@ Answer:
     - How it works: By executing shortest jobs first, shorter processes release resources rapidly, drastically lowering the queue waiting time for all subsequent processes.
     - For interactive time-sharing systems, Round Robin (with an optimal time quantum where 80% of bursts are shorter than $q$) provides the best interactive responsiveness and fairness.
 
+   The families of scheduling
+   ![CPU scheduling algorithms including FCFS, SJF, priority and round robin, with their selection criteria](images/cpu-scheduling-gfg.png)
+
+   *Scheduling is **non-preemptive** when a running process keeps the CPU until it blocks or finishes (FCFS, SJF), and **preemptive** when the OS can take the CPU away (Round Robin, SRTF, preemptive priority). Preemption is what makes a system responsive. (Diagram: GeeksforGeeks, "CPU Scheduling in Operating Systems".)*
+
+   ![The scheduling queues of an operating system: the job queue, the ready queue and the device queues, with processes moving between them](images/scheduling-queues.webp)
+
+   *Three schedulers operate on those queues: the **long-term** scheduler admits jobs, the **short-term** scheduler picks the next process for the CPU, and the **medium-term** scheduler swaps processes out when memory is tight. (Diagram: GeeksforGeeks, "Process Schedulers in Operating System".)*
+
 27. **Consider the following processes with their CPU burst times. Assume that all processes arrive at time t = 0 and are scheduled using the Non-Preemptive Shortest Job First (SJF) scheduling algorithm.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
 (i) Calculate the completion time of each process (P1, P2, P3 and P4). (ii) Calculate the waiting time of each process and the average waiting time.
 
@@ -6205,6 +6249,11 @@ Answer:
    - Multiprogramming gives **no true parallelism** on a uniprocessor — only one process executes at a time. What it removes is **idle CPU time**, which raises `throughput` and CPU utilisation.
    - It is different from **multitasking**: multiprogramming switches when a process *blocks* for I/O; multitasking switches on a **time slice** so that interactive users get fast response.
 
+   Multiprogramming on one CPU
+   ![Job, ready and device queues with processes moving between them as the CPU switches to whichever process is ready](images/scheduling-queues.webp)
+
+   *A uniprocessor runs **one** instruction stream, so multiprogramming is an illusion created by switching: whenever the running process blocks for I/O, the OS gives the CPU to another ready process. Because I/O is thousands of times slower than the CPU, this keeps the processor busy almost all the time. (Diagram: GeeksforGeeks, "Process Schedulers in Operating System".)*
+
 4. **Write the difference between shell and kernel?** *[Bangladesh Oil Gas Mineral Corporation (PetroBangla) Assistant Manager (CSE/IT) 31.06.2024 compact it 1454 (ET: BUET)]*
 
    Answer: The `kernel` is the **core** of the operating system that talks directly to the hardware; the `shell` is the **outer layer** that lets a user type commands and have them carried out.
@@ -6301,6 +6350,11 @@ Answer:
    - DOS ছিল **single-user, single-tasking, CLI-ভিত্তিক** — এই তিনটি শব্দই এর পরিচয়।
    - উইন্ডোজের প্রাথমিক সংস্করণগুলো (Windows 3.1, 95, 98) আসলে **MS-DOS-এর উপর বসানো** একটি গ্রাফিক্যাল স্তর ছিল। Windows NT থেকে DOS-নির্ভরতা শেষ হয়।
 
+   অপারেটিং সিস্টেমের কাজ
+   ![The functions of an operating system: managing processes, memory, files, devices, security and the user interface](images/os-functions-gfg.webp)
+
+   ***DOS (Disk Operating System)** ছিল একক-ব্যবহারকারী, একক-কাজের কমান্ড-লাইন ভিত্তিক OS। প্রকারভেদ — Batch, Time-sharing, Real-time, Distributed, Network ও Mobile OS। (Diagram: GeeksforGeeks, "Functions of Operating System".)*
+
 6. **Write down the difference between Multitasking and Multiprocessing.** *[DESCO Sub-Assistant Engineer 20.05.2023 compact it 581 (ET: DESCO)]*
 
    Answer: Both let a computer do several things, but **multitasking uses one CPU and switches between tasks very fast**, while **multiprocessing uses two or more CPUs that genuinely run at the same time**.
@@ -6375,6 +6429,11 @@ Answer:
    Points to note
    - The trade-off in one line: **monolithic buys speed at the cost of safety; microkernel buys safety at the cost of speed.**
    - Linux is **monolithic but modular** — drivers can be loaded and unloaded at run time as `kernel modules`, which gives some of the flexibility of a microkernel while keeping the speed. Windows and macOS are usually called **hybrid** kernels for the same reason.
+
+   Micro against monolithic
+   ![An operating system structure showing the kernel between hardware and applications](images/os-diagram-gfg.webp)
+
+   *A **monolithic (macro) kernel** keeps file system, drivers, memory and networking all inside kernel space — fast, because everything is a function call, but large, and one faulty driver can crash the system (Linux). A **microkernel** keeps only the bare minimum in kernel space and runs the rest as user-space servers — more robust and easier to extend, but slower because of constant message passing (QNX, Minix). (Diagram: GeeksforGeeks, "What is an Operating System?".)*
 
 8. **অথবা, (ক) Blocking এবং Buffering OS এর পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 610 (ET: N/A)]*
 
@@ -6500,6 +6559,11 @@ Answer:
    - **Context switching সম্পূর্ণ overhead** — এই সময়টুকুতে CPU কোনো ব্যবহারকারীর কাজই করে না, শুধু হিসাব রাখে। তাই এটি যত কম হয় তত ভালো।
    - **থ্রেডের context switch প্রসেসের চেয়ে অনেক দ্রুত**, কারণ একই প্রসেসের থ্রেডগুলো একই মেমরি স্পেস ব্যবহার করে — পেজ টেবিল বদলাতে হয় না।
 
+   Context switching
+   ![An operating system diagram showing the kernel managing processes between the hardware and user programs](images/os-diagram-gfg.webp)
+
+   *A context switch is the OS saving the complete state of the running process — program counter, registers, memory maps — into its **PCB**, then loading another process's state and resuming it. It is pure overhead: no useful work happens during the switch, which is why an excessively small time quantum hurts throughput. (Diagram: GeeksforGeeks, "What is an Operating System?".)*
+
 11. **Which Operating system is considered as an Open source?** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
 
    Answer: **Linux** — the best-known open-source operating system.
@@ -6581,6 +6645,15 @@ Answer:
    Points to note
    - The kernel is **not** the whole operating system. The OS = kernel + shell + system utilities + libraries. Saying "Linux is an operating system" is loose; strictly, **Linux is a kernel**, and Ubuntu is an operating system built around it.
    - A crash inside the kernel stops the entire machine — a **kernel panic** on Linux, a **blue screen** on Windows — because there is no higher authority left to recover.
+
+   The kernel's place
+   ![An operating system diagram with the kernel at the centre between hardware and user programs](images/os-diagram-gfg.webp)
+
+   *The **kernel** is the core of the OS, the part permanently in memory and the only part running in privileged mode. Its objectives: manage the CPU, memory, devices and files; isolate and protect processes; and provide the **system-call** interface through which every program reaches the hardware. (Diagram: GeeksforGeeks, "What is an Operating System?".)*
+
+   ![A user program making a system call, switching from user mode to kernel mode so the kernel can perform the privileged operation and return](images/system-call.webp)
+
+   *A program cannot touch hardware directly. It issues a **system call**, the CPU switches from user mode to kernel mode, the kernel does the work and returns — which is the boundary that keeps one buggy program from destroying the machine. (Diagram: GeeksforGeeks, "Introduction of System Call".)*
 
 13. **IBM প্রতিষ্ঠান কর্তৃক কোন Operating System প্রস্তুত করা হয়?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
 
@@ -6772,6 +6845,11 @@ Answer:
    Points to note
    - Examples: **Windows, Linux, macOS, Unix, Android, iOS**.
    - A simple way to state its purpose in an exam: the OS exists to make the hardware **convenient** to use and to make resource use **efficient**. Convenience is for the user, efficiency is for the machine.
+
+   What an operating system is made of
+   ![The operating system sitting between the hardware and the user applications, providing process, memory, file and device management](images/os-diagram-gfg.webp)
+
+   *The OS is the layer between hardware and applications. Its components: the **kernel**, **process management**, **memory management**, **file system**, **device drivers and I/O**, **security and protection**, plus the **user interface** (shell or GUI). (Diagram: GeeksforGeeks, "What is an Operating System?".)*
 
 18. **(গ) Operating System-এর সংগঠন সহ কাজ উল্লেখ করুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1067-1068 (ET: N/A)]*
 
@@ -7096,6 +7174,11 @@ Answer:
    - A useful way to remember the list: the OS is a **manager of four things — processor, memory, devices, files** — plus **security** and a **user interface** wrapped around them.
    - The OS is itself a program, but a privileged one: it runs in **kernel mode**, where it is the only software allowed to touch the hardware directly.
 
+   The jobs the OS does
+   ![The main functions of an operating system: process management, memory management, file management, device management, security and user interface](images/os-functions-gfg.webp)
+
+   *Six functions worth listing: **process management** (creation, scheduling, termination), **memory management** (allocation, paging, protection), **file management** (storage, directories, access rights), **device management** (drivers, buffering, spooling), **security and protection**, and the **user interface**. (Diagram: GeeksforGeeks, "Functions of Operating System".)*
+
 ## Deadlock & Resource Allocation (23)
 
 1. **What is Deadlock? Given a scenery and find out the process is face deadlock sitiation?** *[IFIC Bank Officer IT 2025 compact it 1448 (ET: IFIC)]*
@@ -7291,6 +7374,11 @@ Answer:
    Points to note
    - An **unsafe state is not the same as a deadlock**. Unsafe means deadlock *might* happen; the system may still get lucky. Avoidance is conservative — it refuses to enter an unsafe state at all.
    - The one condition real systems actually attack is **circular wait**, by requiring locks to be taken in a fixed global order. The other three are too expensive or impossible to remove.
+
+   The four conditions, drawn
+   ![A resource allocation graph with processes and resources as nodes, assignment and request edges between them, and a cycle indicating deadlock](images/resource-allocation-graph.webp)
+
+   *All **four** conditions must hold at once: **mutual exclusion** (a resource cannot be shared), **hold and wait** (a process holds one resource while requesting another), **no preemption** (a resource cannot be forcibly taken), and **circular wait** (a closed chain of processes each waiting on the next). Break any one and deadlock becomes impossible — which is exactly how prevention works. (Diagram: GeeksforGeeks, "Deadlock Detection and Recovery".)*
 
 5. **Banker's Algorithm: 5 processes P_0 through P_4; 3 resource types A (10 instances), B (5 instances), and C (7 instances). (a) Need matrix (b) Safe state or Unsafe. Snapshot at time T_0.** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1321 (ET: DU)]*
 
@@ -7607,6 +7695,11 @@ Answer:
    - **Unsafe state আর deadlock এক নয়।** Unsafe মানে deadlock *হতে পারে*; হয়তো হবে না। Avoidance সতর্ক — সে unsafe state-এ ঢুকতেই দেয় না।
    - বাস্তবে সাধারণ অপারেটিং সিস্টেম deadlock নিয়ে মাথা ঘামায় না (উপায় ৪), কিন্তু **ডেটাবেস সিস্টেম অবশ্যই ঘামায়** — তারা নিয়মিত deadlock সনাক্ত করে একটি লেনদেন বাতিল (rollback) করে দেয়।
 
+   ডেডলক সামলানোর উপায়
+   ![A resource allocation graph with processes, resources and a waiting cycle](images/resource-allocation-graph.webp)
+
+   *চারটি পদ্ধতি — **Prevention** (চারটি শর্তের একটি ভেঙে দেওয়া), **Avoidance** (Banker's algorithm দিয়ে নিরাপদ অবস্থা যাচাই করে তবেই সম্পদ দেওয়া), **Detection & Recovery** (হতে দিয়ে পরে চক্র খুঁজে একটি প্রসেস বাতিল করা), এবং **Ostrich algorithm** (উপেক্ষা করা — বাস্তবে বেশিরভাগ সাধারণ OS এটিই করে)। (Diagram: GeeksforGeeks, "Deadlock Detection and Recovery".)*
+
 11. **What are the four necessary condition of deadlock in an operating system?** *[Milk Vita Assistant Manager (CSE/MIS) 2023 compact it 472 (ET: N/A)]*
 
    Answer: The four necessary conditions are **mutual exclusion, hold and wait, no preemption and circular wait**. All four must hold **at the same time** for deadlock to occur.
@@ -7699,6 +7792,11 @@ Answer:
    Points to note
    - Different textbooks say "necessary" and "necessary and sufficient". The safest exam answer names the four, says they must hold **simultaneously**, and adds that removing any one prevents deadlock.
    - Keep deadlock separate from **starvation**: in deadlock nobody in the set can ever proceed; in starvation the system runs normally but one low-priority process is repeatedly passed over. Starvation can be fixed by **ageing**; deadlock cannot.
+
+   The necessary conditions
+   ![Processes and resources drawn as a resource allocation graph, with request and assignment edges forming a cycle](images/resource-allocation-graph.webp)
+
+   *With one instance per resource type, a **cycle in the graph means deadlock**. With several instances per type a cycle is only a *possibility* of deadlock, and the Banker's algorithm is needed to decide. (Diagram: GeeksforGeeks, "Deadlock Detection and Recovery".)*
 
 13. **(b) A system has P processes each needing a maximum of m resources and a total of r resources available. Which conditions must hold to make the system deadlock free?** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 492 (ET: N/A)]*
 
@@ -7847,6 +7945,11 @@ Answer:
    Points to note
    - Remember them as **M-H-N-C** — Mutual exclusion, Hold and wait, No preemption, Circular wait.
    - "Acquire your locks in the same global order" is this exact rule applied to real multithreaded programming, and it is the single most effective deadlock cure a programmer has.
+
+   Drawing the conditions
+   ![A resource allocation graph showing which processes hold which resources and which are waiting, with the cycle that indicates deadlock](images/resource-allocation-graph.webp)
+
+   *Mutual exclusion, hold and wait, no preemption, circular wait — four conditions, all required simultaneously. (Diagram: GeeksforGeeks, "Deadlock Detection and Recovery".)*
 
 16. **Banker's Algorithm: 5 processes P_0 through P_4; 3 resource types A (10 instances), B (5 instances), and C (7 instances). Snapshot at time T_0. Check that Request ≤ Available. Executing safety algorithm shows that sequence ⟨P_1, P_3, P_4, P_0, P_2⟩ satisfies safety requirement.** *[RAKUB Maintenance Engineer (PO) 05.10.2021 compact it 855 (ET: N/A)]*
 
@@ -8166,6 +8269,11 @@ Answer:
    Points to note
    - Remember the four as **M-H-N-C**.
    - The one condition real systems remove is **circular wait**, by numbering resources and requiring every process to request them in **increasing order**. A cycle would need somebody to hold a high number and ask for a lower one, which the rule forbids.
+
+   The graph that shows it
+   ![Processes and resources with allocation and request edges, forming a circular wait](images/resource-allocation-graph.webp)
+
+   *Define deadlock as a set of processes each **holding** a resource and **waiting** for one held by another, so none can ever proceed. (Diagram: GeeksforGeeks, "Deadlock Detection and Recovery".)*
 
 22. **Four condition of deadlock in Operating System. Suppose, n processes, P_1, P_2...P_n share m identical resource units which can be reserved and released one at a time. The maximum resources request of process P_i is S_i, where S_i>0. Which one is sufficient condition for ensuring that deadlock doesn't occur?** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1036 (ET: BUET)]*
 
@@ -8628,6 +8736,11 @@ Answer: Difference between paging and segmentation
 
    - In practice both are combined as `paged segmentation`: the program sees segments, and each segment is then paged. This keeps segmentation's logical protection and sharing while paging removes external fragmentation. The x86 architecture works this way.
 
+   Paging against segmentation
+   ![Paging dividing both logical memory and physical memory into fixed-size pages and frames, with a page table mapping one to the other](images/paging-working.webp)
+
+   ***Paging** cuts memory into **fixed-size** blocks — pages in logical memory, frames in physical memory, mapped by a page table. It eliminates external fragmentation but leaves a little **internal** fragmentation in the last page. **Segmentation** cuts memory into **variable-size** logical units — code, data, stack — which matches how a programmer thinks, but produces **external** fragmentation. Paging is a physical view; segmentation is a logical one. (Diagram: GeeksforGeeks, "Paging in Operating System".)*
+
 7. **(ক) Swapping কী? Internal এবং External Fragmentation এর মধ্যে পার্থক্য লিখুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 414 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) What swapping is
@@ -8677,6 +8790,11 @@ Answer: (Answered in English, as required for IT topics.) What swapping is
       because the free memory is not CONTIGUOUS.
    ```
    - The cure for external fragmentation is `compaction` — sliding the processes together to make one big hole — but it is slow, and it only works if addresses are relocated at run time. This is exactly why `paging` was adopted: it removes external fragmentation completely, at the price of a little internal fragmentation.
+
+   Swapping and the two fragmentations
+   ![Logical memory divided into fixed-size pages mapped onto physical frames by a page table](images/paging-working.webp)
+
+   ***Swapping** moves a whole process out of main memory to the backing store and brings it back later, so more processes can share limited RAM. **Internal fragmentation** is the unused space **inside** an allocated block (the tail of the last page); **external fragmentation** is the unusable free space **between** blocks. Paging suffers the first, variable-size allocation the second. (Diagram: GeeksforGeeks, "Paging in Operating System".)*
 
 8. **Find out total number of pages, when page size 4KB and address space 32 bit.** *[Sylhet Gas Field Limited (SGFL) Assistant Engineer (IT) 2023 compact it 588 (ET: BUET)]*
 
@@ -9012,6 +9130,11 @@ Answer: What demand paging is
 
     - Related term: `pure demand paging` starts a process with `no` pages resident at all, so the very first instruction causes a fault. Real systems soften this with `prepaging` — bringing in a few neighbouring pages at once, since `spatial locality` makes them likely to be needed.
 
+   Demand paging
+   ![Pages loaded from disk into physical frames only when referenced, with the page table marking which pages are resident](images/paging-working.webp)
+
+   *Demand paging loads a page **only when it is actually referenced**. A reference to a non-resident page raises a **page fault**, the OS fetches the page, updates the page table and restarts the instruction. The whole program never needs to be in memory at once — which is what makes virtual memory possible. (Diagram: GeeksforGeeks, "Paging in Operating System".)*
+
 13. **In the given example, let us assume the jobs and the memory requirements as the following: Job1=90k, Job2=20k, Job3=50k, Job4=200k. Let the free pace memory allocation blocks are: Block1=50k, Block2=100k, Block3=90k, Block4=200k, Block5=50k.** *[Janata Bank Assistant System Administrator 2021 compact it 939-940 (ET: N/A)]*
 
 Answer: The question gives the data but does not say which allocation strategy to apply, so all three standard strategies are worked out.
@@ -9227,6 +9350,11 @@ Answer: What a page table is
 
     Two practical problems and fixes: (1) `Speed` — the table is in RAM, so every reference needs two memory accesses; fixed by the `TLB`, a small associative cache of recent translations (≈98% hit ratio). (2) `Size` — a 32-bit space with 4KB pages needs 4MB per process; fixed by `multi-level` page tables (page the page table itself) or an `inverted page table` (one entry per frame, sized by RAM not address space).
 
+   What a page table does
+   ![A page table translating each logical page number into a physical frame number, with the TLB caching the most recent translations](images/page-table-tlb.webp)
+
+   *A logical address splits into **page number + offset**. The page number indexes the page table to find a **frame number**; the offset is carried across unchanged. Because that lookup would double every memory access, a small associative cache — the **TLB** — holds the most recent translations. (Diagram: GeeksforGeeks, "Page Table Entries in Page Table".)*
+
 16. **Why page are sizes always powers of 2?** *[BCC-4TDC Assistant Programmer 2019 compact it 1161 (ET: BCC)]*
 
 Answer: Page sizes are always a power of 2 so that the hardware can split a virtual address into a `page number` and an `offset` by `simply cutting the bit string`, with no division or multiplication at all.
@@ -9424,6 +9552,11 @@ Answer:
    - Thrashing is **not a hardware fault**. The machine is working perfectly; it is simply overloaded past the point where demand paging can cope.
    - The telltale sign on a real computer is the hard disk running constantly while everything feels frozen — the system is paging, not computing. Closing a few applications usually fixes it immediately, which is exactly "reducing the degree of multiprogramming" by hand.
 
+   Thrashing
+   ![Virtual memory with pages being moved between disk and physical frames as processes reference them](images/virtual-memory.webp)
+
+   *Thrashing is the state in which the system spends more time **swapping pages** than executing instructions. It begins when the total working set of the running processes exceeds physical memory: every process faults, steals a frame from another, and causes that one to fault in turn. CPU utilisation collapses — and if the OS responds by admitting *more* processes, it gets worse. Cures: the **working-set model**, page-fault-frequency control, suspending processes, or simply adding RAM. (Diagram: GeeksforGeeks, "Virtual Memory in Operating System".)*
+
 3. **a) Write about notes on i) Virtual memory, and ii) Cache memory.** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1343 (ET: N/A)]*
 
    Answer:
@@ -9619,6 +9752,11 @@ Answer:
    - Risk of thrashing if physical memory is insufficient for the active working sets.
    - Extra hardware/software complexity (MMU, page tables, TLB management).
 
+   Physical against virtual
+   ![Virtual memory mapping a large logical address space onto a smaller physical memory, with the remainder held on disk and brought in on demand](images/virtual-memory.webp)
+
+   ***Physical memory** is the real RAM chips, limited and expensive. **Virtual memory** is the illusion the OS creates: each process sees a large private address space, while only the pages actually in use occupy frames and the rest sit on disk. Advantages: run programs larger than RAM, run more processes at once, and isolate processes from each other. Cost: page faults, and disk is far slower than RAM. (Diagram: GeeksforGeeks, "Virtual Memory in Operating System".)*
+
 8. **(c) Define paging and trashing in the context of OS.** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 490 (ET: N/A)]*
 
    Answer:
@@ -9735,6 +9873,11 @@ Answer:
    - A page fault is **normal and expected**; a segmentation fault is an **error**. The first means "fetch it from disk"; the second means "you have no right to that address".
    - If the page fault rate stays very high, the system enters **thrashing**, where it does almost nothing but page in and out.
 
+   Where a page fault comes from
+   ![A page table marking which pages are present in physical memory, with absent pages fetched from disk on reference](images/page-table-tlb.webp)
+
+   *A **page fault** is not an error — it is a normal interrupt raised when a referenced page is not in a frame. The OS finds a free frame (or evicts one by a replacement policy), reads the page from disk, updates the page table and restarts the faulting instruction. (Diagram: GeeksforGeeks, "Page Table Entries in Page Table".)*
+
 10. **Write short note on Virtual Memory and Cache memory.** *[SPCB Sub-Assistant Programmer 2022 compact it 738 (ET: N/A)]*
 
    Answer:
@@ -9832,6 +9975,11 @@ Answer:
    Points to note
    - উইন্ডোজে এর নাম **pagefile**, লিনাক্সে **swap partition** — দুটোই একই ধারণা।
    - **হার্ড রিয়েল-টাইম সিস্টেমে ভার্চুয়াল মেমরি ইচ্ছে করেই বন্ধ রাখা হয়**, কারণ page fault কখন কত সময় নেবে তা আগে থেকে বলা যায় না — আর সময়ের অনিশ্চয়তাই রিয়েল-টাইম সিস্টেমের সবচেয়ে বড় শত্রু।
+
+   কেন ভার্চুয়াল মেমরি দরকার
+   ![Virtual memory giving each process a large address space backed partly by RAM and partly by disk](images/virtual-memory.webp)
+
+   *তিনটি কারণ — RAM-এর সীমা ছাড়িয়ে বড় প্রোগ্রাম চালানো, একসঙ্গে বেশি প্রসেস চালিয়ে CPU-র ব্যবহার বাড়ানো, এবং প্রতিটি প্রসেসকে আলাদা ঠিকানা-পরিসর দিয়ে **সুরক্ষা ও বিচ্ছিন্নতা** নিশ্চিত করা। (Diagram: GeeksforGeeks, "Virtual Memory in Operating System".)*
 
 12. **A system uses 3 page frames for storing process pages in main memory. It uses the Least Recently Used (LRU) page replacement policy. Assume that all the page frames are initially empty. What is the total number of page faults that will occur while processing the page reference string given below? 4, 7, 6, 1, 7, 6, 1, 2, 7, 2.** *[BPDB Assistant Engineer (CSE) 2021 compact it 817 (ET: BUET)]*
 
@@ -10108,6 +10256,11 @@ Answer:
    Points to note
    - উইন্ডোজে এই ডিস্ক-এলাকার নাম **pagefile**, লিনাক্সে **swap partition**।
    - **Virtual memory মানে "বেশি RAM" নয়** — এটি বেশি মেমরি থাকার একটি **বিভ্রম**। ব্যবহার করতে হলে তথ্যকে শেষ পর্যন্ত আসল RAM-এ আসতেই হয়; ডিস্ক কেবল এই মুহূর্তে অপ্রয়োজনীয় অংশটুকু ধরে রাখে।
+
+   ভার্চুয়াল মেমরি কীভাবে কাজ করে
+   ![A large virtual address space mapped onto limited physical memory, with inactive pages kept on secondary storage](images/virtual-memory.webp)
+
+   *প্রোগ্রামের পুরোটা RAM-এ রাখার দরকার নেই — যে পৃষ্ঠাগুলো এখন লাগছে কেবল সেগুলোই থাকে, বাকিগুলো ডিস্কে। দরকার পড়লে **page fault** হয়, OS সেই পৃষ্ঠা এনে page table হালনাগাদ করে এবং নির্দেশটি আবার চালায়। ফলে RAM-এর চেয়ে বড় প্রোগ্রামও চালানো যায়। (Diagram: GeeksforGeeks, "Virtual Memory in Operating System".)*
 
 ## Process Management & Process States (12)
 
@@ -10842,6 +10995,15 @@ Answer:
    - The simplest statement for an exam: **a process means isolation; a thread means sharing.** Every advantage and every danger of multithreading follows from that one fact.
    - Common examples — a web server giving each client request its own thread, a browser rendering while downloading, and a game drawing graphics on one thread while computing physics on another.
 
+   Why multithreading
+   ![A multithreaded process with several threads sharing one address space](images/threads-process-gfg.png)
+
+   *Creating a process is expensive — a whole new address space. Creating a thread is cheap, and switching between threads of the same process needs no address-space change. That is why a web server uses one thread per request rather than one process. The price is that shared data needs **synchronisation**. (Diagram: GeeksforGeeks, "Thread in Operating System".)*
+
+   ![Two processes using a semaphore to control entry to a critical section, with wait and signal operations guarding the shared resource](images/semaphore-example.webp)
+
+   *A **semaphore** is the standard tool: `wait()` before the critical section, `signal()` after, so only the permitted number of threads are inside at once. (Diagram: GeeksforGeeks, "Semaphores in Process Synchronization".)*
+
 3. **What is Multithreading System?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1460 (ET: N/A)]*
 
    Answer: A `multithreading system` is one in which a **single process contains several threads of execution**, all running inside the same memory space and sharing the process's resources, while each thread has its own program counter, registers and stack.
@@ -11079,6 +11241,11 @@ Answer:
    - The one-line distinction: **multitasking is between programs; multithreading is inside one program.**
    - Because threads share memory, multithreading is fast but risks **race conditions**, which need locks. Processes never have that problem, because their memory is separate — that safety is exactly what makes multitasking slower.
 
+   Threading against tasking
+   ![A process with multiple threads sharing memory, contrasted with separate processes](images/threads-process-gfg.png)
+
+   ***Multitasking** runs several **processes** apparently at once, each with its own memory. **Multithreading** runs several **threads** inside **one** process, sharing its memory. Multitasking isolates; multithreading shares — which makes it faster and more dangerous at the same time. (Diagram: GeeksforGeeks, "Thread in Operating System".)*
+
 8. **(c) What is thread? Give some benefits of multi-threaded programming.** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 889-890 (ET: N/A)]*
 
    Answer:
@@ -11123,6 +11290,11 @@ Answer:
    Points to note
    - The one-line summary: **a process means isolation, a thread means sharing.** Every advantage and every danger follows from that.
    - Chrome shows the trade-off clearly: it uses **separate processes per tab** so one broken page cannot kill the browser, and **threads inside each tab** because those parts must share the page's data and be fast.
+
+   Threads inside one process
+   ![A process containing several threads that share its code, data and files while each keeps its own registers and stack](images/threads-process-gfg.png)
+
+   *A thread is the smallest unit the scheduler handles — a single path of execution inside a process. Threads of one process **share** its code, data and open files, but each has its own **stack, registers and program counter**. Benefits: cheap creation, fast switching, easy sharing of data, responsiveness, and real parallelism on multiple cores. (Diagram: GeeksforGeeks, "Thread in Operating System".)*
 
 9. **(d) Differentiate between thread and process.** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 891 (ET: N/A)]*
 
@@ -11659,6 +11831,11 @@ Answer:
    Points to note
    - A disk can report **"No space left on device"** while `df` shows free space — because the **inodes** have run out, not the blocks. This happens on servers that create millions of tiny files, and `df -i` is the command that diagnoses it.
    - The **superblock** holds the file system's own metadata — where the inode table is, and which inodes and blocks are free. It sits at a fixed location and is usually replicated, because losing it would make the whole file system unreadable.
+
+   The inode
+   ![The structure of a Linux inode, holding file metadata and pointers to direct, single, double and triple indirect data blocks](images/inode-structure.webp)
+
+   *An **inode** holds everything about a file **except its name**: type, permissions, owner, size, timestamps, link count and the pointers to its data blocks. The name lives in the **directory**, which is just a table mapping names to inode numbers — which is precisely why hard links work, and why renaming a file does not touch its data. The pointer scheme is direct blocks plus single, double and triple indirect blocks, so small files are fast and very large files are still addressable. (Diagram: GeeksforGeeks, "Inode in Operating System".)*
 
 ## OS Concepts & Process Management (7)
 
