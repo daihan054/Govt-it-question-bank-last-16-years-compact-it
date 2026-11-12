@@ -71,8 +71,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 15 | ms-office.md | 1 | 0 | 0 | done — none needed |
 | 16 | ai-and-ml.md | 70 | 17 | **49** | done |
 | 17 | database.md | 312 | 34 | **66** | done |
-| 18 | operating-system.md | 217 | 18 | | **doing** |
-| 19 | software-engineering.md | 158 | 42 | | todo |
+| 18 | operating-system.md | 217 | 18 | **54** | done |
+| 19 | software-engineering.md | 158 | 42 | | **doing** |
 | 20 | computer-network-security.md | 205 | 14 | | todo |
 | 21 | math.md | 100 | 0 | | todo |
 | 22 | gk.md | 221 | 0 | | todo |
@@ -198,3 +198,5 @@ trade-off, reinforcement learning loop, bagging vs boosting, Apriori, AI agent.
 normal-form hierarchy, B-tree indexing, query processing stages, distributed databases
 and fragmentation, the CAP theorem for SQL vs NoSQL vs NewSQL, and the three-level DBMS
 architecture. SQL query-writing questions keep their queries as the answer.
+
+- **operating-system.md** — 33 new image blocks, 18 → **54** refs. CPU scheduling (algorithms + scheduling queues), deadlock (resource-allocation graph on 5 questions), paging/page-table/TLB, virtual memory & thrashing, threads + semaphore, OS structure/system call/OS functions, inode, and Linux architecture on the permission and shell questions. Calculation questions (Gantt charts, page-fault traces, Banker's algorithm, specific command outputs) left as tables/ASCII.
