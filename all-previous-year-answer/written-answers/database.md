@@ -9300,6 +9300,11 @@ Answer:
     Points to note
     - File system-এর সুবিধা কেবল দুটি: **খরচ কম ও জটিলতা কম**। খুব ছোট, একক ব্যবহারকারীর সরল কাজে ফাইলই যথেষ্ট হতে পারে।
 
+   File system against DBMS
+   ![A three-tier DBMS architecture separating the external user views, the conceptual logical schema and the internal physical storage level](images/dbms-3tier.webp)
+
+   *A file system gives you bytes; a DBMS gives you **data independence**. Its advantages over flat files: controlled **redundancy**, enforced **integrity constraints**, **concurrent access** by many users, **security** and access control, **backup and recovery**, and a query language instead of hand-written file code. (Diagram: GeeksforGeeks, "DBMS Three Level Architecture".)*
+
 9. **Describe the advantages and disadvantages of DBMS-provided and application provided security.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 684 (ET: N/A)]*
 
     Answer: Security can be enforced **inside the database** (by the DBMS) or **inside the program** (by the application). Both are used in practice, usually together.
@@ -9425,6 +9430,11 @@ Answer:
     Points to note
     - The file system's only real advantages are **lower cost and lower complexity**, which suit simple storage needs.
 
+   Why a database and not a file
+   ![The external, conceptual and internal levels of DBMS architecture, with the mappings that give logical and physical data independence](images/dbms-3tier.webp)
+
+   *An **RDBMS** stores data in related tables governed by the relational model, with keys and constraints enforcing the relationships. The three-level architecture is what lets the physical storage change without rewriting a single application — the property flat files can never offer. (Diagram: GeeksforGeeks, "DBMS Three Level Architecture".)*
+
 13. **a) What is a database? Discuss the importance of database.** *[Ministry of Finance Programmer 2013 compact it 1272 (ET: N/A)]*
 
     Answer: A `database` is an organised collection of related data, stored so that it can be efficiently accessed, managed and updated — normally through a `DBMS`.
@@ -9457,6 +9467,11 @@ Answer:
 
     Points to note
     - A database is the **data**; a `DBMS` is the **software** that manages it. Exams often ask for this distinction alongside the definition.
+
+   The structure a DBMS provides
+   ![A three-level DBMS architecture with user views above, the conceptual schema in the middle and physical storage below](images/dbms-3tier.webp)
+
+   *A database is an organised, shared collection of related data. Its importance lies in what the DBMS adds around it: no uncontrolled duplication, enforced integrity, safe concurrent access, recovery after failure, and independence between how data is stored and how programs use it. (Diagram: GeeksforGeeks, "DBMS Three Level Architecture".)*
 
 ### Database Administrator Roles & Responsibilities (6)
 
@@ -11810,6 +11825,11 @@ Answer:
    The next step
    - `3NF` removes `transitive dependency` — a non-key attribute depending on another non-key attribute rather than directly on the key.
 
+   The ladder of normal forms
+   ![Normal forms drawn as nested boxes from 1NF through 2NF and 3NF to BCNF, each inner level satisfying all the conditions of the outer ones plus one more](images/normalization-hierarchy.webp)
+
+   *Normalisation splits large tables to remove redundancy and the three **anomalies** — insertion, update and deletion. **1NF** removes repeating groups and multi-valued cells. **2NF** removes **partial** dependency: a non-key column must depend on the *whole* composite key, not half of it. (Diagram: GeeksforGeeks, "Normal Forms in DBMS".)*
+
 2. **Why normalization is required in Database? Write shortly about 3NF?** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1350 (ET: N/A)]*
 
 Answer:
@@ -11962,6 +11982,11 @@ Answer:
 
    The mnemonic
    > Every non-key attribute must depend on `the key` (1NF), `the whole key` (2NF), and `nothing but the key` (3NF).
+
+   Where 2NF ends and 3NF begins
+   ![The nested hierarchy of normal forms, 1NF through BCNF, each adding one more restriction](images/normalization-hierarchy.webp)
+
+   ***2NF** attacks **partial** dependency — a non-key attribute depending on only part of a composite key. **3NF** attacks **transitive** dependency — a non-key attribute depending on another non-key attribute (A → B → C). A table with a single-column primary key is automatically in 2NF, but may still violate 3NF. (Diagram: GeeksforGeeks, "Normal Forms in DBMS".)*
 
 4. **What is Logical design database is called?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
 
@@ -12298,6 +12323,11 @@ Answer: (Answered in English, as required for IT topics.)
 
    - In practice, `3NF` or `BCNF` is the normal target. Going beyond that is rarely worth the extra joins, and reporting systems often deliberately `denormalise` back towards fewer tables for speed.
 
+   নরমাল ফর্মের ধাপগুলো
+   ![The normal forms shown as nested levels — 1NF inside 2NF inside 3NF inside BCNF — each level adding a stricter condition than the one before](images/normalization-hierarchy.webp)
+
+   *ধাপগুলো একটির ওপর আরেকটি দাঁড়ানো। **1NF** — প্রতিটি ঘরে একটিমাত্র মান (atomic), পুনরাবৃত্ত গ্রুপ নেই। **2NF** — 1NF, এবং প্রতিটি non-key অ্যাট্রিবিউট সম্পূর্ণ primary key-র উপর নির্ভরশীল (partial dependency নেই)। **3NF** — 2NF, এবং কোনো transitive dependency নেই। **BCNF** — 3NF-এর কড়া রূপ: প্রতিটি নির্ধারক (determinant) অবশ্যই একটি candidate key হতে হবে। (Diagram: GeeksforGeeks, "Normal Forms in DBMS".)*
+
 8. **What is database Normalization? Write down the types of database Normalization.** *[WZPGCL Assistant Engineer (CSE) 27.05.2023 compact it 504 (ET: N/A)]*
 
 Answer:
@@ -12353,6 +12383,11 @@ Answer:
    The cost, and denormalisation
    - Normalisation reduces redundancy but increases the number of `joins` needed to reassemble the data. In read-heavy reporting systems and data warehouses, designers deliberately `denormalise` — reintroducing controlled redundancy — to avoid expensive joins.
    - The rule of thumb: normalise to `3NF or BCNF` for a transactional system, then denormalise selectively and deliberately where measurement shows it is needed.
+
+   The types
+   ![Normal forms from 1NF to BCNF shown as increasingly strict nested levels](images/normalization-hierarchy.webp)
+
+   *The practical list is **1NF → 2NF → 3NF → BCNF**, with 4NF (multi-valued dependency) and 5NF (join dependency) rarely needed in practice. Most production schemas stop at 3NF or BCNF. (Diagram: GeeksforGeeks, "Normal Forms in DBMS".)*
 
 9. **Which normalization is related to functional dependency?** *[BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
 
@@ -12613,6 +12648,11 @@ Answer: (Answered in English, as required for IT topics.) The statement is corre
     | Practical choice | The usual target | Used when the residual anomaly matters |
 
     - The practical conclusion: designers normally aim for `3NF`, and go to `BCNF` only when the leftover redundancy causes real problems — accepting that some constraint will then have to be enforced by the application rather than by the schema.
+
+   BCNF কেন কঠোরতর
+   ![The normal-form hierarchy with BCNF as the strictest level inside 3NF](images/normalization-hierarchy.webp)
+
+   *3NF একটি ছাড় দেয় — যদি নির্ভরশীল অ্যাট্রিবিউটটি নিজেই কোনো candidate key-র অংশ হয়, তবে transitive dependency মেনে নেওয়া হয়। **BCNF** সেই ছাড়টুকুও দেয় না: **প্রতিটি নির্ধারককেই candidate key হতে হবে**। তাই প্রতিটি BCNF টেবিল 3NF, কিন্তু প্রতিটি 3NF টেবিল BCNF নয়। (Diagram: GeeksforGeeks, "Normal Forms in DBMS".)*
 
 13. **Why Normalization is used in database? Explain 1^{\text{st}} Normal form using an example.** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 665 (ET: N/A)]*
 
@@ -12982,6 +13022,11 @@ Answer:
     The cost
     - More tables means more `joins`. Normalisation trades query speed for correctness, which is the right trade for a transactional system. Reporting systems and data warehouses often `denormalise` deliberately, and that is a considered decision rather than a design failure.
 
+   Why it is needed
+   ![Nested normal forms from 1NF to BCNF](images/normalization-hierarchy.webp)
+
+   *Three problems normalisation removes: **insertion anomaly** (cannot add a department until a student joins it), **update anomaly** (the same fact stored in many rows must be changed in all of them), **deletion anomaly** (deleting the last student erases the department). (Diagram: GeeksforGeeks, "Normal Forms in DBMS".)*
+
 18. **(i) DBMS কী? একটি Database কে normalize করার পদ্ধতিগুলো বর্ণনা করুন।** *[BPSC Assistant Network Engineer 2020 compact it 953-954 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.)
@@ -13078,6 +13123,11 @@ Answer: (Answered in English, as required for IT topics.)
     );
     ```
     - The mnemonic that summarises steps 1 to 3: every non-key attribute must depend on `the key, the whole key, and nothing but the key`.
+
+   নরমালাইজেশনের ধাপ
+   ![Normal forms arranged as nested levels, each one stricter than the last](images/normalization-hierarchy.webp)
+
+   *পদ্ধতি ধাপে ধাপে — প্রথমে টেবিলকে 1NF-এ আনুন, তারপর partial dependency সরিয়ে 2NF, তারপর transitive dependency সরিয়ে 3NF, প্রয়োজনে BCNF। প্রতিটি ধাপে টেবিল ভাগ হয় এবং **foreign key** দিয়ে সম্পর্ক রক্ষা করা হয়। (Diagram: GeeksforGeeks, "Normal Forms in DBMS".)*
 
 19. **What is normalization? Explain composite key with example.** *[Bangladesh Television Assistant Programmer 2019 compact it 1063 (ET: N/A)]*
 
@@ -13317,6 +13367,11 @@ Answer:
       - Either $X$ is a Super Key, OR
       - $Y$ is a Prime Attribute (a member of any candidate key).
     - Rule of Thumb: Every non-key attribute must depend on "the key, the whole key, and nothing but the key".
+
+   The forms in order
+   ![The normalisation hierarchy from 1NF to BCNF](images/normalization-hierarchy.webp)
+
+   *3NF in one sentence: the table is in 2NF and **no non-key attribute depends on another non-key attribute**. Informally — every non-key column must depend on "the key, the whole key, and nothing but the key". (Diagram: GeeksforGeeks, "Normal Forms in DBMS".)*
 
 ### Off-topic / Misplaced (duplicate ER-diagram question) (1)
 
@@ -14298,6 +14353,11 @@ Answer: A `transaction` is a single logical unit of work made up of one or more 
 
    - Trade-off: strict isolation costs concurrency, which is why NoSQL systems often relax these guarantees to `BASE` (Basically Available, Soft state, Eventual consistency) for scale.
 
+   The four guarantees
+   ![The four ACID properties of a database transaction — atomicity, consistency, isolation and durability — each illustrated with what it guarantees about the transaction](images/acid-properties.webp)
+
+   ***A — Atomicity:** all of the transaction happens or none of it does. **C — Consistency:** the database moves from one valid state to another, with every constraint still satisfied. **I — Isolation:** concurrent transactions do not see each other's half-finished work. **D — Durability:** once committed, the change survives a crash. The classic bank transfer needs all four: debit and credit must happen together, the total must not change, a second transfer must not read the gap between them, and the result must survive a power cut. (Diagram: GeeksforGeeks, "ACID Properties in DBMS".)*
+
 2. **How many process of Transaction complete?** *[BREB Assistant Programmer (AP) 21.02.2025 compact it 1336 (ET: N/A)]*
 
 Answer: A transaction passes through `five` states, from the moment it begins to the moment it ends.
@@ -14398,6 +14458,11 @@ Answer: (Answered in English, as required for IT topics.) `ACID` stands for `Ato
 
    - The four are needed `together`. A bank transfer without atomicity loses money, without consistency produces invalid balances, without isolation lets another transaction read a half-finished transfer, and without durability loses a committed deposit in a power cut.
 
+   ACID-এর চারটি ধর্ম
+   ![The ACID properties — atomicity, consistency, isolation and durability — shown with what each one guarantees](images/acid-properties.webp)
+
+   ***Atomicity** — সব হবে, নয়তো কিছুই হবে না। **Consistency** — লেনদেনের আগে ও পরে ডাটাবেস বৈধ অবস্থায় থাকবে। **Isolation** — একসঙ্গে চলা লেনদেনগুলো একে অপরের অসম্পূর্ণ কাজ দেখবে না। **Durability** — কমিট হয়ে গেলে বিদ্যুৎ চলে গেলেও তথ্য থাকবে। (Diagram: GeeksforGeeks, "ACID Properties in DBMS".)*
+
 4. **(খ) Transaction কী? Transaction Management এর ACID properties সমূহ বর্ণনা করুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 415 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.)
@@ -14451,6 +14516,11 @@ Answer: (Answered in English, as required for IT topics.)
 
    The trade-off worth stating
    - Strict isolation costs concurrency (locks make transactions wait), which is why many distributed/NoSQL systems relax ACID to `BASE` (Basically Available, Soft state, Eventual consistency) for scale — a trade banks cannot accept for financial data.
+
+   প্রতিটি ধর্ম কী নিশ্চিত করে
+   ![Atomicity, consistency, isolation and durability illustrated as the four guarantees a DBMS makes about a transaction](images/acid-properties.webp)
+
+   *Transaction হলো একগুচ্ছ কাজের এমন একটি একক, যা ডাটাবেসের দৃষ্টিতে **অবিভাজ্য**। ACID সেই এককের চারটি প্রতিশ্রুতি। (Diagram: GeeksforGeeks, "ACID Properties in DBMS".)*
 
 5. **Case Study type Database-related problem (Solve: ACID)** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 321 (ET: N/A)]*
 
@@ -14578,6 +14648,11 @@ Answer: The `ACID` properties are the four guarantees a DBMS gives about every t
    Why all four are needed together
    - Drop `atomicity` and money disappears in a crash; drop `consistency` and balances go negative; drop `isolation` and two ATMs withdraw the same funds twice; drop `durability` and a committed deposit is lost in a power cut. No three are sufficient.
    - The cost is performance (mainly from isolation), which is why some distributed systems adopt `BASE` instead — eventual rather than immediate consistency, for availability and scale.
+
+   What keeps the data reliable
+   ![The four ACID properties of transactions with their guarantees](images/acid-properties.webp)
+
+   *Atomicity is enforced by the **log and rollback**, consistency by **constraints and triggers**, isolation by **locking or MVCC**, and durability by **write-ahead logging and flushing to disk at commit**. Each letter has a concrete mechanism behind it. (Diagram: GeeksforGeeks, "ACID Properties in DBMS".)*
 
 7. **(a) What is ACID mean in database system?** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 492 (ET: N/A)]*
 
@@ -14801,6 +14876,11 @@ Answer: The `ACID` properties are the four guarantees a DBMS makes about every t
 
     - The cost is concurrency: strict isolation makes transactions wait for locks. That is why many distributed systems relax ACID to `BASE` — Basically Available, Soft state, Eventual consistency — which is acceptable for a social feed but not for a bank ledger.
 
+   The properties in one picture
+   ![ACID properties shown as four guarantees a transaction makes](images/acid-properties.webp)
+
+   *Remember them by the bank-transfer story — it demonstrates all four in one example. (Diagram: GeeksforGeeks, "ACID Properties in DBMS".)*
+
 11. **A transaction consists of a sequence of query and/or update statements. SQL statement must be required to end the transaction. List the SQL statements, required to end the transaction and also write their functions.** *[Sonali & Janata Bank Officer (IT) 2020 compact it 984-985 (ET: DU)]* *[Bangladesh Bank Recruitment Test 2020 (ET: N/A)]*
 
 Answer: The SQL statements that end a transaction are `COMMIT` and `ROLLBACK`. `SAVEPOINT` and `SET TRANSACTION` are used within one.
@@ -14920,6 +15000,11 @@ Answer: A `transaction` is one logical unit of work — a group of SQL statement
     ```
     - The price of ACID is concurrency, since strict isolation makes transactions wait for locks. That is why many distributed NoSQL systems relax it to `BASE` — Basically Available, Soft state, Eventual consistency — acceptable for a news feed but not for a bank ledger.
 
+   ACID described
+   ![The four ACID guarantees of a database transaction](images/acid-properties.webp)
+
+   *Without **A** you get half-finished transfers; without **C** you get negative balances; without **I** you get lost updates and dirty reads; without **D** a crash erases committed work. (Diagram: GeeksforGeeks, "ACID Properties in DBMS".)*
+
 13. **Describe the ACID properties in a database. When does a deadlock occur and how do you prevent it, in a database?** *[Combined Bank Senior Officer (IT/ICT) 2019 compact it 1116 (ET: DU)]*
 
 Answer: Part 1 — the ACID properties
@@ -14965,6 +15050,15 @@ Answer: Part 1 — the ACID properties
     Detection instead of prevention
     - Most real systems (Oracle, SQL Server, PostgreSQL, MySQL InnoDB) let deadlocks happen and detect them via a `wait-for graph` (node per transaction, edge Ti→Tj when Ti waits on Tj) — a `cycle` means deadlock.
     - The system picks a `victim` (usually least work done), rolls it back and lets others proceed; the application should catch the error and retry.
+
+   ACID, and what happens when transactions collide
+   ![The four ACID properties of a transaction](images/acid-properties.webp)
+
+   *Isolation is the property that concurrency threatens — and the mechanism that enforces it, locking, is what creates deadlock. (Diagram: GeeksforGeeks, "ACID Properties in DBMS".)*
+
+   ![A deadlock in a DBMS, where two transactions each hold a lock the other needs and both wait forever, shown as a cycle in the wait-for graph](images/deadlock-dbms.png)
+
+   *A **deadlock** occurs when transaction T1 holds a lock on A and wants B, while T2 holds B and wants A — a cycle in the **wait-for graph**, and neither can proceed. Handling it: **prevention** (wait-die / wound-wait ordering), **avoidance** (timestamps), or **detection and recovery** — build the wait-for graph, find the cycle, and abort the cheapest victim. (Diagram: GeeksforGeeks, "Deadlock in DBMS".)*
 
 14. **Describe the ACID properties of database.** *[Bangladesh Development Bank Senior Officer (IT) 2017 compact it 1219 (ET: N/A)]*
 
@@ -15030,6 +15124,11 @@ Answer:
     - 4. Durability (Survivability of Committed Data):
       - Once a transaction successfully commits, its changes are permanently written to non-volatile secondary storage and will survive subsequent power outages, hardware failures, or system crashes.
       - Managed by: Recovery Manager using write-ahead logging (WAL) and checkpointing.
+
+   ACID in context
+   ![The four ACID properties guaranteeing reliable database transactions](images/acid-properties.webp)
+
+   *ACID is what distinguishes a database from a file. A file system will happily leave you with half a write; a transactional database will not. (Diagram: GeeksforGeeks, "ACID Properties in DBMS".)*
 
 ## Relational Data Model & ER Relationships (14)
 
@@ -15821,6 +15920,11 @@ Answer:
    - An index helps only if the query actually uses the indexed column in its `WHERE`, `JOIN` or `ORDER BY`. Writing `WHERE UPPER(name) = 'KARIM'` usually prevents the index on `name` from being used at all.
    - Indexing a column with very few distinct values (such as gender) rarely helps, because the database still ends up reading most of the table.
 
+   Why an index is fast
+   ![A B-tree index structure in which each node holds several sorted keys and pointers to child nodes, keeping every leaf at the same depth so any key is found in a few disk reads](images/btree-structure.png)
+
+   *Without an index the engine performs a **full table scan** — every row read from disk. With a B+ tree index the keys are sorted and the tree is shallow and wide, so even a million-row table is reached in three or four node reads. The cost is extra storage and slower **writes**, because every insert, update and delete must maintain the index too. (Diagram: GeeksforGeeks, "Introduction of B-Tree".)*
+
 2. **Briefly describe primary key, foreign key and indexing in relational database and their relationship. Do you think database indexing always makes applications faster? Explain your answer.**
 
    Answer: These three work together but do different jobs: keys are about **correctness**, indexing is about **speed**.
@@ -15911,6 +16015,15 @@ Answer:
    Points to note
    - Index-এর গুণ বিচার করা হয় পাঁচটি দিক দিয়ে: `access type` (কী ধরনের খোঁজা সমর্থন করে), `access time`, `insertion time`, `deletion time` এবং `space overhead`।
 
+   ইনডেক্সিং ও হ্যাশিং
+   ![A B-tree index with sorted keys spread across balanced nodes](images/btree-structure.png)
+
+   ***Indexing (B+ tree)** — কী-গুলো সাজানো থাকে, তাই সমান (`=`) ও পরিসর (`BETWEEN`, `>`) দুই ধরনের অনুসন্ধানেই কাজ করে; খরচ O(log n)। (Diagram: GeeksforGeeks, "Introduction of B-Tree".)*
+
+   ![Query processing stages from parsing through optimisation to evaluation](images/query-processing.webp)
+
+   ***Hashing** — হ্যাশ ফাংশন সরাসরি ঠিকানা দেয়, তাই সমান (`=`) খোঁজায় গড়ে **O(1)**; কিন্তু সাজানো নয় বলে পরিসর অনুসন্ধানে একেবারেই কাজে লাগে না। তাই primary key lookup-এ hashing, আর range query-তে B+ tree। (Diagram: GeeksforGeeks, "Query Processing in DBMS".)*
+
 4. **How does index tuning help in improving query performance?** *[BDCCL Assistant Manager (Cloud) 14.10.2022 compact it 747 (ET: N/A)]*
 
    Answer: `Index tuning` means reviewing which indexes a database actually has, and adjusting them so the real workload runs faster. An index is not free — it speeds up reads but slows down writes — so tuning is about finding the right balance for the queries that actually run.
@@ -15944,6 +16057,15 @@ Answer:
    Points to note
    - **More indexes is not better.** A table with ten indexes may read quickly but write very slowly, and on a transaction-heavy system that is the wrong trade.
    - An index is ignored if the query hides the column inside a function — `WHERE YEAR(join_date) = 2024` usually cannot use an index on `join_date`, while `WHERE join_date >= '2024-01-01' AND join_date < '2025-01-01'` can.
+
+   What tuning actually changes
+   ![A balanced B-tree index with keys distributed across its nodes](images/btree-structure.png)
+
+   *Index tuning means matching the indexes to the real workload: adding a **composite index** in the same column order the query filters, removing indexes nobody uses (each one taxes every write), and using **covering indexes** so the query is answered from the index alone without touching the table. (Diagram: GeeksforGeeks, "Introduction of B-Tree".)*
+
+   ![The stages of query processing: parsing and translation, optimisation into an execution plan, and evaluation against the stored data](images/query-processing.webp)
+
+   *The optimiser is what chooses between an index scan and a full scan — tuning works by giving it better options and better statistics. (Diagram: GeeksforGeeks, "Query Processing in DBMS".)*
 
 5. **Construct a B+ tree index structure on emp_id for the given relation employee as shown below with n=4.** *[Titas Gas Assistant Engineer (CSE) 2021 compact it 824 (ET: BUET)]*
 
@@ -16039,6 +16161,11 @@ Answer:
 
    Points to note
    - Index quality is judged on five measures: `access types` supported, `access time`, `insertion time`, `deletion time` and `space overhead`.
+
+   What an index is
+   ![A B-tree with multiple keys per node and all leaves at the same level](images/btree-structure.png)
+
+   *An index is a separate, ordered structure mapping key values to row locations — the book's index rather than the book. Use it on columns that appear in **WHERE**, **JOIN** and **ORDER BY**; avoid it on columns with very few distinct values, and on tables that are written far more often than read. (Diagram: GeeksforGeeks, "Introduction of B-Tree".)*
 
 7. **(খ) Database এর ক্ষেত্রে Indexing এর কার্যকারিতা বর্ণনা করুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1096 (ET: N/A)]*
 
@@ -16170,6 +16297,11 @@ Answer:
    Points to note
    - The book analogy is exact: an index is the **contents page**, pointing to where things are without reordering the pages themselves.
    - An index on a column with very few distinct values (such as gender) usually does not help, because the database still ends up reading most of the table.
+
+   The purpose
+   ![A B-tree index keeping keys sorted across shallow, wide nodes](images/btree-structure.png)
+
+   *In a **B+ tree** — the form databases actually use — all the data pointers live in the **leaves**, and the leaves are chained together. That is what makes range queries (`BETWEEN`, `>`, `ORDER BY`) efficient: find the start, then walk the leaf chain. (Diagram: GeeksforGeeks, "Introduction of B-Tree".)*
 
 10. **How hashtable is used in database?** *[DESCO Assistant Engineer (CSE) 2016 compact it 1267 (ET: N/A)]*
 
@@ -18014,6 +18146,11 @@ Answer:
     Points to note
     - বাস্তবে দুটি একসাথে ব্যবহার করা হয় — একে `hybrid` বলা হয়। যেমন Customer টেবিল শহর অনুসারে fragment করা, আর প্রতিটি fragment-এর একটি কপি প্রধান কার্যালয়ে রাখা।
 
+   Fragmentation across sites
+   ![A database divided into fragments stored at different sites of a distributed system](images/distributed-db.webp)
+
+   *Three kinds: **horizontal** fragmentation splits by **rows** (all Dhaka customers at the Dhaka site); **vertical** splits by **columns** (payroll columns in one place, contact columns in another); **mixed** combines both. The rule is that the original relation must be reconstructable — by UNION for horizontal, by JOIN on the key for vertical. (Diagram: GeeksforGeeks, "Distributed Database System".)*
+
 3. **What is distributed database?** *[Sonali & Janata Bank Ltd. Assistant Database Administrator 2022 compact it 660 (ET: N/A)]*
 
     Answer: A `distributed database system (DDBS)` is a collection of databases spread across **different physical locations** and connected by a network. The data is stored at multiple sites but **appears to users as a single database**.
@@ -18055,6 +18192,11 @@ Answer:
 
     Points to note
     - The defining property is `transparency`: the user writes an ordinary SQL query and does not know, or need to know, which site actually holds the rows.
+
+   A database spread across sites
+   ![A distributed database in which the data is split across several sites connected by a network, each site running its own DBMS while the whole appears to the user as one database](images/distributed-db.webp)
+
+   *A distributed database stores data on **several machines**, often in different locations, while presenting a **single logical database** to the user. Benefits: data sits near the users who need it, a failed site does not take the system down, and capacity grows by adding sites. Costs: much harder concurrency control, distributed commit, and keeping replicas consistent. (Diagram: GeeksforGeeks, "Distributed Database System".)*
 
 4. **Which of the following distributed database system over centralized database system? (a) Software cost (b) Software complexity (c) Slow response (d) Modular growth** *[BCC Assistant Programmer 12.02.2021 compact it 812 (ET: BUET)]*
 
@@ -18112,6 +18254,11 @@ Answer:
    - Query processing and optimisation that considers network cost, not just local cost.
    - Fault tolerance — the system can keep working even if one site goes down, especially when data is replicated.
    - Security and access control enforced consistently across all sites.
+
+   The distributed model
+   ![Data fragments distributed across multiple networked sites, each with its own local DBMS, presented as one database](images/distributed-db.webp)
+
+   *Transparency is the goal: the user should not need to know **where** data lives (location transparency), **how** it is split (fragmentation transparency) or **how many copies** exist (replication transparency). (Diagram: GeeksforGeeks, "Distributed Database System".)*
 
 ## Database Design & Data Types (3)
 
@@ -18350,6 +18497,11 @@ Answer:
    - NewSQL is not free of cost: it carries **more operational complexity** than a traditional single-server SQL database, and some SQL features may be limited or behave differently in a distributed setting.
    - The simplest way to state the relationship in an exam: **NoSQL dropped ACID to gain scale; NewSQL went back for ACID while keeping the scale.**
 
+   What NewSQL is trying to do
+   ![The CAP theorem's three guarantees — consistency, availability and partition tolerance — of which any distributed system can satisfy only two](images/cap-theorem.webp)
+
+   *Relational databases scale **vertically** and struggle with very large distributed workloads; NoSQL scales out but gives up joins and strong consistency. **NewSQL** aims at both — the horizontal scalability of NoSQL with the ACID guarantees and SQL interface of a relational system (Google Spanner, CockroachDB, VoltDB). (Diagram: GeeksforGeeks, "CAP Theorem".)*
+
 2. **Write difference between relational database and NoSQL database.** *[Sonali Bank Ltd. Officer IT 2021 compact it 909 (ET: N/A)]*
 
     Answer: The two families are built on different assumptions. `SQL` (relational) databases put **consistency and structure** first; `NoSQL` databases put **scale and flexibility** first.
@@ -18391,6 +18543,11 @@ Answer:
     Points to note
     - A bank cannot use "eventually consistent" for account balances — two people must never both withdraw the last Tk 1,000. That single requirement is why core banking stays relational.
     - Many large systems use **both**: a relational database for transactions, and a NoSQL store for the session cache, logs or recommendation data.
+
+   Where each model gives way
+   ![The CAP theorem triangle showing consistency, availability and partition tolerance, with the rule that a distributed system can guarantee only two of the three](images/cap-theorem.webp)
+
+   *The **CAP theorem** is why the two families differ. A relational database chooses **consistency** and gives ACID, fixed schemas, SQL and joins — ideal for banking. A NoSQL store usually chooses **availability** and gives BASE semantics, flexible or schema-less documents, horizontal scaling and no joins — ideal for huge, fast-changing, loosely structured data. Neither is better; they sit on different corners of the triangle. (Diagram: GeeksforGeeks, "CAP Theorem".)*
 
 ## Database Connectivity (JDBC) (2)
 
