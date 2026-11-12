@@ -83,6 +83,15 @@ Answer: Quick sort is a divide-and-conquer sorting algorithm. It picks one eleme
    - Worst case `O(n²)` — the pivot is always the smallest or largest element, so one side is empty, giving `T(n) = T(n−1) + n`. This is exactly what happens on an already sorted array with a first- or last-element pivot.
    - Space: `O(log n)` for the recursion stack when partitions are balanced, `O(n)` when they are skewed. Quick sort is not stable.
 
+   How Quick Sort partitions the array
+   ![Quick sort partitioning an array around a pivot, moving every element smaller than the pivot to its left and every larger element to its right, with the pivot finishing in its final sorted position](images/quick-sort-partition-gfg.webp)
+
+   *One partition pass puts the pivot where it belongs for ever, and splits the rest into "smaller" and "larger". Nothing crosses that line again. (Diagram: GeeksforGeeks, "Quick Sort".)*
+
+   ![The recursion tree of quick sort, each partition splitting the array into two smaller subarrays which are partitioned again until single elements remain](images/quick-sort-recursion-gfg.webp)
+
+   *Balanced splits give a recursion depth of log n and **O(n log n)**; a pivot that is always the smallest or largest element gives depth n and the **O(n²)** worst case — which is exactly what happens on already-sorted data with a first-element pivot. (Diagram: GeeksforGeeks, "Quick Sort".)*
+
 3. **Write the Best case, worst case and average case time complexity for the following sorting algorithms.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1365 (ET: BUET)]*
 
 | Algorithms | Best Case | Worst Case | Average Case |
@@ -137,6 +146,11 @@ Answer: Quick sort selects a pivot, partitions the array so that smaller element
    - Median-of-three (first, middle, last) pivot, which is close to ideal but adds a little overhead.
    - Introsort switches to heap sort once recursion goes too deep.
 
+   The partition step
+   ![An array being partitioned around a chosen pivot, smaller values collected on the left and larger values on the right](images/quick-sort-partition-gfg.webp)
+
+   *Quick sort degrades to O(n²) when the partitions are maximally unbalanced — sorted or reverse-sorted input with a naive pivot choice. Randomising the pivot, or taking the median of three, makes that case vanishingly unlikely. (Diagram: GeeksforGeeks, "Quick Sort".)*
+
 5. **(b) Write down the selection sort algorithm. Find out the best case, average case, and worst case time completely.** *[Cadet College (Combined) Lecturer ICT 11.05.2025 compact it 1448 (ET: N/A)]*
 
 Answer: Selection sort repeatedly finds the smallest element in the unsorted part and places it at the front of that part.
@@ -163,6 +177,11 @@ Answer: Selection sort repeatedly finds the smallest element in the unsorted par
    - Swaps: only `n−1`, the fewest among the simple sorts, which makes it useful when writing to memory is expensive.
    - Space complexity `O(1)` — it sorts in place. It is not a stable sort, because a swap can jump an equal element over another.
 
+   Selection sort
+   ![Selection sort scanning the unsorted part of the array for the smallest element and swapping it into the next position of the sorted part](images/selection-sort-gfg.webp)
+
+   *Find the minimum of the unsorted region, swap it to the front of that region, repeat. The number of comparisons is fixed at n(n−1)/2 no matter how the data is arranged — so best, average and worst are all **O(n²)**. Its one advantage is that it performs at most **n−1 swaps**. (Diagram: GeeksforGeeks, "Selection Sort".)*
+
 6. **Sort the following array using Insertion sort. 14, 33, 27, 10, 35, 19, 48, 44.** *[BREB Assistant Programmer (AP) 21.02.2025 compact it 1334 (ET: N/A)]*
 
 Answer: Insertion sort takes one element at a time and inserts it into its correct place among the elements already sorted on its left.
@@ -182,6 +201,11 @@ Answer: Insertion sort takes one element at a time and inserts it into its corre
    Final answer
    - Sorted array: `10, 14, 19, 27, 33, 35, 44, 48`
    - In passes 4 and 6 the key was already larger than everything on its left, so no shifting was needed. That is why insertion sort reaches `O(n)` on nearly sorted data.
+
+   Insertion sort
+   ![Insertion sort taking the next element and shifting the larger sorted elements one place right to open a gap for it, like arranging playing cards in the hand](images/insertion-sort-gfg.png)
+
+   *Exactly how a card player sorts a hand: pick the next card and slide it back past every larger card already held. Best case on nearly-sorted data is **O(n)**, worst case **O(n²)** — which is why it is used as the base case inside fast hybrid sorts. (Diagram: GeeksforGeeks, "Insertion Sort".)*
 
 7. **Sort this array using merge sort 12, 45, 23, 6, 80, 20.** *[DPDC Assistant Engineer (CSE) 17.10.2025 compact it 1453 (ET: N/A)]*
 
@@ -240,6 +264,15 @@ Answer: **Merge sort** is a **divide-and-conquer** algorithm. It splits the arra
    - Merge sort is **stable** — equal elements keep their original order — because the merge takes from the **left** half when the two fronts are equal (`<=`).
    - It is **not in place**: the `O(n)` extra array is its main cost, and the reason quick sort is usually faster in practice.
    - It is the right choice for **linked lists** (no extra array needed) and for **external sorting** of data too large for memory.
+
+   Merge sort, divide and then combine
+   ![Merge sort dividing an array in half repeatedly until single elements remain](images/merge-sort-divide-gfg.webp)
+
+   ***Divide* — keep halving until every piece holds one element, which is trivially sorted. (Diagram: GeeksforGeeks, "Merge Sort".)*
+
+   ![The merge phase of merge sort, combining pairs of sorted subarrays into larger sorted arrays until the whole array is sorted](images/merge-sort-final-gfg.webp)
+
+   ***Conquer* — merge the sorted pieces back in pairs. Merging two sorted lists of total length n takes exactly n comparisons at most, and there are log n levels, giving **O(n log n)** in every case. (Diagram: GeeksforGeeks, "Merge Sort".)*
 
 8. **What is the worst-case time and space complexity of quicksort? Briefly explain how this worst-case behavior can occur.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 428 (ET: BIBM)]*
 
@@ -306,6 +339,11 @@ Answer: Quick sort reaches `O(n²)` in the worst case because the partition step
 
    - Compare with the best case, where a balanced split gives depth `log n` and total cost `O(n log n)`.
    - Remedy: randomised pivot or median-of-three pivot selection.
+
+   Why the worst case is quadratic
+   ![The recursion tree of quick sort showing how each level splits the array, with unbalanced splits producing a deep, narrow tree](images/quick-sort-recursion-gfg.webp)
+
+   *If every partition peels off just one element, the tree has **n** levels instead of log n, and each level still costs O(n) comparisons — hence n × n. (Diagram: GeeksforGeeks, "Quick Sort".)*
 
 10. **In a quicksort algorithm taking the first element as a pivot element. Now Analyze the time complexity of the quicksort algorithm when all services of the quicks sort algorithm are already sorted.** *[Bangladesh Oil Gas Mineral Corporation (PetroBangla) Assistant Manager (CSE/IT) 31.06.2024 compact it 1455 (ET: BUET)]*
 
@@ -443,6 +481,11 @@ Answer: The recurrence comes directly from the three steps of divide and conquer
     - The recursion tree has `log₂ n` levels, and each level performs `O(n)` merge work.
     - Total `= n × log₂ n`, so `T(n) = O(n log n)`.
     - By the Master Theorem with `a = 2, b = 2, f(n) = n`: `n^(log_b a) = n¹ = n = f(n)`, which is Case 2 and gives `Θ(n log n)`.
+
+   Where the recurrence comes from
+   ![An array being split in half at each level of merge sort until single elements are reached](images/merge-sort-divide-gfg.webp)
+
+   *T(n) = 2T(n/2) + n reads straight off the picture: **2** subproblems of size **n/2** (the two halves), plus **n** work to merge them. The tree has log n levels, each costing n, so the total is n log n. (Diagram: GeeksforGeeks, "Merge Sort".)*
 
 14. **Sort the following data using merge sort. Also mention best and worst case of the algorithm.** *[BIWTA Assistant Engineer (CSE) 24.02.2023 compact it 459 (ET: BUET)]*
 
@@ -739,6 +782,11 @@ Answer: The data list was not printed with the question, so `38, 27, 43, 3, 9, 8
     - The `O(n)` best case exists **only** with the `swapped` flag. Without it, even a sorted array costs `O(n²)`.
     - It is the slowest of the common sorts and is taught for its clarity, not for use. Insertion sort is better on nearly sorted data, and selection sort does fewer writes.
 
+   প্রতিটি পাসে যা ঘটে
+   ![Bubble sort passes, each one pushing the next largest element into its final position at the end of the array](images/bubble-sort-gfg.webp)
+
+   *প্রথম পাসে n−1টি তুলনা, দ্বিতীয় পাসে n−2টি … মোট n(n−1)/2 — তাই Time Complexity **O(n²)**, Space **O(1)**। (Diagram: GeeksforGeeks, "Bubble Sort".)*
+
 21. **(a) Compaire and contrast between Quick sort and Merge sort in terms of their time and space complexity.** *[BPSC Workshop Maintenance Engineer (CSE) 2021 compact it 793 (ET: N/A)]*
 
 Answer: Both are divide-and-conquer sorts with `O(n log n)` average time, but they differ sharply in worst case and memory use.
@@ -827,6 +875,15 @@ Answer: Quick sort is implemented with a partition routine plus recursion.
     - Space `O(log n)` average, `O(n)` worst, from the recursion stack.
     - It sorts in place but is not stable.
 
+   Quick sort in two pictures
+   ![Partitioning an array around a pivot so that smaller elements fall left and larger ones right](images/quick-sort-partition-gfg.webp)
+
+   *Step 1 — partition: choose a pivot and split. (Diagram: GeeksforGeeks, "Quick Sort".)*
+
+   ![The recursive calls of quick sort splitting each subarray again until the pieces are of size one](images/quick-sort-recursion-gfg.webp)
+
+   *Step 2 — recurse on both halves. Average **O(n log n)**, worst **O(n²)**, extra space only **O(log n)** for the call stack, which is why it is the fastest in-place sort in practice. (Diagram: GeeksforGeeks, "Quick Sort".)*
+
 24. **Analize and compare the Quick-sort and Merge-sort algorithms in term of their time and space complexity.** *[BPSC Assistant Programmer (Ministry of Health) 2021 compact it 915 (ET: N/A)]*
 
 
@@ -911,6 +968,11 @@ Answer:
     - Time: best `O(n)` on sorted data, average and worst `O(n²)`. Space `O(1)`.
     - It is a stable, in-place sort and performs very well on small or nearly sorted arrays, which is why library sorts switch to it for small partitions.
 
+   The shifting idea
+   ![An element being inserted into its correct place in the already-sorted left part of the array, with larger elements shifted right](images/insertion-sort-gfg.png)
+
+   *The left part of the array is always sorted; each step grows it by one. (Diagram: GeeksforGeeks, "Insertion Sort".)*
+
 26. **Bubble Sort কীভাবে কাজ করে উদাহরণসহ বুঝিয়ে লিখুন?** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1021 (ET: N/A)]*
 
 
@@ -959,6 +1021,11 @@ Answer:
     - Bubble sort is **stable**, because it swaps only on a **strict** `>` — equal elements never cross each other.
     - The number of **swaps equals the number of inversions** in the input. That is a useful check on any trace.
     - It is the slowest common sort and is taught for clarity, not for use: insertion sort beats it on nearly sorted data, and selection sort does far fewer writes.
+
+   বাবল সর্ট কীভাবে কাজ করে
+   ![Bubble sort comparing each adjacent pair of elements and swapping them when they are out of order, so the largest element bubbles to the end on every pass](images/bubble-sort-gfg.webp)
+
+   *প্রতিটি পাসে পাশাপাশি দুটি উপাদান তুলনা করে দরকার হলে অদলবদল করা হয়, ফলে সবচেয়ে বড় উপাদানটি "বুদবুদের" মতো শেষ প্রান্তে চলে যায়। n−1 পাসে কাজ শেষ হয়; জটিলতা **O(n²)**, তবে একটি পাসে কোনো swap না হলে থেমে গেলে best case **O(n)**। (Diagram: GeeksforGeeks, "Bubble Sort".)*
 
 27. **Selection Sort টেকনিক ব্যবহার করে নিম্নোক্ত ডাটা গুলোকে সর্টিং করুন। 45, 72, 80, 65, 84, 52, 37** *[NWPGCL Assistant Manager(ICT) 2020 compact it 1039-1040 (ET: DPI)]*
 
@@ -1055,6 +1122,11 @@ Answer:
     - The `O(n)` best case exists **only** because of the `swapped` flag. The textbook version without it is `O(n²)` even on sorted input.
     - The number of swaps always equals the number of **inversions** in the input — a quick way to check your trace.
 
+   বাবল সর্টের নীতি
+   ![Adjacent elements being compared and swapped in bubble sort until the largest value reaches the end of the array](images/bubble-sort-gfg.webp)
+
+   *মূল ধারণা একটিই — **পাশাপাশি জোড়া তুলনা করো, উল্টো থাকলে বদলে দাও**। (Diagram: GeeksforGeeks, "Bubble Sort".)*
+
 29. **(ক) নিম্নের সংখ্যাগুলোকে ঊর্ধ্বক্রমানুসারে সাজানোর জন্য Bubble Sort কিভাবে কাজ করবে তা ধাপে ধাপে প্রদর্শন করুন। 5, 8, 3, 6, 2** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1087 (ET: N/A)]*
 
 
@@ -1147,6 +1219,11 @@ Answer:
     - In its basic array form it is **not stable**, because a long swap can carry an equal element past another. A linked-list version that moves nodes instead of swapping values **is** stable.
     - **Heap sort** is the efficient version of the same idea: it uses a heap to find the maximum in `O(log n)` instead of `O(n)`, giving `O(n log n)` overall.
 
+   সিলেকশন সর্টের ধাপ
+   ![The smallest remaining element being selected and swapped into its correct position in each pass of selection sort](images/selection-sort-gfg.webp)
+
+   *প্রতিটি পাসে বাকি অংশের **সবচেয়ে ছোট** উপাদানটি খুঁজে এনে সামনে বসানো হয়। তুলনার সংখ্যা সব ক্ষেত্রেই একই, তাই তিনটি কেসেই **O(n²)**। (Diagram: GeeksforGeeks, "Selection Sort".)*
+
 31. **(খ) ৭ জন ছাত্রের পরীক্ষার প্রাপ্ত Marks দেওয়া আছে: 45, 72, 80, 65, 84, 52, 37 Selection short ব্যবহার করে নম্বরগুলো নিম্নক্রমানুযায়ী সাজানোর প্রক্রিয়া ধাপে ধাপে লিখুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1088 (ET: N/A)]*
 
 
@@ -1218,6 +1295,15 @@ Answer: Heap sort first turns the array into a max-heap, then repeatedly moves t
     - Building the heap costs `O(n)`; the `n` extract-max steps cost `O(log n)` each, so total time is `O(n log n)` in every case.
     - Space `O(1)` — it sorts in place, but it is not stable.
 
+   হিপ সর্ট
+   ![A heap shown both as a complete binary tree and as the flat array that stores it, with the parent-child index relationship marked](images/heap-sort-array-tree-gfg.webp)
+
+   *প্রথমে পুরো অ্যারেকে একটি **max heap**-এ রূপান্তর করা হয়; তখন সবচেয়ে বড় উপাদানটি root-এ থাকে। (Diagram: GeeksforGeeks, "Heap Sort".)*
+
+   ![The root of a max heap being swapped with the last element, the heap size reduced by one and the new root sifted down to restore the heap property](images/heap-sort-remove-max-gfg.webp)
+
+   *এরপর root-কে শেষ উপাদানের সঙ্গে অদলবদল করে হিপের আকার এক কমিয়ে আবার heapify করা হয় — এভাবে প্রতিবার সবচেয়ে বড় উপাদান নিজের জায়গায় বসে যায়। জটিলতা **O(n log n)**, বাড়তি মেমরি **O(1)**। (Diagram: GeeksforGeeks, "Heap Sort".)*
+
 33. **Describe four types sorting algorithm with example.** *[Combined Bank Senior Officer (IT/ICT) 2019 compact it 1114-1115 (ET: DU)]*
 
 Answer:
@@ -1243,6 +1329,23 @@ Answer:
     - Time `O(n log n)` in all cases, space `O(n)`, stable.
 
     - A fifth commonly asked one is quick sort — average `O(n log n)`, worst `O(n²)`, in place but not stable.
+
+   Four sorts at a glance
+   ![Bubble sort swapping adjacent out-of-order elements](images/bubble-sort-gfg.webp)
+
+   ***Bubble** — compare neighbours, swap, repeat. O(n²). (Diagram: GeeksforGeeks, "Bubble Sort".)*
+
+   ![Selection sort choosing the smallest remaining element each pass](images/selection-sort-gfg.webp)
+
+   ***Selection** — pick the minimum, swap it forward. O(n²), fewest swaps. (Diagram: GeeksforGeeks, "Selection Sort".)*
+
+   ![Merge sort dividing the array and merging the sorted halves](images/merge-sort-gfg.webp)
+
+   ***Merge** — divide, sort, merge. O(n log n) always, O(n) extra space, stable. (Diagram: GeeksforGeeks, "Merge Sort".)*
+
+   ![Quick sort partitioning the array around a pivot](images/quick-sort-gfg.webp)
+
+   ***Quick** — partition round a pivot, recurse. O(n log n) average, in place, fastest in practice. (Diagram: GeeksforGeeks, "Quick Sort".)*
 
 34. **Sorting the value with radix sort: 608, 5, 768, 298, 576, 975, 90, 80** *[DESCO Assistant Engineer (CSE) 2019 compact it 1117-1118 (ET: BUET)]*
 
@@ -1288,6 +1391,11 @@ Answer: Radix sort sorts one digit at a time, starting from the least significan
     - Sorted list: `5, 80, 90, 298, 576, 608, 768, 975`
     - Time complexity `O(n × k)`, where `k` is the number of digits; auxiliary space `O(n + b)` where `b` is the base (10 here).
     - The bucket sort used in each pass must be stable, otherwise the ordering fixed by earlier passes would be destroyed.
+
+   Radix sort
+   ![Radix sort distributing numbers into buckets by their least significant digit, collecting them, and repeating for each more significant digit until the list is sorted](images/radix-sort-gfg.png)
+
+   *Sort by the **ones** digit, then the **tens**, then the **hundreds** — and because each pass is stable, the earlier ordering survives. With d digits and a stable counting sort per pass the cost is **O(d·(n+k))**, which beats O(n log n) when d is small. (Diagram: GeeksforGeeks, "Radix Sort".)*
 
 35. **(a) Write down the Merge sort algorithm. What is the time complexity of this algorithm?** *[BPSC Assistant Programmer (CSE) 2019 compact it 1125-1127 (ET: N/A)]*
 
@@ -1350,6 +1458,15 @@ Answer: Radix sort sorts one digit at a time, starting from the least significan
     - **Stability** comes from one character: using `<=` in the merge comparison takes from the **left** half when the two fronts are equal, so equal elements keep their original order. Changing it to `<` destroys stability.
     - It is **not in place** — the `O(n)` temporary array is its main cost. But for a **linked list** no extra array is needed, so merge sort is the standard way to sort a linked list.
     - It is also the basis of **external sorting** for data too large to fit in memory, and of **Timsort**, used by Python and Java.
+
+   The two phases
+   ![Merge sort recursively dividing the array into halves](images/merge-sort-divide-gfg.webp)
+
+   *Divide to the bottom first. (Diagram: GeeksforGeeks, "Merge Sort".)*
+
+   ![Sorted subarrays being merged upward into one fully sorted array](images/merge-sort-final-gfg.webp)
+
+   *Then merge upward. Merge sort is **stable** and always O(n log n), but needs **O(n)** extra space — that trade-off is the usual exam point against quick sort. (Diagram: GeeksforGeeks, "Merge Sort".)*
 
 36. **Marge sort Algorithm ব্যবহার করে নিম্নের Data গুলো sorting করুন। [3, 13, 25, 7, 15, 2, 5, 35]** *[NPCBL Junior Technical Engineer 2019 compact it 1148 (ET: BUET)]*
 
@@ -1433,6 +1550,15 @@ Answer: Radix sort sorts one digit at a time, starting from the least significan
       /
      22
     ```
+
+   Building the heap
+   ![A heap drawn as a complete binary tree alongside the array that holds it, with children of index i at 2i+1 and 2i+2](images/heap-sort-array-tree-gfg.webp)
+
+   *Insert the numbers in order, then heapify from the last internal node upward. The array form is what makes heap sort in-place. (Diagram: GeeksforGeeks, "Heap Sort".)*
+
+   ![Removing the maximum from a heap by swapping root and last element, then sifting the new root down](images/heap-sort-remove-max-gfg.webp)
+
+   *Each extraction costs O(log n), and there are n of them. (Diagram: GeeksforGeeks, "Heap Sort".)*
 
 38. **Analyze the following C function and determine its Big O Time Complexity and Space Complexity. Explain your reasoning.** *[Dhaka Power Distribution Company (DPDC) Post: Junior Assistant Manager Exam Taker: BUET Date: 27.06.2025 [bitbox it book 83-84]]*
 ```c
@@ -1558,6 +1684,11 @@ Answer: DFS beats BFS in several situations, mainly because it uses far less mem
    - BFS always finds the shortest path in an unweighted graph; DFS does not.
    - BFS is safer on a very deep or infinite graph, since DFS can descend forever.
    - BFS is better when the target is close to the source.
+
+   Why DFS is often cheaper
+   ![Depth-first traversal of a graph, following one branch to its end before returning to try another](images/dfs-graph-gfg.webp)
+
+   *DFS keeps only the current path on the stack, so its memory is proportional to the **depth**; BFS must hold a whole level in the queue, so its memory is proportional to the **width**, which grows exponentially in a branching graph. DFS is also the natural fit for cycle detection, topological sort and connected components. (Diagram: GeeksforGeeks, "Depth First Search or DFS for a Graph".)*
 
 2. **Write an Algorithm to detect a cycle in a directed graph.** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1336 (ET: N/A)]*
 
@@ -1693,6 +1824,15 @@ Answer:
 
    - Both visit every vertex and edge once, so the time is identical. The real difference is memory use and the order in which nodes are discovered.
 
+   BFS ও DFS পাশাপাশি
+   ![Breadth-first search visiting all the neighbours of the start vertex before moving outward level by level, using a queue](images/bfs-graph-gfg.webp)
+
+   ***BFS** — স্তরে স্তরে (level by level) ছড়ায়, **Queue** ব্যবহার করে। ওজনহীন গ্রাফে সবচেয়ে কম ধাপের পথ খুঁজে দেয়। (Diagram: GeeksforGeeks, "Breadth First Search or BFS for a Graph".)*
+
+   ![Depth-first search following one path as deep as possible before backtracking, using a stack or recursion](images/dfs-graph-gfg.webp)
+
+   ***DFS** — এক পথ ধরে যতদূর যাওয়া যায় গিয়ে তারপর পিছিয়ে এসে অন্য পথ ধরে, **Stack**/recursion ব্যবহার করে। চক্র শনাক্তকরণ ও টপোলজিক্যাল সর্টে কাজে লাগে। (Diagram: GeeksforGeeks, "Depth First Search or DFS for a Graph".)*
+
 6. **অথবা, (ক) BFS অ্যালগরিদম উদাহরণসহ ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 622 (ET: N/A)]*
 
 Answer: BFS explores a graph level by level. It visits the source, then all its neighbours, then all of their neighbours, using a queue to remember what to visit next.
@@ -1729,6 +1869,11 @@ Answer: BFS explores a graph level by level. It visits the source, then all its 
    - Time `O(V + E)`, space `O(V)`.
    - A vertex is marked visited at the moment it is enqueued, not when it is dequeued. Skipping that causes duplicates in the queue.
    - Because BFS reaches nodes in increasing order of edge count, it gives the shortest path in an unweighted graph.
+
+   BFS কীভাবে এগোয়
+   ![Breadth-first search visiting the source, then all its neighbours, then their unvisited neighbours, level by level](images/bfs-graph-gfg.webp)
+
+   *শুরুর নোডটি queue-তে রাখুন → queue থেকে একটি নোড বের করে visited চিহ্ন দিন → তার অদেখা প্রতিবেশীদের queue-তে ঢোকান → queue খালি না হওয়া পর্যন্ত চালিয়ে যান। জটিলতা **O(V + E)**। (Diagram: GeeksforGeeks, "Breadth First Search or BFS for a Graph".)*
 
 7. **(খ) Node A থেকে শুরু করে নিম্নোক্ত গ্রাফটির DFS Traversal লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 622 (ET: N/A)]*
 
@@ -1821,6 +1966,15 @@ Answer:
    - Both are `O(V + E)` on an **adjacency list** and `O(V²)` on an **adjacency matrix**, because listing one vertex's neighbours then costs `V` steps.
    - **Iterative Deepening DFS** combines the two: DFS's low memory with BFS's shortest-path guarantee, at the cost of repeating the shallow levels.
 
+   The two traversals
+   ![Breadth-first search expanding outward one level at a time from the source vertex](images/bfs-graph-gfg.webp)
+
+   ***BFS** uses a **queue** and explores by distance, so the first time it reaches a vertex it has used the fewest edges. Space O(width of the graph). (Diagram: GeeksforGeeks, "Breadth First Search or BFS for a Graph".)*
+
+   ![Depth-first search descending as far as possible along each branch before backtracking](images/dfs-graph-gfg.webp)
+
+   ***DFS** uses a **stack** (or recursion) and explores by depth. Space O(depth), which is usually much smaller — that is DFS's main advantage. (Diagram: GeeksforGeeks, "Depth First Search or DFS for a Graph".)*
+
 9. **(b) What are the main limitation of Depth First Search (DFS)? Is there any way to solve these issues?** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (CSE) 13.09.2022 compact it 687 (ET: N/A)]*
 
 Answer:
@@ -1838,6 +1992,11 @@ Answer:
    - Choosing the right limit — use Iterative Deepening DFS (IDDFS), which runs DLS with limit 1, 2, 3 and so on. It keeps the low memory of DFS and gains the completeness and optimality of BFS.
    - Stack overflow — rewrite the recursion as an explicit stack loop.
    - Need for the shortest path — use BFS on unweighted graphs, or Dijkstra on weighted ones.
+
+   DFS-এর সীমাবদ্ধতা
+   ![A depth-first traversal following a single branch deep into the graph before backtracking](images/dfs-graph-gfg.webp)
+
+   *DFS may dive down a very long or infinite branch and never reach a goal that lies just one step to the side. The usual cures are a **depth limit**, or **iterative deepening**, which repeats a depth-limited DFS with a growing limit and so gains BFS's completeness at DFS's memory cost. (Diagram: GeeksforGeeks, "Depth First Search or DFS for a Graph".)*
 
 10. **DFS complexity (Approximate)** *[Telephone Shilpa Sangstha Ltd. (TSS) Assistant Programmer 2022 compact it 718 (ET: N/A)]*
 
@@ -1949,6 +2108,11 @@ Answer: The DFS method is used — run DFS on every unvisited vertex, and push a
 
     - Time complexity `O(V + E)` with an adjacency list; `O(V²)` with the matrix used above. Space `O(V)`.
     - Kahn's algorithm is the alternative — repeatedly remove vertices of in-degree 0. It also detects whether the graph is really acyclic, because it outputs fewer than `V` vertices when a cycle exists.
+
+   Topological order
+   ![A directed acyclic graph with its vertices arranged in a line so that every edge points from left to right](images/topological-sort-gfg.webp)
+
+   *A topological order exists **only** for a directed acyclic graph — a cycle makes it impossible, because each vertex of the cycle would have to come before the others. Both the DFS finishing-time method and Kahn's in-degree method run in **O(V + E)**. (Diagram: GeeksforGeeks, "Topological Sorting".)*
 
 13. **True false (DFS/ Directed graph related) [হুবহু প্রশ্ন সংগ্রহ করা সম্ভব হয়নি]** *[RAKUB Maintenance Engineer (PO) 05.10.2021 compact it 858 (ET: N/A)]*
 
@@ -2190,6 +2354,11 @@ Answer: The graph figure was not printed with the question, so this weighted gra
    - The MST has `V − 1 = 5` edges, as it must.
    - Cycles are detected with a Disjoint Set Union (union-find) structure. With path compression and union by rank each operation is almost constant time, so the overall cost `O(E log E)` is dominated by the sorting step.
 
+   Kruskal's algorithm
+   ![Kruskal's algorithm sorting all edges by weight and adding them one by one to the spanning tree, skipping any edge that would form a cycle](images/kruskal-mst-gfg.webp)
+
+   *Sort every edge by weight, then add each in turn **unless it closes a cycle** — a disjoint-set structure answers that question almost instantly. Stop when V−1 edges have been taken. Cost **O(E log E)**, dominated by the sort. (Diagram: GeeksforGeeks, "Kruskal's Minimum Spanning Tree Algorithm".)*
+
 3. **Shortest path বের করা : Dijkstra's Algorithm** *[BTCL - JAM ( Technical) 05.04.2024 compact it 383 (ET: BUET)]*
 
 Answer: Dijkstra's algorithm finds the shortest path from one source vertex to every other vertex in a graph with non-negative edge weights. It is a greedy algorithm.
@@ -2218,6 +2387,11 @@ Answer: Dijkstra's algorithm finds the shortest path from one source vertex to e
    - Time complexity `O((V + E) log V)` with a min-heap, `O(V²)` with a simple array scan.
    - It works only when all weights are non-negative. The whole method rests on the assumption that once a vertex is popped its distance is final — a negative edge would break that assumption, so use Bellman-Ford there.
    - Applications: GPS navigation, OSPF link-state routing, game pathfinding, network delay calculation.
+
+   Dijkstra's algorithm
+   ![Dijkstra's algorithm relaxing edges outward from the source, keeping the tentative shortest distance to each vertex and finalising the nearest unvisited vertex at each step](images/dijkstra-gfg.webp)
+
+   *At every step the algorithm finalises the **nearest unfinished vertex** and relaxes its outgoing edges. That greedy choice is only safe when no edge weight is negative — which is exactly Dijkstra's limitation. With a binary heap it runs in **O((V + E) log V)**. (Diagram: GeeksforGeeks, "Dijkstra's Shortest Path Algorithm".)*
 
 4. **Find the shortest path from following graph starts from:** *[BPDB Assistant Engineer (CSE) 10.05.2024 compact it 394 (ET: BUET)]*
 
@@ -2317,6 +2491,11 @@ Answer: Dijkstra's algorithm is a greedy single-source shortest path algorithm f
    - Limitation: it fails on negative edges; use Bellman-Ford there.
    - Applications: GPS navigation, IP routing (OSPF), network delay calculation, game pathfinding.
 
+   Relaxing edges outward
+   ![Dijkstra's shortest-path algorithm progressively settling vertices in order of increasing distance from the source](images/dijkstra-gfg.webp)
+
+   *Keep a distance array initialised to ∞ except the source at 0, repeatedly take the smallest unsettled distance, and update its neighbours if going through it is shorter. (Diagram: GeeksforGeeks, "Dijkstra's Shortest Path Algorithm".)*
+
 8. **Find the Minimum Spanning Tree of the following graph using Kruskal's algorithm.** *[RAKUB Programmer (PO) 12.10.2021 compact it 847-849 (ET: N/A)]*
 
 Answer: The graph figure was not printed with the question, so this graph is used.
@@ -2361,6 +2540,11 @@ Answer: Kruskal's algorithm builds the MST by always taking the cheapest edge th
    - Time complexity `O(E log E)` for the sort, plus nearly constant time per union-find operation when path compression and union by rank are used.
    - Kruskal suits sparse graphs; Prim suits dense ones.
 
+   Edges in weight order
+   ![The edges of a weighted graph being considered in increasing order of weight and added to the minimum spanning tree when they do not create a cycle](images/kruskal-mst-gfg.webp)
+
+   *A spanning tree of V vertices always has exactly **V−1** edges — a useful check that you have stopped at the right moment. (Diagram: GeeksforGeeks, "Kruskal's Minimum Spanning Tree Algorithm".)*
+
 10. **Consider the following graph: Now find the minimum spanning tree using Kruskal's algorithm.** *[BAUST Assistant Programmer 2021 compact it 920 (ET: N/A)]*
 
 Answer: The graph figure was not printed with the question, so this graph is used.
@@ -2382,6 +2566,11 @@ Answer: The graph figure was not printed with the question, so this graph is use
     - MST: `B-C, A-C, D-E, E-F, B-D`
     - Minimum cost = `13`
     - Edge count reaches `V − 1 = 5`, so the algorithm stops and the remaining edges (6, 8, 10) are never examined.
+
+   Building the MST
+   ![A minimum spanning tree being constructed edge by edge in order of increasing weight, cycles rejected](images/kruskal-mst-gfg.webp)
+
+   *Kruskal grows a **forest** that gradually merges; Prim grows a **single tree** outward from one vertex. Both give a minimum spanning tree, and on a dense graph Prim is usually faster. (Diagram: GeeksforGeeks, "Kruskal's Minimum Spanning Tree Algorithm".)*
 
 11. **Several substations of SGFL Company exist in different places of the city. You have to travel from one substation to another. Write an algorithm to travel using the shortest path between two substations for SGFL Company.** *[SGFL Assistant General Engineer 2021 compact it 935-936 (ET: BUET)]*
 
@@ -2601,6 +2790,11 @@ Answer: The cost values were not printed with the question, so these costs are a
     - On an **unweighted** graph neither is needed — plain **BFS** gives shortest paths in `O(V + E)`.
     - For **all pairs**, use **Floyd-Warshall** `O(V³)` on a dense graph, or **Johnson's** on a sparse one.
 
+   The standard answer
+   ![Dijkstra's algorithm computing shortest distances from a single source to every other vertex of a weighted graph](images/dijkstra-gfg.webp)
+
+   ***Dijkstra** for single-source shortest paths with non-negative weights; **Bellman-Ford** when negative weights are possible (and it detects negative cycles); **Floyd-Warshall** when every pair of vertices is needed. (Diagram: GeeksforGeeks, "Dijkstra's Shortest Path Algorithm".)*
+
 ## Algorithm Analysis & Asymptotic Complexity (15)
 
 1. **Analyze the time and space complexity of the following code:**
@@ -2675,6 +2869,11 @@ Answer: Complexity of an algorithm is a measure of the resources it needs — ho
    | O(n³) | Cubic | Naive matrix multiplication |
    | O(2ⁿ) | Exponential | Naive recursive Fibonacci |
    | O(n!) | Factorial | Brute-force travelling salesman |
+
+   How growth rates compare
+   ![Common complexity curves plotted against input size: constant, logarithmic, linear, linearithmic, quadratic and exponential, in increasing order of growth](images/big-o-notation-gfg.png)
+
+   *The order that matters: **O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!)**. The gap is not academic — at n = 10⁶, an O(n log n) algorithm finishes while an O(n²) one is still running days later. (Diagram: GeeksforGeeks, "Big O Notation Tutorial".)*
 
 3. **(ক) Algorithm-এর Computational Complexity এর সংজ্ঞা লিখুন।** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
 
@@ -2818,6 +3017,11 @@ Answer: Big O and Big Omega are asymptotic notations. They describe how the runn
 
    - The third notation, Big Theta `Θ`, holds when both bounds are the same: `0 ≤ c₁·g(n) ≤ f(n) ≤ c₂·g(n)`. Merge sort is `Θ(n log n)` because its best and worst cases are equal.
 
+   What the notations bound
+   ![Asymptotic notations plotted as curves: Big O as an upper bound above the function, Big Omega as a lower bound below it, and Theta as a tight bound sandwiching it](images/asymptotic-notation-gfg.png)
+
+   ***Big O** is the **upper** bound — "no worse than". **Big Omega** is the **lower** bound — "at least this much". **Theta** is both at once, the tight bound. Exam answers quote O because the worst case is what must be guaranteed. (Diagram: GeeksforGeeks, "Asymptotic Notation and Analysis".)*
+
 7. **(খ) অ্যালগরিদমের complexity বলতে কী বোঝায়? কয়েকটি Sorting algorithm এর complexity উল্লেখ করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 606 (ET: N/A)]*
 
 Answer: Complexity of an algorithm means the amount of time and memory it needs, written as a function of the input size `n`. It is a way to compare algorithms without depending on any particular computer.
@@ -2838,6 +3042,11 @@ Answer: Complexity of an algorithm means the amount of time and memory it needs,
    | Heap sort | O(n log n) | O(n log n) | O(n log n) | O(1) | No |
 
    - Bubble sort and insertion sort reach `O(n)` in the best case only because they stop early on already sorted data.
+
+   জটিলতার শ্রেণিবিন্যাস
+   ![Growth-rate curves for constant, logarithmic, linear, linearithmic, quadratic and exponential complexity](images/big-o-notation-gfg.png)
+
+   *সাজানোর অ্যালগরিদমগুলোর তুলনা: Bubble/Selection/Insertion — **O(n²)**; Merge/Heap — **O(n log n)** সব ক্ষেত্রেই; Quick — গড়ে **O(n log n)**, worst **O(n²)**; Counting/Radix — **O(n + k)** ধরনের, তবে শর্তসাপেক্ষ। (Diagram: GeeksforGeeks, "Big O Notation Tutorial".)*
 
 8. **Find out Best case, Worst case complexity of Binary search, Quick sort, Depth First Search.** *[RPGCL Assistant Manager (ICT) 2022 compact it 653 (ET: BUET)]*
 
@@ -2860,6 +3069,11 @@ Answer:
    Depth First Search
    - Both cases are `O(V + E)`, because DFS visits every vertex once and looks at every edge once, whatever the shape of the graph.
    - With an adjacency matrix instead of a list, it becomes `O(V²)`.
+
+   The complexity table in picture form
+   ![Asymptotic notation curves showing upper, lower and tight bounds on a function's growth](images/asymptotic-notation-gfg.png)
+
+   *Binary search O(log n) / O(log n); quick sort O(n log n) average, O(n²) worst; DFS O(V + E) in every case because it touches each vertex and edge once. (Diagram: GeeksforGeeks, "Asymptotic Notation and Analysis".)*
 
 9. **Recurrence equation of binary search and solve it.** *[Petrobangla Assistant Manager (IT) 16.09.2022 compact it 714 (ET: BUET)]*
 
@@ -2981,6 +3195,11 @@ Answer: The complexity of an algorithm is decided by several factors, some belon
 
     (g) Environment factors
     - Processor speed, memory size, cache behaviour, compiler quality and programming language all change the actual running time — but not the asymptotic complexity, which is why they are ignored in `O` notation.
+
+   What "efficiency" means
+   ![An algorithm shown as a finite sequence of well-defined steps transforming an input into an output](images/what-is-algorithm-gfg.webp)
+
+   *An algorithm must be **finite, definite, have input and output, and be effective**. Efficiency is then measured in two currencies — **time** (how many basic operations) and **space** (how much extra memory) — both expressed as a function of the input size n. (Diagram: GeeksforGeeks, "Introduction to Algorithms".)*
 
 13. **Write an algorithm which complexity is O(logn).** *[DESCO Sub-Assistant Engineer (CSE) 2019 compact it 1122 (ET: BUET)]*
 
@@ -3151,6 +3370,11 @@ Answer: **Binary search**, because the array is already sorted.
    - Binary search needs **random access**, so it works on an array but **not** on a linked list — on a linked list, finding the middle already costs `O(n)`.
    - The decisive phrase in the question is "**sorted**". Without it the answer changes completely, which is exactly what the examiner is testing.
 
+   Why binary search, not linear
+   ![Binary search halving the search space at each comparison on a sorted array](images/binary-search-steps-gfg.webp)
+
+   *A million sorted integers: linear search needs up to 1,000,000 comparisons, binary search at most **20**. The array is sorted, so there is no reason to use anything else. (Diagram: GeeksforGeeks, "Binary Search Algorithm".)*
+
 2. **Write down the Pseudo Code for recursive binary search algorithm. Use the following function definition: binarySearch(array, target, low, high).** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1338 (ET: N/A)]*
 
 
@@ -3299,6 +3523,11 @@ Answer: Binary search finds an element in a sorted array by repeatedly comparing
    - Preconditions: the array must be sorted, and element access must be constant time.
    - Time `O(log n)`, space `O(1)`.
 
+   Binary search step by step
+   ![Binary search comparing the target with the middle element of a sorted array and discarding the half that cannot contain it](images/binary-search-steps-gfg.webp)
+
+   *Each comparison throws away **half** the remaining array, so after k steps only n/2ᵏ elements are left — which is why the cost is log₂n. One million elements need at most **20** comparisons. The one precondition is that the array must already be **sorted**. (Diagram: GeeksforGeeks, "Binary Search Algorithm".)*
+
 6. **Binary search using recursive function.** *[Teletalk Assistant Manager (IT) 2023 compact it 466 (ET: N/A)]*
 
 
@@ -3394,6 +3623,15 @@ Answer: (Answered in English, as required for IT topics.)
    Points to note
    - Binary search's `O(log n)` assumes the data is **already** sorted. If you must sort it first, the honest total is `O(n log n) + O(log n)`.
    - Linear search returns the **first** match; binary search may return **any** match when duplicates exist, so a separate step is needed to find the first or last occurrence.
+
+   রৈখিক বনাম বাইনারি অনুসন্ধান
+   ![Linear search checking every element of the array one after another until the target is found](images/linear-search-gfg.webp)
+
+   ***Linear Search** — একটি একটি করে সব উপাদান মিলিয়ে দেখে; অ্যারে সাজানো থাকার দরকার নেই; জটিলতা **O(n)**। (Diagram: GeeksforGeeks, "Linear Search Algorithm".)*
+
+   ![Binary search repeatedly halving a sorted array by comparing the target with the middle element](images/binary-search-steps-gfg.webp)
+
+   ***Binary Search** — প্রতিবার অর্ধেক বাদ দেয়; কিন্তু অ্যারে **অবশ্যই সাজানো** থাকতে হবে; জটিলতা **O(log n)**। (Diagram: GeeksforGeeks, "Binary Search Algorithm".)*
 
 8. **Write a C/C++ program for binary search.** *[Petrobangla Assistant Manager (IT) 16.09.2022 compact it 712 (ET: BUET)]*
 
@@ -3633,6 +3871,11 @@ Answer: Binary search works on a sorted array. It compares the target with the m
     - Only 2 comparisons were needed instead of 6 for linear search.
     - Time `O(log n)`, space `O(1)`. The array must stay sorted, so frequent insertions make binary search costly to maintain.
 
+   ধাপগুলো ছবিতে
+   ![The successive halving of a sorted array during a binary search](images/binary-search-steps-gfg.webp)
+
+   *low ও high ঠিক করুন → mid = (low+high)/2 → mid-এর মান target-এর সমান হলে পাওয়া গেছে; ছোট হলে low = mid+1; বড় হলে high = mid−1 → low ≤ high থাকা পর্যন্ত চালান। (Diagram: GeeksforGeeks, "Binary Search Algorithm".)*
+
 13. **(ক) Liner search কী? উহার সুবিধা ও অসুবিধা গুলো লিখুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1088-1089 (ET: N/A)]*
 
 Answer: Linear search is the simplest searching technique. It compares the target with each element of the list from the beginning until a match is found or the list ends.
@@ -3652,6 +3895,11 @@ Answer: Linear search is the simplest searching technique. It compares the targe
     - Repeated searching over the same large list is very costly.
 
     - Rule of thumb: use linear search for small or unsorted lists searched rarely; use binary search or a hash table otherwise.
+
+   লিনিয়ার সার্চ
+   ![A linear search scanning array elements one by one from the start until a match is found](images/linear-search-gfg.webp)
+
+   ***সুবিধা** — সহজ, অ্যারে সাজানো থাকার দরকার নেই, ছোট ও অসাজানো ডেটায় ভালো। **অসুবিধা** — বড় ডেটায় ধীর, কারণ worst case-এ সব n-টি উপাদানই দেখতে হয়। (Diagram: GeeksforGeeks, "Linear Search Algorithm".)*
 
 14. **What is algorithm? Write down the algorithm to find out the second highest element in an n-element array.** *[ICT Ministry Assistant Programmer 2017 compact it 1236 (ET: N/A)]*
 
@@ -3712,6 +3960,11 @@ Answer: The Principle of Optimality, given by Richard Bellman, says that an opti
    - Because of this, DP guarantees the optimum whenever optimal substructure holds, while greedy guarantees it only when the greedy-choice property also holds.
 
    Example: 0/1 Knapsack needs DP, since taking the highest value-per-weight item first can waste capacity. Fractional Knapsack works with greedy, since an item can be cut to fill the bag exactly.
+
+   Memoisation against tabulation
+   ![Dynamic programming shown in two styles: top-down memoisation, where recursive calls cache their results, and bottom-up tabulation, where a table is filled from the smallest subproblem upward](images/dp-memo-vs-tab-gfg.webp)
+
+   *The **Principle of Optimality** says an optimal solution is built from optimal solutions of its subproblems. DP applies it when subproblems **overlap** and are solved once and reused; divide and conquer applies it when the subproblems are **disjoint** and never recur. (Diagram: GeeksforGeeks, "Tabulation vs Memoization".)*
 
 2. **(খ) Greedy Method ও Dynamic Algorithm এর মধ্যে পার্থক্য লিখুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 411 (ET: N/A)]*
 
@@ -3805,6 +4058,11 @@ Answer: Both break a problem into smaller pieces. The decisive difference is **w
     - **DP is divide and conquer plus memory.** It is not a different idea, only an optimisation of the same idea for the case where work repeats.
     - DP needs **both** properties: optimal substructure **and** overlapping subproblems. With optimal substructure but no overlap, use divide and conquer; with overlap but no optimal substructure, DP gives the wrong answer.
 
+   Where the two differ
+   ![Top-down memoised recursion caching repeated subproblem results, alongside bottom-up tabulation filling a table of subproblem answers](images/dp-memo-vs-tab-gfg.webp)
+
+   *Divide and conquer splits into **independent** pieces (merge sort, binary search) — nothing is recomputed. Dynamic programming splits into **overlapping** pieces (Fibonacci, knapsack, LCS) — so results are stored and reused, turning exponential work into polynomial. (Diagram: GeeksforGeeks, "Tabulation vs Memoization".)*
+
 4. **(a) How does dynamic programming relate with divide and conquer approach?** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 484 (ET: N/A)]*
 
 Answer: Dynamic programming is an extension of divide and conquer. It keeps the same idea of breaking a problem into smaller subproblems, but adds storage so that no subproblem is ever solved twice.
@@ -3844,6 +4102,11 @@ Answer: No. A greedy algorithm does not always give the optimal solution, becaus
    Problems where greedy is provably optimal
    - Fractional Knapsack, Huffman coding, Prim's and Kruskal's MST, Dijkstra's shortest path (non-negative weights), activity selection problem.
    - When these properties do not hold, dynamic programming must be used instead.
+
+   When greedy is safe
+   ![Activities chosen greedily by earliest finishing time, producing the maximum number of non-overlapping activities](images/activity-selection-gfg.webp)
+
+   *A greedy algorithm is optimal only when the problem has the **greedy-choice property** and **optimal substructure**. Activity selection, fractional knapsack, Huffman coding, Kruskal and Prim all qualify. 0/1 knapsack and the travelling salesman problem do not. (Diagram: GeeksforGeeks, "Activity Selection Problem".)*
 
 6. **Both the algorithm the Divide and Conquer and Dynamic Programming solve a problem by breaking it into smaller problem instances and by solving them. What are the difference between there two techniques?** *[BCC Assistant Programmer 12.02.2021 compact it 813 (ET: BUET)]*
 
@@ -3956,6 +4219,15 @@ Answer: A greedy algorithm is one that constructs the answer piece by piece, alw
    - Time complexity `O(E log E)`. It is provably optimal by the cut property of spanning trees.
 
    - Other greedy problems: Huffman coding, Dijkstra's shortest path, fractional knapsack, job sequencing with deadlines.
+
+   গ্রিডি অ্যালগরিদমের উদাহরণ
+   ![The fractional knapsack problem solved greedily by taking items in decreasing order of value-to-weight ratio](images/knapsack-gfg.webp)
+
+   ***Fractional Knapsack** — প্রতিটি জিনিসের মূল্য/ওজন অনুপাত বের করে সবচেয়ে বেশি অনুপাতেরটি আগে নিলেই সর্বোত্তম ফল পাওয়া যায়। (Diagram: GeeksforGeeks, "Fractional Knapsack Problem".)*
+
+   ![The activity selection problem solved by always choosing the activity that finishes earliest among those still compatible](images/activity-selection-gfg.webp)
+
+   ***Activity Selection** — সবচেয়ে আগে শেষ হওয়া কাজটি বেছে নিলে সর্বাধিক সংখ্যক কাজ করা যায়। লক্ষণীয়, **0/1 Knapsack**-এ গ্রিডি কাজ করে না — সেখানে DP লাগে। (Diagram: GeeksforGeeks, "Activity Selection Problem".)*
 
 ## Graph Theory & Isomorphism (7)
 
@@ -4196,6 +4468,11 @@ ii) বস্তুগুলো থলিতে রাখার ক্রম ক
 
    - The ratio order still matters as the general rule: had the capacity been smaller than 16, the last item taken would have been split into a fraction.
 
+   The fractional knapsack rule
+   ![Items ranked by value-to-weight ratio and loaded into the knapsack in that order, the last item taken as a fraction to fill the remaining capacity](images/knapsack-gfg.webp)
+
+   *Compute value/weight for each item, sort descending, fill greedily, and take a **fraction** of the item that no longer fits whole. That last step is what makes the greedy choice provably optimal here but not in 0/1 knapsack. (Diagram: GeeksforGeeks, "Fractional Knapsack Problem".)*
+
 3. **BPDB can provide service one customer at a time. BPDB want to provide service multiple customers at same time. If n number of customer at a time requesting for service with the time slot [start, end]. If two customers requesting for the same time slot then only one customer can receive the service. Write an algorithm such that BPDB can provide service maximum number of customer at a time.** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 453 (ET: BUET)]*
 
 Answer: This is the Activity Selection Problem. The greedy rule is to always serve the customer whose service finishes earliest, because that leaves the most time free for everyone else.
@@ -4298,6 +4575,11 @@ Answer: The task is to select the maximum number of activities that a single per
 
    - Time `O(n log n)` if sorting is needed, `O(n)` if the input is already sorted by finish time.
    - Sorting by finish time is what makes greedy optimal here; it minimises idle time and leaves the maximum room for the remaining activities.
+
+   The activity selection rule
+   ![Activities sorted by finishing time, with the greedy choice repeatedly taking the activity that ends earliest among those compatible with the ones already chosen](images/activity-selection-gfg.webp)
+
+   *Sort by **finishing time**, take the first, then take each next activity whose start time is at or after the last chosen finish. Sorting dominates, so the cost is **O(n log n)**. Choosing by shortest duration or earliest start looks reasonable and is **wrong**. (Diagram: GeeksforGeeks, "Activity Selection Problem".)*
 
 6. **What is the difference between the cost increased in the greedy algorithm and the optimal cost? Show your calculation. [Full question collect সম্ভব হয় নি]** *[RAKUB Programmer (PO) 12.10.2021 compact it 853 (ET: N/A)]*
 
@@ -4774,6 +5056,11 @@ Answer: Dynamic programming is a technique that solves a problem by breaking it 
 
    - Other classic DP problems: 0/1 Knapsack, Longest Common Subsequence, Matrix Chain Multiplication, Floyd-Warshall, coin change, edit distance.
 
+   The two ways of writing DP
+   ![Top-down memoisation with cached recursive calls shown beside bottom-up tabulation filling a table from the smallest subproblem upward](images/dp-memo-vs-tab-gfg.webp)
+
+   *Dynamic programming needs two properties: **overlapping subproblems** and **optimal substructure**. Fibonacci is the standard demonstration — plain recursion recomputes F(3) dozens of times and costs O(2ⁿ), while storing each value once costs O(n). (Diagram: GeeksforGeeks, "Tabulation vs Memoization".)*
+
 3. **The maximum subarray is the task of finding a contiguous subarray with the largest sum within a given one dimentional array of numbers. Suppose the array is: A: [-2, 1, -3, -1, 2, 1, -5, 4]** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 448 (ET: BUET)]*
 
 Answer: Kadane's algorithm solves this in one pass. At each index it decides whether to extend the previous subarray or start fresh from the current element.
@@ -4887,6 +5174,11 @@ Answer: Fibonacci is the standard illustration of dynamic programming, because i
    - The space-optimised version is the one to write in an exam unless the whole sequence is wanted — it is `O(n)` time and `O(1)` space, which cannot be improved for a simple loop.
    - `fib(n)` grows exponentially in **value**, so `int` overflows around `n = 47`. Use `long long` or big integers for larger `n`.
 
+   Memoised or tabulated
+   ![Memoisation caching the results of recursive calls alongside tabulation building a table iteratively](images/dp-memo-vs-tab-gfg.webp)
+
+   *Top-down memoisation keeps the natural recursive shape and fills the cache lazily; bottom-up tabulation is iterative, uses no call stack and is usually faster. Both turn Fibonacci from exponential into **O(n)** time. (Diagram: GeeksforGeeks, "Tabulation vs Memoization".)*
+
 5. **What will be the time and space complexity of the above algorithm?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 665 (ET: N/A)]*
 
 
@@ -4965,6 +5257,11 @@ Answer: The right representation depends on whether the graph is sparse or dense
    - Small graphs, where `V²` is tiny anyway.
 
    - Rule of thumb: sparse graph and traversal-heavy work → adjacency list; dense graph and edge-lookup-heavy work → adjacency matrix.
+
+   Why the list wins on sparse graphs
+   ![An adjacency list representation with each vertex linked to its neighbours](images/graph-adj-list-gfg.webp)
+
+   *Any operation that means "visit all neighbours of v" — traversal, shortest path, connected components — costs O(degree) on a list but O(V) on a matrix. For a sparse graph that is the whole difference. (Diagram: GeeksforGeeks, "Graph and its Representations".)*
 
 2. **Given an adjacency list representation for a complete binary tree on 7 vertices. Given an equivalent adjacency matrix representation. Assume that vertices are numbered from 1 to 7 as in a binary heap.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 437 (ET: BIBM)]*
 
@@ -5045,6 +5342,15 @@ Answer: A graph is stored in memory in one of three standard ways.
    - Space `O(E)`. Used by Kruskal's algorithm, which just sorts this list.
 
    - For an undirected graph the matrix is symmetric and each edge appears twice in the adjacency list.
+
+   The two representations
+   ![A graph stored as an adjacency matrix, a V by V grid of ones and zeros marking which pairs of vertices are joined](images/graph-representation-gfg.webp)
+
+   ***Adjacency matrix** — a V×V grid. Checking "is there an edge u–v?" is **O(1)**, but the space is **O(V²)** whether the graph is dense or almost empty. (Diagram: GeeksforGeeks, "Graph and its Representations".)*
+
+   ![A graph stored as an adjacency list, each vertex holding a list of the vertices it is connected to](images/graph-adj-list-gfg.webp)
+
+   ***Adjacency list** — one list per vertex. Space is **O(V + E)**, so a sparse graph costs almost nothing, and walking a vertex's neighbours is fast — which is why BFS and DFS prefer it. (Diagram: GeeksforGeeks, "Graph and its Representations".)*
 
 4. **নিম্নে উল্লেখিত Graph- এর Adjacency Metrix এবং Adjacency List বের করুন।** *[NPCBL Junior Technical Engineer 2019 compact it 1148-1149 (ET: BUET)]*
 
@@ -5303,6 +5609,11 @@ Answer: Huffman coding is a greedy lossless compression method giving short code
    - Encoded "CONNECTION" = `111 00 10 10 010 111 011 110 00 10`
    - Time complexity `O(n log n)` using a min-heap priority queue (`n` = distinct characters).
 
+   The Huffman tree
+   ![A Huffman tree built by repeatedly combining the two lowest-frequency nodes, with 0 on every left branch and 1 on every right branch, so that frequent characters get short codes](images/huffman-tree-gfg.png)
+
+   *Build it bottom-up: take the two **least frequent** nodes, join them under a new node whose frequency is their sum, and repeat. Reading 0 for left and 1 for right from the root gives each character a code, and because every character sits at a **leaf**, no code is a prefix of another. (Diagram: GeeksforGeeks, "Huffman Coding".)*
+
 ## NP-Completeness & Complexity Reduction (1)
 
 1. **A reduces to B Polynomial time. Which is better and why?** *[Titas Gas Assistant Engineer (CSE) 24.05.2024 compact it 418 (ET: BUET)]*
@@ -5326,3 +5637,8 @@ Answer: If A reduces to B in polynomial time, written `A ≤ₚ B`, then B is at
    - Example: `3-SAT ≤ₚ Clique`. Since 3-SAT is NP-complete, Clique must be NP-hard, and because Clique is also in NP, it is NP-complete.
    - Reduction is transitive: if `A ≤ₚ B` and `B ≤ₚ C`, then `A ≤ₚ C`.
    - Practical use: given the choice, work on A, because a solution for A does not automatically give a solution for B.
+
+   Where the classes sit
+   ![The relationship between the complexity classes P, NP, NP-complete and NP-hard drawn as nested and overlapping regions](images/np-complete-classes-gfg.png)
+
+   *If **A reduces to B in polynomial time**, then B is at least as hard as A: any algorithm for B solves A with only polynomial extra work. So a fast algorithm for B is the better thing to have — and if B turns out to be easy, A is easy too. (Diagram: GeeksforGeeks, "Introduction to NP-Completeness".)*
