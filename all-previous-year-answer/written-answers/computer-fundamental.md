@@ -4326,6 +4326,11 @@ Answer: IR 4.0 means the Fourth Industrial Revolution — the ongoing transforma
 
    - Impact on Bangladesh: RMG automation, smart agriculture, e-governance and freelancing are the main areas, with reskilling the central policy challenge.
 
+   IR 4.0-এর প্রযুক্তিগুলো
+   ![An Internet of Things architecture in layers: sensing devices at the bottom, network and gateway above them, data processing, and applications at the top](images/iot-architecture.webp)
+
+   *চতুর্থ শিল্প বিপ্লবের মূল উপাদান — **IoT, কৃত্রিম বুদ্ধিমত্তা (AI), বিগ ডেটা, ক্লাউড কম্পিউটিং, রোবোটিক্স, থ্রিডি প্রিন্টিং, সাইবার-ফিজিক্যাল সিস্টেম ও ব্লকচেইন**। ছবিটি দেখাচ্ছে এর কেন্দ্রীয় ধারণাটি — ভৌত যন্ত্র সেন্সর দিয়ে তথ্য তুলছে, নেটওয়ার্ক তা বয়ে নিচ্ছে, আর সফটওয়্যার সিদ্ধান্ত নিচ্ছে। (Diagram: GeeksforGeeks, "IoT Architecture".)*
+
 5. **E-commerce ভিত্তিক ৪টি সাইটের নাম লিখুন?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
 
    Answer: **ই-কমার্স** মানে ইন্টারনেটের মাধ্যমে পণ্য বা সেবা কেনাবেচা করা। নিচে চারটি সাইটের নাম ও পরিচয় দেওয়া হলো।
@@ -4529,6 +4534,11 @@ Answer:
    - **Industry 4.0** আর **চতুর্থ শিল্প বিপ্লব** পুরোপুরি এক নয়। Industry 4.0 মূলত **শিল্প-কারখানা** সংক্রান্ত অংশ; চতুর্থ শিল্প বিপ্লব আরও বিস্তৃত — স্মার্ট সিটি, স্বাস্থ্য, শিক্ষা, জৈবপ্রযুক্তি সবই এর অন্তর্ভুক্ত।
    - শব্দটি জনপ্রিয় করেন **ক্লাউস শোয়াব (Klaus Schwab)**, বিশ্ব অর্থনৈতিক ফোরামের প্রতিষ্ঠাতা, ২০১৬ সালে।
 
+   চতুর্থ শিল্প বিপ্লবের কাঠামো
+   ![The layered architecture of an IoT system, from sensors through connectivity and processing to applications](images/iot-architecture.webp)
+
+   *প্রথম বিপ্লব বাষ্পীয় শক্তি, দ্বিতীয় বিদ্যুৎ ও গণ-উৎপাদন, তৃতীয় কম্পিউটার ও অটোমেশন, আর **চতুর্থ** বিপ্লব ভৌত, ডিজিটাল ও জৈব জগতের সীমারেখা মুছে দিচ্ছে — AI, IoT ও বিগ ডেটার মাধ্যমে। (Diagram: GeeksforGeeks, "IoT Architecture".)*
+
 12. **What is ERP? Write down the Implementation Challenges of ERP?** *[BREB Junior Assistant Manager (ICT) 2021 compact it 948 (ET: N/A)]*
 
 Answer: ERP (Enterprise Resource Planning) is integrated software that runs all the core business functions of an organisation — finance, HR, procurement, inventory, production, sales and customer service — on a SINGLE shared database, so every department sees the same data in real time.
@@ -4692,6 +4702,11 @@ Answer: RFID (Radio Frequency Identification) identifies and tracks objects auto
     - Also: access control cards, library book management, animal tracking, passport chips, and hospital asset tracking.
 
     - Advantage over barcode: no line of sight needed, many tags read simultaneously, the tag is rewritable, and it survives dirt and rough handling. Disadvantage: higher cost per tag and possible radio interference near metal or liquid.
+
+   Where RFID fits
+   ![An IoT architecture with the sensing and identification layer at the bottom feeding data upward through the network to processing and applications](images/iot-architecture.webp)
+
+   *An RFID tag is an identification device read by radio, with no line of sight and no human scanning — so a whole pallet can be counted at once. In a supply chain it supplies the bottom, sensing layer of exactly this architecture. (Diagram: GeeksforGeeks, "IoT Architecture".)*
 
 17. **a) What is E-Government? How can E-Government be implemented through the vision of Digital Bangladesh?** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1031 (ET: N/A)]*
 
@@ -4944,6 +4959,11 @@ Answer:
 
    - Modern machines use UEFI instead of BIOS: it skips the MBR and reads an `.efi` executable directly from the EFI System Partition — faster, and supports disks larger than 2 TB.
 
+   Where BIOS acts in the boot sequence
+   ![The boot process from power-on through the BIOS power-on self test, locating the boot device, loading the boot loader and finally handing control to the operating system kernel](images/boot-process-gfg.webp)
+
+   *The BIOS is the first code the CPU runs. It performs the **POST** (power-on self test), initialises the chipset and basic devices, reads the boot order from CMOS, loads the first sector of the chosen device, and then hands over to the boot loader — after which it is no longer in charge. (Diagram: GeeksforGeeks, "Introduction of Booting".)*
+
 3. **Explain BIOS in Server. How does affect booting configuration in Hardware maintenance.** *[RAKUB Assistant Network System Engineer 03.11.2023 compact it 552 (ET: BIBM)]*
 
 Answer: In a server, BIOS (now almost always UEFI) does the same job as on a PC — initialise hardware, run POST and start the bootloader — but it carries additional enterprise features.
@@ -5010,6 +5030,11 @@ Answer: In a server, BIOS (now almost always UEFI) does the same job as on a PC 
    - Keep the three terms apart: **BIOS** is the program, **ROM/flash** is where the program is stored, and **CMOS** is where its *settings* are stored.
    - Almost every computer sold today uses **UEFI**, but people still call the startup screen "the BIOS", so exams accept the name for both.
 
+   What BIOS does
+   ![The stages of booting a computer: power on, BIOS and POST, boot device selection, boot loader, kernel load and operating system start](images/boot-process-gfg.webp)
+
+   *BIOS = **Basic Input Output System**, firmware stored in flash on the motherboard. Its four jobs: POST, initialise hardware, provide the lowest-level I/O routines, and start the boot loader. (Diagram: GeeksforGeeks, "Introduction of Booting".)*
+
 5. **Write down the difference between Serial Port and Parallel Port.** *[DESCO Sub-Assistant Engineer 20.05.2023 compact it 581 (ET: DESCO)]*
 
 Answer:
@@ -5050,6 +5075,15 @@ Answer:
    - Barcode reader — reads the bar pattern on a product using a laser or LED and converts it to a number.
    - Others in the same family: OMR reader, OCR device, optical mouse, webcam, MICR reader (magnetic, not optical).
 
+   The parts of a computer system
+   ![A computer system block diagram showing input units feeding the CPU with its control unit, ALU and memory unit, and the CPU sending results to the output units](images/computer-components-gfg.webp)
+
+   *Five functional units: **input**, **memory**, **ALU**, **control unit** and **output**. The ALU and control unit together form the **CPU**. Everything else — monitor, keyboard, disk, printer — hangs off this core. (Diagram: GeeksforGeeks, "Basic Computer Components".)*
+
+   ![Common input devices such as keyboard, mouse, scanner and microphone shown beside output devices such as monitor, printer and speaker](images/io-devices-gfg.webp)
+
+   *Two **optical input** devices worth naming: the **scanner** and the **barcode reader** — both read by reflecting light off a surface. OMR and MICR readers belong to the same family. (Diagram: GeeksforGeeks, "Input and Output Devices".)*
+
 7. **What are the components of a Micro computer system?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 670 (ET: N/A)]*
 
 Answer: A microcomputer is a computer built around a single microprocessor — a desktop, laptop, tablet or smartphone.
@@ -5071,6 +5105,11 @@ Answer: A microcomputer is a computer built around a single microprocessor — a
    - Application software — browser, office suite, media player.
 
    - The defining characteristic of a microcomputer is that the entire CPU sits on ONE chip, which is what made personal computing affordable from the fourth generation onward.
+
+   A microcomputer's building blocks
+   ![The functional units of a computer: input, memory, control unit, ALU and output, with the data and control paths between them](images/computer-components-gfg.webp)
+
+   *A microcomputer is simply this diagram built around a **microprocessor**: motherboard, CPU, RAM, storage, power supply, and the input and output peripherals attached to it. (Diagram: GeeksforGeeks, "Basic Computer Components".)*
 
 8. **What do understand by the resolution of computer screen?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 676 (ET: N/A)]*
 
@@ -5176,6 +5215,11 @@ Answer: A computer system has five elements: hardware, software, data, people an
 
     - All five must work together. Hardware without software does nothing, and software without trained people and clear procedures fails in practice.
 
+   কম্পিউটার সিস্টেমের অংশগুলো
+   ![A block diagram of a computer with input unit, memory unit, control unit, arithmetic logic unit and output unit connected together](images/computer-components-gfg.webp)
+
+   *পাঁচটি অংশ — **Input unit** (তথ্য নেয়), **Memory unit** (জমা রাখে), **ALU** (হিসাব করে), **Control unit** (সবাইকে নির্দেশ দেয়) এবং **Output unit** (ফল দেখায়)। ALU ও Control unit মিলেই **CPU**। (Diagram: GeeksforGeeks, "Basic Computer Components".)*
+
 12. **(ক) কম্পিউটার সিস্টেমের কর্মক্ষমতার উপর প্রভাব রাখতে সক্ষম এরূপ ৩টি Component এর সংক্ষিপ্ত বর্ণনা দিন।** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 704 (ET: N/A)]*
 
 Answer: Three components with the greatest effect on system performance:
@@ -5222,6 +5266,11 @@ Answer:
 
     - Important practical note: switching between Legacy BIOS and UEFI mode makes an existing installation unbootable, because MBR and GPT partitioning are not interchangeable. The OS must be reinstalled or the disk converted.
 
+   The firmware that replaced BIOS
+   ![The boot process from power-on self test through boot device selection to the operating system kernel](images/boot-process-gfg.webp)
+
+   ***UEFI** is the modern replacement for legacy BIOS: it boots from GPT disks (so above 2 TB), supports Secure Boot, has a graphical setup with mouse support, starts faster, and runs in 32- or 64-bit mode rather than 16-bit real mode. (Diagram: GeeksforGeeks, "Introduction of Booting".)*
+
 14. **Plotter কোন ধরনের Device?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
 
 Answer: A plotter is an output device — specifically a hard-copy output device.
@@ -5241,6 +5290,11 @@ Answer: A plotter is an output device — specifically a hard-copy output device
     | Best for | Line drawings, CAD, maps | Text and photographs |
     | Paper size | Very large, A0 and above | Usually A4 or A3 |
     | Speed | Slow | Fast |
+
+   Where a plotter belongs
+   ![A chart of input devices such as keyboard, mouse and scanner beside output devices such as monitor, printer and plotter](images/io-devices-gfg.webp)
+
+   *A plotter is an **output device** — a printer specialised for large, line-based drawings such as engineering plans, maps and architectural layouts, drawn with moving pens or wide-format heads rather than by scanning a page. (Diagram: GeeksforGeeks, "Input and Output Devices".)*
 
 15. **পিক্সেল ও রেজ্যুলেশন কি ব্যাখ্যা করুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 827 (ET: N/A)]*
 
@@ -5290,6 +5344,11 @@ Answer: BIOS is the PROGRAM; CMOS is the MEMORY that stores the BIOS settings. T
     - BIOS is the code that runs; on startup it READS its configuration from CMOS.
     - When the user changes a setting in the BIOS setup screen and saves it, the value is written into CMOS.
     - When the CMOS battery dies, the settings and clock are lost, and the machine boots with factory defaults — but BIOS itself is unaffected, because it lives in non-volatile ROM.
+
+   BIOS and CMOS are not the same thing
+   ![The boot sequence showing the BIOS firmware running the power-on self test and then loading the operating system](images/boot-process-gfg.webp)
+
+   ***BIOS** is the **program** (firmware in flash memory). **CMOS** is the small **memory chip** that stores the settings that program uses — boot order, date and time, hardware configuration — and the **CMOS battery** keeps that chip powered when the machine is off. A dead battery does not stop the BIOS; it simply makes the computer forget its settings and the clock. (Diagram: GeeksforGeeks, "Introduction of Booting".)*
 
 17. **গ্রাফিক্স কার্ড কি?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 944 (ET: N/A)]*
 
@@ -5346,6 +5405,11 @@ Answer: A touch screen is both an input and an output device, so it is classifie
     - Surface Acoustic Wave (SAW) — ultrasonic waves are absorbed at the touch point.
 
     - Other examples of I/O devices: modem, network interface card, hard disk, USB flash drive, headset with microphone.
+
+   টাচ স্ক্রিন কোন শ্রেণির
+   ![Input devices and output devices shown side by side, including touch-sensitive displays](images/io-devices-gfg.webp)
+
+   *Touch screen একই সঙ্গে **Input ও Output** — পর্দা হিসেবে এটি তথ্য দেখায় (output), আবার স্পর্শ শনাক্ত করে নির্দেশ নেয় (input)। এ ধরনের যন্ত্রকে বলা হয় **I/O device**; মডেম ও নেটওয়ার্ক কার্ডও একই শ্রেণির। (Diagram: GeeksforGeeks, "Input and Output Devices".)*
 
 20. **(d) Mention and discuss some fectors that affect the processing speed a computer.** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1024-1025 (ET: N/A)]*
 
@@ -5433,6 +5497,11 @@ Answer:
     - Relationship in the boot chain: Firmware (BIOS/UEFI) → Bootloader (GRUB / Windows Boot Manager) → OS kernel → Operating system.
     - BIOS and UEFI are themselves types of firmware; the bootloader is ordinary software stored on the disk, not in a chip.
 
+   Firmware, BIOS and boot loader
+   ![The boot chain: firmware and POST, then the boot loader, then the kernel and operating system](images/boot-process-gfg.webp)
+
+   *Read the chain in order: **firmware** is any permanent software burned into hardware; **BIOS/UEFI** is the particular firmware on a PC motherboard; the **boot loader** (GRUB, Windows Boot Manager) is the small program the firmware loads from disk; and the **kernel** is what the boot loader starts. (Diagram: GeeksforGeeks, "Introduction of Booting".)*
+
 23. **Suppose you are entering data into computer but facing some problem with your monitor. You need to buy a new monitor. What factor should you consider in case of monitor?** *[Bangladesh Bank Assistant Maintenance Engineer 2016 compact it 1263 (ET: N/A)]*
 
 Answer: For a data-entry workstation, eye comfort and text clarity matter more than gaming specifications.
@@ -5485,6 +5554,11 @@ Answer:
 
     - The third related technology is OCR (Optical Character Recognition), which reads ordinary printed or handwritten TEXT — more flexible than both, but less accurate.
 
+   Reading marks and reading ink
+   ![Input and output devices including scanners and specialised readers alongside monitors and printers](images/io-devices-gfg.webp)
+
+   ***OMR** (Optical Mark Reader) detects the **presence of a pencil mark** in a fixed position — the MCQ answer sheet. **MICR** (Magnetic Ink Character Recognition) reads **characters printed in magnetic ink** — the row of numbers along the bottom of a cheque, which is why it is used by banks and is very hard to forge. (Diagram: GeeksforGeeks, "Input and Output Devices".)*
+
 ## Software Types & Classification (17)
 
 1. **What is the difference between System Software and Application Software?** *[NPCBL Junior Assistant Manager (ICT) 2022 compact it 642 (ET: BUET)], [Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
@@ -5505,6 +5579,11 @@ Answer:
 
    - Relationship: application software sits ON TOP of system software. When Word saves a file, it does not touch the disk directly — it asks the operating system, which uses the disk driver.
    - A third category, utility software (antivirus, disk cleanup, backup), is usually grouped under system software.
+
+   The two families
+   ![A computer system block diagram with the hardware units beneath, which system software manages and on which application software runs](images/computer-components-gfg.webp)
+
+   ***System software** runs the machine — operating system, device drivers, utilities, compilers. It talks to the hardware and serves other software. **Application software** does a user's job — word processor, browser, accounting package. It talks to the user and runs on top of the system software. (Diagram: GeeksforGeeks, "Basic Computer Components".)*
 
 2. **What is platform independent software discuss with example?** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 514 (ET: MIST)]*
 
@@ -5951,6 +6030,11 @@ Answer:
 
     - Layered view: Hardware → System software → Application software → User. Each layer talks only to the one below it.
 
+   Which layer each sits in
+   ![The functional units of a computer, managed by system software and used through application software](images/computer-components-gfg.webp)
+
+   *A simple test: **can the machine start without it?** The operating system is system software because nothing runs without it; MS Word is application software because the computer is perfectly usable without it. (Diagram: GeeksforGeeks, "Basic Computer Components".)*
+
 16. **Define system software and application software with three examples of each.** *[Bangladesh Bank Assistant Maintenance Engineer 2016 compact it 1263 (ET: N/A)]*
 
    Answer:
@@ -6028,6 +6112,11 @@ Answer:
 
     Example illustrating both
     - Printing a document: MS Word (software) sends the print command, the operating system and printer driver (software) translate it, and the printer (hardware) physically puts ink on paper. Remove any part and nothing prints.
+
+   Hardware and software
+   ![A computer's physical functional units — input, memory, ALU, control unit and output — connected by buses](images/computer-components-gfg.webp)
+
+   ***Hardware** is the physical part you can touch; it wears out and is replaced. **Software** is the set of instructions that tells the hardware what to do; it does not wear out but becomes obsolete, and is upgraded rather than replaced. Neither is useful alone — hardware without software is inert, software without hardware cannot run. (Diagram: GeeksforGeeks, "Basic Computer Components".)*
 
 ## Data Center Infrastructure & Power Management (10)
 
@@ -6372,6 +6461,11 @@ Answer: Blockchain is a distributed, decentralised digital ledger that records t
 
    - Applications: cryptocurrency (Bitcoin, Ethereum), supply chain tracking, land registry, trade finance, digital identity, and smart contracts.
 
+   How the chain holds together
+   ![A blockchain drawn as a sequence of blocks, each containing data, its own hash and the hash of the previous block, so that the blocks are cryptographically linked in order](images/blockchain-chain-gfg.png)
+
+   *Every block carries the **hash of the block before it**. Change one old record and its hash changes, which breaks the link stored in the next block, and the next — so tampering is visible instantly across every copy of the chain. Add a peer-to-peer network and a consensus rule, and no single party can rewrite history. (Diagram: GeeksforGeeks, "Blockchain Technology Introduction".)*
+
 2. **What is blockchain technology? Why it is more secure( Such type)** *[NPCBL Executive Trainee (Software) 26.05.2023 compact it 500 (ET: IBA)]*
 
 Answer: Blockchain is a distributed ledger shared across a peer-to-peer network, in which transactions are grouped into cryptographically linked blocks that no single party can alter alone.
@@ -6390,6 +6484,11 @@ Answer: Blockchain is a distributed ledger shared across a peer-to-peer network,
    - Blockchain secures the LEDGER, not the endpoints. Stolen private keys, phishing and buggy smart contracts remain the real-world attack routes.
    - Private and permissioned chains with few nodes are far easier to attack than large public ones.
    - Scalability and energy consumption remain significant drawbacks.
+
+   Why it is called tamper-evident
+   ![Blocks linked by storing the previous block's hash, forming a chain in which altering any block invalidates every block after it](images/blockchain-chain-gfg.png)
+
+   *Three things make it secure together: **hash linking** (any edit is detectable), **distribution** (thousands of identical copies, so there is nothing single to attack), and **consensus** (a change is accepted only if the majority agrees). Remove any one and the security collapses. (Diagram: GeeksforGeeks, "Blockchain Technology Introduction".)*
 
 3. **Write about Blockchain.** *[WZPGCL Assistant Engineer (CSE) 27.05.2023 compact it 506 (ET: N/A)]*
 
@@ -6452,6 +6551,11 @@ Answer:
    | Risk profile | Physical theft, forgery | Cyber fraud, phishing, account takeover |
    | Suits | Complex advisory needs, large cash handling | Routine transactions, everyday banking |
 
+   The structure
+   ![A chain of blocks each storing data, a timestamp, its own hash and the hash of the preceding block](images/blockchain-chain-gfg.png)
+
+   *Benefits worth listing: **transparency**, **immutability**, **no central intermediary**, **traceability** and **faster settlement**. Costs worth admitting: energy use under proof-of-work, limited throughput, and the irreversibility of a mistaken transaction. (Diagram: GeeksforGeeks, "Blockchain Technology Introduction".)*
+
 5. **A distributive ledger in a peer-to-peer network is called?** *[BCC Assistant Programmer 11.11.2023 compact it 544 (ET: N/A)]*
 
    Answer: A distributed ledger in a peer-to-peer network is called a **Blockchain**.
@@ -6501,6 +6605,11 @@ Answer:
    - If the question gives options, **Blockchain** is the expected answer. If it asks for the general term, write **Distributed Ledger Technology (DLT)** and add one line saying blockchain is its best-known form — that covers both readings.
    - DAG-based ledgers are faster and have lower fees, which suits micropayments; blockchain remains the most widely used because it is the most tested for security and decentralisation.
 
+   A distributed ledger
+   ![Blocks cryptographically linked into a chain, each copy held by every peer in the network](images/blockchain-chain-gfg.png)
+
+   *The answer is **blockchain**. The phrase "distributed ledger in a peer-to-peer network" is almost its definition — every node keeps the same ledger, and no node owns it. (Diagram: GeeksforGeeks, "Blockchain Technology Introduction".)*
+
 6. **(a) Write short note on (i) Blockchain technology (ii) Cloud Computing** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (CSE) 13.09.2022 compact it 691 (ET: N/A)]*
 
 Answer:
@@ -6520,6 +6629,15 @@ Answer:
    - Deployment models: public, private, hybrid, community.
    - Advantages: low upfront cost, elastic scaling, global access, automatic maintenance, built-in disaster recovery.
    - Limitations: internet dependency, data security and sovereignty concerns, limited control, vendor lock-in.
+
+   The two technologies
+   ![A chain of hash-linked blocks forming a tamper-evident distributed ledger](images/blockchain-chain-gfg.png)
+
+   ***Blockchain** — a shared, append-only ledger secured by hash linking and consensus. (Diagram: GeeksforGeeks, "Blockchain Technology Introduction".)*
+
+   ![The three cloud service models — IaaS, PaaS and SaaS — shown as layers, with the provider managing progressively more of the stack from infrastructure up to the application](images/cloud-service-models-gfg.webp)
+
+   ***Cloud computing** — computing delivered as a metered service over the internet, in three layers: **IaaS** (you get the machines), **PaaS** (you get the platform), **SaaS** (you get the finished application). (Diagram: GeeksforGeeks, "Cloud Service Models".)*
 
 7. **Write short notes on the following: (a) Digital Signature (b) Cloud Computing (c) Block Chain (d) TOT** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (ICT) 13.09.2022 compact it 696 (ET: N/A)]*
 
@@ -6547,6 +6665,15 @@ Answer:
    - Most likely Training of Trainers (ToT) in a government and administrative context — a programme that trains selected people to become instructors, so they can then train others. It is the standard method for scaling capacity-building across a large workforce.
    - In an engineering context TOT can also mean Transfer of Technology, an agreement under which technology and know-how pass from one organisation or country to another.
    - The BPSC ICT paper most likely intends Training of Trainers.  <!-- verify -->
+
+   The three short notes
+   ![A digital signature being created by hashing a message and encrypting the hash with the sender's private key, and verified with the sender's public key](images/digital-signature-gfg.webp)
+
+   ***Digital signature** — the sender hashes the message and encrypts the hash with their **private** key; anyone can decrypt it with the matching **public** key and compare hashes. That proves authenticity, integrity and non-repudiation at once. (Diagram: GeeksforGeeks, "Digital Signature".)*
+
+   ![Cloud service models stacked as IaaS, PaaS and SaaS, showing what the provider manages at each level](images/cloud-service-models-gfg.webp)
+
+   ***Cloud computing** — on-demand, pay-as-you-go computing resources over the internet, with IaaS, PaaS and SaaS as the three service levels. (Diagram: GeeksforGeeks, "Cloud Service Models".)*
 
 8. **Write short note on the folloing topics** *[BPSC Assistant Programmer (ICT) 2019 compact it 1144-1145 (ET: N/A)]*
    i) AI
@@ -6910,6 +7037,11 @@ Answer: An Electronic Payment System (EPS) is a system that allows money to be t
    Advantages and risks
    - Advantages: speed, convenience, lower handling cost, full transaction record, and reduced cash risk.
    - Risks: card fraud, phishing, data breach and dependence on connectivity — which is why two-factor authentication and PCI DSS compliance are mandatory.
+
+   Securing an electronic payment
+   ![A digital signature produced by hashing a message and encrypting the hash with the sender's private key, then verified by the recipient using the sender's public key](images/digital-signature-gfg.webp)
+
+   *Every electronic payment system rests on this: the payer's instruction is **signed**, so the bank can prove who sent it, that nothing was altered in transit, and that the sender cannot later deny it. Five common types: card payment, internet banking, mobile financial services, e-wallet and QR-code payment. (Diagram: GeeksforGeeks, "Digital Signature".)*
 
 ## User Interfaces (CLI vs GUI) (1)
 
