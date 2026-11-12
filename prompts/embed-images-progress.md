@@ -66,8 +66,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 10 | electrical-and-electronics.md | 41 | 0 | **12** | done |
 | 11 | image-processing.md | 7 | 0 | **5** | done |
 | 12 | programming-languages.md | 13 | 0 | **8** | done |
-| 13 | compiler-and-toc.md | 26 | 1 | | **doing** |
-| 14 | cloud-computing.md | 39 | 6 | | todo |
+| 13 | compiler-and-toc.md | 26 | 1 | **17** | done |
+| 14 | cloud-computing.md | 39 | 6 | | **doing** |
 | 15 | ms-office.md | 1 | 0 | | todo |
 | 16 | ai-and-ml.md | 70 | 17 | | todo |
 | 17 | database.md | 312 | 34 | | todo |
@@ -170,3 +170,9 @@ questions were left textual — no faithful GfG figure was available for them.
 2 copied from `hand-note/images/` (public-key encryption, RSA worked example), 2
 downloaded fresh (.NET component stack, CLR compilation flow). Covered: .NET Framework
 components, CLR and JIT compilation, garbage collection, RSA and public-key cryptography.
+
+**compiler-and-toc.md** — 17 image references (1 before), 5 distinct images, all copied
+from `hand-note/images/`. Covered: compiler vs interpreter, the six compiler phases and
+which phase catches which error, lexical analysis and tokens, parsing, linker vs loader,
+derivation trees and grammar ambiguity, the Chomsky hierarchy and DFA/NFA. DFA design
+questions keep their own state diagrams as ASCII.
