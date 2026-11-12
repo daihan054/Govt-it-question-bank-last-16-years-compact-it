@@ -59,8 +59,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 3 | dld.md | 158 | 0 | **37** | done |
 | 4 | oop.md | 131 | 0 | **45** | done |
 | 5 | web-technology.md | 79 | 0 | **28** | done |
-| 6 | algorithm.md | 146 | 0 | | **doing** |
-| 7 | microprocessor-and-computer-architecture.md | 141 | 0 | | todo |
+| 6 | algorithm.md | 146 | 0 | **66** | done |
+| 7 | microprocessor-and-computer-architecture.md | 141 | 0 | | **doing** |
 | 8 | c-programming.md | 303 | 0 | | todo |
 | 9 | computer-fundamental.md | 208 | 4 | | todo |
 | 10 | electrical-and-electronics.md | 41 | 0 | | todo |
@@ -124,3 +124,11 @@ model, DOM tree, AJAX cycle, REST API). Covered: HTML document structure, CSS bo
 HTTP request/response, GET vs POST, HTTP vs HTTPS, statelessness, URL-to-page pipeline,
 REST APIs and REST vs SOAP, three-tier architecture, client vs server-side scripting,
 MVC frameworks. Code-writing questions (HTML tables, JS validation) were left as code.
+
+**algorithm.md** — 66 image references placed (0 before), 22 distinct images, all copied
+from `hand-note/images/`. Covered: quick sort partition and recursion tree, merge sort
+divide and merge, bubble/selection/insertion/heap/radix sort, BFS vs DFS, topological
+sort, Dijkstra, Kruskal MST, asymptotic notation and growth-rate curves, binary vs linear
+search, memoisation vs tabulation, fractional knapsack, activity selection, adjacency
+matrix vs list, Huffman tree, P/NP classes. Per-question sorting traces and complexity
+derivations were left as working.
