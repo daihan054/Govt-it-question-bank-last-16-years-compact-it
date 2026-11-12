@@ -55,8 +55,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | # | File | Q | imgs before | imgs after | status |
 |---|---|---:|---:|---:|---|
 | 1 | computer-networks.md | 565 | 0 | **110** | done |
-| 2 | data-structure.md | 103 | 0 | | **doing** |
-| 3 | dld.md | 158 | 0 | | todo |
+| 2 | data-structure.md | 103 | 0 | **57** | done |
+| 3 | dld.md | 158 | 0 | | **doing** |
 | 4 | oop.md | 131 | 0 | | todo |
 | 5 | web-technology.md | 79 | 0 | | todo |
 | 6 | algorithm.md | 146 | 0 | | todo |
@@ -92,3 +92,12 @@ coding, AM/FM, DSSS, VLAN, IP fragmentation, tunnelling, HSRP, subnetting, netwo
 ID split, stop-and-wait, bandwidth-delay product.
 Subnetting *calculations* were deliberately left without images — those are per-question
 numeric work, not generic concepts.
+
+**data-structure.md** — 57 image references placed (0 before), 18 distinct images.
+15 copied from `hand-note/images/`, 3 downloaded fresh (doubly linked list, circular
+linked list, circular queue). Covered: tree terminology, traversals, B-tree, stack
+push/pop, stack-vs-queue, queue front/rear, circular queue, singly/doubly/circular
+linked lists, array-vs-linked-list memory layout, BST property, max/min heap, heap
+array mapping, hash function, separate chaining, linear/non-linear classification.
+Expression-conversion and numeric traversal questions were left without images — they
+are per-question working, not generic concepts.
