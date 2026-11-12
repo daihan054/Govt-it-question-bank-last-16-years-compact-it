@@ -57,8 +57,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 1 | computer-networks.md | 565 | 0 | **110** | done |
 | 2 | data-structure.md | 103 | 0 | **57** | done |
 | 3 | dld.md | 158 | 0 | **37** | done |
-| 4 | oop.md | 131 | 0 | | **doing** |
-| 5 | web-technology.md | 79 | 0 | | todo |
+| 4 | oop.md | 131 | 0 | **45** | done |
+| 5 | web-technology.md | 79 | 0 | | **doing** |
 | 6 | algorithm.md | 146 | 0 | | todo |
 | 7 | microprocessor-and-computer-architecture.md | 141 | 0 | | todo |
 | 8 | c-programming.md | 303 | 0 | | todo |
@@ -109,3 +109,10 @@ systems, K-map grid and Gray-code labelling, full adder, multiplexer, De Morgan 
 form, master-slave flip-flop, shift/ring counter, decade counter, combinational vs
 sequential. K-map *simplifications*, base conversions and Boolean *simplifications* were
 left without images — each is that question's own working.
+
+**oop.md** — 45 image references placed (0 before), 7 distinct images, all copied from
+`hand-note/images/`. Covered: the four pillars (encapsulation, abstraction, inheritance,
+polymorphism), the five inheritance types and the diamond problem, overloading vs
+overriding, class vs object, constructors, abstract classes and interfaces, JVM/JRE/JDK
+layering and JVM internals. Coding exercises and output-tracing questions were left
+without images.
