@@ -74,8 +74,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 18 | operating-system.md | 217 | 18 | **54** | done |
 | 19 | software-engineering.md | 158 | 42 | **106** | done |
 | 20 | computer-network-security.md | 205 | 14 | **109** | done |
-| 21 | math.md | 100 | 0 | | **doing** |
-| 22 | gk.md | 221 | 0 | | todo |
+| 21 | math.md | 100 | 0 | **4** | done |
+| 22 | gk.md | 221 | 0 | | **doing** |
 | 23 | english.md | 116 | 0 | | todo |
 | 24 | bangla.md | 140 | 0 | | todo |
 
@@ -204,3 +204,5 @@ architecture. SQL query-writing questions keep their queries as the answer.
 - **software-engineering.md** — 44 new image blocks (59 images), 42 → **106** refs. Agile vs waterfall, SDLC phases, software maintenance types, the V-model for verification/validation, black-box testing (9 questions), testing levels, testing types, alpha/beta, UML class relationships + class notation + use-case notation + sequence layout, MVC on 5 more questions, requirement types + requirements-engineering process, coupling/cohesion, COCOMO. Downloaded 6 new GfG images (v-model, agile model, use-case notations, software maintenance, testing types, black-box). A wrong 'coupling-cohesion' asset was fetched and deleted — hand-note's coupling.webp/cohesion.webp used instead. Question-specific drawings (draw the class diagram for X, draw the DFD for Y, function-point calculation) left as ASCII/tables.
 
 - **computer-network-security.md** — 87 image blocks (two passes), 14 → **109** refs. ARP spoofing, DNS poisoning, MitM, DDoS botnet, active/passive attack, phishing, symmetric-vs-asymmetric, public key, RSA, hash function, digital signature, Caesar cipher, firewall, IDS, proxy, malware types, SQL injection, XSS, CSRF, SSL/TLS handshake, CIA triad, VPN tunnel, IPsec architecture + tunnel mode. Downloaded 10 new GfG images; a terminal-screenshot 'SQL injection' asset was fetched and deleted before the right diagram was found. The first pass missed 13 blocks because question numbering restarts inside each `### Theory` sub-heading — re-run with `###` keys.
+
+- **math.md** — only **4** refs, deliberately. Almost every question is a worked calculation whose figure belongs to that question alone, so it stays as the existing step-by-step working. The one genuinely generic diagram is the Venn picture of union and intersection; it goes on the set-definition question and two set-identity questions, where it explains inclusion–exclusion rather than restating one problem's numbers. A disjoint-sets asset was downloaded by mistake and replaced with the correct A ∩ B shading.
