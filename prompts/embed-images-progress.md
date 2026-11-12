@@ -60,8 +60,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 4 | oop.md | 131 | 0 | **45** | done |
 | 5 | web-technology.md | 79 | 0 | **28** | done |
 | 6 | algorithm.md | 146 | 0 | **66** | done |
-| 7 | microprocessor-and-computer-architecture.md | 141 | 0 | | **doing** |
-| 8 | c-programming.md | 303 | 0 | | todo |
+| 7 | microprocessor-and-computer-architecture.md | 141 | 0 | **52** | done |
+| 8 | c-programming.md | 303 | 0 | | **doing** |
 | 9 | computer-fundamental.md | 208 | 4 | | todo |
 | 10 | electrical-and-electronics.md | 41 | 0 | | todo |
 | 11 | image-processing.md | 7 | 0 | | todo |
@@ -132,3 +132,10 @@ sort, Dijkstra, Kruskal MST, asymptotic notation and growth-rate curves, binary 
 search, memoisation vs tabulation, fractional knapsack, activity selection, adjacency
 matrix vs list, Huffman tree, P/NP classes. Per-question sorting traces and complexity
 derivations were left as working.
+
+**microprocessor-and-computer-architecture.md** — 52 image references placed (0 before),
+14 distinct images. 11 copied from `hand-note/images/`, 3 downloaded fresh (RAID 0, 1, 5).
+Covered: von Neumann CPU organisation, 8086 internal architecture and flag register,
+memory hierarchy, cache hit/miss, RAID 0/1/5, instruction pipelining, RISC vs CISC,
+CPU vs GPU cores, DMA, system buses, threads vs cores, SSD placement. CPU-cycle and
+cache-address calculations were left as working.
