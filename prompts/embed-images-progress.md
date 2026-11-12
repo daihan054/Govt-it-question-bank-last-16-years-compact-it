@@ -58,8 +58,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 2 | data-structure.md | 103 | 0 | **57** | done |
 | 3 | dld.md | 158 | 0 | **37** | done |
 | 4 | oop.md | 131 | 0 | **45** | done |
-| 5 | web-technology.md | 79 | 0 | | **doing** |
-| 6 | algorithm.md | 146 | 0 | | todo |
+| 5 | web-technology.md | 79 | 0 | **28** | done |
+| 6 | algorithm.md | 146 | 0 | | **doing** |
 | 7 | microprocessor-and-computer-architecture.md | 141 | 0 | | todo |
 | 8 | c-programming.md | 303 | 0 | | todo |
 | 9 | computer-fundamental.md | 208 | 4 | | todo |
@@ -116,3 +116,11 @@ polymorphism), the five inheritance types and the diamond problem, overloading v
 overriding, class vs object, constructors, abstract classes and interfaces, JVM/JRE/JDK
 layering and JVM internals. Coding exercises and output-tracing questions were left
 without images.
+
+**web-technology.md** — 28 image references placed (0 before), 8 distinct images.
+3 copied from `hand-note/images/`, 5 downloaded fresh (HTML page structure, CSS box
+model, DOM tree, AJAX cycle, REST API). Covered: HTML document structure, CSS box model
+(padding vs margin), DOM tree and DOM manipulation, AJAX and the jQuery wrappers,
+HTTP request/response, GET vs POST, HTTP vs HTTPS, statelessness, URL-to-page pipeline,
+REST APIs and REST vs SOAP, three-tier architecture, client vs server-side scripting,
+MVC frameworks. Code-writing questions (HTML tables, JS validation) were left as code.
