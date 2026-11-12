@@ -1074,6 +1074,11 @@ Answer:
 - **Pair $\land$ with $\forall$, and pair $\land$ with $\exists$ carefully:** the standard pattern is $\forall x (P(x) \to Q(x))$ for "all P are Q", and $\exists x (P(x) \land Q(x))$ for "some P is Q". Writing $\forall x (P(x) \land Q(x))$ would wrongly claim *everything* is female and a parent.
 - **Quantifier order matters** in general. Here both are universal, so $\forall x \forall y$ and $\forall y \forall x$ mean the same thing — but $\forall x \exists y$ and $\exists y \forall x$ do **not**.
 
+   Where the formula comes from
+   ![Two overlapping sets A and B in a Venn diagram with the union of both circles shaded](images/set-union-gfg.webp)
+
+   *The inclusion–exclusion formula `n(A ∪ B) = n(A) + n(B) − n(A ∩ B)` is just this picture. Adding n(A) and n(B) counts the overlap **twice**, so one copy of n(A ∩ B) must be subtracted back out. Every two-set word problem in this chapter is the same equation with different numbers. (Diagram: GeeksforGeeks, "Set Operations".)*
+
 2. **(ক) p \land (\neg p \lor q) - logical expression টির জন্য Truth table প্রস্তুত করুন। যেখানে p, q- Boolean variable.** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 706 (ET: N/A)]*
 
 
@@ -1240,6 +1245,15 @@ Answer:
 
 - **ব্যবহার:** ডিজিটাল সার্কিট ডিজাইন, প্রোগ্রামের শর্ত যাচাই, ডেটাবেস কোয়েরি (SQL-এর `EXISTS`, `ALL`), কৃত্রিম বুদ্ধিমত্তার নলেজ রিপ্রেজেন্টেশন ও অটোমেটেড থিওরেম প্রুভিং।
 
+   The two operations, drawn
+   ![A Venn diagram of two overlapping sets A and B inside a universal set U, with the whole of both circles shaded to show the union A ∪ B](images/set-union-gfg.webp)
+
+   ***Union (A ∪ B)** — everything that is in A, or in B, or in both; the whole of both circles. (Diagram: GeeksforGeeks, "Set Operations".)*
+
+   ![A Venn diagram of two overlapping sets A and B inside a universal set U, with only the overlapping region shaded to show the intersection A ∩ B](images/set-intersection-gfg.webp)
+
+   ***Intersection (A ∩ B)** — only what is in **both**; the overlap alone. Hold these two pictures in mind and the distributive law `A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)` stops being a formula to memorise — the membership table below is just that picture written out row by row. (Diagram: GeeksforGeeks, "Set Operations".)*
+
 6. **Propositional Logic and Predicate Logic উদাহরণসহ বুঝিয়ে লিখুন?** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1020 (ET: N/A)]*
 
 
@@ -1275,6 +1289,11 @@ Answer: Both are branches of mathematical logic, but one works with **whole stat
 | Also called | Zeroth-order logic | First-order logic |
 
 **Where they are used:** digital circuit design and simplification, program verification, database query languages, knowledge representation in AI, and automated theorem proving.
+
+   কোন অংশ কোনটি
+   ![A Venn diagram with two overlapping sets A and B, the overlapping region shaded as the intersection](images/set-intersection-gfg.webp)
+
+   *ছবিটি মনে রাখলেই যথেষ্ট — মাঝের অংশ **A ∩ B**, বাঁ দিকের শুধু-A অংশ **A − B**, ডান দিকের শুধু-B অংশ **B − A**। তাই `A = (A − B) ∪ (A ∩ B)` এবং `B = (B − A) ∪ (A ∩ B)`। (Diagram: GeeksforGeeks, "Set Operations".)*
 
 ## Percentage, Profit & Loss, Simple & Compound Interest (12)
 
