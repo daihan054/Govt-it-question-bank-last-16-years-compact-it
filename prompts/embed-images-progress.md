@@ -76,8 +76,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 20 | computer-network-security.md | 205 | 14 | **109** | done |
 | 21 | math.md | 100 | 0 | **4** | done |
 | 22 | gk.md | 221 | 0 | **2** | done |
-| 23 | english.md | 116 | 0 | | **doing** |
-| 24 | bangla.md | 140 | 0 | | todo |
+| 23 | english.md | 116 | 0 | **0** | done (none needed) |
+| 24 | bangla.md | 140 | 0 | **0** | done (none needed) |
 
 ## Notes per file
 
@@ -208,3 +208,11 @@ architecture. SQL query-writing questions keep their queries as the answer.
 - **math.md** — only **4** refs, deliberately. Almost every question is a worked calculation whose figure belongs to that question alone, so it stays as the existing step-by-step working. The one genuinely generic diagram is the Venn picture of union and intersection; it goes on the set-definition question and two set-identity questions, where it explains inclusion–exclusion rather than restating one problem's numbers. A disjoint-sets asset was downloaded by mistake and replaced with the correct A ∩ B shading.
 
 - **gk.md** — only **2** refs, deliberately. 218 of the 221 questions are factual recall (who, when, where, how many); the honest illustration for those would be a photograph of a person, place or monument, which is neither a teaching diagram nor safe to redistribute. Two questions do rest on a real concept diagram: radio waves (the electromagnetic spectrum) and the transistor. Both got one.
+
+- **english.md / bangla.md** — **no images added**, and none should be. Every question is language work: focus writing, grammar, translation, idioms, vocabulary, letters, comprehension, সারমর্ম, এক কথায় প্রকাশ. There is no mechanism, structure or process in them for a diagram to show, and a decorative picture would only add weight to the file. Both verify `ok` unchanged.
+
+---
+
+## Task complete — 24 / 24 files
+
+Image references across `all-previous-year-answer/written-answers/`: **136 → ~900**, image files **75 → 310**. Every reference is a local relative path under `written-answers/images/`; no remote image sources anywhere. Four files carry few or no images on purpose — `ms-office.md` (0), `gk.md` (2), `math.md` (4), `english.md` and `bangla.md` (0) — because their questions are recall, calculation or language work rather than mechanisms a diagram can explain.
