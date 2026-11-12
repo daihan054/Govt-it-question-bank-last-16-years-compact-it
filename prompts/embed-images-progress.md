@@ -70,8 +70,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 14 | cloud-computing.md | 39 | 6 | **27** | done |
 | 15 | ms-office.md | 1 | 0 | 0 | done — none needed |
 | 16 | ai-and-ml.md | 70 | 17 | **49** | done |
-| 17 | database.md | 312 | 34 | | **doing** |
-| 18 | operating-system.md | 217 | 18 | | todo |
+| 17 | database.md | 312 | 34 | **66** | done |
+| 18 | operating-system.md | 217 | 18 | | **doing** |
 | 19 | software-engineering.md | 158 | 42 | | todo |
 | 20 | computer-network-security.md | 205 | 14 | | todo |
 | 21 | math.md | 100 | 0 | | todo |
@@ -192,3 +192,9 @@ rules forbid embedding a loosely related image just to have one.
 `hand-note/images/`. Added: ML paradigm tree, k-means, decision tree, AI/ML/DL nesting,
 neural network layers, backpropagation, perceptron, overfitting curves, bias-variance
 trade-off, reinforcement learning loop, bagging vs boosting, Apriori, AI agent.
+
+**database.md** — 66 image references (34 before), 8 new distinct images copied from
+`hand-note/images/`. Added: ACID properties, deadlock and the wait-for graph, the
+normal-form hierarchy, B-tree indexing, query processing stages, distributed databases
+and fragmentation, the CAP theorem for SQL vs NoSQL vs NewSQL, and the three-level DBMS
+architecture. SQL query-writing questions keep their queries as the answer.
