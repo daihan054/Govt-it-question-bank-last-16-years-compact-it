@@ -64,8 +64,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 8 | c-programming.md | 303 | 0 | **22** | done |
 | 9 | computer-fundamental.md | 208 | 4 | **31** | done |
 | 10 | electrical-and-electronics.md | 41 | 0 | **12** | done |
-| 11 | image-processing.md | 7 | 0 | | **doing** |
-| 12 | programming-languages.md | 13 | 0 | | todo |
+| 11 | image-processing.md | 7 | 0 | **5** | done |
+| 12 | programming-languages.md | 13 | 0 | | **doing** |
 | 13 | compiler-and-toc.md | 26 | 1 | | todo |
 | 14 | cloud-computing.md | 39 | 6 | | todo |
 | 15 | ms-office.md | 1 | 0 | | todo |
@@ -160,3 +160,8 @@ downloaded fresh (p-n junction diode, BJT as two junctions). Covered: p-n juncti
 forward/reverse bias, LED vs laser diode, AC-to-DC chain, transformer turns ratio, BJT
 terminals, current gain and the cut-off/active/saturation regions. Circuit-analysis
 calculations (Thevenin, Norton, ADC/DAC maths) were left as working.
+
+**image-processing.md** — 5 image references placed (0 before), 3 images downloaded
+fresh (raster vs vector, erosion, dilation). Covered: raster/vector scaling behaviour and
+morphological erosion/dilation with opening and closing. The Butterworth filter and Canny
+questions were left textual — no faithful GfG figure was available for them.
