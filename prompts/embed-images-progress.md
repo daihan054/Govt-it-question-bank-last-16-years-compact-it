@@ -68,8 +68,8 @@ it. One file at a time: work → verify → commit → push → update this file
 | 12 | programming-languages.md | 13 | 0 | **8** | done |
 | 13 | compiler-and-toc.md | 26 | 1 | **17** | done |
 | 14 | cloud-computing.md | 39 | 6 | **27** | done |
-| 15 | ms-office.md | 1 | 0 | | **doing** |
-| 16 | ai-and-ml.md | 70 | 17 | | todo |
+| 15 | ms-office.md | 1 | 0 | 0 | done — none needed |
+| 16 | ai-and-ml.md | 70 | 17 | | **doing** |
 | 17 | database.md | 312 | 34 | | todo |
 | 18 | operating-system.md | 217 | 18 | | todo |
 | 19 | software-engineering.md | 158 | 42 | | todo |
@@ -182,3 +182,8 @@ questions keep their own state diagrams as ASCII.
 front end and back end, virtualisation and the hypervisor, type 1 vs type 2 hypervisors,
 VM vs container and Docker, load balancing for scalability, elasticity, high availability
 and cluster vs grid. The VM resource-allocation calculation was left as working.
+
+**ms-office.md** — reviewed, **no image added**. The file holds one question, an Excel
+formula for averaging the best three of four values. The answer is four worked formulas;
+no diagram exists that would explain it better than the formulas themselves, and the
+rules forbid embedding a loosely related image just to have one.
