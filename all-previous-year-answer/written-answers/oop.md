@@ -219,6 +219,23 @@ Answer: What OOP is
 
    - The memory aid: `overloading changes the parameters, overriding changes the body`.
 
+   The four pillars in pictures
+   ![Encapsulation shown as a class wrapping its data fields and the methods that operate on them inside one protective boundary, with outside code able to reach the data only through the methods](images/encapsulation-gfg.webp)
+
+   ***Encapsulation** — data and the code that works on it are bundled together, and the data is reached only through methods. That is what makes a class a self-contained unit. (Diagram: GeeksforGeeks, "Encapsulation in Java".)*
+
+   ![The types of inheritance drawn as class diagrams: single, multilevel, hierarchical, multiple and hybrid inheritance between parent and child classes](images/inheritance-types-gfg.webp)
+
+   ***Inheritance** — a child class reuses the fields and methods of a parent class and adds its own. It is the mechanism of code reuse and of the "is-a" relationship. (Diagram: GeeksforGeeks, "Inheritance in Java".)*
+
+   ![Polymorphism illustrated by one method name behaving differently depending on the object it is called on, with compile-time overloading on one side and runtime overriding on the other](images/polymorphism-gfg.webp)
+
+   ***Polymorphism** — one interface, many behaviours. Decided at compile time it is **overloading**; decided at run time by the actual object it is **overriding**. (Diagram: GeeksforGeeks, "Polymorphism in Java".)*
+
+   ![An abstract class that declares a method without a body, leaving its concrete subclasses to supply the implementation](images/abstract-class-gfg.webp)
+
+   ***Abstraction** — show what an object does, hide how it does it. Abstract classes and interfaces are the two tools for it. (Diagram: GeeksforGeeks, "Abstract Class in Java".)*
+
 3. **What is runtime polymorphism and compile time polymorphism? Explain it's with example.** *[IFIC Bank Officer IT 2025 compact it 1448 (ET: IFIC)]*
 
 Answer: `Polymorphism` means "many forms" — the same method name behaves differently depending on the context. It comes in two kinds, distinguished by `when` the decision is made.
@@ -362,6 +379,11 @@ Answer: `Polymorphism` comes from Greek — "poly" means many and "morph" means 
 
    - Polymorphism is one of the four pillars of OOP, along with `encapsulation`, `inheritance` and `abstraction`. It depends on inheritance, which is why the two are usually taught together.
 
+   Polymorphism in one picture
+   ![Polymorphism shown as a single method name resolving to different implementations, compile-time overloading on one side and runtime overriding on the other](images/polymorphism-gfg.webp)
+
+   *The Greek roots say it exactly: *poly* = many, *morph* = form. One name, many forms. The compiler picks the form when the signatures differ; the JVM picks it at run time when a subclass has overridden the method. (Diagram: GeeksforGeeks, "Polymorphism in Java".)*
+
 5. **Explain OOP Feature.** *[DPDC Assistant Engineer (CSE) 17.10.2025 compact it 1453 (ET: N/A)]*
 
 Answer: `Object-Oriented Programming` organises a program around `objects` — bundles of data and the methods that act on that data — instead of around functions and logic. Its features are the following.
@@ -439,6 +461,19 @@ Answer: `Object-Oriented Programming` organises a program around `objects` — b
    ```
 
    - Languages: `Java, C++, C#, Python, Ruby, Kotlin, Swift`. Of these, Java and C# are almost purely object-oriented, while C++ and Python allow both procedural and object-oriented styles.
+
+   The features drawn out
+   ![Encapsulation shown as data and methods bundled inside a single class boundary](images/encapsulation-gfg.webp)
+
+   *Encapsulation keeps the data safe behind methods. (Diagram: GeeksforGeeks, "Encapsulation in Java".)*
+
+   ![Types of inheritance between parent and child classes: single, multilevel, hierarchical, multiple, hybrid](images/inheritance-types-gfg.webp)
+
+   *Inheritance lets a new class begin where an old one finished. (Diagram: GeeksforGeeks, "Inheritance in Java".)*
+
+   ![One method name behaving differently according to the object it acts on](images/polymorphism-gfg.webp)
+
+   *Polymorphism lets one call site work with many different types. (Diagram: GeeksforGeeks, "Polymorphism in Java".)*
 
 6. **Write a program using any object-oriented language (e.g., C++ / Java / Python) to represent a Bank Account. Your program should include:**
  * **A class BankAccount with data members for account holder's name, account number, and balance.**
@@ -961,6 +996,11 @@ Answer: `Polymorphism` means "many forms". The same method name behaves differen
 
     - Why runtime polymorphism is the more important of the two: it lets a program written today work with classes written tomorrow. Adding a new `Vehicle` subclass requires no change at all to the loop above — the `open-closed principle`.
 
+   The two kinds
+   ![Compile-time polymorphism through method overloading and runtime polymorphism through method overriding, shown side by side](images/polymorphism-gfg.webp)
+
+   ***Compile-time (static)** — method overloading and operator overloading; resolved by the compiler from the argument list. **Runtime (dynamic)** — method overriding; resolved by the JVM from the object actually referenced. (Diagram: GeeksforGeeks, "Polymorphism in Java".)*
+
 11. **Explain how encapsulation and inheritance are advantageous in object oriented programming.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 420 (ET: BIBM)]*
 
 Answer: Encapsulation
@@ -1026,6 +1066,15 @@ Answer: Encapsulation
     ```
 
     - Together with `abstraction` and `polymorphism`, these two form the four pillars of OOP. Encapsulation protects an object's data; inheritance shares an object's behaviour.
+
+   Two pillars at work
+   ![A class wrapping its private data together with the public methods that control access to it](images/encapsulation-gfg.webp)
+
+   *Encapsulation buys **safety and maintainability**: the internal representation can be changed freely as long as the methods keep their signatures. (Diagram: GeeksforGeeks, "Encapsulation in Java".)*
+
+   ![Inheritance hierarchies showing a child class extending a parent class](images/inheritance-types-gfg.webp)
+
+   *Inheritance buys **reuse and extensibility**: common behaviour is written once in the parent and specialised in each child. (Diagram: GeeksforGeeks, "Inheritance in Java".)*
 
 12. **(খ) Function Overloading উদাহরণসহ ব্যাখ্যা করুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 408 (ET: N/A)]*
 
@@ -1333,6 +1382,11 @@ Answer: The `diamond problem` is the ambiguity that arises in `multiple inherita
     ```
 
     - The lesson usually drawn: multiple inheritance of `implementation` creates more problems than it solves, which is why most languages designed after C++ allow multiple inheritance only of `interfaces`. Where shared behaviour is needed, `composition` is preferred over inheritance.
+
+   Where the diamond comes from
+   ![Multiple and hybrid inheritance diagrams in which one class inherits from two classes that themselves share a common ancestor, forming a diamond shape](images/inheritance-types-gfg.webp)
+
+   *Class D inherits from B and C, and both inherit from A — so D would receive **two copies** of A's members and the compiler cannot tell which to use. C++ solves it with **virtual inheritance**; Java avoids it by forbidding multiple inheritance of classes altogether. (Diagram: GeeksforGeeks, "Inheritance in Java".)*
 
 16. **(a) Define function overloading and function overriding with examples.** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 492 (ET: N/A)]*
 
@@ -1708,6 +1762,15 @@ Answer: Abstraction
     | Decided | At design time | At compile time or run time |
     | Purpose | Reduce complexity, define a contract | Flexibility and extensibility |
 
+   Abstraction and polymorphism
+   ![An abstract class declaring a method with no body, with concrete subclasses supplying their own implementations](images/abstract-class-gfg.webp)
+
+   ***Abstraction* hides the implementation and exposes only the behaviour — an abstract class or an interface says *what* must be done, not *how*. (Diagram: GeeksforGeeks, "Abstract Class in Java".)*
+
+   ![A single method name resolving to different implementations depending on the object](images/polymorphism-gfg.webp)
+
+   ***Polymorphism* is what makes abstraction useful: you call the abstract method and the right concrete version runs. (Diagram: GeeksforGeeks, "Polymorphism in Java".)*
+
 20. **(খ) কী কী ধারণার উপর ভিত্তি করে OOP প্রতিষ্ঠিত? ধারণাগুলো ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 601 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) Object-Oriented Programming is founded on `four` core concepts, usually called the four pillars.
@@ -1785,6 +1848,23 @@ Answer: (Answered in English, as required for IT topics.) Object-Oriented Progra
     ```
 
     - Together these ideas give OOP its practical advantages: `reusability, maintainability, modularity, data security and extensibility`. Languages built on them include `Java, C++, C#, Python, Kotlin` and `Swift`.
+
+   চারটি মূল ধারণা
+   ![A class shown wrapping its private data and public methods inside one boundary, so the data can be reached only through the methods](images/encapsulation-gfg.webp)
+
+   ***Encapsulation (তথ্য গোপনীকরণ)** — ডেটা ও সেই ডেটা নিয়ে কাজ করা মেথড এক মোড়কে আবদ্ধ; বাইরে থেকে ডেটায় পৌঁছাতে হয় মেথডের মাধ্যমে। (Diagram: GeeksforGeeks, "Encapsulation in Java".)*
+
+   ![Single, multilevel, hierarchical, multiple and hybrid inheritance shown as class hierarchies](images/inheritance-types-gfg.webp)
+
+   ***Inheritance (উত্তরাধিকার)** — একটি ক্লাস আরেকটি ক্লাসের বৈশিষ্ট্য ও আচরণ পেয়ে যায়, ফলে কোড পুনর্ব্যবহার হয়। (Diagram: GeeksforGeeks, "Inheritance in Java".)*
+
+   ![One method name producing different behaviour depending on the object or the arguments, with overloading and overriding shown separately](images/polymorphism-gfg.webp)
+
+   ***Polymorphism (বহুরূপতা)** — একই নামের মেথড পরিস্থিতিভেদে ভিন্ন আচরণ করে। (Diagram: GeeksforGeeks, "Polymorphism in Java".)*
+
+   ![An abstract class declaring a method with no body, implemented by its subclasses](images/abstract-class-gfg.webp)
+
+   ***Abstraction (বিমূর্তকরণ)** — কী করে তা দেখানো হয়, কীভাবে করে তা লুকানো থাকে। (Diagram: GeeksforGeeks, "Abstract Class in Java".)*
 
 21. **(গ) Inheritance কী? উদাহরণসহ ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 602 (ET: N/A)]*
 
@@ -1899,6 +1979,11 @@ Answer: (Answered in English, as required for IT topics.) `Inheritance` is the m
        Modern advice is "prefer COMPOSITION over inheritance" - use
            inheritance only for a genuine is-a relationship.
     ```
+
+   উত্তরাধিকারের প্রকারভেদ
+   ![Single, multilevel, hierarchical, multiple and hybrid inheritance drawn as class hierarchy diagrams](images/inheritance-types-gfg.webp)
+
+   *পাঁচ ধরনের ইনহেরিট্যান্স — **Single** (এক parent, এক child), **Multilevel** (শৃঙ্খল), **Hierarchical** (এক parent, একাধিক child), **Multiple** (একাধিক parent — Java-তে ক্লাসে নয়, কেবল interface-এ), **Hybrid** (মিশ্র)। (Diagram: GeeksforGeeks, "Inheritance in Java".)*
 
 22. **(ক) অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং কী? এটা কেন দরকার? অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং এর মৌলিক ধারণাগুলো লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 619 (ET: N/A)]*
 
@@ -2189,6 +2274,11 @@ Answer: What polymorphism is
 
     - Why runtime polymorphism is the more powerful of the two: it lets code written today operate on classes written tomorrow. Adding a `Triangle` subclass requires no change at all to the loop above — the `open-closed principle`, open for extension and closed for modification.
 
+   Static against dynamic
+   ![Method overloading resolved at compile time and method overriding resolved at run time, drawn as two branches of polymorphism](images/polymorphism-gfg.webp)
+
+   *Ask one question to tell them apart: **who decides which method runs?** The compiler, from the signature → compile-time. The JVM, from the object → runtime. (Diagram: GeeksforGeeks, "Polymorphism in Java".)*
+
 26. **Write down the principle of OOP?** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)], [BARC Data Entry Officer 10.09.2022 compact it 703 (ET: N/A)]*
 
 Answer: OOP rests on `four` core principles, usually called the four pillars.
@@ -2254,6 +2344,11 @@ Answer: OOP rests on `four` core principles, usually called the four pillars.
     ```
 
     - The practical consequences are `reusability, maintainability, modularity, data security` and `extensibility`, which is why OOP became the standard approach for large, long-lived software.
+
+   The principles
+   ![Encapsulation drawn as a class enclosing its data and methods](images/encapsulation-gfg.webp)
+
+   *Four principles, in the usual exam order: **Encapsulation, Abstraction, Inheritance, Polymorphism**. (Diagram: GeeksforGeeks, "Encapsulation in Java".)*
 
 27. **Write down the properties/function of OOP?** *[Telephone Shilpa Sangstha Ltd. (TSS) Assistant Programmer 2022 compact it 718 (ET: N/A)]*
 
@@ -3874,6 +3969,11 @@ Answer: The main types of inheritance are the following. In each, the arrow poin
             relationship is really HAS-A rather than IS-A.
     ```
 
+   The forms inheritance takes
+   ![Class diagrams of single, multilevel, hierarchical, multiple and hybrid inheritance](images/inheritance-types-gfg.webp)
+
+   *Inheritance expresses an **"is-a"** relationship: a Car is-a Vehicle. If the sentence does not make sense, you want composition ("has-a"), not inheritance. (Diagram: GeeksforGeeks, "Inheritance in Java".)*
+
 43. **Object Oriented Programming এর চারটি গুরুত্বপূর্ণ বৈশিষ্ট্য লিখুন?** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1020-1021 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) The four important characteristics of OOP are the following.
@@ -3938,6 +4038,11 @@ Answer: (Answered in English, as required for IT topics.) The four important cha
     ```
 
     - Two supporting concepts often added: `message passing` (objects communicate by calling each other's methods) and `dynamic binding` (the method body is chosen at run time from the actual object).
+
+   চারটি বৈশিষ্ট্য
+   ![Encapsulation shown as data and methods enclosed within a class](images/encapsulation-gfg.webp)
+
+   *মনে রাখার ক্রম: **Encapsulation → Abstraction → Inheritance → Polymorphism**। (Diagram: GeeksforGeeks, "Encapsulation in Java".)*
 
 44. **What are the difference between Structure Programming and Objest Oriented Progrmamming?** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1023 (ET: N/A)]*
 
@@ -4158,6 +4263,19 @@ Answer: (Answered in English, as required for IT topics.) Inheritance
     ```
     - Runtime polymorphism `depends on` inheritance, which is why the two are always taught together. Encapsulation is independent of both and applies to every class.
     - The fourth pillar, not asked here, is `abstraction` — showing only the essential features and hiding the implementation.
+
+   তিনটি ধারণা একসঙ্গে
+   ![Types of inheritance shown as class hierarchies](images/inheritance-types-gfg.webp)
+
+   ***Inheritance* — প্যারেন্ট ক্লাসের বৈশিষ্ট্য চাইল্ড ক্লাস পেয়ে যায়। (Diagram: GeeksforGeeks, "Inheritance in Java".)*
+
+   ![One method name behaving differently depending on the object it is invoked on](images/polymorphism-gfg.webp)
+
+   ***Polymorphism* — একই নাম, ভিন্ন আচরণ। (Diagram: GeeksforGeeks, "Polymorphism in Java".)*
+
+   ![Data and methods bundled together inside a class boundary with controlled access](images/encapsulation-gfg.webp)
+
+   ***Encapsulation* — ডেটা ও মেথড একসঙ্গে বাঁধা, বাইরে থেকে নিয়ন্ত্রিত প্রবেশাধিকার। (Diagram: GeeksforGeeks, "Encapsulation in Java".)*
 
 47. **Function overloading and Operator overloading বলতে কী বুঝেন? উদাহরণ দিন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1082 (ET: N/A)]*
 
@@ -4423,6 +4541,11 @@ Answer: `Polymorphism` means "many forms". The same method name behaves differen
 
     - Why it matters: polymorphism lets code written today operate on classes written tomorrow. Adding a `Triangle` subclass needs no change at all to the loop above — the `open-closed principle`, open for extension and closed for modification.
 
+   বহুরূপতা
+   ![A single method name taking different forms through overloading and overriding](images/polymorphism-gfg.webp)
+
+   *একই নামের মেথড ভিন্ন প্যারামিটার নিয়ে একই ক্লাসে থাকলে **overloading**; প্যারেন্ট ক্লাসের মেথড চাইল্ড ক্লাসে নতুন করে লিখলে **overriding**। (Diagram: GeeksforGeeks, "Polymorphism in Java".)*
+
 50. **Explain feature of OOP.** *[Palli Sanchay Bank Programmer 2018 compact it 1170-1171 (ET: N/A)]*
 
 Answer: The features of OOP are the four pillars, together with the class and object mechanism on which they rest.
@@ -4514,6 +4637,11 @@ Answer: The features of OOP are the four pillars, together with the class and ob
     ```
 
     - Languages: `Java, C++, C#, Python, Kotlin, Swift, Ruby`.
+
+   The features
+   ![A class enclosing its fields and the methods that act on them](images/encapsulation-gfg.webp)
+
+   *Encapsulation, abstraction, inheritance and polymorphism — plus the two building blocks they all rest on, the **class** and the **object**. (Diagram: GeeksforGeeks, "Encapsulation in Java".)*
 
 51. **What do you mean by Polymorphism and Inheritance in Object Oriented Programming (OOP)? Give appropriate example.** *[Pubali Bank Ltd. Senior Officer (SD) 2018 compact it 1173 (ET: N/A)]*
 
@@ -4915,6 +5043,11 @@ Answer: What polymorphism is
     - Memory aid: `overriding changes the body, overloading changes the parameters`.
     - Why overriding matters more: it lets code written today work with classes written tomorrow. A loop over `Animal` objects needs no change when a new subclass is added — the `open-closed principle`.
 
+   Overriding against overloading
+   ![Overloading and overriding shown as the two branches of polymorphism, one resolved by the compiler and one by the runtime](images/polymorphism-gfg.webp)
+
+   *Overloading: **same class**, same name, different parameter list. Overriding: **parent and child**, same name, same parameter list, new body. (Diagram: GeeksforGeeks, "Polymorphism in Java".)*
+
 55. **What is compile-time polymorphism in Object-Oriented Programming (OOP)? Explain how it is achieved and illustrate the concept with a suitable code example.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
 
@@ -5021,6 +5154,11 @@ Answer: What polymorphism is
     - One-line distinction: **overloading is many methods with one name; overriding is one method with many bodies.**
     - In C++ run-time polymorphism requires the base method to be declared **`virtual`**; in Java every non-static, non-final method is virtual by default.
     - `static`, `private` and `final` methods are bound at **compile time** even when they look overridden — a `static` method is **hidden**, not overridden.
+
+   Compile time against run time
+   ![Compile-time polymorphism via overloading and runtime polymorphism via overriding](images/polymorphism-gfg.webp)
+
+   *Compile-time binding is also called **static** or **early** binding; runtime binding is **dynamic** or **late** binding. (Diagram: GeeksforGeeks, "Polymorphism in Java".)*
 
 ## Java Programming & Methods (19)
 
@@ -6774,6 +6912,11 @@ Answer: The three are separate pieces of the Java platform, and they nest inside
     - The key idea: bytecode is `written once` and runs on `any` JVM. The platform difference is absorbed by the JVM, not by the program — which is what "write once, run anywhere" means.
     - From Java 11 onward Oracle no longer ships a separate JRE; the JDK is the single distribution, and `jlink` builds a trimmed runtime when one is needed.
 
+   How the three fit together
+   ![The Java platform drawn as nested layers: the JVM at the centre executing bytecode, the JRE around it adding the class libraries, and the JDK around that adding the compiler and development tools](images/jvm-architecture-gfg.webp)
+
+   *Nested, not parallel: **JDK ⊃ JRE ⊃ JVM**. The JVM runs bytecode, the JRE is the JVM plus the standard libraries needed to *run* a program, and the JDK is the JRE plus `javac` and the tools needed to *write* one. (Diagram: GeeksforGeeks, "JVM Architecture".)*
+
 5. **(c) Why Java is called platform independent language?** *[BPSC Assistant Programmer (ICT) 2019 compact it 1139 (ET: N/A)]*
 
 Answer: Java is called `platform independent` because a Java program is compiled once into `bytecode`, and that same bytecode runs unchanged on any operating system that has a `JVM`.
@@ -6843,6 +6986,11 @@ Answer: Java is called `platform independent` because a Java program is compiled
     ```
 
     - So the accurate statement is: Java achieves platform independence by `moving the platform-specific work out of the program and into the JVM`. The program is portable; the runtime is not.
+
+   Why the bytecode layer matters
+   ![The Java virtual machine architecture showing the class loader, the runtime data areas and the execution engine that turns bytecode into native instructions](images/jvm-architecture-gfg.webp)
+
+   *`javac` compiles source to **bytecode**, which is platform-neutral. Only the JVM is platform-specific, so the same `.class` file runs anywhere a JVM exists — "write once, run anywhere". (Diagram: GeeksforGeeks, "JVM Architecture".)*
 
 6. **Write the full form of following topics:** *[Pubali Bank Ltd. Senior Officer (SD) 2018 compact it 1175 (ET: N/A)]*
    i) JAR
@@ -7081,6 +7229,11 @@ Answer: The `JVM (Java Virtual Machine)` is an abstract machine that loads, veri
     ```
 
     - The essential point: `bytecode is platform independent, the JVM is platform dependent`. A separate JVM implementation exists for each operating system, and it absorbs every platform difference so the program need not.
+
+   Inside the JVM
+   ![The JVM's internal structure: the class loader subsystem, the method area, heap, stacks, PC registers and native method stacks, and the execution engine with its interpreter, JIT compiler and garbage collector](images/jvm-architecture-gfg.webp)
+
+   *Three parts: the **class loader** brings `.class` files in, the **runtime data areas** hold the method area, heap and per-thread stacks, and the **execution engine** runs the code with an interpreter, a JIT compiler and a garbage collector. (Diagram: GeeksforGeeks, "JVM Architecture".)*
 
 ## Class Design & Object-Oriented Modeling (11)
 
@@ -7401,6 +7554,11 @@ Answer: (Answered in English, as required for IT topics.) Class
    ```
    - The `method code exists once` in the class area and is shared. Only the `data` is duplicated per object, which is why creating many objects is inexpensive.
 
+   ক্লাস ও অবজেক্ট
+   ![A class shown as a blueprint listing attributes and methods, with several objects created from it, each holding its own values for those attributes](images/oop-class-object-gfg.webp)
+
+   ***Class* একটি নকশা বা ব্লুপ্রিন্ট — এটি কেবল বলে দেয় কী কী বৈশিষ্ট্য ও আচরণ থাকবে, মেমরি দখল করে না। **Object** সেই নকশা থেকে তৈরি বাস্তব সত্তা, যার নিজস্ব মান থাকে এবং মেমরি দখল করে। একটি ক্লাস থেকে বহু অবজেক্ট তৈরি হতে পারে। (Diagram: GeeksforGeeks, "Classes and Objects in Java".)*
+
 4. **(খ) উদাহরণসহ ক্লাস এবং অবজেক্ট এর মধ্যে পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 619 (ET: N/A)]*
 
 Answer: (Answered in English, as required for IT topics.) Class
@@ -7484,6 +7642,11 @@ Answer: (Answered in English, as required for IT topics.) Class
            c2 -> [ brand = "Honda"  , speed = 100 ]
    ```
    - The method `code` exists once and is shared by every object; only the `data` is duplicated. That is why creating many objects is cheap.
+
+   নকশা বনাম বাস্তব সত্তা
+   ![A class acting as a template and multiple objects instantiated from it, each with its own attribute values](images/oop-class-object-gfg.webp)
+
+   *বাড়ির **নকশা** হলো class, আর সেই নকশা থেকে তৈরি প্রতিটি **বাড়ি** হলো object. (Diagram: GeeksforGeeks, "Classes and Objects in Java".)*
 
 5. **Define Class and Object in C++ with example.** *[BKSP Assistant Programmer 03.12.2022 compact it 730 (ET: N/A)]*
 
@@ -7602,6 +7765,11 @@ Answer: Class
    ```
 
    - The difference from `struct` is only the default: a struct's members are `public` by default and a class's are `private`. Everything else — methods, constructors, inheritance — is available to both.
+
+   Class and object
+   ![A class definition with its attributes and methods, and the objects created from it each carrying its own copy of the attributes](images/oop-class-object-gfg.webp)
+
+   *A class is a **type**; an object is a **value** of that type. `Car c1, c2;` declares one class and creates two objects, each with its own colour, speed and registration. (Diagram: GeeksforGeeks, "Classes and Objects in Java".)*
 
 6. **What are the common activities on OOP design process?** *[Pubali Bank Limited; Assistant Engineer (SD) 2022 compact it 756 (ET: N/A)]*
 
@@ -7978,6 +8146,11 @@ Answer: (Answered in English, as required for IT topics.) What an object is
       Student* p = new Student("Karim",102); // on the heap - needs delete
       delete p;                              // C++ has no garbage collector
    ```
+
+   অবজেক্ট কীভাবে তৈরি হয়
+   ![A class used as a blueprint from which individual objects are instantiated](images/oop-class-object-gfg.webp)
+
+   *Java-তে `ClassName obj = new ClassName();` — `new` কীওয়ার্ড heap-এ জায়গা নেয়, constructor প্রাথমিক মান বসায়, আর reference variable সেই অবজেক্টকে নির্দেশ করে। (Diagram: GeeksforGeeks, "Classes and Objects in Java".)*
 
 9. **Suppose, you are implementing “Overdraft Account (OD)” class using java for a banking app. An OD type account is opened with an approved loan limit (ex. 100000/-). The account holder can deposit any amount of money in the OD account at any time. S/he can draw an amount of money from the account (acn) until sufficient acn balance. S/he allowed to draw money beyond his/her acn balance if the total over-drawing amount remains within the loan limit. A java sketch for OD acn is given bellow & code is expected to run in multi-threading mode. (same code with run by different counter in the Bank)** *[Bangladesh Bank Assistant Programmer 2019 compact it 1157 (ET: DU)]*
 
@@ -10488,6 +10661,11 @@ Answer: A `constructor` is a special member function that is called `automatical
 
    - The complementary function is the `destructor`. C++ has one, `~ClassName()`, called automatically when the object is destroyed. Java has none, because the `garbage collector` frees memory; cleanup is done with `try-with-resources` instead.
 
+   What a constructor is for
+   ![A constructor shown as a special method with the same name as its class and no return type, running automatically when an object is created to initialise its fields](images/constructor-gfg.webp)
+
+   *Three properties define it: the **name is the class name**, there is **no return type at all** (not even void), and it is **called automatically** by `new`. If you write none, the compiler supplies a default one. (Diagram: GeeksforGeeks, "Constructors in Java".)*
+
 2. **Define copy constructor. What Static binding and Dynamic binding?** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 507 (ET: N/A)]*
 
 Answer: Copy constructor
@@ -10778,6 +10956,11 @@ Answer: A `constructor` is a special member function that is called `automatical
       Java : no destructor. The GARBAGE COLLECTOR frees memory, and
              try-with-resources handles other cleanup.
    ```
+
+   The constructor
+   ![A class whose constructor, bearing the class name and no return type, initialises the new object's fields at creation time](images/constructor-gfg.webp)
+
+   *Types worth naming: **default**, **parameterised** and **copy** constructor. Several constructors in one class is simply constructor **overloading**. (Diagram: GeeksforGeeks, "Constructors in Java".)*
 
 5. **(b) Why are constructor and destructor functions used in object oriented programming? Give examples of each function in C++ or java language.** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 804 (ET: N/A)]*
 
@@ -11143,6 +11326,11 @@ Answer: A `constructor` initialises an object when it is created; a `destructor`
       whether it would run.
    ```
 
+   Constructor against destructor
+   ![A constructor with the class's own name and no return type, invoked automatically when an object is created](images/constructor-gfg.webp)
+
+   *The constructor runs at **birth** and allocates; the destructor (`~ClassName()` in C++) runs at **death** and releases. Java has no destructor — the garbage collector reclaims memory instead, which is why `finalize()` was deprecated. (Diagram: GeeksforGeeks, "Constructors in Java".)*
+
 8. **What is main difference Destructor and constructor with example?** *[Palli Sanchay Bank Programmer 2018 compact it 1171 (ET: N/A)]*
 
 Answer: The main difference is `purpose and timing`: a constructor `builds` an object when it is created, and a destructor `cleans it up` when it is destroyed.
@@ -11459,6 +11647,11 @@ Answer: An `access specifier` (access modifier) controls `where` a class member 
            public field can be set to any value by anyone, which destroys
            every invariant the class tries to maintain.
    ```
+
+   Why access specifiers exist
+   ![A class with its data kept private and reachable only through its public methods](images/encapsulation-gfg.webp)
+
+   *Access modifiers are the tool that makes encapsulation real. In Java: **private** (same class), **default** (same package), **protected** (package plus subclasses), **public** (everywhere). Keep fields private and expose behaviour, not data. (Diagram: GeeksforGeeks, "Encapsulation in Java".)*
 
 3. **Which type of variable violates encapsulation rules?** *[BCC Assistant Programmer 11.11.2023 compact it 544 (ET: N/A)], [BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
 
@@ -11903,6 +12096,15 @@ Answer: Abstraction
       }
    ```
    - The caller sees only `pay(amount)` — that is abstraction. The card number and CVV are private and unreachable — that is encapsulation. The two are complementary: abstraction hides the `complexity`, encapsulation hides the `data`.
+
+   Abstraction and encapsulation side by side
+   ![An abstract class declaring behaviour without implementing it, leaving subclasses to fill in the detail](images/abstract-class-gfg.webp)
+
+   ***Abstraction* is a **design** idea — decide what to show and what to hide. (Diagram: GeeksforGeeks, "Abstract Class in Java".)*
+
+   ![A class bundling its private data with the public methods that control access to it](images/encapsulation-gfg.webp)
+
+   ***Encapsulation* is the **implementation** of that idea — private fields plus public getters and setters. Abstraction hides complexity; encapsulation hides data. (Diagram: GeeksforGeeks, "Encapsulation in Java".)*
 
 ## Exception Handling (4)
 
@@ -12814,6 +13016,11 @@ Answer: An `interface` declares `what` a class must be able to do, without sayin
 
    - The design rule usually quoted: `program to an interface, not an implementation`. Declaring `Payable p` rather than `CardPayment p` means the code works with any payment type, including ones written later.
 
+   The contract and its implementations
+   ![An abstract class with an unimplemented method, extended by subclasses that fill in the behaviour](images/abstract-class-gfg.webp)
+
+   *Use an **abstract class** when the subclasses share code as well as a contract; use an **interface** when they share only the contract. (Diagram: GeeksforGeeks, "Abstract Class in Java".)*
+
 2. **An Abstract class Player with two sub classes Bowler and Batsman, Abstract class has one abstract method average, also have constructor and a string function that display name bowler or batsman. Batsman class implement abstract function average and display result, Batsman class have run and number match data. Now write a Java Program and show Batsman average run.** *[Janata Bank Assistant System Administrator 2021 compact it 940 (ET: N/A)]*
 
 Answer: The abstract class `Player` declares the contract; `Batsman` and `Bowler` supply their own `average()`.
@@ -12982,3 +13189,8 @@ Answer: The abstract class `Player` declares the contract; `Batsman` and `Bowler
       A subclass that does not implement every abstract method must itself
            be declared abstract.
    ```
+
+   Abstract class and its subclasses
+   ![An abstract class declaring a method without a body, with concrete subclasses each providing their own implementation of it](images/abstract-class-gfg.webp)
+
+   *An abstract class **cannot be instantiated** — it exists to be extended. It may hold both abstract methods (no body, must be overridden) and ordinary ones (shared code). An interface, by contrast, is a pure contract and allows a class to implement several at once. (Diagram: GeeksforGeeks, "Abstract Class in Java".)*
