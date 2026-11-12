@@ -1275,6 +1275,11 @@ Answer: `Artificial Intelligence (AI)` is technology that lets machines and comp
    Points to note
    - AI is the **widest** term. Machine learning is one way of achieving AI (learning from data), and deep learning is one way of doing machine learning (many-layered neural networks). Examiners often want this nesting: `AI ⊃ ML ⊃ DL`.
 
+   Where AI, ML and DL sit
+   ![Three nested circles: artificial intelligence as the outermost, machine learning inside it, and deep learning inside that](images/ai-ml-dl-gfg.webp)
+
+   *Artificial intelligence is the broad goal of making machines behave intelligently — reasoning, planning, perceiving, understanding language. **Machine learning** is the subset that gets there by learning from data, and **deep learning** is the subset of machine learning that uses multi-layer neural networks. (Diagram: GeeksforGeeks, "AI vs Machine Learning vs Deep Learning".)*
+
 2. **An artificial intelligence is an agent is an entity that continuously revious its enviornment.....** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 449 (ET: BUET)]*
 
 Answer: The question is `incomplete` — the sentence was cut off in the paper. It is the standard definition of an `intelligent agent`, given below with an explanation.
@@ -1390,6 +1395,11 @@ Answer: **False.**
 
    Points to note
    - The second half of the statement, "can be built AI-based", is fine — ML is indeed used to build AI systems. Only the words "subset of cloud computing" make the whole statement false.
+
+   Why the statement is false
+   ![Artificial intelligence, machine learning and deep learning drawn as nested subsets](images/ai-ml-dl-gfg.webp)
+
+   ***False.** Machine learning is a subset of **artificial intelligence**, not of cloud computing. Cloud computing is a delivery model for computing resources — it is where ML is often **run**, not what ML is **part of**. (Diagram: GeeksforGeeks, "AI vs Machine Learning vs Deep Learning".)*
 
 6. **What is the father of AI?** *[BARC Data Entry Officer 10.09.2022 compact it 703 (ET: N/A)]*
 
@@ -1600,6 +1610,11 @@ Answer: The `axon` is the **output line of a neuron**. It carries the signal pro
    - A neuron has **many** dendrites but only **one** axon. In the same way, an artificial neuron takes many inputs but produces a single output value, which is then copied to every neuron in the next layer.
    - The axon itself does not learn — it only carries. Learning sits in the synapses (the weights).
 
+   What the parts of a neuron do
+   ![A perceptron showing weighted inputs summed and passed through an activation function to an output](images/perceptron-struct-gfg.webp)
+
+   *In the biological analogy the **dendrites** receive signals, the cell body sums them, and the **axon** carries the result away to other neurons. In the artificial model the axon corresponds to the **output** of the neuron, fanning out to every neuron in the next layer. (Diagram: GeeksforGeeks, "Perceptron in Machine Learning".)*
+
 3. **Write difference between machine learning and deep learning.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 681 (ET: N/A)]*
 
 Answer: `Deep learning` is a **subset of machine learning** that uses neural networks with several hidden layers, which can learn complex patterns directly from raw data such as images, audio and text. Every deep learning model is a machine learning model, but not the other way round.
@@ -1642,6 +1657,11 @@ Answer: `Deep learning` is a **subset of machine learning** that uses neural net
 
    Points to note
    - Deep learning is **not always better**. On a small, clean, tabular dataset — which describes most banking and government data — a decision tree or logistic regression usually beats a neural network and can be explained to an auditor.
+
+   ML against DL
+   ![Artificial intelligence, machine learning and deep learning drawn as three nested circles](images/ai-ml-dl-gfg.webp)
+
+   *The practical difference is **feature engineering**. Classical machine learning needs a human to choose and craft the features; deep learning **learns the features itself** from raw data — at the price of needing far more data and far more computing power. (Diagram: GeeksforGeeks, "AI vs Machine Learning vs Deep Learning".)*
 
 4. **What is Deep learning?** *[BARC Data Entry Officer 10.09.2022 compact it 703 (ET: N/A)]*
 
@@ -1686,6 +1706,11 @@ Answer: `Deep learning` is a subset of machine learning that uses neural network
    | Scales to large, complex datasets | Black-box models, hard to interpret |
    | Flexible across images, text and speech | Risk of overfitting if trained too long |
 
+   Deep means many layers
+   ![A neural network with several hidden layers between input and output](images/neural-network-gfg.webp)
+
+   *"Deep" simply means **many hidden layers**. Each layer learns a slightly more abstract representation than the one below — edges, then shapes, then objects — which is why deep networks dominate vision, speech and language. (Diagram: GeeksforGeeks, "Artificial Neural Networks".)*
+
 5. **What is Artificial Neural Network (ANN)? Difference between deep learning technique and Traditional machine learning technique.** *[RAKUB Maintenance Engineer (PO) 05.10.2021 compact it 856 (ET: N/A)]*
 
 Answer: An `Artificial Neural Network (ANN)` is a computing model built from interconnected artificial neurons arranged in layers, which learn patterns from training data. ANNs are the basic building blocks of deep learning.
@@ -1729,6 +1754,15 @@ Answer: An `Artificial Neural Network (ANN)` is a computing model built from int
    Points to note
    - Deep learning **is** a kind of ANN — specifically one with many hidden layers. So this question is really asking: shallow network plus classical algorithms, versus deep network.
    - ANNs can `overfit`, especially with a complex model or limited data, and deep networks are expensive and slow to train. More layers is not automatically better.
+
+   The structure of an ANN
+   ![An artificial neural network with an input layer, one or more hidden layers and an output layer, every neuron in one layer connected to every neuron in the next by a weighted link](images/neural-network-gfg.webp)
+
+   *Three kinds of layer: the **input layer** takes one neuron per feature; the **hidden layers** transform the data, and it is their number that makes a network "deep"; the **output layer** produces the prediction. Every connection carries a **weight**, and learning means adjusting those weights. (Diagram: GeeksforGeeks, "Artificial Neural Networks".)*
+
+   ![Backpropagation sending the output error backwards through the network and updating each weight in proportion to its contribution to that error](images/backprop-gfg.webp)
+
+   *Training is a loop: **forward pass** to get a prediction, measure the error, then **backpropagate** that error and nudge every weight by gradient descent. (Diagram: GeeksforGeeks, "Backpropagation in Neural Network".)*
 
 6. **Write LSTM gates name in AI.** *[JGTDSL Assistant Engineer (CSE) 08.10.2021 compact it 858 (ET: N/A)]*
 
@@ -1846,6 +1880,11 @@ Answer: A single layer ANN, called a `perceptron`, is the simplest neural networ
    Points to note
    - A `multi-layer perceptron (MLP)` adds one or more hidden layers with non-linear activations, so it **can** solve XOR. It is trained with backpropagation and gradient descent instead of the simple perceptron update rule.
 
+   A single layer
+   ![A perceptron: inputs multiplied by their weights, summed together with a bias, and passed through an activation function to produce the output](images/perceptron-struct-gfg.webp)
+
+   *The single-layer network — the **perceptron** — is the whole idea in miniature: multiply each input by its weight, add them with a bias, pass the sum through an activation function. A single layer can only separate linearly separable data, which is precisely why hidden layers were invented. (Diagram: GeeksforGeeks, "Perceptron in Machine Learning".)*
+
 8. **What is artificial Neural Network (ANN)? Based on ANN, describe input & hidden layer, weight and activation function.** *[ICT Ministry Assistant Programmer 2017 compact it 1237-1238 (ET: N/A)]*
 
 Answer: An `Artificial Neural Network` is a model made of interconnected artificial neurons arranged in layers, which learns patterns from training data by adjusting the weights on its connections.
@@ -1890,6 +1929,11 @@ Answer: An `Artificial Neural Network` is a model made of interconnected artific
 
    Points to note
    - Optimizers such as `Adam`, `RMSprop` and `SGD` refine step 4 and usually train much faster than plain gradient descent.
+
+   Input, hidden and output
+   ![A feed-forward neural network with its input layer, hidden layers and output layer and the weighted connections between them](images/neural-network-gfg.webp)
+
+   *The **input layer** does no computation — it only passes the features in. Each **hidden** neuron computes a weighted sum of its inputs, adds a bias and applies an activation function. The **output layer** shapes the result: one neuron with sigmoid for binary classification, n neurons with softmax for n classes, one linear neuron for regression. (Diagram: GeeksforGeeks, "Artificial Neural Networks".)*
 
 ## Machine Learning Paradigms (Supervised vs Unsupervised) (6)
 
@@ -2136,6 +2180,11 @@ Answer: The `validation set` is a separate part of the data used to guide **desi
    Points to note
    - The validation set must come from the **same distribution** as the data the model will finally face, otherwise the tuning is aimed at the wrong target.
 
+   Where the validation set fits
+   ![The bias-variance trade-off, with model complexity on one axis and error on the other](images/bias-variance-gfg.webp)
+
+   *The validation set is the early-warning system for overfitting: while training error falls steadily, validation error reaches a minimum and then rises. That turning point is where training should stop. (Diagram: GeeksforGeeks, "Bias-Variance Trade Off".)*
+
 2. **(b) Given following values:** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1353 (ET: N/A)]*
  * **True Positive \text{(TP)} = 560**
  * **True Negative \text{(TN)} = 330**
@@ -2257,6 +2306,11 @@ Answer: Validating a model means checking that it works on data it has **never s
    Points to note
    - Split the data **before** any preprocessing that learns from it, such as scaling. Otherwise information from the test set leaks into training and the result is flattering but false.
 
+   Checking a model honestly
+   ![The bias-variance trade-off curve with the optimal model complexity marked between underfitting and overfitting](images/bias-variance-gfg.webp)
+
+   *Validate with a **held-out test set** and **k-fold cross-validation**, then report more than accuracy — **precision, recall, F1** and the **confusion matrix**, because accuracy alone is meaningless on imbalanced data. (Diagram: GeeksforGeeks, "Bias-Variance Trade Off".)*
+
 4. **You are a designing a machine learning model for a binary classification problem. The model has three features: f1, f2, f3. Derive the objective and loss function for this problem.** *[BDCCL Assistant Manager (Cloud) 14.10.2022 compact it 746 (ET: N/A)]*
 
 Answer: For binary classification with three features, the standard model is logistic regression.
@@ -2328,6 +2382,11 @@ Answer: Both the validation set and the test set are held out of training, but t
    - Once you look at the test score and then go back and change the model, the test set has quietly become a second validation set, and the reported number is no longer honest. This mistake is common enough to have a name: `test set leakage`.
    - The validation set itself can be overfitted through repeated tuning, which is exactly why the separate, once-only test set still exists.
    - Split all three **before** any preprocessing that learns from the data, otherwise information leaks between them.
+
+   Why three sets, not two
+   ![The bias-variance trade-off curve showing total error at its minimum between an underfitted high-bias model and an overfitted high-variance one](images/bias-variance-gfg.webp)
+
+   *The **training set** fits the weights. The **validation set** is used while developing, to choose hyperparameters and decide when to stop — so the model sees it indirectly, again and again. The **test set** is touched **once**, at the very end, to give an honest estimate of performance on unseen data. Tuning on the test set destroys exactly the thing it is there to measure. (Diagram: GeeksforGeeks, "Bias-Variance Trade Off".)*
 
 6. **An engineering model is deployed to identify critical network hardware failures. Explain why an administrator must optimize for recall instead of precision if the business penalty for a missed failure is catastrophic.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
@@ -2570,6 +2629,11 @@ Answer: `Machine learning` is a branch of AI in which systems find patterns in d
    - Machine learning sits **inside** AI, and deep learning sits inside machine learning: `AI ⊃ ML ⊃ DL`. Examiners often ask for this nesting along with the definition.
    - ML needs three things together: enough `data`, a suitable `algorithm`, and enough `computing power`. If any one is missing, an ordinary rule-based program is usually the better choice.
 
+   Where ML sits
+   ![Artificial intelligence containing machine learning, which in turn contains deep learning, drawn as nested circles](images/ai-ml-dl-gfg.webp)
+
+   *Machine learning is the part of AI that **learns from data** instead of following rules written by a programmer. Real-life applications: product recommendation, fraud detection, speech recognition, medical diagnosis, credit scoring, machine translation and self-driving cars. (Diagram: GeeksforGeeks, "AI vs Machine Learning vs Deep Learning".)*
+
 2. **Decisiontree model in Machine Learning.** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1448 (ET: N/A)]*
 
 Answer: A decision tree is a supervised learning model shaped like a tree, where each internal node tests one feature, each branch is an outcome of that test, and each leaf gives the final class or value.
@@ -2590,6 +2654,11 @@ Answer: A decision tree is a supervised learning model shaped like a tree, where
    - Easy to read and explain, needs no feature scaling, handles both numeric and categorical data, and captures non-linear relations.
    - Overfits easily when the tree grows deep. This is controlled by pruning, by limiting depth, or by using Random Forest.
    - Becomes computationally heavy on very large datasets.
+
+   How the tree is built
+   ![A decision tree with feature tests at its internal nodes and class predictions at its leaves](images/decision-tree-gfg.webp)
+
+   *Strengths: it is interpretable, needs no feature scaling and handles both numeric and categorical data. Weakness: a deep tree memorises the training set, so it **overfits** — which is why trees are usually pruned or combined into a **random forest**. (Diagram: GeeksforGeeks, "Decision Tree".)*
 
 3. **What is machine learning? Differentiate among supervised learning vs unsupervised learning vs reinforcement learning.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 339 (ET: BIBM)]*
 
@@ -2625,6 +2694,15 @@ Answer: `Machine learning` is the branch of AI in which a system learns patterns
    Points to note
    - A quick exam rule: **labels present → supervised; no labels → unsupervised; rewards instead of labels → reinforcement.**
    - `Semi-supervised learning` is a fourth type, mixing a small labelled set with a large unlabelled one. It is used when labelling is expensive, which is the usual case in practice.
+
+   The three families
+   ![Machine learning divided into supervised, unsupervised and reinforcement learning, each with its data requirements and typical algorithms](images/ml-types-gfg.webp)
+
+   *Supervised needs labels, unsupervised needs none, reinforcement needs an environment that gives feedback. (Diagram: GeeksforGeeks, "Types of Machine Learning".)*
+
+   ![A decision tree splitting a dataset at each internal node on the value of one feature, with the predicted class at each leaf](images/decision-tree-gfg.webp)
+
+   *A decision tree is the most readable supervised model: each internal node asks about one feature, each branch is an answer, and each leaf is a prediction. (Diagram: GeeksforGeeks, "Decision Tree".)*
 
 4. **(ক) Decision Tree কী? উদাহরণসহ বর্ণনা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 605 (ET: N/A)]*
 
@@ -2691,6 +2769,11 @@ Answer: A `decision tree` is a supervised learning method used for both classifi
    Points to note
    - If the tree is allowed to grow until every leaf is pure, it memorises the training data — classic `overfitting`. `Pruning` removes weak branches, and limiting the maximum depth has the same effect.
    - A single tree is unstable: a small change in the data can give a very different tree. `Random Forest`, which averages many trees, fixes this.
+
+   ডিসিশন ট্রি
+   ![A decision tree in which each internal node tests one attribute, each branch represents an outcome of that test, and each leaf holds a class label](images/decision-tree-gfg.webp)
+
+   *প্রতিটি **অভ্যন্তরীণ নোড** একটি বৈশিষ্ট্য নিয়ে প্রশ্ন করে, প্রতিটি **শাখা** সেই প্রশ্নের একটি উত্তর, আর প্রতিটি **পাতা** চূড়ান্ত সিদ্ধান্ত। কোন বৈশিষ্ট্য দিয়ে ভাগ করা হবে তা ঠিক হয় **Information Gain / Entropy** বা **Gini Index** দেখে — যে বৈশিষ্ট্য সবচেয়ে বেশি বিশুদ্ধ ভাগ তৈরি করে, সেটিই আগে বসে। (Diagram: GeeksforGeeks, "Decision Tree".)*
 
 ## Advanced Machine Learning & Deep Learning (RL, DL, Federated Learning) (3)
 
@@ -2852,6 +2935,11 @@ Answer: Training a model too much causes overfitting, and training it too little
    - Training error and validation error are both low and close to each other.
    - This balance is known as the bias-variance trade-off.
 
+   What over-training looks like
+   ![Underfitting, good fit and overfitting shown as three curves through the same scatter of points, the overfitted curve passing exactly through every training point](images/overfitting-gfg.webp)
+
+   *Train too long on one dataset and the model stops learning the **pattern** and starts memorising the **noise**. Training accuracy keeps climbing while validation accuracy turns and falls — the classic signature of overfitting. (Diagram: GeeksforGeeks, "Underfitting and Overfitting in Machine Learning".)*
+
 2. **What causes high training accuracy but low testing accuracy in a machine learning model, and what are its reasons and mitigation techniques?** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
    Answer: This is `overfitting`. The model has learned the noise and random quirks of the training data along with the real patterns, so it effectively **memorises** the training set. It does very well on data it has already seen and badly on anything new.
@@ -2893,6 +2981,15 @@ Answer: Training a model too much causes overfitting, and training it too little
    Points to note
    - This is the `bias-variance trade-off`. Raising model complexity lowers bias but raises variance, risking overfitting. Simplifying lowers variance but raises bias, risking underfitting. The aim is the balance point in between — and the validation set is exactly what you use to find it.
 
+   High train, low test
+   ![The three fitting regimes — underfitting, optimal fit and overfitting — illustrated on the same data](images/overfitting-gfg.webp)
+
+   *High training accuracy with low test accuracy **is** overfitting. The model has memorised examples it will never see again. (Diagram: GeeksforGeeks, "Underfitting and Overfitting in Machine Learning".)*
+
+   ![The bias-variance trade-off, with total error falling as bias drops and rising again as variance grows, the minimum lying between the two](images/bias-variance-gfg.webp)
+
+   *Formally it is the **bias-variance trade-off**: underfitting is high bias, overfitting is high variance, and the best model sits at the minimum of total error between them. (Diagram: GeeksforGeeks, "Bias-Variance Trade Off".)*
+
 3. **Define overfitting in machine learning. Explain the ways of reducing training dataset in prediction model.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
 
    Answer: Overfitting happens when a model learns the training data too well. It memorises the noise and the random details instead of the general pattern, so it gives very high training accuracy but poor accuracy on new (test) data.
@@ -2921,6 +3018,11 @@ Answer: Training a model too much causes overfitting, and training it too little
    - Early stopping: stop training as soon as the validation error starts rising.
    - Pruning in decision trees and Dropout in neural networks: cut branches or switch off neurons to reduce model complexity.
    - Ensemble methods (bagging, random forest): average many models so individual errors cancel out.
+
+   Fixing it
+   ![Underfitted, well-fitted and overfitted models drawn over the same training points](images/overfitting-gfg.webp)
+
+   *Remedies, in rough order of effort: get **more data**, use **cross-validation**, **simplify the model**, add **regularisation** (L1/L2), use **dropout** in neural networks, apply **early stopping**, and **prune** decision trees. (Diagram: GeeksforGeeks, "Underfitting and Overfitting in Machine Learning".)*
 
 ## Search Algorithms (Informed vs Uninformed Search) (2)
 
@@ -3047,6 +3149,11 @@ Answer: The Apriori algorithm is used for market basket analysis. It is an unsup
    Example
    - From 5 transactions with 50% minimum support, suppose only `{Bread, Milk}` clears the threshold among pairs.
    - The rule `Bread → Milk` has confidence 75%, which passes a 70% threshold, so the shop places milk near bread or offers a combo discount.
+
+   The algorithm for market baskets
+   ![The Apriori algorithm finding frequent itemsets level by level, pruning any itemset whose subsets are not themselves frequent, and then generating association rules](images/apriori-gfg.webp)
+
+   *The answer is **Apriori** (or its faster successor, FP-Growth). It rests on one observation — the **Apriori property**: if an itemset is frequent then all its subsets are frequent, so any itemset with an infrequent subset can be discarded without counting it. Rules are then scored by **support**, **confidence** and **lift**. (Diagram: GeeksforGeeks, "Apriori Algorithm".)*
 
 ## Clustering & Unsupervised Learning (K-Means, Hierarchical) (1)
 
