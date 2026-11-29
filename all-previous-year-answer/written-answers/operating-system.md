@@ -7183,6 +7183,10 @@ Answer:
 
    Answer: These four OS concepts all aim to get more work done in less time, but they operate at different levels: **Multiprogramming** keeps one CPU busy during I/O waits, **Multitasking** shares one CPU rapidly among user apps, **Multithreading** splits one app into concurrent threads, and **Multiprocessing** uses multiple CPUs/cores at the exact same time.
 
+   ![Diagram showing how multitasking switches a single CPU rapidly between multiple processes like a browser, editor, and music player](images/multitasking-gfg.png)
+
+   *How an OS switches the CPU rapidly between multiple tasks in multitasking. (Diagram: GeeksforGeeks, "Multiprogramming vs Multitasking".)*
+
    Detailed Explanation with Examples
    - **Multiprogramming:** Loads multiple programs into RAM at once. When one program waits for slow I/O (like reading a disk), the OS switches the CPU to another program so the CPU never sits idle. *Example:* Running a batch payroll calculation while another job waits for a printer.
    - **Multitasking (Time-Sharing):** Gives each running program a tiny time slice (`time quantum`) and switches rapidly on a single CPU, creating the illusion that all apps run together. *Example:* Listening to music while typing in Word and browsing Chrome on a single-core machine.
@@ -12835,6 +12839,15 @@ Answer:
 6. **What is Active Directory? Mention its major components and explain its working process in a bank.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
    Answer: `Active Directory (AD)` is a centralized directory service developed by Microsoft for Windows networks. It acts like a secure digital phonebook and security guard that stores information about users, computers, printers, and groups, and controls who can log in and what resources they can access.
+
+   ```
+   Forest (bank.local)
+     +-- Domain (dhaka.bank.local)
+           +-- Domain Controller (NTDS.DIT + Kerberos)
+           +-- Organizational Units (OUs)
+                 |-- Branch-Staff (Users, Teller PCs)
+                 +-- IT-Admins    (Admins, Servers)
+   ```
 
    Major Components of Active Directory
    - **Domain Controller (DC):** The main server running AD that stores the directory database (`NTDS.DIT`), checks user logins, and enforces security rules.

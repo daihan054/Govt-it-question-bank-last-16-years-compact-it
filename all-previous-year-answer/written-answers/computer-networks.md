@@ -9605,6 +9605,10 @@ Answer:
 
    Answer: Because local devices can still talk to each other, the branch's internal LAN switch and local IPs are working. The failure is between the branch and the outside WAN—most likely a **Default Gateway/Router issue**, **VPN/WAN link failure**, **routing or firewall block**, or **DNS failure**.
 
+   ![WAN diagram showing branch LANs connecting through routers and a wide area network link to a central office server](images/wan-diagram.webp)
+
+   *A branch LAN reaches the central server through its default gateway router and WAN/VPN link. (Diagram: GeeksforGeeks, "Wide Area Network".)*
+
    Possible Causes
    - **Default Gateway or Router Problem:** The branch router is down, or PCs have a missing/wrong default gateway IP, so traffic cannot leave the local subnet.
    - **WAN Link or Site-to-Site VPN Down:** The ISP fiber link is cut, or the encrypted `IPsec VPN` tunnel to Head Office dropped.

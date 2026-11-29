@@ -936,6 +936,10 @@ Answer: A cloud database is a database that runs on cloud infrastructure and is 
 
    Answer: The total storage capacity required for 30 days is **216 GB** (using decimal units, $1\text{ GB} = 10^6\text{ KB}$; or about **206 GiB** in binary units).
 
+   ![Diagram of a cloud storage system showing client applications storing data across redundant cloud storage servers over the internet](images/cloud-storage-gfg.webp)
+
+   *Redundant cloud storage systems keep multiple copies of user data across servers. (Diagram: GeeksforGeeks, "Cloud Storage".)*
+
    Step-by-Step Calculation
    - **Step 1 — Daily raw data:**
      - Requests per day $= 2,000,000$

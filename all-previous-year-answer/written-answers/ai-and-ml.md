@@ -2709,6 +2709,10 @@ Answer: `ChatGPT` is a conversational AI chatbot developed by `OpenAI`. It is bu
 
    Answer: `Agentic AI` refers to AI systems that can independently plan multi-step tasks, use external tools (like APIs, databases, or files), and make decisions to achieve a goal with minimal human help. While a standard chatbot only replies to prompts, Agentic AI actively *takes actions*.
 
+   ![Diagram illustrating how Agentic AI perceives a goal, plans steps, uses external tools, and reflects in a loop](images/agentic-ai-gfg.webp)
+
+   *How an Agentic AI system plans, uses tools, and reflects to complete a goal. (Diagram: GeeksforGeeks, "What is Agentic AI?".)*
+
    Major Components of Agentic AI
    - **Perception (Input Layer):** Reads user goals and observes data from files, APIs, or system outputs.
    - **Planning & Reasoning (LLM Brain):** Breaks a big goal into smaller ordered steps and decides which tool to call next.

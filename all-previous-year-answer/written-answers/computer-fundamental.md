@@ -5563,6 +5563,10 @@ Answer:
 
    Answer: `BIOS (Basic Input/Output System)` and `UEFI (Unified Extensible Firmware Interface)` are low-level firmware programs stored on the motherboard. They wake up the hardware when you press the power button and hand control over to the operating system.
 
+   ![Step-by-step computer boot process diagram from power-on and POST through BIOS or UEFI to loading the operating system](images/boot-process-gfg.webp)
+
+   *How firmware (BIOS/UEFI) initializes hardware and hands control to the OS during boot. (Diagram: GeeksforGeeks, "Booting Process".)*
+
    Core Functions
    - **POST (Power-On Self-Test):** Checks essential hardware like CPU, RAM, and keyboard right after power-on and reports errors with beeps or codes.
    - **Hardware Initialization:** Detects and prepares drives, ports, and memory.
