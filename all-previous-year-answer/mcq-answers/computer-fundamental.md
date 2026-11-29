@@ -1,22 +1,22 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 171 questions
+**Table of Contents** — 6 subtopics · 174 questions
 
-- [Hardware Components & Peripherals (69)](#hardware-components--peripherals-69)
-  - [Hardware Components & Peripherals (47)](#hardware-components--peripherals-47)
+- [Hardware Components & Peripherals (71)](#hardware-components--peripherals-71)
+  - [Hardware Components & Peripherals (49)](#hardware-components--peripherals-49)
   - [Off-topic / Misplaced Questions (22)](#off-topic--misplaced-questions-22)
 - [Software Types & Classification (40)](#software-types--classification-40)
 - [Computer Fundamentals & Generations (29)](#computer-fundamentals--generations-29)
 - [ICT & Emerging Technology (16)](#ict--emerging-technology-16)
 - [Acronyms & Abbreviations (13)](#acronyms--abbreviations-13)
-- [Keyboard Shortcuts (4)](#keyboard-shortcuts-4)
+- [Keyboard Shortcuts (5)](#keyboard-shortcuts-5)
 
 <!-- TOC END -->
 
 ---
 
-## Hardware Components & Peripherals (69)
+## Hardware Components & Peripherals (71)
 
-### Hardware Components & Peripherals (47)
+### Hardware Components & Peripherals (49)
 
 1. **The Expansion cards are inserted into ______ in a computer.** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*  
    (a) Slots of CPU  
@@ -442,6 +442,24 @@
 
    answer: b — instruction opcode  
    explanation: The opcode is a field inside an instruction that names the operation; the TLB, instruction cache and instruction register are all storage.
+
+48. **Which one is an example of primary memory?** *[BPSC AP/AME 29-10-2026]*  
+    ক) HDD  
+    খ) SSD  
+    গ) RAM  
+    ঘ) DVD
+
+    answer: গ — RAM  
+    explanation: `RAM` (Random Access Memory) হলো প্রাইমারি মেমোরি (Main Memory); আর HDD, SSD ও DVD হলো সেকেন্ডারি স্টোরেজ।
+
+49. **What type of memory is RAM?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Permanent  
+    খ) External  
+    গ) Volatile  
+    ঘ) Optical
+
+    answer: গ — Volatile  
+    explanation: `RAM` হলো একটি `Volatile` (অস্থায়ী) মেমোরি, কারণ বিদ্যুৎ সংযোগ বিচ্ছিন্ন হলে এতে সংরক্ষিত সমস্ত ডেটা মুছে যায়।
 
 ### Off-topic / Misplaced Questions (22)
 
@@ -1516,7 +1534,7 @@ int main ()\{
    answer: b — Dual Inline Package  
    explanation: A DIP chip has two parallel rows of pins that fit into a socket or through-holes on a board.
 
-## Keyboard Shortcuts (4)
+## Keyboard Shortcuts (5)
 
 1. **Which of the following keyboard shortcuts is commonly used to close a tab in most web browsers?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 8 (ET: BIBM)]*  
    a) Ctrl + T  
@@ -1550,3 +1568,13 @@ int main ()\{
 
    answer: b — A sentence  
    explanation: In MS Word repeated F8 extends the selection: once turns on extend mode, twice selects a word, three times a sentence, four times a paragraph and five times the document.
+
+5. **Which shortcut key is used for creating a new folder in Windows OS?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Ctrl+N  
+    খ) Ctrl+Shift+N  
+    গ) Alt+N  
+    ঘ) Ctrl+Alt+N
+
+    answer: খ — Ctrl+Shift+N  
+    explanation: Windows OS-এ নতুন ফোল্ডার তৈরি করার শর্টকাট কী হলো `Ctrl+Shift+N`। `Ctrl+N` দিয়ে সাধারণত নতুন উইন্ডো বা ডকুমেন্ট খোলা হয়।
+

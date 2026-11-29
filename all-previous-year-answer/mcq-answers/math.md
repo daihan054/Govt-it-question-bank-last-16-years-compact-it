@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 196 questions
+**Table of Contents** — 15 subtopics · 197 questions
 
 - [Algebra (51)](#algebra-51)
   - [Core Algebra & Equations (45)](#core-algebra--equations-45)
@@ -16,7 +16,7 @@
 - [Time & Work (9)](#time--work-9)
   - [Off-topic / Misplaced (Networking & GK) (5)](#off-topic--misplaced-networking--gk-5)
   - [Time & Work Rate Problems (4)](#time--work-rate-problems-4)
-- [Set Theory (8)](#set-theory-8)
+- [Set Theory (9)](#set-theory-9)
 - [Average & Age Problems (6)](#average--age-problems-6)
 - [Ratio & Proportion (6)](#ratio--proportion-6)
 - [Permutation & Combination (6)](#permutation--combination-6)
@@ -1452,7 +1452,7 @@
    answer: a — Tk. 18,000  
    explanation: Interest = P × 6% × 120/360 = 0.02P, so 0.02P = 360 and P = 18,000 taka.
 
-## Set Theory (8)
+## Set Theory (9)
 
 1. **Two sets are called disjoint if their ______ is an empty set.** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*  
    (ক) Union  
@@ -1525,6 +1525,15 @@
 
    answer: A — intersection  
    explanation: Two sets are disjoint exactly when their intersection is the empty set.
+
+9. **Which one is the principle of inclusion/exclusion of two sets intersecting each other?** *[BPSC AP/AME 29-10-2026]*  
+    ক) |A ∪ B| = |A| + |B| - |A ∩ B|  
+    খ) |A ∪ B| = |A| + |B|  
+    গ) |A ∩ B| = |A| + |B|  
+    ঘ) |A ∩ B| = |A| - |B| + |A ∪ B|
+
+    answer: ক — |A ∪ B| = |A| + |B| - |A ∩ B|  
+    explanation: দুটি পরস্পর ছেদী সেট $A$ ও $B$-এর ক্ষেত্রে inclusion-exclusion নীতি হলো: $|A \cup B| = |A| + |B| - |A \cap B|$।
 
 ## Average & Age Problems (6)
 

@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 192 questions
+**Table of Contents** — 15 subtopics · 193 questions
 
 - [Algebra (49)](#algebra-49)
   - [Core Algebra & Equations (43)](#core-algebra--equations-43)
@@ -16,7 +16,7 @@
 - [Time & Work (9)](#time--work-9)
   - [Off-topic / Misplaced (Networking & GK) (5)](#off-topic--misplaced-networking--gk-5)
   - [Time & Work Rate Problems (4)](#time--work-rate-problems-4)
-- [Set Theory (8)](#set-theory-8)
+- [Set Theory (9)](#set-theory-9)
 - [Average & Age Problems (6)](#average--age-problems-6)
 - [Ratio & Proportion (6)](#ratio--proportion-6)
 - [Permutation & Combination (6)](#permutation--combination-6)
@@ -998,7 +998,7 @@
    (c) Tk. 15,000  
    (d) None of these
 
-## Set Theory (8)
+## Set Theory (9)
 
 1. **Two sets are called disjoint if their ______ is an empty set.** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*  
    (ক) Union  
@@ -1047,6 +1047,12 @@
    B) union  
    C) difference  
    D) complement
+
+9. **Which one is the principle of inclusion/exclusion of two sets intersecting each other?** *[BPSC AP/AME 29-10-2026]*  
+   ক) |A ∪ B| = |A| + |B| - |A ∩ B|  
+   খ) |A ∪ B| = |A| + |B|  
+   গ) |A ∩ B| = |A| + |B|  
+   ঘ) |A ∩ B| = |A| - |B| + |A ∪ B|
 
 ## Average & Age Problems (6)
 

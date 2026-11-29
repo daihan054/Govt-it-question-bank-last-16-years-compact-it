@@ -1,15 +1,15 @@
 <!-- TOC START -->
-**Table of Contents** — 1 subtopics · 6 questions
+**Table of Contents** — 1 subtopics · 7 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Automata & Formal Languages](#automata--formal-languages-6) | 6 |
+| 1 | [Automata & Formal Languages](#automata--formal-languages-7) | 7 |
 
 <!-- TOC END -->
 
 ---
 
-## Automata & Formal Languages (6)
+## Automata & Formal Languages (7)
 
 1. **Complement of a regular set is-** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*  
    (a) CFG  
@@ -64,3 +64,13 @@
 
    answer: d — None  
    explanation: Option (a) cannot produce 0100, (b) forces the string to end in 1 so it misses 10, and (c) includes 1* which allows an even number of 1s.
+
+7. **Which one is an example of non-turing machine type of language?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Python  
+    খ) Java  
+    গ) SQL  
+    ঘ) C++
+
+    answer: গ — SQL  
+    explanation: স্ট্যান্ডার্ড `SQL` একটি declarative query language এবং এটি Turing-complete নয় (non-Turing machine type), যেখানে Python, Java ও C++ হলো Turing-complete সাধারণ প্রোগ্রামিং ভাষা।
+

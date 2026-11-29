@@ -1,30 +1,30 @@
 <!-- TOC START -->
-**Table of Contents** — 5 subtopics · 290 questions
+**Table of Contents** — 5 subtopics · 310 questions
 
-- [English Grammar (170)](#english-grammar-170)
-  - [Prepositions (28)](#prepositions-28)
-  - [Sentence Correction, Transformation & Structure (24)](#sentence-correction-transformation--structure-24)
-  - [Tenses, Verb Forms & Conditionals (24)](#tenses-verb-forms--conditionals-24)
+- [English Grammar (184)](#english-grammar-184)
+  - [Prepositions (32)](#prepositions-32)
+  - [Sentence Correction, Transformation & Structure (26)](#sentence-correction-transformation--structure-26)
+  - [Tenses, Verb Forms & Conditionals (29)](#tenses-verb-forms--conditionals-29)
   - [Idioms, Phrasal Verbs & Vocabulary Usage (22)](#idioms-phrasal-verbs--vocabulary-usage-22)
-  - [Parts of Speech & Sentence Elements (19)](#parts-of-speech--sentence-elements-19)
+  - [Parts of Speech & Sentence Elements (21)](#parts-of-speech--sentence-elements-21)
   - [Articles & Determiners (13)](#articles--determiners-13)
   - [Number, Plural & Gender (12)](#number-plural--gender-12)
   - [Active & Passive Voice (11)](#active--passive-voice-11)
   - [Narration (Direct & Indirect Speech) (9)](#narration-direct--indirect-speech-9)
-  - [Word Formation (Noun, Verb & Adjective Derivatives) (5)](#word-formation-noun-verb--adjective-derivatives-5)
+  - [Word Formation (Noun, Verb & Adjective Derivatives) (6)](#word-formation-noun-verb--adjective-derivatives-6)
   - [Off-topic / Misplaced (3)](#off-topic--misplaced-3)
-- [Vocabulary, Synonyms & Antonyms (60)](#vocabulary-synonyms--antonyms-60)
-- [Idioms & Phrases (26)](#idioms--phrases-26)
-- [English Literature (17)](#english-literature-17)
+- [Vocabulary, Synonyms & Antonyms (64)](#vocabulary-synonyms--antonyms-64)
+- [Idioms & Phrases (27)](#idioms--phrases-27)
+- [English Literature (18)](#english-literature-18)
 - [Spelling (17)](#spelling-17)
 
 <!-- TOC END -->
 
 ---
 
-## English Grammar (170)
+## English Grammar (184)
 
-### Prepositions (28)
+### Prepositions (32)
 
 1. **Fill in the blank: The scientist looked _____ the microscope.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
 
@@ -204,7 +204,31 @@
    গ. contrary to  
    ঘ. independent of
 
-### Sentence Correction, Transformation & Structure (24)
+29. **Richard called ________ the bank to deposit a cheque.** *[BPSC AP/AME 29-10-2026]*  
+   ক) in  
+   খ) on  
+   গ) at  
+   ঘ) up
+
+30. **He is good ________ chess.** *[BPSC AP/AME 29-10-2026]*  
+   ক) in  
+   খ) at  
+   গ) on  
+   ঘ) with
+
+31. **My parents always stand ________ my decision.** *[BPSC AP/AME 29-10-2026]*  
+   ক) with  
+   খ) at  
+   গ) along  
+   ঘ) by
+
+32. **Fatia dreams ________ running her own business.** *[BPSC AP/AME 29-10-2026]*  
+   ক) to  
+   খ) of  
+   গ) by  
+   ঘ) in
+
+### Sentence Correction, Transformation & Structure (26)
 
 1. **Which underlined part of the following sentence is incorrect?** *[Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)]*  
    I will always remember you standing by me and offering me encouragement.  
@@ -350,7 +374,19 @@
    (c) what, to  
    (d) for, which
 
-### Tenses, Verb Forms & Conditionals (24)
+25. **The proposal was too good to ________.** *[BPSC AP/AME 29-10-2026]*  
+   ক) away  
+   খ) down  
+   গ) in  
+   ঘ) off
+
+26. **Identify the correct sentence:** *[BPSC AP/AME 29-10-2026]*  
+   ক) She prefers dancing to singing.  
+   খ) She prefers dancing than singing.  
+   গ) She prefers dancing than singing.  
+   ঘ) She prefer dance than singing.
+
+### Tenses, Verb Forms & Conditionals (29)
 
 1. **You should not _____ back with your teachers.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) talk  
@@ -490,6 +526,36 @@
    গ. Noticing  
    ঘ. had noticed
 
+25. **It is high time he (change) his behaviour.** *[BPSC AP/AME 29-10-2026]*  
+   ক) change  
+   খ) has changed  
+   গ) changed  
+   ঘ) did change
+
+26. **No sooner had I run the program than the system ________.** *[BPSC AP/AME 29-10-2026]*  
+   ক) had failed  
+   খ) fail  
+   গ) would fail  
+   ঘ) failed
+
+27. **Will you mind ________ the accounts one more time?** *[BPSC AP/AME 29-10-2026]*  
+   ক) check  
+   খ) checked  
+   গ) to check  
+   ঘ) checking
+
+28. **I look forward to ________ from you.** *[BPSC AP/AME 29-10-2026]*  
+   ক) hearing  
+   খ) heard  
+   গ) hear  
+   ঘ) have heard
+
+29. **The boy was so dirty that he looked as if he ________ in the mud.** *[BPSC AP/AME 29-10-2026]*  
+   ক) rolled  
+   খ) has rolled  
+   গ) had rolled  
+   ঘ) is rolling
+
 ### Idioms, Phrasal Verbs & Vocabulary Usage (22)
 
 1. **Rahima carry ______ his language.** *[NPCBL Assistant Engineer 07/01/2022 compact it 75 (ET: N/A)]*  
@@ -619,7 +685,7 @@
    (c) essential  
    (d) fanciful
 
-### Parts of Speech & Sentence Elements (19)
+### Parts of Speech & Sentence Elements (21)
 
 1. **A clause must have.** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 5 (ET: BUET)]*  
    ক. A subject  
@@ -735,6 +801,18 @@
    (b) which  
    (c) whether  
    (d) who
+
+20. **Depression is often hereditary. Here, the underlined word is a/an ________.** *[BPSC AP/AME 29-10-2026]*  
+   ক) noun  
+   খ) adverb  
+   গ) adjective  
+   ঘ) verb
+
+21. **Karim is a rather disagreeable man. Here, the underlined word is a/an ________.** *[BPSC AP/AME 29-10-2026]*  
+   ক) noun  
+   খ) verb  
+   গ) adjective  
+   ঘ) adverb
 
 ### Articles & Determiners (13)
 
@@ -1019,7 +1097,7 @@
    (c) I advised him not to go  
    (d) I requested him not to go
 
-### Word Formation (Noun, Verb & Adjective Derivatives) (5)
+### Word Formation (Noun, Verb & Adjective Derivatives) (6)
 
 1. **Which is the noun form of ‘Waste’?** *[BREB Assistant Programmer 2023 compact it 33 (ET: N/A)]*  
    (a) Waste  
@@ -1052,6 +1130,12 @@
    c. acquire  
    d. aquifer
 
+6. **Which one is not an acceptable adjective form of the word “vary”?** *[BPSC AP/AME 29-10-2026]*  
+   ক) various  
+   খ) variful  
+   গ) variable  
+   ঘ) varied
+
 ### Off-topic / Misplaced (3)
 
 1. **Complete the sentence: ________ is observed as the victory Day in Bangladesh.** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*  
@@ -1072,7 +1156,7 @@
    (c) Create  
    (d) Isolation
 
-## Vocabulary, Synonyms & Antonyms (60)
+## Vocabulary, Synonyms & Antonyms (64)
 
 1. **What is the antonym of 'famous '?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. Opeque  
@@ -1429,7 +1513,31 @@
    গ. Provoke  
    ঘ. Disregard
 
-## Idioms & Phrases (26)
+61. **The people who carry a coffin at a funeral are called** *[BPSC AP/AME 29-10-2026]*  
+   ক) mourners  
+   খ) pallbearers  
+   গ) grave diggers  
+   ঘ) processioners
+
+62. **Which one of the following is correctly spelt?** *[BPSC AP/AME 29-10-2026]*  
+   ক) Dirohea  
+   খ) Diarrhoea  
+   গ) Dirrohea  
+   ঘ) Dirrhoea
+
+63. **The synonym of “commemorate” is ________.** *[BPSC AP/AME 29-10-2026]*  
+   ক) observe  
+   খ) memorise  
+   গ) forget  
+   ঘ) overlook
+
+64. **A person in charge of a museum is a/an ________.** *[BPSC AP/AME 29-10-2026]*  
+   ক) Librarian  
+   খ) architect  
+   গ) curator  
+   ঘ) janitor
+
+## Idioms & Phrases (27)
 
 1. **'Cut and dry' means:** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. Humorous  
@@ -1578,7 +1686,13 @@
    (c) Main facilities  
    (d) Primitive man
 
-## English Literature (17)
+27. **“Through thick and thin” means:** *[BPSC AP/AME 29-10-2026]*  
+   ক) by chance  
+   খ) very quickly  
+   গ) in all circumstances  
+   ঘ) abruptly
+
+## English Literature (18)
 
 1. **Who is the author of the drama 'You Never Can Tell'?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. William Shakespeare  
@@ -1679,6 +1793,12 @@
    (b) Othello  
    (c) Romeo and Juliet  
    (d) None
+
+18. **“To Autumn” is written by ________.** *[BPSC AP/AME 29-10-2026]*  
+   ক) William Shakespeare  
+   খ) William Wordsworth  
+   গ) John Keats  
+   ঘ) Robert Frost
 
 ## Spelling (17)
 

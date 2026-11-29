@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 13 subtopics · 320 questions
+**Table of Contents** — 13 subtopics · 322 questions
 
 - [Networking Fundamentals & Terminology (75)](#networking-fundamentals--terminology-75)
   - [Core Networking Concepts & Protocols (56)](#core-networking-concepts--protocols-56)
   - [Network Types & Topology (9)](#network-types--topology-9)
   - [Off-topic / Misplaced Content (10)](#off-topic--misplaced-content-10)
-- [Application Layer Protocols (58)](#application-layer-protocols-58)
+- [Application Layer Protocols (60)](#application-layer-protocols-60)
 - [Network Devices & Configuration (38)](#network-devices--configuration-38)
 - [Subnetting & IP Addressing (33)](#subnetting--ip-addressing-33)
 - [Wireless & Mobile Communication (23)](#wireless--mobile-communication-23)
@@ -726,7 +726,7 @@
    answer: i. Bangla Academy; ii. USA (New York); iii. 28 September; iv. 2020; v. Matir Moina (The Clay Bird); vi. ICAN; vii. September on Jessore Road; viii. 6; ix. Diamond; x. 2041  
    explanation: Payra was the first ultra-supercritical coal plant to supply the national grid, ICAN is the International Campaign to Abolish Nuclear Weapons, and Allen Ginsberg wrote his 1971 refugee poem about the Jessore Road exodus. 
 
-## Application Layer Protocols (58)
+## Application Layer Protocols (60)
 
 1. **Expansion of FTP is _____** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*  
    a) Fine Transfer Protocol  
@@ -1253,6 +1253,24 @@
 
    answer: a — Voice Over Internet Protocol  
    explanation: VoIP carries voice calls as digital packets across an IP network instead of the traditional phone circuit.
+
+59. **Which server is used to map ip address dynamically while connecting to the internet?** *[BPSC AP/AME 29-10-2026]*  
+    ক) DNS  
+    খ) Proxy  
+    গ) DHCP  
+    ঘ) All of the above
+
+    answer: গ — DHCP  
+    explanation: `DHCP` (Dynamic Host Configuration Protocol) সার্ভার নেটওয়ার্কে যুক্ত ডিভাইসগুলোকে স্বয়ংক্রিয়ভাবে ও ডায়নামিকভাবে IP address বরাদ্দ (assign/map) করে।
+
+60. **Which protocol is primarily used to browse websites?** *[BPSC AP/AME 29-10-2026]*  
+    ক) FTP  
+    খ) HTTP  
+    গ) SMTP  
+    ঘ) POP3
+
+    answer: খ — HTTP  
+    explanation: ওয়েবসাইট ব্রাউজ করার জন্য প্রাথমিক প্রোটোকল হিসেবে `HTTP` (Hypertext Transfer Protocol) বা এর নিরাপদ সংস্করণ HTTPS ব্যবহৃত হয়। FTP ফাইল ট্রান্সফার এবং SMTP/POP3 ইমেইলের জন্য ব্যবহৃত হয়।
 
 ## Network Devices & Configuration (38)
 

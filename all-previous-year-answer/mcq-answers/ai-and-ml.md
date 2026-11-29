@@ -1,15 +1,15 @@
 <!-- TOC START -->
-**Table of Contents** — 1 subtopics · 18 questions
+**Table of Contents** — 1 subtopics · 25 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Machine Learning & AI Concepts](#machine-learning--ai-concepts-18) | 18 |
+| 1 | [Machine Learning & AI Concepts](#machine-learning--ai-concepts-25) | 25 |
 
 <!-- TOC END -->
 
 ---
 
-## Machine Learning & AI Concepts (18)
+## Machine Learning & AI Concepts (25)
 
 1. **Which AI application involves teaching a computer to perform a task by example,rather than through explicit programming?** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*  
    (a) Unsupervised learning  
@@ -166,3 +166,67 @@
 
     answer: A — Mutation  
     explanation: Genetic Algorithm (GA) হলো ডারউইনের বিবর্তনবাদ (Theory of Evolution) থেকে অনুপ্রাণিত একটি optimization অ্যালগরিদম। এর তিনটি মূল Operator হলো: (১) Selection — সবচেয়ে যোগ্য সমাধান (fittest individuals) বেছে নেওয়া, (২) Crossover/Recombination — দুটি parent সমাধান মিলিয়ে নতুন offspring সমাধান তৈরি করা, (৩) Mutation — সমাধানের মধ্যে র‍্যান্ডম ছোট পরিবর্তন আনা যাতে diversity বজায় থাকে এবং local optima থেকে বের হওয়া যায়। Population (সমাধানের সমষ্টি), Gene (সমাধানের উপাদান), Individual (একটি সমাধান) হলো GA-র উপাদান বা terminology, কিন্তু operator নয় — Operator মানে যে কর্মকাণ্ড সম্পন্ন হয়।
+
+19. **ChatGPT-এর তৈরീകারক প্রতিষ্ঠান কোনটি?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Google  
+    খ) Microsoft  
+    গ) Open AI  
+    ঘ) Meta
+
+    answer: গ — Open AI  
+    explanation: ChatGPT তৈরি করেছে মার্কিন কৃত্রিম বুদ্ধিমত্তা গবেষণা প্রতিষ্ঠান OpenAI (নভেম্বর ২০২২-এ প্রথম প্রকাশিত হয়)।
+
+20. **If a machine learning model shows 56% and 48% training and test accuracies respectively, it has:** *[BPSC AP/AME 29-10-2026]*  
+    ক) Low bias and low variance  
+    খ) High bias and high variance  
+    গ) Low bias and high variance  
+    ঘ) High bias and low variance
+
+    answer: ঘ — High bias and low variance  
+    explanation: মডেলটির training accuracy (56%) ও test accuracy (48%) উভয়ই কম (underfitting), অর্থাৎ এটির **High bias** রয়েছে; কিন্তু training ও test accuracy-র পার্থক্য কম হওয়ায় **Low variance** রয়েছে।
+
+21. **Which one is an example of ensemble machine learning model?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Ada Boost  
+    খ) SVM  
+    গ) Linear Regression  
+    ঘ) Logistic Regression
+
+    answer: ক — Ada Boost  
+    explanation: `AdaBoost` (Adaptive Boosting) হলো একটি ensemble machine learning মডেল যা একাধিক দুর্বল learner-কে একত্রিত করে শক্তিশালী মডেল তৈরি করে।
+
+22. **Which one is an example of deep-learning model?** *[BPSC AP/AME 29-10-2026]*  
+    ক) SVM  
+    খ) Naive Bayes  
+    গ) Linear Regression  
+    ঘ) CNN
+
+    answer: ঘ — CNN  
+    explanation: `CNN` (Convolutional Neural Network) হলো একটি deep-learning মডেল, যা মূলত ইমেজ প্রসেসিং ও কম্পিউটার ভিশনে ব্যবহৃত হয়।
+
+23. **Which one is a hyperparameter of linear regression?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Learning rate  
+    খ) Alpha(\alpha)  
+    গ) Number of neighbors  
+    ঘ) L1/L2 regularization
+
+    answer: ক — Learning rate  
+    explanation: Gradient Descent-এর মাধ্যমে Linear Regression মডেল প্রশিক্ষণের ক্ষেত্রে `Learning rate` একটি গুরুত্বপূর্ণ hyperparameter যা প্রতিটি ধাপে weight আপডেটের পরিমাণ নির্ধারণ করে।
+
+24. **Which one is an unsupervised learning model?** *[BPSC AP/AME 29-10-2026]*  
+    ক) SVM  
+    খ) KNN  
+    গ) Linear Regression  
+    ঘ) K-means clustering
+
+    answer: ঘ — K-means clustering  
+    explanation: `K-means clustering` হলো একটি unsupervised learning মডেল যা লেবেলবিহীন ডেটাকে সাদৃশ্যের ভিত্তিতে ক্লাস্টারে ভাগ করে। SVM, KNN ও Linear Regression হলো supervised learning মডেল।
+
+25. **Which one is a dummy classifier?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Linear Regression  
+    খ) KNN  
+    গ) SVM  
+    ঘ) Zero-R
+
+    answer: ঘ — Zero-R  
+    explanation: `Zero-R` (Zero Rule) হলো একটি সহজতম baseline বা dummy classifier যা ইনপুট ফিচার উপেক্ষা করে কেবল সবচেয়ে ঘন ঘন আসা (majority) শ্রেণিটি predict করে।
+

@@ -1,16 +1,16 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 70 questions
+**Table of Contents** — 6 subtopics · 73 questions
 
 - [Sorting Algorithms (20)](#sorting-algorithms-20)
   - [Sorting Algorithms (19)](#sorting-algorithms-19)
   - [Off-topic / Misplaced (Data Compression) (1)](#off-topic--misplaced-data-compression-1)
-- [Searching Algorithms (18)](#searching-algorithms-18)
+- [Searching Algorithms (20)](#searching-algorithms-20)
 - [Graph Algorithms (13)](#graph-algorithms-13)
 - [Algorithm Design Paradigms (9)](#algorithm-design-paradigms-9)
   - [Algorithm Design Paradigms (5)](#algorithm-design-paradigms-5)
   - [Algorithm Fundamentals & Definition (4)](#algorithm-fundamentals--definition-4)
 - [Dynamic Programming & Greedy (6)](#dynamic-programming--greedy-6)
-- [Complexity & Analysis (4)](#complexity--analysis-4)
+- [Complexity & Analysis (5)](#complexity--analysis-5)
 
 <!-- TOC END -->
 
@@ -202,7 +202,7 @@
    answer: c — Huffman Coding  
    explanation: Huffman Coding হলো সবচেয়ে জনপ্রিয় Lossless Data Compression টেকনিক যা Greedy algorithm ব্যবহার করে optimal prefix-free binary code তৈরি করে। মূল ধারণা: বেশি ব্যবহৃত character-কে ছোট binary code দাও এবং কম ব্যবহৃতকে লম্বা code দাও — যেমন 'e' অনেক বার থাকলে তাকে '01' দাও, বিরল 'z'কে '10110' দাও। এটি min-heap/priority queue দিয়ে Huffman tree তৈরি করে O(n log n)-এ কাজ করে। JPEG, MP3, ZIP, PDF-এ Huffman coding ব্যবহৃত হয়। Alpha-Beta pruning হলো game tree search-এর pruning technique, Checksum হলো error detection, Red Black Tree হলো self-balancing BST — এগুলো compression নয়।
 
-## Searching Algorithms (18)
+## Searching Algorithms (20)
 
 1. **What are the advantages of Linear Search over Binary Search?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxii (ET: DU)]*  
    (a) The array is ordered.  
@@ -365,6 +365,24 @@
 
     answer: b — Binary search  
     explanation: Sorted array-এ সবচেয়ে দ্রুত search algorithm হলো Binary search — O(log n) complexity। Sorted থাকলে Binary search তার sorted structure exploit করে প্রতিটি comparison-এ অর্ধেক data বাদ দিতে পারে, যা Linear search O(n)-এর চেয়ে অনেক দ্রুত। "Quick search" এবং "Selection search" সুনির্দিষ্ট standard searching algorithm নয়। Hashing O(1) দেয় কিন্তু সেটি এই অপশনে নেই। মনে রাখুন: "Sorted array + search = Binary search সবচেয়ে দ্রুত"।
+
+19. **Which searching algorithm requires sorted data?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Linear  
+    খ) Binary  
+    গ) Sequential  
+    ঘ) Hash
+
+    answer: খ — Binary  
+    explanation: `Binary Search` অ্যালগরিদম কাজ করার জন্য ডেটা অবশ্যই আগে থেকে sorted (সাজানো) থাকতে হয়। Linear বা Sequential search unsorted ডেটাতেও কাজ করে।
+
+20. **Which one is an example of a palindrome?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Argentina  
+    খ) Brazil  
+    গ) 1234321  
+    ঘ) 1024
+
+    answer: গ — 1234321  
+    explanation: যে শব্দ বা সংখ্যা সামনে থেকে ও পেছন থেকে পড়লে একই থাকে তাকে palindrome বলে। `1234321` উল্টো করে লিখলেও `1234321` হয়, তাই এটি একটি palindrome।
 
 ## Graph Algorithms (13)
 
@@ -639,7 +657,7 @@
    answer: d — None of these  
    explanation: Dijkstra, Kruskal ও Prim — তিনটিই Greedy Algorithm-এর উদাহরণ, Dynamic Programming নয়। Dijkstra: প্রতিটি step-এ সবচেয়ে কম distance-এর unvisited vertex বেছে নেয় (greedy choice), Kruskal: সবচেয়ে কম weight-এর edge cycle না করলে নেয় (greedy), Prim: current tree-র সাথে সবচেয়ে কম weight-এর edge যোগ করে (greedy)। Dynamic Programming shortest path algorithm: Floyd-Warshall (all-pairs) এবং Bellman-Ford (negative edges handle করে)। মনে রাখুন: "Dijkstra/Kruskal/Prim = Greedy; Floyd-Warshall/Bellman-Ford = DP"।
 
-## Complexity & Analysis (4)
+## Complexity & Analysis (5)
 
 1. **The time taken by NP-class sorting algorithm is-** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*  
    (a) O (1)  
@@ -676,3 +694,13 @@
 
    answer: C — Time and space  
    explanation: Algorithm-এর efficiency দুটি মূল dimension দিয়ে পরিমাপ করা হয়: (১) Time Complexity — algorithm কতটুকু সময় নেয়, input size n-এর function হিসেবে express করা হয় Big-O notation-এ (যেমন O(n log n), O(n²)); (২) Space Complexity — algorithm কতটুকু memory ব্যবহার করে, auxiliary space সহ। এই দুটি প্রায়শই trade-off — বেশি memory ব্যবহার করলে সময় কমানো যায় (Dynamic Programming memoization) অথবা বেশি সময় নিয়ে memory বাঁচানো যায় (in-place algorithms)। "Processor" processing unit, "capacity" storage term — এরা algorithm efficiency measurement term নয়।
+
+5. **What is the time complexity of binary search?** *[BPSC AP/AME 29-10-2026]*  
+    ক) O(n)  
+    খ) O(n^2)  
+    গ) O(\log n)  
+    ঘ) O(1)
+
+    answer: গ — O(\log n)  
+    explanation: Binary Search প্রতিটি ধাপে search space অর্ধেক করে ফেলে, তাই এর worst-case এবং average-case time complexity হলো $O(\log n)$।
+

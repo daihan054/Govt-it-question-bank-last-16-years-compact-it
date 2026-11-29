@@ -1,9 +1,9 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 49 questions
+**Table of Contents** — 7 subtopics · 50 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [HTML, XML & Web Fundamentals](#html-xml--web-fundamentals-15) | 15 |
+| 1 | [HTML, XML & Web Fundamentals](#html-xml--web-fundamentals-16) | 16 |
 | 2 | [PHP & Server-Side](#php--server-side-9) | 9 |
 | 3 | [Scripting & JavaScript](#scripting--javascript-8) | 8 |
 | 4 | [Web Services & APIs](#web-services--apis-6) | 6 |
@@ -15,7 +15,7 @@
 
 ---
 
-## HTML, XML & Web Fundamentals (15)
+## HTML, XML & Web Fundamentals (16)
 
 1. **Which of the following is the root tag of the HTML document?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*  
    a) <body>  
@@ -153,6 +153,15 @@
 
    answer: b — XML is suited to using webpage as frontend to database  
    explanation: XML separates data from presentation and carries self-describing structured content, which makes it good for exchanging database records.
+
+16. **Which one of the following is the full form of URL?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Uniform Resource Locator  
+    খ) Uniform Resource Link  
+    গ) Uniform Reference Link  
+    ঘ) Uniform Record Locator
+
+    answer: ক — Uniform Resource Locator  
+    explanation: `URL`-এর পূর্ণরূপ হলো `Uniform Resource Locator`।
 
 ## PHP & Server-Side (9)
 

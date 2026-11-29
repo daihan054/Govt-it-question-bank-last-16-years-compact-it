@@ -1,15 +1,15 @@
 <!-- TOC START -->
-**Table of Contents** — 1 subtopics · 18 questions
+**Table of Contents** — 1 subtopics · 25 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Machine Learning & AI Concepts](#machine-learning--ai-concepts-18) | 18 |
+| 1 | [Machine Learning & AI Concepts](#machine-learning--ai-concepts-25) | 25 |
 
 <!-- TOC END -->
 
 ---
 
-## Machine Learning & AI Concepts (18)
+## Machine Learning & AI Concepts (25)
 
 1. **Which AI application involves teaching a computer to perform a task by example,rather than through explicit programming?** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*  
    (a) Unsupervised learning  
@@ -112,3 +112,46 @@
    B) Population  
    C) Gene  
    D) Individual
+
+19. **ChatGPT-এর তৈরീകারক প্রতিষ্ঠান কোনটি?** *[BPSC AP/AME 29-10-2026]*  
+   ক) Google  
+   খ) Microsoft  
+   গ) Open AI  
+   ঘ) Meta
+
+20. **If a machine learning model shows 56% and 48% training and test accuracies respectively, it has:** *[BPSC AP/AME 29-10-2026]*  
+   ক) Low bias and low variance  
+   খ) High bias and high variance  
+   গ) Low bias and high variance  
+   ঘ) High bias and low variance
+
+21. **Which one is an example of ensemble machine learning model?** *[BPSC AP/AME 29-10-2026]*  
+   ক) Ada Boost  
+   খ) SVM  
+   গ) Linear Regression  
+   ঘ) Logistic Regression
+
+22. **Which one is an example of deep-learning model?** *[BPSC AP/AME 29-10-2026]*  
+   ক) SVM  
+   খ) Naive Bayes  
+   গ) Linear Regression  
+   ঘ) CNN
+
+23. **Which one is a hyperparameter of linear regression?** *[BPSC AP/AME 29-10-2026]*  
+   ক) Learning rate  
+   খ) Alpha(\alpha)  
+   গ) Number of neighbors  
+   ঘ) L1/L2 regularization
+
+24. **Which one is an unsupervised learning model?** *[BPSC AP/AME 29-10-2026]*  
+   ক) SVM  
+   খ) KNN  
+   গ) Linear Regression  
+   ঘ) K-means clustering
+
+25. **Which one is a dummy classifier?** *[BPSC AP/AME 29-10-2026]*  
+   ক) Linear Regression  
+   খ) KNN  
+   গ) SVM  
+   ঘ) Zero-R
+

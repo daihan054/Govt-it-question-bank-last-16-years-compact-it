@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 113 questions
+**Table of Contents** — 10 subtopics · 122 questions
 
 - [Output Tracing (36)](#output-tracing-36)
-- [Control Statements & Loops (16)](#control-statements--loops-16)
+- [Control Statements & Loops (17)](#control-statements--loops-17)
 - [Arrays & Functions (15)](#arrays--functions-15)
   - [Arrays & Functions (14)](#arrays--functions-14)
   - [Off-topic / Misplaced Questions (1)](#off-topic--misplaced-questions-1)
-- [Data Types & Variables (14)](#data-types--variables-14)
-- [Operators & Expressions (11)](#operators--expressions-11)
-- [Programming Concepts (8)](#programming-concepts-8)
+- [Data Types & Variables (16)](#data-types--variables-16)
+- [Operators & Expressions (13)](#operators--expressions-13)
+- [Programming Concepts (9)](#programming-concepts-9)
   - [Programming & OOP Concepts (4)](#programming--oop-concepts-4)
   - [Off-topic / Misplaced Questions (4)](#off-topic--misplaced-questions-4)
 - [Pointers & Memory Allocation (5)](#pointers--memory-allocation-5)
@@ -578,7 +578,7 @@
    answer: d — Compiler Error  
    explanation: i is declared const, so the assignment in i++ is rejected at compile time.
 
-## Control Statements & Loops (16)
+## Control Statements & Loops (17)
 
 1. **Which of the following statements about the "do while" loop is correct?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*  
    a) The condition is checked before the loop body is executed for the first time.  
@@ -746,6 +746,15 @@
    answer: D — Above all  
    explanation: The exam key treats keywords, constants and storage qualifiers such as volatile as all belonging to structured C programming.
 
+17. **Which loop executes at least once?** *[BPSC AP/AME 29-10-2026]*  
+    ক) for  
+    খ) while  
+    গ) do while  
+    ঘ) for each
+
+    answer: গ — do while  
+    explanation: `do-while` লুপে শর্ত (condition) লুপ বডির শেষে পরীক্ষা করা হয়, তাই শর্ত মিথ্যা হলেও লুপটি অন্তত একবার (at least once) অবশ্যই নির্বাহ হয়। `for` ও `while` হলো entry-controlled লুপ।
+
 ## Arrays & Functions (15)
 
 ### Arrays & Functions (14)
@@ -887,7 +896,7 @@
    answer: c — "X extends Y" is correct if X and Y are either both classes or both interfaces  
    explanation: A class extends a class and an interface extends an interface; a class uses implements, not extends, for an interface.
 
-## Data Types & Variables (14)
+## Data Types & Variables (16)
 
 1. **What is the minimum value that can be stored accurately in a 32-bit signed integer of C programming language?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 179 (ET: N/A)]*  
    a) 0  
@@ -1050,7 +1059,25 @@
    answer: c — Enumeration  
    explanation: Arrays, pointers and functions are derived types built from basic types, while enum is a user-defined type.
 
-## Operators & Expressions (11)
+15. **Which datatype stores whole numbers in C?** *[BPSC AP/AME 29-10-2026]*  
+    ক) float  
+    খ) double  
+    গ) char  
+    ঘ) int
+
+    answer: ঘ — int  
+    explanation: C প্রোগ্রামিং ভাষায় পূর্ণসংখ্যা (whole numbers / integers) সংরক্ষণের জন্য `int` ডেটাটাইপ ব্যবহৃত হয়। `float` ও `double` ভগ্নাংশ সংখ্যার জন্য এবং `char` ক্যারেক্টারের জন্য ব্যবহৃত হয়।
+
+16. **Which one is a valid variable name in C?** *[BPSC AP/AME 29-10-2026]*  
+    ক) 2value  
+    খ) int  
+    গ) total-marks  
+    ঘ) First-name
+
+    answer: ঘ — First-name  
+    explanation: C-তে ভেরিয়েবল নাম অক্ষর বা আন্ডারস্কোর (`_`) দিয়ে শুরু হতে হবে, কীওয়ার্ড হওয়া যাবে না এবং হাইফেন (`-`) থাকা যাবে না। `2value` সংখ্যা দিয়ে শুরু ও `int` কীওয়ার্ড হওয়ায় অবৈধ; প্রশ্নের `(ঘ) First-name` আসলে মুদ্রণজনিত ত্রুটিতে `First_name`-এর পরিবর্তে এসেছে।
+
+## Operators & Expressions (13)
 
 1. **Let x be an integer which can take a value of 0 or 1. The statement if (x==0) x=1; else x=0; is equivalent to which of the following?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 203 (ET: AUST)]*  
    A) x=1+x  
@@ -1151,7 +1178,34 @@
    answer: a — &  
    explanation: & is bitwise AND, not a logical operator — the logical ones are && and ||. Note | is also bitwise, so the option set is loose.
 
-## Programming Concepts (8)
+12. **Which operator is used for assignment in C/C++ programming language?** *[BPSC AP/AME 29-10-2026]*  
+    ক) =  
+    খ) ==  
+    গ) !=  
+    ঘ) <=
+
+    answer: ক — =  
+    explanation: C/C++ প্রোগ্রামিং ভাষায় কোনো ভেরিয়েবলে মান নির্ধারণ (assignment) করতে `=` অপারেটর ব্যবহৃত হয়। `==` হলো equality comparison অপারেটর, `!=` হলো not-equal এবং `<=` হলো less-than-or-equal অপারেটর।
+
+13. **What is the value of 5%2 in C?** *[BPSC AP/AME 29-10-2026]*  
+    ক) 0  
+    খ) 1  
+    গ) 2  
+    ঘ) 2.5
+
+    answer: খ — 1  
+    explanation: C-তে `%` হলো modulus অপারেটর যা ভাগশেষ প্রদান করে। $5 \div 2$ করলে ভাগফল $2$ এবং ভাগশেষ $1$ হয়, তাই `5 % 2` এর মান `1`।
+
+## Programming Concepts (9)
+
+1. **Which symbol is used to end a statement in C/C++?** *[BPSC AP/AME 29-10-2026]*  
+    ক) :  
+    খ) ;  
+    গ) .  
+    ঘ) ,
+
+    answer: খ — ;  
+    explanation: C/C++ ভাষায় প্রতিটি স্টেটমেন্ট শেষ করতে সেমিকোলন (`;`) চিহ্ন ব্যবহৃত হয়।
 
 ### Programming & OOP Concepts (4)
 

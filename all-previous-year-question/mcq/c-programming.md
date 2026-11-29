@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 113 questions
+**Table of Contents** — 10 subtopics · 119 questions
 
 - [Output Tracing (36)](#output-tracing-36)
-- [Control Statements & Loops (16)](#control-statements--loops-16)
+- [Control Statements & Loops (17)](#control-statements--loops-17)
 - [Arrays & Functions (15)](#arrays--functions-15)
   - [Arrays & Functions (14)](#arrays--functions-14)
   - [Off-topic / Misplaced Questions (1)](#off-topic--misplaced-questions-1)
-- [Data Types & Variables (14)](#data-types--variables-14)
-- [Operators & Expressions (11)](#operators--expressions-11)
-- [Programming Concepts (8)](#programming-concepts-8)
+- [Data Types & Variables (16)](#data-types--variables-16)
+- [Operators & Expressions (13)](#operators--expressions-13)
+- [Programming Concepts (9)](#programming-concepts-9)
   - [Programming & OOP Concepts (4)](#programming--oop-concepts-4)
   - [Off-topic / Misplaced Questions (4)](#off-topic--misplaced-questions-4)
 - [Pointers & Memory Allocation (5)](#pointers--memory-allocation-5)
@@ -470,7 +470,7 @@
    c. 0  
    d. Compiler Error
 
-## Control Statements & Loops (16)
+## Control Statements & Loops (17)
 
 1. **Which of the following statements about the "do while" loop is correct?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*  
    a) The condition is checked before the loop body is executed for the first time.  
@@ -582,6 +582,12 @@
    C) volatile  
    D) Above all
 
+17. **Which loop executes at least once?** *[BPSC AP/AME 29-10-2026]*  
+   ক) for  
+   খ) while  
+   গ) do while  
+   ঘ) for each
+
 ## Arrays & Functions (15)
 
 ### Arrays & Functions (14)
@@ -678,7 +684,7 @@
    c. “X extends Y” is correct if X and Y are either both classes or both interfaces  
    d. “X extends Y” is correct for all combinations of X and Y being classes and/or interfaces
 
-## Data Types & Variables (14)
+## Data Types & Variables (16)
 
 1. **What is the minimum value that can be stored accurately in a 32-bit signed integer of C programming language?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 179 (ET: N/A)]*  
    a) 0  
@@ -791,7 +797,19 @@
    c. Enumeration  
    d. Array
 
-## Operators & Expressions (11)
+15. **Which datatype stores whole numbers in C?** *[BPSC AP/AME 29-10-2026]*  
+   ক) float  
+   খ) double  
+   গ) char  
+   ঘ) int
+
+16. **Which one is a valid variable name in C?** *[BPSC AP/AME 29-10-2026]*  
+   ক) 2value  
+   খ) int  
+   গ) total-marks  
+   ঘ) First-name
+
+## Operators & Expressions (13)
 
 1. **Let x be an integer which can take a value of 0 or 1. The statement if (x==0) x=1; else x=0; is equivalent to which of the following?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 203 (ET: AUST)]*  
    A) x=1+x  
@@ -859,7 +877,25 @@
    c. ||  
    d. |
 
-## Programming Concepts (8)
+12. **Which operator is used for assignment in C/C++ programming language?** *[BPSC AP/AME 29-10-2026]*  
+   ক) =  
+   খ) ==  
+   গ) !=  
+   ঘ) <=
+
+13. **What is the value of 5%2 in C?** *[BPSC AP/AME 29-10-2026]*  
+   ক) 0  
+   খ) 1  
+   গ) 2  
+   ঘ) 2.5
+
+## Programming Concepts (9)
+
+1. **Which symbol is used to end a statement in C/C++?** *[BPSC AP/AME 29-10-2026]*  
+   ক) :  
+   খ) ;  
+   গ) .  
+   ঘ) ,
 
 ### Programming & OOP Concepts (4)
 

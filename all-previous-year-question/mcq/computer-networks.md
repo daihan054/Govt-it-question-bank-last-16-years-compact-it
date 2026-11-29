@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 13 subtopics · 320 questions
+**Table of Contents** — 13 subtopics · 322 questions
 
 - [Networking Fundamentals & Terminology (75)](#networking-fundamentals--terminology-75)
   - [Core Networking Concepts & Protocols (56)](#core-networking-concepts--protocols-56)
   - [Network Types & Topology (9)](#network-types--topology-9)
   - [Off-topic / Misplaced Content (10)](#off-topic--misplaced-content-10)
-- [Application Layer Protocols (58)](#application-layer-protocols-58)
+- [Application Layer Protocols (60)](#application-layer-protocols-60)
 - [Network Devices & Configuration (38)](#network-devices--configuration-38)
 - [Subnetting & IP Addressing (33)](#subnetting--ip-addressing-33)
 - [Wireless & Mobile Communication (23)](#wireless--mobile-communication-23)
@@ -499,7 +499,7 @@
    ix. What is the hardest substance available on earth?  
    x. As per the declaration of the government, Bangladesh will turn into ‘Smart Bangladesh’ by which year?
 
-## Application Layer Protocols (58)
+## Application Layer Protocols (60)
 
 1. **Expansion of FTP is _____** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*  
    a) Fine Transfer Protocol  
@@ -852,6 +852,18 @@
    b. Voice Over Instant Protocol  
    c. Variable Optical Internet Protocol  
    d. None of these
+
+59. **Which server is used to map ip address dynamically while connecting to the internet?** *[BPSC AP/AME 29-10-2026]*  
+   ক) DNS  
+   খ) Proxy  
+   গ) DHCP  
+   ঘ) All of the above
+
+60. **Which protocol is primarily used to browse websites?** *[BPSC AP/AME 29-10-2026]*  
+   ক) FTP  
+   খ) HTTP  
+   গ) SMTP  
+   ঘ) POP3
 
 ## Network Devices & Configuration (38)
 

@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 8 subtopics · 70 questions
+**Table of Contents** — 8 subtopics · 71 questions
 
 - [Cyber Attacks & Threats (20)](#cyber-attacks--threats-20)
   - [Cyber Attacks & Threats (16)](#cyber-attacks--threats-16)
   - [Security Devices & Firewalls (4)](#security-devices--firewalls-4)
 - [Cryptography (17)](#cryptography-17)
-- [Security Protocols (9)](#security-protocols-9)
+- [Security Protocols (10)](#security-protocols-10)
 - [Malware & Security Threats (7)](#malware--security-threats-7)
 - [Cyber Ethics & Cyber Law (6)](#cyber-ethics--cyber-law-6)
   - [Cyber Ethics & Cyber Law (4)](#cyber-ethics--cyber-law-4)
@@ -250,7 +250,7 @@
    C) Decoding  
    D) None of them
 
-## Security Protocols (9)
+## Security Protocols (10)
 
 1. **Which of the items listed below is the least strong security protocol?** *[Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)]*  
    (a) SFTP  
@@ -302,6 +302,12 @@
    b. RCP  
    c. HTTPS  
    d. TELNET
+
+10. **Which one is an example of strong authentication process?** *[BPSC AP/AME 29-10-2026]*  
+   ক) AES  
+   খ) RSA  
+   গ) Blockchain  
+   ঘ) 2FA
 
 ## Malware & Security Threats (7)
 

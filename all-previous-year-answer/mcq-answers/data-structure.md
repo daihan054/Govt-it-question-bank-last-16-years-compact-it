@@ -1,10 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 95 questions
+**Table of Contents** — 7 subtopics · 97 questions
 
 - [Data Structure Basics (25)](#data-structure-basics-25)
   - [Core Data Structure Concepts (24)](#core-data-structure-concepts-24)
   - [Off-topic / Misplaced Content (1)](#off-topic--misplaced-content-1)
-- [Stack & Queue (23)](#stack--queue-23)
+- [Stack & Queue (25)](#stack--queue-25)
 - [Tree & Binary Search Tree (20)](#tree--binary-search-tree-20)
 - [Data Structures & Algorithms (12)](#data-structures--algorithms-12)
   - [Core Data Structures & Algorithms Concepts (11)](#core-data-structures--algorithms-concepts-11)
@@ -248,7 +248,7 @@
    answer: B — <body bgcolor= 'yello'>  
    explanation: The background colour of a page is set with the bgcolor attribute of the body tag.
 
-## Stack & Queue (23)
+## Stack & Queue (25)
 
 1. **Which one of the following is an application of Stack Data Structure?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xx (ET: DU)]*  
    (a) Managing function calls  
@@ -459,6 +459,24 @@
 
    answer: C — push, pop  
    explanation: Push inserts on the top of the stack and pop removes from the top.
+
+24. **A Stack is called-** *[BPSC AP/AME 29-10-2026]*  
+    ক) Last In First Out  
+    খ) First In Last Out  
+    গ) Last In Last Out  
+    ঘ) First In First Out
+
+    answer: ক — Last In First Out  
+    explanation: `Stack` ডেটা স্ট্রাকচার `LIFO` (Last In First Out) নীতিতে কাজ করে — অর্থাৎ সর্বশেষে প্রবেশ করা উপাদানটি সর্বপ্রথম বের হয়।
+
+25. **Which data structure follows the FIFO Principles?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Stack  
+    খ) Queue  
+    গ) Tree  
+    ঘ) Graph
+
+    answer: খ — Queue  
+    explanation: `Queue` ডেটা স্ট্রাকচার `FIFO` (First In First Out) নীতি অনুসরণ করে — অর্থাৎ যে উপাদানটি প্রথমে প্রবেশ করে সেটিই প্রথমে বের হয়।
 
 ## Tree & Binary Search Tree (20)
 

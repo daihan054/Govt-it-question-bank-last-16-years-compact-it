@@ -1,27 +1,27 @@
 <!-- TOC START -->
-**Table of Contents** — 4 subtopics · 116 questions
+**Table of Contents** — 4 subtopics · 123 questions
 
-- [Circuits & Components (83)](#circuits--components-83)
-  - [Power Systems, Transformers, Machines & Protection (23)](#power-systems-transformers-machines--protection-23)
+- [Circuits & Components (89)](#circuits--components-89)
+  - [Power Systems, Transformers, Machines & Protection (24)](#power-systems-transformers-machines--protection-24)
   - [Transistors, Op-Amps & Amplifier Circuits (18)](#transistors-op-amps--amplifier-circuits-18)
-  - [Circuit Analysis & Network Theorems (17)](#circuit-analysis--network-theorems-17)
+  - [Circuit Analysis & Network Theorems (20)](#circuit-analysis--network-theorems-20)
   - [Semiconductor Devices & Diodes (11)](#semiconductor-devices--diodes-11)
-  - [Passive Components & Materials (10)](#passive-components--materials-10)
+  - [Passive Components & Materials (12)](#passive-components--materials-12)
   - [Signals & Waveforms (Misplaced) (3)](#signals--waveforms-misplaced-3)
   - [Off-topic / Misplaced (1)](#off-topic--misplaced-1)
 - [Power Systems & Generation (18)](#power-systems--generation-18)
   - [Power Systems & Generation (15)](#power-systems--generation-15)
   - [Off-topic / Misplaced (Mechanical Engineering) (3)](#off-topic--misplaced-mechanical-engineering-3)
 - [Signals & Systems (11)](#signals--systems-11)
-- [Diodes & Rectifiers (4)](#diodes--rectifiers-4)
+- [Diodes & Rectifiers (5)](#diodes--rectifiers-5)
 
 <!-- TOC END -->
 
 ---
 
-## Circuits & Components (83)
+## Circuits & Components (89)
 
-### Power Systems, Transformers, Machines & Protection (23)
+### Power Systems, Transformers, Machines & Protection (24)
 
 1. **DC current invented by ______.** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 29 (ET: BUET)]*  
    (a) Edison  
@@ -151,6 +151,12 @@
    c. Current  
    d. Voltage and Current
 
+24. **In 3-phase system, phase difference between two consecutive phases is:** *[BPSC AP/AME 29-10-2026]*  
+   ক) 60^{\circ}  
+   খ) 90^{\circ}  
+   গ) 120^{\circ}  
+   ঘ) 180^{\circ}
+
 ### Transistors, Op-Amps & Amplifier Circuits (18)
 
 1. **Which configuration of Bipolar Junction Transistor is known as voltage follower?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 55 (ET: N/A)]*  
@@ -255,7 +261,7 @@
    গ. শূন্য
    ঘ. অনেক বড়
 
-### Circuit Analysis & Network Theorems (17)
+### Circuit Analysis & Network Theorems (20)
 
 1. **In the given circuit, resistors of 10$\Omega$, 20$\Omega$, and 30$\Omega$ are connected in parallel, and a voltage source of 60V is applied across them. What is the equivalent current flowing from the voltage source?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
    (a) 8 A  
@@ -360,6 +366,24 @@
    c. 5517 w  
    d. 11831 w
 
+18. **Power factor of a purely resistive circuit is:** *[BPSC AP/AME 29-10-2026]*  
+   ক) 0  
+   খ) 0.5  
+   গ) 1  
+   ঘ) -1
+
+19. **An electrical circuit consists of a resistor R Ohm, inductor H Henry and capacitor C Farad which are connected in series. A voltage with frequency f is applied. Which relation is true during resonance?** *[BPSC AP/AME 29-10-2026]*  
+   ক) f^2 = \frac{1}{4\pi LC}  
+   খ) f^2 = \frac{1}{2\pi LC}  
+   গ) f = \frac{1}{\sqrt{LC}}  
+   ঘ) f = \frac{1}{2\pi\sqrt{LC}}
+
+20. **If voltage across a 10\Omega resistor is 20V, its current and power are:** *[BPSC AP/AME 29-10-2026]*  
+   ক) 1A, 1W  
+   খ) 2A, 40W  
+   গ) 0.5A, 10W  
+   ঘ) 0.5A, 40W
+
 ### Semiconductor Devices & Diodes (11)
 
 1. **একটি ডায়োডের সাংকেতিক চিত্রে দেখানো তীর চিহ্নটি কী নির্দেশ করে?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*  
@@ -428,7 +452,7 @@
    (c) Insulator  
    (d) Variable resistor
 
-### Passive Components & Materials (10)
+### Passive Components & Materials (12)
 
 1. **What does inductance depend on?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
    (a) Number of turns in the coil  
@@ -489,6 +513,18 @@
    b) Paramagnetic  
    c) Diamagnetic  
    d) Bipolar
+
+11. **Which element stores electrical energy in an electric field?** *[BPSC AP/AME 29-10-2026]*  
+   ক) inductor  
+   খ) capacitor  
+   গ) transformer  
+   ঘ) resistor
+
+12. **Which one is a passive electronic component?** *[BPSC AP/AME 29-10-2026]*  
+   ক) Transistor  
+   খ) Operational Amplifier  
+   গ) Resistor  
+   ঘ) SCR
 
 ### Signals & Waveforms (Misplaced) (3)
 
@@ -691,7 +727,7 @@
    (c) High pass filter  
    (d) Band stop filter
 
-## Diodes & Rectifiers (4)
+## Diodes & Rectifiers (5)
 
 1. **What is the Work of a Rectifier?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xviii (ET: DU)]*  
    (a) Converts DC to AC  
@@ -716,3 +752,10 @@
    (b) Rectifier  
    (c) Inverter  
    (d) Amplifier
+
+5. **The device used for AC to DC conversion is:** *[BPSC AP/AME 29-10-2026]*  
+   ক) Inverter  
+   খ) Oscillator  
+   গ) Rectifier  
+   ঘ) Transformer
+

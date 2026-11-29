@@ -1,7 +1,7 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 49 questions
+**Table of Contents** — 7 subtopics · 50 questions
 
-- [HTML, XML & Web Fundamentals (15)](#html-xml--web-fundamentals-15)
+- [HTML, XML & Web Fundamentals (16)](#html-xml--web-fundamentals-16)
 - [PHP & Server-Side (9)](#php--server-side-9)
 - [Scripting & JavaScript (8)](#scripting--javascript-8)
 - [Web Services & APIs (6)](#web-services--apis-6)
@@ -17,7 +17,7 @@
 
 ---
 
-## HTML, XML & Web Fundamentals (15)
+## HTML, XML & Web Fundamentals (16)
 
 1. **Which of the following is the root tag of the HTML document?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*  
    a) <body>  
@@ -110,6 +110,12 @@
    b. XML is suited to using webpage as frontend to database  
    c. XML was designed for portable phone  
    d. XML is simpler to learn than html
+
+16. **Which one of the following is the full form of URL?** *[BPSC AP/AME 29-10-2026]*  
+   ক) Uniform Resource Locator  
+   খ) Uniform Resource Link  
+   গ) Uniform Reference Link  
+   ঘ) Uniform Record Locator
 
 ## PHP & Server-Side (9)
 

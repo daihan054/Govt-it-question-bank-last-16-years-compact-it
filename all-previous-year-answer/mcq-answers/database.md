@@ -1,16 +1,16 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 225 questions
+**Table of Contents** — 15 subtopics · 228 questions
 
 - [SQL Commands & Queries (52)](#sql-commands--queries-52)
   - [SQL Commands & Query Writing (35)](#sql-commands--query-writing-35)
   - [SQL Query Output Analysis & Tracing (9)](#sql-query-output-analysis--tracing-9)
   - [Off-topic / Misplaced (DBMS & Relational Concepts) (8)](#off-topic--misplaced-dbms--relational-concepts-8)
 - [Model Test: BB AD (ICT) Exam Two — Database Management (40)](#model-test-bb-ad-ict-exam-two--database-management-40)
-- [DBMS Concepts & Architecture (34)](#dbms-concepts--architecture-34)
-  - [DBMS Concepts, Architecture & Administration (25)](#dbms-concepts-architecture--administration-25)
+- [DBMS Concepts & Architecture (35)](#dbms-concepts--architecture-35)
+  - [DBMS Concepts, Architecture & Administration (26)](#dbms-concepts-architecture--administration-26)
   - [File Processing & Data Organization (6)](#file-processing--data-organization-6)
   - [Off-topic / Misplaced (3)](#off-topic--misplaced-3)
-- [Normalization (16)](#normalization-16)
+- [Normalization (17)](#normalization-17)
 - [Transaction Management & ACID (14)](#transaction-management--acid-14)
   - [ACID Properties & Transaction Control (13)](#acid-properties--transaction-control-13)
   - [Off-topic / Misplaced (SQL Clause) (1)](#off-topic--misplaced-sql-clause-1)
@@ -929,9 +929,9 @@
    answer: a — RAW  
    explanation: RAW data type can store unstructured data.
 
-## DBMS Concepts & Architecture (34)
+## DBMS Concepts & Architecture (35)
 
-### DBMS Concepts, Architecture & Administration (25)
+### DBMS Concepts, Architecture & Administration (26)
 
 1. **Data about data is called-** *[Combined Bank Officer (IT) 04.10.2024 compact it 16 (ET: BIBM)]*  
    (a) Data dictionary  
@@ -1155,6 +1155,15 @@
    answer: A — creating and processing forms  
    explanation: Forms belong to the application front end; the DBMS creates databases, processes data and supports administration.
 
+26. **Whis is a relational databased management system (RDBMS)?** *[BPSC AP/AME 29-10-2026]*  
+    ক) MySQL  
+    খ) Python  
+    গ) Java  
+    ঘ) Linux
+
+    answer: ক — MySQL  
+    explanation: `MySQL` হলো একটি জনপ্রিয় Relational Database Management System (RDBMS)। Python ও Java হলো প্রোগ্রামিং ভাষা এবং Linux হলো অপারেটিং সিস্টেম।
+
 ### File Processing & Data Organization (6)
 
 1. **In user facilities, copying of all records onto a main store from permanent store is considered as-** *[Probashi Kallyan Bank Programmer: 2019 compact it 209 (ET: AUST)]*  
@@ -1240,7 +1249,7 @@
    answer: a — keeps historical data  
    explanation: The Logger writes call and configuration records to the database so historical reports can be produced.
 
-## Normalization (16)
+## Normalization (17)
 
 1. **Which normal form is considered adequate for normal relational database design?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 8 (ET: BIBM)]*  
    a) 2NF  
@@ -1382,6 +1391,15 @@
 
    answer: A — To Remove Redundancy  
    explanation: Normalization organises tables so each piece of data is stored in exactly one place.
+
+17. **What is the use of BCNF?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Database normalization  
+    খ) Fine tuning of software quality  
+    গ) Indexing mechanism  
+    ঘ) Hashing
+
+    answer: ক — Database normalization  
+    explanation: `BCNF` (Boyce-Codd Normal Form) হলো Database Normalization-এর একটি উচ্চতর স্তর যা 3NF-এর চেয়েও কঠোর এবং ডেটা রিডানড্যান্সি ও অ্যানোমালি দূর করতে ব্যবহৃত হয়।
 
 ## Transaction Management & ACID (14)
 

@@ -1,9 +1,9 @@
 <!-- TOC START -->
-**Table of Contents** — 3 subtopics · 24 questions
+**Table of Contents** — 3 subtopics · 26 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Python](#python-10) | 10 |
+| 1 | [Python](#python-12) | 12 |
 | 2 | [Mobile & Android Development](#mobile--android-development-7) | 7 |
 | 3 | [Visual Basic & .NET](#visual-basic--net-7) | 7 |
 
@@ -11,7 +11,7 @@
 
 ---
 
-## Python (10)
+## Python (12)
 
 1. **To start Python from the command prompt, use the command _____** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 7 (ET: BIBM)]*  
    a) execute python  
@@ -105,6 +105,24 @@
 
    answer: D — 512, 64, 512  
    explanation: The `**` operator is right-associative, so `2**(3**2)` and `2**3**2` both give 2⁹ = 512, while `(2**3)**2` is 8² = 64.
+
+11. **Which keyword is used to define a function in Python programming language?** *[BPSC AP/AME 29-10-2026]*  
+    ক) function  
+    খ) define  
+    গ) def  
+    ঘ) func
+
+    answer: গ — def  
+    explanation: Python প্রোগ্রামিং ভাষায় ফাংশন ডিফাইন করতে `def` কীওয়ার্ড ব্যবহার করা হয় (যেমন: `def my_func():`)।
+
+12. **Which function is used by the for loop in Python?** *[BPSC AP/AME 29-10-2026]*  
+    ক) couple  
+    খ) range  
+    গ) excuse  
+    ঘ) control
+
+    answer: খ — range  
+    explanation: Python-এ `for` লুপ নির্দিষ্ট সংখ্যক বার চালানোর জন্য সাধারণত `range()` ফাংশন ব্যবহৃত হয় (যেমন: `for i in range(5):`)।
 
 ## Mobile & Android Development (7)
 

@@ -1,30 +1,30 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 559 questions
+**Table of Contents** — 6 subtopics · 578 questions
 
-- [Everyday Science (194)](#everyday-science-194)
-  - [Everyday Science (Physics, Chemistry, Biology & Astronomy) (81)](#everyday-science-physics-chemistry-biology--astronomy-81)
+- [Everyday Science (195)](#everyday-science-195)
+  - [Everyday Science (Physics, Chemistry, Biology & Astronomy) (82)](#everyday-science-physics-chemistry-biology--astronomy-82)
   - [Off-topic / Misplaced — Computer Science & IT Questions (71)](#off-topic--misplaced--computer-science--it-questions-71)
   - [Off-topic / Misplaced — Bangla Language & Literature (13)](#off-topic--misplaced--bangla-language--literature-13)
   - [Off-topic / Misplaced — General Knowledge & Current Affairs (12)](#off-topic--misplaced--general-knowledge--current-affairs-12)
   - [Off-topic / Misplaced — Mathematics & Aptitude (10)](#off-topic--misplaced--mathematics--aptitude-10)
   - [Off-topic / Misplaced — English Language & Grammar (7)](#off-topic--misplaced--english-language--grammar-7)
-- [Bangladesh Affairs (172)](#bangladesh-affairs-172)
-  - [Bangladesh Affairs (170)](#bangladesh-affairs-170)
+- [Bangladesh Affairs (175)](#bangladesh-affairs-175)
+  - [Bangladesh Affairs (173)](#bangladesh-affairs-173)
   - [Off-topic / Misplaced (2)](#off-topic--misplaced-2)
-- [International Affairs (121)](#international-affairs-121)
-  - [International Affairs (114)](#international-affairs-114)
+- [International Affairs (133)](#international-affairs-133)
+  - [International Affairs (126)](#international-affairs-126)
   - [Off-topic / Misplaced (7)](#off-topic--misplaced-7)
-- [Geography & Environment (27)](#geography--environment-27)
-- [Power Sector & Energy (Bangladesh) (25)](#power-sector--energy-bangladesh-25)
+- [Geography & Environment (29)](#geography--environment-29)
+- [Power Sector & Energy (Bangladesh) (26)](#power-sector--energy-bangladesh-26)
 - [Sports (20)](#sports-20)
 
 <!-- TOC END -->
 
 ---
 
-## Everyday Science (194)
+## Everyday Science (195)
 
-### Everyday Science (Physics, Chemistry, Biology & Astronomy) (81)
+### Everyday Science (Physics, Chemistry, Biology & Astronomy) (82)
 
 1. **ফটোগ্রাফিক প্লেটে আবরণ থাকে-** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
    ক. সিলভার ব্রোমাইড  
@@ -606,6 +606,12 @@
    (b) Heart  
    (c) Kidney  
    (d) Liver
+
+82. **কোন গ্রহকে লাল গ্রহ বলা হয়?** *[BPSC AP/AME 29-10-2026]*  
+   ক) মঙ্গল  
+   খ) বুধ  
+   গ) বৃহস্পতি  
+   ঘ) শুক্র
 
 ### Off-topic / Misplaced — Computer Science & IT Questions (71)
 
@@ -1366,9 +1372,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (c) remember  
    (d) standing
 
-## Bangladesh Affairs (172)
+## Bangladesh Affairs (175)
 
-### Bangladesh Affairs (170)
+### Bangladesh Affairs (173)
 
 1. **বাংলাদেশের মোট উপজেলা কতটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) 492  
@@ -2335,6 +2341,24 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ. একটি নৃত্যশৈলী  
    ঘ. একটি লোকজ উৎসব
 
+171. **স্বাধীনতার পরে বাংলাদেশের প্রথম পার্লামেন্ট নির্বাচন কোন সালে অনুষ্ঠিত হয়?** *[BPSC AP/AME 29-10-2026]*  
+   ক) ১৯৭১  
+   খ) ১৯৭২  
+   গ) ১৯৭৩  
+   ঘ) ১৯৭৪
+
+172. **বাংলাদেশের দ্বিতীয় বৃহত্তম সমুদ্রবন্দর কোনটি?** *[BPSC AP/AME 29-10-2026]*  
+   ক) পায়রা বন্দর  
+   খ) মোংলা বন্দর  
+   গ) চট্টগ্রাম বন্দর  
+   ঘ) মাতারবাড়ী বন্দর
+
+173. **বাংলাদেশে কোন নদীটি সবচেয়ে বেশি জেলা দিয়ে প্রবাহিত হয়েছে?** *[BPSC AP/AME 29-10-2026]*  
+   ক) পদ্মা  
+   খ) যমুনা  
+   গ) মেঘনা  
+   ঘ) মহানন্দা
+
 ### Off-topic / Misplaced (2)
 
 1. **Which one is not correct?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
@@ -2349,9 +2373,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    C. রোবটি  
    D. জেনেটিক্স
 
-## International Affairs (121)
+## International Affairs (133)
 
-### International Affairs (114)
+### International Affairs (126)
 
 1. **Who won Nobel Peace prize in 2024?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) David Baker  
@@ -3074,6 +3098,78 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ. Leonardo da Vinci  
    ঘ. Vincent van Gogh
 
+115. **দ্বিতীয় বিশ্বযুদ্ধ কালকালীন যুক্তরাজ্যের প্রধানমন্ত্রী কে ছিলেন?** *[BPSC AP/AME 29-10-2026]*  
+   ক) উইনস্টন চার্চিল  
+   খ) হ্যারল্ড ম্যাকমিলান  
+   গ) অ্যান্ডি ইডেন  
+   ঘ) মার্গারেট থ্যাচার
+
+116. **BIMSTEC এর বর্তমান চেয়ারম্যান কোন দেশের?** *[BPSC AP/AME 29-10-2026]*  
+   ক) আইসল্যান্ড  
+   খ) ভারত  
+   গ) নেপাল  
+   ঘ) বাংলাদেশ
+
+117. **CEDAW সনদ্দটিতে কাদের অধিকারের কথা বলা হয়েছে?** *[BPSC AP/AME 29-10-2026]*  
+   ক) শিশু  
+   খ) উপজাতি  
+   গ) আদিবাসী  
+   ঘ) নারী
+
+118. **আয়তনে কোনটি জাতিসংঘের ক্ষুদ্রতম সদস্য রাষ্ট্র?** *[BPSC AP/AME 29-10-2026]*  
+   ক) টুভালু  
+   খ) হাইতি  
+   গ) ভ্যাটিকান সিটি  
+   ঘ) নাউরু
+
+119. **Persona-non-grata-এর অর্থ কী?** *[BPSC AP/AME 29-10-2026]*  
+   ক) সম্মানিত ব্যক্তি  
+   খ) রাষ্ট্রদূতের পদমর্যাদাহীন ব্যক্তি  
+   গ) অগ্রহণযোগ্য ব্যক্তি  
+   ঘ) মন্ত্রী পর্যায়ের ব্যক্তি
+
+120. **Kyoto Protocol-এর বিষয়বস্তু কী?** *[BPSC AP/AME 29-10-2026]*  
+   ক) জলবায়ু পরিবর্তন  
+   খ) পারমাণবিক অস্ত্র নিয়োগ  
+   গ) মরুকরণ রোধ  
+   ঘ) আন্তর্জাতিক নদীসমূহের পানির হিস্যা বণ্টন
+
+121. **চ্যান্সেলর (Chancellor) কোন দেশের সরকার প্রধানের পদ?** *[BPSC AP/AME 29-10-2026]*  
+   ক) কানাডা  
+   খ) ফ্রান্স  
+   গ) পোল্যান্ড  
+   ঘ) জার্মানি
+
+122. **COP-31 কোথায় অনুষ্ঠিত হবে?** *[BPSC AP/AME 29-10-2026]*  
+   ক) তুরস্ক  
+   খ) মেক্সিকো  
+   গ) সিউল  
+   ঘ) বার্লিন
+
+123. **২০৩৪ সালে ফিফা (FIFA) ফুটবল বিশ্বকাপ-এর আয়োজক দেশ কোনটি?** *[BPSC AP/AME 29-10-2026]*  
+   ক) রাশিয়া  
+   খ) সৌদি আরব  
+   গ) মরক্কো  
+   ঘ) স্পেন
+
+124. **UNICEF-এর সদর দপ্তর কোথায় অবস্থিত?** *[BPSC AP/AME 29-10-2026]*  
+   ক) নিউইয়র্ক  
+   খ) লন্ডন  
+   গ) জেনেভা  
+   ঘ) প্যারিস
+
+125. **জাতিসংঘ সংস্থা UNDP-এর সদরদপ্তর কোথায়?** *[BPSC AP/AME 29-10-2026]*  
+   ক) টরন্টো, কানাডা  
+   খ) আমস্টারডাম, নেদারল্যান্ড  
+   গ) লন্ডন, যুক্তরাজ্য  
+   ঘ) নিউইয়র্ক, যুক্তরাষ্ট্র
+
+126. **জাতিসংঘ সনদ কোন তারিখ থেকে কার্যকর হয়?** *[BPSC AP/AME 29-10-2026]*  
+   ক) ২৬ জুন ১৯৪৫  
+   খ) ২৪ অক্টোবর ১৯৪৫  
+   গ) ১০ ডিসেম্বর ১৯৪৫  
+   ঘ) ২০ জানুয়ারি ১৯৪৬
+
 ### Off-topic / Misplaced (7)
 
 1. **গ) কোনো বিক্রেতাকে ৩.২৫ টাকা, ৪.৭৫ টাকা এবং ১১.৫০ টাকা একই ধরনের মুদ্রা দ্বারা পরিশোধ করতে গেলে সবচেয়ে বড় কত পয়সার মুদ্রার প্রয়োজন?** *[BARC Post: Programmer Exam Taker: BARC Time: 1 Hour; Date: 4 Oct, 2025 Full Marks: 40 [bitbox it book 162]]*  
@@ -3160,7 +3256,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (c) interface error  
    (d) coding error
 
-## Geography & Environment (27)
+## Geography & Environment (29)
 
 1. **Which connect the two Sea in Suez Canal?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) Arabian Sea and Mediterranean Sea  
@@ -3325,7 +3421,19 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ. Bering Strait  
    ঘ. Strait of Hormuz
 
-## Power Sector & Energy (Bangladesh) (25)
+28. **নিচের কোনটিকে পৃথিবীর ফুসফুস বলা হয়?** *[BPSC AP/AME 29-10-2026]*  
+   ক) সুন্দরবন  
+   খ) আমাজন রেইন ফরেস্ট  
+   গ) বোরিয়াল বন  
+   ঘ) কঙ্গো রেইন ফরেস্ট
+
+29. **আয়তনে দক্ষিণ আমেরিকার বৃহত্তম দেশ কোনটি?** *[BPSC AP/AME 29-10-2026]*  
+   ক) আর্জেন্টিনা  
+   খ) ব্রাজিল  
+   গ) পেরু  
+   ঘ) কলম্বিয়া
+
+## Power Sector & Energy (Bangladesh) (26)
 
 1. **ইজিসিবি'র মোট বিদ্যুৎ ক্ষমতা প্রায় কত মেগাওয়াট (প্রায়)?** *[EGCB Sub-Assistant Engineer (ICT) 2022 compact it 63 (ET: BUET)]*  
    (ক) ৮৫০ মে: ও:  
@@ -3469,6 +3577,12 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    খ. পেট্রোবাংলা
    গ. বিইআরসি
    ঘ. বিপিএমআই
+
+26. **মজুদ বিবেচনায় বাংলাদেশের সবচেয়ে বড় গ্যাসক্ষেত্র কোনটি?** *[BPSC AP/AME 29-10-2026]*  
+   ক) সাংগু  
+   খ) কৈলাসটিলা  
+   গ) মেঘনা  
+   ঘ) তিতাস
 
 ## Sports (20)
 

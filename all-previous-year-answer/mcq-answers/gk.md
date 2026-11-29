@@ -1,30 +1,30 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 568 questions
+**Table of Contents** — 6 subtopics · 587 questions
 
-- [Everyday Science (201)](#everyday-science-201)
-  - [Everyday Science (Physics, Chemistry, Biology & Astronomy) (83)](#everyday-science-physics-chemistry-biology--astronomy-83)
+- [Everyday Science (202)](#everyday-science-202)
+  - [Everyday Science (Physics, Chemistry, Biology & Astronomy) (84)](#everyday-science-physics-chemistry-biology--astronomy-84)
   - [Off-topic / Misplaced — Computer Science & IT Questions (72)](#off-topic--misplaced--computer-science--it-questions-72)
   - [Off-topic / Misplaced — Bangla Language & Literature (14)](#off-topic--misplaced--bangla-language--literature-14)
   - [Off-topic / Misplaced — General Knowledge & Current Affairs (12)](#off-topic--misplaced--general-knowledge--current-affairs-12)
   - [Off-topic / Misplaced — Mathematics & Aptitude (10)](#off-topic--misplaced--mathematics--aptitude-10)
   - [Off-topic / Misplaced — English Language & Grammar (10)](#off-topic--misplaced--english-language--grammar-10)
-- [Bangladesh Affairs (172)](#bangladesh-affairs-172)
-  - [Bangladesh Affairs (170)](#bangladesh-affairs-170)
+- [Bangladesh Affairs (175)](#bangladesh-affairs-175)
+  - [Bangladesh Affairs (173)](#bangladesh-affairs-173)
   - [Off-topic / Misplaced (2)](#off-topic--misplaced-2)
-- [International Affairs (121)](#international-affairs-121)
-  - [International Affairs (114)](#international-affairs-114)
+- [International Affairs (133)](#international-affairs-133)
+  - [International Affairs (126)](#international-affairs-126)
   - [Off-topic / Misplaced (7)](#off-topic--misplaced-7)
-- [Geography & Environment (27)](#geography--environment-27)
-- [Power Sector & Energy (Bangladesh) (27)](#power-sector--energy-bangladesh-27)
+- [Geography & Environment (29)](#geography--environment-29)
+- [Power Sector & Energy (Bangladesh) (28)](#power-sector--energy-bangladesh-28)
 - [Sports (20)](#sports-20)
 
 <!-- TOC END -->
 
 ---
 
-## Everyday Science (201)
+## Everyday Science (202)
 
-### Everyday Science (Physics, Chemistry, Biology & Astronomy) (83)
+### Everyday Science (Physics, Chemistry, Biology & Astronomy) (84)
 
 1. **ফটোগ্রাফিক প্লেটে আবরণ থাকে-** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
    ক. সিলভার ব্রোমাইড  
@@ -792,6 +792,15 @@
 
    answer: গ — বর্ষাকালে
    explanation: বাতাসে জলীয় বাষ্প বেশি থাকলে বায়ুর ঘনত্ব কমে যায় এবং শব্দের বেগ বৃদ্ধি পায়, যা বর্ষাকালে বেশি দেখা যায়।
+
+89. **কোন গ্রহকে লাল গ্রহ বলা হয়?** *[BPSC AP/AME 29-10-2026]*  
+    ক) মঙ্গল  
+    খ) বুধ  
+    গ) বৃহস্পতি  
+    ঘ) শুক্র
+
+    answer: ক — মঙ্গল  
+    explanation: আয়রন অক্সাইডের আধিক্যের কারণে `মঙ্গল` (Mars) গ্রহকে লাল গ্রহ (Red Planet) বলা হয়।
 
 ### Off-topic / Misplaced — Computer Science & IT Questions (72)
 
@@ -1934,9 +1943,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: গ — An
    explanation: A proper noun used descriptively acts as a common noun. Since "Omar" begins with a vowel sound, it takes "An".
 
-## Bangladesh Affairs (172)
+## Bangladesh Affairs (175)
 
-### Bangladesh Affairs (170)
+### Bangladesh Affairs (173)
 
 1. **বাংলাদেশের মোট উপজেলা কতটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) 492  
@@ -3414,6 +3423,33 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: ক — একটি বাদ্যযন্ত্র  
    explanation: বিকল্পগুলোর প্রেক্ষাপটে এটি ঐতিহ্যবাহী বাদ্যযন্ত্র নির্দেশ করে; তবে কৃষিবিজ্ঞানের দৃষ্টিতে বাংলাদেশ পরমাণু কৃষি গবেষণা ইনস্টিটিউট (বিনা) কর্তৃক তেজস্ক্রিয় মিউটেশন পদ্ধতিতে উদ্ভাবিত জনপ্রিয় উচ্চফলনশীল বোরো ধানের জাতকে 'ইরাটম-২৪' (বা ইরিটম) বলা হয়।
 
+171. **স্বাধীনতার পরে বাংলাদেশের প্রথম পার্লামেন্ট নির্বাচন কোন সালে অনুষ্ঠিত হয়?** *[BPSC AP/AME 29-10-2026]*  
+    ক) ১৯৭১  
+    খ) ১৯৭২  
+    গ) ১৯৭৩  
+    ঘ) ১৯৭৪
+
+    answer: গ — ১৯৭৩  
+    explanation: স্বাধীনতার পর বাংলাদেশের প্রথম জাতীয় সংসদ (পার্লামেন্ট) নির্বাচন অনুষ্ঠিত হয় ১৯৭৩ সালের ৭ মার্চ।
+
+172. **বাংলাদেশের দ্বিতীয় বৃহত্তম সমুদ্রবন্দর কোনটি?** *[BPSC AP/AME 29-10-2026]*  
+    ক) পায়রা বন্দর  
+    খ) মোংলা বন্দর  
+    গ) চট্টগ্রাম বন্দর  
+    ঘ) মাতারবাড়ী বন্দর
+
+    answer: খ — মোংলা বন্দর  
+    explanation: বাংলাদেশের বৃহত্তম সমুদ্রবন্দর চট্টগ্রাম এবং দ্বিতীয় বৃহত্তম সমুদ্রবন্দর হলো মোংলা বন্দর (বাগেরহাট)।
+
+173. **বাংলাদেশে কোন নদীটি সবচেয়ে বেশি জেলা দিয়ে প্রবাহিত হয়েছে?** *[BPSC AP/AME 29-10-2026]*  
+    ক) পদ্মা  
+    খ) যমুনা  
+    গ) মেঘনা  
+    ঘ) মহানন্দা
+
+    answer: ক — পদ্মা  
+    explanation: বাংলাদেশের নদীগুলোর মধ্যে `পদ্মা` নদী সবচেয়ে বেশি সংখ্যক (প্রায় ১২টি) জেলার ওপর দিয়ে প্রবাহিত হয়েছে।
+
 ### Off-topic / Misplaced (2)
 
 1. **Which one is not correct?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
@@ -3434,9 +3470,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: B — বায়োইনফরমেটিক্স  
    explanation: বায়োইনফরমেটিক্স কম্পিউটার ও পরিসংখ্যান ব্যবহার করে DNA সিকোয়েন্স বিশ্লেষণ ও ম্যাপিং করে।
 
-## International Affairs (121)
+## International Affairs (133)
 
-### International Affairs (114)
+### International Affairs (126)
 
 1. **Who won Nobel Peace prize in 2024?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) David Baker  
@@ -4537,6 +4573,114 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: গ — Leonardo da Vinci  
    explanation: 'The Last Supper' (শেষ নৈশভোজ) পঞ্চদশ শতাব্দীর শেষভাগে (১৪৯৫-১৪৯৮) ইতালির মিলানের সান্তা মারিয়া দেল্লে গ্রাৎসি গির্জার দেওয়ালে অঙ্কিত বিশ্ববিখ্যাত ম্যুরাল চিত্রকর্ম, যার চিত্রশিল্পী ইতালীয় রেনেসাঁসের মহান পুরোধা লিওনার্দো দা ভিঞ্চি।
 
+115. **দ্বিতীয় বিশ্বযুদ্ধ কালকালীন যুক্তরাজ্যের প্রধানমন্ত্রী কে ছিলেন?** *[BPSC AP/AME 29-10-2026]*  
+    ক) উইনস্টন চার্চিল  
+    খ) হ্যারল্ড ম্যাকমিলান  
+    গ) অ্যান্ডি ইডেন  
+    ঘ) মার্গারেট থ্যাচার
+
+    answer: ক — উইনস্টন চার্চিল  
+    explanation: দ্বিতীয় বিশ্বযুদ্ধকালীন (১৯৪০–১৯৪৫) যুক্তরাজ্যের প্রধানমন্ত্রী ছিলেন স্যার উইনস্টন চার্চিল।
+
+116. **BIMSTEC এর বর্তমান চেয়ারম্যান কোন দেশের?** *[BPSC AP/AME 29-10-2026]*  
+    ক) আইসল্যান্ড  
+    খ) ভারত  
+    গ) নেপাল  
+    ঘ) বাংলাদেশ
+
+    answer: ঘ — বাংলাদেশ  
+    explanation: ২০২৫ সালের এপ্রিলে থাইল্যান্ডে অনুষ্ঠিত ৬ষ্ঠ BIMSTEC শীর্ষ সম্মেলনের পর বাংলাদেশ ২০২৫–২০২৭ মেয়াদের জন্য BIMSTEC-এর চেয়ারম্যানের দায়িত্ব গ্রহণ করে।
+
+117. **CEDAW সনদ্দটিতে কাদের অধিকারের কথা বলা হয়েছে?** *[BPSC AP/AME 29-10-2026]*  
+    ক) শিশু  
+    খ) উপজাতি  
+    গ) আদিবাসী  
+    ঘ) নারী
+
+    answer: ঘ — নারী  
+    explanation: CEDAW (Convention on the Elimination of All Forms of Discrimination Against Women) সনদটি নারীদের অধিকার ও নারীর প্রতি সকল প্রকার বৈষম্য বিলোপ সংক্রান্ত আন্তর্জাতিক সনদ।
+
+118. **আয়তনে কোনটি জাতিসংঘের ক্ষুদ্রতম সদস্য রাষ্ট্র?** *[BPSC AP/AME 29-10-2026]*  
+    ক) টুভালু  
+    খ) হাইতি  
+    গ) ভ্যাটিকান সিটি  
+    ঘ) নাউরু
+
+    answer: ঘ — নাউরু  
+    explanation: প্রদত্ত অপশনগুলোর মধ্যে আয়তনে জাতিসংঘের ক্ষুদ্রতম সদস্য রাষ্ট্র হলো `নাউরু` (আয়তন প্রায় ২১ বর্গকিলোমিটার)। উল্লেখ্য, ভ্যাটিকান সিটি জাতিসংঘের পূর্ণ সদস্য নয় (পর্যবেক্ষক রাষ্ট্র), এবং জাতিসংঘের ক্ষুদ্রতম সদস্য মোনাকো, তারপরে নাউরু।
+
+119. **Persona-non-grata-এর অর্থ কী?** *[BPSC AP/AME 29-10-2026]*  
+    ক) সম্মানিত ব্যক্তি  
+    খ) রাষ্ট্রদূতের পদমর্যাদাহীন ব্যক্তি  
+    গ) অগ্রহণযোগ্য ব্যক্তি  
+    ঘ) মন্ত্রী পর্যায়ের ব্যক্তি
+
+    answer: গ — অগ্রহণযোগ্য ব্যক্তি  
+    explanation: লাতিন শব্দ `Persona non grata`-এর অর্থ হলো অগ্রহণযোগ্য বা অবাঞ্ছিত ব্যক্তি (সাধারণত কোনো কূটনীতিককে স্বাগতিক দেশ অবাঞ্ছিত ঘোষণা করলে এ পরিভাষা ব্যবহৃত হয়)।
+
+120. **Kyoto Protocol-এর বিষয়বস্তু কী?** *[BPSC AP/AME 29-10-2026]*  
+    ক) জলবায়ু পরিবর্তন  
+    খ) পারমাণবিক অস্ত্র নিয়োগ  
+    গ) মরুকরণ রোধ  
+    ঘ) আন্তর্জাতিক নদীসমূহের পানির হিস্যা বণ্টন
+
+    answer: ক — জলবায়ু পরিবর্তন  
+    explanation: `Kyoto Protocol` (১৯৯৭) হলো গ্রিনহাউস গ্যাস নিঃসরণ হ্রাস ও `জলবায়ু পরিবর্তন` মোকাবেলা সংক্রান্ত একটি আন্তর্জাতিক চুক্তি।
+
+121. **চ্যান্সেলর (Chancellor) কোন দেশের সরকার প্রধানের পদ?** *[BPSC AP/AME 29-10-2026]*  
+    ক) কানাডা  
+    খ) ফ্রান্স  
+    গ) পোল্যান্ড  
+    ঘ) জার্মানি
+
+    answer: ঘ — জার্মানি  
+    explanation: `জার্মানি` (এবং অস্ট্রিয়া)-এর সরকার প্রধানের পদ হলো চ্যান্সেলর (Chancellor)।
+
+122. **COP-31 কোথায় অনুষ্ঠিত হবে?** *[BPSC AP/AME 29-10-2026]*  
+    ক) তুরস্ক  
+    খ) মেক্সিকো  
+    গ) সিউল  
+    ঘ) বার্লিন
+
+    answer: ক — তুরস্ক  
+    explanation: জাতিসংঘের জলবায়ু পরিবর্তন সম্মেলন `COP-31` (নভেম্বর ২০২৬) `তুরস্ক`-এর আনতালিয়ায় অনুষ্ঠিত হয় (অস্ট্রেলিয়ার সাথে যৌথ প্রেসিডেন্সি চুক্তির মাধ্যমে)।
+
+123. **২০৩৪ সালে ফিফা (FIFA) ফুটবল বিশ্বকাপ-এর আয়োজক দেশ কোনটি?** *[BPSC AP/AME 29-10-2026]*  
+    ক) রাশিয়া  
+    খ) সৌদি আরব  
+    গ) মরক্কো  
+    ঘ) স্পেন
+
+    answer: খ — সৌদি আরব  
+    explanation: ২০৩৪ সালের ফিফা (FIFA) পুরুষ ফুটবল বিশ্বকাপের একক আয়োজক দেশ হলো `সৌদি আরব`।
+
+124. **UNICEF-এর সদর দপ্তর কোথায় অবস্থিত?** *[BPSC AP/AME 29-10-2026]*  
+    ক) নিউইয়র্ক  
+    খ) লন্ডন  
+    গ) জেনেভা  
+    ঘ) প্যারিস
+
+    answer: ক — নিউইয়র্ক  
+    explanation: `UNICEF` (United Nations Children's Fund)-এর সদর দপ্তর যুক্তরাষ্ট্রের `নিউইয়র্ক` শহরে অবস্থিত।
+
+125. **জাতিসংঘ সংস্থা UNDP-এর সদরদপ্তর কোথায়?** *[BPSC AP/AME 29-10-2026]*  
+    ক) টরন্টো, কানাডা  
+    খ) আমস্টারডাম, নেদারল্যান্ড  
+    গ) লন্ডন, যুক্তরাজ্য  
+    ঘ) নিউইয়র্ক, যুক্তরাষ্ট্র
+
+    answer: ঘ — নিউইয়র্ক, যুক্তরাষ্ট্র  
+    explanation: `UNDP` (United Nations Development Programme)-এর সদর দপ্তর `নিউইয়র্ক, যুক্তরাষ্ট্র`-এ অবস্থিত।
+
+126. **জাতিসংঘ সনদ কোন তারিখ থেকে কার্যকর হয়?** *[BPSC AP/AME 29-10-2026]*  
+    ক) ২৬ জুন ১৯৪৫  
+    খ) ২৪ অক্টোবর ১৯৪৫  
+    গ) ১০ ডিসেম্বর ১৯৪৫  
+    ঘ) ২০ জানুয়ারি ১৯৪৬
+
+    answer: খ — ২৪ অক্টোবর ১৯৪৫  
+    explanation: জাতিসংঘ সনদ (UN Charter) আনুষ্ঠানিকভাবে কার্যকর হয় `২৪ অক্টোবর ১৯৪৫` তারিখে (এজন্য ২৪ অক্টোবর জাতিসংঘ দিবস পালিত হয়)।
+
 ### Off-topic / Misplaced (7)
 
 1. **গ) কোনো বিক্রেতাকে ৩.২৫ টাকা, ৪.৭৫ টাকা এবং ১১.৫০ টাকা একই ধরনের মুদ্রা দ্বারা পরিশোধ করতে গেলে সবচেয়ে বড় কত পয়সার মুদ্রার প্রয়োজন?** *[BARC Post: Programmer Exam Taker: BARC Time: 1 Hour; Date: 4 Oct, 2025 Full Marks: 40 [bitbox it book 162]]*  
@@ -4644,7 +4788,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: c — interface error  
    explanation: Integration testing combines modules to check that they pass data and call each other correctly across their interfaces.
 
-## Geography & Environment (27)
+## Geography & Environment (29)
 
 1. **Which connect the two Sea in Suez Canal?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) Arabian Sea and Mediterranean Sea  
@@ -4890,7 +5034,25 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: খ — Strait of Gibraltar  
    explanation: The Strait of Gibraltar (জিব্রাল্টার প্রণালী) connects the Atlantic Ocean to the Mediterranean Sea and separates the southern tip of Europe (Spain/Gibraltar) from northwestern Africa (Morocco), spanning roughly 14.3 km at its narrowest point.
 
-## Power Sector & Energy (Bangladesh) (27)
+28. **নিচের কোনটিকে পৃথিবীর ফুসফুস বলা হয়?** *[BPSC AP/AME 29-10-2026]*  
+    ক) সুন্দরবন  
+    খ) আমাজন রেইন ফরেস্ট  
+    গ) বোরিয়াল বন  
+    ঘ) কঙ্গো রেইন ফরেস্ট
+
+    answer: খ — আমাজন রেইন ফরেস্ট  
+    explanation: দক্ষিণ আমেরিকার `আমাজন রেইন ফরেস্ট`-কে পৃথিবীর ফুসফুস (Lungs of the Earth) বলা হয়, কারণ এটি পৃথিবীর বিপুল পরিমাণ অক্সিজেন সরবরাহ করে ও কার্বন ডাই-অক্সাইড শোষণ করে।
+
+29. **আয়তনে দক্ষিণ আমেরিকার বৃহত্তম দেশ কোনটি?** *[BPSC AP/AME 29-10-2026]*  
+    ক) আর্জেন্টিনা  
+    খ) ব্রাজিল  
+    গ) পেরু  
+    ঘ) কলম্বিয়া
+
+    answer: খ — ব্রাজিল  
+    explanation: আয়তন ও জনসংখ্যা উভয় দিক থেকেই দক্ষিণ আমেরিকার বৃহত্তম দেশ হলো `ব্রাজিল`।
+
+## Power Sector & Energy (Bangladesh) (28)
 
 1. **ইজিসিবি'র মোট বিদ্যুৎ ক্ষমতা প্রায় কত মেগাওয়াট (প্রায়)?** *[EGCB Sub-Assistant Engineer (ICT) 2022 compact it 63 (ET: BUET)]*  
    (ক) ৮৫০ মে: ও:  
@@ -5115,6 +5277,15 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
 
    answer: গ — বিইআরসি
    explanation: বাংলাদেশ এনার্জি রেগুলেটরি কমিশন (BERC) বিদ্যুতের ট্যারিফ নির্ধারণ করে।
+
+28. **মজুদ বিবেচনায় বাংলাদেশের সবচেয়ে বড় গ্যাসক্ষেত্র কোনটি?** *[BPSC AP/AME 29-10-2026]*  
+    ক) সাংগু  
+    খ) কৈলাসটিলা  
+    গ) মেঘনা  
+    ঘ) তিতাস
+
+    answer: ঘ — তিতাস  
+    explanation: মজুদ বিবেচনায় বাংলাদেশের সবচেয়ে বড় গ্যাসক্ষেত্র হলো তিতাস গ্যাসক্ষেত্র (ব্রাহ্মণবাড়িয়া)।
 
 ## Sports (20)
 

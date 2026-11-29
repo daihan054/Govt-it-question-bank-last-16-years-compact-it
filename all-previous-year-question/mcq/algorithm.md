@@ -1,16 +1,16 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 70 questions
+**Table of Contents** — 6 subtopics · 73 questions
 
 - [Sorting Algorithms (20)](#sorting-algorithms-20)
   - [Sorting Algorithms (19)](#sorting-algorithms-19)
   - [Off-topic / Misplaced (Data Compression) (1)](#off-topic--misplaced-data-compression-1)
-- [Searching Algorithms (18)](#searching-algorithms-18)
+- [Searching Algorithms (20)](#searching-algorithms-20)
 - [Graph Algorithms (13)](#graph-algorithms-13)
 - [Algorithm Design Paradigms (9)](#algorithm-design-paradigms-9)
   - [Algorithm Design Paradigms (5)](#algorithm-design-paradigms-5)
   - [Algorithm Fundamentals & Definition (4)](#algorithm-fundamentals--definition-4)
 - [Dynamic Programming & Greedy (6)](#dynamic-programming--greedy-6)
-- [Complexity & Analysis (4)](#complexity--analysis-4)
+- [Complexity & Analysis (5)](#complexity--analysis-5)
 
 <!-- TOC END -->
 
@@ -142,7 +142,7 @@
    c) Huffman Coding  
    d) Red Black Tree
 
-## Searching Algorithms (18)
+## Searching Algorithms (20)
 
 1. **What are the advantages of Linear Search over Binary Search?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxii (ET: DU)]*  
    (a) The array is ordered.  
@@ -251,6 +251,18 @@
    b. Binary search  
    c. Quick search  
    d. Selection search
+
+19. **Which searching algorithm requires sorted data?** *[BPSC AP/AME 29-10-2026]*  
+   ক) Linear  
+   খ) Binary  
+   গ) Sequential  
+   ঘ) Hash
+
+20. **Which one is an example of a palindrome?** *[BPSC AP/AME 29-10-2026]*  
+   ক) Argentina  
+   খ) Brazil  
+   গ) 1234321  
+   ঘ) 1024
 
 ## Graph Algorithms (13)
 
@@ -441,7 +453,7 @@
    c. Prim’s Algorithm  
    d. None of these
 
-## Complexity & Analysis (4)
+## Complexity & Analysis (5)
 
 1. **The time taken by NP-class sorting algorithm is-** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*  
    (a) O (1)  
@@ -466,3 +478,10 @@
    B) complexity and capacity  
    C) Time and space  
    D) Data and space
+
+5. **What is the time complexity of binary search?** *[BPSC AP/AME 29-10-2026]*  
+   ক) O(n)  
+   খ) O(n^2)  
+   গ) O(\log n)  
+   ঘ) O(1)
+

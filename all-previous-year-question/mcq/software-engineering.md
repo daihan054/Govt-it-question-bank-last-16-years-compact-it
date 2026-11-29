@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 5 subtopics · 46 questions
+**Table of Contents** — 5 subtopics · 47 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
@@ -7,7 +7,7 @@
 | 2 | [SDLC Models](#sdlc-models-14) | 14 |
 | 3 | [Software Design & Metrics](#software-design--metrics-8) | 8 |
 | 4 | [Design Patterns](#design-patterns-3) | 3 |
-| 5 | [Software Requirements Engineering](#software-requirements-engineering-1) | 1 |
+| 5 | [Software Requirements Engineering](#software-requirements-engineering-2) | 2 |
 
 <!-- TOC END -->
 
@@ -295,10 +295,17 @@
    C) Factory  
    D) All of above
 
-## Software Requirements Engineering (1)
+## Software Requirements Engineering (2)
 
 1. **If every requirement can be checked by a cost-effective process, then software requirement specification (SRS) is called-** *[Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)]*  
    (a) Complete  
    (b) Traceable  
    (c) Verifiable  
    (d) Modifiable
+
+2. **Which one is an example of non-functional properties of a software system?** *[BPSC AP/AME 29-10-2026]*  
+   ক) Coding  
+   খ) Debug  
+   গ) Security  
+   ঘ) Proto
+

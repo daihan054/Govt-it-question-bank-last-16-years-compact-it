@@ -1,27 +1,27 @@
 <!-- TOC START -->
-**Table of Contents** — 4 subtopics · 116 questions
+**Table of Contents** — 4 subtopics · 124 questions
 
-- [Circuits & Components (83)](#circuits--components-83)
-  - [Power Systems, Transformers, Machines & Protection (23)](#power-systems-transformers-machines--protection-23)
+- [Circuits & Components (89)](#circuits--components-89)
+  - [Power Systems, Transformers, Machines & Protection (24)](#power-systems-transformers-machines--protection-24)
   - [Transistors, Op-Amps & Amplifier Circuits (18)](#transistors-op-amps--amplifier-circuits-18)
-  - [Circuit Analysis & Network Theorems (17)](#circuit-analysis--network-theorems-17)
+  - [Circuit Analysis & Network Theorems (20)](#circuit-analysis--network-theorems-20)
   - [Semiconductor Devices & Diodes (11)](#semiconductor-devices--diodes-11)
-  - [Passive Components & Materials (10)](#passive-components--materials-10)
+  - [Passive Components & Materials (12)](#passive-components--materials-12)
   - [Signals & Waveforms (Misplaced) (3)](#signals--waveforms-misplaced-3)
   - [Off-topic / Misplaced (1)](#off-topic--misplaced-1)
 - [Power Systems & Generation (18)](#power-systems--generation-18)
   - [Power Systems & Generation (15)](#power-systems--generation-15)
   - [Off-topic / Misplaced (Mechanical Engineering) (3)](#off-topic--misplaced-mechanical-engineering-3)
 - [Signals & Systems (11)](#signals--systems-11)
-- [Diodes & Rectifiers (4)](#diodes--rectifiers-4)
+- [Diodes & Rectifiers (5)](#diodes--rectifiers-5)
 
 <!-- TOC END -->
 
 ---
 
-## Circuits & Components (83)
+## Circuits & Components (89)
 
-### Power Systems, Transformers, Machines & Protection (23)
+### Power Systems, Transformers, Machines & Protection (24)
 
 1. **DC current invented by ______.** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 29 (ET: BUET)]*  
    (a) Edison  
@@ -220,6 +220,15 @@
    answer: d — Voltage and Current  
    explanation: A transformer steps voltage up or down and the current changes inversely, while the frequency stays the same.
 
+24. **In 3-phase system, phase difference between two consecutive phases is:** *[BPSC AP/AME 29-10-2026]*  
+    ক) 60^{\circ}  
+    খ) 90^{\circ}  
+    গ) 120^{\circ}  
+    ঘ) 180^{\circ}
+
+    answer: গ — 120^{\circ}  
+    explanation: একটি সুষম 3-phase সিস্টেমে পরপর দুটি ফেজের মধ্যে ফেজ পার্থক্য (phase difference) থাকে $\frac{360^\circ}{3} = 120^\circ$।
+
 ### Transistors, Op-Amps & Amplifier Circuits (18)
 
 1. **Which configuration of Bipolar Junction Transistor is known as voltage follower?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 55 (ET: N/A)]*  
@@ -381,7 +390,7 @@
    answer: গ — শূন্য
    explanation: An ideal voltage source has zero internal resistance, so its output voltage remains constant regardless of the current drawn.
 
-### Circuit Analysis & Network Theorems (17)
+### Circuit Analysis & Network Theorems (20)
 
 1. **In the given circuit, resistors of 10$\Omega$, 20$\Omega$, and 30$\Omega$ are connected in parallel, and a voltage source of 60V is applied across them. What is the equivalent current flowing from the voltage source?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
    (a) 8 A  
@@ -537,6 +546,33 @@
    answer: b — 4531 w  
    explanation: P = VI cos φ = 200 × 25 × cos25° = 5000 × 0.9063 ≈ 4531 W.
 
+18. **Power factor of a purely resistive circuit is:** *[BPSC AP/AME 29-10-2026]*  
+    ক) 0  
+    খ) 0.5  
+    গ) 1  
+    ঘ) -1
+
+    answer: গ — 1  
+    explanation: বিশুদ্ধ রেজিস্টিভ (purely resistive) সার্কিটে ভোল্টেজ ও কারেন্ট একই ফেজে থাকে ($\theta = 0^\circ$), তাই Power Factor $= \cos(0^\circ) = 1$।
+
+19. **An electrical circuit consists of a resistor R Ohm, inductor H Henry and capacitor C Farad which are connected in series. A voltage with frequency f is applied. Which relation is true during resonance?** *[BPSC AP/AME 29-10-2026]*  
+    ক) f^2 = \frac{1}{4\pi LC}  
+    খ) f^2 = \frac{1}{2\pi LC}  
+    গ) f = \frac{1}{\sqrt{LC}}  
+    ঘ) f = \frac{1}{2\pi\sqrt{LC}}
+
+    answer: ঘ — f = \frac{1}{2\pi\sqrt{LC}}  
+    explanation: সিরিজ RLC সার্কিটে resonance-এর সময় inductive reactance এবং capacitive reactance সমান হয় ($2\pi f L = \frac{1}{2\pi f C}$), যেখান থেকে resonant frequency $f = \frac{1}{2\pi\sqrt{LC}}$ পাওয়া যায়।
+
+20. **If voltage across a 10\Omega resistor is 20V, its current and power are:** *[BPSC AP/AME 29-10-2026]*  
+    ক) 1A, 1W  
+    খ) 2A, 40W  
+    গ) 0.5A, 10W  
+    ঘ) 0.5A, 40W
+
+    answer: খ — 2A, 40W  
+    explanation: ওহমের সূত্র অনুযায়ী $I = \frac{V}{R} = \frac{20}{10} = 2\text{ A}$ এবং ক্ষমতা $P = V \times I = 20 \times 2 = 40\text{ W}$।
+
 ### Semiconductor Devices & Diodes (11)
 
 1. **একটি ডায়োডের সাংকেতিক চিত্রে দেখানো তীর চিহ্নটি কী নির্দেশ করে?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*  
@@ -638,7 +674,7 @@
    answer: c — Insulator  
    explanation: At 0 K no electron has enough energy to cross the band gap, so a semiconductor has no free carriers and behaves as an insulator.
 
-### Passive Components & Materials (10)
+### Passive Components & Materials (12)
 
 1. **What does inductance depend on?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
    (a) Number of turns in the coil  
@@ -729,6 +765,24 @@
 
    answer: c — Diamagnetic  
    explanation: Diamagnetic materials weakly oppose an applied field, so their relative permeability is slightly below 1.
+
+11. **Which element stores electrical energy in an electric field?** *[BPSC AP/AME 29-10-2026]*  
+    ক) inductor  
+    খ) capacitor  
+    গ) transformer  
+    ঘ) resistor
+
+    answer: খ — capacitor  
+    explanation: Capacitor বৈদ্যুতিক ক্ষেত্রের (electric field) মাধ্যমে তড়িৎ শক্তি সঞ্চয় করে ($E = \frac{1}{2}CV^2$)। Inductor চৌম্বক ক্ষেত্রে (magnetic field) শক্তি সঞ্চয় করে।
+
+12. **Which one is a passive electronic component?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Transistor  
+    খ) Operational Amplifier  
+    গ) Resistor  
+    ঘ) SCR
+
+    answer: গ — Resistor  
+    explanation: `Resistor`, Capacitor ও Inductor হলো passive electronic component (যাদের কাজ করতে বাহ্যিক পাওয়ার সোর্সের প্রয়োজন হয় না এবং সিগন্যাল অ্যামপ্লিফাই করে না)। Transistor, Op-Amp ও SCR হলো active component।
 
 ### Signals & Waveforms (Misplaced) (3)
 
@@ -1030,7 +1084,7 @@
    answer: a — Band pass filter  
    explanation: A band pass filter has one continuous pass band with finite, non-zero lower and upper cutoff frequencies.
 
-## Diodes & Rectifiers (4)
+## Diodes & Rectifiers (5)
 
 1. **What is the Work of a Rectifier?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xviii (ET: DU)]*  
    (a) Converts DC to AC  
@@ -1067,3 +1121,13 @@
 
    answer: b — Rectifier  
    explanation: A rectifier converts AC into DC; a transformer only changes voltage level and an inverter does the opposite conversion.
+
+5. **The device used for AC to DC conversion is:** *[BPSC AP/AME 29-10-2026]*  
+    ক) Inverter  
+    খ) Oscillator  
+    গ) Rectifier  
+    ঘ) Transformer
+
+    answer: গ — Rectifier  
+    explanation: AC (Alternating Current)-কে DC (Direct Current)-তে রূপান্তর করার জন্য `Rectifier` ব্যবহৃত হয়। আর DC-কে AC-তে রূপান্তর করে `Inverter`।
+

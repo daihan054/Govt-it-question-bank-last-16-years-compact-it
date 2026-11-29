@@ -1,30 +1,30 @@
 <!-- TOC START -->
-**Table of Contents** — 5 subtopics · 294 questions
+**Table of Contents** — 5 subtopics · 314 questions
 
-- [English Grammar (173)](#english-grammar-173)
-  - [Prepositions (28)](#prepositions-28)
-  - [Sentence Correction, Transformation & Structure (24)](#sentence-correction-transformation--structure-24)
-  - [Tenses, Verb Forms & Conditionals (24)](#tenses-verb-forms--conditionals-24)
+- [English Grammar (187)](#english-grammar-187)
+  - [Prepositions (32)](#prepositions-32)
+  - [Sentence Correction, Transformation & Structure (26)](#sentence-correction-transformation--structure-26)
+  - [Tenses, Verb Forms & Conditionals (29)](#tenses-verb-forms--conditionals-29)
   - [Idioms, Phrasal Verbs & Vocabulary Usage (22)](#idioms-phrasal-verbs--vocabulary-usage-22)
-  - [Parts of Speech & Sentence Elements (20)](#parts-of-speech--sentence-elements-20)
+  - [Parts of Speech & Sentence Elements (22)](#parts-of-speech--sentence-elements-22)
   - [Articles & Determiners (13)](#articles--determiners-13)
   - [Number, Plural & Gender (13)](#number-plural--gender-13)
   - [Active & Passive Voice (12)](#active--passive-voice-12)
   - [Narration (Direct & Indirect Speech) (9)](#narration-direct--indirect-speech-9)
-  - [Word Formation (Noun, Verb & Adjective Derivatives) (5)](#word-formation-noun-verb--adjective-derivatives-5)
+  - [Word Formation (Noun, Verb & Adjective Derivatives) (6)](#word-formation-noun-verb--adjective-derivatives-6)
   - [Off-topic / Misplaced (3)](#off-topic--misplaced-3)
-- [Vocabulary, Synonyms & Antonyms (61)](#vocabulary-synonyms--antonyms-61)
-- [Idioms & Phrases (26)](#idioms--phrases-26)
-- [English Literature (17)](#english-literature-17)
+- [Vocabulary, Synonyms & Antonyms (65)](#vocabulary-synonyms--antonyms-65)
+- [Idioms & Phrases (27)](#idioms--phrases-27)
+- [English Literature (18)](#english-literature-18)
 - [Spelling (17)](#spelling-17)
 
 <!-- TOC END -->
 
 ---
 
-## English Grammar (173)
+## English Grammar (187)
 
-### Prepositions (28)
+### Prepositions (32)
 
 1. **Fill in the blank: The scientist looked _____ the microscope.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
 
@@ -270,7 +270,43 @@
    answer: ক — commensurate with  
    explanation: The appropriate prepositional phrase 'commensurate with' means in proportion to or corresponding in degree; compensation for a role should match the associated level of responsibility.
 
-### Sentence Correction, Transformation & Structure (24)
+29. **Richard called ________ the bank to deposit a cheque.** *[BPSC AP/AME 29-10-2026]*  
+    ক) in  
+    খ) on  
+    গ) at  
+    ঘ) up
+
+    answer: খ — on  
+    explanation: কোনো স্থানে বা কারো সাথে স্বল্প সময়ের জন্য দেখা করা বা যাওয়া অর্থে 'call on' (ব্যক্তি) বা 'call at' (স্থান) ব্যবহৃত হয়; তবে প্রদত্ত প্রশ্নটি সাধারণত 'call on' / 'call at' হিসেবে আসে — এখানে ব্যাংকের ক্ষেত্রে 'call at' বা অফিসিয়াল ভিজিটে 'call on' ব্যবহৃত হয়; প্রচলিত পরীক্ষার উত্তর অনুযায়ী 'call at' স্থান বোঝায়, আর 'call on' দেখা করা অর্থে। (দ্রষ্টব্য: স্থান হিসেবে 'call at' অধিকতর ব্যাকরণসম্মত, তবে অনেক পরীক্ষায় 'on' উত্তর হিসেবে ধরা হয়)।
+
+30. **He is good ________ chess.** *[BPSC AP/AME 29-10-2026]*  
+    ক) in  
+    খ) at  
+    গ) on  
+    ঘ) with
+
+    answer: খ — at  
+    explanation: কোনো বিষয়ে দক্ষ বা পারদর্শী বোঝাতে `good at` ব্যবহৃত হয় (He is good at chess)।
+
+31. **My parents always stand ________ my decision.** *[BPSC AP/AME 29-10-2026]*  
+    ক) with  
+    খ) at  
+    গ) along  
+    ঘ) by
+
+    answer: ঘ — by  
+    explanation: কারো পাশে দাঁড়ানো বা সিদ্ধান্ত সমর্থন করা অর্থে `stand by` ব্যবহৃত হয় (My parents always stand by my decision)।
+
+32. **Fatia dreams ________ running her own business.** *[BPSC AP/AME 29-10-2026]*  
+    ক) to  
+    খ) of  
+    গ) by  
+    ঘ) in
+
+    answer: খ — of  
+    explanation: স্বপ্ন দেখা বা আকাঙ্ক্ষা করা অর্থে `dream of` + gerund (`V-ing`) ব্যবহৃত হয় (Fatia dreams of running her own business)।
+
+### Sentence Correction, Transformation & Structure (26)
 
 1. **Which underlined part of the following sentence is incorrect?** *[Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)]*  
    I will always remember you standing by me and offering me encouragement.  
@@ -488,7 +524,25 @@
    answer: a — what, the  
    explanation: "What" introduces the noun clause as the object, and "the information he needs" is a specific, defined item.
 
-### Tenses, Verb Forms & Conditionals (24)
+25. **The proposal was too good to ________.** *[BPSC AP/AME 29-10-2026]*  
+    ক) away  
+    খ) down  
+    গ) in  
+    ঘ) off
+
+    answer: খ — down  
+    explanation: প্রস্তাব প্রত্যাখ্যান করা অর্থে `turn down` ব্যবহৃত হয় (The proposal was too good to turn down — প্রশ্নে 'turn' শব্দটি বাদ পড়েছে, অপশন অনুযায়ী `down` সঠিক)।
+
+26. **Identify the correct sentence:** *[BPSC AP/AME 29-10-2026]*  
+    ক) She prefers dancing to singing.  
+    খ) She prefers dancing than singing.  
+    গ) She prefers dancing than singing.  
+    ঘ) She prefer dance than singing.
+
+    answer: ক — She prefers dancing to singing.  
+    explanation: `prefer`-এর পর তুলনার ক্ষেত্রে `than` নয় বরং `to` বসে এবং দুটি কাজ তুলনা করলে উভয়ই gerund (`V-ing`) হয়: `She prefers dancing to singing.`।
+
+### Tenses, Verb Forms & Conditionals (29)
 
 1. **You should not _____ back with your teachers.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) talk  
@@ -700,6 +754,51 @@
    answer: খ — noticed  
    explanation: This clause uses third conditional inversion where 'If the engineers had noticed' is inverted to 'Had the engineers noticed'; the auxiliary 'had' has already moved before the subject, requiring the past participle (V3: noticed) for the main verb.
 
+25. **It is high time he (change) his behaviour.** *[BPSC AP/AME 29-10-2026]*  
+    ক) change  
+    খ) has changed  
+    গ) changed  
+    ঘ) did change
+
+    answer: গ — changed  
+    explanation: `It is high time` / `It is time`-এর পর subject থাকলে পরবর্তী verb-টি past indefinite form-এ বসে, তাই এখানে `changed` হবে।
+
+26. **No sooner had I run the program than the system ________.** *[BPSC AP/AME 29-10-2026]*  
+    ক) had failed  
+    খ) fail  
+    গ) would fail  
+    ঘ) failed
+
+    answer: ঘ — failed  
+    explanation: `No sooner had + subject + V3 ... than + subject + V2 (past indefinite)` নিয়ম অনুযায়ী শূন্যস্থানে `failed` বসবে।
+
+27. **Will you mind ________ the accounts one more time?** *[BPSC AP/AME 29-10-2026]*  
+    ক) check  
+    খ) checked  
+    গ) to check  
+    ঘ) checking
+
+    answer: ঘ — checking  
+    explanation: `Would you mind` / `Will you mind`-এর পরে সর্বদা verb-এর সাথে `-ing` (gerund) বসে, তাই `checking` সঠিক।
+
+28. **I look forward to ________ from you.** *[BPSC AP/AME 29-10-2026]*  
+    ক) hearing  
+    খ) heard  
+    গ) hear  
+    ঘ) have heard
+
+    answer: ক — hearing  
+    explanation: `look forward to`, `with a view to`, `used to` ইত্যাদির পর verb-এর সাথে `-ing` (gerund) বসে; তাই `hearing` সঠিক।
+
+29. **The boy was so dirty that he looked as if he ________ in the mud.** *[BPSC AP/AME 29-10-2026]*  
+    ক) rolled  
+    খ) has rolled  
+    গ) had rolled  
+    ঘ) is rolling
+
+    answer: গ — had rolled  
+    explanation: `as if` / `as though`-এর পূর্বের অংশ past tense (`looked`) হলে পরের অংশ past perfect tense (`had rolled`) হয়।
+
 ### Idioms, Phrasal Verbs & Vocabulary Usage (22)
 
 1. **Rahima carry ______ his language.** *[NPCBL Assistant Engineer 07/01/2022 compact it 75 (ET: N/A)]*  
@@ -895,7 +994,7 @@
    answer: a — complicated  
    explanation: The sentence sets up a parallel — the more convoluted the structure, the more complicated the ideas are assumed to be.
 
-### Parts of Speech & Sentence Elements (20)
+### Parts of Speech & Sentence Elements (22)
 
 1. **A clause must have.** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 5 (ET: BUET)]*  
    ক. A subject  
@@ -1077,6 +1176,24 @@
 
    answer: খ — adjective  
    explanation: Though it ends in '-ly', 'friendly' modifies nouns (e.g., 'a friendly person') and is therefore an adjective.
+
+21. **Depression is often hereditary. Here, the underlined word is a/an ________.** *[BPSC AP/AME 29-10-2026]*  
+    ক) noun  
+    খ) adverb  
+    গ) adjective  
+    ঘ) verb
+
+    answer: গ — adjective  
+    explanation: বাক্যটিতে `hereditary` শব্দটি linking verb `is`-এর পরে বসে subject `Depression`-কে বিশেষায়িত করছে, তাই এটি একটি `adjective`। (দ্রষ্টব্য: মূল প্রশ্নে underline চিহ্ন না থাকলেও প্রচলিত BCS/PSC প্রশ্নে `hereditary` শব্দটিই underlined থাকে; আর `often` হলো adverb)।
+
+22. **Karim is a rather disagreeable man. Here, the underlined word is a/an ________.** *[BPSC AP/AME 29-10-2026]*  
+    ক) noun  
+    খ) verb  
+    গ) adjective  
+    ঘ) adverb
+
+    answer: ঘ — adverb  
+    explanation: প্রচলিত PSC/BCS প্রশ্নে `rather` শব্দটি underlined থাকে; এখানে `rather` একটি `adverb` যা `disagreeable` (adjective)-কে modify করছে। (আর `disagreeable` হলো adjective)।
 
 ### Articles & Determiners (13)
 
@@ -1514,7 +1631,7 @@
    answer: c — I advised him not to go  
    explanation: "If I were you, I wouldn't ..." is a piece of advice, so it is reported with "advised".
 
-### Word Formation (Noun, Verb & Adjective Derivatives) (5)
+### Word Formation (Noun, Verb & Adjective Derivatives) (6)
 
 1. **Which is the noun form of ‘Waste’?** *[BREB Assistant Programmer 2023 compact it 33 (ET: N/A)]*  
    (a) Waste  
@@ -1562,6 +1679,15 @@
    answer: c — acquire  
    explanation: "Acquisition" is the noun of the verb "acquire".
 
+6. **Which one is not an acceptable adjective form of the word “vary”?** *[BPSC AP/AME 29-10-2026]*  
+    ক) various  
+    খ) variful  
+    গ) variable  
+    ঘ) varied
+
+    answer: খ — variful  
+    explanation: `vary` শব্দের গ্রহণযোগ্য adjective রূপগুলো হলো `various`, `variable` ও `varied`। `variful` বলে কোনো বৈধ ইংরেজি শব্দ নেই।
+
 ### Off-topic / Misplaced (3)
 
 1. **Complete the sentence: ________ is observed as the victory Day in Bangladesh.** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*  
@@ -1591,7 +1717,7 @@
    answer: b — Select  
    explanation: Every query that retrieves data must have a SELECT clause naming the columns wanted.
 
-## Vocabulary, Synonyms & Antonyms (61)
+## Vocabulary, Synonyms & Antonyms (65)
 
 1. **What is the antonym of 'famous '?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. Opeque  
@@ -2131,7 +2257,43 @@
    answer: খ — mitigate  
    explanation: The verb 'mitigate' means to make something less severe, harsh, or painful (to alleviate or lessen a risk); regulations are introduced to minimize accident hazards rather than amplify or provoke them.
 
-## Idioms & Phrases (26)
+62. **The people who carry a coffin at a funeral are called** *[BPSC AP/AME 29-10-2026]*  
+    ক) mourners  
+    খ) pallbearers  
+    গ) grave diggers  
+    ঘ) processioners
+
+    answer: খ — pallbearers  
+    explanation: যে ব্যক্তিরা অন্ত্যেষ্টিক্রিয়ার সময় কফিন বহন করে তাদের 'pallbearers' বলা হয়। Mourners অর্থ শোকাহত ব্যক্তি, grave diggers অর্থ কবর খননকারী।
+
+63. **Which one of the following is correctly spelt?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Dirohea  
+    খ) Diarrhoea  
+    গ) Dirrohea  
+    ঘ) Dirrhoea
+
+    answer: খ — Diarrhoea  
+    explanation: সঠিক বানান হলো `Diarrhoea` (ব্রিটিশ ইংরেজি বানান; আমেরিকান বানানে `Diarrhea`)।
+
+64. **The synonym of “commemorate” is ________.** *[BPSC AP/AME 29-10-2026]*  
+    ক) observe  
+    খ) memorise  
+    গ) forget  
+    ঘ) overlook
+
+    answer: ক — observe  
+    explanation: `Commemorate` অর্থ স্মরণ করা বা উদযাপন করা; প্রদত্ত অপশনগুলোর মধ্যে `observe` (উদযাপন/পালন করা) সবচেয়ে নিকটবর্তী সমার্থক শব্দ।
+
+65. **A person in charge of a museum is a/an ________.** *[BPSC AP/AME 29-10-2026]*  
+    ক) Librarian  
+    খ) architect  
+    গ) curator  
+    ঘ) janitor
+
+    answer: গ — curator  
+    explanation: জাদুঘর বা সংগ্রহশালার দায়িত্বে থাকা ব্যক্তিকে `curator` (তত্ত্বাবধায়ক) বলা হয়।
+
+## Idioms & Phrases (27)
 
 1. **'Cut and dry' means:** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. Humorous  
@@ -2358,7 +2520,16 @@
    answer: b — At first sight  
    explanation: "Prima facie" is Latin for "at first appearance" — what seems to be true before closer examination.
 
-## English Literature (17)
+27. **“Through thick and thin” means:** *[BPSC AP/AME 29-10-2026]*  
+    ক) by chance  
+    খ) very quickly  
+    গ) in all circumstances  
+    ঘ) abruptly
+
+    answer: গ — in all circumstances  
+    explanation: “Through thick and thin” বাগধারাটির অর্থ হলো সুখে-দুঃখে বা যেকোনো পরিস্থিতিতে (`in all circumstances`)।
+
+## English Literature (18)
 
 1. **Who is the author of the drama 'You Never Can Tell'?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. William Shakespeare  
@@ -2510,6 +2681,15 @@
 
    answer: a — The Merchant of Venice  
    explanation: "All that glisters is not gold" appears on the golden casket in The Merchant of Venice.
+
+18. **“To Autumn” is written by ________.** *[BPSC AP/AME 29-10-2026]*  
+    ক) William Shakespeare  
+    খ) William Wordsworth  
+    গ) John Keats  
+    ঘ) Robert Frost
+
+    answer: গ — John Keats  
+    explanation: বিখ্যাত কবিতা “To Autumn” রচনা করেছেন রোমান্টিক যুগের কবি `John Keats`।
 
 ## Spelling (17)
 

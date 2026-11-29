@@ -1,10 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 75 questions
+**Table of Contents** — 7 subtopics · 76 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
 | 1 | [Process Management & Scheduling](#process-management--scheduling-24) | 24 |
-| 2 | [OS Concepts & Multiprogramming](#os-concepts--multiprogramming-16) | 16 |
+| 2 | [OS Concepts & Multiprogramming](#os-concepts--multiprogramming-17) | 17 |
 | 3 | [Virtual Memory & Paging](#virtual-memory--paging-13) | 13 |
 | 4 | [Linux Commands & Administration](#linux-commands--administration-9) | 9 |
 | 5 | [Deadlock](#deadlock-7) | 7 |
@@ -249,7 +249,7 @@
    answer: A — Old  
    explanation: The states recorded in a PCB are new, ready, running, waiting and terminated — there is no "old" state.
 
-## OS Concepts & Multiprogramming (16)
+## OS Concepts & Multiprogramming (17)
 
 1. **The ______ system may manage a high degree of interaction between processes and is very useful for high speed and real-time processing.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*  
    (a) strongly coupled and loosely cohesive  
@@ -394,6 +394,15 @@
 
    answer: c — Execute more jobs in the same time  
    explanation: While one job waits for I/O the CPU switches to another, so overall throughput rises even though no single job runs faster.
+
+17. **Which one is the example of open-source operating system?** *[BPSC AP/AME 29-10-2026]*  
+    ক) Windows 11  
+    খ) Mozilla Firefox  
+    গ) iOS  
+    ঘ) Linux
+
+    answer: ঘ — Linux  
+    explanation: `Linux` একটি জনপ্রিয় open-source অপারেটিং সিস্টেম। Windows 11 ও iOS হলো proprietary OS এবং Mozilla Firefox একটি ওয়েব ব্রাউজার।
 
 ## Virtual Memory & Paging (13)
 

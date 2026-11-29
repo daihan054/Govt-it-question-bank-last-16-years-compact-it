@@ -1,10 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 95 questions
+**Table of Contents** — 7 subtopics · 97 questions
 
 - [Data Structure Basics (25)](#data-structure-basics-25)
   - [Core Data Structure Concepts (24)](#core-data-structure-concepts-24)
   - [Off-topic / Misplaced Content (1)](#off-topic--misplaced-content-1)
-- [Stack & Queue (23)](#stack--queue-23)
+- [Stack & Queue (25)](#stack--queue-25)
 - [Tree & Binary Search Tree (20)](#tree--binary-search-tree-20)
 - [Data Structures & Algorithms (12)](#data-structures--algorithms-12)
   - [Core Data Structures & Algorithms Concepts (11)](#core-data-structures--algorithms-concepts-11)
@@ -173,7 +173,7 @@
    C) <body background> yellow<body>  
    D) <body background= 'yellow'>
 
-## Stack & Queue (23)
+## Stack & Queue (25)
 
 1. **Which one of the following is an application of Stack Data Structure?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xx (ET: DU)]*  
    (a) Managing function calls  
@@ -315,6 +315,18 @@
    B) insertion, delete  
    C) push, pop  
    D) pop, push
+
+24. **A Stack is called-** *[BPSC AP/AME 29-10-2026]*  
+   ক) Last In First Out  
+   খ) First In Last Out  
+   গ) Last In Last Out  
+   ঘ) First In First Out
+
+25. **Which data structure follows the FIFO Principles?** *[BPSC AP/AME 29-10-2026]*  
+   ক) Stack  
+   খ) Queue  
+   গ) Tree  
+   ঘ) Graph
 
 ## Tree & Binary Search Tree (20)
 

@@ -1,16 +1,16 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 225 questions
+**Table of Contents** — 15 subtopics · 227 questions
 
 - [SQL Commands & Queries (52)](#sql-commands--queries-52)
   - [SQL Commands & Query Writing (35)](#sql-commands--query-writing-35)
   - [SQL Query Output Analysis & Tracing (9)](#sql-query-output-analysis--tracing-9)
   - [Off-topic / Misplaced (DBMS & Relational Concepts) (8)](#off-topic--misplaced-dbms--relational-concepts-8)
 - [Model Test: BB AD (ICT) Exam Two — Database Management (40)](#model-test-bb-ad-ict-exam-two--database-management-40)
-- [DBMS Concepts & Architecture (34)](#dbms-concepts--architecture-34)
-  - [DBMS Concepts, Architecture & Administration (25)](#dbms-concepts-architecture--administration-25)
+- [DBMS Concepts & Architecture (35)](#dbms-concepts--architecture-35)
+  - [DBMS Concepts, Architecture & Administration (26)](#dbms-concepts-architecture--administration-26)
   - [File Processing & Data Organization (6)](#file-processing--data-organization-6)
   - [Off-topic / Misplaced (3)](#off-topic--misplaced-3)
-- [Normalization (16)](#normalization-16)
+- [Normalization (17)](#normalization-17)
 - [Transaction Management & ACID (14)](#transaction-management--acid-14)
   - [ACID Properties & Transaction Control (13)](#acid-properties--transaction-control-13)
   - [Off-topic / Misplaced (SQL Clause) (1)](#off-topic--misplaced-sql-clause-1)
@@ -652,9 +652,9 @@
    (c) NUMERIC  
    (d) VARCHAR
 
-## DBMS Concepts & Architecture (34)
+## DBMS Concepts & Architecture (35)
 
-### DBMS Concepts, Architecture & Administration (25)
+### DBMS Concepts, Architecture & Administration (26)
 
 1. **Data about data is called-** *[Combined Bank Officer (IT) 04.10.2024 compact it 16 (ET: BIBM)]*  
    (a) Data dictionary  
@@ -803,6 +803,12 @@
    C) processing data  
    D) administrating databases
 
+26. **Whis is a relational databased management system (RDBMS)?** *[BPSC AP/AME 29-10-2026]*  
+   ক) MySQL  
+   খ) Python  
+   গ) Java  
+   ঘ) Linux
+
 ### File Processing & Data Organization (6)
 
 1. **In user facilities, copying of all records onto a main store from permanent store is considered as-** *[Probashi Kallyan Bank Programmer: 2019 compact it 209 (ET: AUST)]*  
@@ -861,7 +867,7 @@
    c. keeps the code for the tracking  
    d. keeps automatic call distribution
 
-## Normalization (16)
+## Normalization (17)
 
 1. **Which normal form is considered adequate for normal relational database design?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 8 (ET: BIBM)]*  
    a) 2NF  
@@ -955,6 +961,12 @@
    B) To make Database  
    C) To make data meaningful  
    D) To make database Consistency
+
+17. **What is the use of BCNF?** *[BPSC AP/AME 29-10-2026]*  
+   ক) Database normalization  
+   খ) Fine tuning of software quality  
+   গ) Indexing mechanism  
+   ঘ) Hashing
 
 ## Transaction Management & ACID (14)
 

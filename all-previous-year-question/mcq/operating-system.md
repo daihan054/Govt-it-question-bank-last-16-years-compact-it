@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 74 questions
+**Table of Contents** — 7 subtopics · 75 questions
 
 - [Process Management & Scheduling (24)](#process-management--scheduling-24)
   - [Process States & Scheduling (20)](#process-states--scheduling-20)
@@ -7,7 +7,7 @@
   - [Virtual Memory & Paging (1)](#virtual-memory--paging-1)
   - [File System Mounting (1)](#file-system-mounting-1)
   - [OS Kernel Concept (1)](#os-kernel-concept-1)
-- [OS Concepts & Multiprogramming (16)](#os-concepts--multiprogramming-16)
+- [OS Concepts & Multiprogramming (17)](#os-concepts--multiprogramming-17)
 - [Virtual Memory & Paging (13)](#virtual-memory--paging-13)
 - [Linux Commands & Administration (9)](#linux-commands--administration-9)
   - [Linux/UNIX Commands & Administration (7)](#linuxunix-commands--administration-7)
@@ -193,7 +193,7 @@
    C) Directory  
    D) NOS
 
-## OS Concepts & Multiprogramming (16)
+## OS Concepts & Multiprogramming (17)
 
 1. **The ______ system may manage a high degree of interaction between processes and is very useful for high speed and real-time processing.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*  
    (a) strongly coupled and loosely cohesive  
@@ -290,6 +290,12 @@
    b. Execute each job faster  
    c. Execute more jobs in the same time  
    d. Are used only on large mainframe computers.
+
+17. **Which one is the example of open-source operating system?** *[BPSC AP/AME 29-10-2026]*  
+   ক) Windows 11  
+   খ) Mozilla Firefox  
+   গ) iOS  
+   ঘ) Linux
 
 ## Virtual Memory & Paging (13)
 

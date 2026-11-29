@@ -1,9 +1,9 @@
 <!-- TOC START -->
-**Table of Contents** — 3 subtopics · 24 questions
+**Table of Contents** — 3 subtopics · 26 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Python](#python-10) | 10 |
+| 1 | [Python](#python-12) | 12 |
 | 2 | [Mobile & Android Development](#mobile--android-development-7) | 7 |
 | 3 | [Visual Basic & .NET](#visual-basic--net-7) | 7 |
 
@@ -11,7 +11,7 @@
 
 ---
 
-## Python (10)
+## Python (12)
 
 1. **To start Python from the command prompt, use the command _____** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 7 (ET: BIBM)]*  
    a) execute python  
@@ -75,6 +75,18 @@
    B) 64, 64, 64  
    C) 512, 512, 512  
    D) 512, 64, 512
+
+11. **Which keyword is used to define a function in Python programming language?** *[BPSC AP/AME 29-10-2026]*  
+   ক) function  
+   খ) define  
+   গ) def  
+   ঘ) func
+
+12. **Which function is used by the for loop in Python?** *[BPSC AP/AME 29-10-2026]*  
+   ক) couple  
+   খ) range  
+   গ) excuse  
+   ঘ) control
 
 ## Mobile & Android Development (7)
 

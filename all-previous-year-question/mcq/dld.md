@@ -1,7 +1,7 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 79 questions
+**Table of Contents** — 6 subtopics · 80 questions
 
-- [Number Systems & Binary Arithmetic (45)](#number-systems--binary-arithmetic-45)
+- [Number Systems & Binary Arithmetic (46)](#number-systems--binary-arithmetic-46)
 - [Logic Gates & Universal Gates (16)](#logic-gates--universal-gates-16)
   - [Core Logic Gates & Universal Gates (15)](#core-logic-gates--universal-gates-15)
   - [Off-topic / Misplaced Content (1)](#off-topic--misplaced-content-1)
@@ -16,7 +16,7 @@
 
 ---
 
-## Number Systems & Binary Arithmetic (45)
+## Number Systems & Binary Arithmetic (46)
 
 1. **What is the 2's complement of (65)_{16} number?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
    (a) 10011011  
@@ -300,6 +300,12 @@
    B) 1101  
    C) 0101  
    D) 1001
+
+46. **What is the binary equivalent for decimal 10?** *[BPSC AP/AME 29-10-2026]*  
+   ক) 1000  
+   খ) 1000  
+   গ) 1010  
+   ঘ) 1100
 
 ## Logic Gates & Universal Gates (16)
 
