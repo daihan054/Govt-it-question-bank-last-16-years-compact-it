@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 12 subtopics · 74 questions
+**Table of Contents** — 12 subtopics · 75 questions
 
 - [Artificial Intelligence & Machine Learning (23)](#artificial-intelligence--machine-learning-23)
   - [Cybersecurity & Information Security (6)](#cybersecurity--information-security-6)
@@ -15,7 +15,7 @@
 - [Deep Learning & Neural Networks (ANN, CNN, RNN) (8)](#deep-learning--neural-networks-ann-cnn-rnn-8)
 - [Machine Learning Paradigms (Supervised vs Unsupervised) (6)](#machine-learning-paradigms-supervised-vs-unsupervised-6)
 - [Model Evaluation & Datasets (6)](#model-evaluation--datasets-6)
-- [Generative AI & Explainable AI (XAI) (8)](#generative-ai--explainable-ai-xai-8)
+- [Generative AI & Explainable AI (XAI) (9)](#generative-ai--explainable-ai-xai-9)
 - [Supervised Learning (Decision Trees) (4)](#supervised-learning-decision-trees-4)
 - [Advanced Machine Learning & Deep Learning (RL, DL, Federated Learning) (3)](#advanced-machine-learning--deep-learning-rl-dl-federated-learning-3)
 - [Overfitting, Underfitting & Model Generalization (3)](#overfitting-underfitting--model-generalization-3)
@@ -173,7 +173,7 @@
 
 6. **An engineering model is deployed to identify critical network hardware failures. Explain why an administrator must optimize for recall instead of precision if the business penalty for a missed failure is catastrophic.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
-## Generative AI & Explainable AI (XAI) (8)
+## Generative AI & Explainable AI (XAI) (9)
 
 1. **Imagine a government agency is developing an AI-based citizen service chatbot that can automatically generate responses, summarize documents, and provide policy information to citizens. Explain how Generative AI can be used to power such a system, and how Explainable AI (XAI) techniques can ensure that its responses are transparent, reliable, and accountable.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1428 (ET: E-Zone)]*
 
@@ -190,6 +190,8 @@
 7. **What is an agentic AI system, and how does it interact with external tools and data sources? Explain the roles of Model Context Protocol (MCP) and an agent harness in an agentic AI system. Identify two common risks associated with agentic AI systems and explain appropriate mitigation strategies for each.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 8. **What is Retrieval-Augmented Generation (RAG)? Briefly explain the main steps involved in designing a RAG pipeline. Explain the role of a vector database in RAG and how RAG improves the accuracy and relevance of LLM-generated responses.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+9. **What is Agentic AI? Explain its major components and working mechanism. How does Agentic AI differ from a standard chatbot?** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ## Supervised Learning (Decision Trees) (4)
 

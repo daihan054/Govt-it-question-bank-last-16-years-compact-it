@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 11 subtopics · 142 questions
+**Table of Contents** — 11 subtopics · 143 questions
 
 - [Microprocessor Architecture & Functions (38)](#microprocessor-architecture--functions-38)
   - [Microprocessor vs Microcontroller (6)](#microprocessor-vs-microcontroller-6)
@@ -13,7 +13,7 @@
   - [8086/8088 Architecture (2)](#80868088-architecture-2)
   - [Cache Memory (1)](#cache-memory-1)
 - [Memory Hierarchy & Storage (27)](#memory-hierarchy--storage-27)
-- [RAID Architecture & Storage (15)](#raid-architecture--storage-15)
+- [RAID Architecture & Storage (16)](#raid-architecture--storage-16)
 - [Cache Memory (15)](#cache-memory-15)
 - [Secondary Storage (HDD vs SSD) (10)](#secondary-storage-hdd-vs-ssd-10)
 - [Instruction Pipelining & Hazards (9)](#instruction-pipelining--hazards-9)
@@ -193,7 +193,7 @@
    * **a.** To improve response time, should the CPU or RAM be upgraded? Explain.
    * **b.** If the RAM speed is doubled, will the memory latency be reduced by half? Explain.
 
-## RAID Architecture & Storage (15)
+## RAID Architecture & Storage (16)
 
 1. **Which RAID level is best and why?** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 319 (ET: N/A)], [BEPRC Assistant Programmer 08.08.2026 (ET: N/A)]*
 
@@ -224,6 +224,8 @@
 14. **What is RAID level? Write down of RAID level 0, level 1 and level 5?** *[Dutch Bangla Bank Assistant Network/Hardware Engineer 2019 compact it 1159 (ET: BUET)]*
 
 15. **Describe RAID level.** *[Dutch Bangla Bank Ltd. Probationary Officer (Software) 2018 compact it 1199 (ET: N/A)]*
+
+16. **Define RAID. Explain RAID 0, RAID 1, RAID 5, and RAID 10, highlighting their working principles, advantages, and disadvantages.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ## Cache Memory (15)
 

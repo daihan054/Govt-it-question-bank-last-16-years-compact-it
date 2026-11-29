@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 12 subtopics · 74 questions
+**Table of Contents** — 12 subtopics · 75 questions
 
 - [Artificial Intelligence & Machine Learning (23)](#artificial-intelligence--machine-learning-23)
   - [Cybersecurity & Information Security (6)](#cybersecurity--information-security-6)
@@ -15,7 +15,7 @@
 - [Deep Learning & Neural Networks (ANN, CNN, RNN) (8)](#deep-learning--neural-networks-ann-cnn-rnn-8)
 - [Machine Learning Paradigms (Supervised vs Unsupervised) (6)](#machine-learning-paradigms-supervised-vs-unsupervised-6)
 - [Model Evaluation & Datasets (6)](#model-evaluation--datasets-6)
-- [Generative AI & Explainable AI (XAI) (8)](#generative-ai--explainable-ai-xai-8)
+- [Generative AI & Explainable AI (XAI) (9)](#generative-ai--explainable-ai-xai-9)
 - [Supervised Learning (Decision Trees) (4)](#supervised-learning-decision-trees-4)
 - [Advanced Machine Learning & Deep Learning (RL, DL, Federated Learning) (3)](#advanced-machine-learning--deep-learning-rl-dl-federated-learning-3)
 - [Overfitting, Underfitting & Model Generalization (3)](#overfitting-underfitting--model-generalization-3)
@@ -2480,7 +2480,7 @@ Answer: Both the validation set and the test set are held out of training, but t
    - The same logic applies to medical screening and fire alarms. The **reverse** case is a spam filter, where a False Positive (a real email sent to spam) is worse than letting one spam through, so precision is favoured there.
    - Plain `accuracy` is useless in this problem. If only 10 of 100 devices fail, a model that predicts "no failure" for everything scores 90% accuracy while catching nothing at all. Use `F1` when you need a single balanced number.
 
-## Generative AI & Explainable AI (XAI) (8)
+## Generative AI & Explainable AI (XAI) (9)
 
 1. **Imagine a government agency is developing an AI-based citizen service chatbot that can automatically generate responses, summarize documents, and provide policy information to citizens. Explain how Generative AI can be used to power such a system, and how Explainable AI (XAI) techniques can ensure that its responses are transparent, reliable, and accountable.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1428 (ET: E-Zone)]*
 
@@ -2704,6 +2704,32 @@ Answer: `ChatGPT` is a conversational AI chatbot developed by `OpenAI`. It is bu
    How RAG Improves Accuracy and Relevance
    - **Reduces Hallucinations:** The LLM bases its answer on real, retrieved documents instead of guessing from memory.
    - **Up-to-Date & Private Knowledge:** Organizations can update documents in the vector database anytime without paying to retrain the LLM, and the model can answer questions about internal company data safely.
+
+9. **What is Agentic AI? Explain its major components and working mechanism. How does Agentic AI differ from a standard chatbot?** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: `Agentic AI` refers to AI systems that can independently plan multi-step tasks, use external tools (like APIs, databases, or files), and make decisions to achieve a goal with minimal human help. While a standard chatbot only replies to prompts, Agentic AI actively *takes actions*.
+
+   Major Components of Agentic AI
+   - **Perception (Input Layer):** Reads user goals and observes data from files, APIs, or system outputs.
+   - **Planning & Reasoning (LLM Brain):** Breaks a big goal into smaller ordered steps and decides which tool to call next.
+   - **Memory:** Uses `short-term memory` to track the current task steps and `long-term memory` (like vector databases) to recall past knowledge.
+   - **Tool Use / Action Execution:** Connects to external software, scripts, or databases to fetch live data or perform actions.
+   - **Reflection / Self-Correction:** Checks whether a tool output succeeded; if it failed, the agent adjusts its plan and retries.
+
+   Working Mechanism (Reason + Act Loop)
+   - **1. Receive Goal:** A user gives an objective (e.g., "Check today's failed transactions and email a summary").
+   - **2. Plan & Act:** The agent breaks the task into steps and calls the database tool to fetch failed transactions.
+   - **3. Observe & Reflect:** It reads the query result; if an error occurs, it fixes the query and retries.
+   - **4. Complete:** Once all steps succeed, it sends the email and reports back.
+
+   Agentic AI vs Standard Chatbot
+
+   | Feature | Standard Chatbot | Agentic AI |
+   |---|---|---|
+   | Primary Role | Answers questions in text | Plans and completes multi-step tasks |
+   | Autonomy | Low (waits for each prompt) | High (acts across multiple steps on its own) |
+   | Tool Access | Mostly text-only or basic lookup | Deeply integrated with APIs, DBs, and tools |
+   | Error Handling | Stops or guesses | Reflects on errors and retries differently |
 
 ## Supervised Learning (Decision Trees) (4)
 

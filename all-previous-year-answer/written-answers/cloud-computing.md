@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 9 subtopics · 39 questions
+**Table of Contents** — 9 subtopics · 42 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Cloud Service Models](#cloud-service-models-13) | 13 |
-| 2 | [Virtualization & Containers (VM vs Container)](#virtualization--containers-vm-vs-container-8) | 8 |
-| 3 | [Cloud Storage & Fundamentals](#cloud-storage--fundamentals-6) | 6 |
+| 1 | [Cloud Service Models](#cloud-service-models-14) | 14 |
+| 2 | [Virtualization & Containers (VM vs Container)](#virtualization--containers-vm-vs-container-9) | 9 |
+| 3 | [Cloud Storage & Fundamentals](#cloud-storage--fundamentals-7) | 7 |
 | 4 | [Cluster, Grid & Distributed Computing](#cluster-grid--distributed-computing-4) | 4 |
 | 5 | [Scalability (Horizontal & Vertical Scaling)](#scalability-horizontal--vertical-scaling-3) | 3 |
 | 6 | [Edge Computing & Fog Computing](#edge-computing--fog-computing-2) | 2 |
@@ -17,7 +17,7 @@
 
 ---
 
-## Cloud Service Models (13)
+## Cloud Service Models (14)
 
 1. **A startup company wants to launch a new web application. They do not want to manage any underlying hardware, operating systems, or even the runtime environment; they only want to focus on writing and deploying their code. Based on your understanding of Cloud Service Models, which model (IaaS, PaaS, or SaaS) is most appropriate for them? Provide two real-world examples of platforms that provide this specific type of service.** [SO IT 25-07-2026]
 
@@ -403,7 +403,25 @@ Answer:
 
    *Architecturally a cloud has a **front end** (the client's browser or app), a **back end** (the provider's servers, storage, databases and management layer) and the **network** between them. (Diagram: GeeksforGeeks, "Architecture of Cloud Computing".)*
 
-## Virtualization & Containers (VM vs Container) (8)
+14. **Define Cloud Computing. Explain its major service models and discuss their applications and potential uses in the banking sector.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: `Cloud computing` means delivering computing resources—such as servers, storage, databases, networking, and software—over the internet on a pay-as-you-go basis, instead of buying and maintaining physical hardware in-house.
+
+   ![Pyramid showing SaaS on top for end users, PaaS in the middle for developers, and IaaS at the base for IT admins](images/cloud-service-models-gfg.webp)
+
+   *The three main cloud service models: IaaS, PaaS, and SaaS. (Diagram: GeeksforGeeks, "Cloud Service Models".)*
+
+   Three Major Service Models
+   - **1. IaaS (Infrastructure as a Service):** Rents virtual servers, storage, and networks over the internet (e.g., AWS EC2, Azure VMs). The bank manages the OS, databases, and apps, while the provider manages physical hardware.
+   - **2. PaaS (Platform as a Service):** Provides a ready-to-use platform for developers to build, test, and deploy apps without managing servers or OS updates (e.g., Azure App Service, Google App Engine).
+   - **3. SaaS (Software as a Service):** Delivers complete, ready-to-use software over a web browser on a subscription basis (e.g., Microsoft 365, Salesforce).
+
+   Applications in the Banking Sector
+   - **Core Banking & Disaster Recovery (IaaS):** Banks can scale servers up during salary days or Eid rushes and keep encrypted off-site backups for fast disaster recovery.
+   - **Rapid FinTech & Mobile App Development (PaaS):** Development teams can build and update mobile banking apps, payment APIs, and fraud-detection tools faster.
+   - **Collaboration, CRM & Compliance (SaaS):** Branch staff use cloud email, CRM, and HR tools securely from anywhere while reducing local IT maintenance costs.
+
+## Virtualization & Containers (VM vs Container) (9)
 
 1. **VM vs Container in Submarine Cable Network: [BSCCPL AME 21-08-2026 (BUET)] A national submarine cable landing station provides international connectivity to several organizations. The organization wants to deploy DNS, Web, Database, Monitoring, and Network Management services on a shared physical server. The network administrator is considering two approaches:**
 Approach A: Deploy each service in a separate Virtual Machine.
@@ -728,7 +746,25 @@ Answer: A hypervisor, or Virtual Machine Monitor, is the software that creates a
    | Installation | Complex, needs dedicated hardware | Simple, like any application |
    | Typical use | Production servers, cloud | Personal computers, labs |
 
-## Cloud Storage & Fundamentals (6)
+9. **Define Virtualization. Describe the working principles of Type 1 and Type 2 Hypervisors with examples.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: `Virtualization` is a technology that uses software to divide one physical computer (CPU, RAM, storage, network) into multiple isolated `Virtual Machines (VMs)`. Each VM acts like a complete, independent computer with its own operating system. The software layer that creates and manages these VMs is called a `hypervisor` (or Virtual Machine Monitor).
+
+   ![Comparison diagram of Type 1 bare-metal hypervisor directly on hardware versus Type 2 hosted hypervisor on a host OS](images/hypervisor-types-gfg.webp)
+
+   *Type 1 (Bare-Metal) vs Type 2 (Hosted) hypervisor architecture. (Diagram: GeeksforGeeks, "Hypervisor".)*
+
+   Type 1 Hypervisor (Bare-Metal)
+   - **Working Principle:** Installed **directly on the physical hardware** (`Hardware -> Hypervisor -> VMs`) without needing a host OS underneath. Because it talks directly to CPU and RAM, there is almost no extra overhead.
+   - **Strengths:** Very high speed, strong security isolation, and high reliability—ideal for bank data centers and cloud servers.
+   - **Examples:** VMware ESXi, Microsoft Hyper-V, KVM, Citrix XenServer.
+
+   Type 2 Hypervisor (Hosted)
+   - **Working Principle:** Installed as a normal program **on top of an existing operating system** (`Hardware -> Host OS -> Hypervisor -> VMs`). When a VM needs hardware resources, the request passes through the host OS first.
+   - **Strengths & Limits:** Easy to install and great for developers testing software on a laptop, but slower and less secure than Type 1 because it depends on the host OS.
+   - **Examples:** Oracle VirtualBox, VMware Workstation, Parallels Desktop.
+
+## Cloud Storage & Fundamentals (7)
 
 1. **What is cloud computing? Why is it used? State the difference between cloud storage and traditional storage.** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
 
@@ -895,6 +931,25 @@ Answer: A cloud database is a database that runs on cloud infrastructure and is 
    - Sensitive data resides with a third party, raising security and compliance questions.
    - Vendor lock-in, especially with proprietary engines such as DynamoDB or BigQuery.
    - Ongoing cost grows with data volume and query traffic.
+
+7. **A server processes 2 million requests per day, with each request generating 1 KB of data. An additional 20% storage overhead is required for metadata and indexing. If the system maintains 3 copies of the data for redundancy, calculate the total storage capacity required to store the data for 30 days.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: The total storage capacity required for 30 days is **216 GB** (using decimal units, $1\text{ GB} = 10^6\text{ KB}$; or about **206 GiB** in binary units).
+
+   Step-by-Step Calculation
+   - **Step 1 — Daily raw data:**
+     - Requests per day $= 2,000,000$
+     - Data per request $= 1\text{ KB}$
+     - $\text{Daily raw data} = 2,000,000 \times 1\text{ KB} = 2,000,000\text{ KB} = 2\text{ GB}$ *(since $10^6\text{ KB} = 1\text{ GB}$)*
+   - **Step 2 — Raw data for 30 days:**
+     - $\text{30-day raw data} = 2\text{ GB/day} \times 30\text{ days} = 60\text{ GB}$
+   - **Step 3 — Add 20% metadata and indexing overhead:**
+     - $\text{Data with overhead} = 60\text{ GB} + (0.20 \times 60\text{ GB}) = 60 \times 1.20 = 72\text{ GB}$
+   - **Step 4 — Multiply by 3 for redundancy (3 copies):**
+     - $\text{Total storage required} = 72\text{ GB} \times 3 = \mathbf{216\text{ GB}}$
+
+   Points to note
+   - In binary storage units ($1\text{ GiB} = 1024^2\text{ KB}$), $216,000,000\text{ KB} \div 1,048,576 \approx 205.99\text{ GiB}$ ($pprox 206\text{ GiB}$). Writing `216 GB` with the decimal conversion shown is standard in system design exams.
 
 ## Cluster, Grid & Distributed Computing (4)
 

@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 20 subtopics · 314 questions
+**Table of Contents** — 20 subtopics · 315 questions
 
 - [SQL Queries (99)](#sql-queries-99)
   - [SQL Query Writing Practice (85)](#sql-query-writing-practice-85)
@@ -16,7 +16,7 @@
   - [Normalization Concepts (1NF/2NF/3NF/BCNF, Functional Dependency) (22)](#normalization-concepts-1nf2nf3nfbcnf-functional-dependency-22)
   - [Off-topic / Misplaced (duplicate ER-diagram question) (1)](#off-topic--misplaced-duplicate-er-diagram-question-1)
 - [SQL Commands (DDL, DML, DCL, TCL) (19)](#sql-commands-ddl-dml-dcl-tcl-19)
-- [Transaction Management & ACID Properties (16)](#transaction-management--acid-properties-16)
+- [Transaction Management & ACID Properties (17)](#transaction-management--acid-properties-17)
 - [Relational Data Model & ER Relationships (14)](#relational-data-model--er-relationships-14)
 - [Indexing & Query Optimization (B-Tree, B+ Tree) (10)](#indexing--query-optimization-b-tree-b-tree-10)
 - [Data Warehousing, Data Mining & Business Intelligence (9)](#data-warehousing-data-mining--business-intelligence-9)
@@ -14298,7 +14298,7 @@ Answer:
     - Put a condition in `WHERE` whenever you can. It removes rows early, so fewer rows reach the grouping stage and the query runs faster. Only a condition on an **aggregate value** belongs in `HAVING`.
     - `WHERE salary > 30000` and `HAVING AVG(salary) > 30000` answer completely different questions: the first is about each employee, the second about each department's average.
 
-## Transaction Management & ACID Properties (16)
+## Transaction Management & ACID Properties (17)
 
 1. **Explain the concept of ACID properties in a database transaction. Describe how each property—Atomicity, Consistency, Isolation, and Durability—ensures the reliability and integrity of a database system.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1425 (ET: E-Zone)]*
 
@@ -15150,6 +15150,23 @@ Answer:
    | Consistency | Rules and constraints stay valid | Integrity constraints |
    | Isolation | Concurrent transactions do not clash | Locks / Timestamps |
    | Durability | Committed data survives crashes | Transaction logs (WAL) |
+
+17. **A banking transaction debits money from one account but fails to credit it to the recipient's account. Which ACID property is violated, and how can the database system handle this situation to ensure transaction consistency?** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: The **Atomicity** property is violated (which in turn breaks **Consistency** if left unfixed). A database handles this by wrapping both steps in one transaction and running a **ROLLBACK** as soon as the credit step fails.
+
+   ![The four ACID properties: Atomicity, Consistency, Isolation, and Durability](images/acid-properties.webp)
+
+   *ACID properties keep multi-step financial transactions safe. (Diagram: GeeksforGeeks, "ACID Properties in DBMS".)*
+
+   Why Atomicity Is Violated
+   - **Atomicity ("All or Nothing")** requires that every operation inside a transaction succeeds together, or none of them take effect.
+   - Debiting Account A without crediting Account B leaves the transaction half-done, causing money to vanish and breaking the bank's total balance (`Consistency`).
+
+   How the Database System Handles It
+   - **1. Group Operations in One Transaction:** Start with `BEGIN TRANSACTION`, run the `UPDATE` to debit Account A, and then run the `UPDATE` to credit Account B. Only run `COMMIT` if *both* succeed.
+   - **2. Automatic Rollback Using Undo Logs:** Before changing Account A's balance, the DBMS writes the old value to an `undo log` (`Write-Ahead Logging`). When the credit step fails (due to an error, constraint check, or power loss), the DBMS runs `ROLLBACK` and restores Account A's original balance.
+   - **3. Crash Recovery:** If the server crashes mid-transaction before `COMMIT`, the DBMS recovery manager reads the transaction log on restart and rolls back the incomplete debit automatically.
 
 ## Relational Data Model & ER Relationships (14)
 

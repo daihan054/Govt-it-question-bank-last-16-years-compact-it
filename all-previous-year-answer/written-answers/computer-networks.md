@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 33 subtopics · 566 questions
+**Table of Contents** — 33 subtopics · 568 questions
 
-- [Subnetting & IP Addressing (124)](#subnetting--ip-addressing-124)
-  - [Subnetting & CIDR Calculations (84)](#subnetting--cidr-calculations-84)
+- [Subnetting & IP Addressing (125)](#subnetting--ip-addressing-125)
+  - [Subnetting & CIDR Calculations (85)](#subnetting--cidr-calculations-85)
   - [IP Address Classes & Public/Private Ranges (28)](#ip-address-classes--publicprivate-ranges-28)
   - [IP Addressing Fundamentals & Special Addresses (12)](#ip-addressing-fundamentals--special-addresses-12)
 - [OSI & TCP/IP Reference Model (59)](#osi--tcpip-reference-model-59)
@@ -12,7 +12,7 @@
   - [Off-topic / Misplaced Content (5)](#off-topic--misplaced-content-5)
   - [Networking Protocols & PDU Concepts (4)](#networking-protocols--pdu-concepts-4)
 - [Networking Fundamentals & Terminology (32)](#networking-fundamentals--terminology-32)
-- [Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (25)](#application-layer-protocols--troubleshooting-dns-dhcp-https-25)
+- [Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (26)](#application-layer-protocols--troubleshooting-dns-dhcp-https-26)
 - [Networking Devices (24)](#networking-devices-24)
   - [Networking Devices (Hub, Switch, Router, Bridge, Gateway) (19)](#networking-devices-hub-switch-router-bridge-gateway-19)
   - [Off-topic / Misplaced (4)](#off-topic--misplaced-4)
@@ -58,10 +58,10 @@
 
 ---
 
-## Subnetting & IP Addressing (124)
+## Subnetting & IP Addressing (125)
 
 
-### Subnetting & CIDR Calculations (84)
+### Subnetting & CIDR Calculations (85)
 
 1. **An organization is granted the IPv4 network block 14.24.74.0/24 and needs to segment it into two subnets: Subnet A (requires 120 addresses) and Subnet B (requires 60 addresses). Allocating sequentially from the requirement first to maximize remaining address space, state only the Network Address (with its CIDR mask) and the Broadcast Address for both subnets.** [SO IT 25-07-2026]
 
@@ -4357,6 +4357,31 @@ a) What will be the subnet mask and how many hosts belongs to every subnet. b) W
       | A | 250 | /24 | 255.255.255.0 | 10.100.0.0 | 10.100.0.1 – 10.100.0.254 | 10.100.0.255 |
       | B | 120 | /25 | 255.255.255.128 | 10.100.1.0 | 10.100.1.1 – 10.100.1.126 | 10.100.1.127 |
       | C | 50 | /26 | 255.255.255.192 | 10.100.1.128 | 10.100.1.129 – 10.100.1.190 | 10.100.1.191 |
+
+85. **Divide the network 192.168.10.0/24 into four equal-sized subnets and determine the following for each subnet:** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+   - Network address
+   - Subnet mask
+   - Usable host
+   - Broadcast address
+
+   Answer: To split `192.168.10.0/24` into `4` equal subnets, we borrow `2` bits from the host part ($2^2 = 4$). This changes the prefix from `/24` to `/26`, giving a subnet mask of `255.255.255.192` and `62` usable hosts per subnet.
+
+   ![Example of dividing a network into four equal subnets with network, usable host range, and broadcast addresses](images/subnetting-example.webp)
+
+   *Splitting one network block into four equal subnets. (Diagram: GeeksforGeeks, "Subnetting".)*
+
+   Step-by-Step Calculation
+   - **Original Network:** `192.168.10.0/24` (`24` network bits, `8` host bits).
+   - **Bits to Borrow:** We need `4` subnets, and $2^2 = 4$, so we borrow `2` host bits.
+   - **New Prefix & Mask:** `/24 + 2 = /26`. The 4th octet becomes `11000000` in binary $= 128 + 64 = 192$, so the subnet mask is `255.255.255.192`.
+   - **Block Size & Hosts:** Remaining host bits $= 8 - 2 = 6$. Total IPs per subnet $= 2^6 = 64$. Usable hosts per subnet $= 64 - 2 = 62$.
+
+   | Subnet | Network Address | Subnet Mask | Usable Host Range | Broadcast Address |
+   |---|---|---|---|---|
+   | Subnet 1 | `192.168.10.0/26` | `255.255.255.192` | `192.168.10.1` – `192.168.10.62` | `192.168.10.63` |
+   | Subnet 2 | `192.168.10.64/26` | `255.255.255.192` | `192.168.10.65` – `192.168.10.126` | `192.168.10.127` |
+   | Subnet 3 | `192.168.10.128/26` | `255.255.255.192` | `192.168.10.129` – `192.168.10.190` | `192.168.10.191` |
+   | Subnet 4 | `192.168.10.192/26` | `255.255.255.192` | `192.168.10.193` – `192.168.10.254` | `192.168.10.255` |
 
 ### IP Address Classes & Public/Private Ranges (28)
 
@@ -8881,7 +8906,7 @@ Answer: A computer network means an interconnected collection of two or more **a
    - In one line: a computer network turns a room full of separate computers into one cooperating system.
    - The internet is not "a network" in the simple sense — it is a network **of networks**, millions of them joined by routers and all speaking TCP/IP.
 
-## Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (25)
+## Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (26)
 
 1. **** [http://BSCPL.bd.gov](http://BSCPL.bd.gov) is connected to multiple international ISPs, and users can successfully access other websites, but they are unable to access the [http://BSCPL.bd.gov](http://BSCPL.bd.gov) website. The network uses essential services such as DNS, DHCP, and HTTPS, each performing different functions in the communication process. Identify the roles of DNS, DHCP, and HTTPS, determine which component or configuration could be responsible for this site-specific failure, and explain the possible causes and troubleshooting steps. [BSCCPL AME 21-08-2026 (BUET)]
 
@@ -9575,6 +9600,23 @@ Answer:
       - Subnet Expansion: Expand the guest subnet pool (e.g., enlarge from a /24 to a /23 or /22 subnet) if physical guest traffic volume exceeds the pool capacity.
       - Enable Aggressive Lease Scavenging: Configure the DHCP server to reclaim abandoned or expired leases immediately.
       - Separate Guest VLAN/Scope: Ensure the guest network has a dedicated DHCP scope isolated from corporate devices.
+
+26. **A bank branch can communicate with its local network devices but cannot connect to the central server. Identify the possible causes of the problem and suggest appropriate troubleshooting steps to resolve it.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: Because local devices can still talk to each other, the branch's internal LAN switch and local IPs are working. The failure is between the branch and the outside WAN—most likely a **Default Gateway/Router issue**, **VPN/WAN link failure**, **routing or firewall block**, or **DNS failure**.
+
+   Possible Causes
+   - **Default Gateway or Router Problem:** The branch router is down, or PCs have a missing/wrong default gateway IP, so traffic cannot leave the local subnet.
+   - **WAN Link or Site-to-Site VPN Down:** The ISP fiber link is cut, or the encrypted `IPsec VPN` tunnel to Head Office dropped.
+   - **Firewall / ACL Blocking:** A firewall rule at the branch or central data center is blocking the server's IP or port.
+   - **DNS Resolution Failure:** The branch can reach the central server by IP, but cannot resolve its domain name (e.g., `core.bank.local`).
+
+   Step-by-Step Troubleshooting
+   - **1. Check IP and Gateway (`ipconfig` / `ip route`):** Verify the PC has a valid IP, subnet mask, and default gateway, then run `ping <Default_Gateway_IP>`.
+   - **2. Test WAN & VPN Status:** Log into the branch router/firewall to check if the WAN interface is up and the `Site-to-Site VPN` tunnel to Head Office is active.
+   - **3. Test Central Server by IP vs Name:** Run `ping <Central_Server_IP>` and `nslookup <Central_Server_Domain>`. If IP works but the name fails, fix the DNS server settings.
+   - **4. Trace the Path (`tracert` / `traceroute`):** Run `tracert <Central_Server_IP>` to see the exact hop where packets stop.
+   - **5. Check Firewall & Ports:** Verify that firewall rules allow the required application port (e.g., HTTPS `443` or database port) and contact the ISP if traffic drops outside the branch router.
 
 ## Networking Devices (24)
 

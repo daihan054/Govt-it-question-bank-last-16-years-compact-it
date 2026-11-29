@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 208 questions
+**Table of Contents** — 10 subtopics · 209 questions
 
 - [Computer Fundamentals & Acronyms (114)](#computer-fundamentals--acronyms-114)
   - [Computer Fundamentals & Acronyms (80)](#computer-fundamentals--acronyms-80)
@@ -8,7 +8,7 @@
   - [Mathematics & Aptitude (7)](#mathematics--aptitude-7)
   - [General Knowledge (Bangladesh & World) (8)](#general-knowledge-bangladesh--world-8)
 - [ICT in Society & Governance (24)](#ict-in-society--governance-24)
-- [Hardware Components & BIOS (CMOS Battery) (24)](#hardware-components--bios-cmos-battery-24)
+- [Hardware Components & BIOS (CMOS Battery) (25)](#hardware-components--bios-cmos-battery-25)
 - [Software Types & Classification (17)](#software-types--classification-17)
 - [Data Center Infrastructure & Power Management (10)](#data-center-infrastructure--power-management-10)
 - [Blockchain & Emerging Technologies (8)](#blockchain--emerging-technologies-8)
@@ -4898,7 +4898,7 @@ Answer: E-commerce (electronic commerce) is the buying and selling of goods and 
     - Advantages: wider reach, lower cost, 24/7 availability, easy price comparison, personalisation.
     - Limitations: no physical inspection before buying, delivery delay, payment fraud risk, return difficulties, and dependence on internet access and digital literacy.
 
-## Hardware Components & BIOS (CMOS Battery) (24)
+## Hardware Components & BIOS (CMOS Battery) (25)
 
 1. **Performance of CMOS battery?** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1450 (ET: N/A)]*
 
@@ -5558,6 +5558,35 @@ Answer:
    ![Input and output devices including scanners and specialised readers alongside monitors and printers](images/io-devices-gfg.webp)
 
    ***OMR** (Optical Mark Reader) detects the **presence of a pencil mark** in a fixed position — the MCQ answer sheet. **MICR** (Magnetic Ink Character Recognition) reads **characters printed in magnetic ink** — the row of numbers along the bottom of a cheque, which is why it is used by banks and is very hard to forge. (Diagram: GeeksforGeeks, "Input and Output Devices".)*
+
+25. **What are BIOS and UEFI? Explain their functions, working principles, and key differences. Also, describe the troubleshooting process when a computer fails to boot due to BIOS or UEFI-related issues.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: `BIOS (Basic Input/Output System)` and `UEFI (Unified Extensible Firmware Interface)` are low-level firmware programs stored on the motherboard. They wake up the hardware when you press the power button and hand control over to the operating system.
+
+   Core Functions
+   - **POST (Power-On Self-Test):** Checks essential hardware like CPU, RAM, and keyboard right after power-on and reports errors with beeps or codes.
+   - **Hardware Initialization:** Detects and prepares drives, ports, and memory.
+   - **Bootloading:** Finds a valid OS bootloader on a storage drive and starts the OS.
+
+   Working Principles
+   - **BIOS:** Runs in 16-bit mode, reads the first 512-byte sector called the `MBR (Master Boot Record)` of the boot disk, and launches the OS bootloader.
+   - **UEFI:** Runs in 32-bit or 64-bit mode, reads the `GPT (GUID Partition Table)`, looks inside a dedicated `EFI System Partition (ESP)`, and runs `.efi` boot files directly.
+
+   BIOS vs UEFI
+
+   | Feature | BIOS (Legacy) | UEFI (Modern) |
+   |---|---|---|
+   | Processor Mode | 16-bit mode | 32-bit or 64-bit mode |
+   | Partition Table | MBR (max 2 TB disk, 4 primary partitions) | GPT (supports > 2 TB disks, 128+ partitions) |
+   | Boot Speed | Slower | Much faster |
+   | Interface | Text-only, keyboard only | Graphical UI (GUI), mouse supported |
+   | Security | No built-in boot security | Supports **Secure Boot** to block bootkits |
+
+   Boot Troubleshooting Steps
+   - **"No bootable device found":** Enter firmware setup (`F2`, `Del`, or `F12`), check the **Boot Order**, and make sure **Boot Mode** matches the disk (`UEFI` for GPT disks, `Legacy/CSM` for MBR disks).
+   - **Secure Boot Blocking OS:** Temporarily disable **Secure Boot** if booting a custom or unsigned OS/recovery USB.
+   - **Settings Reset on Every Restart:** Replace the motherboard's dead `CR2032 CMOS battery`.
+   - **Corrupted Firmware:** Use motherboard recovery features like **BIOS Flashback** with a clean USB firmware file.
 
 ## Software Types & Classification (17)
 

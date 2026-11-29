@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 33 subtopics · 566 questions
+**Table of Contents** — 33 subtopics · 568 questions
 
-- [Subnetting & IP Addressing (124)](#subnetting--ip-addressing-124)
-  - [Subnetting & CIDR Calculations (84)](#subnetting--cidr-calculations-84)
+- [Subnetting & IP Addressing (125)](#subnetting--ip-addressing-125)
+  - [Subnetting & CIDR Calculations (85)](#subnetting--cidr-calculations-85)
   - [IP Address Classes & Public/Private Ranges (28)](#ip-address-classes--publicprivate-ranges-28)
   - [IP Addressing Fundamentals & Special Addresses (12)](#ip-addressing-fundamentals--special-addresses-12)
 - [OSI & TCP/IP Reference Model (59)](#osi--tcpip-reference-model-59)
@@ -12,7 +12,7 @@
   - [Off-topic / Misplaced Content (5)](#off-topic--misplaced-content-5)
   - [Networking Protocols & PDU Concepts (4)](#networking-protocols--pdu-concepts-4)
 - [Networking Fundamentals & Terminology (32)](#networking-fundamentals--terminology-32)
-- [Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (25)](#application-layer-protocols--troubleshooting-dns-dhcp-https-25)
+- [Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (26)](#application-layer-protocols--troubleshooting-dns-dhcp-https-26)
 - [Networking Devices (24)](#networking-devices-24)
   - [Networking Devices (Hub, Switch, Router, Bridge, Gateway) (19)](#networking-devices-hub-switch-router-bridge-gateway-19)
   - [Off-topic / Misplaced (4)](#off-topic--misplaced-4)
@@ -58,10 +58,10 @@
 
 ---
 
-## Subnetting & IP Addressing (124)
+## Subnetting & IP Addressing (125)
 
 
-### Subnetting & CIDR Calculations (84)
+### Subnetting & CIDR Calculations (85)
 
 1. An organization is granted the IPv4 network block 14.24.74.0/24 and needs to segment it into two subnets: Subnet A (requires 120 addresses) and Subnet B (requires 60 addresses). Allocating sequentially from the requirement first to maximize remaining address space, state only the Network Address (with its CIDR mask) and the Broadcast Address for both subnets. [SO IT 25-07-2026]
 
@@ -278,6 +278,12 @@ a) What will be the subnet mask and how many hosts belongs to every subnet. b) W
 83. **Given the network 192.168.0.0/24, divide it into 4 equal subnets. For each subnet, find the Network Address, Subnet Mask, Usable IP Range, and Broadcast Address.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
 84. **Design a VLSM subnet scheme for network 10.100.0.0/22 to accommodate subnets for 250 hosts, 120 hosts, and 50 hosts. State the CIDR notation, subnet mask, network address, broadcast address, and usable IP range for each subnet.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+85. **Divide the network 192.168.10.0/24 into four equal-sized subnets and determine the following for each subnet:** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+   - Network address
+   - Subnet mask
+   - Usable host
+   - Broadcast address
 
 ### IP Address Classes & Public/Private Ranges (28)
 
@@ -605,7 +611,7 @@ True Positive (TP) = 560 True Negative (TN) = 330 False Positive (FP) = 60 False
 
 32. **a) Briefly discuss what a computer network means.** *[Ministry of Finance Programmer 2013 compact it 1272 (ET: N/A)]*
 
-## Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (25)
+## Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (26)
 
 1. [http://BSCPL.bd.gov](http://BSCPL.bd.gov) is connected to multiple international ISPs, and users can successfully access other websites, but they are unable to access the [http://BSCPL.bd.gov](http://BSCPL.bd.gov) website. The network uses essential services such as DNS, DHCP, and HTTPS, each performing different functions in the communication process. Identify the roles of DNS, DHCP, and HTTPS, determine which component or configuration could be responsible for this site-specific failure, and explain the possible causes and troubleshooting steps. [BSCCPL AME 21-08-2026 (BUET)]
 
@@ -659,6 +665,8 @@ True Positive (TP) = 560 True Negative (TN) = 330 False Positive (FP) = 60 False
 24. **A system can successfully ping the public DNS IP 8.8.8.8, but cannot access web domains by name (e.g., website URL). What is the exact DNS/network issue, and how would you diagnose and resolve it step-by-step?** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
 25. **A corporate network pool experiences exhaustion due to a high volume of transient guest devices. What lease duration parameters adjustment resolves this?** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+26. **A bank branch can communicate with its local network devices but cannot connect to the central server. Identify the possible causes of the problem and suggest appropriate troubleshooting steps to resolve it.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ## Networking Devices (24)
 

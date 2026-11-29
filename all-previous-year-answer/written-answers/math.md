@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 104 questions
+**Table of Contents** — 15 subtopics · 107 questions
 
-- [Arithmetic & Algebra Problems (19)](#arithmetic--algebra-problems-19)
+- [Arithmetic & Algebra Problems (20)](#arithmetic--algebra-problems-20)
   - [Word Problems (Linear Equations, Ages, Population, Loans) (9)](#word-problems-linear-equations-ages-population-loans-9)
-  - [Algebraic Identities (x + 1/x family) (4)](#algebraic-identities-x--1x-family-4)
+  - [Algebraic Identities (x + 1/x family) (5)](#algebraic-identities-x--1x-family-5)
   - [Surds & Logarithms (3)](#surds--logarithms-3)
   - [Number Series & Sequences (2)](#number-series--sequences-2)
   - [Magic Square (1)](#magic-square-1)
-- [Set Theory & Discrete Math (13)](#set-theory--discrete-math-13)
-  - [Set Theory (7)](#set-theory-7)
+- [Set Theory & Discrete Math (14)](#set-theory--discrete-math-14)
+  - [Set Theory (8)](#set-theory-8)
   - [Propositional & Predicate Logic (6)](#propositional--predicate-logic-6)
 - [Percentage, Profit & Loss, Simple & Compound Interest (12)](#percentage-profit--loss-simple--compound-interest-12)
 - [Basic Arithmetic & Average (11)](#basic-arithmetic--average-11)
@@ -24,7 +24,7 @@
 - [Ratio, Proportion & Mixtures (6)](#ratio-proportion--mixtures-6)
   - [Ratio, Proportion & Mixtures (4)](#ratio-proportion--mixtures-4)
   - [Time & Work (2)](#time--work-2)
-- [Speed, Time, Distance & Boats (4)](#speed-time-distance--boats-4)
+- [Speed, Time, Distance & Boats (5)](#speed-time-distance--boats-5)
 - [Discrete Mathematics & Recurrence Relations (3)](#discrete-mathematics--recurrence-relations-3)
   - [Recurrence Relations (1)](#recurrence-relations-1)
   - [Mathematical Induction (2)](#mathematical-induction-2)
@@ -37,7 +37,7 @@
 
 ---
 
-## Arithmetic & Algebra Problems (19)
+## Arithmetic & Algebra Problems (20)
 
 ### Word Problems (Linear Equations, Ages, Population, Loans) (9)
 
@@ -373,7 +373,7 @@ Answer: *প্রশ্নটির সংখ্যাগুলো (মোট �
      $$s = 3(18) + 6 = 54 + 6 = \mathbf{60\text{ students}}$$
    - Check with Condition 1: $4(18 - 3) = 4 \times 15 = 60$.
 
-### Algebraic Identities (x + 1/x family) (4)
+### Algebraic Identities (x + 1/x family) (5)
 
 1. **If x is an Integer and x + \frac{1}{x} = \frac{17}{4}, then value of x - \frac{1}{x} = ?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 439 (ET: BIBM)]*
 
@@ -527,6 +527,22 @@ Answer: $x^3 + \dfrac{1}{x^3} = \mathbf{0}$।
 - **সাধারণীকরণ:** $x + \dfrac1x = \sqrt3$ হলে $x^3 + \dfrac1{x^3} = 0$ — পরীক্ষায় এটি একটি পরিচিত ‘সুন্দর’ ফল, মুখস্থ রাখলে সময় বাঁচে।
 - একইভাবে $x + \dfrac1x = 1$ হলে $x^3 + \dfrac1{x^3} = 1 - 3 = -2$, আর $x + \dfrac1x = 2$ হলে $x^3 + \dfrac1{x^3} = 8 - 6 = 2$।
 - **সাধারণ ভুল:** $(\sqrt3)^3$-কে $9$ বা $3$ লিখে ফেলা। সঠিক মান $3\sqrt3 \approx 5.196$।
+
+5. **If $a + b + c = 6$ and $a^2 + b^2 + c^2 = 14$, find the value of $(a - b)^2 + (b - c)^2 + (c - a)^2$.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: The value of $(a - b)^2 + (b - c)^2 + (c - a)^2$ is **6**.
+
+   Step-by-Step Solution
+   - **Step 1 — Find $2(ab + bc + ca)$:**
+     - Using the identity $(a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca)$:
+       $$6^2 = 14 + 2(ab + bc + ca)$$
+       $$36 - 14 = 2(ab + bc + ca) \implies 2(ab + bc + ca) = 22$$
+   - **Step 2 — Expand the target expression:**
+     - $(a - b)^2 + (b - c)^2 + (c - a)^2$
+     - $= (a^2 - 2ab + b^2) + (b^2 - 2bc + c^2) + (c^2 - 2ca + a^2)$
+     - $= 2(a^2 + b^2 + c^2) - 2(ab + bc + ca)$
+   - **Step 3 — Substitute the values:**
+     - $= 2(14) - 22 = 28 - 22 = \mathbf{6}$.
 
 ### Surds & Logarithms (3)
 
@@ -773,9 +789,9 @@ Answer: তিন ক্রমের (3 × 3) ম্যাজিক সংখ্
 - অন্য ক্রমের ম্যাজিক সংখ্যা: $n = 4 \to 34$, $n = 5 \to 65$, $n = 6 \to 111$, $n = 7 \to 175$।
 - **সাধারণ ভুল:** সূত্রে $n^2$-এর বদলে $n$ বসিয়ে ফেলা, অথবা ২ দিয়ে ভাগ করতে ভুলে যাওয়া।
 
-## Set Theory & Discrete Math (13)
+## Set Theory & Discrete Math (14)
 
-### Set Theory (7)
+### Set Theory (8)
 
 1. **Given, n(A) = 20, n(B) = 30 and n(A \cup B) = 40 what is n(A \cap B)?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1452 (ET: N/A)]*
 
@@ -1062,6 +1078,25 @@ total families                         : 10
 - **The trick in the wording:** "six families have dogs" means **all** dog-owning families, including those that also own cats. It does **not** mean "dogs only."
 - Why an overlap must exist here: $6 + 4 = 10$ pet-owning slots must fit into only 8 pet-owning families, so at least 2 families are counted twice.
 - **The general template for this question type:** $\text{Total} = \text{only A} + \text{only B} + \text{both} + \text{neither}$.
+
+8. **A class consists of 120 students, of whom 70 take Physics, 55 take Mathematics, and 15 take neither subject. Find the number of students taking both subjects and the probability that a randomly selected student takes exactly one subject.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: **20 students** take both subjects, and the probability that a randomly selected student takes exactly one subject is **$\frac{17}{24}$** (or $\approx 0.7083$).
+
+   Step-by-Step Solution
+   - **Step 1 — Students taking at least one subject:**
+     - Total students $= 120$, and $15$ take neither.
+     - $n(P \cup M) = 120 - 15 = 105$.
+   - **Step 2 — Students taking both subjects:**
+     - Using $n(P \cup M) = n(P) + n(M) - n(P \cap M)$:
+       $$105 = 70 + 55 - n(P \cap M)$$
+       $$n(P \cap M) = 125 - 105 = \mathbf{20\text{ students}}$$
+   - **Step 3 — Students taking exactly one subject:**
+     - Physics only $= 70 - 20 = 50$
+     - Mathematics only $= 55 - 20 = 35$
+     - $\text{Exactly one subject} = 50 + 35 = 85$ *(or $105 - 20 = 85$)*.
+   - **Step 4 — Probability:**
+     - $P(\text{exactly one subject}) = \frac{85}{120} = \mathbf{\frac{17}{24}}$.
 
 ### Propositional & Predicate Logic (6)
 
@@ -3545,7 +3580,7 @@ Answer: ১৮ জন লোক কাজটি **৬ দিনে** শেষ �
 
    Since $\frac{1}{12}$ of the tank fills in $1$ hour, the full tank will be filled in **12 hours**.
 
-## Speed, Time, Distance & Boats (4)
+## Speed, Time, Distance & Boats (5)
 
 1. **A boat travels 15 km upstream and 22 km downstream in 5 hr. find out the speed of the stream.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 312 (ET: BIBM)]*
 
@@ -3721,6 +3756,22 @@ Answer: মোট সময় লাগবে **৪.৫ ঘণ্টা** (৪ 
 - **সরাসরি সূত্র:** সমান দূরত্ব $d$ যাওয়া-আসার মোট সময় $= \dfrac{d}{u+v} + \dfrac{d}{u-v} = \dfrac{2ud}{u^2 - v^2}$। এখানে $\frac{2 \times 15 \times 30}{225-25} = \frac{900}{200} = 4.5$ ঘণ্টা।
 - **সাধারণ ভুল:** দুই গতিবেগের সরল গড় (১৫) নিয়ে $\frac{60}{15} = 4$ ঘণ্টা লিখে ফেলা।
 - **নৌকা স্রোতের চেয়ে ধীর হলে** ($u \le v$) প্রতিকূলে এগোনোই সম্ভব নয় — উত্তরে এটি যাচাই করে নিন।
+
+5. **A car A starts travelling from a certain point at 8:00 AM with a speed of 60 km/h. Another car B starts from the same point in the same direction at 9:30 AM with a speed of 80 km/h. At what time will car B catch up with car A?** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: Car B will catch up with Car A at **2:00 PM**.
+
+   Step-by-Step Solution
+   - **Step 1 — Find the head start of Car A:**
+     - Car A starts at `8:00 AM` and Car B starts at `9:30 AM`, so Car A travels alone for $1\text{ hour } 30\text{ minutes} = 1.5\text{ hours}$.
+     - $\text{Distance covered by Car A} = 60\text{ km/h} \times 1.5\text{ h} = 90\text{ km}$.
+   - **Step 2 — Find the relative speed:**
+     - Since both cars move in the same direction, Car B closes the gap at:
+       $$\text{Relative speed} = 80 - 60 = 20\text{ km/h}$$
+   - **Step 3 — Find the time for Car B to catch up:**
+     - $\text{Time} = \frac{\text{Gap}}{\text{Relative speed}} = \frac{90}{20} = 4.5\text{ hours} = 4\text{ hours } 30\text{ minutes}$.
+   - **Step 4 — Add to Car B's start time:**
+     - $9:30\text{ AM} + 4\text{ hours } 30\text{ minutes} = \mathbf{2:00\text{ PM}}$.
 
 ## Discrete Mathematics & Recurrence Relations (3)
 

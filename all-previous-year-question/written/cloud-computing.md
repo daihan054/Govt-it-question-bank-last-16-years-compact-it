@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 9 subtopics · 39 questions
+**Table of Contents** — 9 subtopics · 42 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Cloud Service Models](#cloud-service-models-13) | 13 |
-| 2 | [Virtualization & Containers (VM vs Container)](#virtualization--containers-vm-vs-container-8) | 8 |
-| 3 | [Cloud Storage & Fundamentals](#cloud-storage--fundamentals-6) | 6 |
+| 1 | [Cloud Service Models](#cloud-service-models-14) | 14 |
+| 2 | [Virtualization & Containers (VM vs Container)](#virtualization--containers-vm-vs-container-9) | 9 |
+| 3 | [Cloud Storage & Fundamentals](#cloud-storage--fundamentals-7) | 7 |
 | 4 | [Cluster, Grid & Distributed Computing](#cluster-grid--distributed-computing-4) | 4 |
 | 5 | [Scalability (Horizontal & Vertical Scaling)](#scalability-horizontal--vertical-scaling-3) | 3 |
 | 6 | [Edge Computing & Fog Computing](#edge-computing--fog-computing-2) | 2 |
@@ -17,7 +17,7 @@
 
 ---
 
-## Cloud Service Models (13)
+## Cloud Service Models (14)
 
 1. A startup company wants to launch a new web application. They do not want to manage any underlying hardware, operating systems, or even the runtime environment; they only want to focus on writing and deploying their code. Based on your understanding of Cloud Service Models, which model (IaaS, PaaS, or SaaS) is most appropriate for them? Provide two real-world examples of platforms that provide this specific type of service. [SO IT 25-07-2026]
 
@@ -50,7 +50,9 @@
 
 13. **What is cloud computing? Mention five advantages threat of cloud computing. Describe IaaS, PaaS and SaaS.** *[Combined 3 Banks Assistant Programmer 2018 compact it 1196 (ET: N/A)]*
 
-## Virtualization & Containers (VM vs Container) (8)
+14. **Define Cloud Computing. Explain its major service models and discuss their applications and potential uses in the banking sector.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+## Virtualization & Containers (VM vs Container) (9)
 
 1. VM vs Container in Submarine Cable Network: [BSCCPL AME 21-08-2026 (BUET)] A national submarine cable landing station provides international connectivity to several organizations. The organization wants to deploy DNS, Web, Database, Monitoring, and Network Management services on a shared physical server. The network administrator is considering two approaches:
 Approach A: Deploy each service in a separate Virtual Machine.
@@ -71,7 +73,9 @@ A submarine cable connects Bangladesh to an international data center. At the ca
 
 8. **Explain Type 1 and Type 2 hypervisors in virtual machine operating system with figure.** *[Agrani Bank Ltd. Senior Officer (IT) 2017 compact it 1220 (ET: N/A)]*
 
-## Cloud Storage & Fundamentals (6)
+9. **Define Virtualization. Describe the working principles of Type 1 and Type 2 Hypervisors with examples.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+## Cloud Storage & Fundamentals (7)
 
 1. What is cloud computing? Why is it used? State the difference between cloud storage and traditional storage. *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
 
@@ -84,6 +88,8 @@ A submarine cable connects Bangladesh to an international data center. At the ca
 5. **What is Cloud Computing? Write its adventages and Disadventages?** *[NPCBL Junior Assistant Manager (ICT) 2022 compact it 642 (ET: BUET)]*
 
 6. **Describe the cloud base database briefly.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 677 (ET: N/A)]*
+
+7. **A server processes 2 million requests per day, with each request generating 1 KB of data. An additional 20% storage overhead is required for metadata and indexing. If the system maintains 3 copies of the data for redundancy, calculate the total storage capacity required to store the data for 30 days.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ## Cluster, Grid & Distributed Computing (4)
 

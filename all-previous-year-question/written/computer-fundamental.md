@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 208 questions
+**Table of Contents** — 10 subtopics · 209 questions
 
 - [Computer Fundamentals & Acronyms (114)](#computer-fundamentals--acronyms-114)
   - [Computer Fundamentals & Acronyms (80)](#computer-fundamentals--acronyms-80)
@@ -8,7 +8,7 @@
   - [Mathematics & Aptitude (7)](#mathematics--aptitude-7)
   - [General Knowledge (Bangladesh & World) (8)](#general-knowledge-bangladesh--world-8)
 - [ICT in Society & Governance (24)](#ict-in-society--governance-24)
-- [Hardware Components & BIOS (CMOS Battery) (24)](#hardware-components--bios-cmos-battery-24)
+- [Hardware Components & BIOS (CMOS Battery) (25)](#hardware-components--bios-cmos-battery-25)
 - [Software Types & Classification (17)](#software-types--classification-17)
 - [Data Center Infrastructure & Power Management (10)](#data-center-infrastructure--power-management-10)
 - [Blockchain & Emerging Technologies (8)](#blockchain--emerging-technologies-8)
@@ -376,7 +376,7 @@ a) Write a funtcion using any language that calculates a person tax. b) If three
 
 24. **What is E-Commerce? What are the types of E-commerce?** *[NESCO Assistant Manager (MIS & ICT) 2018 compact it 1177 (ET: N/A)]*
 
-## Hardware Components & BIOS (CMOS Battery) (24)
+## Hardware Components & BIOS (CMOS Battery) (25)
 
 1. **Performance of CMOS battery?** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1450 (ET: N/A)]*
 
@@ -425,6 +425,8 @@ a) Write a funtcion using any language that calculates a person tax. b) If three
 23. **Suppose you are entering data into computer but facing some problem with your monitor. You need to buy a new monitor. What factor should you consider in case of monitor?** *[Bangladesh Bank Assistant Maintenance Engineer 2016 compact it 1263 (ET: N/A)]*
 
 24. **Distinguish between OMR and MICR.** *[Bangladesh Bank Assistant Maintenance Engineer 2016 compact it 1263 (ET: N/A)]*
+
+25. **What are BIOS and UEFI? Explain their functions, working principles, and key differences. Also, describe the troubleshooting process when a computer fails to boot due to BIOS or UEFI-related issues.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ## Software Types & Classification (17)
 

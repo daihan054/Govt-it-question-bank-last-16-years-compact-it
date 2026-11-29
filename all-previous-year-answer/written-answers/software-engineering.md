@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 158 questions
+**Table of Contents** — 15 subtopics · 159 questions
 
 - [SDLC Phases & Models (48)](#sdlc-phases--models-48)
 - [Software Testing & Evaluation (42)](#software-testing--evaluation-42)
 - [UML Diagrams (Class, Use Case, Sequence) (14)](#uml-diagrams-class-use-case-sequence-14)
 - [Software Architecture & Design Patterns (MVC) (13)](#software-architecture--design-patterns-mvc-13)
 - [Software Requirements Engineering (10)](#software-requirements-engineering-10)
-- [Software Project Management & Organization (9)](#software-project-management--organization-9)
+- [Software Project Management & Organization (10)](#software-project-management--organization-10)
   - [Project Management & Team Leadership (7)](#project-management--team-leadership-7)
-  - [Version Control & Software Maintenance (2)](#version-control--software-maintenance-2)
+  - [Version Control & Software Maintenance (3)](#version-control--software-maintenance-3)
 - [Software Design Principles (Coupling & Cohesion) (5)](#software-design-principles-coupling--cohesion-5)
   - [Software Design Principles (4)](#software-design-principles-4)
   - [UI Design Mistakes (1)](#ui-design-mistakes-1)
@@ -7028,7 +7028,7 @@ Answer: (Answered in English, as required for IT topics.) "Feasibility analysis"
    - The output is a **feasibility report**, and its most important line is the **recommendation**, not the analysis.
    - A common mistake is studying only technical feasibility. A system that *can* be built is useless if nobody will use it or if it costs more than it saves.
 
-## Software Project Management & Organization (9)
+## Software Project Management & Organization (10)
 
 ### Project Management & Team Leadership (7)
 
@@ -7298,7 +7298,7 @@ Answer: Read as: **the advantages and disadvantages of selecting candidates on t
    - Keep the structure: pros, cons, then a balanced recommendation. An answer that only attacks degrees, or only defends them, loses marks.
    - For public-sector recruitment in Bangladesh the qualification requirement is usually **fixed by the recruitment rules**, so the practical advice is to add a work-sample test *after* the qualification filter, not to replace it.
 
-### Version Control & Software Maintenance (2)
+### Version Control & Software Maintenance (3)
 
 1. **a) What is conflict in git? How to resolve it?** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1032 (ET: BUET)]*
 
@@ -7389,6 +7389,24 @@ Answer:
    - A **hotfix** is a patch released immediately, outside the normal schedule, usually for a production-stopping or security problem.
    - A **service pack** sits between the two: a bundle of many patches, sometimes with small feature additions, but not a new version.
    - Practical rule: **apply security patches at once; plan upgrades.** A patch is low risk and high urgency; an upgrade is the opposite.
+
+3. **What is Software Maintenance? Discuss its four major types: Corrective, Adaptive, Perfective, and Preventive Maintenance with appropriate examples.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: `Software Maintenance` is the process of updating, fixing, and improving software after it has been delivered to users. Its goal is to keep the system bug-free, compatible with new environments, and useful as business needs change.
+
+   ![Diagram showing the four types of software maintenance: Corrective, Adaptive, Perfective, and Preventive](images/software-maintenance-gfg.webp)
+
+   *The four categories of software maintenance. (Diagram: GeeksforGeeks, "Software Maintenance".)*
+
+   Four Major Types of Software Maintenance
+   - **1. Corrective Maintenance:** Fixing bugs, errors, or crashes discovered after the software goes live.
+     - *Example:* Fixing a bug in a banking app that miscalculates interest or crashes when submitting a fund transfer.
+   - **2. Adaptive Maintenance:** Updating software so it keeps working when the external environment changes (new OS, hardware, database, or government rules).
+     - *Example:* Updating a mobile banking app to support a new Android/iOS version or new Bangladesh Bank tax rules.
+   - **3. Perfective Maintenance:** Adding new features or improving speed, usability, and UI based on user feedback.
+     - *Example:* Adding QR-code payment support or speeding up slow account-statement queries.
+   - **4. Preventive Maintenance:** Cleaning up code and fixing hidden weaknesses *before* they cause future failures.
+     - *Example:* Refactoring messy legacy code, updating outdated libraries, and improving documentation so future changes are safer.
 
 ## Software Design Principles (Coupling & Cohesion) (5)
 

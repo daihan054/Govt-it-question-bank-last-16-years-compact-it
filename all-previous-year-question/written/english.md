@@ -1,9 +1,9 @@
 <!-- TOC START -->
-**Table of Contents** — 8 subtopics · 118 questions
+**Table of Contents** — 8 subtopics · 119 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Focus Writing](#focus-writing-40) | 40 |
+| 1 | [Focus Writing](#focus-writing-41) | 41 |
 | 2 | [English Grammar](#english-grammar-30) | 30 |
 | 3 | [Translation](#translation-20) | 20 |
 | 4 | [Idioms & Phrases](#idioms--phrases-9) | 9 |
@@ -16,7 +16,7 @@
 
 ---
 
-## Focus Writing (40)
+## Focus Writing (41)
 
 1. Focus Writing in English: "The Role of Sustainable Banking in Achieving the UN Sustainable Development Goals (SDGs) in Bangladesh." *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
 
@@ -99,6 +99,8 @@
 39. **Discuss the opportunities, employment prospects, and side effects of social media.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
 40. **Write an essay on: Job prospects in the age of Artificial Intelligence** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+41. **Write an essay on: Impacts of Cashless Society** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ## English Grammar (30)
 

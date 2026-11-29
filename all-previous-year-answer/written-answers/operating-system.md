@@ -1,9 +1,9 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 218 questions
+**Table of Contents** — 15 subtopics · 220 questions
 
 - [Linux / Unix Commands & Administration (53)](#linux--unix-commands--administration-53)
 - [CPU Scheduling Algorithms (27)](#cpu-scheduling-algorithms-27)
-- [OS Concepts & System Software (24)](#os-concepts--system-software-24)
+- [OS Concepts & System Software (25)](#os-concepts--system-software-25)
 - [Deadlock & Resource Allocation (24)](#deadlock--resource-allocation-24)
 - [Memory Management & Paging (18)](#memory-management--paging-18)
 - [Virtual Memory & Page Replacement (Thrashing) (16)](#virtual-memory--page-replacement-thrashing-16)
@@ -15,7 +15,7 @@
   - [Hardware & Microprocessor Comparisons (3)](#hardware--microprocessor-comparisons-3)
   - [Software Engineering Challenges (1)](#software-engineering-challenges-1)
 - [CPU Scheduling (6)](#cpu-scheduling-6)
-- [Windows & System Administration (5)](#windows--system-administration-5)
+- [Windows & System Administration (6)](#windows--system-administration-6)
 - [Process Synchronization & Concurrency (4)](#process-synchronization--concurrency-4)
 - [Deadlock & Concurrency Control (2)](#deadlock--concurrency-control-2)
 - [Linux, Shell & System Commands (1)](#linux-shell--system-commands-1)
@@ -6131,7 +6131,7 @@ Answer:
     - Average turnaround time = (2 + 6 + 12 + 20) / 4 = 40 / 4 = 10 ms
     - SJF gives the minimum possible average waiting time for this set, which is why it is called optimal; the cost is that a long job like P3 can starve if short jobs keep arriving.
 
-## OS Concepts & System Software (24)
+## OS Concepts & System Software (25)
 
 1. **Difference Between Firmware and OS.** *[BEPRC Assistant Programmer 08.08.2026 (ET: N/A)]*
 
@@ -7178,6 +7178,23 @@ Answer:
    ![The main functions of an operating system: process management, memory management, file management, device management, security and user interface](images/os-functions-gfg.webp)
 
    *Six functions worth listing: **process management** (creation, scheduling, termination), **memory management** (allocation, paging, protection), **file management** (storage, directories, access rights), **device management** (drivers, buffering, spooling), **security and protection**, and the **user interface**. (Diagram: GeeksforGeeks, "Functions of Operating System".)*
+
+25. **Differentiate between Multitasking, Multiprogramming, Multithreading, and Multiprocessing in an Operating System with suitable examples.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: These four OS concepts all aim to get more work done in less time, but they operate at different levels: **Multiprogramming** keeps one CPU busy during I/O waits, **Multitasking** shares one CPU rapidly among user apps, **Multithreading** splits one app into concurrent threads, and **Multiprocessing** uses multiple CPUs/cores at the exact same time.
+
+   Detailed Explanation with Examples
+   - **Multiprogramming:** Loads multiple programs into RAM at once. When one program waits for slow I/O (like reading a disk), the OS switches the CPU to another program so the CPU never sits idle. *Example:* Running a batch payroll calculation while another job waits for a printer.
+   - **Multitasking (Time-Sharing):** Gives each running program a tiny time slice (`time quantum`) and switches rapidly on a single CPU, creating the illusion that all apps run together. *Example:* Listening to music while typing in Word and browsing Chrome on a single-core machine.
+   - **Multithreading:** Splits a single process into smaller independent `threads` that share the same memory space, making tasks inside one app faster. *Example:* In a web browser, one thread renders the page while another thread downloads a file.
+   - **Multiprocessing:** Uses two or more physical CPUs or CPU cores so multiple processes run **truly in parallel** at the exact same instant. *Example:* A quad-core bank server running database queries on Core 1, encryption on Core 2, and logging on Core 3 simultaneously.
+
+   | Feature | Multiprogramming | Multitasking | Multithreading | Multiprocessing |
+   |---|---|---|---|---|
+   | Main Goal | Maximize CPU use | Fast user response | Speed inside one app | True parallel speed |
+   | CPUs Needed | 1 CPU | 1 CPU | 1 or more CPUs | 2+ CPUs / cores |
+   | Memory Space | Separate per program | Separate per process | Shared inside process | Separate per process |
+   | Switch Trigger | When a job waits for I/O | Fixed small time slice | OS/thread scheduler | Runs simultaneously |
 
 ## Deadlock & Resource Allocation (24)
 
@@ -12576,7 +12593,7 @@ Answer:
    - লক্ষ্যগুলো পরস্পরবিরোধী — CPU ব্যবহার ১০০% করতে চাইলে response time খারাপ হয়; throughput বাড়াতে ছোট কাজ আগে দিলে বড় কাজ starve করে। তাই **কোনো একটি অ্যালগরিদম সব ক্ষেত্রে সেরা নয়**।
    - **Starvation-এর সমাধান হলো `ageing`** — যে প্রসেস যত বেশিক্ষণ অপেক্ষা করছে, তার অগ্রাধিকার ধীরে ধীরে বাড়িয়ে দেওয়া।
 
-## Windows & System Administration (5)
+## Windows & System Administration (6)
 
 1. **How to check the IP address in the Windows Command Prompt?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
 
@@ -12814,6 +12831,22 @@ Answer:
    Points to note
    - The practical rule of thumb: **under about 10 computers, a workgroup is fine; above that, a domain pays for itself.** The cost of a domain is a Windows Server licence and an administrator; the cost of a workgroup is repeated manual work that grows with every machine.
    - A third option exists on modern Windows — **Azure AD / Microsoft Entra ID**, which gives domain-style central management from the cloud without an on-site server.
+
+6. **What is Active Directory? Mention its major components and explain its working process in a bank.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: `Active Directory (AD)` is a centralized directory service developed by Microsoft for Windows networks. It acts like a secure digital phonebook and security guard that stores information about users, computers, printers, and groups, and controls who can log in and what resources they can access.
+
+   Major Components of Active Directory
+   - **Domain Controller (DC):** The main server running AD that stores the directory database (`NTDS.DIT`), checks user logins, and enforces security rules.
+   - **Objects:** Individual items inside AD, such as employee accounts, teller PCs, ATM servers, and printers.
+   - **Organizational Units (OUs):** Folders inside a domain used to group objects (e.g., `Branch-Staff`, `IT-Admins`) so policies can be applied cleanly.
+   - **Domain, Tree, and Forest:** A `Domain` is a group of objects sharing one security boundary; a `Tree` is connected domains sharing a name; a `Forest` is the top-level container holding one or more trees.
+   - **Group Policy Object (GPO):** Rules pushed automatically to users and computers (e.g., password complexity, screen lock time, USB port blocking).
+
+   How Active Directory Works in a Bank
+   - **1. Centralized Login (Authentication):** When a bank teller turns on a PC and enters their username and password, the PC uses `DNS` to find the nearest `Domain Controller` and verifies the login using the `Kerberos` protocol (issuing a secure ticket instead of sending raw passwords repeatedly).
+   - **2. Role-Based Access (Authorization):** Once logged in, AD checks the employee's security group—so a teller can open teller software, while only IT admins can access server rooms or core database tools.
+   - **3. Policy Enforcement & Branch Replication:** GPOs automatically lock idle screens and block unauthorized USB drives across all branches. Changes made on the head-office DC (like disabling an employee's account when they resign) replicate automatically to branch DCs (often `Read-Only Domain Controllers` for branch security).
 
 ## Process Synchronization & Concurrency (4)
 

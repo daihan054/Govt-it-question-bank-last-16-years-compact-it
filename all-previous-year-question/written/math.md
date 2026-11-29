@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 104 questions
+**Table of Contents** — 15 subtopics · 107 questions
 
-- [Arithmetic & Algebra Problems (19)](#arithmetic--algebra-problems-19)
+- [Arithmetic & Algebra Problems (20)](#arithmetic--algebra-problems-20)
   - [Word Problems (Linear Equations, Ages, Population, Loans) (9)](#word-problems-linear-equations-ages-population-loans-9)
-  - [Algebraic Identities (x + 1/x family) (4)](#algebraic-identities-x--1x-family-4)
+  - [Algebraic Identities (x + 1/x family) (5)](#algebraic-identities-x--1x-family-5)
   - [Surds & Logarithms (3)](#surds--logarithms-3)
   - [Number Series & Sequences (2)](#number-series--sequences-2)
   - [Magic Square (1)](#magic-square-1)
-- [Set Theory & Discrete Math (13)](#set-theory--discrete-math-13)
-  - [Set Theory (7)](#set-theory-7)
+- [Set Theory & Discrete Math (14)](#set-theory--discrete-math-14)
+  - [Set Theory (8)](#set-theory-8)
   - [Propositional & Predicate Logic (6)](#propositional--predicate-logic-6)
 - [Percentage, Profit & Loss, Simple & Compound Interest (12)](#percentage-profit--loss-simple--compound-interest-12)
 - [Basic Arithmetic & Average (11)](#basic-arithmetic--average-11)
@@ -24,7 +24,7 @@
 - [Ratio, Proportion & Mixtures (6)](#ratio-proportion--mixtures-6)
   - [Ratio, Proportion & Mixtures (4)](#ratio-proportion--mixtures-4)
   - [Time & Work (2)](#time--work-2)
-- [Speed, Time, Distance & Boats (4)](#speed-time-distance--boats-4)
+- [Speed, Time, Distance & Boats (5)](#speed-time-distance--boats-5)
 - [Discrete Mathematics & Recurrence Relations (3)](#discrete-mathematics--recurrence-relations-3)
   - [Recurrence Relations (1)](#recurrence-relations-1)
   - [Mathematical Induction (2)](#mathematical-induction-2)
@@ -37,7 +37,7 @@
 
 ---
 
-## Arithmetic & Algebra Problems (19)
+## Arithmetic & Algebra Problems (20)
 
 ### Word Problems (Linear Equations, Ages, Population, Loans) (9)
 
@@ -59,7 +59,7 @@
 
 9. **In a class, if 4 students sit on each bench, then 3 benches remain empty. But if 3 students sit on each bench, then 6 students have to stand. What is the total number of students in the class?** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
-### Algebraic Identities (x + 1/x family) (4)
+### Algebraic Identities (x + 1/x family) (5)
 
 1. **If x is an Integer and x + \frac{1}{x} = \frac{17}{4}, then value of x - \frac{1}{x} = ?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 439 (ET: BIBM)]*
 
@@ -68,6 +68,8 @@
 3. **২. x + \frac{1}{x} = 4 হলে, x^2 + \frac{1}{x^2} এর মান কত?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 943 (ET: N/A)]*
 
 4. **২. x + \frac{1}{x} = \sqrt{3} হলে x^3 + \frac{1}{x^3} এর মান কত?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
+
+5. **If $a + b + c = 6$ and $a^2 + b^2 + c^2 = 14$, find the value of $(a - b)^2 + (b - c)^2 + (c - a)^2$.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ### Surds & Logarithms (3)
 
@@ -87,9 +89,9 @@
 
 1. **তিন ক্রমের ম্যাজিক সংখ্যা কোনটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1368 (ET: BUET)]*
 
-## Set Theory & Discrete Math (13)
+## Set Theory & Discrete Math (14)
 
-### Set Theory (7)
+### Set Theory (8)
 
 1. **Given, n(A) = 20, n(B) = 30 and n(A \cup B) = 40 what is n(A \cap B)?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1452 (ET: N/A)]*
 
@@ -104,6 +106,8 @@
 6. **(খ) যদি A-B = \{1, 5, 7, 8\}, B-A = \{2, 10\} এবং A \cap B = \{3, 6, 9\} হয়, তবে A, B Set এর মান কত?** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 779 (ET: N/A)]*
 
 7. **(a) Out of ten families, six families have dogs, four have cats and two have neither cats nor dogs. Find the number of families that have both cats and dogs?** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 806 (ET: N/A)]*
+
+8. **A class consists of 120 students, of whom 70 take Physics, 55 take Mathematics, and 15 take neither subject. Find the number of students taking both subjects and the probability that a randomly selected student takes exactly one subject.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ### Propositional & Predicate Logic (6)
 
@@ -260,7 +264,7 @@ a. Find the probability of total failure. b. Find the probability that a failed 
 
 2. **Pipe A can fill a tank in 10 hours and pipe B in 15 hours. Pipe C can empty the full tank in 12 hours. If all three are opened together, how long will it take to fill the tank?** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
-## Speed, Time, Distance & Boats (4)
+## Speed, Time, Distance & Boats (5)
 
 1. **A boat travels 15 km upstream and 22 km downstream in 5 hr. find out the speed of the stream.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 312 (ET: BIBM)]*
 
@@ -269,6 +273,8 @@ a. Find the probability of total failure. b. Find the probability that a failed 
 3. **An aeroplane started 30 minutes later than the scheduled time from a place 1500 km away from its destination. To reach the destination at the scheduled time the pilot had to increase the speed by 250 km/h. What was the speed of the aeroplane per hour during the journey?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 559 (ET: BIBM)]*
 
 4. **নৌকার গতিবেগ ঘন্টায় ১৫কিমি ও স্রোতের গতিবেগ ঘন্টায় ৫কিমি। ৩০কিমি গিয়ে ফিরে আসতে মোট সময় কত?** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 923 (ET: N/A)]*
+
+5. **A car A starts travelling from a certain point at 8:00 AM with a speed of 60 km/h. Another car B starts from the same point in the same direction at 9:30 AM with a speed of 80 km/h. At what time will car B catch up with car A?** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ## Discrete Mathematics & Recurrence Relations (3)
 

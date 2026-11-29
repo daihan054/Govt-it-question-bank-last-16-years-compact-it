@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 20 subtopics · 314 questions
+**Table of Contents** — 20 subtopics · 315 questions
 
 - [SQL Queries (99)](#sql-queries-99)
   - [SQL Query Writing Practice (85)](#sql-query-writing-practice-85)
@@ -16,7 +16,7 @@
   - [Normalization Concepts (1NF/2NF/3NF/BCNF, Functional Dependency) (22)](#normalization-concepts-1nf2nf3nfbcnf-functional-dependency-22)
   - [Off-topic / Misplaced (duplicate ER-diagram question) (1)](#off-topic--misplaced-duplicate-er-diagram-question-1)
 - [SQL Commands (DDL, DML, DCL, TCL) (19)](#sql-commands-ddl-dml-dcl-tcl-19)
-- [Transaction Management & ACID Properties (16)](#transaction-management--acid-properties-16)
+- [Transaction Management & ACID Properties (17)](#transaction-management--acid-properties-17)
 - [Relational Data Model & ER Relationships (14)](#relational-data-model--er-relationships-14)
 - [Indexing & Query Optimization (B-Tree, B+ Tree) (10)](#indexing--query-optimization-b-tree-b-tree-10)
 - [Data Warehousing, Data Mining & Business Intelligence (9)](#data-warehousing-data-mining--business-intelligence-9)
@@ -848,7 +848,7 @@ SELECT *FROM students ORDER BY ID, NAME DESC
 
 19. **Explain the distinct filtering behaviors of a WHERE clause versus a HAVING clause within a SQL statement containing an aggregate execution layout.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
-## Transaction Management & ACID Properties (16)
+## Transaction Management & ACID Properties (17)
 
 1. **Explain the concept of ACID properties in a database transaction. Describe how each property—Atomicity, Consistency, Isolation, and Durability—ensures the reliability and integrity of a database system.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1425 (ET: E-Zone)]*
 
@@ -881,6 +881,8 @@ SELECT *FROM students ORDER BY ID, NAME DESC
 15. **Explain ACID properties in the context of database transactions.** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 221-222]]*
 
 16. **Explain the ACID properties of database transactions.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+17. **A banking transaction debits money from one account but fails to credit it to the recipient's account. Which ACID property is violated, and how can the database system handle this situation to ensure transaction consistency?** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ## Relational Data Model & ER Relationships (14)
 

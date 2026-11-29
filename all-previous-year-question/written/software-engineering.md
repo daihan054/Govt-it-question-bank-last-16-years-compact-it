@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 158 questions
+**Table of Contents** — 15 subtopics · 159 questions
 
 - [SDLC Phases & Models (48)](#sdlc-phases--models-48)
 - [Software Testing & Evaluation (42)](#software-testing--evaluation-42)
 - [UML Diagrams (Class, Use Case, Sequence) (14)](#uml-diagrams-class-use-case-sequence-14)
 - [Software Architecture & Design Patterns (MVC) (13)](#software-architecture--design-patterns-mvc-13)
 - [Software Requirements Engineering (10)](#software-requirements-engineering-10)
-- [Software Project Management & Organization (9)](#software-project-management--organization-9)
+- [Software Project Management & Organization (10)](#software-project-management--organization-10)
   - [Project Management & Team Leadership (7)](#project-management--team-leadership-7)
-  - [Version Control & Software Maintenance (2)](#version-control--software-maintenance-2)
+  - [Version Control & Software Maintenance (3)](#version-control--software-maintenance-3)
 - [Software Design Principles (Coupling & Cohesion) (5)](#software-design-principles-coupling--cohesion-5)
   - [Software Design Principles (4)](#software-design-principles-4)
   - [UI Design Mistakes (1)](#ui-design-mistakes-1)
@@ -321,7 +321,7 @@
 
 10. **(খ) Feasibility Analysis এর বিভিন্ন ধাপসমূহের সংক্ষিপ্ত বিবরণ দিন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1087 (ET: N/A)]*
 
-## Software Project Management & Organization (9)
+## Software Project Management & Organization (10)
 
 ### Project Management & Team Leadership (7)
 
@@ -339,11 +339,13 @@
 
 7. **Write down pros and cons over qualification candidate.** *[NESCO Manager (Software) 2018 compact it 1210-1211 (ET: N/A)]*
 
-### Version Control & Software Maintenance (2)
+### Version Control & Software Maintenance (3)
 
 1. **a) What is conflict in git? How to resolve it?** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1032 (ET: BUET)]*
 
 2. **b) Write down the difference between Patch and Upgrade.** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1032 (ET: BUET)]*
+
+3. **What is Software Maintenance? Discuss its four major types: Corrective, Adaptive, Perfective, and Preventive Maintenance with appropriate examples.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ## Software Design Principles (Coupling & Cohesion) (5)
 

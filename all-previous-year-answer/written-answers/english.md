@@ -1,9 +1,9 @@
 <!-- TOC START -->
-**Table of Contents** — 8 subtopics · 118 questions
+**Table of Contents** — 8 subtopics · 119 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Focus Writing](#focus-writing-40) | 40 |
+| 1 | [Focus Writing](#focus-writing-41) | 41 |
 | 2 | [English Grammar](#english-grammar-30) | 30 |
 | 3 | [Translation](#translation-20) | 20 |
 | 4 | [Idioms & Phrases](#idioms--phrases-9) | 9 |
@@ -16,7 +16,7 @@
 
 ---
 
-## Focus Writing (40)
+## Focus Writing (41)
 
 1. **Focus Writing in English: "The Role of Sustainable Banking in Achieving the UN Sustainable Development Goals (SDGs) in Bangladesh."** *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
 
@@ -1657,6 +1657,20 @@ visible immediately.
    To succeed in this new era, continuous learning and reskilling are essential. Job seekers must pair strong core skills—such as problem-solving, communication, and domain knowledge—with practical AI literacy. Governments and universities also play a vital role by updating curricula and offering technical training.
 
    In conclusion, the age of Artificial Intelligence does not mean the end of human employment. Those who adapt, learn to work alongside AI, and focus on uniquely human strengths will find stronger and more rewarding career prospects than ever before.
+
+41. **Write an essay on: Impacts of Cashless Society** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer:
+
+   **Impacts of Cashless Society**
+
+   A cashless society is an economy where financial transactions are carried out digitally—using mobile banking, debit and credit cards, QR codes, and online transfers—instead of physical banknotes and coins. With the rapid growth of smartphones, internet banking, and services like bKash, Nagad, and Bangla QR, Bangladesh and the rest of the world are moving steadily toward cashless payments.
+
+   This shift brings major benefits to both citizens and the economy. First, digital payments are fast and convenient; people can pay utility bills, buy groceries, and transfer money in seconds from home. Second, a cashless system improves transparency. Because every digital transaction leaves a clear electronic record, it helps reduce corruption, tax evasion, and money laundering. Third, banks and governments save huge sums of money that would otherwise be spent printing, transporting, and securing paper currency.
+
+   However, moving away from cash also creates serious challenges. Cybersecurity risks—such as phishing, account hacking, and digital fraud—can hurt users if strong security measures are missing. Moreover, people in rural areas, elderly citizens, and those without smartphones or reliable internet may feel excluded from the financial system. Technical outages or server downtime can also temporarily halt everyday trade.
+
+   To build a safe and inclusive cashless society, strong cybersecurity, low transaction fees, reliable internet access, and widespread financial literacy are essential. When handled carefully, a cashless economy makes financial services faster, cleaner, and more accessible for everyone.
 
 ## English Grammar (30)
 

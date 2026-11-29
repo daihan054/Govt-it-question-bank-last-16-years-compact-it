@@ -1,17 +1,17 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 206 questions
+**Table of Contents** — 15 subtopics · 209 questions
 
 - [Social Engineering & Cyber Attacks (35)](#social-engineering--cyber-attacks-35)
   - [Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (21)](#network--infrastructure-attacks-mitm-spoofing-dosddos-macdnsdhcp-attacks-21)
   - [Cyber Attack Overview & Classification (10)](#cyber-attack-overview--classification-10)
   - [Social Engineering Attacks (Phishing & Pharming) (4)](#social-engineering-attacks-phishing--pharming-4)
 - [Cryptography (31)](#cryptography-31)
-- [Firewalls & Network Defense (21)](#firewalls--network-defense-21)
+- [Firewalls & Network Defense (22)](#firewalls--network-defense-22)
 - [Malware & Security Threats (21)](#malware--security-threats-21)
 - [Web Security Vulnerabilities (21)](#web-security-vulnerabilities-21)
-- [Authentication & Access Control (16)](#authentication--access-control-16)
+- [Authentication & Access Control (17)](#authentication--access-control-17)
   - [Two-Factor / Multi-Factor Authentication (8)](#two-factor--multi-factor-authentication-8)
-  - [Digital Signatures & Certificates (6)](#digital-signatures--certificates-6)
+  - [Digital Signatures & Certificates (7)](#digital-signatures--certificates-7)
   - [Other (LDAP, Password Protection) (2)](#other-ldap-password-protection-2)
 - [Cryptography & Network Security (14)](#cryptography--network-security-14)
   - [GK / English Essay Questions (Off-topic) (6)](#gk--english-essay-questions-off-topic-6)
@@ -21,7 +21,7 @@
 - [Security Protocols (SSL/TLS, HTTPS) (12)](#security-protocols-ssltls-https-12)
 - [Cyber Crime & Security (10)](#cyber-crime--security-10)
 - [Security Principles (CIA Triad) (9)](#security-principles-cia-triad-9)
-- [VPN & Tunneling Protocols (IPsec, SSL VPN) (6)](#vpn--tunneling-protocols-ipsec-ssl-vpn-6)
+- [VPN & Tunneling Protocols (IPsec, SSL VPN) (7)](#vpn--tunneling-protocols-ipsec-ssl-vpn-7)
 - [Critical Information Infrastructure (CII) & Cyber Governance (3)](#critical-information-infrastructure-cii--cyber-governance-3)
 - [Cryptography & Network Security Scenarios (3)](#cryptography--network-security-scenarios-3)
 - [Email & Messaging Security (Spam, Phishing) (3)](#email--messaging-security-spam-phishing-3)
@@ -2346,7 +2346,7 @@ Answer: A digital signature is a cryptographic value attached to a digital docum
 
    *It proves three things at once. **Authentication** — only the holder of the private key could have produced it. **Integrity** — if one byte of the message changed, the fresh hash will not match. **Non-repudiation** — the sender cannot later deny signing, because nobody else has the key. That is why it has legal standing for contracts, tenders, e-filing and software distribution. (Diagram: GeeksforGeeks, "Digital Signatures".)*
 
-## Firewalls & Network Defense (21)
+## Firewalls & Network Defense (22)
 
 1. **As a cybersecurity analyst at a nuclear power plant, what IDS strategies and steps are required to prevent cyberattacks?** *[NPCBL Sub Assistant Engineer: Cyber Security Analyst Date: 11 July 2026 (ET: N/A)]*
 
@@ -3102,6 +3102,29 @@ Answer: A DMZ (Demilitarized Zone) is a separate network segment placed between 
    ![An intrusion detection system monitoring a copy of the network traffic and raising alerts when it matches an attack signature or an anomaly](images/ids-gfg.webp)
 
    *IDS types to name: **NIDS** (network-based, on a segment) and **HIDS** (host-based, on one machine); detection is by **signature** (known patterns) or by **anomaly** (deviation from a learned baseline). (Diagram: GeeksforGeeks, "Intrusion Detection System (IDS)".)*
+
+22. **Define Firewall. Explain its major functions and differentiate between Proxy Firewall and Next-Generation Firewall (NGFW).** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: A `Firewall` is a network security device or software that monitors incoming and outgoing network traffic and decides whether to allow or block it based on defined security rules. It acts as a barrier between a trusted internal network and the untrusted internet.
+
+   ![Firewall sitting between an untrusted external network and a trusted internal network filtering traffic](images/firewall-gfg.webp)
+
+   *A firewall filters traffic between an external network and a private LAN. (Diagram: GeeksforGeeks, "Introduction of Firewall".)*
+
+   Major Functions of a Firewall
+   - **Packet Filtering:** Checks source/destination IP addresses, port numbers, and protocols against security rules.
+   - **Stateful Inspection:** Tracks active connections so only replies to valid outgoing requests are allowed back in.
+   - **Network Address Translation (NAT) & Logging:** Hides internal private IPs and records blocked/allowed traffic for security audits.
+
+   Proxy Firewall vs Next-Generation Firewall (NGFW)
+
+   | Feature | Proxy Firewall (Application Gateway) | Next-Generation Firewall (NGFW) |
+   |---|---|---|
+   | OSI Layer | Mainly Application Layer (Layer 7) | Layers 3 to 7 (Network to Application) |
+   | How it handles traffic | Breaks the connection; acts as a middleman on behalf of the client | Inspects traffic directly at high speed using Deep Packet Inspection (DPI) |
+   | Threat Detection | Basic application-command filtering (HTTP/FTP) | Built-in `IPS`, malware/sandbox inspection, and SSL/TLS decryption |
+   | App & User Awareness | Limited to specific proxy protocols | Identifies exact apps (e.g., Skype, Tor) and links rules to Active Directory users |
+   | Performance | Higher latency due to connection splitting | High throughput designed for modern enterprise networks |
 
 ## Malware & Security Threats (21)
 
@@ -4566,7 +4589,7 @@ Answer:
    - **Never store plain-text or encrypted passwords:** Encryption is two-way; if the key leaks, all passwords leak.
    - **Use Salted Slow Hashing:** Hash passwords with a strong, slow algorithm such as **Argon2** or **bcrypt** (or `PBKDF2`). Always add a unique random `salt` to each password before hashing so identical passwords produce different hashes and resist rainbow-table attacks.
 
-## Authentication & Access Control (16)
+## Authentication & Access Control (17)
 
 
 ### Two-Factor / Multi-Factor Authentication (8)
@@ -4829,7 +4852,7 @@ Answer: Two-Factor Authentication means verifying a user's identity using two in
     Practical caution
     - SMS OTP is the weakest second factor, being vulnerable to SIM swap and SS7 interception. An authenticator app, push approval, or a FIDO2 hardware key provides substantially stronger protection.
 
-### Digital Signatures & Certificates (6)
+### Digital Signatures & Certificates (7)
 
 1. **ডিজিটাল সিগনেচার (Digital Signature) কী? এর কার্যকারিতা ব্যাখ্যা করুন।** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
 
@@ -5020,6 +5043,25 @@ Answer: A Certification Authority (CA) is a trusted third party that issues, man
    ![A digital signature verified using the sender's public key, which a certificate authority vouches for](images/digital-signature-gfg.webp)
 
    *Without a CA, nothing stops an attacker publishing a public key under someone else's name. The **Certification Authority** verifies the identity before issuing the certificate, signs that certificate with its own key, publishes revocation information (CRL/OCSP), and acts as the trusted third party both sides already rely on. The whole chain of trust in PKI ends at a root CA your system already trusts. (Diagram: GeeksforGeeks, "Digital Signatures".)*
+
+7. **What is Public Key Infrastructure (PKI)? Explain Digital Signature and Digital Certificate, and describe the working process of a Certificate Authority (CA).** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: `Public Key Infrastructure (PKI)` is the complete framework of hardware, software, policies, and trusted authorities used to create, manage, distribute, and revoke digital certificates. It solves a core problem in public-key cryptography: **how do you trust that a public key really belongs to the person or bank it claims?**
+
+   ![Flow diagram of a digital signature where a message is hashed and signed with a private key, then verified with a public key](images/digital-signature-gfg.webp)
+
+   *How a digital signature proves authenticity and integrity. (Diagram: GeeksforGeeks, "Digital Signatures".)*
+
+   Digital Signature vs Digital Certificate
+   - **Digital Signature:** A cryptographic stamp attached to a message or file. The sender creates a `hash` (fixed-length fingerprint) of the data and encrypts that hash with their **private key**. The receiver decrypts it with the sender's **public key** and compares hashes. This proves **authenticity**, **integrity** (not altered), and **non-repudiation** (sender cannot deny sending it).
+   - **Digital Certificate:** An electronic ID card (usually `X.509` format) that binds an organization's identity (like `www.bank.com`) to its **public key**. It contains the domain/owner name, public key, validity dates, issuer name, and the CA's digital signature.
+
+   Working Process of a Certificate Authority (CA)
+   A `Certificate Authority (CA)` (such as DigiCert or Let's Encrypt) is a trusted third party that issues certificates:
+   - **1. Key & CSR Creation:** The bank server generates a public/private key pair and sends a `Certificate Signing Request (CSR)` with its public key and identity details to the CA.
+   - **2. Identity Verification:** The CA (often via a Registration Authority) verifies that the applicant truly owns the domain or organization.
+   - **3. Certificate Issuance:** The CA packages the identity and public key into an `X.509 Digital Certificate` and signs it with the **CA's private key**.
+   - **4. Browser Verification:** When a customer visits the bank's website, the browser checks the certificate's signature using the CA's pre-installed public key and trusts the connection (and checks `CRL`/`OCSP` to ensure it is not revoked).
 
 ### Other (LDAP, Password Protection) (2)
 
@@ -6620,7 +6662,7 @@ Answer: Non-repudiation is the assurance that someone cannot later DENY having s
    - Use privileged access management for admin accounts: check-out, time limit and session recording.
    - Revoke access on transfer or exit, and run periodic access reviews.
 
-## VPN & Tunneling Protocols (IPsec, SSL VPN) (6)
+## VPN & Tunneling Protocols (IPsec, SSL VPN) (7)
 
 1. **What is the purpose of VPN used in computer security?** *[Dhaka Mass Transit Company Limited (DMTCL) Assistant Engineer (ICT) 27.01.2023 compact it 476 (ET: N/A)]*
 
@@ -6847,6 +6889,29 @@ Answer:
    ![A VPN tunnel protecting traffic as it crosses the public internet](images/vpn-tunnel.webp)
 
    *কারণগুলো — পাবলিক নেটওয়ার্কে (বিশেষত খোলা Wi-Fi-তে) ট্রাফিক এনক্রিপ্ট করে গোপনীয়তা রক্ষা, দূর থেকে অফিসের অভ্যন্তরীণ সার্ভারে নিরাপদে প্রবেশ, শাখা অফিসগুলোকে এক নেটওয়ার্কে যুক্ত করা, প্রকৃত IP ঠিকানা আড়াল করা, এবং ভাড়া করা লিজড লাইনের তুলনায় অনেক কম খরচে ব্যক্তিগত সংযোগ পাওয়া। (Diagram: GeeksforGeeks, "Virtual Private Network (VPN)".)*
+
+7. **Define Virtual Private Network (VPN). Explain how VPN works and distinguish between Site-to-Site VPN and Remote Access VPN with suitable examples in a banking network.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: A `Virtual Private Network (VPN)` is a technology that creates a secure, encrypted connection ("tunnel") over a public network like the internet. It lets remote users or branch offices safely connect to a private corporate network as if they were physically inside the building.
+
+   ![Diagram showing a VPN creating an encrypted tunnel through the public internet between a user and a private network](images/vpn-tunnel.webp)
+
+   *A VPN builds an encrypted tunnel across the public internet. (Diagram: GeeksforGeeks, "Virtual Private Network".)*
+
+   How a VPN Works
+   - **Authentication:** The user or branch router proves its identity using certificates, passwords, or multi-factor authentication (MFA).
+   - **Encryption & Tunneling:** Before data leaves the device, the VPN wraps and encrypts each packet inside another packet (`tunneling`) using protocols like `IPsec` or `SSL/TLS`. Even if hackers intercept the traffic on the internet, they only see unreadable scrambled data.
+   - **Decryption:** When the packet reaches the bank's VPN gateway, the gateway unwraps and decrypts it and forwards it to the internal server.
+
+   Site-to-Site VPN vs Remote Access VPN
+
+   | Feature | Site-to-Site VPN | Remote Access VPN |
+   |---|---|---|
+   | What it connects | Entire office network to another network | One individual device to the office network |
+   | Endpoint | Routers or firewalls at each office | VPN client app on a laptop/phone to VPN gateway |
+   | User Setup | Transparent; staff need no VPN app | User logs in manually with VPN software |
+   | Main Protocol | Usually `IPsec` | `SSL/TLS` or `IPsec` |
+   | Banking Example | Connecting a rural branch LAN to Head Office Data Center 24/7 | An IT engineer working from home connecting securely to fix a core server |
 
 ## Critical Information Infrastructure (CII) & Cyber Governance (3)
 

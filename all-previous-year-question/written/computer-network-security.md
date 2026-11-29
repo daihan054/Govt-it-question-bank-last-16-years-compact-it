@@ -1,17 +1,17 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 206 questions
+**Table of Contents** — 15 subtopics · 209 questions
 
 - [Social Engineering & Cyber Attacks (35)](#social-engineering--cyber-attacks-35)
   - [Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (21)](#network--infrastructure-attacks-mitm-spoofing-dosddos-macdnsdhcp-attacks-21)
   - [Cyber Attack Overview & Classification (10)](#cyber-attack-overview--classification-10)
   - [Social Engineering Attacks (Phishing & Pharming) (4)](#social-engineering-attacks-phishing--pharming-4)
 - [Cryptography (31)](#cryptography-31)
-- [Firewalls & Network Defense (21)](#firewalls--network-defense-21)
+- [Firewalls & Network Defense (22)](#firewalls--network-defense-22)
 - [Malware & Security Threats (21)](#malware--security-threats-21)
 - [Web Security Vulnerabilities (21)](#web-security-vulnerabilities-21)
-- [Authentication & Access Control (16)](#authentication--access-control-16)
+- [Authentication & Access Control (17)](#authentication--access-control-17)
   - [Two-Factor / Multi-Factor Authentication (8)](#two-factor--multi-factor-authentication-8)
-  - [Digital Signatures & Certificates (6)](#digital-signatures--certificates-6)
+  - [Digital Signatures & Certificates (7)](#digital-signatures--certificates-7)
   - [Other (LDAP, Password Protection) (2)](#other-ldap-password-protection-2)
 - [Cryptography & Network Security (14)](#cryptography--network-security-14)
   - [GK / English Essay Questions (Off-topic) (6)](#gk--english-essay-questions-off-topic-6)
@@ -21,7 +21,7 @@
 - [Security Protocols (SSL/TLS, HTTPS) (12)](#security-protocols-ssltls-https-12)
 - [Cyber Crime & Security (10)](#cyber-crime--security-10)
 - [Security Principles (CIA Triad) (9)](#security-principles-cia-triad-9)
-- [VPN & Tunneling Protocols (IPsec, SSL VPN) (6)](#vpn--tunneling-protocols-ipsec-ssl-vpn-6)
+- [VPN & Tunneling Protocols (IPsec, SSL VPN) (7)](#vpn--tunneling-protocols-ipsec-ssl-vpn-7)
 - [Critical Information Infrastructure (CII) & Cyber Governance (3)](#critical-information-infrastructure-cii--cyber-governance-3)
 - [Cryptography & Network Security Scenarios (3)](#cryptography--network-security-scenarios-3)
 - [Email & Messaging Security (Spam, Phishing) (3)](#email--messaging-security-spam-phishing-3)
@@ -175,7 +175,7 @@
 
 31. **b) What is a digital signature? And why is that important?** *[Ministry of Finance Programmer 2013 compact it 1272 (ET: N/A)]*
 
-## Firewalls & Network Defense (21)
+## Firewalls & Network Defense (22)
 
 1. **As a cybersecurity analyst at a nuclear power plant, what IDS strategies and steps are required to prevent cyberattacks?** *[NPCBL Sub Assistant Engineer: Cyber Security Analyst Date: 11 July 2026 (ET: N/A)]*
 
@@ -226,6 +226,8 @@
 
 
 21. **Differentiate between a Firewall, an Intrusion Detection System (IDS), and an Intrusion Prevention System (IPS).** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+22. **Define Firewall. Explain its major functions and differentiate between Proxy Firewall and Next-Generation Firewall (NGFW).** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ## Malware & Security Threats (21)
 
@@ -317,7 +319,7 @@
 
 21. **A login page constructs SQL queries by directly concatenating user-supplied usernames and passwords into SQL statements. Identify and explain the potential security vulnerability, demonstrate with an example how it can be exploited to bypass authentication, and recommend measures to prevent the vulnerability and store passwords securely.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
-## Authentication & Access Control (16)
+## Authentication & Access Control (17)
 
 
 ### Two-Factor / Multi-Factor Authentication (8)
@@ -338,7 +340,7 @@
 
 8. **What do you mean by two factor authentication? Explain with example.** *[BTRC Assistant Director (Technical) 2019 compact it 1147-1148 (ET: N/A)]*
 
-### Digital Signatures & Certificates (6)
+### Digital Signatures & Certificates (7)
 
 1. **ডিজিটাল সিগনেচার (Digital Signature) কী? এর কার্যকারিতা ব্যাখ্যা করুন।** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
 
@@ -351,6 +353,8 @@
 5. **What is Digital signature? Explain shortly.** *[Microcredit Regulatory Authority (MRA) Assistant Maintenance Engineer 2022 compact it 718 (ET: N/A)]*
 
 6. **(b) Write down the purpose of Certification Authority (CA) in Digital Signature.** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 797 (ET: N/A)]*
+
+7. **What is Public Key Infrastructure (PKI)? Explain Digital Signature and Digital Certificate, and describe the working process of a Certificate Authority (CA).** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ### Other (LDAP, Password Protection) (2)
 
@@ -473,7 +477,7 @@
 9. **Person A gives Person B access to an account. Person B discovers a weakness and subsequently sends an unauthorized or malicious request that appears to originate from Person A. Answer the following:** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
 (i) Which property of the CIA triad is violated when an unauthorized person modifies data? (ii) What is the attack called when someone pretends to be another user? (iii) What security mechanism should be used to verify the identity of the person making a request? (iv) What security problem arises when multiple people share the same user account? (v) What measures should an organization implement to prevent this problem and maintain accountability?
 
-## VPN & Tunneling Protocols (IPsec, SSL VPN) (6)
+## VPN & Tunneling Protocols (IPsec, SSL VPN) (7)
 
 1. **What is the purpose of VPN used in computer security?** *[Dhaka Mass Transit Company Limited (DMTCL) Assistant Engineer (ICT) 27.01.2023 compact it 476 (ET: N/A)]*
 
@@ -486,6 +490,8 @@
 5. **What is VPN? Difference between site to site VPN and Remote access VPN.** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 840 (ET: N/A)]*
 
 6. **What is VPN? Why we use it?** *[Sonali Bank Ltd. Officer IT 2021 compact it 909 (ET: N/A)]*
+
+7. **Define Virtual Private Network (VPN). Explain how VPN works and distinguish between Site-to-Site VPN and Remote Access VPN with suitable examples in a banking network.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ## Critical Information Infrastructure (CII) & Cyber Governance (3)
 

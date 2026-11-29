@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 11 subtopics · 142 questions
+**Table of Contents** — 11 subtopics · 143 questions
 
 - [Microprocessor Architecture & Functions (38)](#microprocessor-architecture--functions-38)
   - [Microprocessor vs Microcontroller (6)](#microprocessor-vs-microcontroller-6)
@@ -13,7 +13,7 @@
   - [8086/8088 Architecture (2)](#80868088-architecture-2)
   - [Cache Memory (1)](#cache-memory-1)
 - [Memory Hierarchy & Storage (27)](#memory-hierarchy--storage-27)
-- [RAID Architecture & Storage (15)](#raid-architecture--storage-15)
+- [RAID Architecture & Storage (16)](#raid-architecture--storage-16)
 - [Cache Memory (15)](#cache-memory-15)
 - [Secondary Storage (HDD vs SSD) (10)](#secondary-storage-hdd-vs-ssd-10)
 - [Instruction Pipelining & Hazards (9)](#instruction-pipelining--hazards-9)
@@ -3523,7 +3523,7 @@ Answer: `ROM` holds permanent firmware — non-volatile and normally read only. 
 
    *The processor-memory speed gap is the central problem of computer architecture. The answer is a **small, fast cache** holding the data most recently and most frequently used — which works only because real programs obey the **principle of locality**. (Diagram: GeeksforGeeks, "Memory Hierarchy Design".)*
 
-## RAID Architecture & Storage (15)
+## RAID Architecture & Storage (16)
 
 1. **Which RAID level is best and why?** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 319 (ET: N/A)], [BEPRC Assistant Programmer 08.08.2026 (ET: N/A)]*
 
@@ -4294,6 +4294,35 @@ Answer: A `RAID level` defines how data is arranged across the disks of an array
     | 10 | 4 | 50 % | 1 per pair | Very fast | Very fast | Databases |
 
     - Remember the caveat: `RAID is not a backup`. It survives disk failure alone; deletion, corruption, ransomware and fire reach every disk at once.
+
+16. **Define RAID. Explain RAID 0, RAID 1, RAID 5, and RAID 10, highlighting their working principles, advantages, and disadvantages.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
+
+   Answer: `RAID (Redundant Array of Independent Disks)` is a storage technique that combines multiple physical hard drives or SSDs into a single logical drive. It is used to boost read/write speed, protect against disk failure (fault tolerance), or both.
+
+   ![RAID 0 data striping across two disks without redundancy](images/raid-0-gfg.png)
+
+   *RAID 0 stripes data blocks across disks for speed. (Diagram: GeeksforGeeks, "RAID Levels".)*
+
+   RAID Levels Explained
+   - **RAID 0 (Striping):** Splits data into blocks and writes them evenly across 2 or more disks with no backup copy.
+     - *Advantages:* Fastest read/write speed; 100% of total disk space is usable.
+     - *Disadvantages:* Zero fault tolerance—if even one disk fails, all data is lost.
+   - **RAID 1 (Mirroring):** Writes an exact copy of every file onto 2 or more disks at the same time.
+     - *Advantages:* Very high reliability (survives a disk failure); fast read speed; simple recovery.
+     - *Disadvantages:* Only 50% of total storage is usable; slower writes because data is written twice.
+   - **RAID 5 (Striping with Distributed Parity):** Stripes data and `parity` (error-checking math data) across at least 3 disks.
+     - *Advantages:* Good balance of speed, storage efficiency ($(N-1)$ disks usable), and 1-disk fault tolerance.
+     - *Disadvantages:* Slower writes due to parity calculation; rebuilding a failed disk takes time; fails if 2 disks die together.
+   - **RAID 10 (RAID 1+0 — Striping over Mirrors):** Combines RAID 1 mirrored pairs and stripes data across them (needs at least 4 disks).
+     - *Advantages:* Very fast read/write performance, high fault tolerance, and fast rebuilds.
+     - *Disadvantages:* Expensive because 50% of total disk space is used for mirroring.
+
+   | Level | Min Disks | Usable Capacity | Fault Tolerance | Best For |
+   |---|---|---|---|---|
+   | RAID 0 | 2 | 100% | None | Temporary/high-speed cache |
+   | RAID 1 | 2 | 50% | 1 disk per pair | OS drives, small critical DBs |
+   | RAID 5 | 3 | $(N-1)/N$ | 1 disk | File servers, balanced workloads |
+   | RAID 10 | 4 | 50% | Multiple (1 per pair) | High-traffic banking databases |
 
 ## Cache Memory (15)
 

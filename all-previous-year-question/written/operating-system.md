@@ -1,9 +1,9 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 218 questions
+**Table of Contents** — 15 subtopics · 220 questions
 
 - [Linux / Unix Commands & Administration (53)](#linux--unix-commands--administration-53)
 - [CPU Scheduling Algorithms (27)](#cpu-scheduling-algorithms-27)
-- [OS Concepts & System Software (24)](#os-concepts--system-software-24)
+- [OS Concepts & System Software (25)](#os-concepts--system-software-25)
 - [Deadlock & Resource Allocation (24)](#deadlock--resource-allocation-24)
 - [Memory Management & Paging (18)](#memory-management--paging-18)
 - [Virtual Memory & Page Replacement (Thrashing) (16)](#virtual-memory--page-replacement-thrashing-16)
@@ -15,7 +15,7 @@
   - [Hardware & Microprocessor Comparisons (3)](#hardware--microprocessor-comparisons-3)
   - [Software Engineering Challenges (1)](#software-engineering-challenges-1)
 - [CPU Scheduling (6)](#cpu-scheduling-6)
-- [Windows & System Administration (5)](#windows--system-administration-5)
+- [Windows & System Administration (6)](#windows--system-administration-6)
 - [Process Synchronization & Concurrency (4)](#process-synchronization--concurrency-4)
 - [Deadlock & Concurrency Control (2)](#deadlock--concurrency-control-2)
 - [Linux, Shell & System Commands (1)](#linux-shell--system-commands-1)
@@ -281,7 +281,7 @@ ii) উপরের উভয় algorithm এর জন্য প্রত্�
     | P3 | 8 |
     | P4 | 6 |
 
-## OS Concepts & System Software (24)
+## OS Concepts & System Software (25)
 
 1. Difference Between Firmware and OS. *[BEPRC Assistant Programmer 08.08.2026 (ET: N/A)]*
 
@@ -330,6 +330,8 @@ ii) উপরের উভয় algorithm এর জন্য প্রত্�
 23. **Difference between Multitasking and Multiprogramming.** *[NWPGCL Assistant Engineer (CSE) 2018 compact it 1213 (ET: N/A)]*
 
 24. **Explain the functionalities of operating system.** *[ICT Ministry Assistant Programmer 2017 compact it 1239-1240 (ET: N/A)]*
+
+25. **Differentiate between Multitasking, Multiprogramming, Multithreading, and Multiprocessing in an Operating System with suitable examples.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ## Deadlock & Resource Allocation (24)
 
@@ -636,7 +638,7 @@ Using the First-Come, First-Served (FCFS) CPU scheduling algorithm calculate the
 
 6. **(খ) CPU Scheduling কী? যে যে কারণে CPU Scheduling করতে হয় সেগুলো লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 624 (ET: N/A)]*
 
-## Windows & System Administration (5)
+## Windows & System Administration (6)
 
 1. **How to check the IP address in the Windows Command Prompt?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
 
@@ -648,6 +650,8 @@ Using the First-Come, First-Served (FCFS) CPU scheduling algorithm calculate the
 4. **১৯. বর্তমানে উইন্ডোজ অপারেটিং সিস্টেম এর কত তম ভার্সন বাজারজাত করা হয়েছে?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
 
 5. **What is main difference between Domain and Workgroup?** *[Bangladesh Bank Assistant Programmer 2016 compact it 1265 (ET: N/A)]*
+
+6. **What is Active Directory? Mention its major components and explain its working process in a bank.** *[Combined Bank Assistant Engineer (IT) 28.11.2026 (ET: CTI)]*
 
 ## Process Synchronization & Concurrency (4)
 
