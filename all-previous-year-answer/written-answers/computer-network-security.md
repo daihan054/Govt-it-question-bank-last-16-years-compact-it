@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 205 questions
+**Table of Contents** — 15 subtopics · 206 questions
 
 - [Social Engineering & Cyber Attacks (35)](#social-engineering--cyber-attacks-35)
   - [Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (21)](#network--infrastructure-attacks-mitm-spoofing-dosddos-macdnsdhcp-attacks-21)
@@ -8,7 +8,7 @@
 - [Cryptography (31)](#cryptography-31)
 - [Firewalls & Network Defense (21)](#firewalls--network-defense-21)
 - [Malware & Security Threats (21)](#malware--security-threats-21)
-- [Web Security Vulnerabilities (20)](#web-security-vulnerabilities-20)
+- [Web Security Vulnerabilities (21)](#web-security-vulnerabilities-21)
 - [Authentication & Access Control (16)](#authentication--access-control-16)
   - [Two-Factor / Multi-Factor Authentication (8)](#two-factor--multi-factor-authentication-8)
   - [Digital Signatures & Certificates (6)](#digital-signatures--certificates-6)
@@ -3719,7 +3719,7 @@ Answer:
 
    *Order matters in the response: **isolate** the affected branches from the network immediately; **do not power off** (memory may hold keys); **identify** the variant and the entry point; **notify** management, the regulator and law enforcement; **restore** from the newest clean offline backup after rebuilding the hosts; **do not pay**; then close the hole that let it in and review backups, segmentation and MFA. (Diagram: GeeksforGeeks, "Types of Malware".)*
 
-## Web Security Vulnerabilities (20)
+## Web Security Vulnerabilities (21)
 
 1. **Describe the SQL Injection and Cross-Site Scripting (XSS) web security threats and suggest preventive measures for each.** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
 
@@ -4533,6 +4533,38 @@ Answer:
    ![Stored cross-site scripting, where the malicious script is saved by the server and served to every visitor who views the page](images/xss-attack-gfg.webp)
 
    ***Stored (persistent) XSS** — the script is saved in the database (a comment, a profile field) and runs for **every** user who opens that page; the most dangerous kind. **Reflected XSS** — the script travels in the request itself, usually a crafted URL, and is echoed straight back in the response, so it only affects the one victim who clicks the link. A third kind, **DOM-based XSS**, never reaches the server at all: client-side JavaScript writes the untrusted value into the page. (Diagram: GeeksforGeeks, "Cross Site Scripting (XSS)".)*
+
+21. **A login page constructs SQL queries by directly concatenating user-supplied usernames and passwords into SQL statements. Identify and explain the potential security vulnerability, demonstrate with an example how it can be exploited to bypass authentication, and recommend measures to prevent the vulnerability and store passwords securely.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: Directly joining user input into a SQL query creates a **SQL Injection (SQLi)** vulnerability. It lets an attacker change the meaning of the SQL command and bypass login checks or steal database data.
+
+   ![Flow showing how malicious user input alters a database query in a SQL injection attack](images/sql-injection-gfg.webp)
+
+   *How SQL injection alters the intended database query. (Diagram: GeeksforGeeks, "SQL Injection".)*
+
+   1 — Identifying and Explaining the Vulnerability
+   When an app builds a query using string concatenation, the database cannot tell the difference between the programmer's SQL code and the user's input. If the user types SQL characters like `'`, `--`, or `OR`, those characters become part of the executed SQL command.
+
+   2 — Authentication Bypass Example
+   Suppose the backend builds this query:
+   ```sql
+   SELECT * FROM users
+   WHERE username = '$user' AND password = '$pass';
+   ```
+   If an attacker enters `' OR '1'='1` as the username (or `admin' --` to comment out the password check), the query becomes:
+   ```sql
+   SELECT * FROM users
+   WHERE username = 'admin' --' AND password = '';
+   ```
+   Because `--` turns the rest of the line into a comment, the database ignores the password check and logs the attacker in as `admin`.
+
+   3 — How to Prevent SQL Injection
+   - **Parameterized Queries (Prepared Statements):** Always use placeholders (`?` or `:name`). The database treats user input strictly as data, never as SQL code.
+   - **Input Validation & Least Privilege:** Validate input formats (e.g., length, allowed characters) and give the web app's database account only the minimum permissions it needs (never `DROP` or admin rights).
+
+   4 — How to Store Passwords Securely
+   - **Never store plain-text or encrypted passwords:** Encryption is two-way; if the key leaks, all passwords leak.
+   - **Use Salted Slow Hashing:** Hash passwords with a strong, slow algorithm such as **Argon2** or **bcrypt** (or `PBKDF2`). Always add a unique random `salt` to each password before hashing so identical passwords produce different hashes and resist rainbow-table attacks.
 
 ## Authentication & Access Control (16)
 

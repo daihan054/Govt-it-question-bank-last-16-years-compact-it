@@ -1,10 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 217 questions
+**Table of Contents** — 15 subtopics · 218 questions
 
 - [Linux / Unix Commands & Administration (53)](#linux--unix-commands--administration-53)
 - [CPU Scheduling Algorithms (27)](#cpu-scheduling-algorithms-27)
 - [OS Concepts & System Software (24)](#os-concepts--system-software-24)
-- [Deadlock & Resource Allocation (23)](#deadlock--resource-allocation-23)
+- [Deadlock & Resource Allocation (24)](#deadlock--resource-allocation-24)
 - [Memory Management & Paging (18)](#memory-management--paging-18)
 - [Virtual Memory & Page Replacement (Thrashing) (16)](#virtual-memory--page-replacement-thrashing-16)
 - [Process Management & Process States (12)](#process-management--process-states-12)
@@ -7179,7 +7179,7 @@ Answer:
 
    *Six functions worth listing: **process management** (creation, scheduling, termination), **memory management** (allocation, paging, protection), **file management** (storage, directories, access rights), **device management** (drivers, buffering, spooling), **security and protection**, and the **user interface**. (Diagram: GeeksforGeeks, "Functions of Operating System".)*
 
-## Deadlock & Resource Allocation (23)
+## Deadlock & Resource Allocation (24)
 
 1. **What is Deadlock? Given a scenery and find out the process is face deadlock sitiation?** *[IFIC Bank Officer IT 2025 compact it 1448 (ET: IFIC)]*
 
@@ -8384,6 +8384,27 @@ Answer:
    Points to note
    - Memory aid: **M-H-N-C** — Mutual exclusion, Hold and wait, No preemption, Circular wait.
    - In practice only **circular wait** is removed, by numbering resources and requiring requests in increasing order. Mutual exclusion usually cannot be removed, requesting everything up front wastes resources, and a half-finished print job cannot be preempted.
+
+24. **What is deadlock in an operating system? Explain its necessary conditions and methods of handling deadlocks.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: A `deadlock` is a state where two or more processes are blocked forever because each process holds a resource and waits for another resource held by a different process in the same group. Neither can finish or release what it holds.
+
+   ![Four processes or resources stuck in a cycle illustrating how deadlock happens](images/deadlock-dbms.png)
+
+   *A circular wait where each process holds one resource and waits for another. (Diagram: GeeksforGeeks, "Deadlock in OS".)*
+
+   Four Necessary Conditions for Deadlock
+   All four conditions must hold at the same time for a deadlock to happen:
+   - **Mutual Exclusion:** At least one resource cannot be shared; only one process can use it at a time (e.g., a printer).
+   - **Hold and Wait:** A process holds at least one resource while waiting to get another resource held by someone else.
+   - **No Preemption:** The OS cannot forcibly take a resource away from a process; the process must release it voluntarily after finishing.
+   - **Circular Wait:** A closed chain exists where $P_0$ waits for $P_1$, $P_1$ waits for $P_2$, ..., and $P_n$ waits for $P_0$.
+
+   Methods of Handling Deadlocks
+   - **1. Deadlock Prevention:** Design the system so at least one of the four conditions can never happen. For example, require a process to request all needed resources upfront (breaks Hold and Wait), or number resources and force processes to request them in increasing order (breaks Circular Wait).
+   - **2. Deadlock Avoidance:** The OS checks each resource request in advance and grants it only if the system stays in a `safe state` (a state where all processes can still finish in some order). The `Banker's Algorithm` is the classic method for this.
+   - **3. Deadlock Detection and Recovery:** Let deadlocks happen, run a periodic check (using a `Resource Allocation Graph` or wait-for graph) to find cycles, and recover by terminating one or more deadlocked processes or preempting resources from them.
+   - **4. Deadlock Ignorance (Ostrich Algorithm):** Ignore the problem completely and assume deadlocks are rare. If one happens, the user or admin restarts the program or machine (used by Windows and Linux for general tasks).
 
 ## Memory Management & Paging (18)
 

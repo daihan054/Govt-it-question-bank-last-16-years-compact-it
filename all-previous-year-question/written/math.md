@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 100 questions
+**Table of Contents** — 15 subtopics · 104 questions
 
-- [Arithmetic & Algebra Problems (17)](#arithmetic--algebra-problems-17)
-  - [Word Problems (Linear Equations, Ages, Population, Loans) (7)](#word-problems-linear-equations-ages-population-loans-7)
+- [Arithmetic & Algebra Problems (19)](#arithmetic--algebra-problems-19)
+  - [Word Problems (Linear Equations, Ages, Population, Loans) (9)](#word-problems-linear-equations-ages-population-loans-9)
   - [Algebraic Identities (x + 1/x family) (4)](#algebraic-identities-x--1x-family-4)
   - [Surds & Logarithms (3)](#surds--logarithms-3)
   - [Number Series & Sequences (2)](#number-series--sequences-2)
@@ -21,9 +21,9 @@
   - [Probability (5)](#probability-5)
   - [Statistics (Mean, Median, Mode) (1)](#statistics-mean-median-mode-1)
 - [Propositional Logic & Logical Equivalence (5)](#propositional-logic--logical-equivalence-5)
-- [Ratio, Proportion & Mixtures (4)](#ratio-proportion--mixtures-4)
-  - [Ratio, Proportion & Mixtures (3)](#ratio-proportion--mixtures-3)
-  - [Time & Work (1)](#time--work-1)
+- [Ratio, Proportion & Mixtures (6)](#ratio-proportion--mixtures-6)
+  - [Ratio, Proportion & Mixtures (4)](#ratio-proportion--mixtures-4)
+  - [Time & Work (2)](#time--work-2)
 - [Speed, Time, Distance & Boats (4)](#speed-time-distance--boats-4)
 - [Discrete Mathematics & Recurrence Relations (3)](#discrete-mathematics--recurrence-relations-3)
   - [Recurrence Relations (1)](#recurrence-relations-1)
@@ -37,9 +37,9 @@
 
 ---
 
-## Arithmetic & Algebra Problems (17)
+## Arithmetic & Algebra Problems (19)
 
-### Word Problems (Linear Equations, Ages, Population, Loans) (7)
+### Word Problems (Linear Equations, Ages, Population, Loans) (9)
 
 1. **২০ মিটার দৈর্ঘ্যের একটি মেঝেতে কার্পেট বিছাতে ৭৫০০ টাকা খরচ হয়। যদি প্রস্থ ৪ মিটার কম হতো, তাহলে ৬০০০ টাকা খরচ হতো। মেঝাটির প্রস্থ কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1368 (ET: BUET)]*
 
@@ -54,6 +54,10 @@
 6. **দুইটি সংখ্যার যোগফল ১১২০ এবং বিয়োগফল বড় সংখ্যাটির ২/৩ অংশ। সংখ্যা দুইটি কত?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
 
 7. **একজন ৪% ও ৬% সুদে দুটি ঋণ নিয়েছে। মোট ঋণ এবং মোট সুদের মান দেওয়া আছে। ৪% ও ৬% হারে নেওয়া ঋণের পরিমাণ কত ছিল? [সম্পূর্ণ প্রশ্ন সংগ্রহ করা সম্ভব হয়নি]** *[Bangladesh Computer Council (BCC) Post: AP/Technical Writer (TW), ANE Marks: 80; Date: 18 Oct 2025 [bitbox it book 239]]*
+
+8. **The product of two consecutive positive odd numbers is 143. Find the numbers.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+9. **In a class, if 4 students sit on each bench, then 3 benches remain empty. But if 3 students sit on each bench, then 6 students have to stand. What is the total number of students in the class?** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 ### Algebraic Identities (x + 1/x family) (4)
 
@@ -238,9 +242,9 @@ a. Find the probability of total failure. b. Find the probability that a failed 
 
 5. **Given a propositional logic expression, determine whether it is a tautology, contradiction, or contingency. Show the result using a truth table.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
-## Ratio, Proportion & Mixtures (4)
+## Ratio, Proportion & Mixtures (6)
 
-### Ratio, Proportion & Mixtures (3)
+### Ratio, Proportion & Mixtures (4)
 
 1. **Math : Gold purity** *[Combined Bank Assistant Programmer 09.02.2024 compact it 299 (ET: BIBM)]*
 
@@ -248,9 +252,13 @@ a. Find the probability of total failure. b. Find the probability that a failed 
 
 3. **In the three jars, milk and water are mixed with the ratio 1:2, 2:3, and 3:4. If all are mixed into one jar, what will be the ratio of milk and water?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 312 (ET: BIBM)]*
 
-### Time & Work (1)
+4. **The amount of money held by A, B, and C satisfy A:B = 3:4 and B:C = 5:6. If A gives Tk 5,000 to B, the ratio of their amount becomes 1:2. Find the total amount of money originally held by all three.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+### Time & Work (2)
 
 1. **১২ জন লোক একটি কাজ ৯ দিনে করতে পারে। একই হারে কাজ করলে ১৮ জনে কাজটি কত দিনে করতে পারবে?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
+
+2. **Pipe A can fill a tank in 10 hours and pipe B in 15 hours. Pipe C can empty the full tank in 12 hours. If all three are opened together, how long will it take to fill the tank?** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 ## Speed, Time, Distance & Boats (4)
 

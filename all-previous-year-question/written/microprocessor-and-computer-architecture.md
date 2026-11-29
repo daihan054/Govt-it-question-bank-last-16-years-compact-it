@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 11 subtopics · 141 questions
+**Table of Contents** — 11 subtopics · 142 questions
 
 - [Microprocessor Architecture & Functions (38)](#microprocessor-architecture--functions-38)
   - [Microprocessor vs Microcontroller (6)](#microprocessor-vs-microcontroller-6)
@@ -14,7 +14,7 @@
   - [Cache Memory (1)](#cache-memory-1)
 - [Memory Hierarchy & Storage (27)](#memory-hierarchy--storage-27)
 - [RAID Architecture & Storage (15)](#raid-architecture--storage-15)
-- [Cache Memory (14)](#cache-memory-14)
+- [Cache Memory (15)](#cache-memory-15)
 - [Secondary Storage (HDD vs SSD) (10)](#secondary-storage-hdd-vs-ssd-10)
 - [Instruction Pipelining & Hazards (9)](#instruction-pipelining--hazards-9)
 - [Assembly Language & Addressing Modes (8)](#assembly-language--addressing-modes-8)
@@ -225,7 +225,7 @@
 
 15. **Describe RAID level.** *[Dutch Bangla Bank Ltd. Probationary Officer (Software) 2018 compact it 1199 (ET: N/A)]*
 
-## Cache Memory (14)
+## Cache Memory (15)
 
 1. Explain the difference between a "Compulsory Miss" (Cold Miss) and a "Capacity Miss" in cache memory. [SO IT 25-07-2026]
 
@@ -254,6 +254,8 @@
 13. **If main memory access time is 100ns, cache access time is 50 ns, cache hit rate is 90% then what is the average time to read from memory?** *[Bangladesh Bank Assistant Maintenance Engineer 2017 compact it 1228 (ET: N/A)]*
 
 14. **Explain how cache memory is used to increase the processing speed of computer.** *[Multiple Ministry Assistant Programmer 2017 compact it 1230-1231 (ET: N/A)]*
+
+15. **A processor has a cache hit ratio of 90%, a cache access time of 5 ns, and a main-memory access time of 80 ns. Calculate the average memory access time, assuming a cache miss requires an additional main-memory access after the cache lookup.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 ## Secondary Storage (HDD vs SSD) (10)
 

@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 20 subtopics · 312 questions
+**Table of Contents** — 20 subtopics · 314 questions
 
 - [SQL Queries (99)](#sql-queries-99)
   - [SQL Query Writing Practice (85)](#sql-query-writing-practice-85)
@@ -16,11 +16,11 @@
   - [Normalization Concepts (1NF/2NF/3NF/BCNF, Functional Dependency) (22)](#normalization-concepts-1nf2nf3nfbcnf-functional-dependency-22)
   - [Off-topic / Misplaced (duplicate ER-diagram question) (1)](#off-topic--misplaced-duplicate-er-diagram-question-1)
 - [SQL Commands (DDL, DML, DCL, TCL) (19)](#sql-commands-ddl-dml-dcl-tcl-19)
-- [Transaction Management & ACID Properties (15)](#transaction-management--acid-properties-15)
+- [Transaction Management & ACID Properties (16)](#transaction-management--acid-properties-16)
 - [Relational Data Model & ER Relationships (14)](#relational-data-model--er-relationships-14)
 - [Indexing & Query Optimization (B-Tree, B+ Tree) (10)](#indexing--query-optimization-b-tree-b-tree-10)
 - [Data Warehousing, Data Mining & Business Intelligence (9)](#data-warehousing-data-mining--business-intelligence-9)
-- [Database Backup & Disaster Recovery (8)](#database-backup--disaster-recovery-8)
+- [Database Backup & Disaster Recovery (9)](#database-backup--disaster-recovery-9)
 - [PL/SQL & Database Triggers (7)](#plsql--database-triggers-7)
 - [SQL Joins & Operations (7)](#sql-joins--operations-7)
 - [Distributed & Parallel Databases (5)](#distributed--parallel-databases-5)
@@ -14298,7 +14298,7 @@ Answer:
     - Put a condition in `WHERE` whenever you can. It removes rows early, so fewer rows reach the grouping stage and the query runs faster. Only a condition on an **aggregate value** belongs in `HAVING`.
     - `WHERE salary > 30000` and `HAVING AVG(salary) > 30000` answer completely different questions: the first is about each employee, the second about each department's average.
 
-## Transaction Management & ACID Properties (15)
+## Transaction Management & ACID Properties (16)
 
 1. **Explain the concept of ACID properties in a database transaction. Describe how each property—Atomicity, Consistency, Isolation, and Durability—ensures the reliability and integrity of a database system.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1425 (ET: E-Zone)]*
 
@@ -15129,6 +15129,27 @@ Answer:
    ![The four ACID properties guaranteeing reliable database transactions](images/acid-properties.webp)
 
    *ACID is what distinguishes a database from a file. A file system will happily leave you with half a write; a transactional database will not. (Diagram: GeeksforGeeks, "ACID Properties in DBMS".)*
+
+16. **Explain the ACID properties of database transactions.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: `ACID` stands for **Atomicity, Consistency, Isolation, and Durability**. These four properties guarantee that database transactions stay reliable and accurate even when errors, concurrent access, or power failures occur.
+
+   ![The four ACID properties: Atomicity, Consistency, Isolation, and Durability with short meanings](images/acid-properties.webp)
+
+   *The four ACID properties that protect database transactions. (Diagram: GeeksforGeeks, "ACID Properties in DBMS".)*
+
+   The Four Properties
+   - **1. Atomicity ("All or Nothing"):** A transaction is one indivisible unit of work. Either every step in it succeeds, or none of them take effect. If a step fails midway, the DBMS uses a `rollback` to undo all partial changes. *Example:* In a bank transfer of Tk 1,000 from A to B, both debiting A and crediting B must succeed together.
+   - **2. Consistency:** A transaction must take the database from one valid state to another valid state. All rules and constraints—such as `primary keys`, `foreign keys`, and `CHECK` constraints—must remain true before and after the transaction. If a rule is violated, the transaction aborts.
+   - **3. Isolation:** Multiple transactions running at the same time must not interfere with each other. Intermediate, uncommitted changes made by one transaction stay hidden from others until it commits. This prevents problems like `dirty reads` and `lost updates`.
+   - **4. Durability:** Once a transaction commits, its changes are saved permanently to non-volatile storage (disk). Even if the server crashes or loses power one second later, the committed data is not lost—the DBMS recovers it using `Write-Ahead Logging (WAL)`.
+
+   | Property | Core Idea | Main Mechanism |
+   |---|---|---|
+   | Atomicity | All steps succeed or all undo | Undo logs / Rollback |
+   | Consistency | Rules and constraints stay valid | Integrity constraints |
+   | Isolation | Concurrent transactions do not clash | Locks / Timestamps |
+   | Durability | Committed data survives crashes | Transaction logs (WAL) |
 
 ## Relational Data Model & ER Relationships (14)
 
@@ -16695,7 +16716,7 @@ Answer:
 
    - Together they form a star schema: one central fact table surrounded by its dimension tables, which is the standard layout for a data warehouse.
 
-## Database Backup & Disaster Recovery (8)
+## Database Backup & Disaster Recovery (9)
 
 1. **Difference between incremental backup and differential backup. Which is more suitable for the banking system?** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 319 (ET: N/A)]*
 
@@ -17060,6 +17081,27 @@ Answer:
     Points to note
     - **Replication is not a backup.** It protects against hardware and site failure, but it faithfully copies human error and malware. Both layers are required.
     - A transaction still in flight when the server dies was never committed, so losing it is correct — that is `atomicity` working as designed. Zero data loss refers only to **committed** transactions.
+
+9. **Differentiate between full, incremental, and differential backups, and recommend a backup strategy for a bank that needs to minimize data loss and recovery time.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: A `backup` is a copy of database or system files kept safe so data can be restored after a crash, hardware failure, or cyberattack. **Full**, **Incremental**, and **Differential** backups differ in how much data they copy, how fast they run, and how quickly they restore.
+
+   Comparison of Backup Types
+
+   | Feature | Full Backup | Incremental Backup | Differential Backup |
+   |---|---|---|---|
+   | What it copies | All selected data every time | Only changes since the **last backup** (any type) | All changes since the **last full backup** |
+   | Backup Speed | Slowest | Fastest | Moderate (slower as days pass) |
+   | Storage Needed | Highest | Lowest | Moderate (grows until next full) |
+   | Restore Speed | Fastest (1 backup set) | Slowest (needs Full + every Incremental in order) | Fast (needs Full + latest Differential only) |
+   | Failure Risk | Low | Higher (if one incremental breaks, later ones fail) | Low |
+
+   Recommended Backup Strategy for a Bank
+   A bank must minimize both **data loss (RPO)** and **recovery time (RTO)**, so relying on a single backup type is not enough. A practical, industry-standard strategy is:
+   - **Weekly Full Backup:** Take a complete full backup every weekend (during low-traffic hours).
+   - **Daily Differential Backup:** Take a differential backup every night so recovery only needs the last full backup plus one differential file—much faster and safer than chaining many incremental backups.
+   - **Continuous Transaction Log Backups:** Back up database transaction logs every few minutes (or use synchronous replication to a standby site). This allows `Point-in-Time Recovery (PITR)` so almost zero transactions are lost if a crash happens mid-day.
+   - **3-2-1 Rule:** Keep 3 copies of data, on 2 different media types, with at least 1 copy off-site (or in an immutable cloud vault) to protect against fire or ransomware.
 
 ## PL/SQL & Database Triggers (7)
 

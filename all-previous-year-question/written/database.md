@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 20 subtopics · 312 questions
+**Table of Contents** — 20 subtopics · 314 questions
 
 - [SQL Queries (99)](#sql-queries-99)
   - [SQL Query Writing Practice (85)](#sql-query-writing-practice-85)
@@ -16,11 +16,11 @@
   - [Normalization Concepts (1NF/2NF/3NF/BCNF, Functional Dependency) (22)](#normalization-concepts-1nf2nf3nfbcnf-functional-dependency-22)
   - [Off-topic / Misplaced (duplicate ER-diagram question) (1)](#off-topic--misplaced-duplicate-er-diagram-question-1)
 - [SQL Commands (DDL, DML, DCL, TCL) (19)](#sql-commands-ddl-dml-dcl-tcl-19)
-- [Transaction Management & ACID Properties (15)](#transaction-management--acid-properties-15)
+- [Transaction Management & ACID Properties (16)](#transaction-management--acid-properties-16)
 - [Relational Data Model & ER Relationships (14)](#relational-data-model--er-relationships-14)
 - [Indexing & Query Optimization (B-Tree, B+ Tree) (10)](#indexing--query-optimization-b-tree-b-tree-10)
 - [Data Warehousing, Data Mining & Business Intelligence (9)](#data-warehousing-data-mining--business-intelligence-9)
-- [Database Backup & Disaster Recovery (8)](#database-backup--disaster-recovery-8)
+- [Database Backup & Disaster Recovery (9)](#database-backup--disaster-recovery-9)
 - [PL/SQL & Database Triggers (7)](#plsql--database-triggers-7)
 - [SQL Joins & Operations (7)](#sql-joins--operations-7)
 - [Distributed & Parallel Databases (5)](#distributed--parallel-databases-5)
@@ -848,7 +848,7 @@ SELECT *FROM students ORDER BY ID, NAME DESC
 
 19. **Explain the distinct filtering behaviors of a WHERE clause versus a HAVING clause within a SQL statement containing an aggregate execution layout.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
-## Transaction Management & ACID Properties (15)
+## Transaction Management & ACID Properties (16)
 
 1. **Explain the concept of ACID properties in a database transaction. Describe how each property—Atomicity, Consistency, Isolation, and Durability—ensures the reliability and integrity of a database system.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1425 (ET: E-Zone)]*
 
@@ -879,6 +879,8 @@ SELECT *FROM students ORDER BY ID, NAME DESC
 14. **Describe the ACID properties of database.** *[Bangladesh Development Bank Senior Officer (IT) 2017 compact it 1219 (ET: N/A)]*
 
 15. **Explain ACID properties in the context of database transactions.** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 221-222]]*
+
+16. **Explain the ACID properties of database transactions.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 ## Relational Data Model & ER Relationships (14)
 
@@ -979,7 +981,7 @@ SELECT *FROM students ORDER BY ID, NAME DESC
 
 9. **Explain data warehouse with figure. Describe fact table and dimension table with example.** *[ICT Ministry Assistant Programmer 2017 compact it 1243-1244 (ET: N/A)]*
 
-## Database Backup & Disaster Recovery (8)
+## Database Backup & Disaster Recovery (9)
 
 1. **Difference between incremental backup and differential backup. Which is more suitable for the banking system?** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 319 (ET: N/A)]*
 
@@ -996,6 +998,8 @@ SELECT *FROM students ORDER BY ID, NAME DESC
 7. **MySQL database এর ক্ষেত্রে Backup and Restore করার কমান্ড লিখ?** *[PGCB Sub-Assistant Engineer (CSE) 30.09.2021 compact it 865 (ET: BUET)]*
 
 8. **Describe what are the ways for no data loss?** *[RAKUB Assistant Database Administrator 2020 compact it 1015-1016 (ET: E-Zone)]*
+
+9. **Differentiate between full, incremental, and differential backups, and recommend a backup strategy for a bank that needs to minimize data loss and recovery time.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 ## PL/SQL & Database Triggers (7)
 

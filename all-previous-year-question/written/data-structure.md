@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 103 questions
+**Table of Contents** — 10 subtopics · 104 questions
 
 - [Tree (28)](#tree-28)
 - [Stack (20)](#stack-20)
@@ -8,7 +8,7 @@
 - [Linked List (15)](#linked-list-15)
   - [Linked List Fundamentals & Operations (9)](#linked-list-fundamentals--operations-9)
   - [Array vs Linked List Comparison (6)](#array-vs-linked-list-comparison-6)
-- [Binary Search Tree (BST) (9)](#binary-search-tree-bst-9)
+- [Binary Search Tree (BST) (10)](#binary-search-tree-bst-10)
 - [Priority Queues & Heaps (Min/Max Heap) (8)](#priority-queues--heaps-minmax-heap-8)
 - [Hashing & Hash Tables (7)](#hashing--hash-tables-7)
 - [Queue (6)](#queue-6)
@@ -170,7 +170,7 @@ Output: Not Balanced
 
 6. **(ii) For which data structure operations, Linked List is better than Array? (Insert, Delete, Search).** *[NESCO Assistant Manager (ICT) 2021 compact it 908 (ET: BUET)]*
 
-## Binary Search Tree (BST) (9)
+## Binary Search Tree (BST) (10)
 
 1. **Given a post order data strings of a binaray search tree. Find pre-order and in-order of this this tree and draw the binary search tree.** *[BKSP Assistant Programmer 13.07.2024 compact it 1457 (ET: N/A)]*
 
@@ -189,6 +189,8 @@ Output: Not Balanced
 8. **Complexity of BST (Binary Search Tree) best and worst case.** *[Pubali Bank Ltd. Senior Officer (SD) 2018 compact it 1175 (ET: N/A)]*
 
 9. **What is Binary Search Tree? Explain the complexity of BST?** *[Bangladesh Development Bank Senior Officer (IT) 2017 compact it 1217 (ET: N/A)]*
+
+10. **Given the following sequence of integers, construct a Binary Search Tree (BST) by inserting the elements in the order given: 50, 30, 70, 20, 40, 60, 80, 35. Draw the resulting BST and determine its inorder, preorder, and postorder traversal sequences.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 ## Priority Queues & Heaps (Min/Max Heap) (8)
 

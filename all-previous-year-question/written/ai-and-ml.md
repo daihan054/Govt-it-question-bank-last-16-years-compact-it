@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 12 subtopics · 70 questions
+**Table of Contents** — 12 subtopics · 74 questions
 
 - [Artificial Intelligence & Machine Learning (23)](#artificial-intelligence--machine-learning-23)
   - [Cybersecurity & Information Security (6)](#cybersecurity--information-security-6)
@@ -11,11 +11,11 @@
   - [Database Concepts (1)](#database-concepts-1)
   - [General Knowledge & Trivia (1)](#general-knowledge--trivia-1)
   - [Digital Communication & Modulation (1)](#digital-communication--modulation-1)
-- [Artificial Intelligence & Expert Systems (8)](#artificial-intelligence--expert-systems-8)
+- [Artificial Intelligence & Expert Systems (9)](#artificial-intelligence--expert-systems-9)
 - [Deep Learning & Neural Networks (ANN, CNN, RNN) (8)](#deep-learning--neural-networks-ann-cnn-rnn-8)
 - [Machine Learning Paradigms (Supervised vs Unsupervised) (6)](#machine-learning-paradigms-supervised-vs-unsupervised-6)
 - [Model Evaluation & Datasets (6)](#model-evaluation--datasets-6)
-- [Generative AI & Explainable AI (XAI) (5)](#generative-ai--explainable-ai-xai-5)
+- [Generative AI & Explainable AI (XAI) (8)](#generative-ai--explainable-ai-xai-8)
 - [Supervised Learning (Decision Trees) (4)](#supervised-learning-decision-trees-4)
 - [Advanced Machine Learning & Deep Learning (RL, DL, Federated Learning) (3)](#advanced-machine-learning--deep-learning-rl-dl-federated-learning-3)
 - [Overfitting, Underfitting & Model Generalization (3)](#overfitting-underfitting--model-generalization-3)
@@ -98,7 +98,7 @@
 
 1. **Draw bit error rate curve and comparison between BER and SNR and QPSK with explained.** *[North-West Power Generation Company Limited Assistant Manager (ICT); Date: 24 Feburary, 2024 Exam taker: BUET; GK:60, Written:40 [bitbox it book 373-374]]*
 
-## Artificial Intelligence & Expert Systems (8)
+## Artificial Intelligence & Expert Systems (9)
 
 1. **What is Artificial Intelligence?** *[Mongla Port Authority Assistant Programmer 2023 compact it 573 (ET: N/A)]*
 
@@ -115,6 +115,8 @@
 7. **(i) ‘Knowledge’ কী? Human Knowledge কে Computer এ প্রকাশ করার একটি flow diagram দেখান।** *[BPSC Assistant Network Engineer 2020 compact it 952 (ET: N/A)]*
 
 8. **Who is Largely credited for breaking the German Enigma codes that provided a foundation for artificial intelligence?** *[Sadharan Bima Corporation Programmer/ AP/AME 2020 compact it 1002 (ET: DU)]*
+
+9. **What is Natural Language Processing (NLP)? Discuss its major techniques and applications.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 ## Deep Learning & Neural Networks (ANN, CNN, RNN) (8)
 
@@ -171,7 +173,7 @@
 
 6. **An engineering model is deployed to identify critical network hardware failures. Explain why an administrator must optimize for recall instead of precision if the business penalty for a missed failure is catastrophic.** *[RAKUB Assistant Network Engineer 05-06-2026]*
 
-## Generative AI & Explainable AI (XAI) (5)
+## Generative AI & Explainable AI (XAI) (8)
 
 1. **Imagine a government agency is developing an AI-based citizen service chatbot that can automatically generate responses, summarize documents, and provide policy information to citizens. Explain how Generative AI can be used to power such a system, and how Explainable AI (XAI) techniques can ensure that its responses are transparent, reliable, and accountable.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1428 (ET: E-Zone)]*
 
@@ -182,6 +184,12 @@
 4. **What is ChatGPT? Write down the Pros and cons of ChatGPT.** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 521 (ET: MIST)]*
 
 5. **What is Agentive AI? Compare Agentive AI with traditional Chatbot AI.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+
+6. **What is Generative AI? Explain how Large Language Models (LLMs) work and discuss their applications and challenges.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+7. **What is an agentic AI system, and how does it interact with external tools and data sources? Explain the roles of Model Context Protocol (MCP) and an agent harness in an agentic AI system. Identify two common risks associated with agentic AI systems and explain appropriate mitigation strategies for each.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+8. **What is Retrieval-Augmented Generation (RAG)? Briefly explain the main steps involved in designing a RAG pipeline. Explain the role of a vector database in RAG and how RAG improves the accuracy and relevance of LLM-generated responses.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 ## Supervised Learning (Decision Trees) (4)
 

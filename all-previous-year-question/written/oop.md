@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 131 questions
+**Table of Contents** — 10 subtopics · 132 questions
 
 - [OOP Concepts (Inheritance & Polymorphism) (56)](#oop-concepts-inheritance--polymorphism-56)
 - [Java Programming & Methods (19)](#java-programming--methods-19)
   - [Java/C# Coding Exercises (12)](#javac-coding-exercises-12)
   - [Java Platform Concepts (JVM/JDK/JRE/GC) (7)](#java-platform-concepts-jvmjdkjregc-7)
-- [Class Design & Object-Oriented Modeling (11)](#class-design--object-oriented-modeling-11)
+- [Class Design & Object-Oriented Modeling (12)](#class-design--object-oriented-modeling-12)
 - [OOP Concepts (Inheritance, Polymorphism, Encapsulation) (11)](#oop-concepts-inheritance-polymorphism-encapsulation-11)
   - [OOP Concepts (Polymorphism, Inheritance, Friend Function) (5)](#oop-concepts-polymorphism-inheritance-friend-function-5)
   - [Basic Programming (Loops & Series) (3)](#basic-programming-loops--series-3)
@@ -242,7 +242,7 @@ Public class class B extends class A {
 
 7. **Discus architecture of Java virtual machine.** *[Bangladesh Development Bank Senior Officer (IT) 2017 compact it 1218-1219 (ET: N/A)]*
 
-## Class Design & Object-Oriented Modeling (11)
+## Class Design & Object-Oriented Modeling (12)
 
 1. **Suppose we want to develop software for a graphic package and we are given the task to implement circle class. The circle class has to be translatable from its origin. And it should also be able to give perimeter and area of the circle. Identify the data and method requirements for the class and give the data flow of translation method.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 425 (ET: BIBM)]*
 
@@ -265,6 +265,8 @@ Public class class B extends class A {
 10. **There was a java program where you have to create a class, constructor, setter function, getter function.** *[BPDB Assistant Engineer (CSE) 2018 compact it 1214-1215 (ET: N/A)]*
 
 11. **In java language: write a class named Bicycle having 3 integer variables (speed, gear, cost) and a constructor to initialize the variables. Also write a class named MountBike that inherits Bicycle class, having an extra variable speedcost and a constructor to initialize the variable.** *[DESCO Assistant Engineer (CSE) 2016 compact it 1269 (ET: N/A)]*
+
+12. **A ride-sharing application supports cars, motorbikes, and CNG auto-rickshaws, each with a different fare calculation method. Design the system using appropriate object-oriented programming (OOP) principles and draw a UML class diagram illustrating your design.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 ## OOP Concepts (Inheritance, Polymorphism, Encapsulation) (11)
 

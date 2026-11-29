@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 79 questions
+**Table of Contents** — 7 subtopics · 81 questions
 
 - [HTML & Web Fundamentals (32)](#html--web-fundamentals-32)
   - [HTML & Web Fundamentals (30)](#html--web-fundamentals-30)
   - [Web Services (SOAP vs REST) (1)](#web-services-soap-vs-rest-1)
   - [General English Translation (1)](#general-english-translation-1)
 - [JavaScript & jQuery (DOM & Validation) (16)](#javascript--jquery-dom--validation-16)
-- [HTTP Protocol (10)](#http-protocol-10)
+- [HTTP Protocol (11)](#http-protocol-11)
 - [Web Services & APIs (SOAP vs REST) (8)](#web-services--apis-soap-vs-rest-8)
-- [Full Stack & Backend Web Development (7)](#full-stack--backend-web-development-7)
+- [Full Stack & Backend Web Development (8)](#full-stack--backend-web-development-8)
 - [CSS & Styling (Inline, Internal, External) (4)](#css--styling-inline-internal-external-4)
 - [Web Security & Browser Same-Origin Policy (Iframe) (2)](#web-security--browser-same-origin-policy-iframe-2)
 
@@ -4802,7 +4802,7 @@ Answer: What AJAX is
 
    *The point of AJAX is the words **asynchronous** and **partial**: the request goes out in the background, the user keeps working, and when the data comes back only the affected part of the page is redrawn. No full reload, so no flicker. (Diagram: GeeksforGeeks, "What is AJAX?".)*
 
-## HTTP Protocol (10)
+## HTTP Protocol (11)
 
 1. **What do the following specific HTTP status codes mean? Write down the exact standard text phrase for each: (a) 200 (b) 403 (c) 503** [SO IT 25-07-2026]
 
@@ -5829,6 +5829,37 @@ Answer: The answer is a `cookie` — more precisely an `HTTP cookie`, also calle
     ```
     - If the question's wording — "stored on a user's computer by the web browser while browsing a website" — is matched term by term: `stored on the user's computer` and `by the browser` rule out a session, which lives on the server; `small piece of data` rules out the cache, which holds whole files. The answer is a `cookie`.
 
+11. **What is the difference between HTTP and HTTPS? Explain the HTTP request-response cycle and common HTTP methods.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: `HTTP (HyperText Transfer Protocol)` is the protocol web browsers and servers use to exchange web pages and data in plain text. `HTTPS (HTTP Secure)` is the encrypted version of HTTP that uses `SSL/TLS` to protect data in transit.
+
+   HTTP vs HTTPS
+
+   | Feature | HTTP | HTTPS |
+   |---|---|---|
+   | Security | Unencrypted (plain text) | Encrypted using SSL/TLS |
+   | Default Port | Port `80` | Port `443` |
+   | Certificate | Not required | Requires an SSL/TLS certificate |
+   | Safety | Vulnerable to eavesdropping | Protects passwords and bank data |
+
+   ![Flow diagram of an HTTP request sent from a client browser to a web server and the HTTP response returned back](images/http-request-response.webp)
+
+   *The HTTP client-server request-response flow. (Diagram: GeeksforGeeks, "HTTP Request-Response Cycle".)*
+
+   The HTTP Request-Response Cycle
+   - **1. DNS Lookup:** You type a URL in the browser. The browser asks a `DNS` server to turn the domain name into an IP address.
+   - **2. Connection Setup:** The browser opens a `TCP` connection with the server (and completes a `TLS handshake` if using HTTPS).
+   - **3. HTTP Request:** The browser sends a request containing a method (`GET`, `POST`, etc.), target path, headers (like `Host` and cookies), and an optional body.
+   - **4. Server Processing & Response:** The server processes the request and sends back a status code (such as `200 OK` or `404 Not Found`), response headers, and the body (HTML, JSON, or an image).
+   - **5. Rendering:** The browser displays the page to the user.
+
+   Common HTTP Methods
+   - **GET:** Fetches data from the server without changing anything (read-only).
+   - **POST:** Sends new data to the server to create a resource or submit a form.
+   - **PUT:** Replaces an entire existing resource with updated data.
+   - **PATCH:** Updates only specific fields of an existing resource.
+   - **DELETE:** Removes a resource from the server.
+
 ## Web Services & APIs (SOAP vs REST) (8)
 
 1. **What are SOAP and RESTful APIs in web services? State one main difference between SOAP and REST in terms of how they exchange data.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1426 (ET: E-Zone)]*
@@ -6529,7 +6560,7 @@ Answer: What SOAP is
    ```
    - Why SOAP survives despite REST: for a funds transfer crossing several institutions, `WS-Security` and `WS-AtomicTransaction` provide guarantees REST has no equivalent of. Where those guarantees are not needed — a public web API, a mobile back end, a microservice — `REST` with JSON is smaller, faster and far simpler, which is why it has taken over everywhere else.
 
-## Full Stack & Backend Web Development (7)
+## Full Stack & Backend Web Development (8)
 
 1. **Write appropriate program client and database using any language and a login page using ID and password. [Approximate Web page login code]** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 320 (ET: N/A)]*
 
@@ -7422,6 +7453,33 @@ Answer: Three-tier architecture of web technology
    ![A three-tier web architecture with the presentation tier in the browser, the application or business-logic tier on the web server, and the data tier in the database server behind it](images/three-tier-gfg.webp)
 
    *Three separate layers, each replaceable without touching the others: **presentation** (what the user sees), **application** (the rules and processing), **data** (storage and retrieval). The browser never talks to the database directly, which is both a security boundary and a scaling boundary. (Diagram: GeeksforGeeks, "Three-Tier Architecture".)*
+
+8. **A web application has 120,000 users, of whom 20% are active during peak hours. Each active user generates 5 requests per minute. Each application server handles 800 requests per second, and each request generates 2 database queries. Each database server can process 1,000 queries per second. Calculate the minimum number of application and database servers required.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: The system needs a minimum of **3 application servers** and **4 database servers** to handle peak traffic.
+
+   Step 1 — Find the number of active users during peak hours
+   - Total users $= 120,000$
+   - Active users $= 20\% \text{ of } 120,000 = 0.20 \times 120,000 = 24,000\text{ users}$
+
+   Step 2 — Find total requests per second (RPS)
+   - Each active user sends $5\text{ requests/minute} = \frac{5}{60}\text{ requests/second}$.
+   - Total RPS $= 24,000 \times \frac{5}{60} = 24,000 \times \frac{1}{12} = 2,000\text{ requests/second}$.
+
+   Step 3 — Calculate minimum application servers
+   - Each application server handles $800\text{ requests/second}$.
+   - $\text{App servers needed} = \frac{2,000}{800} = 2.5$.
+   - Since we cannot use half a server, round up: $\lceil 2.5 \rceil = \mathbf{3\text{ application servers}}$.
+
+   Step 4 — Find total database queries per second (QPS) and database servers
+   - Each request makes $2$ database queries.
+   - Total QPS $= 2,000 \times 2 = 4,000\text{ queries/second}$.
+   - Each database server handles $1,000\text{ queries/second}$.
+   - $\text{DB servers needed} = \frac{4,000}{1,000} = \mathbf{4\text{ database servers}}$.
+
+   Points to note
+   - Always convert minutes to seconds before dividing by server capacity (`requests/sec`).
+   - Always round server counts **up** (`ceiling`)—rounding down would overload the servers at peak time.
 
 ## CSS & Styling (Inline, Internal, External) (4)
 

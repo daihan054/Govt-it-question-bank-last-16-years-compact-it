@@ -1,10 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 217 questions
+**Table of Contents** — 15 subtopics · 218 questions
 
 - [Linux / Unix Commands & Administration (53)](#linux--unix-commands--administration-53)
 - [CPU Scheduling Algorithms (27)](#cpu-scheduling-algorithms-27)
 - [OS Concepts & System Software (24)](#os-concepts--system-software-24)
-- [Deadlock & Resource Allocation (23)](#deadlock--resource-allocation-23)
+- [Deadlock & Resource Allocation (24)](#deadlock--resource-allocation-24)
 - [Memory Management & Paging (18)](#memory-management--paging-18)
 - [Virtual Memory & Page Replacement (Thrashing) (16)](#virtual-memory--page-replacement-thrashing-16)
 - [Process Management & Process States (12)](#process-management--process-states-12)
@@ -331,7 +331,7 @@ ii) উপরের উভয় algorithm এর জন্য প্রত্�
 
 24. **Explain the functionalities of operating system.** *[ICT Ministry Assistant Programmer 2017 compact it 1239-1240 (ET: N/A)]*
 
-## Deadlock & Resource Allocation (23)
+## Deadlock & Resource Allocation (24)
 
 1. **What is Deadlock? Given a scenery and find out the process is face deadlock sitiation?** *[IFIC Bank Officer IT 2025 compact it 1448 (ET: IFIC)]*
 
@@ -382,6 +382,8 @@ The content of the matrix. Need is defined to be Max – Allocation.
 22. **Four condition of deadlock in Operating System. Suppose, n processes, \text{P}_1, \text{P}_2\dots \text{P}_n share m identical esource units which can be reserved and released one at a time. The maximum resources request of process \text{P}_i is \text{S}_i, where \text{S}_i>0. Which one is sufficient condition for ensuring that deadlock doesn't occur? (Full প্রশ্ন সংগ্রহ করা সম্ভব হয়নি)** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1036 (ET: BUET)]*
 
 23. **(b) What are the conditions for a deadlock situation?** *[BPSC Assistant Programmer (CSE) 2019 compact it 1130 (ET: N/A)]*
+
+24. **What is deadlock in an operating system? Explain its necessary conditions and methods of handling deadlocks.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 ## Memory Management & Paging (18)
 

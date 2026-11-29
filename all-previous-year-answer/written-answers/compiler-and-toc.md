@@ -1,10 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 26 questions
+**Table of Contents** — 6 subtopics · 27 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
 | 1 | [Regular Expressions & Finite Automata](#regular-expressions--finite-automata-7) | 7 |
-| 2 | [Compiler vs Interpreter](#compiler-vs-interpreter-7) | 7 |
+| 2 | [Compiler vs Interpreter](#compiler-vs-interpreter-8) | 8 |
 | 3 | [Grammar & Ambiguity](#grammar--ambiguity-5) | 5 |
 | 4 | [Lexical Analysis & Compiler Phases](#lexical-analysis--compiler-phases-5) | 5 |
 | 5 | [Linker & Loader](#linker--loader-1) | 1 |
@@ -320,7 +320,7 @@ Answer:
 
    *A finite automaton is the 5-tuple **(Q, Σ, δ, q₀, F)** — states, input alphabet, transition function, start state and accepting states. **DFA**: exactly one transition per state per symbol, no ε-moves, so it is deterministic. **NFA**: zero, one or many transitions per symbol, ε-moves allowed. They recognise exactly the same languages — every NFA can be converted to a DFA by subset construction — but the NFA is often far smaller and easier to design. (Diagram: GeeksforGeeks, "Chomsky Hierarchy in Theory of Computation".)*
 
-## Compiler vs Interpreter (7)
+## Compiler vs Interpreter (8)
 
 1. **b) Write down the difference between Interpreter and Compiler?** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1036 (ET: BUET)], [BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 672 (ET: N/A)], [CAAB Assistant Programmer (AP) 2022 compact it 725 (ET: N/A)], [PGCB Sub-Assistant Engineer (CSE) 30.09.2021 compact it 865 (ET: BUET)], [Combined Bank Officer (IT) 03.01.2026 debug it (ET: N/A)], [BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 678 (ET: N/A)]*
 
@@ -553,6 +553,30 @@ Answer:
    ![The compiler path producing an executable and the interpreter path executing source directly](images/compiler-vs-interpreter-gfg.png)
 
    *Four points of difference worth memorising: **when** translation happens, **how errors are reported**, whether an **object file** is produced, and **execution speed**. (Diagram: GeeksforGeeks, "Compiler vs Interpreter".)*
+
+8. **What are a compiler, an interpreter, and an assembler? Explain their functions and differences.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: A `compiler`, an `interpreter`, and an `assembler` are language translator programs. They convert human-written source code into `machine code` (binary `0`s and `1`s) that the CPU can execute.
+
+   ![Diagram comparing how a compiler translates a whole program at once versus how an interpreter runs it line by line](images/compiler-vs-interpreter-gfg.png)
+
+   *How a compiler and an interpreter translate source code differently. (Diagram: GeeksforGeeks, "Compiler vs Interpreter".)*
+
+   Functions of Each Translator
+   - **Compiler:** Takes an entire program written in a high-level language (like C or C++) and translates it all at once into an executable machine-code file before the program runs. It also reports all syntax errors together after scanning the whole file.
+   - **Interpreter:** Reads a high-level language program (like Python or JavaScript) and translates and runs it **line by line**. It does not produce a separate `.exe` file, and it stops immediately as soon as it hits an error on a line.
+   - **Assembler:** Translates low-level `assembly language` (short mnemonics like `MOV`, `ADD`, `SUB`) into machine code. Because assembly instructions map closely to CPU instructions, the translation is direct and very fast.
+
+   Key Differences
+
+   | Feature | Compiler | Interpreter | Assembler |
+   |---|---|---|---|
+   | Input Language | High-level (C, C++, Java) | High-level (Python, JS) | Low-level (Assembly) |
+   | Translation Method | Whole program at once | Line by line at runtime | Direct mnemonic-to-binary |
+   | Output File | Creates executable/object file | No separate machine file | Creates object code |
+   | Execution Speed | Fast after compilation | Slower (translates every run) | Very fast (close to hardware) |
+   | Error Reporting | Lists all errors together | Stops at the first error line | Reports errors during pass |
+   | Memory Needed | More memory | Less memory | Minimal memory |
 
 ## Grammar & Ambiguity (5)
 

@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 103 questions
+**Table of Contents** — 10 subtopics · 104 questions
 
 - [Tree (28)](#tree-28)
 - [Stack (20)](#stack-20)
@@ -8,7 +8,7 @@
 - [Linked List (15)](#linked-list-15)
   - [Linked List Fundamentals & Operations (9)](#linked-list-fundamentals--operations-9)
   - [Array vs Linked List Comparison (6)](#array-vs-linked-list-comparison-6)
-- [Binary Search Tree (BST) (9)](#binary-search-tree-bst-9)
+- [Binary Search Tree (BST) (10)](#binary-search-tree-bst-10)
 - [Priority Queues & Heaps (Min/Max Heap) (8)](#priority-queues--heaps-minmax-heap-8)
 - [Hashing & Hash Tables (7)](#hashing--hash-tables-7)
 - [Queue (6)](#queue-6)
@@ -4165,7 +4165,7 @@ Answer: A linked list is better than an array for `Insert` and `Delete`, but `no
 
     - Answer in one line: `Insert` and `Delete` favour the linked list; `Search` favours the array.
 
-## Binary Search Tree (BST) (9)
+## Binary Search Tree (BST) (10)
 
 1. **Given a post order data strings of a binaray search tree. Find pre-order and in-order of this this tree and draw the binary search tree.** *[BKSP Assistant Programmer 13.07.2024 compact it 1457 (ET: N/A)]*
 
@@ -4782,6 +4782,36 @@ Answer:
    ![A binary search tree with keys arranged so that smaller keys go left and larger keys go right from every node](images/bst-example-gfg.webp)
 
    *Balanced, the height is **log n** and every operation is O(log n). Fed sorted data, the tree degenerates into a chain of height **n** and every operation becomes O(n) — which is the whole motivation for AVL and red-black trees. (Diagram: GeeksforGeeks, "Binary Search Tree".)*
+
+10. **Given the following sequence of integers, construct a Binary Search Tree (BST) by inserting the elements in the order given: 50, 30, 70, 20, 40, 60, 80, 35. Draw the resulting BST and determine its inorder, preorder, and postorder traversal sequences.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: Inserting `50, 30, 70, 20, 40, 60, 80, 35` one by one using the BST rule (smaller values go left, larger values go right) produces the tree below, with Inorder `20, 30, 35, 40, 50, 60, 70, 80`, Preorder `50, 30, 20, 40, 35, 70, 60, 80`, and Postorder `20, 35, 40, 30, 60, 80, 70, 50`.
+
+   Step-by-Step Insertion
+   - Insert `50` as the root.
+   - `30 < 50` $\rightarrow$ left of `50`.
+   - `70 > 50` $\rightarrow$ right of `50`.
+   - `20 < 50`, `20 < 30` $\rightarrow$ left of `30`.
+   - `40 < 50`, `40 > 30` $\rightarrow$ right of `30`.
+   - `60 > 50`, `60 < 70` $\rightarrow$ left of `70`.
+   - `80 > 50`, `80 > 70` $\rightarrow$ right of `70`.
+   - `35 < 50`, `35 > 30`, `35 < 40` $\rightarrow$ left of `40`.
+
+   Resulting Binary Search Tree
+   ```
+           50
+          /  \
+        30    70
+       /  \  /  \
+     20  40 60  80
+         /
+        35
+   ```
+
+   Traversal Sequences
+   - **Inorder (Left $\rightarrow$ Root $\rightarrow$ Right):** `20, 30, 35, 40, 50, 60, 70, 80` *(always sorted in ascending order for a BST)*
+   - **Preorder (Root $\rightarrow$ Left $\rightarrow$ Right):** `50, 30, 20, 40, 35, 70, 60, 80`
+   - **Postorder (Left $\rightarrow$ Right $\rightarrow$ Root):** `20, 35, 40, 30, 60, 80, 70, 50`
 
 ## Priority Queues & Heaps (Min/Max Heap) (8)
 

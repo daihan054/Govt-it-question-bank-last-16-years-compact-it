@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 79 questions
+**Table of Contents** — 7 subtopics · 81 questions
 
 - [HTML & Web Fundamentals (32)](#html--web-fundamentals-32)
   - [HTML & Web Fundamentals (30)](#html--web-fundamentals-30)
   - [Web Services (SOAP vs REST) (1)](#web-services-soap-vs-rest-1)
   - [General English Translation (1)](#general-english-translation-1)
 - [JavaScript & jQuery (DOM & Validation) (16)](#javascript--jquery-dom--validation-16)
-- [HTTP Protocol (10)](#http-protocol-10)
+- [HTTP Protocol (11)](#http-protocol-11)
 - [Web Services & APIs (SOAP vs REST) (8)](#web-services--apis-soap-vs-rest-8)
-- [Full Stack & Backend Web Development (7)](#full-stack--backend-web-development-7)
+- [Full Stack & Backend Web Development (8)](#full-stack--backend-web-development-8)
 - [CSS & Styling (Inline, Internal, External) (4)](#css--styling-inline-internal-external-4)
 - [Web Security & Browser Same-Origin Policy (Iframe) (2)](#web-security--browser-same-origin-policy-iframe-2)
 
@@ -157,7 +157,7 @@ Capacity development in banking is crucial as the industry faces evolving challe
 
 16. **What is the working procedure of AJAX?** *[Agrani Bank Ltd. Senior Officer (IT) 2017 compact it 1221-1222 (ET: N/A)]*
 
-## HTTP Protocol (10)
+## HTTP Protocol (11)
 
 1. What do the following specific HTTP status codes mean? Write down the exact standard text phrase for each: (a) 200 (b) 403 (c) 503 [SO IT 25-07-2026]
 
@@ -179,6 +179,8 @@ Capacity development in banking is crucial as the industry faces evolving challe
 
 10. **It is a small price of data stored on a user's computer by the web browser while browsing a website. What we are talking about?** *[Sadharan Bima Corporation Programmer/ AP/AME 2020 compact it 1002 (ET: DU)], [BSEC Assistant Director (MIS) 2021 compact it 938 (ET: IBA)]*
 
+11. **What is the difference between HTTP and HTTPS? Explain the HTTP request-response cycle and common HTTP methods.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
 ## Web Services & APIs (SOAP vs REST) (8)
 
 1. **What are SOAP and RESTful APIs in web services? State one main difference between SOAP and REST in terms of how they exchange data.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1426 (ET: E-Zone)]*
@@ -197,7 +199,7 @@ Capacity development in banking is crucial as the industry faces evolving challe
 
 8. **What is SOAP?** *[Bangladesh Bank Assistant Programmer 2019 compact it 1157 (ET: DU)]*
 
-## Full Stack & Backend Web Development (7)
+## Full Stack & Backend Web Development (8)
 
 1. **Write appropriate program client and database using any language and a login page using ID and password. [Approximate Web page login code]** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 320 (ET: N/A)]*
 
@@ -212,6 +214,8 @@ Capacity development in banking is crucial as the industry faces evolving challe
 6. **Discuss the necessary of using application framework in web application development.** *[Bangladesh Bank Assistant Maintenance Engineer 2019 compact it 1053 (ET: BUET)]*
 
 7. **(b) Draw three tier architecture of web technology.** *[BPSC Assistant Programmer (ICT) 2019 compact it 1142 (ET: N/A)]*
+
+8. **A web application has 120,000 users, of whom 20% are active during peak hours. Each active user generates 5 requests per minute. Each application server handles 800 requests per second, and each request generates 2 database queries. Each database server can process 1,000 queries per second. Calculate the minimum number of application and database servers required.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 ## CSS & Styling (Inline, Internal, External) (4)
 

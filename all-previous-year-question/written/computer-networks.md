@@ -1,12 +1,12 @@
 <!-- TOC START -->
-**Table of Contents** — 33 subtopics · 565 questions
+**Table of Contents** — 33 subtopics · 566 questions
 
 - [Subnetting & IP Addressing (124)](#subnetting--ip-addressing-124)
   - [Subnetting & CIDR Calculations (84)](#subnetting--cidr-calculations-84)
   - [IP Address Classes & Public/Private Ranges (28)](#ip-address-classes--publicprivate-ranges-28)
   - [IP Addressing Fundamentals & Special Addresses (12)](#ip-addressing-fundamentals--special-addresses-12)
-- [OSI & TCP/IP Reference Model (58)](#osi--tcpip-reference-model-58)
-  - [OSI Model (30)](#osi-model-30)
+- [OSI & TCP/IP Reference Model (59)](#osi--tcpip-reference-model-59)
+  - [OSI Model (31)](#osi-model-31)
   - [TCP/IP Model (12)](#tcpip-model-12)
   - [OSI vs TCP/IP Comparison (7)](#osi-vs-tcpip-comparison-7)
   - [Off-topic / Misplaced Content (5)](#off-topic--misplaced-content-5)
@@ -389,10 +389,10 @@ ii) 211.10.15.4
                                           [PC] 192.168.0.19
     ```
 
-## OSI & TCP/IP Reference Model (58)
+## OSI & TCP/IP Reference Model (59)
 
 
-### OSI Model (30)
+### OSI Model (31)
 
 1. Mention the layers of the OSI Model and the function of each layer. *[Combined Bank Officer (IT) 03.01.2026 debug it (ET: N/A)]*
 
@@ -454,6 +454,8 @@ ii) 211.10.15.4
 
 
 30. **Draw and explain the 7 layers of the OSI Model.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
+
+31. **Explain the OSI reference model and the functions of its seven layers.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 ### TCP/IP Model (12)
 

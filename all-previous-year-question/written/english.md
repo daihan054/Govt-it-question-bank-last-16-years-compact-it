@@ -1,10 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 8 subtopics · 116 questions
+**Table of Contents** — 8 subtopics · 118 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Focus Writing](#focus-writing-39) | 39 |
-| 2 | [English Grammar](#english-grammar-29) | 29 |
+| 1 | [Focus Writing](#focus-writing-40) | 40 |
+| 2 | [English Grammar](#english-grammar-30) | 30 |
 | 3 | [Translation](#translation-20) | 20 |
 | 4 | [Idioms & Phrases](#idioms--phrases-9) | 9 |
 | 5 | [English Vocabulary & Antonyms](#english-vocabulary--antonyms-7) | 7 |
@@ -16,7 +16,7 @@
 
 ---
 
-## Focus Writing (39)
+## Focus Writing (40)
 
 1. Focus Writing in English: "The Role of Sustainable Banking in Achieving the UN Sustainable Development Goals (SDGs) in Bangladesh." *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
 
@@ -98,7 +98,9 @@
 
 39. **Discuss the opportunities, employment prospects, and side effects of social media.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
-## English Grammar (29)
+40. **Write an essay on: Job prospects in the age of Artificial Intelligence** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+## English Grammar (30)
 
 1. **Answer the following questions.** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1463 (ET: N/A)], [ENGLISH, Subject Code: 102, Marks: 40 - Passport Office Assistant Programmer 2024 (ET: N/A)]*
 (a) Rangu Mia saw Alta Begum and Bedena Begum (discuss) _____ a funny thing. [Use the right form of verb in bracket]
@@ -189,6 +191,18 @@ ii. The data were collected and it were analyzed carefully.
 28. **৮. What's the time _____ your watch?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 945 (ET: N/A)]*
 
 29. **১০. Since we grow the locally, we need not to _____ it.** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 945 (ET: N/A)]*
+
+30. **Write only the correct answers:** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+   a) Choose the correct option: By the time we arrived, the film _________ (started / had started / has started)
+   b) Fill in the blank with the correct preposition: She is good _________ solving problems.
+   c) Correct the error: Neither the teacher nor the students was present
+   d) Write the noun form of "decide"
+   e) Choose the correct option: I wish I _________ taller. (am / were / will be)
+   f) Choose the correct option: Hardly _________ the station when the train left. (I had reached / had I reached / I reached)
+   g) Change to passive voice: Someone has stolen my bicycle.
+   h) Change to indirect speech: She said to me, "Will you help me tomorrow?"
+   i) Choose the word closest in meaning to "meticulous" (careless / extremely careful / quick / angry)
+   j) Combine into one sentence using "despite": It was raining heavily. They continued the match.
 
 ## Translation (20)
 1. Translate the following passage into English:

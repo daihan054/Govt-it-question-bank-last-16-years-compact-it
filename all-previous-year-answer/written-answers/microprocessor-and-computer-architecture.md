@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 11 subtopics · 141 questions
+**Table of Contents** — 11 subtopics · 142 questions
 
 - [Microprocessor Architecture & Functions (38)](#microprocessor-architecture--functions-38)
   - [Microprocessor vs Microcontroller (6)](#microprocessor-vs-microcontroller-6)
@@ -14,7 +14,7 @@
   - [Cache Memory (1)](#cache-memory-1)
 - [Memory Hierarchy & Storage (27)](#memory-hierarchy--storage-27)
 - [RAID Architecture & Storage (15)](#raid-architecture--storage-15)
-- [Cache Memory (14)](#cache-memory-14)
+- [Cache Memory (15)](#cache-memory-15)
 - [Secondary Storage (HDD vs SSD) (10)](#secondary-storage-hdd-vs-ssd-10)
 - [Instruction Pipelining & Hazards (9)](#instruction-pipelining--hazards-9)
 - [Assembly Language & Addressing Modes (8)](#assembly-language--addressing-modes-8)
@@ -4295,7 +4295,7 @@ Answer: A `RAID level` defines how data is arranged across the disks of an array
 
     - Remember the caveat: `RAID is not a backup`. It survives disk failure alone; deletion, corruption, ransomware and fire reach every disk at once.
 
-## Cache Memory (14)
+## Cache Memory (15)
 
 1. **Explain the difference between a "Compulsory Miss" (Cold Miss) and a "Capacity Miss" in cache memory.** [SO IT 25-07-2026]
 
@@ -5087,6 +5087,32 @@ Answer: The cache increases processing speed by making sure the CPU almost never
    ![A cache holding recently used memory blocks so the processor rarely has to wait for main memory](images/cache-memory-gfg.webp)
 
    *Without cache the CPU would idle for most of every memory access. With it, the great majority of accesses are hits and the processor keeps working. (Diagram: GeeksforGeeks, "Cache Memory in Computer Organization".)*
+
+15. **A processor has a cache hit ratio of 90%, a cache access time of 5 ns, and a main-memory access time of 80 ns. Calculate the average memory access time, assuming a cache miss requires an additional main-memory access after the cache lookup.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: The **Average Memory Access Time (AMAT)** is **13 ns**.
+
+   ![Diagram of CPU checking cache memory first and accessing main memory on a cache miss](images/cache-memory-gfg.webp)
+
+   *Hierarchical cache lookup before main memory access. (Diagram: GeeksforGeeks, "Cache Memory in Computer Organization".)*
+
+   Given Data
+   - Cache Hit Ratio ($H$) $= 90\% = 0.90$
+   - Cache Miss Ratio ($1 - H$) $= 1 - 0.90 = 0.10$
+   - Cache Access Time ($T_c$) $= 5\text{ ns}$
+   - Main Memory Access Time ($T_m$) $= 80\text{ ns}$
+
+   Formula (Hierarchical Access)
+   Because the CPU checks the cache first and only goes to main memory after a miss, a miss takes $T_c + T_m$:
+   $$\text{AMAT} = (H \times T_c) + (1 - H) \times (T_c + T_m)$$
+
+   Step-by-Step Calculation
+   - Time spent on cache hits $= 0.90 \times 5 = 4.5\text{ ns}$
+   - Time spent on cache misses $= 0.10 \times (5 + 80) = 0.10 \times 85 = 8.5\text{ ns}$
+   - $\text{AMAT} = 4.5 + 8.5 = \mathbf{13\text{ ns}}$
+
+   Points to note
+   - Read the wording carefully: "requires an additional main-memory access *after* the cache lookup" confirms hierarchical access ($T_c + T_m$ on miss), not simultaneous access.
 
 ## Secondary Storage (HDD vs SSD) (10)
 

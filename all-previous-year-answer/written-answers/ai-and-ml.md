@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 12 subtopics · 70 questions
+**Table of Contents** — 12 subtopics · 74 questions
 
 - [Artificial Intelligence & Machine Learning (23)](#artificial-intelligence--machine-learning-23)
   - [Cybersecurity & Information Security (6)](#cybersecurity--information-security-6)
@@ -11,11 +11,11 @@
   - [Database Concepts (1)](#database-concepts-1)
   - [General Knowledge & Trivia (1)](#general-knowledge--trivia-1)
   - [Digital Communication & Modulation (1)](#digital-communication--modulation-1)
-- [Artificial Intelligence & Expert Systems (8)](#artificial-intelligence--expert-systems-8)
+- [Artificial Intelligence & Expert Systems (9)](#artificial-intelligence--expert-systems-9)
 - [Deep Learning & Neural Networks (ANN, CNN, RNN) (8)](#deep-learning--neural-networks-ann-cnn-rnn-8)
 - [Machine Learning Paradigms (Supervised vs Unsupervised) (6)](#machine-learning-paradigms-supervised-vs-unsupervised-6)
 - [Model Evaluation & Datasets (6)](#model-evaluation--datasets-6)
-- [Generative AI & Explainable AI (XAI) (5)](#generative-ai--explainable-ai-xai-5)
+- [Generative AI & Explainable AI (XAI) (8)](#generative-ai--explainable-ai-xai-8)
 - [Supervised Learning (Decision Trees) (4)](#supervised-learning-decision-trees-4)
 - [Advanced Machine Learning & Deep Learning (RL, DL, Federated Learning) (3)](#advanced-machine-learning--deep-learning-rl-dl-federated-learning-3)
 - [Overfitting, Underfitting & Model Generalization (3)](#overfitting-underfitting--model-generalization-3)
@@ -1221,7 +1221,7 @@
     - The catch is in the *symbol* error rate, not the bit error rate. QPSK's four points sit closer together, so symbol errors are twice as likely. The **bit** error rate stays equal only because of `Gray coding` — neighbouring constellation points differ by just one bit, so a typical symbol mistake costs only one wrong bit.
     - Going further to 8-PSK or 16-QAM packs more bits into each symbol but needs a higher Eb/N0 for the same BER. This is the permanent trade-off in digital modulation: **bandwidth efficiency versus power efficiency.**
 
-## Artificial Intelligence & Expert Systems (8)
+## Artificial Intelligence & Expert Systems (9)
 
 1. **What is Artificial Intelligence?** *[Mongla Port Authority Assistant Programmer 2023 compact it 573 (ET: N/A)]*
 
@@ -1526,6 +1526,28 @@ Answer: **Alan Turing.**
 
    Points to note
    - Keep the two titles separate: **Alan Turing is the Father of Computer Science**, while **John McCarthy is the Father of Artificial Intelligence**. Exam questions often pair the two names to see if the candidate confuses them.
+
+9. **What is Natural Language Processing (NLP)? Discuss its major techniques and applications.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: `Natural Language Processing (NLP)` is a branch of Artificial Intelligence that helps computers read, understand, interpret, and generate human language (text or speech). It combines computer science, linguistics, and machine learning.
+
+   Major NLP Techniques
+   - **Text Preprocessing:** Prepares raw text for analysis.
+     - `Tokenization`: Splits text into smaller units like sentences, words, or subwords.
+     - `Stop-word Removal`: Removes common low-meaning words such as "is", "the", and "and".
+     - `Stemming and Lemmatization`: Reduces words to their base form (e.g., "running" $\rightarrow$ "run"; "better" $\rightarrow$ "good").
+   - **Syntactic Analysis:** Checks grammar and sentence structure using `Part-of-Speech (POS) Tagging` (marking nouns, verbs, adjectives) and `Parsing` (building a grammar tree).
+   - **Semantic and High-Level Analysis:**
+     - `Named Entity Recognition (NER)`: Finds and labels real-world entities such as names of people, banks, dates, and places.
+     - `Sentiment Analysis`: Detects whether text expresses a positive, negative, or neutral opinion.
+     - `Word Embeddings & Transformers`: Converts words into numerical vectors that capture meaning and context (used in modern models like BERT and GPT).
+
+   Major Applications
+   - **Chatbots and Virtual Assistants:** Customer support bots and assistants like Siri or Alexa that understand user questions and reply naturally.
+   - **Machine Translation:** Translating text or speech between languages (e.g., Google Translate).
+   - **Sentiment Analysis:** Analyzing product reviews and social media posts to measure customer satisfaction.
+   - **Text Summarization & Search:** Creating short summaries of long reports and improving search engines by matching meaning rather than exact keywords.
+   - **Spam Filtering & Grammar Checkers:** Detecting spam emails and fixing spelling or grammar errors automatically.
 
 ## Deep Learning & Neural Networks (ANN, CNN, RNN) (8)
 
@@ -2458,7 +2480,7 @@ Answer: Both the validation set and the test set are held out of training, but t
    - The same logic applies to medical screening and fire alarms. The **reverse** case is a spam filter, where a False Positive (a real email sent to spam) is worse than letting one spam through, so precision is favoured there.
    - Plain `accuracy` is useless in this problem. If only 10 of 100 devices fail, a model that predicts "no failure" for everything scores 90% accuracy while catching nothing at all. Use `F1` when you need a single balanced number.
 
-## Generative AI & Explainable AI (XAI) (5)
+## Generative AI & Explainable AI (XAI) (8)
 
 1. **Imagine a government agency is developing an AI-based citizen service chatbot that can automatically generate responses, summarize documents, and provide policy information to citizens. Explain how Generative AI can be used to power such a system, and how Explainable AI (XAI) techniques can ensure that its responses are transparent, reliable, and accountable.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1428 (ET: E-Zone)]*
 
@@ -2628,6 +2650,60 @@ Answer: `ChatGPT` is a conversational AI chatbot developed by `OpenAI`. It is bu
    ![An intelligent agent perceiving its environment through sensors, deciding by means of its internal program, and acting on the environment through actuators](images/ai-agent-gfg.webp)
 
    *A **traditional chatbot** answers the message in front of it and stops. An **agentic AI** has a goal: it perceives, plans a sequence of steps, **uses tools**, observes the result and adapts — looping until the goal is met. The difference is autonomy over several steps rather than a single reply. (Diagram: GeeksforGeeks, "Agents in Artificial Intelligence".)*
+
+6. **What is Generative AI? Explain how Large Language Models (LLMs) work and discuss their applications and challenges.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: `Generative AI` is a type of Artificial Intelligence that can create new content—such as text, images, code, audio, or video—by learning patterns from large training datasets. `Large Language Models (LLMs)` are a major kind of Generative AI built specifically to understand and generate human language.
+
+   How Large Language Models (LLMs) Work
+   - **1. Tokenization and Embeddings:** The model breaks input text into small pieces called `tokens` (words or parts of words) and turns each token into a number vector (`embedding`) that captures its meaning.
+   - **2. Transformer Architecture & Self-Attention:** Modern LLMs use the `Transformer` architecture. Its `self-attention` mechanism lets the model look at all words in a sentence at once and understand how they relate to each other (for example, knowing whether "bank" means a river bank or a financial bank).
+   - **3. Next-Token Prediction:** At its core, an LLM predicts the most likely next token given all previous tokens. By repeating this step one token at a time, it builds full sentences, answers, and code.
+   - **4. Pre-training and Fine-tuning:** First, the model is pre-trained on huge amounts of text to learn grammar, facts, and reasoning. Then it is fine-tuned (often using `RLHF` — Reinforcement Learning from Human Feedback) so its answers are helpful, safe, and follow instructions.
+
+   Applications of LLMs
+   - **Chatbots & Customer Support:** Answering customer queries 24/7.
+   - **Software Development:** Writing, explaining, and debugging code.
+   - **Content & Document Work:** Summarizing long reports, drafting emails, and translating languages.
+
+   Challenges of LLMs
+   - **Hallucinations:** LLMs can sometimes invent false facts while sounding confident.
+   - **Bias and Privacy:** Models may repeat biases from training data or leak sensitive information if private data is shared with them.
+   - **High Cost & Outdated Knowledge:** Training and running LLMs need expensive GPUs, and static models do not know events after their training cutoff without external tools.
+
+7. **What is an agentic AI system, and how does it interact with external tools and data sources? Explain the roles of Model Context Protocol (MCP) and an agent harness in an agentic AI system. Identify two common risks associated with agentic AI systems and explain appropriate mitigation strategies for each.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: An `agentic AI system` is an AI system powered by an LLM that can plan steps, make decisions, and take actions on its own to reach a goal—rather than only answering a single prompt. It interacts with external tools and data sources through structured tool calls (such as reading files, querying databases, or calling APIs), observing the results, and deciding the next step in a loop.
+
+   Role of Model Context Protocol (MCP) and Agent Harness
+   - **Model Context Protocol (MCP):** MCP is an open standard (often compared to a universal "USB-C port" for AI) that connects an AI model to external tools, databases, and files in a consistent way. Instead of writing custom integration code for every app, developers expose tools through an `MCP server`, and the AI client discovers and calls them using a standard format.
+   - **Agent Harness:** The `agent harness` is the runtime wrapper around the LLM. It manages the execution loop (plan $\rightarrow$ call tool $\rightarrow$ read output $\rightarrow$ repeat), keeps track of conversation memory and state, enforces timeouts or step limits, and handles errors when a tool fails.
+
+   Two Common Risks and Mitigation Strategies
+   - **1. Prompt Injection & Unintended Tool Abuse:**
+     - *Risk:* Malicious instructions hidden inside an email, web page, or database row can trick the agent into misusing its tools (for example, deleting files or leaking private data).
+     - *Mitigation:* Treat all external data as untrusted input, apply `least-privilege` permissions to MCP servers, and require **Human-in-the-Loop (HITL)** approval before running destructive or high-impact actions.
+   - **2. Runaway Loops & Data Exfiltration:**
+     - *Risk:* An agent can get stuck calling a failing tool repeatedly (wasting money and API limits) or accidentally send sensitive internal data to an external endpoint.
+     - *Mitigation:* Run the agent harness inside an isolated `sandbox` with strict outbound network allowlists, enforce maximum step/token budgets, and keep full audit logs of every tool call.
+
+8. **What is Retrieval-Augmented Generation (RAG)? Briefly explain the main steps involved in designing a RAG pipeline. Explain the role of a vector database in RAG and how RAG improves the accuracy and relevance of LLM-generated responses.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: `Retrieval-Augmented Generation (RAG)` is an AI technique that connects a Large Language Model (LLM) to an external knowledge base. Before answering a user's question, the system fetches relevant facts from trusted documents and gives them to the LLM as context.
+
+   Main Steps in a RAG Pipeline
+   - **1. Document Loading & Chunking:** Gather private or domain documents (PDFs, policies, manuals) and split them into small, readable pieces called `chunks`.
+   - **2. Embedding & Indexing:** Pass each chunk through an `embedding model` to turn its text into a numerical vector that represents its meaning, then store those vectors in a `vector database`.
+   - **3. Query Embedding & Retrieval:** When a user asks a question, convert the question into a vector using the same embedding model and search the vector database for the top-$k$ most similar chunks.
+   - **4. Prompt Augmentation:** Combine the retrieved chunks with the user's original question inside a prompt (e.g., "Answer using only the context below...").
+   - **5. Generation:** Send the augmented prompt to the LLM, which writes the final answer grounded in those retrieved facts.
+
+   Role of a Vector Database in RAG
+   A `vector database` (such as FAISS, Pinecone, ChromaDB, or `pgvector`) stores high-dimensional embeddings and runs fast **similarity searches** (using metrics like cosine similarity). Because it compares *meaning* rather than exact keywords, it can find relevant passages even when the user uses different words than the document.
+
+   How RAG Improves Accuracy and Relevance
+   - **Reduces Hallucinations:** The LLM bases its answer on real, retrieved documents instead of guessing from memory.
+   - **Up-to-Date & Private Knowledge:** Organizations can update documents in the vector database anytime without paying to retrain the LLM, and the model can answer questions about internal company data safely.
 
 ## Supervised Learning (Decision Trees) (4)
 

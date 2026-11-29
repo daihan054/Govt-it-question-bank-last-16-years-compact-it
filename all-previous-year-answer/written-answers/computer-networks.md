@@ -1,12 +1,12 @@
 <!-- TOC START -->
-**Table of Contents** — 33 subtopics · 565 questions
+**Table of Contents** — 33 subtopics · 566 questions
 
 - [Subnetting & IP Addressing (124)](#subnetting--ip-addressing-124)
   - [Subnetting & CIDR Calculations (84)](#subnetting--cidr-calculations-84)
   - [IP Address Classes & Public/Private Ranges (28)](#ip-address-classes--publicprivate-ranges-28)
   - [IP Addressing Fundamentals & Special Addresses (12)](#ip-addressing-fundamentals--special-addresses-12)
-- [OSI & TCP/IP Reference Model (58)](#osi--tcpip-reference-model-58)
-  - [OSI Model (30)](#osi-model-30)
+- [OSI & TCP/IP Reference Model (59)](#osi--tcpip-reference-model-59)
+  - [OSI Model (31)](#osi-model-31)
   - [TCP/IP Model (12)](#tcpip-model-12)
   - [OSI vs TCP/IP Comparison (7)](#osi-vs-tcpip-comparison-7)
   - [Off-topic / Misplaced Content (5)](#off-topic--misplaced-content-5)
@@ -5868,11 +5868,11 @@ Answer: The Domain Name System (DNS) is a hierarchical, decentralized naming sys
     - All five devices are inside the same 192.168.0.0/24 private network, so the packets are delivered directly, without a router or NAT.
     - The source and destination IP addresses sit in the IP (network layer) header and do not change while the packet stays in this LAN; only the MAC addresses change at each hop.
 
-## OSI & TCP/IP Reference Model (58)
+## OSI & TCP/IP Reference Model (59)
 
 > Best Tutorial: [GeeksforGeeks - Open Systems Interconnection Model (OSI)](https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/)
 
-### OSI Model (30)
+### OSI Model (31)
 
 1. **Mention the layers of the OSI Model and the function of each layer.** *[Combined Bank Officer (IT) 03.01.2026 debug it (ET: N/A)]*
 
@@ -6973,6 +6973,27 @@ Answer:
    ![The seven layers of the OSI model stacked from Physical at the bottom to Application at the top, each layer labelled with its main function](images/osi-seven-layers.png)
 
    *When a question says "draw and explain", give the stack in order and one line of function per layer — that is what the marks are for. (Diagram: GeeksforGeeks, "Layers of OSI Model".)*
+
+31. **Explain the OSI reference model and the functions of its seven layers.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: The `OSI (Open Systems Interconnection) model` is a 7-layer framework created by ISO that shows how data travels from one computer to another over a network. Each layer has one clear job and passes data to the layer above or below it.
+
+   ![The seven layers of the OSI model from Physical at layer 1 up to Application at layer 7 with key functions](images/osi-seven-layers.png)
+
+   *The seven layers of the OSI model and their main roles. (Diagram: GeeksforGeeks, "OSI Model".)*
+
+   Functions of the 7 Layers (from bottom to top)
+   - **1. Physical Layer (Layer 1):** Sends raw binary bits (`0`s and `1`s) over cables, fiber optics, or wireless radio waves. It defines cable types, voltages, and bit rates (e.g., Ethernet cables, hubs).
+   - **2. Data Link Layer (Layer 2):** Groups bits into `frames` and handles node-to-node delivery on the same local network. It uses physical `MAC addresses` and detects transmission errors using checks like CRC (e.g., switches, Ethernet).
+   - **3. Network Layer (Layer 3):** Moves `packets` across different networks from source to destination. It assigns logical `IP addresses` and chooses the best path using `routing` (e.g., IP, ICMP, routers).
+   - **4. Transport Layer (Layer 4):** Provides end-to-end delivery between applications on two hosts. It splits data into `segments`, handles `flow control` and `error recovery`, and uses port numbers (e.g., `TCP` for reliable delivery, `UDP` for fast delivery).
+   - **5. Session Layer (Layer 5):** Opens, manages, and closes communication sessions between two apps. It also adds `checkpoints` so large transfers can resume after a failure.
+   - **6. Presentation Layer (Layer 6):** Acts as the translator of the network. It converts data formats (e.g., ASCII), compresses data to save bandwidth, and encrypts/decrypts data for security (e.g., SSL/TLS).
+   - **7. Application Layer (Layer 7):** The layer closest to the user. It gives software like web browsers and email apps access to network services (e.g., `HTTP`, `FTP`, `SMTP`, `DNS`).
+
+   Points to note
+   - Easy way to remember bottom-to-top: **P**lease **D**o **N**ot **T**hrow **S**ausage **P**izza **A**way (Physical, Data Link, Network, Transport, Session, Presentation, Application).
+   - Lower layers (1–3) focus on moving data across hardware and networks; upper layers (5–7) focus on application data.
 
 ### TCP/IP Model (12)
 

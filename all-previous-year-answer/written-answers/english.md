@@ -1,10 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 8 subtopics · 116 questions
+**Table of Contents** — 8 subtopics · 118 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Focus Writing](#focus-writing-39) | 39 |
-| 2 | [English Grammar](#english-grammar-29) | 29 |
+| 1 | [Focus Writing](#focus-writing-40) | 40 |
+| 2 | [English Grammar](#english-grammar-30) | 30 |
 | 3 | [Translation](#translation-20) | 20 |
 | 4 | [Idioms & Phrases](#idioms--phrases-9) | 9 |
 | 5 | [English Vocabulary & Antonyms](#english-vocabulary--antonyms-7) | 7 |
@@ -16,7 +16,7 @@
 
 ---
 
-## Focus Writing (39)
+## Focus Writing (40)
 
 1. **Focus Writing in English: "The Role of Sustainable Banking in Achieving the UN Sustainable Development Goals (SDGs) in Bangladesh."** *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
 
@@ -1642,7 +1642,23 @@ visible immediately.
 
     ★ Social media rewards the user with a purpose and punishes the one without.
 
-## English Grammar (29)
+40. **Write an essay on: Job prospects in the age of Artificial Intelligence** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer:
+
+   **Job Prospects in the Age of Artificial Intelligence**
+
+   Artificial Intelligence (AI) is changing how the world works faster than any technology before it. From banking and healthcare to software development and customer service, AI tools can now write text, analyze huge datasets, and automate routine tasks. This rapid shift has raised an important question: will AI destroy jobs, or will it create new opportunities?
+
+   The honest answer is that AI is doing both—it is replacing repetitive tasks while creating high demand for new kinds of work. Jobs that rely purely on routine data entry, basic customer queries, or simple manual reporting are shrinking. However, AI is also generating millions of roles that did not exist a decade ago, such as Machine Learning Engineers, Data Scientists, AI Ethics Specialists, Prompt Engineers, and Cloud Security Architects. In sectors like banking and IT, organizations need skilled professionals who can build, audit, and safely integrate AI tools into daily operations.
+
+   At the same time, AI acts as a productivity multiplier for existing workers. A software developer using AI coding assistants can build and test applications faster. A doctor using AI diagnostics can spot diseases earlier. Rather than replacing humans completely, AI often replaces *tasks*—freeing people to focus on critical thinking, creativity, leadership, and human empathy, which machines cannot replicate.
+
+   To succeed in this new era, continuous learning and reskilling are essential. Job seekers must pair strong core skills—such as problem-solving, communication, and domain knowledge—with practical AI literacy. Governments and universities also play a vital role by updating curricula and offering technical training.
+
+   In conclusion, the age of Artificial Intelligence does not mean the end of human employment. Those who adapt, learn to work alongside AI, and focus on uniquely human strengths will find stronger and more rewarding career prospects than ever before.
+
+## English Grammar (30)
 
 1. **Answer the following questions.** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1463 (ET: N/A)], [ENGLISH, Subject Code: 102, Marks: 40 - Passport Office Assistant Programmer 2024 (ET: N/A)]*
 (a) Rangu Mia saw Alta Begum and Bedena Begum (discuss) _____ a funny thing. [Use the right form of verb in bracket]
@@ -2981,6 +2997,30 @@ wrong    : He need not to go.     /   He does not need go.
 
 - **Related trade vocabulary worth knowing:** *trade deficit* (imports exceed exports), *trade surplus* (the reverse), *balance of trade*, *tariff*, *quota*, *duty-free*, *self-sufficient*.
 - The sentence also makes an economics point: a country that is **self-sufficient** in a product does not need to import it and can save foreign currency.
+
+30. **Write only the correct answers:** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+   a) Choose the correct option: By the time we arrived, the film _________ (started / had started / has started)
+   b) Fill in the blank with the correct preposition: She is good _________ solving problems.
+   c) Correct the error: Neither the teacher nor the students was present
+   d) Write the noun form of "decide"
+   e) Choose the correct option: I wish I _________ taller. (am / were / will be)
+   f) Choose the correct option: Hardly _________ the station when the train left. (I had reached / had I reached / I reached)
+   g) Change to passive voice: Someone has stolen my bicycle.
+   h) Change to indirect speech: She said to me, "Will you help me tomorrow?"
+   i) Choose the word closest in meaning to "meticulous" (careless / extremely careful / quick / angry)
+   j) Combine into one sentence using "despite": It was raining heavily. They continued the match.
+
+   Answer:
+   - **a)** `had started` *(Past perfect is used for an action completed before another past action: "By the time we arrived...")*
+   - **b)** `at` *("good at" is used for skills and abilities)*
+   - **c)** `Neither the teacher nor the students were present.` *(With "neither...nor", the verb agrees with the nearer subject "students")*
+   - **d)** `decision`
+   - **e)** `were` *(Subjunctive mood is used after "I wish" for unreal present situations)*
+   - **f)** `had I reached` *(Inversion is required when "Hardly" starts a sentence)*
+   - **g)** `My bicycle has been stolen.` *(Omit the vague agent "someone" in passive voice)*
+   - **h)** `She asked me if I would help her the next day.` *(Or "whether I would help her the following day")*
+   - **i)** `extremely careful`
+   - **j)** `Despite the heavy rain, they continued the match.` *(Or "Despite raining heavily, they continued the match.")*
 
 ## Translation (20)
 

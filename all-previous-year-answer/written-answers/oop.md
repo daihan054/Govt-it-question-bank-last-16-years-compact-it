@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 131 questions
+**Table of Contents** — 10 subtopics · 132 questions
 
 - [OOP Concepts (Inheritance & Polymorphism) (56)](#oop-concepts-inheritance--polymorphism-56)
 - [Java Programming & Methods (19)](#java-programming--methods-19)
   - [Java/C# Coding Exercises (12)](#javac-coding-exercises-12)
   - [Java Platform Concepts (JVM/JDK/JRE/GC) (7)](#java-platform-concepts-jvmjdkjregc-7)
-- [Class Design & Object-Oriented Modeling (11)](#class-design--object-oriented-modeling-11)
+- [Class Design & Object-Oriented Modeling (12)](#class-design--object-oriented-modeling-12)
 - [OOP Concepts (Inheritance, Polymorphism, Encapsulation) (11)](#oop-concepts-inheritance-polymorphism-encapsulation-11)
   - [OOP Concepts (Polymorphism, Inheritance, Friend Function) (5)](#oop-concepts-polymorphism-inheritance-friend-function-5)
   - [Basic Programming (Loops & Series) (3)](#basic-programming-loops--series-3)
@@ -7235,7 +7235,7 @@ Answer: The `JVM (Java Virtual Machine)` is an abstract machine that loads, veri
 
    *Three parts: the **class loader** brings `.class` files in, the **runtime data areas** hold the method area, heap and per-thread stacks, and the **execution engine** runs the code with an interpreter, a JIT compiler and a garbage collector. (Diagram: GeeksforGeeks, "JVM Architecture".)*
 
-## Class Design & Object-Oriented Modeling (11)
+## Class Design & Object-Oriented Modeling (12)
 
 1. **Suppose we want to develop software for a graphic package and we are given the task to implement circle class. The circle class has to be translatable from its origin. And it should also be able to give perimeter and area of the circle. Identify the data and method requirements for the class and give the data flow of translation method.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 425 (ET: BIBM)]*
 
@@ -8608,6 +8608,54 @@ Answer: `MountBike` extends `Bicycle`, so it inherits `speed`, `gear` and `cost`
        this KEYWORD         : distinguishes a field from a parameter
        CODE REUSE           : speed, gear and cost are declared once
     ```
+
+12. **A ride-sharing application supports cars, motorbikes, and CNG auto-rickshaws, each with a different fare calculation method. Design the system using appropriate object-oriented programming (OOP) principles and draw a UML class diagram illustrating your design.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: We can design this ride-sharing system using **Abstraction**, **Inheritance**, **Polymorphism**, and **Encapsulation**. A common abstract parent class `Vehicle` defines the shared attributes and an abstract `calculateFare()` method, while `Car`, `Motorbike`, and `CNGAutoRickshaw` each override `calculateFare()` with their own pricing rule.
+
+   OOP Principles Applied
+   - **Abstraction:** `Vehicle` is an abstract class (or interface) that hides the pricing details and guarantees every vehicle type has a `calculateFare(distanceKm, durationMin)` method.
+   - **Inheritance:** `Car`, `Motorbike`, and `CNGAutoRickshaw` inherit common fields (`vehicleId`, `plateNumber`, `driverName`) from `Vehicle` instead of duplicating them.
+   - **Polymorphism:** The `Ride` class holds a `Vehicle` reference and calls `vehicle.calculateFare(...)`. At runtime, Java/C++/Python automatically runs the correct formula for a car, motorbike, or CNG.
+   - **Encapsulation:** Fields like `baseFare` and `perKmRate` are kept `private` (`-`) inside each class and accessed safely through methods.
+
+   UML Class Diagram
+   ```
+   +------------------------------------------+
+   |           <<abstract>> Vehicle           |
+   +------------------------------------------+
+   | - vehicleId: String                      |
+   | - plateNumber: String                    |
+   | - driverName: String                     |
+   +------------------------------------------+
+   | + calculateFare(km: double, min: int)*   |
+   +------------------------------------------+
+              ^            ^            ^
+              |            |            |  (Inheritance)
+     +--------+---+   +----+-------+   ++------------------+
+     |    Car     |   | Motorbike  |   |  CNGAutoRickshaw  |
+     +------------+   +------------+   +-------------------+
+     | - baseFare |   | - baseFare |   | - baseFare        |
+     | - kmRate   |   | - kmRate   |   | - kmRate          |
+     | - minRate  |   +------------+   | - waitingCharge   |
+     +------------+   | + calc...  |   +-------------------+
+     | + calc...  |   +------------+   | + calculateFare() |
+     +------------+                    +-------------------+
+
+   +------------------------------------------+
+   |                   Ride                   |
+   +------------------------------------------+
+   | - rideId: String                         |
+   | - vehicle: Vehicle   (uses polymorphism) |
+   | - distanceKm: double                     |
+   | - durationMin: int                       |
+   +------------------------------------------+
+   | + getTotalFare(): double                 |
+   +------------------------------------------+
+   ```
+
+   Points to note
+   - Adding a new vehicle type later (like a Microbus) only requires creating one new subclass—existing `Ride` code does not need to change (Open/Closed Principle).
 
 ## OOP Concepts (Inheritance, Polymorphism, Encapsulation) (11)
 

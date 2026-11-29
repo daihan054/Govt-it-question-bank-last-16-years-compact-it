@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 100 questions
+**Table of Contents** — 15 subtopics · 104 questions
 
-- [Arithmetic & Algebra Problems (17)](#arithmetic--algebra-problems-17)
-  - [Word Problems (Linear Equations, Ages, Population, Loans) (7)](#word-problems-linear-equations-ages-population-loans-7)
+- [Arithmetic & Algebra Problems (19)](#arithmetic--algebra-problems-19)
+  - [Word Problems (Linear Equations, Ages, Population, Loans) (9)](#word-problems-linear-equations-ages-population-loans-9)
   - [Algebraic Identities (x + 1/x family) (4)](#algebraic-identities-x--1x-family-4)
   - [Surds & Logarithms (3)](#surds--logarithms-3)
   - [Number Series & Sequences (2)](#number-series--sequences-2)
@@ -21,9 +21,9 @@
   - [Probability (5)](#probability-5)
   - [Statistics (Mean, Median, Mode) (1)](#statistics-mean-median-mode-1)
 - [Propositional Logic & Logical Equivalence (5)](#propositional-logic--logical-equivalence-5)
-- [Ratio, Proportion & Mixtures (4)](#ratio-proportion--mixtures-4)
-  - [Ratio, Proportion & Mixtures (3)](#ratio-proportion--mixtures-3)
-  - [Time & Work (1)](#time--work-1)
+- [Ratio, Proportion & Mixtures (6)](#ratio-proportion--mixtures-6)
+  - [Ratio, Proportion & Mixtures (4)](#ratio-proportion--mixtures-4)
+  - [Time & Work (2)](#time--work-2)
 - [Speed, Time, Distance & Boats (4)](#speed-time-distance--boats-4)
 - [Discrete Mathematics & Recurrence Relations (3)](#discrete-mathematics--recurrence-relations-3)
   - [Recurrence Relations (1)](#recurrence-relations-1)
@@ -37,9 +37,9 @@
 
 ---
 
-## Arithmetic & Algebra Problems (17)
+## Arithmetic & Algebra Problems (19)
 
-### Word Problems (Linear Equations, Ages, Population, Loans) (7)
+### Word Problems (Linear Equations, Ages, Population, Loans) (9)
 
 1. **২০ মিটার দৈর্ঘ্যের একটি মেঝেতে কার্পেট বিছাতে ৭৫০০ টাকা খরচ হয়। যদি প্রস্থ ৪ মিটার কম হতো, তাহলে ৬০০০ টাকা খরচ হতো। মেঝাটির প্রস্থ কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1368 (ET: BUET)]*
 
@@ -339,6 +339,39 @@ Answer: *প্রশ্নটির সংখ্যাগুলো (মোট �
 - দুই হারে বিনিয়োগ/ঋণের প্রশ্ন মাত্র **দুটি তথ্য** চায় — মোট পরিমাণ ও মোট সুদ। একটি অজানা ধরে অন্যটিকে *(মোট − অজানা)* লিখলেই এক চলকের সমীকরণ দাঁড়িয়ে যায়।
 - **সময় এক বছর না হলে** প্রতিটি সুদকে তার নিজের সময় দিয়ে গুণ করতে ভুলবেন না।
 - **Alligation** পদ্ধতিতে গড় হার মাঝে বসিয়ে দুই পাশের পার্থক্য নিলে অনুপাত সঙ্গে সঙ্গে পাওয়া যায় — নৈর্ব্যক্তিক প্রশ্নে এটি সবচেয়ে দ্রুত।
+
+8. **The product of two consecutive positive odd numbers is 143. Find the numbers.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: The two consecutive positive odd numbers are **11 and 13**.
+
+   Step-by-Step Solution
+   - Let the smaller positive odd number be $x$.
+   - Then the next consecutive odd number is $x + 2$.
+   - According to the question:
+     $$x(x + 2) = 143$$
+     $$x^2 + 2x - 143 = 0$$
+   - Factoring the quadratic equation (since $13 \times 11 = 143$ and $13 - 11 = 2$):
+     $$(x + 13)(x - 11) = 0$$
+   - This gives $x = 11$ or $x = -13$.
+   - Since the numbers must be **positive**, $x = 11$, and $x + 2 = 13$.
+   - Check: $11 \times 13 = 143$.
+
+9. **In a class, if 4 students sit on each bench, then 3 benches remain empty. But if 3 students sit on each bench, then 6 students have to stand. What is the total number of students in the class?** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: The total number of students in the class is **60**.
+
+   Step-by-Step Solution
+   - Let the total number of benches in the class be $b$, and the total number of students be $s$.
+   - **Condition 1:** If $4$ students sit per bench, $3$ benches are empty, so $(b - 3)$ benches are used:
+     $$s = 4(b - 3) = 4b - 12$$
+   - **Condition 2:** If $3$ students sit per bench, all $b$ benches are full and $6$ students stand:
+     $$s = 3b + 6$$
+   - Equating both expressions for $s$:
+     $$4b - 12 = 3b + 6$$
+     $$4b - 3b = 6 + 12 \implies b = 18\text{ benches}$$
+   - Substitute $b = 18$ into Condition 2:
+     $$s = 3(18) + 6 = 54 + 6 = \mathbf{60\text{ students}}$$
+   - Check with Condition 1: $4(18 - 3) = 4 \times 15 = 60$.
 
 ### Algebraic Identities (x + 1/x family) (4)
 
@@ -3304,9 +3337,9 @@ Classify  (p -> q) ^ (p ^ ~q)
 - **A single row decides a lot:** finding one **F** rules out a tautology; finding one **T** rules out a contradiction. If you find both, it is a contingency and you can stop.
 - **Mirror rule:** $X$ is a contradiction exactly when $\neg X$ is a tautology.
 
-## Ratio, Proportion & Mixtures (4)
+## Ratio, Proportion & Mixtures (6)
 
-### Ratio, Proportion & Mixtures (3)
+### Ratio, Proportion & Mixtures (4)
 
 1. **Math : Gold purity** *[Combined Bank Assistant Programmer 09.02.2024 compact it 299 (ET: BIBM)]*
 
@@ -3438,7 +3471,27 @@ LCM(3, 5, 7) = 105       <- take each jar as 105 units
 - Milk is roughly $\frac{122}{315} \approx 38.7\%$ of the mixture.
 - **Where the LCM trick helps most:** any "mix several ratios" problem. Pick the LCM of the ratio totals and all fractions disappear.
 
-### Time & Work (1)
+4. **The amount of money held by A, B, and C satisfy A:B = 3:4 and B:C = 5:6. If A gives Tk 5,000 to B, the ratio of their amount becomes 1:2. Find the total amount of money originally held by all three.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: The total amount of money originally held by A, B, and C is **Tk 88,500**.
+
+   Step-by-Step Solution
+   - **Step 1 — Combine the ratios:**
+     - $A : B = 3 : 4 = (3 \times 5) : (4 \times 5) = 15 : 20$
+     - $B : C = 5 : 6 = (5 \times 4) : (6 \times 4) = 20 : 24$
+     - So, $A : B : C = 15 : 20 : 24$.
+   - **Step 2 — Set up the equation:**
+     - Let the original amounts be $A = 15x$, $B = 20x$, and $C = 24x$.
+     - After A gives Tk $5,000$ to B, A has $(15x - 5000)$ and B has $(20x + 5000)$.
+     - Given that their new ratio is $1 : 2$:
+       $$\frac{15x - 5000}{20x + 5000} = \frac{1}{2}$$
+       $$2(15x - 5000) = 20x + 5000$$
+       $$30x - 10000 = 20x + 5000$$
+       $$10x = 15000 \implies x = 1500$$
+   - **Step 3 — Find the original total:**
+     - $\text{Total} = 15x + 20x + 24x = 59x = 59 \times 1500 = \mathbf{\text{Tk } 88,500}$.
+
+### Time & Work (2)
 
 1. **১২ জন লোক একটি কাজ ৯ দিনে করতে পারে। একই হারে কাজ করলে ১৮ জনে কাজটি কত দিনে করতে পারবে?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
 
@@ -3477,6 +3530,20 @@ Answer: ১৮ জন লোক কাজটি **৬ দিনে** শেষ �
 - **বিস্তৃত সূত্র:** $\dfrac{M_1 D_1 H_1}{W_1} = \dfrac{M_2 D_2 H_2}{W_2}$ — যেখানে $H$ দৈনিক কর্মঘণ্টা ও $W$ কাজের পরিমাণ। প্রশ্নে ঘণ্টা বা কাজের পরিমাণ বদলালে এই রূপটি লাগবে।
 - **সাধারণ ভুল:** সমানুপাতে ভেবে $\frac{18 \times 9}{12} = 13.5$ দিন লিখে ফেলা। লোক বাড়লে সময় **কমবে**, বাড়বে না — উত্তর লেখার আগে এটুকু যাচাই করে নিন।
 - **একক কাজের পদ্ধতি:** ১ জনের ১ দিনের কাজ $= \frac{1}{108}$ অংশ; ১৮ জনের ১ দিনের কাজ $= \frac{18}{108} = \frac16$ অংশ; তাই পুরো কাজ শেষ হতে ৬ দিন।
+
+2. **Pipe A can fill a tank in 10 hours and pipe B in 15 hours. Pipe C can empty the full tank in 12 hours. If all three are opened together, how long will it take to fill the tank?** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
+
+   Answer: It will take **12 hours** to fill the tank if all three pipes are opened together.
+
+   Step-by-Step Solution
+   - Part of the tank filled by Pipe A in $1$ hour $= \frac{1}{10}$
+   - Part of the tank filled by Pipe B in $1$ hour $= \frac{1}{15}$
+   - Part of the tank emptied by Pipe C in $1$ hour $= \frac{1}{12}$
+
+   When all three pipes are open together, the net part filled in $1$ hour is:
+   $$\frac{1}{10} + \frac{1}{15} - \frac{1}{12} = \frac{6 + 4 - 5}{60} = \frac{5}{60} = \frac{1}{12}$$
+
+   Since $\frac{1}{12}$ of the tank fills in $1$ hour, the full tank will be filled in **12 hours**.
 
 ## Speed, Time, Distance & Boats (4)
 

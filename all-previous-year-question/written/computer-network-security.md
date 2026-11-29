@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 205 questions
+**Table of Contents** — 15 subtopics · 206 questions
 
 - [Social Engineering & Cyber Attacks (35)](#social-engineering--cyber-attacks-35)
   - [Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (21)](#network--infrastructure-attacks-mitm-spoofing-dosddos-macdnsdhcp-attacks-21)
@@ -8,7 +8,7 @@
 - [Cryptography (31)](#cryptography-31)
 - [Firewalls & Network Defense (21)](#firewalls--network-defense-21)
 - [Malware & Security Threats (21)](#malware--security-threats-21)
-- [Web Security Vulnerabilities (20)](#web-security-vulnerabilities-20)
+- [Web Security Vulnerabilities (21)](#web-security-vulnerabilities-21)
 - [Authentication & Access Control (16)](#authentication--access-control-16)
   - [Two-Factor / Multi-Factor Authentication (8)](#two-factor--multi-factor-authentication-8)
   - [Digital Signatures & Certificates (6)](#digital-signatures--certificates-6)
@@ -272,7 +272,7 @@
 
 21. **Ransomware Incident Response: If a bank's branches experience a ransomware attack, outline the step-by-step actions an IT personnel / cybersecurity administrator should take.** *[Combined Bank Assistant Network Engineer 16-10-2026]*
 
-## Web Security Vulnerabilities (20)
+## Web Security Vulnerabilities (21)
 
 1. Describe the SQL Injection and Cross-Site Scripting (XSS) web security threats and suggest preventive measures for each. *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
 
@@ -314,6 +314,8 @@
 
 
 20. **What is Cross site scripting? Reflected XSS & stored XSS in terms of how the payload is delivered to the victim.** *[RAKUB Assistant Network Engineer 05-06-2026]*
+
+21. **A login page constructs SQL queries by directly concatenating user-supplied usernames and passwords into SQL statements. Identify and explain the potential security vulnerability, demonstrate with an example how it can be exploited to bypass authentication, and recommend measures to prevent the vulnerability and store passwords securely.** *[Combined bank Assistant Programmer / Senior Officer (Assistant Programmer) 31-10-2026]*
 
 ## Authentication & Access Control (16)
 
