@@ -139,11 +139,13 @@ Answer: <1-2 sentences answering exactly what was asked>
 
 ## Images and diagrams
 
+**Every conceptual, architectural, or process answer must try to explain the concept visually with a real diagram image** (or an ASCII diagram when the structure is question-specific). Do **not** skip adding a diagram just because an image is not already saved locally — download the relevant GfG diagram whenever needed.
+
 **No ```mermaid blocks anywhere in these files.** Mermaid does not render in many
 readers and PDF exports.
 
-- **Generic concept diagram** (TCP/IP layers, CIA triad, perceptron, B-tree) →
-  use a real image.
+- **Generic concept diagram** (TCP/IP layers, CIA triad, perceptron, B-tree, Agentic AI, Cloud Storage, etc.) →
+  use a real image (reuse if already in `written-answers/images/` or `hand-note/images/`, otherwise download from GeeksforGeeks).
 - **Question-specific structure** (an ER diagram of *that exam question's* schema,
   a class diagram for *that* problem) → **no stock image can show it.** Use a
   markdown table or an ASCII figure inside a plain fence. These files already
@@ -153,11 +155,11 @@ readers and PDF exports.
 
 ### Where images come from
 
-1. **Check `hand-note/images/` first.** It holds 331 images already downloaded
-   from GfG and verified, and the topics overlap heavily. Copy the file into
+1. If a matching verified diagram already exists in `all-previous-year-answer/written-answers/images/`
+   or `hand-note/images/`, reuse/copy it into `all-previous-year-answer/written-answers/images/`.
+2. Otherwise **download the relevant diagram from GeeksforGeeks**, name it
+   `<concept>-gfg.<ext>`, confirm it is a real image file, and save it to
    `all-previous-year-answer/written-answers/images/`.
-2. Otherwise download it, name it `<concept>-gfg.<ext>`, confirm it is a real
-   image file, and save it to `written-answers/images/`.
 3. Reference it as a **local relative path**: `images/<name>-gfg.webp`.
    **No `https://` image sources** — hotlinked images break when the source moves.
 4. Format: long descriptive alt text (a full sentence describing what the diagram
