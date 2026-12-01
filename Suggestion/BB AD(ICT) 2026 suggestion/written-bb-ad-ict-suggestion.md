@@ -2,10 +2,11 @@
 
 **ভিত্তি:** [`all-previous-year-question/`](../../all-previous-year-question/)-এর ৫০টি `.md` ফাইল সম্পূর্ণ পড়া হয়েছে — ৫,৯১০টি প্রশ্ন, ৩৫০টি আলাদা পরীক্ষা, ২০১১–২০২৬। লিখিত অংশে ৩,১৬৮টি প্রশ্ন (IT ২,৬২৩ + General ৫৪৫)। বাংলাদেশ ব্যাংকের ১১টি পরীক্ষার **১৩৪টি লিখিত রেকর্ড**।
 
-**তিনটা মূল রেফারেন্স প্রশ্নপত্র:**
+**চারটা মূল রেফারেন্স:**
 1. `Bangladesh Bank Assistant Director (ICT) 07.02.2025 (ET: DU)` — মার্জ হওয়া পদের একমাত্র পরীক্ষা, **১১টি লিখিত প্রশ্ন**।
 2. `Bangladesh Bank Senior Officer (IT), Grade-9 2024` — **২৪টি প্রশ্ন**, যার **২২-এর মধ্যে ২০টি** `SO IT 25-07-2026`-এ হুবহু পুনর্ব্যবহৃত হয়েছে।
-3. `Rupali Bank Limited Assistant Network Engineer (ANE) 2021 (ET: CTI)` — **১৩টি লিখিত প্রশ্ন**, ভাণ্ডারে CTI-র একমাত্র পরীক্ষা। **২০২৬-এর প্রশ্নকর্তা CTI হতে পারে ধরে এই শিটটা আপডেট করা হয়েছে** — নিচের "CTI ফ্যাক্টর" অংশ দেখুন।
+3. **DU IIT সিলেবাস (BSSE Curriculum 2022–2023) ও অন্যান্য `ET: DU` পরীক্ষা** (`BB AP'19`, `Combined Bank SO(IT/ICT)'19`, `Sonali & Janata IT'20`, `Sadharan Bima'20`, `BCC'19`, `NU AP'20`) — **২০২৬-এর প্রশ্নকর্তা DU IIT** হওয়ায় নিচের **"DU IIT ফ্যাক্টর"** অংশটি প্রধান ভিত্তি হিসেবে যুক্ত করা হয়েছে।
+4. `Rupali Bank Limited Assistant Network Engineer (ANE) 2021 (ET: CTI)` — **১৩টি লিখিত প্রশ্ন**, আগের CTI অনুমানের সময় যোগ করা হাতে-কলমে সমাধানের বাড়তি রেফারেন্স।
 
 **মার্ক ডিস্ট্রিবিউশন:** লিখিত ২ ঘণ্টায় ২০০ = **IT ১৫০ + Math ২০ + English ৩০**। MCQ পাশ না করলে খাতা দেখা হয় না; লিখিত + ভাইভাই চূড়ান্ত নির্বাচন ঠিক করে।
 
@@ -25,7 +26,21 @@
 
 ---
 
-## CTI ফ্যাক্টর — প্রশ্নকর্তা CTI হলে কী বদলায়
+## DU IIT ফ্যাক্টর — `ET: DU` প্যাটার্ন ও BSSE সিলেবাস (২০২২–২৩)
+
+**২০২৬-এর পরীক্ষক DU IIT।** ভাণ্ডারে থাকা `ET: DU` পরীক্ষাগুলো (`AD'25`, `BB AP'19`, `Combined Bank SO'19`) এবং DU IIT-র **BSSE Curriculum 2022–2023** পাশাপাশি রাখলে লিখিত প্রশ্নের স্পষ্ট ধরন বোঝা যায়:
+
+1. **হাতে-কলমে সমাধান + দৃশ্যপটনির্ভর (AD'25 স্টাইল):** `AD'25 (ET: DU)`-এ সংজ্ঞা-মুখস্থ প্রশ্ন ছিল না বললেই চলে — Banker's Algorithm, Silberschatz-এর Bank Schema Normalization, DMZ/Firewall ডায়াগ্রাম, Email flow, Latency math, Truth table, Min-heap নির্মাণ — সবই **"করে দেখাও"** ধরনের।
+2. **DU IIT-র নিজস্ব BSSE ফোকাস (যেগুলো স্ট্যান্ডার্ড CSE-র চেয়ে বেশি জোর পায়):**
+   - **Software Engineering, Testing & PM (`SE 1106`, `SE 2206`, `SE 3115`, `SE 4203`):** V&V, Black-box (Boundary Value Analysis, Equivalence Partitioning) vs White-box (Basis Path, Mutation), Unit/Integration/Regression testing, SRS, PERT/CPM ও Critical Path।
+   - **Java OOP, SOLID & Design Patterns (`SE 1206`, `SE 2215`):** `Is-a` vs `Has-a`, SOLID নীতি, Creational/Structural/Behavioral Design Patterns (Singleton, Factory, Observer, Adapter), Code Smells ও Refactoring, Bank Account class লেখা (`BB AP'19 (ET: DU)`-এ এসেছে)।
+   - **Cryptography, Software Security & IT Law (`CSE 3119`, `SE 4215`, `SE 4117`):** CIA vs AAA, Symmetric (AES/DES) vs Asymmetric (RSA/DH), Digital Signature, **SQLi / XSS / CSRF / Buffer Overflow** প্রতিরোধ, DAC vs RBAC, **ICT Act 2006 / Digital Security Act 2018 / ব্যাংক InfoSec নীতি**।
+   - **Core Systems (`CSE 2204`, `CSE 2111`, `CSE 2201`, `CSE 1211`, `CSE 2115`):** Silberschatz-এর DBMS (Normalization, SQL `GROUP BY`/`HAVING`, B+ Tree, ACID), Kurose & Ross-এর Networking (Subnetting, OSPF vs BGP, SDN, TCP Congestion Control), OS (CPU Scheduling, Banker's, Paging), Architecture (Cache mapping, Interrupt vs DMA I/O), CLRS-এর Graph/DP/Heap।
+3. **General অংশ (`AD'25` অনুযায়ী):** Math-এ **Probability** ও **Definite Integral** (`∫₀²(2x²+3x)dx`), আর English-এ **Banking + AI/Cyber Security** Focus Writing ও **ব্যাংকিং বাংলা → ইংরেজি অনুবাদ**।
+
+---
+
+## CTI ফ্যাক্টর — আগের অনুমান ও অতিরিক্ত হাতে-কলমে রেফারেন্স
 
 **আগে সৎ কথাটা:** CTI-র ডেটা মাত্র **একটা পরীক্ষা, ১৩টা প্রশ্ন**, আর সেটা Network Engineer পদের। এটা ধাঁচের ইঙ্গিত, প্রমাণ নয়। তাই BB-র নিজের প্যাটার্ন (AD'25, SO'24-এর পুনরাবৃত্তি) বাদ দেওয়া হয়নি — CTI-র ইঙ্গিত তার **ওপর** বসানো হয়েছে। MCQ-তে CTI-র কোনো রেকর্ড নেই।
 
@@ -342,9 +357,22 @@
 | ৬০ | **5G-র সুবিধা-অসুবিধা** (খরচ, ব্যাটারি, অবকাঠামো, range) | CTI'21। এটাই CTI-র একমাত্র "লেখো" ধরনের প্রশ্ন, তাই ৫–৬ পয়েন্টে গুছিয়ে রাখলেই হয় | ★★★ |
 | ৬১ | **বাংলা রচনা — বাংলাদেশের উন্নয়ন/অর্থনীতি বিষয়ক একটা** | CTI'21 একটা বাংলা রচনা দিয়েছে; কিন্তু AD'25-এ বাংলা ০টি, আর মার্ক বিভাজনে বাংলা আলাদা নেই। **ইনসিওরেন্স হিসেবে** একটা রচনা তৈরি রাখুন, বেশি সময় দেবেন না | ★★★ |
 
+### ঙ. DU IIT সিলেবাস-ভিত্তিক অতিরিক্ত লিখিত সম্ভাবনা (BSSE 2022–23 থেকে)
+
+*(পরীক্ষক DU IIT হওয়ায় `AD'25` ও `SO'24`-এর বাইরে তাদের BSSE সিলেবাসের যে টপিকগুলো থেকে শর্ট-নোট, পার্থক্য বা ছোট ডায়াগ্রাম/কোড আসতে পারে।)*
+
+| # | যা আসতে পারে | DU IIT-র কোর্স / কেন | ★ |
+|---|---|---|---|
+| ৬২ | **SOLID-এর ৫ নীতি + Design Pattern** (Singleton/Factory/Observer/Adapter — কোনটা কখন, ছোট কোড/UML) | `SE 1206` + `SE 2215` (Design Patterns — Gamma) | ★★★★ |
+| ৬৩ | **Black-box (BVA, Equivalence Partitioning) vs White-box (Basis Path, Mutation); V&V** | `SE 3115` (Software Testing & QA) — `SO'24`-এও testing এসেছে | ★★★★ |
+| ৬৪ | **XSS vs CSRF vs SQL Injection vs Buffer Overflow** (কীভাবে কাজ করে ও কীভাবে প্রতিরোধ করবেন) + **RBAC vs DAC** | `SE 4215` (Software Security) + `CSE 3119` | ★★★★ |
+| ৬৫ | **PERT vs CPM / Critical Path হিসাব** (ছোট activity table দিয়ে project duration বের করা) | `SE 4203` (Software Project Management) | ★★★ |
+| ৬৬ | **Programmed I/O vs Interrupt-driven I/O vs DMA**; **Direct-mapped vs Set-associative Cache** | `CSE 1211` (Computer Organization — Stallings/Patterson) | ★★★★ |
+| ৬৭ | **ব্যাংক/আর্থিক প্রতিষ্ঠানের তথ্য নিরাপত্তা নীতি ও সাইবার আইন** (ICT Act 2006 / Digital Security Act 2018-এর মূল ধারণা) | `SE 4117` (IT Laws & Ethics) | ★★★ |
+
 ---
 
-## শিক্ষকের পড়ার ক্রম — CTI ধরে নিয়ে
+## শিক্ষকের পড়ার ক্রম — DU IIT ও BB প্যাটার্ন ধরে নিয়ে
 
 **নিয়ম একটাই:** CTI-র প্রশ্ন "করে দেখাও" ধরনের। তাই পড়ার সময়ের সবচেয়ে বড় অংশ যাবে **কলম-কাগজে অনুশীলনে**, বই পড়ায় নয়। নিচের শতকরা ভাগ আমার প্রস্তাব, ডেটা থেকে গোনা নয়।
 
@@ -367,4 +395,4 @@
 
 ## যাচাইকরণ নোট
 
-সব স্টার, সংখ্যা আর পরীক্ষার নাম `all-previous-year-question/`-এর ভেতরের আসল exam tag থেকে গোনা — কোনোটাই অনুমান করা নয়। CTI অংশটা ১৩টা প্রশ্নের (`ET: CTI` tag) ওপর দাঁড়ানো; ভাণ্ডারে CTI-র আর কোনো পরীক্ষা নেই। **CTI-র নাম বা পূর্ণরূপ ভাণ্ডারে কোথাও লেখা নেই**, তাই এখানে শুধু tag-টাই ব্যবহার করা হয়েছে। Prediction অংশটা ঐতিহাসিক প্যাটার্ন থেকে করা পূর্বাভাস, নিশ্চয়তা নয়।
+সব স্টার, সংখ্যা আর পরীক্ষার নাম `all-previous-year-question/`-এর ভেতরের আসল exam tag থেকে গোনা — কোনোটাই অনুমান করা নয়। DU IIT অংশটা `ET: DU` exam tag ও DU IIT-র *BSSE Curriculum (2022–2023)* (`1705208336BSSECurriculum2022-2023.pdf`) থেকে বিশ্লেষণ করে যোগ করা হয়েছে। CTI অংশটা ১৩টা প্রশ্নের (`ET: CTI` tag) ওপর দাঁড়ানো; ভাণ্ডারে CTI-র আর কোনো পরীক্ষা নেই। **CTI-র নাম বা পূর্ণরূপ ভাণ্ডারে কোথাও লেখা নেই**, তাই এখানে শুধু tag-টাই ব্যবহার করা হয়েছে। Prediction অংশটা ঐতিহাসিক প্যাটার্ন ও সিলেবাস থেকে করা পূর্বাভাস, নিশ্চয়তা নয়।

@@ -2,11 +2,14 @@
 
 **ভিত্তি:** [`all-previous-year-question/`](../../all-previous-year-question/)-এর ৫০টি `.md` ফাইল সম্পূর্ণ পড়া হয়েছে — ৫,৯১০টি প্রশ্ন, ৩৫০টি আলাদা পরীক্ষা, ২০১১–২০২৬। MCQ অংশে ২,৭৪২টি প্রশ্ন। বাংলাদেশ ব্যাংকের ১৫টি পরীক্ষার ৩৫৯টি রেকর্ড (MCQ ২২৫ + লিখিত ১৩৪)।
 
-**মূল রেফারেন্স:** `Bangladesh Bank Assistant Director (ICT) 07.02.2025 (ET: DU)` — মার্জ হওয়া পদের একমাত্র প্রশ্নপত্র। মোট ৫৬ রেকর্ড = **৪৫টি MCQ + ১১টি লিখিত**।
+**মূল রেফারেন্স:**
+1. `Bangladesh Bank Assistant Director (ICT) 07.02.2025 (ET: DU)` — মার্জ হওয়া পদের একমাত্র প্রশ্নপত্র। মোট ৫৬ রেকর্ড = **৪৫টি MCQ + ১১টি লিখিত**।
+2. ভাণ্ডারের অন্যান্য `ET: DU` MCQ পরীক্ষা: `Combined 4 Bank Assistant Programmer (AP) 2020 (ET: DU)` ও `Combined Bank Senior Officer (IT) 2018 (ET: DU)`।
+3. **DU IIT সিলেবাস রেফারেন্স:** DU IIT-র *BSSE Curriculum (2022–2023)* — ২০২৬-এর পরীক্ষক **DU IIT** হওয়ায় তাদের মূল কোর্স ও পাঠ্যবই (Silberschatz, Kurose & Ross, Pressman, Sommerville, Gamma, Stallings, Schildt, CLRS) থেকে অতিরিক্ত সম্ভাব্য টপিক নিচে যোগ করা হয়েছে।
 
-**CTI নোট:** ২০২৬-এর প্রশ্নকর্তা CTI হতে পারে ধরে [লিখিত সাজেশন](written-bb-ad-ict-suggestion.md) আপডেট করা হয়েছে। ভাণ্ডারে CTI-র একমাত্র পরীক্ষা (Rupali Bank ANE 2021) **শুধু লিখিত** — MCQ-তে CTI-র কোনো রেকর্ড নেই। তাই এই MCQ শিটের কোনো স্টার বদলানো হয়নি; CTI-র MCQ কেমন হয় তা ডেটা থেকে বলা যায় না। MCQ-র জন্য সবচেয়ে নিরাপদ পথ হলো নিচের AD'25 ও BB-র নিজের প্যাটার্ন।
+**DU IIT নোট:** DU IIT-র BSSE সিলেবাসে **Software Engineering, Testing, Design Patterns/SOLID, Security & IT Law, Database, Networking (Kurose & Ross), OS, DLD/Architecture, DS/Algo, C/Java OOP** সবচেয়ে বেশি গুরুত্ব পায়। তবে সতর্কতা: `AD'25 (ET: DU)`-এ **Electrical & Electronics** (Diodes/Rectifiers/Zener, Circuits, Inductance) থেকে ৬+ MCQ এসেছিল যদিও এটা BSSE সিলেবাসে নেই — তাই ওটা বাদ দেওয়া যাবে না।
 
-**মার্ক ডিস্ট্রিবিউশন:** MCQ ১ ঘণ্টায় ১০০ = **IT ৭৫ + Math ১৫ + GK ১০**। MCQ পাশ না করলে লিখিত খাতা দেখা হয় না।
+**মার্ক ডিস্ট্রিবিউশন:** MCQ ১ ঘণ্টায় ১০০ = **IT ৭৫ + Non-IT ২৫ (Math ১৫ + GK ১০)**। MCQ পাশ না করলে লিখিত খাতা দেখা হয় না।
 
 ### স্টারের অর্থ
 
@@ -211,6 +214,21 @@
 | ৩৯ | **কোন শর্তে কোন sort** (১ GB ডেটা ১০০ MB RAM → merge sort) | (২০) + BB AP'23 ×২ + BB AP'16 | ★★★ |
 | ৪০ | **Pointer: malloc/calloc-এর header `stdlib.h`; `int (*a)[10]`** | BB AP'11 ×২ + BB AP'23 + BPSC AME'19 | ★★★ |
 
+### DU IIT সিলেবাস-ভিত্তিক অতিরিক্ত Prediction (BSSE 2022–23 থেকে)
+
+*(এগুলো DU IIT-র BSSE সিলেবাসের মূল কোর্স `SE 1206`, `SE 2215`, `SE 3115`, `SE 4117`, `SE 4203`, `SE 4215`, `CSE 1211`, `CSE 2111`, `CSE 3119` থেকে নেওয়া — পরীক্ষক DU IIT হওয়ায় এগুলো থেকে প্রশ্ন আসার সম্ভাবনা বেশি।)*
+
+| # | যা আসতে পারে | DU IIT-র কোন কোর্স / কেন | ★ |
+|---|---|---|---|
+| ৪১ | **Black-box (Boundary Value Analysis, Equivalence Partitioning) vs White-box (Basis Path, Mutation); V&V** | `SE 3115` (Software Testing & QA) — DU IIT-র মূল ফোকাস; AD'25-এও testing ২ বার এসেছে | ★★★★★ |
+| ৪২ | **Design Patterns (Singleton, Factory, Adapter, Decorator, Observer, Strategy — কোনটা Creational/Structural/Behavioral) ও SOLID নীতি** | `SE 2215` (Design Patterns) + `SE 1206` (OOP) — DU IIT-র আলাদা ৩ ক্রেডিট/১.৫ ক্রেডিট কোর্স | ★★★★ |
+| ৪৩ | **Java OOP: `Is-a` (Inheritance) vs `Has-a` (Composition), Checked vs Unchecked Exception, Serialization, Thread (`wait`/`notify`/`sleep`)** | `SE 1206` ও `SE 1206L` (Java: Schildt / Bloch) | ★★★★ |
+| ৪৪ | **Web & Software Security: XSS, CSRF, SQL Injection, Buffer Overflow; Access Control (DAC vs RBAC); AAA vs CIA** | `SE 4215` (Software Security) + `CSE 3119` (Cryptography & Security) | ★★★★ |
+| ৪৫ | **IT Law & Bank InfoSec: ICT Act 2006 / Digital Security Act 2018; ব্যাংকিং ও আর্থিক প্রতিষ্ঠানের তথ্য নিরাপত্তা নীতি** | `SE 4117` (IT Laws & Ethics) — সিলেবাসে সরাসরি ব্যাংক InfoSec নীতি আছে | ★★★ |
+| ৪৬ | **Software Project Management: PERT vs CPM, Critical Path, WBS, Gantt chart** | `SE 4203` (Software Project Management) | ★★★ |
+| ৪৭ | **Computer Org & I/O: Programmed vs Interrupt vs DMA I/O; Cache mapping (direct/associative); CISC vs RISC** | `CSE 1211` (Computer Organization — Patterson/Stallings) | ★★★★ |
+| ৪৮ | **Networking (Kurose & Ross): SDN, OSPF (Link State) vs BGP, TCP Congestion Control** | `CSE 2111` (Computer Networking) | ★★★ |
+
 ### গণিত — যে ৫ ধরন AD'25-এ এসেছিল (১৫ নম্বর)
 
 | # | ধরন | AD'25-এর আসল প্রশ্ন | ★ |
@@ -237,4 +255,4 @@
 
 ## যাচাইকরণ নোট
 
-সব স্টার, সংখ্যা আর পরীক্ষার নাম `all-previous-year-question/`-এর ভেতরের আসল exam tag থেকে গোনা — কোনোটাই অনুমান করা নয়। Prediction অংশটা ঐতিহাসিক প্যাটার্ন থেকে করা পূর্বাভাস, নিশ্চয়তা নয়।
+সব স্টার, সংখ্যা আর পরীক্ষার নাম `all-previous-year-question/`-এর ভেতরের আসল exam tag থেকে গোনা — কোনোটাই অনুমান করা নয়। Prediction ৪১–৪৮ DU IIT-র *BSSE Curriculum (2022–2023)* (`1705208336BSSECurriculum2022-2023.pdf`) বিশ্লেষণ করে যোগ করা হয়েছে। Prediction অংশটা ঐতিহাসিক প্যাটার্ন ও সিলেবাস থেকে করা পূর্বাভাস, নিশ্চয়তা নয়।
