@@ -9,7 +9,9 @@
 
 **DU IIT নোট:** DU IIT-র BSSE সিলেবাসে **Software Engineering, Testing, Design Patterns/SOLID, Security & IT Law, Database, Networking (Kurose & Ross), OS, DLD/Architecture, DS/Algo, C/Java OOP** সবচেয়ে বেশি গুরুত্ব পায়। তবে সতর্কতা: `AD'25 (ET: DU)`-এ **Electrical & Electronics** (Diodes/Rectifiers/Zener, Circuits, Inductance) থেকে ৬+ MCQ এসেছিল যদিও এটা BSSE সিলেবাসে নেই — তাই ওটা বাদ দেওয়া যাবে না।
 
-**মার্ক ডিস্ট্রিবিউশন:** MCQ ১ ঘণ্টায় ১০০ = **IT ৭৫ + Non-IT ২৫ (Math ১৫ + GK ১০)**। MCQ পাশ না করলে লিখিত খাতা দেখা হয় না।
+**বাংলাদেশ ব্যাংকের অফিশিয়াল সিলেবাস (বিজ্ঞপ্তি নং: ৯৫/২০২৬, তারিখ: ০৩ ডিসেম্বর ২০২৬):**
+- **মার্ক ডিস্ট্রিবিউশন:** Preliminary Test (MCQ) ১০০ নম্বর = **ICT ৭০ + General Knowledge ১০ + IQ and Mathematics ২০**।
+- **নেগেটিভ মার্কিং:** প্রতিটি সঠিক উত্তরের জন্য **১.০০ নম্বর** এবং প্রতিটি ভুল উত্তরের জন্য **০.২৫ নম্বর** কর্তন করা হবে। MCQ পাশ না করলে লিখিত খাতা দেখা হয় না।
 
 ### স্টারের অর্থ
 
@@ -80,10 +82,10 @@
 | | | Malware — virus/worm/trojan/ransomware | ★★★ | (৭) · BB AME'11 |
 | | | Web Security — SQL injection, XSS | ★★★ | (৪) · ২ পরীক্ষায় হুবহু |
 | | | Cyber Ethics & Cyber Law | ★★ | (৬) · BB AME'23 |
-| **গণিত (Math)** | ★★★★★ | Percentage, Profit & Loss | ★★★★★ | AD'25 ×১ · (২১) |
+| **গণিত ও IQ (২০ নম্বর)** | ★★★★★ | Percentage, Profit & Loss | ★★★★★ | AD'25 ×১ · (২১) |
 | | | Time, Work & Distance — পাইপ/ট্যাংক, ট্রেন | ★★★★★ | AD'25 ×১ · (১১) |
 | | | Average & Age Problems | ★★★★★ | AD'25 ×১ · (৬) |
-| | | Analytical Reasoning — দিক, ওজন-ধাঁধা | ★★★★★ | **AD'25 ×২** · (৩) |
+| | | Analytical Reasoning & IQ — দিক, ওজন-ধাঁধা, সিরিজ, রক্তের সম্পর্ক, কোডিং-ডিকোডিং | ★★★★★ | **AD'25 ×২** · (৩) · অফিশিয়াল সিলেবাসে **IQ & Math ২০ নম্বর** |
 | | | Algebra — সরলীকরণ, factorization, log | ★★★★ | (৪১) সর্ববৃহৎ |
 | | | Arithmetic & Number Series — মৌলিক সংখ্যা, ধারা | ★★★★ | (১৬) |
 | | | Geometry — ত্রিভুজ, বৃত্ত, ঘড়ির কোণ | ★★★ | (২৩) |
@@ -97,7 +99,7 @@
 | | | Geography & Environment — প্রণালী, খাল, মহাদেশ | ★★★★ | AD'25 ×১ · (২৬) |
 | | | Sports — বিশ্বকাপ, অলিম্পিক | ★★★★ | AD'25 ×১ · (২০) |
 | | | Everyday Science | ★★★ | (৭৭) |
-| | | Recent banking terms — NPSB, RTGS, BEFTN, MFS | ★★★★ | লিখিত GK-তে BB SO(IT)'24 |
+| | | Recent banking terms & Payment Systems — NPSB, RTGS, BEFTN, MFS, Binimoy, CBDC | ★★★★ | লিখিত GK-তে BB SO(IT)'24 · অফিশিয়াল ২০২৬ সিলেবাসে যুক্ত |
 | | | Power Sector & Energy | ★ | (২৫) · প্রায় সবই BREB/EGCB |
 | **Software Engineering** | ★★★★ | Software Testing — unit/integration/alpha/beta/regression | ★★★★★ | **AD'25 ×২** · (২০) সর্ববৃহৎ |
 | | | SDLC Models — waterfall-এর অসুবিধা, agile | ★★★★★ | AD'25 ×১ · BB AME'23 |
@@ -140,6 +142,7 @@
 | | | Dynamic Programming & Greedy — memoization | ★★★ | (৬) · BB AP'23 |
 | | | Complexity & Analysis — Θ/O/Ω | ★★★ | (৪) · BB AP'23 |
 | **Web Technology** | ★★★ | HTTP & Status Codes — 500/403/200/503 | ★★★★★ | AD'25 ×১ · (৫) · BB SO(IT)'24 |
+| | | Client-Server Architecture — 2-tier/3-tier, REST/SOAP/GraphQL, CORS, JWT | ★★★★ | অফিশিয়াল ২০২৬ সিলেবাসে যুক্ত |
 | | | Full Stack & Web Servers — Apache/Tomcat/Jetty/Tornado | ★★★★ | AD'25 ×১ · (৫) |
 | | | HTML, XML & Web Fundamentals — tag, URL | ★★★ | (১৫) · BB AP'11 |
 | | | Web Services & APIs — REST, JSON | ★★★ | (৬) · ৩ পরীক্ষায় হুবহু |
@@ -152,7 +155,8 @@
 | **Computer Fundamental** | ★★★ | Hardware Components & Peripherals — BIOS, printer, monitor | ★★★ | (৪১) · BB AME'11 ×৮, BB AD(IT)'16 ×২ |
 | | | Software Types — compiler/interpreter, machine language | ★★★ | (৪০) · BB AME'11 |
 | | | Computer Fundamentals & Generations — ENIAC, Unicode, প্রজন্ম | ★★★ | (২৯) · BB AD(IT)'16 ×৬, BB DEO'20 ×৪ |
-| | | ICT & Emerging Tech — blockchain, IoT, AR/VR, Smart Bangladesh | ★★★ | (১৬) |
+| | | ICT & Emerging Tech — AI/LLM, Blockchain, IoT, Big Data, Fintech, CBDC | ★★★★ | (১৬) · অফিশিয়াল ২০২৬ সিলেবাসে Fintech/CBDC/Big Data |
+| | | Data Centre & Storage — Tier I–IV, UPS, cooling, DR/BCP, PUE | ★★★ | অফিশিয়াল ২০২৬ সিলেবাসে যুক্ত |
 | | | Acronyms & Abbreviations | ★★★ | (১৩) · BB AD(IT)'16, BB AME'11 |
 | | | Keyboard Shortcuts | ★★ | (৪) |
 | **AI & ML** | ★★ | Machine Learning & AI Concepts — supervised/unsupervised/reinforcement | ★★ | (১৮) · কোনো BB hit নেই |
@@ -162,7 +166,7 @@
 | **MS Office** | ★★ | MS Excel — formula, shortcut | ★★ | (১০) · **BB AP'11 ×৩** |
 | | | MS Word / PowerPoint / Access | ★★ | (৯) · BB AP'11 ×৪ |
 | **Compiler & TOC** | ★ | Automata & Formal Languages — regular expression, PDA | ★ | (৬) · কোনো BB hit নেই |
-| **বাংলা / ইংরেজি MCQ** | ★ | ব্যাকরণ, সাহিত্য, vocabulary | ★ | AD'25-এ **০টি** · মার্ক বিভাজনে নেই (IT ৭৫ + Math ১৫ + GK ১০) |
+| **বাংলা / ইংরেজি MCQ** | ★ | ব্যাকরণ, সাহিত্য, vocabulary | ★ | AD'25-এ **০টি** · অফিশিয়াল সিলেবাসে নেই (ICT ৭০ + GK ১০ + IQ & Math ২০) |
 | **Mechanical Engineering** | ★ | — | ★ | (৩৬)-এর সবই BPSC Senior Instructor (MEW) 2021 · BB-তে কখনো আসেনি |
 
 ---
@@ -214,22 +218,25 @@
 | ৩৯ | **কোন শর্তে কোন sort** (১ GB ডেটা ১০০ MB RAM → merge sort) | (২০) + BB AP'23 ×২ + BB AP'16 | ★★★ |
 | ৪০ | **Pointer: malloc/calloc-এর header `stdlib.h`; `int (*a)[10]`** | BB AP'11 ×২ + BB AP'23 + BPSC AME'19 | ★★★ |
 
-### DU IIT সিলেবাস-ভিত্তিক অতিরিক্ত Prediction (BSSE 2022–23 থেকে)
+### অফিশিয়াল ২০২৬ সিলেবাস ও DU IIT-ভিত্তিক অতিরিক্ত Prediction
 
-*(এগুলো DU IIT-র BSSE সিলেবাসের মূল কোর্স `SE 1206`, `SE 2215`, `SE 3115`, `SE 4117`, `SE 4203`, `SE 4215`, `CSE 1211`, `CSE 2111`, `CSE 3119` থেকে নেওয়া — পরীক্ষক DU IIT হওয়ায় এগুলো থেকে প্রশ্ন আসার সম্ভাবনা বেশি।)*
+*(বিজ্ঞপ্তি নং: ৯৫/২০২৬ অনুযায়ী ICT ৭০ নম্বরে নতুন গুরুত্বপ্রাপ্ত টপিক এবং DU IIT-র BSSE সিলেবাসের মূল কোর্স থেকে সম্ভাব্য MCQ।)*
 
-| # | যা আসতে পারে | DU IIT-র কোন কোর্স / কেন | ★ |
+| # | যা আসতে পারে | উৎস / কেন | ★ |
 |---|---|---|---|
 | ৪১ | **Black-box (Boundary Value Analysis, Equivalence Partitioning) vs White-box (Basis Path, Mutation); V&V** | `SE 3115` (Software Testing & QA) — DU IIT-র মূল ফোকাস; AD'25-এও testing ২ বার এসেছে | ★★★★★ |
 | ৪২ | **Design Patterns (Singleton, Factory, Adapter, Decorator, Observer, Strategy — কোনটা Creational/Structural/Behavioral) ও SOLID নীতি** | `SE 2215` (Design Patterns) + `SE 1206` (OOP) — DU IIT-র আলাদা ৩ ক্রেডিট/১.৫ ক্রেডিট কোর্স | ★★★★ |
 | ৪৩ | **Java OOP: `Is-a` (Inheritance) vs `Has-a` (Composition), Checked vs Unchecked Exception, Serialization, Thread (`wait`/`notify`/`sleep`)** | `SE 1206` ও `SE 1206L` (Java: Schildt / Bloch) | ★★★★ |
-| ৪৪ | **Web & Software Security: XSS, CSRF, SQL Injection, Buffer Overflow; Access Control (DAC vs RBAC); AAA vs CIA** | `SE 4215` (Software Security) + `CSE 3119` (Cryptography & Security) | ★★★★ |
-| ৪৫ | **IT Law & Bank InfoSec: ICT Act 2006 / Digital Security Act 2018; ব্যাংকিং ও আর্থিক প্রতিষ্ঠানের তথ্য নিরাপত্তা নীতি** | `SE 4117` (IT Laws & Ethics) — সিলেবাসে সরাসরি ব্যাংক InfoSec নীতি আছে | ★★★ |
-| ৪৬ | **Software Project Management: PERT vs CPM, Critical Path, WBS, Gantt chart** | `SE 4203` (Software Project Management) | ★★★ |
-| ৪৭ | **Computer Org & I/O: Programmed vs Interrupt vs DMA I/O; Cache mapping (direct/associative); CISC vs RISC** | `CSE 1211` (Computer Organization — Patterson/Stallings) | ★★★★ |
-| ৪৮ | **Networking (Kurose & Ross): SDN, OSPF (Link State) vs BGP, TCP Congestion Control** | `CSE 2111` (Computer Networking) | ★★★ |
+| ৪৪ | **Secure Programming & Web Security: OWASP Top 10 (SQLi, XSS, CSRF), Buffer Overflow, Input Validation, Parameterized Query; DAC vs RBAC; AAA vs CIA** | অফিশিয়াল সিলেবাস (**Secure Programming & Data Security**) + `SE 4215` + `CSE 3119` | ★★★★★ |
+| ৪৫ | **Fintech, Payment Systems & CBDC: RTGS vs BEFTN vs NPSB; ISO 20022; Retail vs Wholesale CBDC, Digital Taka, MFS বনাম ব্যাংকিং** | অফিশিয়াল ২০২৬ সিলেবাসে **সরাসরি উল্লিখিত** (ব্যাংকিং ICT-র মূল ফোকাস) | ★★★★★ |
+| ৪৬ | **Big Data & Data Centre: 5Vs, Hadoop/HDFS/MapReduce/Spark, Data Lake vs Warehouse; Data Centre Tier (I–IV), PUE, RPO vs RTO** | অফিশিয়াল ২০২৬ সিলেবাসে **সরাসরি উল্লিখিত** | ★★★★ |
+| ৪৭ | **IT Law & Bank InfoSec: ICT Act 2006 / Cyber Security Act 2023; বাংলাদেশ ব্যাংকের ICT Security Guideline** | `SE 4117` (IT Laws & Ethics) — সিলেবাসের Data Security অংশের সাথে যুক্ত | ★★★ |
+| ৪৮ | **Computer Org & I/O: Programmed vs Interrupt vs DMA I/O; Cache mapping (direct/associative); CISC vs RISC** | `CSE 1211` (Computer Organization — Patterson/Stallings) | ★★★★ |
+| ৪৯ | **Networking & Client-Server: SDN, OSPF (Link State) vs BGP, TCP Congestion Control, 2-tier vs 3-tier, REST vs GraphQL, JWT** | `CSE 2111` + অফিশিয়াল সিলেবাস (**Client Server Architecture**) | ★★★ |
 
-### গণিত — যে ৫ ধরন AD'25-এ এসেছিল (১৫ নম্বর)
+### IQ ও গণিত (২০ নম্বর) — AD'25-এর ৫ ধরন ও ২০২৬-এর প্যাটার্ন
+
+*(অফিশিয়াল সিলেবাসে **IQ and Mathematics = ২০ নম্বর** — আগের চেয়ে ৫ নম্বর বেশি, তাই IQ ও Analytical Reasoning-এ বাড়তি জোর দিতে হবে।)*
 
 | # | ধরন | AD'25-এর আসল প্রশ্ন | ★ |
 |---|---|---|---|
@@ -238,7 +245,7 @@
 | ৩ | বয়স | বাবা ৩৬, ছেলে ১৬ → কত বছর আগে বাবা ৩ গুণ ছিল | ★★★★★ |
 | ৪ | দিক নির্ণয় (Pythagoras) | ৫ মি উত্তর + ৩ মি পূর্ব + ২ মি দক্ষিণ → ৪.২৪ মি | ★★★★★ |
 | ৫ | ওজন-ধাঁধা | ৮ বলের ১টা ভারী → সর্বনিম্ন ২ বার ওজন | ★★★★★ |
-| ৬ | লাভ-ক্ষতি, সুদ, অনুপাত, ধারা, সেট, ঘড়ির কোণ | AD'25-এ আসেনি, কিন্তু ব্যাংক-ম্যাথের প্রমিত অংশ | ★★★★ |
+| ৬ | লাভ-ক্ষতি, সুদ, অনুপাত, ধারা, সেট, ঘড়ির কোণ ও **IQ (নম্বর/চিত্র সিরিজ, কোডিং-ডিকোডিং, রক্তের সম্পর্ক)** | AD'25-এ কম ছিল, কিন্তু অফিশিয়াল **IQ & Math (২০ নম্বর)**-এর জন্য অপরিহার্য | ★★★★ |
 
 ### GK — যে ৫টা AD'25-এ এসেছিল (১০ নম্বর) ও ২০২৬-এর জন্য প্যাটার্ন
 
@@ -255,4 +262,4 @@
 
 ## যাচাইকরণ নোট
 
-সব স্টার, সংখ্যা আর পরীক্ষার নাম `all-previous-year-question/`-এর ভেতরের আসল exam tag থেকে গোনা — কোনোটাই অনুমান করা নয়। Prediction ৪১–৪৮ DU IIT-র *BSSE Curriculum (2022–2023)* (`1705208336BSSECurriculum2022-2023.pdf`) বিশ্লেষণ করে যোগ করা হয়েছে। Prediction অংশটা ঐতিহাসিক প্যাটার্ন ও সিলেবাস থেকে করা পূর্বাভাস, নিশ্চয়তা নয়।
+সব স্টার, সংখ্যা আর পরীক্ষার নাম `all-previous-year-question/`-এর ভেতরের আসল exam tag থেকে গোনা — কোনোটাই অনুমান করা নয়। মার্ক ডিস্ট্রিবিউশন ও নতুন টপিকগুলো বাংলাদেশ ব্যাংকের অফিশিয়াল বিজ্ঞপ্তি (**বিজ্ঞপ্তি নং: ৯৫/২০২৬, তারিখ: ০৩ ডিসেম্বর ২০২৬**) এবং DU IIT-র *BSSE Curriculum (2022–2023)* (`1705208336BSSECurriculum2022-2023.pdf`) বিশ্লেষণ করে আপডেট করা হয়েছে। Prediction অংশটা ঐতিহাসিক প্যাটার্ন ও সিলেবাস থেকে করা পূর্বাভাস, নিশ্চয়তা নয়।

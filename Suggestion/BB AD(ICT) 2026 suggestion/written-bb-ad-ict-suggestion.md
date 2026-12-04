@@ -8,7 +8,14 @@
 3. **DU IIT সিলেবাস (BSSE Curriculum 2022–2023) ও অন্যান্য `ET: DU` পরীক্ষা** (`BB AP'19`, `Combined Bank SO(IT/ICT)'19`, `Sonali & Janata IT'20`, `Sadharan Bima'20`, `BCC'19`, `NU AP'20`) — **২০২৬-এর প্রশ্নকর্তা DU IIT** হওয়ায় নিচের **"DU IIT ফ্যাক্টর"** অংশটি প্রধান ভিত্তি হিসেবে যুক্ত করা হয়েছে।
 4. `Rupali Bank Limited Assistant Network Engineer (ANE) 2021 (ET: CTI)` — **১৩টি লিখিত প্রশ্ন**, আগের CTI অনুমানের সময় যোগ করা হাতে-কলমে সমাধানের বাড়তি রেফারেন্স।
 
-**মার্ক ডিস্ট্রিবিউশন:** লিখিত ২ ঘণ্টায় ২০০ = **IT ১৫০ + Math ২০ + English ৩০**। MCQ পাশ না করলে খাতা দেখা হয় না; লিখিত + ভাইভাই চূড়ান্ত নির্বাচন ঠিক করে।
+**বাংলাদেশ ব্যাংকের অফিশিয়াল সিলেবাস (বিজ্ঞপ্তি নং: ৯৫/২০২৬, তারিখ: ০৩ ডিসেম্বর ২০২৬):**
+- **মার্ক ডিস্ট্রিবিউশন (মোট ২০০ নম্বর):**
+  - **ICT:** **১৫০ নম্বর** *(Data Structure, Digital Logic & Algorithms, Software Engineering, Structured & OOP, DBMS, Client-Server Architecture & Web Programming, Secure Programming, Internet, Web Technology & Cybersecurity, Data Communication, Networking & OS, Emerging Technologies, Fintech, Payment Systems, Big Data, Data Security, CBDC, Data Centre, Cloud Computing & Virtualization)*
+  - **Focus Writing in English:** **১০ নম্বর**
+  - **Bangla to English Translation:** **১০ নম্বর** *(মোট English = ২০)*
+  - **Fundamentals of Statistics:** **১০ নম্বর** *(নতুন স্বতন্ত্র ১০ নম্বরের সেকশন)*
+  - **General Math Problems:** **২০ নম্বর**
+- MCQ পাশ না করলে খাতা দেখা হয় না; লিখিত + ভাইভা চূড়ান্ত নির্বাচন ঠিক করে।
 
 ### স্টারের অর্থ
 
@@ -202,12 +209,18 @@
 | | | Linked List — singly/doubly/circular, array vs linked list | ★★★ | (১৫) |
 | | | Binary Search Tree (BST) — insert/delete, complexity | ★★★ | (৯) |
 | | | Data Structure Fundamentals — linear vs non-linear | ★★★ | (৬) |
-| **Cloud Computing** | ★★★ | Cloud Service Models — IaaS/PaaS/SaaS, কোনটা কখন | ★★★★★ | **SO'24 → '২৬** · (১৩) · **BB AME'23 ×২** |
-| | | Virtualization & Containers — VM vs container, hypervisor type 1/2, Docker | ★★★★ | (৮) · **BB AME'23** |
+| **Cloud Computing & Virtualization** | ★★★★ | Cloud Service Models — IaaS/PaaS/SaaS, কোনটা কখন | ★★★★★ | **SO'24 → '২৬** · (১৩) · **BB AME'23 ×২** · অফিশিয়াল ২০২৬ সিলেবাসে স্বতন্ত্র টপিক |
+| | | Virtualization & Containers — VM vs container, hypervisor type 1/2, Docker/Kubernetes | ★★★★★ | (৮) · **BB AME'23** · অফিশিয়াল ২০২৬ সিলেবাসে স্বতন্ত্র টপিক |
 | | | Cloud Fundamentals — সংজ্ঞা, সুবিধা-অসুবিধা | ★★★ | (৬) |
 | | | Cluster/Grid/Distributed · Scalability · Edge computing · Cloud security | ★★ | প্রত্যেকটি (১)–(৪) |
-| **Computer Fundamental** | ★★★ | Computer Fundamentals & Acronyms — HTTP/SMTP/DHCP/RAID/VIRUS-এর পূর্ণরূপ | ★★★★ | **(৫৯) সর্ববৃহৎ** · **BB AME'16 ×২** · BB AME'11 |
-| | | Data Center Infrastructure — TIER, UPS, cooling, DR/BCP | ★★★★ | (১০) · **BB AME'23** (energy efficiency) |
+| **Fintech, Payment Systems & CBDC** *(২০২৬ সিলেবাস)* | ★★★★★ | Central Bank Digital Currency (CBDC) — Retail vs Wholesale, Digital Taka, DLT vs centralized, প্রভাব | ★★★★★ | **অফিশিয়াল ২০২৬ সিলেবাসে সরাসরি যুক্ত** |
+| | | Payment Systems — RTGS, BEFTN, NPSB, Binimoy, SWIFT, ISO 20022, card & QR settlement | ★★★★★ | **অফিশিয়াল ২০২৬ সিলেবাসে সরাসরি যুক্ত** · SO'24 → '২৬ (NPSB) |
+| | | Fintech & Digital Banking — MFS, Open Banking, RegTech, API banking | ★★★★ | **অফিশিয়াল ২০২৬ সিলেবাসে সরাসরি যুক্ত** |
+| **Big Data & Data Security** *(২০২৬ সিলেবাস)* | ★★★★ | Big Data — 5Vs, Hadoop/HDFS, MapReduce vs Spark, Data Lake vs Data Warehouse, NoSQL | ★★★★ | **অফিশিয়াল ২০২৬ সিলেবাসে সরাসরি যুক্ত** |
+| | | Data Security — Encryption at rest/transit, DLP, tokenization, masking, HSM, BB ICT Security Guideline | ★★★★★ | **অফিশিয়াল ২০২৬ সিলেবাসে সরাসরি যুক্ত** |
+| | | Secure Programming — OWASP Top 10, input validation, parameterized query, SAST/DAST, secure SDLC | ★★★★★ | **অফিশিয়াল ২০২৬ সিলেবাসে সরাসরি যুক্ত** |
+| **Computer Fundamental & Data Centre** | ★★★★ | Data Center Infrastructure — Tier I–IV, N+1/2N, PUE, UPS, cooling, DR/BCP, RPO/RTO | ★★★★★ | (১০) · **BB AME'23** · অফিশিয়াল ২০২৬ সিলেবাসে **Data Centre** স্বতন্ত্র টপিক |
+| | | Computer Fundamentals & Acronyms — HTTP/SMTP/DHCP/RAID/VIRUS-এর পূর্ণরূপ | ★★★★ | **(৫৯) সর্ববৃহৎ** · **BB AME'16 ×২** · BB AME'11 |
 | | | Blockchain & Emerging Tech — কীভাবে কাজ করে, কেন নিরাপদ | ★★★ | (৮) |
 | | | Digital Banking & Financial Inclusion | ★★★ | (২) · ব্যাংক-নির্দিষ্ট |
 | | | Hardware Components & BIOS — booting, CMOS, UEFI | ★★★ | (২৪) · **BB AME'16 ×২** |
@@ -215,7 +228,8 @@
 | | | Software Types — system vs application | ★★★ | (১৭) · **BB AME'16** |
 | | | Server Hardware — SAS vs SATA, server maintenance | ★★★ | (৫) |
 | | | Quantum Computing · CLI vs GUI | ★★ | (৩)+(১) |
-| **Web Technology** | ★★★ | HTTP Protocol — status code, GET vs POST, cookie vs session, stateless | ★★★★★ | **SO'24 → '২৬** (200/403/503) · (১০) |
+| **Client-Server & Web Technology** | ★★★★ | Client-Server Architecture — 2-tier/3-tier/N-tier, microservices, load balancer, reverse proxy | ★★★★★ | **অফিশিয়াল ২০২৬ সিলেবাসে স্বতন্ত্র টপিক** |
+| | | HTTP Protocol — status code, GET vs POST, cookie vs session, JWT, stateless | ★★★★★ | **SO'24 → '২৬** (200/403/503) · (১০) |
 | | | HTML & Web Fundamentals — টেবিল/লিস্টের কোড, static vs dynamic | ★★★ | (৩০) · **BB AP'16** |
 | | | Web Services & APIs — REST vs SOAP | ★★★ | (৮) · **BB AP'19** (SOAP) |
 | | | JavaScript & jQuery — validation, DOM, `$.ajax()` vs `$.get()` | ★★ | (১৬) |
@@ -238,12 +252,16 @@
 | **Image Processing** | ★ | Vector vs Raster · Color model · Edge detection · Morphology | ★ | (৭) · কোনো BB hit নেই |
 | **MS Office** | ★ | Excel function | ★ | (১) |
 
-### General section — Math ২০ + English ৩০
+### General section — English ২০ (Focus Writing ১০ + Translation ১০) + Statistics ১০ + General Math ২০
+
+*(অফিশিয়াল ০৩.১২.২০২৬ সিলেবাস অনুযায়ী লিখিত পরীক্ষায় **বাংলা** বা **GK** আলাদা সেকশন হিসেবে নেই।)*
 
 | Topic | ★ | Subtopic | ★ | প্রমাণ |
 |---|---|---|---|---|
-| **গণিত (২০ নম্বর)** | ★★★★★ | Probability & Statistics | ★★★★★ | **AD'25** (BB-র AD/DD-র ব্যাগ সমস্যা) · (৪) · BB AP'19 |
-| | | Calculus & Integration | ★★★★★ | **AD'25** (∫₀²(2x²+3x)dx) · (২) |
+| **Fundamentals of Statistics (১০ নম্বর)** | ★★★★★ | Descriptive Statistics — Mean, Median, Mode, Variance, Standard Deviation, Skewness | ★★★★★ | **অফিশিয়াল ২০২৬ সিলেবাসে স্বতন্ত্র ১০ নম্বর** |
+| | | Probability & Distributions — Conditional Probability, Bayes' Theorem, Binomial, Poisson, Normal | ★★★★★ | **AD'25** (Probability) + **অফিশিয়াল ২০২৬ সিলেবাস** |
+| | | Correlation, Regression & Hypothesis Testing — Pearson r, linear regression, p-value, t-test/chi-square ধারণা | ★★★★ | **অফিশিয়াল ২০২৬ সিলেবাস (Fundamentals of Statistics)** |
+| **গণিত (General Math ২০ নম্বর)** | ★★★★★ | Calculus & Integration | ★★★★★ | **AD'25** (∫₀²(2x²+3x)dx) · (২) |
 | | | Arithmetic & Algebra — `x+1/x`, সরলীকরণ, করণী | ★★★★ | (১৬) · **BB AP'23 ×২** · **BB AME'23** |
 | | | Percentage, Profit & Loss, সুদ | ★★★★ | (১২) · **BB AP'23** · **BB AME'23 ×২** |
 | | | Geometry & Coordinate Geometry | ★★★★ | (১০) · **BB AP'23** · **BB AME'23** |
@@ -252,21 +270,11 @@
 | | | Basic Arithmetic & Average · Ratio · Speed-Time-Distance | ★★★ | (১১)+(৪)+(৪) |
 | | | Permutations & Combinations | ★★★ | (৬) |
 | | | Recurrence Relation & Induction · Numerical Methods · Analytical Reasoning | ★★ | প্রত্যেকটি (২)–(৩) |
-| **ইংরেজি (৩০ নম্বর)** | ★★★★★ | Focus Writing — ব্যাংকিং/প্রযুক্তি/জাতীয় উন্নয়ন টপিক | ★★★★★ | **AD'25** · **(৩৭) সর্ববৃহৎ** · SO'24 · **CTI'21** (social media-র গুজব) · BB AP'23 · BB'20 |
-| | | Translation (বাংলা → ইংরেজি) | ★★★★★ | **AD'25** · (১৮) · SO'24 · BB AP'23 · BB'20 |
-| | | English Grammar — right form of verb, preposition, voice, narration, correction | ★★★★ | (২৯) |
-| | | Idioms & Phrases — অর্থসহ বাক্য গঠন | ★★★ | (৯) |
-| | | Reading Comprehension | ★★★ | (৫) |
-| | | Letter & Application Writing | ★★★ | (৬) |
-| | | Vocabulary & Antonyms | ★★ | (৭) |
-| **বাংলা** | ★★ | Focus Writing (বাংলা রচনা) | ★★★★ | (২৫) · **SO'24** · **BB Recruitment Test'20** · **CTI'21** (বাংলাদেশের উন্নয়ন যাত্রা) |
-| | | Translation (ইংরেজি → বাংলা) | ★★★ | (১৯) · **SO'24** · **BB'20** · **BB AP'23** |
-| | | ব্যাকরণ ও সাহিত্য — সমাস, সন্ধি, কারক, বাগধারা | ★★ | (৬১) · AD'25-এ **০টি**; মার্ক বিভাজনে বাংলা আলাদা সেকশন নেই |
-| | | সারমর্ম · পত্র লিখন · এক কথায় প্রকাশ | ★★ | (৬)+(৭)+(৫) |
-| **GK (লিখিত অংশে)** | ★★★ | Banking & ICT Abbreviations — NPSB, RTGS, BEFTN | ★★★★ | (৮) · **SO'24 → '২৬** (NPSB) |
-| | | Bangladesh Affairs — স্থপতি, সাবমেরিন কেবল, মুক্তিযুদ্ধ, অর্থনীতি | ★★★★ | **(১১৪) সর্ববৃহৎ** · **SO'24 → '২৬ ×২** |
-| | | International Affairs — কেন্দ্রীয় ব্যাংক, IMF/WEO, সংস্থা | ★★★★ | (৭০) · **SO'24 → '২৬ ×২** |
-| | | Everyday Science & Environment | ★★ | (২২) |
+| **ইংরেজি (২০ নম্বর)** | ★★★★★ | Focus Writing in English (১০ নম্বর) — ব্যাংকিং/প্রযুক্তি/Fintech/Cybersecurity টপিক | ★★★★★ | **AD'25** · **(৩৭) সর্ববৃহৎ** · SO'24 · **অফিশিয়াল সিলেবাসে ১০ নম্বর** |
+| | | Bangla to English Translation (১০ নম্বর) | ★★★★★ | **AD'25** · (১৮) · SO'24 · BB AP'23 · **অফিশিয়াল সিলেবাসে ১০ নম্বর** |
+| | | English Grammar / Reading Comprehension / Letter / Vocabulary | ★ | (২৯)+(৫)+(৬)+(৭) · অফিশিয়াল ২০২৬ সিলেবাসের নম্বর বিভাজনে নেই |
+| **বাংলা** | ★ | Focus Writing / Translation / ব্যাকরণ | ★ | AD'25-এ **০টি** · অফিশিয়াল ২০২৬ সিলেবাসের নম্বর বিভাজনে নেই |
+| **GK (লিখিত অংশে)** | ★ | Banking & ICT Abbreviations / Bangladesh / International | ★ | অফিশিয়াল ২০২৬ সিলেবাসের লিখিত নম্বর বিভাজনে নেই (MCQ-তে ১০ নম্বর) |
 
 ---
 
@@ -370,9 +378,23 @@
 | ৬৬ | **Programmed I/O vs Interrupt-driven I/O vs DMA**; **Direct-mapped vs Set-associative Cache** | `CSE 1211` (Computer Organization — Stallings/Patterson) | ★★★★ |
 | ৬৭ | **ব্যাংক/আর্থিক প্রতিষ্ঠানের তথ্য নিরাপত্তা নীতি ও সাইবার আইন** (ICT Act 2006 / Digital Security Act 2018-এর মূল ধারণা) | `SE 4117` (IT Laws & Ethics) | ★★★ |
 
+### চ. অফিশিয়াল ২০২৬ সিলেবাসে নতুন যুক্ত হওয়া/স্বতন্ত্র টপিক (বিজ্ঞপ্তি নং: ৯৫/২০২৬)
+
+*(০৩ ডিসেম্বর ২০২৬-এর বিজ্ঞপ্তিতে যে টপিকগুলো স্পষ্টভাবে নাম ধরে যুক্ত করা হয়েছে, সেগুলো থেকে শর্ট-নোট, আর্কিটেকচার ডায়াগ্রাম বা বাস্তবসম্মত ব্যাংকিং প্রশ্ন আসার সম্ভাবনা অত্যন্ত বেশি।)*
+
+| # | যা আসতে পারে | সিলেবাসের অংশ / কেন | ★ |
+|---|---|---|---|
+| ৬৮ | **Central Bank Digital Currency (CBDC)** — Retail vs Wholesale CBDC, Digital Taka আর্কিটেকচার, DLT বনাম Centralized, অফলাইন পেমেন্ট ও বাণিজ্যিক ব্যাংকে প্রভাব | অফিশিয়াল সিলেবাস (**CBDC**) — কেন্দ্রীয় ব্যাংকের সরাসরি অগ্রাধিকার | ★★★★★ |
+| ৬৯ | **Payment Systems ও Fintech** — RTGS, BEFTN, NPSB, Binimoy, SWIFT, ISO 20022; পেমেন্ট গেটওয়ে সেটেলমেন্ট, Open Banking ও MFS ইকোসিস্টেম | অফিশিয়াল সিলেবাস (**Fintech, Payment Systems**) | ★★★★★ |
+| ৭০ | **Data Security ও Secure Programming** — Encryption at rest vs in transit, DLP, Tokenization, Masking, HSM; OWASP Top 10 প্রতিরোধ, Parameterized Query, SAST vs DAST | অফিশিয়াল সিলেবাস (**Data Security & Secure Programming**) | ★★★★★ |
+| ৭১ | **Big Data** — 5Vs (Volume, Velocity, Variety, Veracity, Value), Hadoop (HDFS + MapReduce) vs Spark, Data Lake vs Data Warehouse, NoSQL | অফিশিয়াল সিলেবাস (**Big Data**) | ★★★★ |
+| ৭২ | **Data Centre ও Virtualization** — Tier I–IV (uptime/redundancy N+1, 2N), PUE, RPO vs RTO, DR/BCP; Type-1 vs Type-2 Hypervisor, VM vs Container (Docker/K8s) | অফিশিয়াল সিলেবাস (**Data Centre, Cloud Computing & Virtualization**) | ★★★★★ |
+| ৭৩ | **Client-Server Architecture & Web Programming** — 2-tier/3-tier/N-tier, Monolith vs Microservices, Load Balancer, Reverse Proxy, Stateless JWT vs Session | অফিশিয়াল সিলেবাস (**Client Server Architecture and Web Programming**) | ★★★★ |
+| ৭৪ | **Fundamentals of Statistics (১০ নম্বর)** — Mean/Median/Mode, Variance & SD, Correlation & Regression, Bayes' Theorem, Binomial/Normal Distribution, Hypothesis Testing | অফিশিয়াল সিলেবাসে **স্বতন্ত্র ১০ নম্বরের সেকশন** | ★★★★★ |
+
 ---
 
-## শিক্ষকের পড়ার ক্রম — DU IIT ও BB প্যাটার্ন ধরে নিয়ে
+## শিক্ষকের পড়ার ক্রম — অফিশিয়াল ২০২৬ সিলেবাস ও DU IIT প্যাটার্ন ধরে নিয়ে
 
 **নিয়ম একটাই:** CTI-র প্রশ্ন "করে দেখাও" ধরনের। তাই পড়ার সময়ের সবচেয়ে বড় অংশ যাবে **কলম-কাগজে অনুশীলনে**, বই পড়ায় নয়। নিচের শতকরা ভাগ আমার প্রস্তাব, ডেটা থেকে গোনা নয়।
 
@@ -381,7 +403,7 @@
 | **১. হিসাব ও আঁকা — BB আর CTI দুই মতেই আসে** | ~৪০% | VLSM/Subnetting · CPU scheduling (FCFS, SJF, **SRTF**, RR) · Banker's Algorithm · Tree (দুই traversal → গাছ) · SQL + ER + cardinality · K-map / truth table / decoder · latency, TDM, disk capacity হিসাব · min/max heap | এগুলো দুই প্রশ্নকর্তার ধাঁচেই আছে; একবার প্রক্রিয়া ধরলে নম্বর নিশ্চিত |
 | **২. BB-র নিজের ★★★★★ তত্ত্ব** | ~২৫% | Firewall/DMZ ডায়াগ্রাম · Email/SMTP/POP3/IMAP · Hashing vs Encryption · Unit vs Integration testing · Cache miss ও direct-mapped · Pipelining hazard · Normalization | CTI ছাড়া BB নিজেই এগুলো বারবার দিয়েছে (AD'25, SO'24 → '২৬) |
 | **৩. হাতে কোড লেখা** | ~২০% | C: prime/factorial/Fibonacci, **string parse (IPv4 class)**, recursion · `sumNodes`-ধাঁচের tree function · Java static + recursion output · ব্যাংক অ্যাকাউন্ট class | CTI'21-এর দুটো কোড প্রশ্ন; কাগজে লেখা compiler ছাড়া হয় |
-| **৪. General — ইংরেজি ৩০, Math ২০, বাংলা** | ~১৫% | English essay (banking/technology/social media) + অনুবাদ · Probability + Integration · একটা বাংলা রচনা (ইনসিওরেন্স) · Banking GK-র সংক্ষিপ্ত রূপ | নম্বর নিশ্চিত, কিন্তু তৈরি করতে সময় কম লাগে |
+| **৪. General — English ২০, Statistics ১০, General Math ২০** | ~১৫% | English Focus Writing (১০) + Bangla→English Translation (১০) · **Statistics (১০): Mean/SD, Probability, Regression, Distributions** · General Math (২০): Algebra, Percentage, Geometry, Calculus | অফিশিয়াল সিলেবাসে বাংলা ও GK লিখিত অংশে নেই; Statistics-এ ১০ নম্বর নিশ্চিত করা সহজ |
 
 ### উত্তরপত্র লেখার অভ্যাস (CTI-ধাঁচের জন্য)
 
@@ -395,4 +417,4 @@
 
 ## যাচাইকরণ নোট
 
-সব স্টার, সংখ্যা আর পরীক্ষার নাম `all-previous-year-question/`-এর ভেতরের আসল exam tag থেকে গোনা — কোনোটাই অনুমান করা নয়। DU IIT অংশটা `ET: DU` exam tag ও DU IIT-র *BSSE Curriculum (2022–2023)* (`1705208336BSSECurriculum2022-2023.pdf`) থেকে বিশ্লেষণ করে যোগ করা হয়েছে। CTI অংশটা ১৩টা প্রশ্নের (`ET: CTI` tag) ওপর দাঁড়ানো; ভাণ্ডারে CTI-র আর কোনো পরীক্ষা নেই। **CTI-র নাম বা পূর্ণরূপ ভাণ্ডারে কোথাও লেখা নেই**, তাই এখানে শুধু tag-টাই ব্যবহার করা হয়েছে। Prediction অংশটা ঐতিহাসিক প্যাটার্ন ও সিলেবাস থেকে করা পূর্বাভাস, নিশ্চয়তা নয়।
+সব স্টার, সংখ্যা আর পরীক্ষার নাম `all-previous-year-question/`-এর ভেতরের আসল exam tag থেকে গোনা — কোনোটাই অনুমান করা নয়। মার্ক ডিস্ট্রিবিউশন ও নতুন টপিকগুলো বাংলাদেশ ব্যাংকের অফিশিয়াল বিজ্ঞপ্তি (**বিজ্ঞপ্তি নং: ৯৫/২০২৬, তারিখ: ০৩ ডিসেম্বর ২০২৬**) থেকে আপডেট করা হয়েছে। DU IIT অংশটা `ET: DU` exam tag ও DU IIT-র *BSSE Curriculum (2022–2023)* (`1705208336BSSECurriculum2022-2023.pdf`) থেকে বিশ্লেষণ করে যোগ করা হয়েছে। CTI অংশটা ১৩টা প্রশ্নের (`ET: CTI` tag) ওপর দাঁড়ানো; ভাণ্ডারে CTI-র আর কোনো পরীক্ষা নেই। **CTI-র নাম বা পূর্ণরূপ ভাণ্ডারে কোথাও লেখা নেই**, তাই এখানে শুধু tag-টাই ব্যবহার করা হয়েছে। Prediction অংশটা ঐতিহাসিক প্যাটার্ন ও সিলেবাস থেকে করা পূর্বাভাস, নিশ্চয়তা নয়।
