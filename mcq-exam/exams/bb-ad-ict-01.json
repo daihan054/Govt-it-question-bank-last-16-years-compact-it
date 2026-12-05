@@ -1,0 +1,1730 @@
+{
+ "id": "bb-ad-ict-01",
+ "title": "Exam 1",
+ "post": "Bangladesh Bank Assistant Director (ICT) — Preliminary (MCQ)",
+ "duration_min": 100,
+ "marks": {
+  "correct": 1,
+  "wrong": -0.25
+ },
+ "sections": [
+  {
+   "id": "ict",
+   "name": "ICT",
+   "count": 70
+  },
+  {
+   "id": "gk",
+   "name": "General Knowledge",
+   "count": 10
+  },
+  {
+   "id": "math",
+   "name": "IQ & Mathematics",
+   "count": 20
+  }
+ ],
+ "total": 100,
+ "questions": [
+  {
+   "id": "d957950612",
+   "topic": "dld",
+   "subtopic": "Sequential Circuits (Flip-Flops)",
+   "text": "A basic memory storage element in a digital system is:",
+   "options": [
+    "Flip-flop",
+    "Counter",
+    "Multiplexer",
+    "Encoder"
+   ],
+   "answer": 0,
+   "explanation": "A flip-flop is bistable and holds one bit, which makes it the basic storage element of registers and memory.",
+   "source": "Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 23 (ET: BIBM)",
+   "section": "ict",
+   "n": 1
+  },
+  {
+   "id": "4bd7f4cd9f",
+   "topic": "computer-network-security",
+   "subtopic": "Cyber Ethics & Cyber Law",
+   "text": "Which of the following describes investigating moral conduct concerning the digital media landscape?",
+   "options": [
+    "Cyber law",
+    "Cyber safety",
+    "Cyber ethics",
+    "Cyber security"
+   ],
+   "answer": 2,
+   "explanation": "Cyber ethics studies right and wrong behaviour online — privacy, plagiarism, sharing and conduct — while cyber law is the legal side and cyber security the technical one.",
+   "source": "Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)",
+   "section": "ict",
+   "n": 2
+  },
+  {
+   "id": "01316008c7",
+   "topic": "c-programming",
+   "subtopic": "Output Tracing",
+   "text": "The following program:\n```c\nmain( ){\n    float a = 0.5, b = 0.7;\n    if(b <= 0.7)\n        if(a <0.5)\n            printf(\"IES\");\n    else\n        printf(\"PSU\");\n    else\n        printf(\"IT\");\n}\n```\noutputs",
+   "options": [
+    "PSU",
+    "IES",
+    "IT",
+    "None of these"
+   ],
+   "answer": 0,
+   "explanation": "",
+   "source": "nipu bhai mcq 59",
+   "section": "ict",
+   "n": 3
+  },
+  {
+   "id": "af86ceeecb",
+   "topic": "dld",
+   "subtopic": "Combinational Circuits (MUX, Decoder)",
+   "text": "How many select line would be there if the inputs of a MUX are 8?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "n select lines choose among 2ⁿ inputs, and 2³ = 8.",
+   "source": "Combined Bank Officer (IT) 04.10.2024 compact it 15 (ET: BIBM)",
+   "section": "ict",
+   "n": 4
+  },
+  {
+   "id": "a79df895e7",
+   "topic": "operating-system",
+   "subtopic": "Process Management & Scheduling",
+   "text": "A job which is schedule to run periodically at fixed times or intervals is known as-",
+   "options": [
+    "Batch Job",
+    "Cron job",
+    "Shell Script",
+    "None of the above"
+   ],
+   "answer": 1,
+   "explanation": "The cron daemon runs commands automatically at the dates and intervals listed in the crontab.",
+   "source": "Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 99 (ET: N/A)",
+   "section": "ict",
+   "n": 5
+  },
+  {
+   "id": "fb9c9b0d67",
+   "topic": "computer-fundamental",
+   "subtopic": "Software Types & Classification",
+   "text": "Which video File format is used for HDTV?",
+   "options": [
+    "AVI",
+    "BJMPEGI",
+    "MPEG2",
+    "MPEG4"
+   ],
+   "answer": 2,
+   "explanation": "MPEG-2 is the compression standard adopted for digital television and HDTV broadcasting and for DVD video.",
+   "source": "Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)",
+   "section": "ict",
+   "n": 6
+  },
+  {
+   "id": "91b1f15ef7",
+   "topic": "data-structure",
+   "subtopic": "Graphs & Graph Theory",
+   "text": "Which of the following abstract data types can be used to represent a many to many relation?",
+   "options": [
+    "Tree",
+    "Stack",
+    "Graph",
+    "Queue"
+   ],
+   "answer": 2,
+   "explanation": "",
+   "source": "nipu bhai mcq 131",
+   "section": "ict",
+   "n": 7
+  },
+  {
+   "id": "17d06977a5",
+   "topic": "database",
+   "subtopic": "Keys in DBMS",
+   "text": "For every relationship, how many possible sets of minimum cardinalities are there?",
+   "options": [
+    "Two",
+    "Three",
+    "Four",
+    "Six"
+   ],
+   "answer": 2,
+   "explanation": "Each side's minimum cardinality is either 0 or 1, so the two sides give 2 × 2 = 4 combinations.",
+   "source": "Probashi Kallyan Bank Assistant Programmer 2018 compact it 235 (ET: N/A)",
+   "section": "ict",
+   "n": 8
+  },
+  {
+   "id": "f7cf129607",
+   "topic": "microprocessor-and-computer-architecture",
+   "subtopic": "Pipelining & Hazards",
+   "text": "Control hazards are mainly caused by:",
+   "options": [
+    "data dependency",
+    "branch instructions",
+    "memory conflicts",
+    "register shortage"
+   ],
+   "answer": 1,
+   "explanation": "Branch and jump instructions change the normal flow of instruction fetch and so cause control hazards.",
+   "source": "nipu bhai mcq 263",
+   "section": "ict",
+   "n": 9
+  },
+  {
+   "id": "4af738bccb",
+   "topic": "operating-system",
+   "subtopic": "Virtual Memory & Paging",
+   "text": "A page fault occurs ________",
+   "options": [
+    "When the page is not in the memory",
+    "When the page is in the memory",
+    "When the process inters into the blocked state",
+    "When the process is in the ready state"
+   ],
+   "answer": 0,
+   "explanation": "A page fault is the trap raised when the referenced page is not resident, so the OS must fetch it from disk.",
+   "source": "Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)",
+   "section": "ict",
+   "n": 10
+  },
+  {
+   "id": "ef85b82e8a",
+   "topic": "oop",
+   "subtopic": "Polymorphism & Overloading",
+   "text": "Which of the following operators cannot be overloaded in C/C++ ?",
+   "options": [
+    "Bitwise right shift assignment",
+    "Address of",
+    "Indirection",
+    "Structure reference"
+   ],
+   "answer": 3,
+   "explanation": "The dot member-access operator cannot be overloaded in C++; >>=, & and * all can.",
+   "source": "Bangladesh Bank Assistant Programmer 03.02.2023 compact it 28 (ET: BIBM)",
+   "section": "ict",
+   "n": 11
+  },
+  {
+   "id": "cc439ce87a",
+   "topic": "web-technology",
+   "subtopic": "HTML, XML & Web Fundamentals",
+   "text": "How to create an unordered list (a list with the list items in bullets) in HTML?",
+   "options": [
+    "<ul>",
+    "<ol>",
+    "<li>",
+    "<i>"
+   ],
+   "answer": 0,
+   "explanation": "<ul> creates an unordered (bulleted) list, with each item in an <li>.",
+   "source": "Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)",
+   "section": "ict",
+   "n": 12
+  },
+  {
+   "id": "612c469395",
+   "topic": "oop",
+   "subtopic": "Inheritance",
+   "text": "Which language is not support OOP four Inheritance feature?",
+   "options": [
+    "Smaltalk",
+    "Java",
+    "C",
+    "C++"
+   ],
+   "answer": 2,
+   "explanation": "C is procedural and has no classes, so it supports none of the OOP inheritance features; Smalltalk, Java and C++ all do.",
+   "source": "BREB Assistant Programmer 2023 compact it 33 (ET: N/A)",
+   "section": "ict",
+   "n": 13
+  },
+  {
+   "id": "d39a550691",
+   "topic": "data-structure",
+   "subtopic": "Hashing & Hash Tables",
+   "text": "An advantage of chained hash table (external hashing) over the open addressing scheme is",
+   "options": [
+    "Worst case complexity of search operations is less",
+    "Space used is less",
+    "Deletion is easier",
+    "None of the above"
+   ],
+   "answer": 2,
+   "explanation": "",
+   "source": "nipu bhai mcq 130",
+   "section": "ict",
+   "n": 14
+  },
+  {
+   "id": "f6bf29171e",
+   "topic": "dld",
+   "subtopic": "Digital Logic & Number Systems",
+   "text": "Which of the following is the Octal equivalent of the hexadecimal number 7B5? [ নিচের হেক্সাডেসিমাল সংখ্যা 7B5-এর সমতুল্য অক্টাল সংখ্যা কী হবে?]",
+   "options": [
+    "735",
+    "7551",
+    "3665",
+    "7561"
+   ],
+   "answer": 2,
+   "explanation": "7B5 hex is 011110110101 in binary, and regrouping into three-bit fields from the right gives 011 110 110 101 = 3665 octal.",
+   "source": "Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 216]",
+   "section": "ict",
+   "n": 15
+  },
+  {
+   "id": "8b3b83a64d",
+   "topic": "web-technology",
+   "subtopic": "PHP & Server-Side",
+   "text": "Which of the followings is a Web Framework built with PHP?",
+   "options": [
+    "Laravel",
+    "Django",
+    "MVC",
+    "Spring"
+   ],
+   "answer": 0,
+   "explanation": "Laravel is a PHP MVC framework; Django is Python and Spring is Java.",
+   "source": "Combined 4 Bank Assistant Programmer (AP) 2020 compact it 153 (ET: DU)",
+   "section": "ict",
+   "n": 16
+  },
+  {
+   "id": "8be04d82f6",
+   "topic": "computer-network-security",
+   "subtopic": "Cryptography",
+   "text": "Which one is an encryption function?",
+   "options": [
+    "c=E(M,K)",
+    "N=D(e,K)",
+    "e=E(M)",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "Encryption takes the plaintext M and key K and produces the ciphertext c, which is exactly c = E(M,K).",
+   "source": "BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 57 (ET: N/A)",
+   "section": "ict",
+   "n": 17
+  },
+  {
+   "id": "2b7fb4f397",
+   "topic": "algorithm",
+   "subtopic": "Algorithm Design Paradigms",
+   "text": "Which of the following counts the number of integers between 1 and N, which are relatively prime to N?",
+   "options": [
+    "Euler's totient function",
+    "Catalan numbers",
+    "Factorial of a number",
+    "Fibonacci series"
+   ],
+   "answer": 0,
+   "explanation": "",
+   "source": "nipu bhai mcq 179",
+   "section": "ict",
+   "n": 18
+  },
+  {
+   "id": "a9f0e2c603",
+   "topic": "operating-system",
+   "subtopic": "OS Concepts & Multiprogramming",
+   "text": "Which Windows Server feature manages users and computers through centralized policies?",
+   "options": [
+    "Group Policy",
+    "Disk Cleanup",
+    "Windows Defender",
+    "Task Scheduler"
+   ],
+   "answer": 0,
+   "explanation": "Group Policy centrally applies configuration and security settings to users and computers, commonly in an Active Directory domain.",
+   "source": "Assistant Maintenance Engineer 28-11-2026",
+   "section": "ict",
+   "n": 19
+  },
+  {
+   "id": "2f03ad006a",
+   "topic": "web-technology",
+   "subtopic": "HTML, XML & Web Fundamentals",
+   "text": "Which of the following tags is used to create a paragraph in HTML?",
+   "options": [
+    "<para>content</para>",
+    "<cont>para</cont>",
+    "<p> content</p>",
+    "<body>content</body>"
+   ],
+   "answer": 2,
+   "explanation": "The <p> element marks a paragraph of text.",
+   "source": "Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)",
+   "section": "ict",
+   "n": 20
+  },
+  {
+   "id": "c5bb68e80f",
+   "topic": "computer-network-security",
+   "subtopic": "Cryptography",
+   "text": "Digital signature uses which algorithm for encryption?",
+   "options": [
+    "Symmetric Key Algorithm",
+    "Asymmetric Key Algorithm",
+    "Hashing Algorithm only",
+    "Stream Cipher"
+   ],
+   "answer": 1,
+   "explanation": "Signing uses a key pair — the private key creates the signature and the public key verifies it — which is asymmetric cryptography.",
+   "source": "Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxii (ET: DU)",
+   "section": "ict",
+   "n": 21
+  },
+  {
+   "id": "8769b0c284",
+   "topic": "web-technology",
+   "subtopic": "Scripting & JavaScript",
+   "text": "Where can JavaScript code be placed in an html page?",
+   "options": [
+    "<head>",
+    "<body>",
+    "both A and B",
+    "none"
+   ],
+   "answer": 2,
+   "explanation": "A <script> block is valid in the head or the body, and can also be loaded from an external file.",
+   "source": "Combined Bank Maintenance Engineer 2018 compact it 228 (ET: N/A)",
+   "section": "ict",
+   "n": 22
+  },
+  {
+   "id": "b78dde2432",
+   "topic": "algorithm",
+   "subtopic": "Searching Algorithms",
+   "text": "The complexity of Binary search algorithm is-",
+   "options": [
+    "O(n)",
+    "O(log n)",
+    "O(n²)",
+    "O(n log n)"
+   ],
+   "answer": 1,
+   "explanation": "Binary search প্রতিটি step-এ search space অর্ধেক করে দেয় বলে এর Time Complexity O(log n) — এটি logarithmic growth। log₂n মানে n দুই দিয়ে কতবার ভাগ করলে 1 পাওয়া যায়। উদাহরণ: n=1000 → log₂1000 ≈ 10, n=1000000 → log₂1000000 ≈ 20। এটি searching algorithm-গুলোর মধ্যে (Hashing বাদে) সবচেয়ে দ্রুত — O(n) Linear search এর চেয়ে much faster। মনে রাখুন: Binary search = O(log n) time, O(1) space (iterative)।",
+   "source": "Combined Bank Senior Officer (IT) 2018 compact it 221 (ET: DU)], [Probashi Kallyan Bank Assistant Programmer 2018 compact it 235 (ET: N/A)",
+   "section": "ict",
+   "n": 23
+  },
+  {
+   "id": "c134255d96",
+   "topic": "software-engineering",
+   "subtopic": "Software Requirements Engineering",
+   "text": "If every requirement can be checked by a cost-effective process, then software requirement specification (SRS) is called-",
+   "options": [
+    "Complete",
+    "Traceable",
+    "Verifiable",
+    "Modifiable"
+   ],
+   "answer": 2,
+   "explanation": "An SRS is verifiable when every requirement can be checked by a finite, cost-effective process such as a test or an inspection.",
+   "source": "Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)",
+   "section": "ict",
+   "n": 24
+  },
+  {
+   "id": "1f5e5b87b0",
+   "topic": "oop",
+   "subtopic": "Java Programming",
+   "text": "The following method, which is intended to find the maximum element of the parameter array, is incorrect.\n```java\npublic int max (int[] a) {\nint max = 0;\nfor (int i=0; i<a.length;i++) {\nif(a[i]>max) {\nmax = a[i];\n} }\nreturn max;\n}\n```",
+   "options": [
+    "It fails whenever the array a contains a 0.",
+    "It fails whenever the array a contains a negative number.",
+    "It fails whenever the array a contains only negative numbers.",
+    "It fails whenever the first element of the array a is the largest."
+   ],
+   "answer": 2,
+   "explanation": "max starts at 0, so if every element is below zero none beats it and the method wrongly returns 0.",
+   "source": "Combined Bank Officer (IT) 04.10.2024 compact it 17 (ET: BIBM)",
+   "section": "ict",
+   "n": 25
+  },
+  {
+   "id": "bf4093a23d",
+   "topic": "computer-networks",
+   "subtopic": "Physical Layer & Transmission Media",
+   "text": "Which connector is commonly used for a wired Ethernet network connection?",
+   "options": [
+    "VGA",
+    "HDMI",
+    "RJ-45",
+    "PS/2"
+   ],
+   "answer": 2,
+   "explanation": "An 8P8C connector commonly called RJ-45 is used for Ethernet twisted-pair cabling.",
+   "source": "Assistant Maintenance Engineer 28-11-2026",
+   "section": "ict",
+   "n": 26
+  },
+  {
+   "id": "ea356a09f9",
+   "topic": "operating-system",
+   "subtopic": "Virtual Memory & Paging",
+   "text": "Virtually memory হিসেবে RAM এর পাশাপাশি কোনটি ব্যবহার হয়?",
+   "options": [
+    "Cache",
+    "CPU Register",
+    "CD-ROM",
+    "Hard disk"
+   ],
+   "answer": 3,
+   "explanation": "Pages that do not fit in RAM are kept in the swap area on the hard disk.",
+   "source": "BPSC Assistant Network Engineer 2019 compact it 196 (ET: N/A)",
+   "section": "ict",
+   "n": 27
+  },
+  {
+   "id": "581fbb1019",
+   "topic": "database",
+   "subtopic": "PL/SQL & Triggers",
+   "text": "________ is a statement that is executed automatically by the system.",
+   "options": [
+    "Trigger constraint",
+    "Assertion",
+    "Durability",
+    "Integrity"
+   ],
+   "answer": 0,
+   "explanation": "A trigger is a statement the database executes automatically when a specified event occurs on a table.",
+   "source": "Combined Bank Maintenance Engineer 2018 compact it 226 (ET: N/A)",
+   "section": "ict",
+   "n": 28
+  },
+  {
+   "id": "0a55952719",
+   "topic": "computer-network-security",
+   "subtopic": "Security Principles (CIA Triad)",
+   "text": "Which mechanism determines what an authenticated user is allowed to do?",
+   "options": [
+    "Authentication",
+    "Authorization",
+    "Accounting",
+    "Auditing"
+   ],
+   "answer": 1,
+   "explanation": "Authentication verifies identity; authorization determines permitted actions; accounting tracks usage and activity; auditing reviews records.",
+   "source": "Assistant Maintenance Engineer 28-11-2026",
+   "section": "ict",
+   "n": 29
+  },
+  {
+   "id": "acf3174ebb",
+   "topic": "database",
+   "subtopic": "Keys in DBMS",
+   "text": "The key selected from the sets of candidate keys by database design is called ______ key:",
+   "options": [
+    "Candidate",
+    "Primary",
+    "Super",
+    "Foreign"
+   ],
+   "answer": 1,
+   "explanation": "The designer picks one candidate key to identify rows, and that chosen key becomes the primary key.",
+   "source": "BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 52 (ET: N/A)",
+   "section": "ict",
+   "n": 30
+  },
+  {
+   "id": "ec6877c779",
+   "topic": "data-structure",
+   "subtopic": "Stack & Queue",
+   "text": "What can we say about the array representation of a circular queue when it contains only one element?",
+   "options": [
+    "Front = Rear = Null",
+    "Front = Rear + 1",
+    "Front = Rear = −1",
+    "Front = Rear ≠ Null"
+   ],
+   "answer": 3,
+   "explanation": "",
+   "source": "nipu bhai mcq 108",
+   "section": "ict",
+   "n": 31
+  },
+  {
+   "id": "3d9cee26cb",
+   "topic": "software-engineering",
+   "subtopic": "Software Design & Metrics",
+   "text": "________ is qualitative measure that refers to the number of connections between a ‘calling’ and a ‘called’ module and the complexity of these connections.",
+   "options": [
+    "Coupling",
+    "Cohesion",
+    "Both A and B",
+    "None of them"
+   ],
+   "answer": 0,
+   "explanation": "Coupling describes how many connections exist between a calling and a called module and how complex those connections are.",
+   "source": "Combined 4 Bank Assistant Programmer (AP) 2020 compact it 149 (ET: DU)",
+   "section": "ict",
+   "n": 32
+  },
+  {
+   "id": "9d0b389da5",
+   "topic": "oop",
+   "subtopic": "Inheritance",
+   "text": "How to access the overridden method of base class from the derived class?",
+   "options": [
+    "Using arrow operator",
+    "Using dot operator",
+    "Using scope resolution operator",
+    "Can't be accessed once overridden"
+   ],
+   "answer": 2,
+   "explanation": "Base::method() names the version in the base class explicitly, bypassing the override.",
+   "source": "Combined Bank Senior Officer (IT) 2018 compact it 222 (ET: DU)",
+   "section": "ict",
+   "n": 33
+  },
+  {
+   "id": "4cbaed92a9",
+   "topic": "computer-networks",
+   "subtopic": "Networking Fundamentals & Terminology",
+   "text": "Rules used to establish & maintain communication is called ________",
+   "options": [
+    "Dialogue",
+    "Protocol",
+    "Agenda",
+    "Constraint"
+   ],
+   "answer": 1,
+   "explanation": "A protocol is the set of rules that establishes and maintains communication between devices.",
+   "source": "Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 271 (ET: N/A)",
+   "section": "ict",
+   "n": 34
+  },
+  {
+   "id": "7bc6fd10c3",
+   "topic": "cloud-computing",
+   "subtopic": "Cloud Computing Fundamentals",
+   "text": "A bank wants to migrate an existing application with minimal code changes. Which migration strategy is most appropriate?",
+   "options": [
+    "Refactoring",
+    "Rebuilding",
+    "Rehosting",
+    "Replacing"
+   ],
+   "answer": 2,
+   "explanation": "Rehosting (lift and shift) moves an application to a new environment with minimal changes.",
+   "source": "Assistant Maintenance Engineer 28-11-2026",
+   "section": "ict",
+   "n": 35
+  },
+  {
+   "id": "7595b4e826",
+   "topic": "software-engineering",
+   "subtopic": "SDLC Models",
+   "text": "Which maintenance activity is appropriate when a bank must comply with a new regulatory requirement?",
+   "options": [
+    "Corrective",
+    "Adaptive",
+    "Perfective",
+    "Preventive"
+   ],
+   "answer": 1,
+   "explanation": "Adaptive maintenance modifies a system to work with a changed environment, regulation, or external requirement.",
+   "source": "Assistant Maintenance Engineer 28-11-2026",
+   "section": "ict",
+   "n": 36
+  },
+  {
+   "id": "e92810103d",
+   "topic": "microprocessor-and-computer-architecture",
+   "subtopic": "Secondary Storage (HDD & Disk Organization)",
+   "text": "Before a disk can be used to store data, it must be-",
+   "options": [
+    "Formatted",
+    "Reformatted",
+    "Addressed",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "Formatting lays down tracks, sectors and the file system structures the OS needs before any data can be written.",
+   "source": "Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)",
+   "section": "ict",
+   "n": 37
+  },
+  {
+   "id": "de75e399a8",
+   "topic": "computer-networks",
+   "subtopic": "OSI & TCP-IP Model",
+   "text": "Which of the following BEST explains the functions of OSI layer 4?",
+   "options": [
+    "Connecting hosts on the same segment",
+    "Specifying signal timing and amplitude",
+    "Reliable delivery of packets",
+    "Routing packets across segments"
+   ],
+   "answer": 2,
+   "explanation": "Layer 4 is transport, which handles segmentation, flow control, error recovery and reliable end-to-end delivery.",
+   "source": "Pubali Bank Limited Officer (IT) 2012 compact it 265 (ET: N/A)",
+   "section": "ict",
+   "n": 38
+  },
+  {
+   "id": "b486577132",
+   "topic": "operating-system",
+   "subtopic": "Linux Commands & Administration",
+   "text": "Which of the following UNIX commands allows scheduling a program to be executed at specifies time?",
+   "options": [
+    "nice",
+    "cron",
+    "date and time",
+    "schedule"
+   ],
+   "answer": 1,
+   "explanation": "The cron daemon runs jobs at the times listed in crontab.",
+   "source": "Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)",
+   "section": "ict",
+   "n": 39
+  },
+  {
+   "id": "e11ff523b0",
+   "topic": "oop",
+   "subtopic": "Polymorphism & Overloading",
+   "text": "Which operator that can be overloaded is?",
+   "options": [
+    "++",
+    "::",
+    ". (dot)",
+    "0"
+   ],
+   "answer": 0,
+   "explanation": "The increment operator can be overloaded; ::, . and .* cannot.",
+   "source": "Probashi Kallyan Bank Assistant Programmer 2018 compact it 237 (ET: N/A)",
+   "section": "ict",
+   "n": 40
+  },
+  {
+   "id": "11f41f2304",
+   "topic": "c-programming",
+   "subtopic": "Arrays & Functions",
+   "text": "Which one is correct to declare and initialize an array in C?",
+   "options": [
+    "int arr(5) = {1,2,3,4,5};",
+    "int arr[5] = {1,2,3,4,5};",
+    "int arr() = 1,2,3,4,5;",
+    "Array arr(5) = {1,2,3,4,5};"
+   ],
+   "answer": 1,
+   "explanation": "",
+   "source": "49th special BCS nipu bhai mcq 52], [49th special BCS nipu bhai mcq 73",
+   "section": "ict",
+   "n": 41
+  },
+  {
+   "id": "827d59be0f",
+   "topic": "computer-networks",
+   "subtopic": "Data Transmission & Modes",
+   "text": "Which of the following is a digital modulation technique?",
+   "options": [
+    "DM",
+    "PCM",
+    "PSK",
+    "All"
+   ],
+   "answer": 2,
+   "explanation": "Phase Shift Keying varies the carrier phase to carry digital bits; DM and PCM are techniques for digitising an analog signal, not modulation of a carrier.",
+   "source": "Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)",
+   "section": "ict",
+   "n": 42
+  },
+  {
+   "id": "3eb811d013",
+   "topic": "database",
+   "subtopic": "Normalization",
+   "text": "Which one is correct in case of normalization-",
+   "options": [
+    "Normalization maximizes duplicates",
+    "Normalization reduces duplicates",
+    "Normalization eliminates duplicates",
+    "Normalization increases"
+   ],
+   "answer": 1,
+   "explanation": "Splitting data into related tables removes repeated storage of the same fact, cutting redundancy and update anomalies.",
+   "source": "Combined Bank Officer (IT) 04.10.2024 compact it 15 (ET: BIBM)",
+   "section": "ict",
+   "n": 43
+  },
+  {
+   "id": "254b90702e",
+   "topic": "electrical-and-electronics",
+   "subtopic": "Circuits & Components",
+   "text": "In a two-level memory hierarchy, the access time of the memory is 12 nanoseconds, and the access time of the main memory is 1.5 microseconds. The hit ratio is 0.98. What is the average access time of the two-level memory system?",
+   "options": [
+    "13.5 nsec",
+    "42 nsec",
+    "7.56 nsec",
+    "76 nsec"
+   ],
+   "answer": 1,
+   "explanation": "0.98 × 12 ns + 0.02 × 1500 ns = 11.76 + 30 = 41.76 ≈ 42 ns.",
+   "source": "Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)",
+   "section": "ict",
+   "n": 44
+  },
+  {
+   "id": "a435167be5",
+   "topic": "cloud-computing",
+   "subtopic": "Cloud Service Models",
+   "text": "Service that generally focuses on the hardware following which one of the following services models?",
+   "options": [
+    "IaaS",
+    "PaaS",
+    "SaaS",
+    "Both A and B"
+   ],
+   "answer": 0,
+   "explanation": "IaaS rents the hardware layer — virtual machines, storage and networking — while PaaS and SaaS sit above it.",
+   "source": "Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 24 (ET: BIBM)",
+   "section": "ict",
+   "n": 45
+  },
+  {
+   "id": "29271a5aee",
+   "topic": "microprocessor-and-computer-architecture",
+   "subtopic": "CPU & Registers",
+   "text": "Intel 8086 মাইক্রোপ্রসেসর কত বিট রেজিস্টার থাকে?",
+   "options": [
+    "4",
+    "8",
+    "14",
+    "16"
+   ],
+   "answer": 3,
+   "explanation": "The 8086 is a 16-bit processor with 16-bit general purpose registers.",
+   "source": "BPSC Assistant Network Engineer 2019 compact it 194 (ET: N/A)",
+   "section": "ict",
+   "n": 46
+  },
+  {
+   "id": "39892b58da",
+   "topic": "dld",
+   "subtopic": "Number Systems & Binary Arithmetic",
+   "text": "Which of the following numbers is the next sequence number of 77_8 in Octal number system?",
+   "options": [
+    "88",
+    "80",
+    "100",
+    "99"
+   ],
+   "answer": 2,
+   "explanation": "Octal has digits 0 to 7, so after 77 the count rolls over to 100.",
+   "source": "BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 44 (ET: N/A)",
+   "section": "ict",
+   "n": 47
+  },
+  {
+   "id": "ead5f48fb6",
+   "topic": "ai-and-ml",
+   "subtopic": "Machine Learning & AI Concepts",
+   "text": "Which metric is the harmonic mean of precision and recall?",
+   "options": [
+    "ROC",
+    "AUC",
+    "F1-score",
+    "MSE"
+   ],
+   "answer": 2,
+   "explanation": "F1 = 2 × (precision × recall) / (precision + recall).",
+   "source": "Assistant Maintenance Engineer 28-11-2026",
+   "section": "ict",
+   "n": 48
+  },
+  {
+   "id": "cfc0223a23",
+   "topic": "algorithm",
+   "subtopic": "Sorting Algorithms",
+   "text": "For merging two sorted lists of sizes m and n into a sorted list of size m + n, we required comparisons of",
+   "options": [
+    "O(m)",
+    "O(n)",
+    "O(m+ n)",
+    "O(log m + log n)"
+   ],
+   "answer": 2,
+   "explanation": "",
+   "source": "nipu bhai mcq 157",
+   "section": "ict",
+   "n": 49
+  },
+  {
+   "id": "1884246d09",
+   "topic": "computer-networks",
+   "subtopic": "OSI & TCP-IP Model",
+   "text": "TCP দিয়ে কোনটি বোঝানো হয়?",
+   "options": [
+    "প্রোগ্রাম",
+    "প্রোটোকল",
+    "প্রোগ্রামিং",
+    "ফ্লোচার্ট"
+   ],
+   "answer": 1,
+   "explanation": "TCP (Transmission Control Protocol) is a communication protocol, not a program or a language.",
+   "source": "BCIC Assistant Programmer 2022 compact it 61 (ET: BUET)",
+   "section": "ict",
+   "n": 50
+  },
+  {
+   "id": "cc9cfecf08",
+   "topic": "software-engineering",
+   "subtopic": "Software Testing",
+   "text": "________ is an integration testing that is commonly used when software products are being developed. It is designed as a pacing mechanism for time-critical project, allowing the software team to assess its project on a frequent basis.",
+   "options": [
+    "Unit testing",
+    "Function testing",
+    "Regression testing",
+    "Smoke testing"
+   ],
+   "answer": 3,
+   "explanation": "Smoke testing integrates and exercises the build frequently to confirm the core functions still work, acting as a project pacing mechanism.",
+   "source": "Combined 4 Bank Assistant Programmer (AP) 2020 compact it 151 (ET: DU)",
+   "section": "ict",
+   "n": 51
+  },
+  {
+   "id": "c56b55d123",
+   "topic": "ai-and-ml",
+   "subtopic": "Machine Learning & AI Concepts",
+   "text": "What does cross-validation mean in AI?",
+   "options": [
+    "The process of validating the results of a neural network",
+    "The process of training a model on multiple datasets",
+    "The process of splitting data into training and testing sets",
+    "The technique for evaluating model performance using multiple subsets of data"
+   ],
+   "answer": 3,
+   "explanation": "Cross-validation হলো একটি মেশিন লার্নিং মডেল কতটা ভালোভাবে কাজ করবে তা নির্ভরযোগ্যভাবে মূল্যায়ন করার একটি কৌশল। এখানে মূল ডেটাসেটকে k-টি সমান ভাগে (folds) ভাগ করা হয়; প্রতিটি পুনরাবৃত্তিতে (k-1)টি fold দিয়ে training এবং বাকি ১টি fold দিয়ে testing করা হয়, এই প্রক্রিয়া k বার চলে। সবশেষে সব পুনরাবৃত্তির ফলাফল গড় করলে মডেলের একটি নির্ভরযোগ্য performance estimate পাওয়া যায় যা overfitting ধরতে সাহায্য করে। সাধারণ train-test split (option c) এক বারই করা হয় তাই কম নির্ভরযোগ্য; cross-validation multiple subsets ব্যবহার করে বলেই এটি সবচেয়ে কার্যকর।",
+   "source": "Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)",
+   "section": "ict",
+   "n": 52
+  },
+  {
+   "id": "9a3cd842cc",
+   "topic": "computer-networks",
+   "subtopic": "Error Detection & Correction",
+   "text": "Type of error which occurs when data is transferred from one device to another is classified as-",
+   "options": [
+    "transmission error",
+    "interval error",
+    "software error",
+    "discontinued error"
+   ],
+   "answer": 0,
+   "explanation": "Errors introduced while data travels between devices — from noise, attenuation or interference — are transmission errors.",
+   "source": "Probashi Kallyan Bank Programmer: 2019 compact it 212 (ET: AUST)",
+   "section": "ict",
+   "n": 53
+  },
+  {
+   "id": "d2c4063b1e",
+   "topic": "database",
+   "subtopic": "Data Warehousing & Data Mining",
+   "text": "A star schema has what type of relationship between a dimension and fact table?",
+   "options": [
+    "Many-to-many",
+    "One-to-one",
+    "One-to-many",
+    "All of the above"
+   ],
+   "answer": 2,
+   "explanation": "In a star schema each dimension row relates to many fact rows, with the fact table holding the foreign keys.",
+   "source": "Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 115 (ET: N/A)",
+   "section": "ict",
+   "n": 54
+  },
+  {
+   "id": "13305d6586",
+   "topic": "database",
+   "subtopic": "Data Warehousing & Data Mining",
+   "text": "Dark data represents ________.",
+   "options": [
+    "Unused data",
+    "Harmful data",
+    "Highlighted data",
+    "Important data"
+   ],
+   "answer": 0,
+   "explanation": "Dark data is information an organisation collects and stores but never analyses or uses.",
+   "source": "Combined Bank Senior Officer (IT) 2018 compact it 222 (ET: DU)",
+   "section": "ict",
+   "n": 55
+  },
+  {
+   "id": "bee99247cd",
+   "topic": "algorithm",
+   "subtopic": "Complexity & Analysis",
+   "text": "In Big O notation, what does O(log n) typically represent?",
+   "options": [
+    "The time complexity of binary search",
+    "The time complexity of linear search",
+    "The space complexity of sorting algorithms",
+    "The space complexity of hashing"
+   ],
+   "answer": 0,
+   "explanation": "",
+   "source": "nipu bhai mcq 174",
+   "section": "ict",
+   "n": 56
+  },
+  {
+   "id": "148e3da77d",
+   "topic": "data-structure",
+   "subtopic": "Tree & Binary Search Tree",
+   "text": "In a complete k-ary tree, every internal node has exactly k children. The number of leaves in such a tree with n internal nodes is-",
+   "options": [
+    "(n-1)k+1",
+    "nk",
+    "n(k-1)",
+    "n(k-1)+1"
+   ],
+   "answer": 3,
+   "explanation": "The n internal nodes have nk children in total, and n of those are themselves internal, so the leaves number nk - n + 1 = n(k-1)+1.",
+   "source": "Bangladesh Bank Assistant Programmer 03.02.2023 compact it 26 (ET: BIBM)",
+   "section": "ict",
+   "n": 57
+  },
+  {
+   "id": "27a3448a8c",
+   "topic": "computer-network-security",
+   "subtopic": "Email Security & Spam",
+   "text": "What kind of encryption is used for securing emails in transit?",
+   "options": [
+    "Symmetric Encryption",
+    "Asymmetric Encryption",
+    "TLS (Transport Layer Security)",
+    "Hashing"
+   ],
+   "answer": 2,
+   "explanation": "Mail servers use STARTTLS to negotiate a TLS channel, so the message is encrypted while it travels between servers.",
+   "source": "Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xx (ET: DU)",
+   "section": "ict",
+   "n": 58
+  },
+  {
+   "id": "4febc2a6f4",
+   "topic": "software-engineering",
+   "subtopic": "Software Testing",
+   "text": "______ is a type of software testing where a group of individuals, usually from within the organization, use the software in a simulated or controlled environment to uncover defects.",
+   "options": [
+    "Alpha Testing",
+    "User Acceptance Testing",
+    "Beta Testing",
+    "Regression Testing"
+   ],
+   "answer": 0,
+   "explanation": "Alpha testing is done in-house by the organisation's own people in a controlled environment before release to customers.",
+   "source": "Pubali Bank Limited Software Quality Assurance 18.03.2023 compact it 42 (ET: N/A)",
+   "section": "ict",
+   "n": 59
+  },
+  {
+   "id": "9f1ec178ac",
+   "topic": "c-programming",
+   "subtopic": "Output Tracing",
+   "text": "Assume that the size of an integer is 4 bytes, predict the output of following program.\n```c\n#include <stdio.h>\nint main() {\nint i = 12;\nint j = sizeof(i++);\nprintf(\"%d %d\", i, j);\nreturn 0;\n}\n```",
+   "options": [
+    "12 4",
+    "13 4",
+    "Compiler Error",
+    "0 4"
+   ],
+   "answer": 0,
+   "explanation": "sizeof is a compile-time operator and does not evaluate its operand, so i++ never runs; i stays 12 and j is 4.",
+   "source": "Bangladesh Bank Assistant Programmer 03.02.2023 compact it 28 (ET: BIBM)",
+   "section": "ict",
+   "n": 60
+  },
+  {
+   "id": "3219a498a6",
+   "topic": "software-engineering",
+   "subtopic": "Software Testing",
+   "text": "A Non-Functional Software testing is done to check if the user interface is easy to use and understand-",
+   "options": [
+    "Security Testing",
+    "Unit testing",
+    "Block Box Testing",
+    "Usability Testing"
+   ],
+   "answer": 3,
+   "explanation": "Usability testing evaluates how easy the interface is to learn and use.",
+   "source": "Probashi Kallyan Bank Programmer: 2019 compact it 212 (ET: AUST)",
+   "section": "ict",
+   "n": 61
+  },
+  {
+   "id": "29df30d93b",
+   "topic": "algorithm",
+   "subtopic": "Graph Algorithms",
+   "text": "Which of the following data structures is more suitable for graph representation in Floyd Warshall Algorithm?",
+   "options": [
+    "Adjacency Matrix",
+    "Adjacency List",
+    "Incidence Matrix",
+    "Incidence List"
+   ],
+   "answer": 0,
+   "explanation": "Floyd-Warshall Algorithm সব pair-এর মধ্যে shortest path বের করে — প্রতিটি iteration-এ dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) আপডেট করতে হয় যেখানে i, j, k যেকোনো vertex হতে পারে। এই operation-এ i-থেকে-j-র distance O(1)-এ পাওয়া যায় শুধু Adjacency Matrix-এ (2D array-এ direct index access)। Adjacency List-এ i-থেকে-j-র edge আছে কিনা check করতে O(V) সময় লাগবে। তাই Floyd-Warshall-এ Adjacency Matrix আদর্শ। এর overall complexity O(V³) — তিনটি nested loop (i, j, k)।",
+   "source": "6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 84 (ET: N/A)",
+   "section": "ict",
+   "n": 62
+  },
+  {
+   "id": "b81a6fc2f5",
+   "topic": "database",
+   "subtopic": "SQL Commands & Queries",
+   "text": "Which of the following is a command of Data Definition Language (DDL)?",
+   "options": [
+    "SELECT",
+    "INSERT",
+    "UPDATE",
+    "CREATE"
+   ],
+   "answer": 3,
+   "explanation": "CREATE defines a new database object, which is data definition; SELECT, INSERT and UPDATE work on the data itself.",
+   "source": "Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)",
+   "section": "ict",
+   "n": 63
+  },
+  {
+   "id": "cf4615d737",
+   "topic": "operating-system",
+   "subtopic": "File Systems & Disk Management",
+   "text": "Which of the following is not a true statement?",
+   "options": [
+    "Deleted files can be found in recycle bin",
+    "Deleted files in recycle bin can be restored",
+    "Disk space can be increased by sending files into recycle bin",
+    "There may have multiple recycle bin"
+   ],
+   "answer": 2,
+   "explanation": "The Recycle Bin only moves files; the space is freed when the bin is emptied.",
+   "source": "Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 131 (ET: N/A)",
+   "section": "ict",
+   "n": 64
+  },
+  {
+   "id": "163fde4691",
+   "topic": "database",
+   "subtopic": "SQL Commands & Queries",
+   "text": "Table Employee has 10 records. It has a non-NULL SALARY column which is also UNIQUE. The SQL statement\n```sql\nSELECT COUNT(*) FROM Employee WHERE SALARY > ANY (SELECT SALARY FROM EMPLOYEE);\n```\nprints",
+   "options": [
+    "0",
+    "5",
+    "9",
+    "10"
+   ],
+   "answer": 2,
+   "explanation": "\"> ANY\" means greater than at least one salary, which every row satisfies except the smallest, leaving 9 of the 10.",
+   "source": "6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 88 (ET: N/A)",
+   "section": "ict",
+   "n": 65
+  },
+  {
+   "id": "ce060ffc0f",
+   "topic": "data-structure",
+   "subtopic": "Stack & Queue",
+   "text": "The data structure required to check whether an expression contains a balanced parenthesis is?",
+   "options": [
+    "Stack",
+    "Queue",
+    "Tree",
+    "Array"
+   ],
+   "answer": 0,
+   "explanation": "",
+   "source": "Officer(IT)-2026 nipu bhai mcq 122",
+   "section": "ict",
+   "n": 66
+  },
+  {
+   "id": "d398b45f8a",
+   "topic": "data-structure",
+   "subtopic": "Data Structure Basics",
+   "text": "Which data structure required evaluating a postfix expression is?",
+   "options": [
+    "Queue",
+    "Stack",
+    "Link List",
+    "Array"
+   ],
+   "answer": 1,
+   "explanation": "Operands are pushed and each operator pops the top two values, so postfix evaluation needs a stack.",
+   "source": "Probashi Kallyan Bank Assistant Programmer 2018 compact it 237 (ET: N/A)",
+   "section": "ict",
+   "n": 67
+  },
+  {
+   "id": "7564f0172c",
+   "topic": "computer-networks",
+   "subtopic": "Network Devices & Configuration",
+   "text": "An Ethernet LAN using the OSPF protocol with five attached routers can be called a _______ network.",
+   "options": [
+    "Point-to-point",
+    "Stub",
+    "Transient",
+    "Virtual"
+   ],
+   "answer": 2,
+   "explanation": "In OSPF a network with several routers attached is a transient link, since traffic can pass through it; a stub has only one router.",
+   "source": "Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 105 (ET: N/A)",
+   "section": "ict",
+   "n": 68
+  },
+  {
+   "id": "b88c29a47d",
+   "topic": "microprocessor-and-computer-architecture",
+   "subtopic": "Assembly Language & Machine Code",
+   "text": "Which is the immediate addressing mode in an 8086 microprocessor?",
+   "options": [
+    "MOV, AX, BX",
+    "MOV, AX, [BX]",
+    "MOV AX, 1000",
+    "MOV Ax, [BX+1000]"
+   ],
+   "answer": 2,
+   "explanation": "The operand 1000 is a constant supplied in the instruction itself, which is immediate addressing.",
+   "source": "Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 164 (ET: N/A)",
+   "section": "ict",
+   "n": 69
+  },
+  {
+   "id": "804eba0ade",
+   "topic": "computer-fundamental",
+   "subtopic": "Hardware Components & Peripherals",
+   "text": "Which one is not contained in MICR code?",
+   "options": [
+    "Account number",
+    "Bank number",
+    "Cheque number",
+    "Country code"
+   ],
+   "answer": 3,
+   "explanation": "The MICR band on a cheque carries the cheque number, bank/branch (routing) number, account number and transaction code — not a country code.",
+   "source": "Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 158 (ET: N/A)",
+   "section": "ict",
+   "n": 70
+  },
+  {
+   "id": "05c48c03cd",
+   "topic": "gk",
+   "subtopic": "International Affairs",
+   "text": "সর্বশেষ বিশ্বশান্তি সূচকে শীর্ষ দেশ কোনটি?",
+   "options": [
+    "ডেনমার্ক",
+    "ফিনল্যান্ড",
+    "নরওয়ে",
+    "আইসল্যান্ড"
+   ],
+   "answer": 3,
+   "explanation": "গ্লোবাল পিস ইনডেক্সে আইসল্যান্ড টানা বহু বছর ধরে বিশ্বের সবচেয়ে শান্তিপূর্ণ দেশ।",
+   "source": "PGCB Assistant Engineer (CSE) 05.04.2024 compact it 5 (ET: BUET)",
+   "section": "gk",
+   "n": 71
+  },
+  {
+   "id": "88c0969f79",
+   "topic": "gk",
+   "subtopic": "Everyday Science",
+   "text": "বেথেলহাম কোথায় অবস্থিত?",
+   "options": [
+    "তেহরান",
+    "থাইল্যান্ড",
+    "ফিলিস্তিন",
+    "জর্দান"
+   ],
+   "answer": 2,
+   "explanation": "বেথলেহেম ফিলিস্তিনের পশ্চিম তীরে অবস্থিত শহর, যিশুখ্রিস্টের জন্মস্থান হিসেবে পরিচিত।",
+   "source": "Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 448]",
+   "section": "gk",
+   "n": 72
+  },
+  {
+   "id": "692d4ba337",
+   "topic": "gk",
+   "subtopic": "Bangladesh Affairs",
+   "text": "ছয়দফা কতসালে প্রস্তাব করা হয়?",
+   "options": [
+    "১৯৬৯",
+    "১৯৭২",
+    "১৯৫৪",
+    "১৯৬৬"
+   ],
+   "answer": 3,
+   "explanation": "বঙ্গবন্ধু ১৯৬৬ সালের ফেব্রুয়ারিতে লাহোরে ছয় দফা দাবি পেশ করেন।",
+   "source": "BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)",
+   "section": "gk",
+   "n": 73
+  },
+  {
+   "id": "a7692805f5",
+   "topic": "gk",
+   "subtopic": "International Affairs",
+   "text": "UNICEF-এর সদর দপ্তর কোথায় অবস্থিত?",
+   "options": [
+    "নিউইয়র্ক",
+    "লন্ডন",
+    "জেনেভা",
+    "প্যারিস"
+   ],
+   "answer": 0,
+   "explanation": "`UNICEF` (United Nations Children's Fund)-এর সদর দপ্তর যুক্তরাষ্ট্রের `নিউইয়র্ক` শহরে অবস্থিত।",
+   "source": "BPSC AP/AME 29-10-2026",
+   "section": "gk",
+   "n": 74
+  },
+  {
+   "id": "a453b30698",
+   "topic": "gk",
+   "subtopic": "Everyday Science",
+   "text": "What is the brightest planet seen from Earth?",
+   "options": [
+    "Venus",
+    "Mars",
+    "Mercury",
+    "Jupiter"
+   ],
+   "answer": 0,
+   "explanation": "Venus is closest to Earth and its thick cloud cover reflects sunlight strongly, making it the brightest planet in our sky.",
+   "source": "Northern Electricity Supply Company Limited (NESCO) Assistant Engineer (ICT) 2021 compact it 138 (ET: BUET)",
+   "section": "gk",
+   "n": 75
+  },
+  {
+   "id": "3dff61e67d",
+   "topic": "gk",
+   "subtopic": "Geography & Environment",
+   "text": "In the which sea would you find the Great Barrier Reef?",
+   "options": [
+    "Coral Sea",
+    "Black Sea",
+    "Aral Sea",
+    "Dead Sea"
+   ],
+   "answer": 0,
+   "explanation": "The Great Barrier Reef lies in the Coral Sea off the coast of Queensland, Australia.",
+   "source": "6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 93 (ET: N/A)",
+   "section": "gk",
+   "n": 76
+  },
+  {
+   "id": "86b10e076a",
+   "topic": "gk",
+   "subtopic": "Sports",
+   "text": "Who has won the most gold medals at a single Olympics-",
+   "options": [
+    "Michael Phelps",
+    "Usain Bolt",
+    "Simone Biles",
+    "Larisa Latynina"
+   ],
+   "answer": 0,
+   "explanation": "Michael Phelps won eight gold medals at the 2008 Beijing Olympics, the most at a single Games.",
+   "source": "Combined Bank Senior Officer (IT) 17.05.2024 compact it 8 (ET: BIBM)",
+   "section": "gk",
+   "n": 77
+  },
+  {
+   "id": "c523853907",
+   "topic": "gk",
+   "subtopic": "International Affairs",
+   "text": "The Mona Lisa portrait was painted by Leonardo da Vinci in the-",
+   "options": [
+    "15th century",
+    "14th century",
+    "16th century",
+    "17th century"
+   ],
+   "answer": 2,
+   "explanation": "Leonardo painted the Mona Lisa between about 1503 and 1519.",
+   "source": "Combined Bank Assistant Programmer 09.02.2024 compact it 18 (ET: BIBM)",
+   "section": "gk",
+   "n": 78
+  },
+  {
+   "id": "a497d34ee7",
+   "topic": "gk",
+   "subtopic": "Power Sector & Energy (Bangladesh)",
+   "text": "বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড কত পার্সেন্ট বিদ্যুৎ শেয়ার করে?",
+   "options": [
+    "00%",
+    "10%",
+    "90%",
+    "50%"
+   ],
+   "answer": 3,
+   "explanation": "বিআরইবি দেশের মোট বিদ্যুতের প্রায় অর্ধেক বিতরণ করে, যা বিতরণ সংস্থাগুলোর মধ্যে সর্বোচ্চ।",
+   "source": "BREB Assistant General Manager (O&M/E&C) 2021 compact it 135 (ET: N/A)",
+   "section": "gk",
+   "n": 79
+  },
+  {
+   "id": "156a7de1c9",
+   "topic": "gk",
+   "subtopic": "Bangladesh Affairs",
+   "text": "বাংলাদেশের জিডিপিতে কোন খাতের অবদান সবচেয়ে বেশি?",
+   "options": [
+    "কৃষি",
+    "শিল্প",
+    "বাণিজ্য",
+    "সেবা"
+   ],
+   "answer": 3,
+   "explanation": "বাংলাদেশের জিডিপিতে সেবা খাতের অবদান সবচেয়ে বেশি, প্রায় ৫১ শতাংশ।",
+   "source": "PGCB Assistant Engineer (CSE) 05.04.2024 compact it 5 (ET: BUET)",
+   "section": "gk",
+   "n": 80
+  },
+  {
+   "id": "0e2f21ea17",
+   "topic": "math",
+   "subtopic": "Geometry",
+   "text": "Two small circular parks of diameter 16 meter and 12 meter are to be replaced by a bigger circular park. What would be the radius of this new park, if the new park has to occupy the same space as the two small parks? [ দুইটি ছোট বৃত্তাকার পার্কের ব্যাসার্ধ 16m এবং 12m। এই দুটি পার্ক মিলিয়ে নতুন বড় পার্ক বানালে নতুন পার্কের ব্যাসার্ধ কত হবে? ]",
+   "options": [
+    "10 meter",
+    "14 meter",
+    "20 meter",
+    "100 meter"
+   ],
+   "answer": 0,
+   "explanation": "The two radii are 8 m and 6 m, so the combined area is 100π and the new radius is 10 m.",
+   "source": "Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 497]",
+   "section": "math",
+   "n": 81
+  },
+  {
+   "id": "e5b10aa90e",
+   "topic": "math",
+   "subtopic": "Time, Work & Distance",
+   "text": "A train 220 m long is moving at 45km/h. The time taken by the train to cross a tunnel 260m long. Is",
+   "options": [
+    "25 sec",
+    "35 sec",
+    "38 sec",
+    "40 sec"
+   ],
+   "answer": 2,
+   "explanation": "The train must cover 220 + 260 = 480 m at 45 km/h (12.5 m/s), which takes 480/12.5 = 38.4 seconds.",
+   "source": "National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)",
+   "section": "math",
+   "n": 82
+  },
+  {
+   "id": "95575cc807",
+   "topic": "math",
+   "subtopic": "Permutation & Combination",
+   "text": "DIGITAL শব্দটি বর্ণগুলিকে কত প্রকারে সাজানো যায় যাতে স্বরবর্ণগুলি একত্রে থাকে?",
+   "options": [
+    "320",
+    "430",
+    "210",
+    "360"
+   ],
+   "answer": 3,
+   "explanation": "স্বরবর্ণ I, I, A একত্রে রাখলে ৫টি একক সাজে ৫! = ১২০ ভাবে, আর ব্লকের ভেতরে ৩!/২! = ৩ ভাবে, তাই মোট ১২০ × ৩ = ৩৬০।",
+   "source": "BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)",
+   "section": "math",
+   "n": 83
+  },
+  {
+   "id": "0dedad215f",
+   "topic": "math",
+   "subtopic": "Permutation & Combination",
+   "text": "In how many ways can a group of 5 men and 2 women be made out of a total of 7 men and 3 women?",
+   "options": [
+    "45",
+    "90",
+    "63",
+    "126"
+   ],
+   "answer": 2,
+   "explanation": "C(7,5) × C(3,2) = 21 × 3 = 63 ways.",
+   "source": "Combined Bank Assistant Programmer 09.02.2024 compact it 19 (ET: BIBM)",
+   "section": "math",
+   "n": 84
+  },
+  {
+   "id": "54be408b1e",
+   "topic": "math",
+   "subtopic": "Set Theory",
+   "text": "In a Group of 15, 7 can speak Spanish, 8 can speak French and 3 can speak neither. What fraction of the group can speak both French and Spanish?",
+   "options": [
+    "1/5",
+    "4/15",
+    "1/3",
+    "7/15"
+   ],
+   "answer": 0,
+   "explanation": "15 - 3 = 12 speak at least one, so both = 7 + 8 - 12 = 3, and 3/15 = 1/5.",
+   "source": "Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)",
+   "section": "math",
+   "n": 85
+  },
+  {
+   "id": "4078a7df26",
+   "topic": "math",
+   "subtopic": "Algebra",
+   "text": "Which of the following sorting algorithms can be used to sort a random linked list with minimum time complexity? [ র‍্যান্ডম লিঙ্কড লিস্ট সর্ট করার জন্য সবচেয়ে কম টাইম কমপ্লেক্সিটির অ্যালগরিদম কোনটি? ]",
+   "options": [
+    "Bubble Sort",
+    "Quick Sort",
+    "Heap Sort",
+    "Merge Sort"
+   ],
+   "answer": 3,
+   "explanation": "Merge sort needs only pointer changes and no random access, so it sorts a linked list in O(n log n).",
+   "source": "Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 347]",
+   "section": "math",
+   "n": 86
+  },
+  {
+   "id": "be81ffa61f",
+   "topic": "math",
+   "subtopic": "Probability & Statistics",
+   "text": "What is the probability of getting a sum of six if two dices are thrown at one?",
+   "options": [
+    "5/36",
+    "7/36",
+    "2/26",
+    "1/36"
+   ],
+   "answer": 0,
+   "explanation": "Five of the 36 outcomes sum to six — (1,5), (2,4), (3,3), (4,2) and (5,1).",
+   "source": "National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)",
+   "section": "math",
+   "n": 87
+  },
+  {
+   "id": "f0d49b7584",
+   "topic": "math",
+   "subtopic": "Time, Work & Distance",
+   "text": "If a man rows at 5km/hr in still water and 3.5 km/hr against the current, find his rate along the current.",
+   "options": [
+    "4 .25 km",
+    "4.5 km",
+    "6 km",
+    "6.5km"
+   ],
+   "answer": 3,
+   "explanation": "Still water 5 and upstream 3.5 make the current 1.5 km/h, so downstream speed is 5 + 1.5 = 6.5 km/h.",
+   "source": "Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)",
+   "section": "math",
+   "n": 88
+  },
+  {
+   "id": "a258e9dafe",
+   "topic": "math",
+   "subtopic": "Algebra",
+   "text": "A fraction becomes 1/3 when 1 is subtracted from the numerator and it becomes 1/4 when 8 is added to its denominator. Find the fraction.",
+   "options": [
+    "5/12",
+    "3/32",
+    "12/5",
+    "8"
+   ],
+   "answer": 0,
+   "explanation": "(n-1)/d = 1/3 ও n/(d+8) = 1/4 সমাধান করলে n = 5 এবং d = 12।",
+   "source": "BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)",
+   "section": "math",
+   "n": 89
+  },
+  {
+   "id": "316f8683e4",
+   "topic": "math",
+   "subtopic": "Percentage, Profit & Loss",
+   "text": "Ahmed sold a t-shirt for TK. 810, and gain 8%. How much did he purchase it for?",
+   "options": [
+    "Tk. 750",
+    "Tk. 875",
+    "Tk. 745",
+    "Tk. 756"
+   ],
+   "answer": 0,
+   "explanation": "810 ÷ 1.08 = 750 taka.",
+   "source": "National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 123 (ET: N/A)",
+   "section": "math",
+   "n": 90
+  },
+  {
+   "id": "a7d8a20386",
+   "topic": "math",
+   "subtopic": "Permutation & Combination",
+   "text": "A meeting is attended by several people, and everyone shakes hands with everyone else exactly once. If the total number of handshakes is 36, how many people attended the meeting?",
+   "options": [
+    "8",
+    "9",
+    "10",
+    "12"
+   ],
+   "answer": 1,
+   "explanation": "When n people each shake hands once with every other person, the total number of handshakes is n(n - 1)/2; setting n(n - 1)/2 = 36 gives n(n - 1) = 72, which solves to n = 9 attendees.",
+   "source": "BPDB Assistant Engineer CSE 09-10-2026",
+   "section": "math",
+   "n": 91
+  },
+  {
+   "id": "f4f4dd7cc0",
+   "topic": "math",
+   "subtopic": "Analytical Reasoning",
+   "text": "X is 40 meters to the southwest of Z. Y is 40 meters to the southeast of Z. In which direction is Y from X?",
+   "options": [
+    "North",
+    "South",
+    "East",
+    "West"
+   ],
+   "answer": 2,
+   "explanation": "Taking Z as the origin (0, 0), southwest places X at equal distances south and west (-40/√2, -40/√2), while southeast places Y at equal distances south and east (+40/√2, -40/√2); since both points share the identical southern latitude, Y lies directly due east of X.",
+   "source": "BPDB Assistant Engineer CSE 09-10-2026",
+   "section": "math",
+   "n": 92
+  },
+  {
+   "id": "0f084f3836",
+   "topic": "math",
+   "subtopic": "Speed, Time & Distance",
+   "text": "Between 7 and 8 o'clock, at what time will the hour and minute hands lie on the same straight line but point in opposite directions?",
+   "options": [
+    "7 hours 5 minutes 27 seconds",
+    "7 hours 10 minutes 55 seconds",
+    "7 hours 16 minutes 22 seconds",
+    "7 hours 21 minutes 49 seconds"
+   ],
+   "answer": 0,
+   "explanation": "At 7 o'clock, the hour hand is at 210 degrees; for the two hands to be directly opposite (180 degrees apart), the minute hand must gain 210 - 180 = 30 degrees. With relative angular speed 5.5 degrees/min (11/2 deg/min), time = 30 / (11/2) = 60/11 = 5 5/11 minutes = 5 minutes 27.27 seconds past 7.",
+   "source": "BPDB Assistant Engineer CSE 09-10-2026",
+   "section": "math",
+   "n": 93
+  },
+  {
+   "id": "e41c885ccb",
+   "topic": "math",
+   "subtopic": "Time & Work",
+   "text": "যদি ৬ জন পুরুষ ও ৮ জন ছেলে একটি কাজ ১০ দিনে শেষ করতে পারে, এবং ২৬ জন পুরুষ ও ৪৮ জন ছেলে সেই একই কাজ ২ দিনে শেষ করতে পারে, তবে ১৫ জন পুরুষ ও ২০ জন ছেলে ঐ কাজ কত দিনে শেষ করতে পারবে?",
+   "options": [
+    "৪ দিন",
+    "৫ দিন",
+    "৬ দিন",
+    "৭ দিন"
+   ],
+   "answer": 0,
+   "explanation": "সমীকরণ দুটি মিলিয়ে পাওয়া যায় ১ জন পুরুষ = ২ জন ছেলের সমান কাজ; তখন পুরুষের হার ১/১০০ ও ছেলের ১/২০০, তাই ১৫ পুরুষ + ২০ ছেলে = ০.২৫ অর্থাৎ ৪ দিন।",
+   "source": "Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]",
+   "section": "math",
+   "n": 94
+  },
+  {
+   "id": "692334098e",
+   "topic": "math",
+   "subtopic": "Basic Arithmetic",
+   "text": "Find the greatest number that divides 148, 246, and 623 leaving remainders 4, 6, and 11 respectively.",
+   "options": [
+    "6",
+    "38",
+    "18",
+    "12"
+   ],
+   "answer": 3,
+   "explanation": "The divisor must divide 148−4=144, 246−6=240, and 623−11=612. Their GCD is 12.",
+   "source": "Assistant Maintenance Engineer 28-11-2026",
+   "section": "math",
+   "n": 95
+  },
+  {
+   "id": "fa43e0b538",
+   "topic": "math",
+   "subtopic": "Time, Work & Distance",
+   "text": "A pipe can fill a tank in 4 hours, and another pipe can fill it in 6 hours. How much time will they take to fill the tank together?",
+   "options": [
+    "40 hours",
+    "4.5 hours",
+    "2.4 hours",
+    "5 hours"
+   ],
+   "answer": 2,
+   "explanation": "Together they fill 1/4 + 1/6 = 5/12 of the tank per hour, so the whole tank takes 12/5 = 2.4 hours.",
+   "source": "Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)",
+   "section": "math",
+   "n": 96
+  },
+  {
+   "id": "bee2486459",
+   "topic": "math",
+   "subtopic": "Geometry",
+   "text": "একটি ষড়ভুজের বাহুগুলোকে একই দিকে বর্ধিত করলে উৎপন্ন বহিঃস্থ কোণসমূহের সমষ্টি কত?",
+   "options": [
+    "১২০°",
+    "১৮০°",
+    "২৮০°",
+    "৩৬০°"
+   ],
+   "answer": 3,
+   "explanation": "যেকোনো উত্তল বহুভুজের বহিঃস্থ কোণের সমষ্টি সর্বদা ৩৬০ ডিগ্রি, বাহুসংখ্যা যাই হোক।",
+   "source": "PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)",
+   "section": "math",
+   "n": 97
+  },
+  {
+   "id": "d105c77555",
+   "topic": "math",
+   "subtopic": "Arithmetic & Number Series",
+   "text": "On a2 km road, a total of 201 trees are planted on the side of the road at equal distances. How many such trees will be planted on a 50 km road such that the distance between two consecutive trees is the same as that of the consecutive trees on the 2 km road?",
+   "options": [
+    "501",
+    "1000",
+    "5000",
+    "5001"
+   ],
+   "answer": 3,
+   "explanation": "২০১টি গাছে ২০০টি ফাঁক, তাই দূরত্ব ১০ মিটার; ৫০,০০০ মিটারে ৫০০০ ফাঁক মানে ৫০০১টি গাছ।",
+   "source": "Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)",
+   "section": "math",
+   "n": 98
+  },
+  {
+   "id": "cdf7069a54",
+   "topic": "math",
+   "subtopic": "Probability & Statistics",
+   "text": "The mode and mean is given by 7 and 8 respectively. Then the median is:",
+   "options": [
+    "1/13",
+    "13/3",
+    "23/3",
+    "33"
+   ],
+   "answer": 2,
+   "explanation": "Using the empirical relation Mode = 3 × Median - 2 × Mean, 7 = 3M - 16 gives M = 23/3.",
+   "source": "BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)",
+   "section": "math",
+   "n": 99
+  },
+  {
+   "id": "d0e1f08663",
+   "topic": "math",
+   "subtopic": "Arithmetic & Number Series",
+   "text": "তিন ক্রমের ম্যাজিক বর্গে ম্যাজিক সংখ্যা কোনটি?",
+   "options": [
+    "১২",
+    "১৫",
+    "১৬",
+    "৩৪"
+   ],
+   "answer": 1,
+   "explanation": "৩×৩ ম্যাজিক বর্গে ১ থেকে ৯ পর্যন্ত সংখ্যার যোগফল ৪৫, আর তিন সারিতে ভাগ করলে প্রতি সারির যোগফল ১৫।",
+   "source": "DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)",
+   "section": "math",
+   "n": 100
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "bb-ad-ict-01",
+  "title": "Exam 1",
+  "post": "Bangladesh Bank Assistant Director (ICT) — Preliminary (MCQ)",
+  "duration_min": 100,
+  "total": 100,
+  "marks": {
+   "correct": 1,
+   "wrong": -0.25
+  },
+  "sections": [
+   {
+    "id": "ict",
+    "name": "ICT",
+    "count": 70
+   },
+   {
+    "id": "gk",
+    "name": "General Knowledge",
+    "count": 10
+   },
+   {
+    "id": "math",
+    "name": "IQ & Mathematics",
+    "count": 20
+   }
+  ]
+ }
+]
