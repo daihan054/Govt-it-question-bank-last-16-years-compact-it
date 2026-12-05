@@ -25,7 +25,7 @@ Python 3 only, nothing to install. Press Ctrl+C to stop.
 | `scripts/build_exam.py` | builds `exams/<id>.json` from `all-previous-year-answer/mcq-answers/` |
 
 ## New exam
-1. Copy `configs/bb-ad-ict-01.json` to `configs/<new-id>.json`, change `id`, `title`, `seed`, quotas
+1. Copy `configs/exam-1.json` to `configs/<new-id>.json`, change `id`, `title`, `seed`, quotas
    (drop `pinned_ids` / `exclude_ids`).
 2. `python scripts/build_exam.py configs/<new-id>.json` — questions already used in other exams are skipped automatically.
 3. Review the questions/answers, then commit.
