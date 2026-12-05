@@ -1,16 +1,20 @@
 <!-- TOC START -->
-**Table of Contents** — 5 subtopics · 90 questions
+**Table of Contents** — 9 subtopics · 170 questions
 
-- [CPU & Registers (37)](#cpu--registers-37)
-  - [CPU Architecture, ALU & Registers (23)](#cpu-architecture-alu--registers-23)
-  - [Bus Architecture & Interfaces (9)](#bus-architecture--interfaces-9)
-  - [Processor Generations & RISC vs CISC (5)](#processor-generations--risc-vs-cisc-5)
-- [Memory Hierarchy (29)](#memory-hierarchy-29)
-  - [Memory Hierarchy (27)](#memory-hierarchy-27)
-  - [Off-topic / Misplaced Questions (2)](#off-topic--misplaced-questions-2)
+- [CPU & Registers (54)](#cpu--registers-54)
+  - [CPU Architecture, ALU & Registers (34)](#cpu-architecture-alu--registers-34)
+  - [Bus Architecture & Interfaces (13)](#bus-architecture--interfaces-13)
+  - [Processor Generations & RISC vs CISC (7)](#processor-generations--risc-vs-cisc-7)
+- [Memory Hierarchy (37)](#memory-hierarchy-37)
+  - [Memory Hierarchy (34)](#memory-hierarchy-34)
+  - [Off-topic / Misplaced Questions (3)](#off-topic--misplaced-questions-3)
+- [Addressing Modes & Instruction Formats (18)](#addressing-modes--instruction-formats-18)
+- [Pipelining & Hazards (16)](#pipelining--hazards-16)
 - [Secondary Storage (HDD & Disk Organization) (13)](#secondary-storage-hdd--disk-organization-13)
   - [Secondary Storage (HDD & Disk Organization) (12)](#secondary-storage-hdd--disk-organization-12)
   - [Off-topic / Misplaced Questions (1)](#off-topic--misplaced-questions-1)
+- [Control Unit & Microprogramming (12)](#control-unit--microprogramming-12)
+- [Interrupts & I/O (9)](#interrupts--io-9)
 - [RAID & Storage Architecture (7)](#raid--storage-architecture-7)
 - [Assembly Language & Machine Code (4)](#assembly-language--machine-code-4)
 
@@ -18,9 +22,10 @@
 
 ---
 
-## CPU & Registers (37)
+## CPU & Registers (54)
 
-### CPU Architecture, ALU & Registers (23)
+### CPU Architecture, ALU & Registers (34)
+
 
 1. **Which of the following is temporary storage used to hold data that is used for arithmetic and logical operations and storing its results?** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*  
    (a) ALU  
@@ -160,7 +165,78 @@
    C) Virtual memory  
    D) Overclocking
 
-### Bus Architecture & Interfaces (9)
+24. **The register which keeps track of the execution of a program and which contains the memory address of the instruction which is to be executed next is known as —** *[nipu bhai mcq 252]*  
+   (a) Index-Register  
+   (b) Memory address register  
+   (c) Program counter  
+   (d) Instruction registers
+
+25. **The register which contains the data to be written into or read out of the addressed location is known as** *[nipu bhai mcq 253]*  
+   (a) Memory address register  
+   (b) Memory data register  
+   (c) Program computer  
+   (d) Index register
+
+26. **—— is a piece of hardware that executes a set of machine-language instructions.** *[nipu bhai mcq 257]*  
+   (a) Controller  
+   (b) Bus  
+   (c) Processor  
+   (d) Motherboard
+
+27. **An instruction cycle refers to** *[nipu bhai mcq 260]*  
+   (a) Fetching an instruction  
+   (b) Clock speed  
+   (c) Fetching, decoding and executing an instruction  
+   (d) Executing an instruction
+
+28. **Which of following registers processor used for fetch and execute operations?** *[nipu bhai mcq 261]*  
+   1. Program counter
+   2. Instruction register
+   3. Address register
+
+   (a) 1 and 3  
+   (b) 1 and 2  
+   (c) 2 and 3  
+   (d) 1, 2 and 3
+
+29. **The register which holds the address of the location to or from which data are to be transferred is known as** *[nipu bhai mcq 261]*  
+   (a) Index register  
+   (b) Instruction register  
+   (c) Memory address register  
+   (d) Memory data register
+
+30. **The sequence of events that happen during a typical fetch operation is** *[nipu bhai mcq 262]*  
+   (a) PC → MAR→ Memory → MDR → IR  
+   (b) PC → Memory → MDR → IR  
+   (c) PC → Memory → IR  
+   (d) PC → MAR → Memory → IR
+
+31. **Which of the following devices is NOT a computer peripheral?** *[Ofc IT-2026 nipu bhai mcq 264]*  
+   (a) Keyboard  
+   (b) Mouse  
+   (c) CPU  
+   (d) Printer
+
+32. **Which register in a CPU points to the next instruction to be executed?** *[49 Special BCS nipu bhai mcq 264]*  
+   (a) Accumulator  
+   (b) Flags  
+   (c) Stack Pointer (SP)  
+   (d) Program Counter (PC)
+
+33. **Which component is often referred to as the "brain" of the computer?** *[Officer(IT)-2026 nipu bhai mcq 264]*  
+   (a) Hard Drive  
+   (b) Central Processing Unit (CPU)  
+   (c) RAM  
+   (d) Power Supply Unit
+
+34. **Context switching occurs in:** *[Officer(IT)-2026 nipu bhai mcq 265]*  
+   (a) Compiler  
+   (b) Memory  
+   (c) CPU  
+   (d) I/O device
+
+### Bus Architecture & Interfaces (13)
+
 
 1. **The address bus flow in——** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 128 (ET: N/A)]*  
    a) Unidirectional  
@@ -216,7 +292,32 @@
    C) PCIe  
    D) IDE
 
-### Processor Generations & RISC vs CISC (5)
+10. **The system bus is made up of** *[nipu bhai mcq 256]*  
+   (a) Data bus  
+   (b) Data bus and address bus  
+   (c) Data bus and control bus  
+   (d) Data bus, control bus and address bus
+
+11. **To prevent signals from colliding on the bus, —— prioritize access to memory by channels and processors.** *[nipu bhai mcq 257]*  
+   (a) A register  
+   (b) Interrupts  
+   (c) The processor scheduler  
+   (d) A controller
+
+12. **—— improve system performance by temporarily storing data during transfers between devices or processes that operate at different speeds.** *[nipu bhai mcq 257]*  
+   (a) Caches  
+   (b) Controllers  
+   (c) Buffers  
+   (d) Registers
+
+13. **A bi-directional bus between a memory and CPU, possibly has three states. While the bus behaves like a open circuit, the output does not carry a signal in other state it carry signal in both direction, Which one of the following is 3rd state?** *[nipu bhai mcq 257]*  
+   (a) 0  
+   (b) 1  
+   (c) High impedance  
+   (d) (a) and (c) both
+
+### Processor Generations & RISC vs CISC (7)
+
 
 1. **Which one is the 7$^{th}$ Generation intel processor?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 158 (ET: N/A)]*  
    A) Intel core i7-9850HL  
@@ -248,9 +349,22 @@
    c. at same speed  
    d. none
 
-## Memory Hierarchy (29)
+6. **Which of the following statements is false about CISC architectures?** *[nipu bhai mcq 261]*  
+   (a) CISC machine instructions may include complex addressing modes, which require many clock cycles to carry out.  
+   (b) CISC control units are typically micro- programmed, allowing the instruction set to be more flexible.  
+   (c) In the CISC instruction set, all arithmetic/logic instructions must be register based.  
+   (d) CISC architectures may perform better in network centric applications than RISC.
 
-### Memory Hierarchy (27)
+7. **Which of the following is a computer architecture in which a processor executes the same instruction on multiple data?** *[SO-IT-25 (22 based) nipu bhai mcq 266]*  
+   (a) MIMD  
+   (b) MISD  
+   (c) SIMD  
+   (d) SISD
+
+## Memory Hierarchy (37)
+
+### Memory Hierarchy (34)
+
 
 1. **Considering computer memory speed, which one is correct order from highest to lowest?** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*  
    (a) RAM>Cache>Register SSD HDD  
@@ -414,7 +528,50 @@
    C) ECC RAM  
    D) VRAM
 
-### Off-topic / Misplaced Questions (2)
+28. **Which type of memory is commonly used to store firmware such as the BIOS?** *[Ofc IT-2026 nipu bhai mcq 264]*  
+   (a) RAM  
+   (b) Cache  
+   (c) ROM  
+   (d) Register
+
+29. **Which storage has fastest access speed?** *[Officer(IT)-2026 nipu bhai mcq 264]*  
+   (a) HDD  
+   (b) SSD  
+   (c) Cache  
+   (d) DVD
+
+30. **The memory that is allocated for any object is** *[Officer(IT)-2026 nipu bhai mcq 265]*  
+   (a) Cache  
+   (b) HDD  
+   (c) ROM  
+   (d) RAM
+
+31. **Which of the following is a type of memory that retains its contents even when the power is turned off?** *[Officer(IT)-2026 nipu bhai mcq 265]*  
+   (a) RAM  
+   (b) ROM  
+   (c) Cache memory  
+   (d) Register
+
+32. **Which of the following is an appropriate CPU operation associated with cache memory?** *[SO-IT-25 (22 based) nipu bhai mcq 265]*  
+   (a) When a cache hit occurs, the CPU fetches data from ROM.  
+   (b) When a cache hit occurs, the CPU fetches data from main memory.  
+   (c) When a cache miss occurs, the CPU fetches data from cache memory.  
+   (d) When a cache miss occurs, the CPU fetches data from main memory.
+
+33. **Which of the following statements about SRAM and DRAM is correct?** *[SO-IT-25 (22 based) nipu bhai mcq 266]*  
+   (a) SRAM consumes less power than DRAM while idle  
+   (b) SRAM requires fewer transistors per bit than DRAM  
+   (c) SRAM does not need refreshing while DRAM does  
+   (d) SRAM stores data in capacitors while DRAM uses flip-flops
+
+34. **Which of the following statements about flash memory is correct?** *[SO-IT-25 (22 based) nipu bhai mcq 266]*  
+   (a) Its content can be erased electrically in blocks.  
+   (b) It requires periodic rewriting of data.  
+   (c) It can be rewritten at high speed and used as CPU cache.  
+   (d) Its entire content is erased by ultraviolet light.
+
+### Off-topic / Misplaced Questions (3)
+
 
 1. **What is the typical speed of USB version 3.0?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 102 (ET: N/A)]*  
    (a) 4.8G bits per second  
@@ -428,9 +585,270 @@
    (c) 8/8  
    (d) 8/16
 
+3. **What does "GUI" stand for in computing?** *[Officer(IT)-2026 nipu bhai mcq 264]*  
+   (a) Global User Interface  
+   (b) Graphical User Interface  
+   (c) General Utility Interface  
+   (d) Graphical Unit Interconnection
+
+## Addressing Modes & Instruction Formats (18)
+
+1. **Which of the following instructions required 1-address space?** *[nipu bhai mcq 251]*  
+   (a) 2050  
+   (b) LDA 2010  
+   (c) MOV 05  
+   (d) INRA
+
+2. **Match List-1 with List-II and select the correct answer using the codes given below the lists.** *[nipu bhai mcq 252]*  
+   | List-I | List-II |
+   |---|---|
+   | A. Regs [R₄] ←Regs[R₄] + Regs[R₃] | 1. Immediate |
+   | B. Regs [R₄] ←Regs[R₄] + 3 | 2. Register |
+   | C. Regs[R₄] ←Regs[R₄] + Mem[Regs[R₁]] | 3. Displacement |
+
+   Codes:
+
+   | | A | B | C |
+   |---|---|---|---|
+   | (a) | 3 | 2 | 1 |
+   | (b) | 2 | 1 | 3 |
+   | (c) | 1 | 2 | 3 |
+   | (d) | 3 | 1 | 2 |
+
+   (a) 3 2 1  
+   (b) 2 1 3  
+   (c) 1 2 3  
+   (d) 3 1 2
+
+3. **The address mode in an instruction of the form ADD 05,06 is---** *[nipu bhai mcq 253]*  
+   (a) absolute  
+   (b) immediate  
+   (c) indirect  
+   (d) index
+
+4. **In a certain processor, a 2 byte Jump instruction is encountered at memory address 3010 H, the Jump instruction is in PC relative mode. The instruction is JMP-7 where-7 is signed byte. Determine the Branch Target Address** *[nipu bhai mcq 253]*  
+   (a) 3005 H  
+   (b) 3009 H  
+   (c) 3003 H  
+   (d) 3007 H
+
+5. **Relative Addressing Mode is used to write Position-independent code because** *[nipu bhai mcq 253]*  
+   (a) The Code in this mode is easy to atomize.  
+   (b) The Code in this mode is easy to relocate in the memory.  
+   (c) The Code in this mode is easy to make resident.  
+   (d) Code executes faster in this mode.
+
+6. **The immediate addressing modes can be used for——** *[nipu bhai mcq 253]*  
+   1. Loading internal registers with initial value.
+   2. Perform arithmetic or logical operation on immediate data.
+
+   (a) Only 1  
+   (b) Only 2  
+   (c) Either 1 or 2  
+   (d) Neither 1 nor 2
+
+7. **Processor XYZ supports only the immediate and the direct addressing modes. Which of the following programming language data structures cannot be implemented on this processors?** *[nipu bhai mcq 253]*  
+   1. Pointers
+   2. Arrays
+   3. Records
+
+   (a) 1, 2 and 3  
+   (b) 2 and 3  
+   (c) 1 and 2  
+   (d) Only 1
+
+8. **The most relevant addressing mode to write position-independent codes is** *[nipu bhai mcq 254]*  
+   (a) Direct mode  
+   (b) Indirect mode  
+   (c) Relative mode  
+   (d) Indexed mode
+
+9. **In which addressing mode, the effective address of the operand is generated by adding a constant value to the contents of a register?** *[nipu bhai mcq 254]*  
+   (a) Absolute mode  
+   (b) Indirect mode  
+   (c) Immediate mode  
+   (d) Index mode
+
+10. **Match List-1 with List-II and select the correct answer using the codes given below the lists:** *[nipu bhai mcq 254]*  
+   | List-I | List-II |
+   |---|---|
+   | A. A[1]= B[J]; | 1. Indirect addressing |
+   | B. while [*A++]; | 2. Indexed addressing |
+   | C. int temp = *x; | 3. Auto increment |
+
+   Codes:
+
+   | | A | B | C |
+   |---|---|---|---|
+   | (a) | 3 | 2 | 1 |
+   | (b) | 1 | 3 | 2 |
+   | (c) | 2 | 3 | 1 |
+   | (d) | 1 | 2 | 3 |
+
+   (a) 3 2 1  
+   (b) 1 3 2  
+   (c) 2 3 1  
+   (d) 1 2 3
+
+11. **Assume that the memory is word addressable. The number of memory references for accessing the data in executing the program completely is** *[nipu bhai mcq 254]*  
+   (a) 10  
+   (b) 11  
+   (c) 20  
+   (d) 21
+
+12. **Assume that the memory is word addressable. After the execution of this program, the content of memory location 2010 is** *[nipu bhai mcq 254]*  
+   (a) 100  
+   (b) 102  
+   (c) 101  
+   (d) 110
+
+13. **A CPU has 24-bit instructions. A program starts at address 300 (in decimal). Which one of the following is a legal program counter (all values in decimal)?** *[nipu bhai mcq 255]*  
+   (a) 400  
+   (b) 500  
+   (c) 600  
+   (d) 700
+
+14. **The memory locations 1000, 1001 and 1020 have data values 18, 1 and 16 respectively before the following program is executed.** *[nipu bhai mcq 255]*  
+   ```
+   MOVI RS, 1;        Move immediate
+   LOAD Rd. 1000(Rs); Load from memory
+   ADDI Rd, 1000;     Add immediate
+   STOREI 0(Rd), 20:  Store immediate
+   ```
+
+   Which of the statements below is TRUE after the program is executed?
+
+   (a) Memory location 1000 has value20  
+   (b) Memory location 1020 has value 20  
+   (c) Memory location 1021 has value 20  
+   (d) Memory location 1001 has value 20
+
+15. **The addressing mode in an instruction of the form ADD 05, 06 is** *[nipu bhai mcq 255]*  
+   (a) absolute  
+   (b) immediate  
+   (c) indirect  
+   (d) index
+
+16. **An instruction is stored at location 300 with its address field at location 301. The address field has the value 400. A processor register R₁ contains the number 200. The effective as if the addressing mode is Immediate:-** *[nipu bhai mcq 263]*  
+   (a) 300  
+   (b) 702  
+   (c) 301  
+   (d) None of these
+
+17. **(Use Previous question) Index with R₁ as the index register** *[nipu bhai mcq 263]*  
+   (a) 30  
+   (b) 700  
+   (c) 600  
+   (d) 301
+
+18. **Which one is not an addressing mode?** *[49 Special BCS nipu bhai mcq 264]*  
+   (a) Immediate  
+   (b) Direct  
+   (c) Indirect  
+   (d) Sequential
+
+## Pipelining & Hazards (16)
+
+1. **Pipelining improves CPU performance due to** *[nipu bhai mcq 260]*  
+   (a) Reduced memory access time  
+   (b) Increased clock speed  
+   (c) The introduction of parallelism  
+   (d) Additional functional units
+
+2. **Given a 5 stage pipeline with stages taking 1, 2, 3, 1, 1 units of time, the clock period of the pipeline is** *[nipu bhai mcq 261]*  
+   (a) 8  
+   (b) 1/8  
+   (c) 1/3  
+   (d) 3
+
+3. **Consider a case where 4-segment pipeline with a clock cycle time 20 ns in each sub operation to execute 100 tasks. Assume that a non pipeline. unit that can perform the same operation. Pipelined system will take how much time to complete the task?** *[nipu bhai mcq 261]*  
+   (a) 2060 ns  
+   (b) 2000 ns  
+   (c) 20 ns  
+   (d) 1901 ns
+
+4. **Find out the speed-up ratio between pipelined and non-pipelined system?** *[nipu bhai mcq 262]*  
+   (a) 3  
+   (b) 4  
+   (c) 3.88  
+   (d) 400
+
+5. **Assume that the time required for the eight functional units, which operate in each of the eight cycles, are as follows 5 ns, 8 ns, 6 ns, 10 ns, 15 ns, 12 ns, 6 ns.8t Assume that pipe lining adds 1 ns of overhead Find the speedup versus the single cycle data path.** *[nipu bhai mcq 262]*  
+   (a) 4.67  
+   (b) 4.375  
+   (c) 4.44  
+   (d) 4.285
+
+6. **How many minimum number of processor are required to get the parallelism?** *[nipu bhai mcq 262]*  
+   (a) 2  
+   (b) 1  
+   (c) >2  
+   (d) None of these
+
+7. **The main purpose of pipelining in a processor is to:** *[nipu bhai mcq 262]*  
+   (a) reduce instruction size  
+   (b) increase clock speed  
+   (c) increase instruction throughput  
+   (d) reduce memory access time
+
+8. **Which of the following is not a stage of the classic 5-stage pipeline?** *[nipu bhai mcq 263]*  
+   (a) instruction fetch (IF)  
+   (b) instruction decode (ID)  
+   (c) execute (EX)  
+   (d) interrupt handling (IH)
+
+9. **A hazard that occurs when an instruction depends on the result of a previous instruction is called:** *[nipu bhai mcq 263]*  
+   (a) structural hazard  
+   (b) control hazard  
+   (c) data hazard  
+   (d) resource hazard
+
+10. **Which hazard occurs when two instructions require the same hardware resource at the same time?** *[nipu bhai mcq 263]*  
+   (a) data hazard  
+   (b) structural hazard  
+   (c) control hazard  
+   (d) RAW hazard
+
+11. **RAW hazard stands for:** *[nipu bhai mcq 263]*  
+   (a) Read After Write  
+   (b) Read After Wait  
+   (c) Run After Write  
+   (d) Run After Wait
+
+12. **Which hazard is also known as true dependency?** *[nipu bhai mcq 263]*  
+   (a) WAR  
+   (b) WAW  
+   (c) RAW  
+   (d) structural hazard
+
+13. **WAR hazard can be effectively removed using:** *[nipu bhai mcq 263]*  
+   (a) stalling  
+   (b) forwarding  
+   (c) register renaming  
+   (d) branch prediction
+
+14. **Which of the following hazards mostly occurs in out-of-order execution?** *[nipu bhai mcq 263]*  
+   (a) RAW  
+   (b) WAR  
+   (c) instruction fetch hazard  
+   (d) cache hazard
+
+15. **Control hazards are mainly caused by:** *[nipu bhai mcq 263]*  
+   (a) data dependency  
+   (b) branch instructions  
+   (c) memory conflicts  
+   (d) register shortage
+
+16. **Which technique reduces the penalty of control hazards?** *[nipu bhai mcq 263]*  
+   (a) register renaming  
+   (b) stalling  
+   (c) branch prediction  
+   (d) data forwarding
+
 ## Secondary Storage (HDD & Disk Organization) (13)
 
 ### Secondary Storage (HDD & Disk Organization) (12)
+
 
 1. **A hard disk is divided into tracks which are further subdivided into ______** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*  
    (a) Vectors  
@@ -506,13 +924,175 @@
 
 ### Off-topic / Misplaced Questions (1)
 
+
 1. **Which of the following is used for manufacturing chips?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*  
    A) Control bus  
    B) Control unit  
    C) Parity unit  
    D) Semiconductor
 
+## Control Unit & Microprogramming (12)
+
+1. **Programming that actually controls the path of the data within the computer is called** *[nipu bhai mcq 256]*  
+   (a) micro programming  
+   (b) system programming  
+   (c) assemble language  
+   (d) machine language programming
+
+2. **The control signal indicates** *[nipu bhai mcq 256]*  
+   (a) whether a data is read into or written out to memory  
+   (b) whether CPU is accessing memory of input/output device  
+   (c) whether input/output device or memory is ready to transfer data  
+   (d) All of the above
+
+3. **The ____ unit is often known as the computer system's nerve center.** *[nipu bhai mcq 256]*  
+   (a) Input unit  
+   (b) Output unit  
+   (c) Arithmetic and logic unit  
+   (d) Control unit
+
+4. **Halt operation comes under——** *[nipu bhai mcq 257]*  
+   (a) Data transfer  
+   (b) Control transfer  
+   (c) Conversion  
+   (d) I/O transfer
+
+5. **Horizontal microinstruction have which of the following attributes?** *[nipu bhai mcq 257]*  
+   1. Short formats
+   2. Limited ability to express parallel micro operations.
+   3. Considerable encoding of the control information.
+
+   Consider the following figure:
+
+   ![The control inputs go to a PLA that produces the control signals, and a register feeds part of the output back to the PLA](images/control-unit-pla-control-signals-figure.jpg)
+
+   (a) 1 and 2  
+   (b) 2 and 3  
+   (c) 1, 2 and 3  
+   (d) None of these
+
+6. **The above circuit represents** *[nipu bhai mcq 258]*  
+   1. Hard-wired control unit
+   2. Micro programmed control unit
+
+   (a) Only 1  
+   (b) Only 1  
+   (c) Both 1 and 2  
+   (d) Either 1 or 2
+
+7. **A micro programmed control unit** *[nipu bhai mcq 258]*  
+   (a) Is faster than a hard-wired control unit.  
+   (b) Facilitates easy implementation of new instructions.  
+   (c) is useful when very small programs are to be run.  
+   (d) Usually refers to the control unit of a microprocessor.
+
+8. **The microinstructions stored in the control memory of a processor have a width of 26 bits. Each microinstruction is divided into three fields: a micro-operation field of 13 bits, a next address field (X), and a MUX select field (Y). There are 8 status bits in the inputs of the MUX. How many bits are there in the X and Y fields, and what is the size of the control memory in number of words?** *[nipu bhai mcq 258]*  
+   (a) 10, 3, 1024  
+   (b) 8, 5, 256  
+   (c) 5, 8, 2048  
+   (d) 10, 3, 512
+
+9. **Horizontal microprogramming** *[nipu bhai mcq 258]*  
+   (a) Does not require use of signal decodes.  
+   (b) Results in larger sized micro-instructions than vertical micro-programming.  
+   (c) Uses one bit for each control signal.  
+   (d) All of these
+
+10. **Which of the following units is used to superwise each instruction in the CPU?** *[nipu bhai mcq 258]*  
+   (a) Control logic unit  
+   (b) Accumulator  
+   (c) ALU  
+   (d) Control register
+
+11. **Which of the following units is responsible for coordinating various operations using timing signals?** *[nipu bhai mcq 258]*  
+   (a) ALU  
+   (b) control unit  
+   (c) Memory unit  
+   (d) 1/O unit
+
+12. **A—— is required to translate such microprogram into executable programs that can be stored in the control memory in micro- programming.** *[nipu bhai mcq 261]*  
+   (a) Micro assembler  
+   (b) Micro compiler  
+   (c) Microprogrammed CPU  
+   (d) Microprogrammed counter
+
+## Interrupts & I/O (9)
+
+1. **In case of vectored interrupt, interrupt vector means** *[nipu bhai mcq 252]*  
+   (a) The branch information from the source which interrupts the system  
+   (b) An address that points to a location in memory where the beginning address of the I/O service routine is stored  
+   (c) Both (a) and (b)  
+   (d) None of these
+
+2. **Consider the following I/O instruction format for IBM 370 I/O channel** *[nipu bhai mcq 252]*  
+   | Operation Code | Channel Address | Device Address |
+   |---|---|---|
+
+   Then operation code specifies
+
+   1. Test I/O
+   2. Test channel
+   3. Store channel identification
+   4. Halt device
+
+   (a) Only 1 and 4  
+   (b) Only 2 and 3  
+   (c) 1, 2, 3 and 4  
+   (d) Only 1, 3 and 4
+
+3. **Assume that the memory is byte addressable and the word size is 32 bits. If an interrupt occurs during the execution of the instruction "INC R3". What return address will be pushed on to the stack?** *[nipu bhai mcq 255]*  
+   | Location | Operation |
+   |---|---|
+   | 1000-1007 | R₁ ← M[3000] |
+   | 1008-1011 | |
+   | 1012-1015 | R₂ ← M[R2] |
+   | 1016-1019 | R₂ ← R₁ + R₂ |
+   | 1020-1023 | M[R₃] ← R₂ |
+   | 1024-1031 | R₃ ← R₃ + 1 |
+
+   (a) 1006  
+   (b) 1020  
+   (c) 1024  
+   (d) 1040
+
+4. **A device employing INTA line for device interrupt puts the CALL instruction on the data bus while** *[nipu bhai mcq 255]*  
+   (a) INTA is active  
+   (b) HOLD is active  
+   (c) READY is active  
+   (d) None of these
+
+5. **An interrupt that can be temporarily ignored by the counter is known as** *[nipu bhai mcq 255]*  
+   (a) Vectored interrupt  
+   (b) Non-maskable interrupt  
+   (c) Maskable interrupt  
+   (d) Low priority interrupt
+
+6. **A hardware interrupt is** *[nipu bhai mcq 256]*  
+   (a) Also called an internal interrupt  
+   (b) Also called an external interrupt  
+   (c) An I/O interrupt  
+   (d) A clock interrupt
+
+7. **Interrupt-driven I/O is preferred over polling because it:** *[49 Special BCS nipu bhai mcq 264]*  
+   (a) reduces CPU idle time  
+   (b) is slower  
+   (c) uses more memory  
+   (d) requires fewer devices
+
+8. **Which of the following is classified as an internal interrupt?** *[SO-IT-25 (22 based) nipu bhai mcq 265]*  
+   (a) Interrupt caused by abnormal power condition  
+   (b) Interrupt caused by performing a divide-by-zero operation  
+   (c) Interrupt caused by completion of IO  
+   (d) Interrupt caused by memory parity error
+
+9. **A printer prints 400 characters per second. The printer uses interrupt-driven I/O and each character printed requires an interrupt that takes 50 microseconds. What percentage of the printer's CPU is available to do other work during printing? (Other overheads may be ignored.)** *[SO-IT-25 (22 based) nipu bhai mcq 265]*  
+   (a) 98%  
+   (b) 96%  
+   (c) 4%  
+   (d) 2%
+
 ## RAID & Storage Architecture (7)
+
 
 1. **Which RAID level creates a mirror of all disks for storing data?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 126 (ET: N/A)]*  
    a) RAID Level 0  
@@ -557,6 +1137,7 @@
    D) 2 TB
 
 ## Assembly Language & Machine Code (4)
+
 
 1. **In which addressing mode, the effective address of the operand is generated by adding a constant value to the contents of the register?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 131 (ET: N/A)]*  
    a) Absolute mode  

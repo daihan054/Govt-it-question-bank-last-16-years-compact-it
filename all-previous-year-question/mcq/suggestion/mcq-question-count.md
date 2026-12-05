@@ -1,11 +1,11 @@
 # MCQ Question Count (Last 16 Years)
 
 Category and subcategory wise question count from every mcq paper in the [`mcq/`](../) folder.
-Sorted by count, highest first. Total **3379** questions.
+Sorted by count, highest first. Total **3459** questions.
 
 ## IT questions
 
-Total: **1857** questions.
+Total: **1937** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
@@ -46,6 +46,16 @@ Total: **1857** questions.
 | | ICT & Emerging Technology | 17 |
 | | Acronyms & Abbreviations | 14 |
 | | Keyboard Shortcuts | 5 |
+| **Microprocessor & Computer Architecture** | **— all subcategories —** | **170** |
+| | CPU & Registers | 54 |
+| | Memory Hierarchy | 37 |
+| | Addressing Modes & Instruction Formats | 18 |
+| | Pipelining & Hazards | 16 |
+| | Secondary Storage (HDD & Disk Organization) | 13 |
+| | Control Unit & Microprogramming | 12 |
+| | Interrupts & I/O | 9 |
+| | RAID & Storage Architecture | 7 |
+| | Assembly Language & Machine Code | 4 |
 | **Electrical & Electronics** | **— all subcategories —** | **123** |
 | | Circuits & Components | 89 |
 | | Power Systems & Generation | 18 |
@@ -78,12 +88,6 @@ Total: **1857** questions.
 | | Linked List | 10 |
 | | Priority Queue & Heap | 3 |
 | | Hashing & Hash Tables | 2 |
-| **Microprocessor & Computer Architecture** | **— all subcategories —** | **90** |
-| | CPU & Registers | 37 |
-| | Memory Hierarchy | 29 |
-| | Secondary Storage (HDD & Disk Organization) | 13 |
-| | RAID & Storage Architecture | 7 |
-| | Assembly Language & Machine Code | 4 |
 | **Operating System** | **— all subcategories —** | **88** |
 | | Process Management & Scheduling | 25 |
 | | OS Concepts & Multiprogramming | 20 |
