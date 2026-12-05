@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 5 subtopics · 47 questions
+**Table of Contents** — 5 subtopics · 50 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
 | 1 | [Software Testing](#software-testing-20) | 20 |
-| 2 | [SDLC Models](#sdlc-models-14) | 14 |
-| 3 | [Software Design & Metrics](#software-design--metrics-8) | 8 |
+| 2 | [SDLC Models](#sdlc-models-16) | 16 |
+| 3 | [Software Design & Metrics](#software-design--metrics-9) | 9 |
 | 4 | [Design Patterns](#design-patterns-3) | 3 |
 | 5 | [Software Requirements Engineering](#software-requirements-engineering-2) | 2 |
 
@@ -139,7 +139,7 @@
    C) Test Engineer  
    D) Designer
 
-## SDLC Models (14)
+## SDLC Models (16)
 
 1. **What is the major drawback of waterfall Model?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) It is difficult to manage  
@@ -225,7 +225,19 @@
    C) Evolutionary-model  
    D) All of the above
 
-## Software Design & Metrics (8)
+15. **Which document records IT incidents and their resolutions?** *[AME 28-11-2026]*  
+   A) Purchase requisition  
+   B) User manual  
+   C) Incident register  
+   D) Attendance sheet
+
+16. **Which maintenance activity is appropriate when a bank must comply with a new regulatory requirement?** *[AME 28-11-2026]*  
+   A) Corrective  
+   B) Adaptive  
+   C) Perfective  
+   D) Preventive
+
+## Software Design & Metrics (9)
 
 1. **In a class definition with 10 methods, to make the class maximally cohesive number ofconnections required among the methods are-** *[Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)]*  
    (a) 90  
@@ -275,6 +287,12 @@
    C) disk flat database  
    D) disk file database
 
+9. **Which architecture allows application components to scale independently?** *[AME 28-11-2026]*  
+   A) Monolithic architecture  
+   B) Two-tier architecture  
+   C) Microservices architecture  
+   D) Multi-tier architecture
+
 ## Design Patterns (3)
 
 1. **Design pattern for hierarchical structure is ______** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 26 (ET: BIBM)]*  
@@ -308,4 +326,3 @@
    খ) Debug  
    গ) Security  
    ঘ) Proto
-

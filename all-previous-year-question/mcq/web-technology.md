@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 50 questions
+**Table of Contents** — 7 subtopics · 51 questions
 
 - [HTML, XML & Web Fundamentals (16)](#html-xml--web-fundamentals-16)
 - [PHP & Server-Side (9)](#php--server-side-9)
 - [Scripting & JavaScript (8)](#scripting--javascript-8)
-- [Web Services & APIs (6)](#web-services--apis-6)
-  - [REST APIs & Message Formats (5)](#rest-apis--message-formats-5)
+- [Web Services & APIs (7)](#web-services--apis-7)
+  - [REST APIs & Message Formats (6)](#rest-apis--message-formats-6)
   - [Web Application Security (1)](#web-application-security-1)
 - [Full Stack & Web Servers (5)](#full-stack--web-servers-5)
   - [Web Servers & CMS (3)](#web-servers--cms-3)
@@ -229,9 +229,9 @@
    c. <script>  
    d. <js>
 
-## Web Services & APIs (6)
+## Web Services & APIs (7)
 
-### REST APIs & Message Formats (5)
+### REST APIs & Message Formats (6)
 
 1. **Which one of the following statements with respect to REST API is false?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 102 (ET: N/A)]*  
    (a) A REST API would use a GET request to retrieve a record  
@@ -262,6 +262,12 @@
    B) MX  
    C) HTML  
    D) JSON (JavaScript Object Notation)
+
+6. **Which data format is commonly used in REST API communication?** *[AME 28-11-2026]*  
+   A) CSV  
+   B) XML  
+   C) JSON  
+   D) BSON
 
 ### Web Application Security (1)
 

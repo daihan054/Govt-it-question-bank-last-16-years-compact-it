@@ -1,19 +1,19 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 75 questions
+**Table of Contents** — 7 subtopics · 88 questions
 
-- [Process Management & Scheduling (24)](#process-management--scheduling-24)
-  - [Process States & Scheduling (20)](#process-states--scheduling-20)
+- [Process Management & Scheduling (25)](#process-management--scheduling-25)
+  - [Process States & Scheduling (21)](#process-states--scheduling-21)
   - [Digital Logic Circuits (1)](#digital-logic-circuits-1)
   - [Virtual Memory & Paging (1)](#virtual-memory--paging-1)
   - [File System Mounting (1)](#file-system-mounting-1)
   - [OS Kernel Concept (1)](#os-kernel-concept-1)
-- [OS Concepts & Multiprogramming (17)](#os-concepts--multiprogramming-17)
-- [Virtual Memory & Paging (13)](#virtual-memory--paging-13)
-- [Linux Commands & Administration (9)](#linux-commands--administration-9)
-  - [Linux/UNIX Commands & Administration (7)](#linuxunix-commands--administration-7)
+- [OS Concepts & Multiprogramming (20)](#os-concepts--multiprogramming-20)
+- [Linux Commands & Administration (16)](#linux-commands--administration-16)
+  - [Linux/UNIX Commands & Administration (14)](#linuxunix-commands--administration-14)
   - [Database Roles & Privileges (1)](#database-roles--privileges-1)
   - [Windows Networking Utilities (1)](#windows-networking-utilities-1)
-- [Deadlock (6)](#deadlock-6)
+- [Virtual Memory & Paging (14)](#virtual-memory--paging-14)
+- [Deadlock (7)](#deadlock-7)
 - [File Systems & Disk Management (4)](#file-systems--disk-management-4)
 - [Process Synchronization (2)](#process-synchronization-2)
 
@@ -21,9 +21,9 @@
 
 ---
 
-## Process Management & Scheduling (24)
+## Process Management & Scheduling (25)
 
-### Process States & Scheduling (20)
+### Process States & Scheduling (21)
 
 1. **A process needs I/O operations, it switches to _____** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
    (a) Ready  
@@ -145,6 +145,12 @@
    C) waiting  
    D) Running
 
+21. **Which technique helps prevent starvation in priority scheduling?** *[AME 28-11-2026]*  
+   A) Thrashing  
+   B) Spooling  
+   C) Aging  
+   D) Swapping
+
 ### Digital Logic Circuits (1)
 
 1. **A jet Aircraft employs a system for monitoring the rpm, pressure and temperature values of its engines using sensors that operate as follows:** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 179 (ET: N/A)]*  
@@ -193,7 +199,7 @@
    C) Directory  
    D) NOS
 
-## OS Concepts & Multiprogramming (17)
+## OS Concepts & Multiprogramming (20)
 
 1. **The ______ system may manage a high degree of interaction between processes and is very useful for high speed and real-time processing.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*  
    (a) strongly coupled and loosely cohesive  
@@ -297,7 +303,141 @@
    গ) iOS  
    ঘ) Linux
 
-## Virtual Memory & Paging (13)
+18. **Which Windows Server feature manages users and computers through centralized policies?** *[AME 28-11-2026]*  
+   A) Group Policy  
+   B) Disk Cleanup  
+   C) Windows Defender  
+   D) Task Scheduler
+
+19. **Which Windows command scans and repairs corrupted system files using cached copies?** *[AME 28-11-2026]*  
+   A) chkdsk /f  
+   B) sfc /scannow  
+   C) ipconfig /flushdns  
+   D) diskpart
+
+20. **Which Windows startup mode loads the operating system with minimal drivers and services for troubleshooting?** *[AME 28-11-2026]*  
+   A) Hibernate Mode  
+   B) Safe Mode  
+   C) Sleep Mode  
+   D) Audit Mode
+
+## Linux Commands & Administration (16)
+
+### Linux/UNIX Commands & Administration (14)
+
+1. **User passwords in Linux are stored as-** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 100 (ET: N/A)]*  
+   (a) Direct text data  
+   (b) Encrypted using some sort of hashing function  
+   (c) Encrypted using mono-alphabetic cipher  
+   (d) Encrypted using homophonic substitution cipher
+
+2. **Which of the following Linux command has incorrect syntax?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*  
+   (a) cat sample.txt | grep -v a | sort - r  
+   (b) chown:group3 File 1  
+   (c) chmoda+rx viewer.sh  
+   (d) None of the above
+
+3. **What is the maximum size of a file allowed in Linux with the following data Block Size = 4KB, inode data pointer size = 4 byte?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*  
+   (a) 1 TB  
+   (b) Less than 4TB  
+   (c) 2TB+2GB+2MB+64KB  
+   (d) More than 4 TB
+
+4. **Which UNIX/Linux command is used to make all files and sub-directories in the directory "progs" executable by all users?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 107 (ET: N/A)]*  
+   (a) chmod -R a+x progs  
+   (b) chmod -R 222 progs  
+   (c) chmod -X a+x progs  
+   (d) chmod -X 222 progs
+
+5. **In UNIX, the login prompt can be changed by changing the content of the file-** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*  
+   A) gettydefs  
+   B) contrab  
+   C) inittab  
+   D) init
+
+6. **Which of the following UNIX commands allows scheduling a program to be executed at specifies time?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*  
+   A) nice  
+   B) cron  
+   C) date and time  
+   D) schedule
+
+7. **What command is used to remove files UNIX?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 218 (ET: N/A)]*  
+   A) dm  
+   B) rm  
+   C) delete  
+   D) erase
+
+8. **Which Linux command displays running processes in real time?** *[AME 28-11-2026]*  
+   A) mkdir  
+   B) top  
+   C) pwd  
+   D) chmod
+
+9. **Which Linux command modifies file permissions?** *[AME 28-11-2026]*  
+   A) chown  
+   B) chmod  
+   C) passwd  
+   D) grep
+
+10. **Which Linux command displays free and used disk space on mounted filesystems in human-readable format?** *[AME 28-11-2026]*  
+   A) df -h  
+   B) du -p  
+   C) ls -l  
+   D) free -m
+
+11. **Which log file commonly stores authentication-related events on Debian-based Linux systems?** *[AME 28-11-2026]*  
+   A) /etc/passwd  
+   B) /var/log/auth.log  
+   C) /etc/hostname  
+   D) /boot/grub/grub.cfg
+
+12. **Where are system and kernel log files primarily stored in Linux?** *[AME 28-11-2026]*  
+   A) /etc/log  
+   B) /var/log  
+   C) /usr/bin/log  
+   D) /opt/sys
+
+13. **Which Linux command can identify filesystem and block-device information for a partition?** *[AME 28-11-2026]*  
+   A) blkid  
+   B) whoami  
+   C) hostname  
+   D) echo
+
+14. **What permissions does chmod 640 assign?** *[AME 28-11-2026]*  
+   A) Owner rwx, group r, others none  
+   B) Owner rw, group r, others none  
+   C) Owner r, group rw, others r  
+   D) Owner rwx, group rw, others rw
+
+### Database Roles & Privileges (1)
+
+1. **USER150, USER153 can do certain tasks and USER151, USER152 can also do certain tasks as depicted in the picture. For this reason, two ________ have been created.** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 179 (ET: N/A)]*
+   ```
+   CREATE                    SELECT                   INSERT
+   TABLE                   ON Orders                 ON Orders
+   |                         |                         |
+   +------------+------------+------------+------------+
+   |                         |
+   Account MGR              Inventory MGR
+   |                         |
+   +---------+---------+     +---------+---------+
+   |                   |     |                   |
+   USER150             USER151 USER152             USER153
+   ```
+   a) Roles  
+   b) Privileges  
+   c) Functions  
+   d) Stord Procedures
+
+### Windows Networking Utilities (1)
+
+1. **You need to determine whether IP information has been assigned to your Windows NT. Which utility should you use?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
+   A) NBTSTAT  
+   B) NETSTAT  
+   C) IPCONFIG  
+   D) WINTPCFG
+
+## Virtual Memory & Paging (14)
 
 1. **Which of the following page replacement algorithms suffers from Belady’s anomaly?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 8 (ET: BIBM)]*  
    a) FIFO  
@@ -377,81 +517,13 @@
    c. When the process inters into the blocked state  
    d. When the process is in the ready state
 
-## Linux Commands & Administration (9)
+14. **Which memory allocation strategy selects the smallest free block that fits a request?** *[AME 28-11-2026]*  
+   A) First Fit  
+   B) Worst Fit  
+   C) Best Fit  
+   D) Next Fit
 
-### Linux/UNIX Commands & Administration (7)
-
-1. **User passwords in Linux are stored as-** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 100 (ET: N/A)]*  
-   (a) Direct text data  
-   (b) Encrypted using some sort of hashing function  
-   (c) Encrypted using mono-alphabetic cipher  
-   (d) Encrypted using homophonic substitution cipher
-
-2. **Which of the following Linux command has incorrect syntax?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*  
-   (a) cat sample.txt | grep -v a | sort - r  
-   (b) chown:group3 File 1  
-   (c) chmoda+rx viewer.sh  
-   (d) None of the above
-
-3. **What is the maximum size of a file allowed in Linux with the following data Block Size = 4KB, inode data pointer size = 4 byte?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*  
-   (a) 1 TB  
-   (b) Less than 4TB  
-   (c) 2TB+2GB+2MB+64KB  
-   (d) More than 4 TB
-
-4. **Which UNIX/Linux command is used to make all files and sub-directories in the directory "progs" executable by all users?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 107 (ET: N/A)]*  
-   (a) chmod -R a+x progs  
-   (b) chmod -R 222 progs  
-   (c) chmod -X a+x progs  
-   (d) chmod -X 222 progs
-
-5. **In UNIX, the login prompt can be changed by changing the content of the file-** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*  
-   A) gettydefs  
-   B) contrab  
-   C) inittab  
-   D) init
-
-6. **Which of the following UNIX commands allows scheduling a program to be executed at specifies time?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*  
-   A) nice  
-   B) cron  
-   C) date and time  
-   D) schedule
-
-7. **What command is used to remove files UNIX?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 218 (ET: N/A)]*  
-   A) dm  
-   B) rm  
-   C) delete  
-   D) erase
-
-### Database Roles & Privileges (1)
-
-1. **USER150, USER153 can do certain tasks and USER151, USER152 can also do certain tasks as depicted in the picture. For this reason, two ________ have been created.** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 179 (ET: N/A)]*
-   ```
-   CREATE                    SELECT                   INSERT
-   TABLE                   ON Orders                 ON Orders
-   |                         |                         |
-   +------------+------------+------------+------------+
-   |                         |
-   Account MGR              Inventory MGR
-   |                         |
-   +---------+---------+     +---------+---------+
-   |                   |     |                   |
-   USER150             USER151 USER152             USER153
-   ```
-   a) Roles  
-   b) Privileges  
-   c) Functions  
-   d) Stord Procedures
-
-### Windows Networking Utilities (1)
-
-1. **You need to determine whether IP information has been assigned to your Windows NT. Which utility should you use?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
-   A) NBTSTAT  
-   B) NETSTAT  
-   C) IPCONFIG  
-   D) WINTPCFG
-
-## Deadlock (6)
+## Deadlock (7)
 
 1. **A system has 6 identical resources and N processes competing for them. Each process can request at most 2 resources. Which one of the following values of N could lead to a deadlock?** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*  
    (a) 1  
@@ -497,6 +569,12 @@
    (b) Interrupts statements  
    (c) System calls  
    (d) Special program
+
+7. **Which condition is necessary for deadlock?** *[AME 28-11-2026]*  
+   A) Preemption  
+   B) Resource sharing  
+   C) Circular wait  
+   D) CPU utilization
 
 ## File Systems & Disk Management (4)
 

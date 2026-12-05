@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 587 questions
+**Table of Contents** — 6 subtopics · 597 questions
 
 - [Everyday Science (202)](#everyday-science-202)
   - [Everyday Science (Physics, Chemistry, Biology & Astronomy) (84)](#everyday-science-physics-chemistry-biology--astronomy-84)
@@ -8,13 +8,13 @@
   - [Off-topic / Misplaced — General Knowledge & Current Affairs (12)](#off-topic--misplaced--general-knowledge--current-affairs-12)
   - [Off-topic / Misplaced — Mathematics & Aptitude (10)](#off-topic--misplaced--mathematics--aptitude-10)
   - [Off-topic / Misplaced — English Language & Grammar (10)](#off-topic--misplaced--english-language--grammar-10)
-- [Bangladesh Affairs (175)](#bangladesh-affairs-175)
-  - [Bangladesh Affairs (173)](#bangladesh-affairs-173)
+- [Bangladesh Affairs (181)](#bangladesh-affairs-181)
+  - [Bangladesh Affairs (179)](#bangladesh-affairs-179)
   - [Off-topic / Misplaced (2)](#off-topic--misplaced-2)
-- [International Affairs (133)](#international-affairs-133)
-  - [International Affairs (126)](#international-affairs-126)
+- [International Affairs (136)](#international-affairs-136)
+  - [International Affairs (129)](#international-affairs-129)
   - [Off-topic / Misplaced (7)](#off-topic--misplaced-7)
-- [Geography & Environment (29)](#geography--environment-29)
+- [Geography & Environment (30)](#geography--environment-30)
 - [Power Sector & Energy (Bangladesh) (28)](#power-sector--energy-bangladesh-28)
 - [Sports (20)](#sports-20)
 
@@ -436,7 +436,7 @@
    answer: ক — NH₃
    explanation: অ্যামোনিয়া জলীয় দ্রবণে ক্ষারীয় ধর্ম প্রদর্শন করে।
 
-49. **ব্লিচিং পাউডারের সংকেত কোনটি?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*  
+44. **ব্লিচিং পাউডারের সংকেত কোনটি?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*  
    (ক) \text{Ca(OCl)Cl}  
    (খ) \text{C}_6\text{H}_6\text{O}  
    (গ) \text{CaCO}_3  
@@ -446,7 +446,7 @@
    answer: ক — Ca(OCl)Cl  
    explanation: ব্লিচিং পাউডার হলো ক্যালসিয়াম অক্সিক্লোরাইড, সংকেত Ca(OCl)Cl।
 
-50. **কোন আলোতে সালোক সংশ্লেষণ ভালো হয় না?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*  
+45. **কোন আলোতে সালোক সংশ্লেষণ ভালো হয় না?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*  
    (ক) লাল  
    (খ) নীল  
    (গ) কমলা  
@@ -456,7 +456,7 @@
    answer: ঘ — হলুদ  
    explanation: ক্লোরোফিল লাল ও নীল আলো সবচেয়ে বেশি শোষণ করে, আর হলুদ-সবুজ আলো প্রায় প্রতিফলিত করে বলে সালোকসংশ্লেষণ কম হয়।
 
-51. **সূর্যের আলো পৃথিবীতে আসতে সময় লাগে প্রায়—** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*  
+46. **সূর্যের আলো পৃথিবীতে আসতে সময় লাগে প্রায়—** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*  
    (ক) ১০ মিনিট  
    (খ) ৮ মিনিট  
    (গ) ১২ মিনিট  
@@ -465,7 +465,7 @@
    answer: খ — ৮ মিনিট  
    explanation: সূর্য থেকে পৃথিবীর দূরত্ব প্রায় ১৫ কোটি কিমি, আলোর বেগে যেতে সময় লাগে প্রায় ৮ মিনিট ২০ সেকেন্ড।
 
-52. **প্রকৃতিতে সবচেয়ে শক্ত পদার্থ কোনটি?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 57 (ET: N/A)]*  
+47. **প্রকৃতিতে সবচেয়ে শক্ত পদার্থ কোনটি?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 57 (ET: N/A)]*  
    (ক) পিতল  
    (খ) ইস্পাত  
    (গ) গ্রানাইট  
@@ -474,7 +474,7 @@
    answer: ঘ — হীরা  
    explanation: হীরার প্রতিটি কার্বন পরমাণু চারটি সমযোজী বন্ধনে আবদ্ধ, তাই মোহস স্কেলে এর কাঠিন্য ১০।
 
-53. **গ্রিন হাউজ ইফেক্টের পরিপ্রেক্ষিতে বাংলাদেশের সবচেয়ে গুরুতর প্রত্যক্ষ ক্ষতি কী হবে?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 48 (ET: N/A)]*  
+48. **গ্রিন হাউজ ইফেক্টের পরিপ্রেক্ষিতে বাংলাদেশের সবচেয়ে গুরুতর প্রত্যক্ষ ক্ষতি কী হবে?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 48 (ET: N/A)]*  
    (ক) বৃষ্টিপাত কমে যাবে  
    (খ) সাইক্লোনের প্রবণতা বাড়বে  
    (গ) উত্তাপ অনেক বেড়ে যাবে  
@@ -483,7 +483,7 @@
    answer: ঘ — নিম্নভূমি নিমজ্জিত হবে  
    explanation: বাংলাদেশ নিচু ব-দ্বীপ, তাই সমুদ্রপৃষ্ঠের উচ্চতা বাড়লে উপকূলীয় বিশাল এলাকা তলিয়ে যাবে।
 
-54. **আল্ট্রাভায়োলেট রশ্মি নিম্নের কোন রোগ সৃষ্টি করে?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 50 (ET: N/A)]*  
+49. **আল্ট্রাভায়োলেট রশ্মি নিম্নের কোন রোগ সৃষ্টি করে?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 50 (ET: N/A)]*  
    (ক) এইডস  
    (খ) ব্রেন ক্যান্সার  
    (গ) ব্লাড ক্যান্সার  
@@ -492,7 +492,7 @@
    answer: ঘ — চর্ম ক্যান্সার  
    explanation: অতিবেগুনি রশ্মি ত্বকের কোষের DNA নষ্ট করে, যা থেকে ত্বকের ক্যান্সার হয়।
 
-55. **কোন পাখিকে 'অন্যপুষ্ট' বলা হয়?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 51 (ET: N/A)]*  
+50. **কোন পাখিকে 'অন্যপুষ্ট' বলা হয়?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 51 (ET: N/A)]*  
    (ক) কাক  
    (খ) কোকিল  
    (গ) কবুতর  
@@ -501,7 +501,7 @@
    answer: খ — কোকিল  
    explanation: কোকিল নিজে বাসা বাঁধে না, কাকের বাসায় ডিম পাড়ে ও কাক তার ছানা পালন করে, তাই একে অন্যপুষ্ট বলে।
 
-56. **কোলাজেন কী?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 51 (ET: N/A)]*  
+51. **কোলাজেন কী?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 51 (ET: N/A)]*  
    (ক) একটি কার্বোহাইড্রেট  
    (খ) একটি প্রোটিন  
    (গ) একটি লিপিড  
@@ -510,7 +510,7 @@
    answer: খ — একটি প্রোটিন  
    explanation: কোলাজেন হলো তন্তুময় গঠনগত প্রোটিন, যা ত্বক, হাড় ও যোজক কলার প্রধান উপাদান।
 
-57. **তেজস্ক্রিয়তার একক কি?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*  
+52. **তেজস্ক্রিয়তার একক কি?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*  
    (ক) রন্টজেন  
    (খ) কুরি  
    (গ) হেনরি  
@@ -520,17 +520,17 @@
    answer: খ — কুরি  
    explanation: তেজস্ক্রিয়তার পুরোনো একক কুরি, আর SI একক বেকেরেল।
 
-58. **নিউক্লিয়ার রিয়েক্টর ব্যবহৃত কন্ট্রোল রড কি দিয়ে তৈরি? ক্যাডমিয়াম** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*
+53. **নিউক্লিয়ার রিয়েক্টর ব্যবহৃত কন্ট্রোল রড কি দিয়ে তৈরি? ক্যাডমিয়াম** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*
 
    answer: ক্যাডমিয়াম  
    explanation: ক্যাডমিয়াম নিউট্রন শোষণ করে, তাই কন্ট্রোল রড ঢুকিয়ে-বের করে চেইন বিক্রিয়ার হার নিয়ন্ত্রণ করা হয়।
 
-59. **পূর্ণ অভ্যন্তরীণ প্রতিফলন ঘটে যখন আলো-** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*
+54. **পূর্ণ অভ্যন্তরীণ প্রতিফলন ঘটে যখন আলো-** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*
 
    answer: ঘন মাধ্যম থেকে লঘু মাধ্যমে যায় এবং আপতন কোণ ক্রান্তি কোণের চেয়ে বড় হয়  
    explanation: এই দুই শর্ত একসঙ্গে পূরণ হলে আলো আর প্রতিসৃত হয় না, পুরোটাই একই মাধ্যমে ফিরে আসে — যার উপর অপটিক্যাল ফাইবার কাজ করে।
 
-60. **তেজস্ক্রিয়তার একক কি?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*  
+55. **তেজস্ক্রিয়তার একক কি?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*  
    (ক) রনজেন  
    (খ) কুরি  
    (গ) হেনরি  
@@ -539,7 +539,7 @@
    answer: খ — কুরি  
    explanation: কুরি তেজস্ক্রিয়তার প্রচলিত একক; SI একক বেকেরেল।
 
-61. **Oncology কিসের সাথে জড়িত?** *[BCIC Assistant Programmer 2022 compact it 61 (ET: BUET)]*  
+56. **Oncology কিসের সাথে জড়িত?** *[BCIC Assistant Programmer 2022 compact it 61 (ET: BUET)]*  
    (ক) চোখের গবেষণায়  
    (খ) ক্যান্সার গবেষণায়  
    (গ) হাড়ের সাথে জড়িত  
@@ -548,7 +548,7 @@
    answer: খ — ক্যান্সার গবেষণায়  
    explanation: অনকোলজি হলো ক্যান্সারের কারণ, নির্ণয় ও চিকিৎসাবিষয়ক শাখা।
 
-62. **When a beam of light travels through media of two different densities, if the angle of incidence is greater than the critical angle, ____ occurs.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 103 (ET: N/A)]*  
+57. **When a beam of light travels through media of two different densities, if the angle of incidence is greater than the critical angle, ____ occurs.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 103 (ET: N/A)]*  
    (a) Refraction  
    (b) Reflection  
    (c) Incidence  
@@ -557,7 +557,7 @@
    answer: b — Reflection  
    explanation: Beyond the critical angle the light cannot refract out, so it is entirely reflected back — total internal reflection.
 
-63. **বায়ুমণ্ডলের যে স্তরে বেতার তরঙ্গ প্রতিফলিত হয়-** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 110 (ET: N/A)]*  
+58. **বায়ুমণ্ডলের যে স্তরে বেতার তরঙ্গ প্রতিফলিত হয়-** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 110 (ET: N/A)]*  
    (a) স্ট্র্যাটোস্ফিয়ার  
    (b) ট্রপোস্ফিয়ার  
    (c) আয়নোস্ফিয়ার  
@@ -566,7 +566,7 @@
    answer: c — আয়নোস্ফিয়ার  
    explanation: আয়নোস্ফিয়ারের আয়নিত স্তর বেতার তরঙ্গ প্রতিফলিত করে বলে দূরে সংকেত পাঠানো যায়।
 
-64. **What is the brightest planet seen from Earth?** *[Northern Electricity Supply Company Limited (NESCO) Assistant Engineer (ICT) 2021 compact it 138 (ET: BUET)]*  
+59. **What is the brightest planet seen from Earth?** *[Northern Electricity Supply Company Limited (NESCO) Assistant Engineer (ICT) 2021 compact it 138 (ET: BUET)]*  
    a) Venus  
    b) Mars  
    c) Mercury  
@@ -575,7 +575,7 @@
    answer: a — Venus  
    explanation: Venus is closest to Earth and its thick cloud cover reflects sunlight strongly, making it the brightest planet in our sky.
 
-65. **What is the noun of the extent Rover sent by NASA to the man?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 125 (ET: N/A)]*  
+60. **What is the noun of the extent Rover sent by NASA to the man?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 125 (ET: N/A)]*  
    a. Superior  
    b. Opporunity  
    c. Perseverance  
@@ -584,7 +584,7 @@
    answer: c — Perseverance  
    explanation: NASA's Perseverance rover landed in Jezero Crater on Mars in February 2021.
 
-66. **3\text{N} ও 4\text{N} মানের দুটি বল লম্বভাবে ক্রিয়া করলে লব্ধির মান কত?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*  
+61. **3\text{N} ও 4\text{N} মানের দুটি বল লম্বভাবে ক্রিয়া করলে লব্ধির মান কত?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*  
    A. 2\text{N}  
    B. 3\text{N}  
    C. 5\text{N}  
@@ -593,7 +593,7 @@
    answer: C — 5N  
    explanation: লম্বভাবে ক্রিয়াশীল বলের লব্ধি √(3² + 4²) = 5 N।
 
-67. **একটি তেজস্ক্রিয় মৌলের অর্ধায়ু ২০০ বছর। মৌলটির ৭৫% ক্ষয় হতে কত বছর লাগবে?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*  
+62. **একটি তেজস্ক্রিয় মৌলের অর্ধায়ু ২০০ বছর। মৌলটির ৭৫% ক্ষয় হতে কত বছর লাগবে?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*  
    A. 150  
    B. 300  
    C. 400  
@@ -602,7 +602,7 @@
    answer: C — 400  
    explanation: ৭৫% ক্ষয় মানে ২৫% অবশিষ্ট, যা দুটি অর্ধায়ু — ২ × ২০০ = ৪০০ বছর।
 
-68. **If an atom loses an e- it will be turned into?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*  
+63. **If an atom loses an e- it will be turned into?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*  
    a) Neutral  
    b) Anion  
    c) Proton  
@@ -611,7 +611,7 @@
    answer: d — Cation  
    explanation: Losing a negatively charged electron leaves the atom with a net positive charge, which is a cation.
 
-69. **'Dry Ice' is produced from;** *[BREB Assistant Enforcement Coordinator 2021 compact it 140 (ET: N/A)]*  
+64. **'Dry Ice' is produced from;** *[BREB Assistant Enforcement Coordinator 2021 compact it 140 (ET: N/A)]*  
    ক. Oxygen  
    খ. Sulphur di oxide  
    গ. Nitrogen  
@@ -620,7 +620,7 @@
    answer: ঘ — Carbon di oxide  
    explanation: Dry ice is solid carbon dioxide, which sublimes straight from solid to gas without melting.
 
-70. **DNA is found in;** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
+65. **DNA is found in;** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
    ক. Chromosome  
    খ. Lissomes  
    গ. Ribosome  
@@ -629,7 +629,7 @@
    answer: ক — Chromosome  
    explanation: DNA is packaged with histone proteins into chromosomes inside the nucleus.
 
-71. **কোনটি এন্টিবায়োটিক?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
+66. **কোনটি এন্টিবায়োটিক?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
    ক. ইনসুলিন  
    খ. পেপসিন  
    গ. ইথিলিন  
@@ -638,7 +638,7 @@
    answer: ঘ — পেনিসিলিন  
    explanation: পেনিসিলিন ছত্রাক থেকে পাওয়া প্রথম অ্যান্টিবায়োটিক; ইনসুলিন হরমোন ও পেপসিন এনজাইম।
 
-72. **What is the power required by a pump to draw 10 liters of water to a height of 10 meters, every second?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 201 (ET: IBA)]*  
+67. **What is the power required by a pump to draw 10 liters of water to a height of 10 meters, every second?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 201 (ET: IBA)]*  
    A. 980J  
    B. 100 kw  
    C. 900 w  
@@ -647,7 +647,7 @@
    answer: A — 980J  
    explanation: P = mgh/t = 10 × 9.8 × 10 ÷ 1 = 980 watts (the option prints the number 980 with the wrong unit).
 
-73. **What kind of energy is stored in a stressed spring?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 201 (ET: IBA)]*  
+68. **What kind of energy is stored in a stressed spring?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 201 (ET: IBA)]*  
    A. Potential energy  
    B. Kinetic energy  
    C. Chemical Energy  
@@ -656,7 +656,7 @@
    answer: A — Potential energy  
    explanation: A stretched or compressed spring stores elastic potential energy from the work done on it.
 
-74. **Which time of the following properties of a body cannot be changed with an applied force?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 202 (ET: IBA)]*  
+69. **Which time of the following properties of a body cannot be changed with an applied force?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 202 (ET: IBA)]*  
    A. length  
    B. mass  
    C. shape  
@@ -665,7 +665,7 @@
    answer: B — mass  
    explanation: Force can change a body's length, shape, volume, speed or direction, but its mass stays the same.
 
-75. **How much force should be exerted on a steel wire of cross-sectional area 0.1\text{cm}^2 in order to double its length? (Y = 2 \times 10^{11}\text{ N/m}^2)** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 202 (ET: IBA)]*  
+70. **How much force should be exerted on a steel wire of cross-sectional area 0.1\text{cm}^2 in order to double its length? (Y = 2 \times 10^{11}\text{ N/m}^2)** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 202 (ET: IBA)]*  
    A. 2 \times 10^6\text{ N}  
    B. 2 \times 10^7\text{ N}  
    C. 2 \times 10^8\text{ N}  
@@ -674,7 +674,7 @@
    answer: A — 2 × 10⁶ N  
    explanation: Doubling the length means strain = 1, so F = Y × A × strain = 2×10¹¹ × 1×10⁻⁵ × 1 = 2×10⁶ N.
 
-76. **What is the angular momentum of the election in the lowest orbit of hydrogen atom?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 202 (ET: IBA)]*  
+71. **What is the angular momentum of the election in the lowest orbit of hydrogen atom?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 202 (ET: IBA)]*  
    A. h  
    B. h/2  
    C. \text{h}/2\pi  
@@ -685,7 +685,7 @@
    answer: C — h/2π  
    explanation: Bohr's condition gives L = nh/2π, and for the lowest orbit n = 1.
 
-77. **কাঁদুনে গ্যাসের অপর নাম কী?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
+72. **কাঁদুনে গ্যাসের অপর নাম কী?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
    ক. মিথেন  
    খ. ইথেন  
    গ. নাইট্রোজেন  
@@ -694,7 +694,7 @@
    answer: ঘ — ক্লোরোপিক্রিন  
    explanation: কাঁদানে গ্যাসের রাসায়নিক নাম ক্লোরোপিক্রিন, যা চোখে তীব্র জ্বালা তৈরি করে।
 
-78. **কোন যৌগটি ক্যালসিয়াম দাত গঠনে সাহায্য করে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
+73. **কোন যৌগটি ক্যালসিয়াম দাত গঠনে সাহায্য করে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
    ক. সোডিয়াম কার্বোনেট  
    খ. সোডিয়াম বাই কার্বোনেট  
    গ. ক্যালসিয়াম বাই কার্বোনেট  
@@ -703,7 +703,7 @@
    answer: গ — ক্যালসিয়াম বাই কার্বোনেট  
    explanation: দাঁত ও হাড়ের প্রধান উপাদান ক্যালসিয়াম যৌগ; ছাপা বিকল্পের মধ্যে ক্যালসিয়ামভিত্তিক কার্বনেট যৌগটিই উদ্দিষ্ট। 
 
-79. **নিউক্লিয়াসে কি থাকে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
+74. **নিউক্লিয়াসে কি থাকে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
    ক. নিউট্রন  
    খ. ইলেকট্রন  
    গ. প্রোটন ও নিউট্রন  
@@ -712,7 +712,7 @@
    answer: গ — প্রোটন ও নিউট্রন  
    explanation: পরমাণুর নিউক্লিয়াসে ধনাত্মক প্রোটন ও নিরপেক্ষ নিউট্রন থাকে; ইলেকট্রন থাকে কক্ষপথে।
 
-80. **রক্তের টিস্যুতে যাকে রক্তকণিকা বলে তা'র নাম?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
+75. **রক্তের টিস্যুতে যাকে রক্তকণিকা বলে তা'র নাম?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
    ক. লোহিত রক্তকণিকা  
    খ. শ্বেত রক্তকণিকা  
    গ. রক্তরস  
@@ -721,7 +721,7 @@
    answer: ক — লোহিত রক্তকণিকা  
    explanation: রক্ত একটি তরল যোজক কলা, যার কোষীয় উপাদানের বেশির ভাগই লোহিত রক্তকণিকা; রক্তরস ও প্লাজমা তরল অংশ।
 
-81. **Thalassemia is a hereditary disease affecting— [ থ্যালাসেমিয়া কোন রোগকে প্রভাবিত করে? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 498]]*  
+76. **Thalassemia is a hereditary disease affecting— [ থ্যালাসেমিয়া কোন রোগকে প্রভাবিত করে? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 498]]*  
    (a) Blood  
    (b) Heart  
    (c) Kidney  
@@ -730,7 +730,7 @@
    answer: a — Blood  
    explanation: Thalassaemia is an inherited disorder of haemoglobin production, so it affects the blood.
 
-82. **তরল পদার্থে তাপ স্থানান্তর প্রক্রিয়ার নাম কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
+77. **তরল পদার্থে তাপ স্থানান্তর প্রক্রিয়ার নাম কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
    ক. পরিচালন
    খ. পরিবহন
    গ. বিকিরণ
@@ -739,7 +739,7 @@
    answer: ক — পরিচালন
    explanation: তরল ও বায়বীয় পদার্থে তাপ প্রধানত পরিচলন প্রক্রিয়ায় এক স্থান থেকে অন্য স্থানে যায়।
 
-83. **পরম শূন্য তাপমাত্রা কোনটি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+78. **পরম শূন্য তাপমাত্রা কোনটি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
    ক. ২৭৩± সেন্টিগ্রেড
    খ. -২৭৩± ফারেনহাইট
    গ. ০± সেন্টিগ্রেড
@@ -748,7 +748,7 @@
    answer: ঘ — ০± কেলভিন
    explanation: পরম শূন্য তাপমাত্রা হলো ০ কেলভিন বা -২৭৩.১৫ ডিগ্রি সেলসিয়াস।
 
-84. **বাতাসের আর্দ্রতা মাপার যন্ত্রের নাম কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+79. **বাতাসের আর্দ্রতা মাপার যন্ত্রের নাম কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
    ক. মাইক্রোমিটার
    খ. জেনারেটর
    গ. আর্দ্রতামিটার
@@ -757,7 +757,7 @@
    answer: ঘ — হাইগ্রোমিটার
    explanation: হাইগ্রোমিটার দিয়ে বায়ুর আর্দ্রতা পরিমাপ করা হয়।
 
-85. **আকাশে রংধনু সৃষ্টির কারণ-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+80. **আকাশে রংধনু সৃষ্টির কারণ-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
    ক. ধূলিকণা
    খ. বৃষ্টির কণা
    গ. বায়োস্তর
@@ -766,7 +766,7 @@
    answer: খ — বৃষ্টির কণা
    explanation: বাতাসে ভাসমান বৃষ্টির কণা প্রিজমের মতো কাজ করে আলোর বিচ্ছুরণ ঘটালে রংধনু সৃষ্টি হয়।
 
-86. **কোনটি মৌলিক পদার্থ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+81. **কোনটি মৌলিক পদার্থ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
    ক. লোহা
    খ. ব্রোঞ্জ
    গ. পানি
@@ -775,7 +775,7 @@
    answer: ক — লোহা
    explanation: লোহা একটি মৌলিক পদার্থ; পানি যৌগিক পদার্থ এবং ব্রোঞ্জ ও ইস্পাত সংকর ধাতু।
 
-87. **কোনটি চুম্বক পদার্থ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+82. **কোনটি চুম্বক পদার্থ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
    ক. পারদ
    খ. কোবাল্ট
    গ. বিসমাথ
@@ -784,7 +784,7 @@
    answer: খ — কোবাল্ট
    explanation: লোহা, নিকেল ও কোবাল্ট হলো ফেরোম্যাগনেটিক বা চৌম্বক পদার্থ।
 
-88. **কোন ঋতুতে শব্দ বায়ু মাধ্যমে দ্রুততম চলে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+83. **কোন ঋতুতে শব্দ বায়ু মাধ্যমে দ্রুততম চলে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
    ক. শীতকালে
    খ. গ্রীষ্মকালে
    গ. বর্ষাকালে
@@ -793,7 +793,7 @@
    answer: গ — বর্ষাকালে
    explanation: বাতাসে জলীয় বাষ্প বেশি থাকলে বায়ুর ঘনত্ব কমে যায় এবং শব্দের বেগ বৃদ্ধি পায়, যা বর্ষাকালে বেশি দেখা যায়।
 
-89. **কোন গ্রহকে লাল গ্রহ বলা হয়?** *[BPSC AP/AME 29-10-2026]*  
+84. **কোন গ্রহকে লাল গ্রহ বলা হয়?** *[BPSC AP/AME 29-10-2026]*  
     ক) মঙ্গল  
     খ) বুধ  
     গ) বৃহস্পতি  
@@ -1943,9 +1943,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: গ — An
    explanation: A proper noun used descriptively acts as a common noun. Since "Omar" begins with a vowel sound, it takes "An".
 
-## Bangladesh Affairs (175)
+## Bangladesh Affairs (181)
 
-### Bangladesh Affairs (173)
+### Bangladesh Affairs (179)
 
 1. **বাংলাদেশের মোট উপজেলা কতটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) 492  
@@ -3450,6 +3450,60 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
     answer: ক — পদ্মা  
     explanation: বাংলাদেশের নদীগুলোর মধ্যে `পদ্মা` নদী সবচেয়ে বেশি সংখ্যক (প্রায় ১২টি) জেলার ওপর দিয়ে প্রবাহিত হয়েছে।
 
+174. **Where is the Ethnic Cultural Academy at Birisiri situated?** *[AME 28-11-2026]*  
+   A) Rangamati  
+   B) Netrokona (Durgapur/Birisiri)  
+   C) Mymensingh  
+   D) Khulna
+
+   answer: B — Netrokona (Durgapur/Birisiri)  
+   explanation: Birisiri is in Durgapur Upazila of Netrokona District, Bangladesh.
+
+175. **From which two countries does Bangladesh import most of its soybean oil?** *[AME 28-11-2026]*  
+   A) Malaysia and Indonesia  
+   B) India and China  
+   C) Argentina and Brazil  
+   D) Germany and Vietnam
+
+   answer: C — Argentina and Brazil  
+   explanation: Trade shares vary by year and by whether the question means crude soybean oil or soybeans. The copied options/text are corrupted; check the relevant year's Bangladesh import statistics before treating this as a fixed fact.
+
+176. **Which scientist led the work on sequencing the jute genome?** *[AME 28-11-2026]*  
+   A) Dr Abul Husain  
+   B) Professor Maqsudul Alam  
+   C) Dr Jamal Nazrul Islam  
+   D) Siddiqullah
+
+   answer: B — Professor Maqsudul Alam  
+   explanation: Bangladeshi scientist Professor Maqsudul Alam led the research team that decoded the jute genome.
+
+177. **Which of the following is a plainland Indigenous community in Bangladesh?** *[AME 28-11-2026]*  
+   A) Chakma  
+   B) Tripura  
+   C) Santal  
+   D) Marma
+
+   answer: C — Santal  
+   explanation: Santals are among the Indigenous communities living in the plains of Bangladesh; Chakma and Tripura are commonly associated with the Chittagong Hill Tracts.
+
+178. **The Teesta River water-sharing dispute between India and Bangladesh primarily concerns what?** *[AME 28-11-2026]*  
+   A) Navigation rights for cargo ships  
+   B) Equitable allocation of dry-season water  
+   C) Flood-control embankment maintenance  
+   D) Hydropower generation projects
+
+   answer: B — Equitable allocation of dry-season water  
+   explanation: The central issue is equitable sharing of Teesta water, especially during the dry season. The original options are corrupted.
+
+179. **What principle did the Fifteenth Amendment (2011) to the Constitution of Bangladesh restore?** *[AME 28-11-2026]*  
+   A) Caretaker government system  
+   B) Secularism as a state principle  
+   C) Military rule in politics  
+   D) Parliamentary system
+
+   answer: B — Secularism as a state principle  
+   explanation: The Fifteenth Amendment restored secularism among the fundamental principles of state policy.
+
 ### Off-topic / Misplaced (2)
 
 1. **Which one is not correct?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
@@ -3470,9 +3524,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: B — বায়োইনফরমেটিক্স  
    explanation: বায়োইনফরমেটিক্স কম্পিউটার ও পরিসংখ্যান ব্যবহার করে DNA সিকোয়েন্স বিশ্লেষণ ও ম্যাপিং করে।
 
-## International Affairs (133)
+## International Affairs (136)
 
-### International Affairs (126)
+### International Affairs (129)
 
 1. **Who won Nobel Peace prize in 2024?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) David Baker  
@@ -4681,6 +4735,33 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
     answer: খ — ২৪ অক্টোবর ১৯৪৫  
     explanation: জাতিসংঘ সনদ (UN Charter) আনুষ্ঠানিকভাবে কার্যকর হয় `২৪ অক্টোবর ১৯৪৫` তারিখে (এজন্য ২৪ অক্টোবর জাতিসংঘ দিবস পালিত হয়)।
 
+127. **Which global currency is gaining traction in cross-border trade settlements as part of de-dollarization efforts?** *[AME 28-11-2026]*  
+   A) Russian Ruble  
+   B) Chinese Yuan (Renminbi)  
+   C) Japanese Yen  
+   D) Swiss Franc
+
+   answer: B — Chinese Yuan (Renminbi)  
+   explanation: The Chinese yuan has increasingly been used in some cross-border trade settlements as countries explore alternatives to the US dollar.
+
+128. **Which organization formulated the European Green Deal?** *[AME 28-11-2026]*  
+   A) United Nations  
+   B) European Union / European Commission  
+   C) NATO  
+   D) World Bank
+
+   answer: B — European Union / European Commission  
+   explanation: The European Commission presented the European Green Deal as the EU's strategy for climate neutrality.
+
+129. **The Treaty of Westphalia (1648) is often considered foundational to modern international relations. Which principle is most associated with it?** *[AME 28-11-2026]*  
+   A) Collective security  
+   B) Balance of power  
+   C) Sovereignty of states  
+   D) Colonial expansion
+
+   answer: C — Sovereignty of states  
+   explanation: The settlement is commonly associated with the development of state sovereignty and the principle of non-interference.
+
 ### Off-topic / Misplaced (7)
 
 1. **গ) কোনো বিক্রেতাকে ৩.২৫ টাকা, ৪.৭৫ টাকা এবং ১১.৫০ টাকা একই ধরনের মুদ্রা দ্বারা পরিশোধ করতে গেলে সবচেয়ে বড় কত পয়সার মুদ্রার প্রয়োজন?** *[BARC Post: Programmer Exam Taker: BARC Time: 1 Hour; Date: 4 Oct, 2025 Full Marks: 40 [bitbox it book 162]]*  
@@ -4788,7 +4869,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: c — interface error  
    explanation: Integration testing combines modules to check that they pass data and call each other correctly across their interfaces.
 
-## Geography & Environment (29)
+## Geography & Environment (30)
 
 1. **Which connect the two Sea in Suez Canal?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) Arabian Sea and Mediterranean Sea  
@@ -5051,6 +5132,15 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
 
     answer: খ — ব্রাজিল  
     explanation: আয়তন ও জনসংখ্যা উভয় দিক থেকেই দক্ষিণ আমেরিকার বৃহত্তম দেশ হলো `ব্রাজিল`।
+
+30. **Which is the deepest lake in the world?** *[AME 28-11-2026]*  
+   A) Lake Baikal  
+   B) Lake Tanganyika  
+   C) Lake Malawi  
+   D) Lake Huron
+
+   answer: A — Lake Baikal  
+   explanation: Lake Baikal in Russia is the world's deepest lake.
 
 ## Power Sector & Energy (Bangladesh) (28)
 

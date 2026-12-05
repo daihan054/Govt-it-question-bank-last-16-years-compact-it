@@ -1,22 +1,22 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 174 questions
+**Table of Contents** — 6 subtopics · 188 questions
 
-- [Hardware Components & Peripherals (71)](#hardware-components--peripherals-71)
-  - [Hardware Components & Peripherals (49)](#hardware-components--peripherals-49)
+- [Hardware Components & Peripherals (82)](#hardware-components--peripherals-82)
+  - [Hardware Components & Peripherals (60)](#hardware-components--peripherals-60)
   - [Off-topic / Misplaced Questions (22)](#off-topic--misplaced-questions-22)
 - [Software Types & Classification (40)](#software-types--classification-40)
-- [Computer Fundamentals & Generations (29)](#computer-fundamentals--generations-29)
-- [ICT & Emerging Technology (16)](#ict--emerging-technology-16)
-- [Acronyms & Abbreviations (13)](#acronyms--abbreviations-13)
+- [Computer Fundamentals & Generations (30)](#computer-fundamentals--generations-30)
+- [ICT & Emerging Technology (17)](#ict--emerging-technology-17)
+- [Acronyms & Abbreviations (14)](#acronyms--abbreviations-14)
 - [Keyboard Shortcuts (5)](#keyboard-shortcuts-5)
 
 <!-- TOC END -->
 
 ---
 
-## Hardware Components & Peripherals (71)
+## Hardware Components & Peripherals (82)
 
-### Hardware Components & Peripherals (49)
+### Hardware Components & Peripherals (60)
 
 1. **The Expansion cards are inserted into ______ in a computer.** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*  
    (a) Slots of CPU  
@@ -310,6 +310,72 @@
    খ) External  
    গ) Volatile  
    ঘ) Optical
+
+50. **Which component regulates the voltage supplied to computer components?** *[AME 28-11-2026]*  
+   A) RAM  
+   B) SMPS  
+   C) CMOS battery  
+   D) Heat sink
+
+51. **Which component maintains the system clock and BIOS/UEFI settings when a computer is powered off?** *[AME 28-11-2026]*  
+   A) RAM  
+   B) CMOS battery  
+   C) CPU cache  
+   D) GPU
+
+52. **A computer frequently restarts under heavy processing loads. Which hardware issue should be investigated first?** *[AME 28-11-2026]*  
+   A) Faulty mouse  
+   B) Overheating or insufficient power supply  
+   C) Incorrect screen resolution  
+   D) Corrupted browser cache
+
+53. **Which motherboard component manages communication between the CPU, RAM, storage, and other hardware?** *[AME 28-11-2026]*  
+   A) Chipset  
+   B) CMOS battery  
+   C) Heat sink  
+   D) Power connector
+
+54. **How many pins does a standard desktop DDR4 DIMM module have?** *[AME 28-11-2026]*  
+   A) 184 pins  
+   B) 240 pins  
+   C) 260 pins  
+   D) 288 pins
+
+55. **When testing an ATX power supply, what is the standard DC voltage on the yellow wire?** *[AME 28-11-2026]*  
+   A) +3.3 V  
+   B) +5 V  
+   C) +12 V  
+   D) −12 V
+
+56. **A laser printer produces pages where toner smears when touched. Which component has likely failed?** *[AME 28-11-2026]*  
+   A) Drum unit  
+   B) Fuser assembly  
+   C) Pickup roller  
+   D) Toner cartridge wiper blade
+
+57. **What is the primary purpose of preventive maintenance?** *[AME 28-11-2026]*  
+   A) Increase user accounts  
+   B) Reduce hardware failures  
+   C) Increase storage usage  
+   D) Replace operating systems
+
+58. **A computer powers on, but there is no display and POST fails. Which listed component is a likely cause?** *[AME 28-11-2026]*  
+   A) Printer  
+   B) Mouse  
+   C) RAM  
+   D) Speaker
+
+59. **What is the primary advantage of hot-swappable server drives?** *[AME 28-11-2026]*  
+   A) Increased CPU speed  
+   B) Drive replacement without shutting down  
+   C) Automatic encryption  
+   D) Reduced RAM usage
+
+60. **What does SMART primarily monitor in storage devices?** *[AME 28-11-2026]*  
+   A) Network speed  
+   B) CPU utilization  
+   C) Storage health indicators  
+   D) RAM capacity
 
 ### Off-topic / Misplaced Questions (22)
 
@@ -676,7 +742,7 @@ int main ()\{
    c. BASIC interpreter instructions  
    d. Flowchart instructions
 
-## Computer Fundamentals & Generations (29)
+## Computer Fundamentals & Generations (30)
 
 1. **একটি কম্পিউটারের আইকিউ কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
    ক. ০  
@@ -852,7 +918,13 @@ int main ()\{
    c. Nibble  
    d. Word
 
-## ICT & Emerging Technology (16)
+30. **What is the primary function of POST (Power-On Self-Test)?** *[AME 28-11-2026]*  
+   A) Load the operating system  
+   B) Check hardware components during startup  
+   C) Format the hard disk  
+   D) Update BIOS
+
+## ICT & Emerging Technology (17)
 
 1. **What does a block in a Blockchain?** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*  
    (a) A blockchain is a centralized digital ledger consisting of records called blocks  
@@ -944,7 +1016,13 @@ int main ()\{
    C) One Dimensional  
    D) Multi-Dimensional
 
-## Acronyms & Abbreviations (13)
+17. **Which disaster recovery site is ready to operate with minimal delay?** *[AME 28-11-2026]*  
+   A) Cold site  
+   B) Empty site  
+   C) Hot site  
+   D) Storage-only site
+
+## Acronyms & Abbreviations (14)
 
 1. **CMP এর পূর্ণ অভিব্যক্তি হলো-** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*  
    (ক) Common Project Method  
@@ -1024,6 +1102,12 @@ int main ()\{
    c. Durable Iclonic Plastic  
    d. Dual Independent
 
+14. **What does DPI stand for in scanner or printer resolution?** *[AME 28-11-2026]*  
+   A) Data Per Inch  
+   B) Dots Per Inch  
+   C) Digital Pixel Index  
+   D) Density Per Image
+
 ## Keyboard Shortcuts (5)
 
 1. **Which of the following keyboard shortcuts is commonly used to close a tab in most web browsers?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 8 (ET: BIBM)]*  
@@ -1052,4 +1136,3 @@ int main ()\{
    খ) Ctrl+Shift+N  
    গ) Alt+N  
    ঘ) Ctrl+Alt+N
-

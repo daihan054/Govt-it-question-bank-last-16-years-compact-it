@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 73 questions
+**Table of Contents** — 6 subtopics · 74 questions
 
 - [Sorting Algorithms (20)](#sorting-algorithms-20)
   - [Sorting Algorithms (19)](#sorting-algorithms-19)
   - [Off-topic / Misplaced (Data Compression) (1)](#off-topic--misplaced-data-compression-1)
 - [Searching Algorithms (20)](#searching-algorithms-20)
-- [Graph Algorithms (13)](#graph-algorithms-13)
+- [Graph Algorithms (14)](#graph-algorithms-14)
 - [Algorithm Design Paradigms (9)](#algorithm-design-paradigms-9)
   - [Algorithm Design Paradigms (5)](#algorithm-design-paradigms-5)
   - [Algorithm Fundamentals & Definition (4)](#algorithm-fundamentals--definition-4)
@@ -384,7 +384,7 @@
     answer: গ — 1234321  
     explanation: যে শব্দ বা সংখ্যা সামনে থেকে ও পেছন থেকে পড়লে একই থাকে তাকে palindrome বলে। `1234321` উল্টো করে লিখলেও `1234321` হয়, তাই এটি একটি palindrome।
 
-## Graph Algorithms (13)
+## Graph Algorithms (14)
 
 1. **What is the maximum number of possible nonzero values in an adjacency matrix of a simple graph with n vertices?** *[NPCBL Executive Trainee (Software) 2023 compact it 38 (ET: N/A)]*  
    (a) n(n-1)/2  
@@ -513,6 +513,15 @@
 
     answer: D — Number of edges incident to the vertex of the graph  
     explanation: Graph-এ কোনো vertex-এর Degree হলো সেই vertex-এ যতটি edge যুক্ত (incident) আছে তার সংখ্যা। Undirected graph-এ self-loop (নিজের সাথে নিজের edge) থাকলে তা degree-এ 2 যোগ করে। Directed graph-এ in-degree (আসা edge) ও out-degree (যাওয়া edge) আলাদাভাবে গণনা করা হয়। Adjacent vertex মানে যে vertex-এর সাথে edge আছে — option C adjacent vertex সংখ্যা বলছে যা simple graph-এ degree-এর সমান হলেও সংজ্ঞাগতভাবে edge count-ই degree। Handshaking Lemma: সব vertices-এর degree-এর সমষ্টি = 2 × edge সংখ্যা।
+
+14. **Which algorithm explores a graph level by level?** *[AME 28-11-2026]*  
+   A) DFS  
+   B) BFS  
+   C) Greedy search  
+   D) Backtracking
+
+   answer: B — BFS  
+   explanation: Breadth-First Search explores neighboring nodes level by level and typically uses a FIFO queue.
 
 ## Algorithm Design Paradigms (9)
 
@@ -703,4 +712,3 @@
 
     answer: গ — O(\log n)  
     explanation: Binary Search প্রতিটি ধাপে search space অর্ধেক করে ফেলে, তাই এর worst-case এবং average-case time complexity হলো $O(\log n)$।
-

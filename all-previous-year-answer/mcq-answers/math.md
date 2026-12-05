@@ -1,39 +1,39 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 197 questions
+**Table of Contents** — 15 subtopics · 212 questions
 
-- [Algebra (51)](#algebra-51)
-  - [Core Algebra & Equations (45)](#core-algebra--equations-45)
+- [Algebra (55)](#algebra-55)
+  - [Core Algebra & Equations (49)](#core-algebra--equations-49)
   - [Off-topic / Misplaced (CS, OS & Security) (6)](#off-topic--misplaced-cs-os--security-6)
-- [Geometry (27)](#geometry-27)
-- [Percentage, Profit & Loss (25)](#percentage-profit--loss-25)
-  - [Percentage, Profit, Loss & Interest (22)](#percentage-profit-loss--interest-22)
+- [Geometry (29)](#geometry-29)
+- [Percentage, Profit & Loss (28)](#percentage-profit--loss-28)
+  - [Percentage, Profit, Loss & Interest (25)](#percentage-profit-loss--interest-25)
   - [Off-topic / Misplaced (GK, Web & Security) (3)](#off-topic--misplaced-gk-web--security-3)
 - [Arithmetic & Number Series (16)](#arithmetic--number-series-16)
 - [Analytical Reasoning (13)](#analytical-reasoning-13)
   - [Analytical Reasoning Puzzles (7)](#analytical-reasoning-puzzles-7)
   - [Off-topic / Misplaced (Computer Architecture & Testing) (6)](#off-topic--misplaced-computer-architecture--testing-6)
 - [Time, Work & Distance (11)](#time-work--distance-11)
-- [Time & Work (9)](#time--work-9)
+- [Time & Work (10)](#time--work-10)
   - [Off-topic / Misplaced (Networking & GK) (5)](#off-topic--misplaced-networking--gk-5)
-  - [Time & Work Rate Problems (4)](#time--work-rate-problems-4)
-- [Set Theory (9)](#set-theory-9)
+  - [Time & Work Rate Problems (5)](#time--work-rate-problems-5)
+- [Set Theory (10)](#set-theory-10)
+- [Ratio & Proportion (7)](#ratio--proportion-7)
 - [Average & Age Problems (6)](#average--age-problems-6)
-- [Ratio & Proportion (6)](#ratio--proportion-6)
 - [Permutation & Combination (6)](#permutation--combination-6)
-- [Speed, Time & Distance (5)](#speed-time--distance-5)
-- [Basic Arithmetic (5)](#basic-arithmetic-5)
-  - [Basic Arithmetic Problems (4)](#basic-arithmetic-problems-4)
+- [Speed, Time & Distance (6)](#speed-time--distance-6)
+- [Basic Arithmetic (6)](#basic-arithmetic-6)
+  - [Basic Arithmetic Problems (5)](#basic-arithmetic-problems-5)
   - [Off-topic / Misplaced (Bangla Vocabulary) (1)](#off-topic--misplaced-bangla-vocabulary-1)
-- [Trigonometry (4)](#trigonometry-4)
+- [Trigonometry (5)](#trigonometry-5)
 - [Probability & Statistics (4)](#probability--statistics-4)
 
 <!-- TOC END -->
 
 ---
 
-## Algebra (51)
+## Algebra (55)
 
-### Core Algebra & Equations (45)
+### Core Algebra & Equations (49)
 
 1. **২০ মিটার দৈর্ঘ্যের একটি মেঝেতে কার্পেট বিছাতে ৭৫০০ টাকা খরচ হয়। যদি প্রস্থ ৪ মিটার কম হতো, তাহলে ৬০০০ টাকা খরচ হতো। মেঝেটির প্রস্থ কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
 
@@ -428,6 +428,42 @@
    answer: খ — 8  
    explanation: Let D be the number of ducks and G be the number of goats; the total number of heads is D + G and the total number of legs is 2D + 4G. Setting 2D + 4G = 2(D + G) + 16 simplifies directly to 2D + 4G = 2D + 2G + 16, which yields 2G = 16, giving G = 8 goats.
 
+46. **The average of p, q, and r is 10. If p − q = 2 and pq = 48, what is r?** *[AME 28-11-2026]*  
+   A) 14  
+   B) 16  
+   C) 11  
+   D) 18
+
+   answer: B — 16  
+   explanation: p + q + r = 30. The positive values satisfying p − q = 2 and pq = 48 are p = 8, q = 6. Therefore r = 30 − 14 = 16.
+
+47. **If x − y = 5 and xy = 24, what is x + y?** *[AME 28-11-2026]*  
+   A) 7  
+   B) ±11  
+   C) 12  
+   D) 18
+
+   answer: B — ±11  
+   explanation: (x + y)² = (x − y)² + 4xy = 25 + 96 = 121, so x + y = ±11. The question needs a positivity condition for a unique answer.
+
+48. **If the roots of x² − px + q = 0 differ by 1, which relation is true?** *[AME 28-11-2026]*  
+   A) p² = 4q + 1  
+   B) p² = 4q − 1  
+   C) q² = 4p + 1  
+   D) p² = 4q
+
+   answer: A — p² = 4q + 1  
+   explanation: The square of the difference of roots is (sum)² − 4(product) = p² − 4q. Set it equal to 1.
+
+49. **If a+b+c=10 and ab+bc+ca=31, find a²+b²+c².** *[AME 28-11-2026]*  
+   A) a²+b²+c² = 38  
+   B) a²+b²+c² = 31  
+   C) a+b+c = 31  
+   D) abc = 10
+
+   answer: A — a²+b²+c² = 38  
+   explanation: (a+b+c)² = a²+b²+c² + 2(ab+bc+ca). Thus 100 = required sum + 62, so the answer is 38. The original question text is badly corrupted.
+
 ### Off-topic / Misplaced (CS, OS & Security) (6)
 
 1. **Which search algorithm expands nodes level by level before moving deeper? [ কোন সার্চ অ্যালগরিদমটি নোডগুলোকে স্তর (level) অনুযায়ী প্রসারিত করে তারপর গভীরে যায়?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 217]]*  
@@ -484,7 +520,7 @@
    answer: d — Merge sort  
    explanation: Merge sort works well on linked lists because it needs only sequential access and relinking of nodes.
 
-## Geometry (27)
+## Geometry (29)
 
 1. **একটি ষড়ভুজের বাহুগুলোকে একই দিকে বর্ধিত করলে উৎপন্ন বহিঃস্থ কোণসমূহের সমষ্টি কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
    ক. ১২০°  
@@ -723,9 +759,27 @@
    answer: d — 26 ft  
    explanation: The square's side is 6 and its area 36, so the rectangle is 9 by 4 and its perimeter 26 ft.
 
-## Percentage, Profit & Loss (25)
+28. **Each interior angle of a regular polygon is 135°. How many diagonals does it have?** *[AME 28-11-2026]*  
+   A) 44  
+   B) 54  
+   C) 20  
+   D) 66
 
-### Percentage, Profit, Loss & Interest (22)
+   answer: C — 20  
+   explanation: Interior angle = 135° gives n = 8 sides. Diagonals = n(n − 3)/2 = 8 × 5/2 = 20.
+
+29. **The inradius of an equilateral triangle is 2√3 cm. Find its area.** *[AME 28-11-2026]*  
+   A) 12√3 cm²  
+   B) 24√3 cm²  
+   C) 36√3 cm²  
+   D) 48√3 cm²
+
+   answer: C — 36√3 cm²  
+   explanation: For an equilateral triangle, r = a√3/6. Thus a = 12 cm and area = (√3/4) × 12² = 36√3 cm².
+
+## Percentage, Profit & Loss (28)
+
+### Percentage, Profit, Loss & Interest (25)
 
 1. **৮০ লক্ষ জনসংখ্যার একটি দেশে প্রতি হাজারে ৩০ জন মানুষ জন্মগ্রহণ করে। ৩ বছর পর দেশটির মোট জনসংখ্যা কত হবে?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
 
@@ -927,6 +981,33 @@
 
    answer: ক — ৪  
    explanation: সরল সুদে ৯৬ = ২০০ × ০.১২ × সময়, তাই সময় = ৪ বছর।
+
+23. **A population of 20,000 grows by 10% in year 1, decreases by 10% in year 2, and grows by 10% in year 3. What is the final population?** *[AME 28-11-2026]*  
+   A) 21,780  
+   B) 22,000  
+   C) 21,800  
+   D) 22,220
+
+   answer: A — 21,780  
+   explanation: 20,000 × 1.10 × 0.90 × 1.10 = 21,780.
+
+24. **Two items are each sold for Tk 990. One is sold at a 10% gain and the other at a 10% loss. What is the overall result?** *[AME 28-11-2026]*  
+   A) No gain or loss  
+   B) Gain of Tk 20  
+   C) Loss of Tk 20  
+   D) Loss of Tk 10
+
+   answer: C — Loss of Tk 20  
+   explanation: Cost prices are 990/1.1 = 900 and 990/0.9 = 1,100. Total cost = 2,000; total selling price = 1,980; loss = Tk 20.
+
+25. **A sum at compound interest doubles in 5 years. In how many years will it become 8 times?** *[AME 28-11-2026]*  
+   A) 10 years  
+   B) 20 years  
+   C) 15 years  
+   D) 40 years
+
+   answer: C — 15 years  
+   explanation: 8 = 2³, so three doubling periods are needed: 3 × 5 = 15 years.
 
 ### Off-topic / Misplaced (GK, Web & Security) (3)
 
@@ -1361,7 +1442,7 @@
    answer: c — 38 sec  
    explanation: The train must cover 220 + 260 = 480 m at 45 km/h (12.5 m/s), which takes 480/12.5 = 38.4 seconds.
 
-## Time & Work (9)
+## Time & Work (10)
 
 ### Off-topic / Misplaced (Networking & GK) (5)
 
@@ -1406,7 +1487,7 @@
    answer: a — 30 feet  
    explanation: Class 2 Bluetooth, used in phones and headsets, reaches about 10 metres — roughly 30 feet.
 
-### Time & Work Rate Problems (4)
+### Time & Work Rate Problems (5)
 
 1. **যদি ৬ জন পুরুষ ও ৮ জন ছেলে একটি কাজ ১০ দিনে শেষ করতে পারে, এবং ২৬ জন পুরুষ ও ৪৮ জন ছেলে সেই একই কাজ ২ দিনে শেষ করতে পারে, তবে ১৫ জন পুরুষ ও ২০ জন ছেলে ঐ কাজ কত দিনে শেষ করতে পারবে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*  
    ক. ৪ দিন  
@@ -1452,7 +1533,16 @@
    answer: a — Tk. 18,000  
    explanation: Interest = P × 6% × 120/360 = 0.02P, so 0.02P = 360 and P = 18,000 taka.
 
-## Set Theory (9)
+5. **A is twice as efficient as B. Together they finish a job in 14 days. How long would A alone take?** *[AME 28-11-2026]*  
+   A) 18 days  
+   B) 28 days  
+   C) 42 days  
+   D) 21 days
+
+   answer: D — 21 days  
+   explanation: Their combined rate is 1/14. A does 2/3 of the work rate, so A's rate is 1/21; A alone takes 21 days. (The copied options appear corrupted.)
+
+## Set Theory (10)
 
 1. **Two sets are called disjoint if their ______ is an empty set.** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*  
    (ক) Union  
@@ -1535,6 +1625,80 @@
     answer: ক — |A ∪ B| = |A| + |B| - |A ∩ B|  
     explanation: দুটি পরস্পর ছেদী সেট $A$ ও $B$-এর ক্ষেত্রে inclusion-exclusion নীতি হলো: $|A \cup B| = |A| + |B| - |A \cap B|$।
 
+10. **Of 60 employees, 38 speak English, 30 speak Arabic, and 8 speak neither. How many speak both?** *[AME 28-11-2026]*  
+   A) 16  
+   B) 8  
+   C) 14  
+   D) 22
+
+   answer: A — 16  
+   explanation: At least one language = 60 − 8 = 52. Both = 38 + 30 − 52 = 16.
+
+## Ratio & Proportion (7)
+
+1. **The ratio of milk and water in 64 liters of a mixture is 5:3. What amount of water is added to make the ratio 3:5?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*  
+   a) 42\frac{2}{3}  
+   b) 50\frac{5}{2}  
+   c) 35\frac{2}{3}  
+   d) 40\frac{5}{3}
+
+   answer: a — 42⅔  
+   explanation: The mixture holds 40 L milk and 24 L water; for 3:5 we need 40/(24+w) = 3/5, giving w = 128/3 = 42⅔ litres.
+
+2. **Three boys have marbles in the ration of 19:5:3. If the boy with the least number has 9 marbles, how many marbles does the boy with the highest number have?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*  
+   a) 23  
+   b) 37  
+   c) 45  
+   d) 57
+
+   answer: d — 57  
+   explanation: The smallest share of 3 parts equals 9 marbles, so one part is 3 and the largest share is 19 × 3 = 57.
+
+3. **In distributing milk at a summer camp, it is found that a quart of milk will fill wither 3 large glass tumblers or 5 small glass tumblers. How many small glass tumblers can be filled with one large glass tumbler?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*  
+   a) 11/5  
+   b) 7/5  
+   c) 5/3  
+   d) 7/3
+
+   answer: c — 5/3  
+   explanation: A quart fills 3 large or 5 small, so one large tumbler equals 5/3 small ones.
+
+4. **A jar contains white, red and green marbles in the ratios 2:3:5 Six more green marbles are added to the jars, and then the ratio becomes 2:3:7. How many white marbles are there in the jar?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 108 (ET: N/A)]*  
+   (a) 2  
+   (b) 4  
+   (c) 6  
+   (d) 8
+
+   answer: c — 6  
+   explanation: With shares 2x, 3x, 5x, adding 6 green gives 2x/(5x+6) = 2/7, so x = 3 and the white marbles number 2x = 6.
+
+5. **Equal amounts of water were poured into two empty jars of different capacities, which made one jar 1/4 full and the other jar 1/3 full. If the water in the jar with the lesser capacity is then poured into the jar with the greater capacity, what fraction of the larger jar will be filled with water?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 110 (ET: N/A)]*  
+   (a) 1/3  
+   (b) 1/4  
+   (c) 1/5  
+   (d) 1/2
+
+   answer: d — 1/2  
+   explanation: Equal volume V fills 1/4 of one jar (capacity 4V) and 1/3 of the other (capacity 3V); pouring the smaller jar's V into the 4V jar makes 2V, which is half of it.
+
+6. **The ratio of male students to female students in a class is 13 to 19. If there are 224 people in the class, including one teacher, one administrator, and thirty evaluators, how many people in the class are male students?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*  
+   a. 78  
+   b. 80  
+   c. 91  
+   d. 114
+
+   answer: a — 78  
+   explanation: The number of students is 224 - (1 + 1 + 30) = 192. The fraction of male students is 13/(13+19) = 13/32. So male students = 192 * (13/32) = 78.
+
+7. **The incomes of A and B are in the ratio 5:4 and their expenses are in the ratio 3:2. Each saves Tk 4,000. What is A's income?** *[AME 28-11-2026]*  
+   A) Tk 10,000  
+   B) Tk 8,000  
+   C) Tk 12,000  
+   D) Tk 15,000
+
+   answer: A — Tk 10,000  
+   explanation: Let incomes be 5x and 4x, expenses 3y and 2y. Equations: 5x−3y=4000 and 4x−2y=4000. Solving gives x=2000, so A's income = 5x = Tk 10,000.
+
 ## Average & Age Problems (6)
 
 1. **The father's age is 36 and the son's age is 16. How many years ago was the father's age three times the son's age?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
@@ -1591,62 +1755,6 @@
 
    answer: c — 10:3  
    explanation: Five years ago the ages were 5x and x; two years from now 5x+7 = 3(x+7) gives x = 7, so the present ages are 40 and 12, a ratio of 10:3.
-
-## Ratio & Proportion (6)
-
-1. **The ratio of milk and water in 64 liters of a mixture is 5:3. What amount of water is added to make the ratio 3:5?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*  
-   a) 42\frac{2}{3}  
-   b) 50\frac{5}{2}  
-   c) 35\frac{2}{3}  
-   d) 40\frac{5}{3}
-
-   answer: a — 42⅔  
-   explanation: The mixture holds 40 L milk and 24 L water; for 3:5 we need 40/(24+w) = 3/5, giving w = 128/3 = 42⅔ litres.
-
-2. **Three boys have marbles in the ration of 19:5:3. If the boy with the least number has 9 marbles, how many marbles does the boy with the highest number have?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*  
-   a) 23  
-   b) 37  
-   c) 45  
-   d) 57
-
-   answer: d — 57  
-   explanation: The smallest share of 3 parts equals 9 marbles, so one part is 3 and the largest share is 19 × 3 = 57.
-
-3. **In distributing milk at a summer camp, it is found that a quart of milk will fill wither 3 large glass tumblers or 5 small glass tumblers. How many small glass tumblers can be filled with one large glass tumbler?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*  
-   a) 11/5  
-   b) 7/5  
-   c) 5/3  
-   d) 7/3
-
-   answer: c — 5/3  
-   explanation: A quart fills 3 large or 5 small, so one large tumbler equals 5/3 small ones.
-
-4. **A jar contains white, red and green marbles in the ratios 2:3:5 Six more green marbles are added to the jars, and then the ratio becomes 2:3:7. How many white marbles are there in the jar?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 108 (ET: N/A)]*  
-   (a) 2  
-   (b) 4  
-   (c) 6  
-   (d) 8
-
-   answer: c — 6  
-   explanation: With shares 2x, 3x, 5x, adding 6 green gives 2x/(5x+6) = 2/7, so x = 3 and the white marbles number 2x = 6.
-
-5. **Equal amounts of water were poured into two empty jars of different capacities, which made one jar 1/4 full and the other jar 1/3 full. If the water in the jar with the lesser capacity is then poured into the jar with the greater capacity, what fraction of the larger jar will be filled with water?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 110 (ET: N/A)]*  
-   (a) 1/3  
-   (b) 1/4  
-   (c) 1/5  
-   (d) 1/2
-
-   answer: d — 1/2  
-   explanation: Equal volume V fills 1/4 of one jar (capacity 4V) and 1/3 of the other (capacity 3V); pouring the smaller jar's V into the 4V jar makes 2V, which is half of it.
-
-6. **The ratio of male students to female students in a class is 13 to 19. If there are 224 people in the class, including one teacher, one administrator, and thirty evaluators, how many people in the class are male students?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*  
-   a. 78  
-   b. 80  
-   c. 91  
-   d. 114
-
-   answer: a — 78  
-   explanation: The number of students is 224 - (1 + 1 + 30) = 192. The fraction of male students is 13/(13+19) = 13/32. So male students = 192 * (13/32) = 78.
 
 ## Permutation & Combination (6)
 
@@ -1705,7 +1813,7 @@
    answer: খ — 9  
    explanation: When n people each shake hands once with every other person, the total number of handshakes is n(n - 1)/2; setting n(n - 1)/2 = 36 gives n(n - 1) = 72, which solves to n = 9 attendees.
 
-## Speed, Time & Distance (5)
+## Speed, Time & Distance (6)
 
 1. **সান্দ্রতা (Viscosity) কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*  
    ক. তরলের প্রবাহের মসৃণতা  
@@ -1756,9 +1864,18 @@
    answer: ক — 7 hours 5 minutes 27 seconds  
    explanation: At 7 o'clock, the hour hand is at 210 degrees; for the two hands to be directly opposite (180 degrees apart), the minute hand must gain 210 - 180 = 30 degrees. With relative angular speed 5.5 degrees/min (11/2 deg/min), time = 30 / (11/2) = 60/11 = 5 5/11 minutes = 5 minutes 27.27 seconds past 7.
 
-## Basic Arithmetic (5)
+6. **Two trains travel in the same direction at 72 km/h and 54 km/h. The faster train passes a person sitting in the slower train in 40 seconds. Find the length of the faster train.** *[AME 28-11-2026]*  
+   A) 200 m  
+   B) 150 m  
+   C) 180 m  
+   D) 250 m
 
-### Basic Arithmetic Problems (4)
+   answer: A — 200 m  
+   explanation: Relative speed = 72−54 = 18 km/h = 5 m/s. Length = 5 × 40 = 200 m. The slower speed in the supplied text is OCR-corrupted; this answer assumes 54 km/h.
+
+## Basic Arithmetic (6)
+
+### Basic Arithmetic Problems (5)
 
 1. **তিন বছর আগে স্বামী, স্ত্রী ও তাদের সন্তানের গড় বয়স ছিল ২৭ বছর এবং পাঁচ বছর আগে স্ত্রী ও সন্তানের গড় বয়স ছিল ২০ বছর। স্বামীর বর্তমান বয়স কত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*  
    ক. ৩৫ বছর  
@@ -1796,6 +1913,15 @@
    answer: গ — ৬.৪৫
    explanation: ১ ইঞ্চি = ২.৫৪ সে.মি.। ১ বর্গ ইঞ্চি = ২.৫৪ × ২.৫৪ = ৬.৪৫১৬ বর্গ সে.মি.।
 
+5. **Find the greatest number that divides 148, 246, and 623 leaving remainders 4, 6, and 11 respectively.** *[AME 28-11-2026]*  
+   A) 6  
+   B) 38  
+   C) 18  
+   D) 12
+
+   answer: D — 12  
+   explanation: The divisor must divide 148−4=144, 246−6=240, and 623−11=612. Their GCD is 12.
+
 ### Off-topic / Misplaced (Bangla Vocabulary) (1)
 
 1. **যে স্বামীর স্ত্রী প্রবাসে থাকে তাকে কী বলে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 405]]*  
@@ -1807,7 +1933,7 @@
    answer: ঘ — প্রোষিতপত্নীক  
    explanation: যে স্বামীর স্ত্রী প্রবাসে থাকে তাকে প্রোষিতপত্নীক বলে; উল্টোটি (যে স্ত্রীর স্বামী প্রবাসে) হলো প্রোষিতভর্তৃকা।
 
-## Trigonometry (4)
+## Trigonometry (5)
 
 1. **\sec A + \tan A = 5/2 হলে \sec A - \tan A = ?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
    ক. 1/2  
@@ -1841,6 +1967,15 @@
 
    answer: C — π/2  
    explanation: sinA + cosA = sinB + cosB সমীকরণটি A ≠ B হলে A + B = π/2 হলেই সিদ্ধ হয়, কারণ তখন sinB = cosA ও cosB = sinA।
+
+5. **A 20 m ladder leans against a wall and makes a 30° angle with the ground. How high up the wall does it reach?** *[AME 28-11-2026]*  
+   A) 10√3 m  
+   B) 10 m  
+   C) 15 m  
+   D) 20 m
+
+   answer: B — 10 m  
+   explanation: Height = 20 × sin 30° = 20 × 0.5 = 10 m.
 
 ## Probability & Statistics (4)
 

@@ -1,13 +1,13 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 76 questions
+**Table of Contents** — 7 subtopics · 89 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Process Management & Scheduling](#process-management--scheduling-24) | 24 |
-| 2 | [OS Concepts & Multiprogramming](#os-concepts--multiprogramming-17) | 17 |
-| 3 | [Virtual Memory & Paging](#virtual-memory--paging-13) | 13 |
-| 4 | [Linux Commands & Administration](#linux-commands--administration-9) | 9 |
-| 5 | [Deadlock](#deadlock-7) | 7 |
+| 1 | [Process Management & Scheduling](#process-management--scheduling-25) | 25 |
+| 2 | [OS Concepts & Multiprogramming](#os-concepts--multiprogramming-20) | 20 |
+| 3 | [Linux Commands & Administration](#linux-commands--administration-16) | 16 |
+| 4 | [Virtual Memory & Paging](#virtual-memory--paging-14) | 14 |
+| 5 | [Deadlock](#deadlock-8) | 8 |
 | 6 | [File Systems & Disk Management](#file-systems--disk-management-4) | 4 |
 | 7 | [Process Synchronization](#process-synchronization-2) | 2 |
 
@@ -15,7 +15,7 @@
 
 ---
 
-## Process Management & Scheduling (24)
+## Process Management & Scheduling (25)
 
 1. **A process needs I/O operations, it switches to _____** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
    (a) Ready  
@@ -249,7 +249,16 @@
    answer: A — Old  
    explanation: The states recorded in a PCB are new, ready, running, waiting and terminated — there is no "old" state.
 
-## OS Concepts & Multiprogramming (17)
+25. **Which technique helps prevent starvation in priority scheduling?** *[AME 28-11-2026]*  
+   A) Thrashing  
+   B) Spooling  
+   C) Aging  
+   D) Swapping
+
+   answer: C — Aging  
+   explanation: Aging gradually increases the priority of a process the longer it waits.
+
+## OS Concepts & Multiprogramming (20)
 
 1. **The ______ system may manage a high degree of interaction between processes and is very useful for high speed and real-time processing.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*  
    (a) strongly coupled and loosely cohesive  
@@ -404,7 +413,192 @@
     answer: ঘ — Linux  
     explanation: `Linux` একটি জনপ্রিয় open-source অপারেটিং সিস্টেম। Windows 11 ও iOS হলো proprietary OS এবং Mozilla Firefox একটি ওয়েব ব্রাউজার।
 
-## Virtual Memory & Paging (13)
+18. **Which Windows Server feature manages users and computers through centralized policies?** *[AME 28-11-2026]*  
+   A) Group Policy  
+   B) Disk Cleanup  
+   C) Windows Defender  
+   D) Task Scheduler
+
+   answer: A — Group Policy  
+   explanation: Group Policy centrally applies configuration and security settings to users and computers, commonly in an Active Directory domain.
+
+19. **Which Windows command scans and repairs corrupted system files using cached copies?** *[AME 28-11-2026]*  
+   A) chkdsk /f  
+   B) sfc /scannow  
+   C) ipconfig /flushdns  
+   D) diskpart
+
+   answer: B — sfc /scannow  
+   explanation: System File Checker scans protected Windows system files and repairs corrupted files where possible.
+
+20. **Which Windows startup mode loads the operating system with minimal drivers and services for troubleshooting?** *[AME 28-11-2026]*  
+   A) Hibernate Mode  
+   B) Safe Mode  
+   C) Sleep Mode  
+   D) Audit Mode
+
+   answer: B — Safe Mode  
+   explanation: Safe Mode starts Windows with a limited set of drivers and services.
+
+## Linux Commands & Administration (16)
+
+1. **User passwords in Linux are stored as-** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 100 (ET: N/A)]*  
+   (a) Direct text data  
+   (b) Encrypted using some sort of hashing function  
+   (c) Encrypted using mono-alphabetic cipher  
+   (d) Encrypted using homophonic substitution cipher
+
+   answer: b — Encrypted using some sort of hashing function  
+   explanation: Linux stores a salted one-way hash in /etc/shadow, so the original password cannot be recovered from it.
+
+2. **Which of the following Linux command has incorrect syntax?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*  
+   (a) cat sample.txt | grep -v a | sort - r  
+   (b) chown:group3 File 1  
+   (c) chmoda+rx viewer.sh  
+   (d) None of the above
+
+   answer: c — chmoda+rx viewer.sh  
+   explanation: The command name and its mode argument must be separated, so it should read chmod a+rx viewer.sh. 
+
+3. **What is the maximum size of a file allowed in Linux with the following data Block Size = 4KB, inode data pointer size = 4 byte?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*  
+   (a) 1 TB  
+   (b) Less than 4TB  
+   (c) 2TB+2GB+2MB+64KB  
+   (d) More than 4 TB
+
+   answer: d — More than 4 TB  
+   explanation: 4 KB blocks with 4-byte pointers give 1024 pointers per block, so 12 direct + single + double + triple indirect reaches about 4 TB plus 4 GB, 4 MB and 48 KB.
+
+4. **Which UNIX/Linux command is used to make all files and sub-directories in the directory "progs" executable by all users?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 107 (ET: N/A)]*  
+   (a) chmod -R a+x progs  
+   (b) chmod -R 222 progs  
+   (c) chmod -X a+x progs  
+   (d) chmod -X 222 progs
+
+   answer: a — chmod -R a+x progs  
+   explanation: -R applies the change recursively through the directory, and a+x adds execute permission for all users.
+
+5. **USER150, USER153 can do certain tasks and USER151, USER152 can also do certain tasks as depicted in the picture. For this reason, two ________ have been created.** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 179 (ET: N/A)]*
+   ```
+   CREATE                    SELECT                   INSERT
+   TABLE                   ON Orders                 ON Orders
+   |                         |                         |
+   +------------+------------+------------+------------+
+   |                         |
+   Account MGR              Inventory MGR
+   |                         |
+   +---------+---------+     +---------+---------+
+   |                   |     |                   |
+   USER150             USER151 USER152             USER153
+   ```
+   a) Roles  
+   b) Privileges  
+   c) Functions  
+   d) Stord Procedures
+
+   answer: a — Roles  
+   explanation: A role bundles a set of privileges and is granted to several users at once, which is exactly the grouping shown.
+
+6. **In UNIX, the login prompt can be changed by changing the content of the file-** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*  
+   A) gettydefs  
+   B) contrab  
+   C) inittab  
+   D) init
+
+   answer: A — gettydefs  
+   explanation: /etc/gettydefs holds the terminal line settings and the login prompt string that getty displays.
+
+7. **Which of the following UNIX commands allows scheduling a program to be executed at specifies time?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*  
+   A) nice  
+   B) cron  
+   C) date and time  
+   D) schedule
+
+   answer: B — cron  
+   explanation: The cron daemon runs jobs at the times listed in crontab.
+
+8. **What command is used to remove files UNIX?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 218 (ET: N/A)]*  
+   A) dm  
+   B) rm  
+   C) delete  
+   D) erase
+
+   answer: B — rm  
+   explanation: rm removes files, and rm -r removes directories with their contents.
+
+9. **You need to determine whether IP information has been assigned to your Windows NT. Which utility should you use?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
+   A) NBTSTAT  
+   B) NETSTAT  
+   C) IPCONFIG  
+   D) WINTPCFG
+
+   answer: C — IPCONFIG  
+   explanation: ipconfig displays the IP address, subnet mask and default gateway assigned to each interface.
+
+10. **Which Linux command displays running processes in real time?** *[AME 28-11-2026]*  
+   A) mkdir  
+   B) top  
+   C) pwd  
+   D) chmod
+
+   answer: B — top  
+   explanation: top provides a live, updating view of processes and system resource usage.
+
+11. **Which Linux command modifies file permissions?** *[AME 28-11-2026]*  
+   A) chown  
+   B) chmod  
+   C) passwd  
+   D) grep
+
+   answer: B — chmod  
+   explanation: chmod changes read, write, and execute permissions.
+
+12. **Which Linux command displays free and used disk space on mounted filesystems in human-readable format?** *[AME 28-11-2026]*  
+   A) df -h  
+   B) du -p  
+   C) ls -l  
+   D) free -m
+
+   answer: A — df -h  
+   explanation: df -h displays filesystem disk usage using readable units such as MB and GB.
+
+13. **Which log file commonly stores authentication-related events on Debian-based Linux systems?** *[AME 28-11-2026]*  
+   A) /etc/passwd  
+   B) /var/log/auth.log  
+   C) /etc/hostname  
+   D) /boot/grub/grub.cfg
+
+   answer: B — /var/log/auth.log  
+   explanation: Debian-based systems commonly record authentication and authorization events in /var/log/auth.log.
+
+14. **Where are system and kernel log files primarily stored in Linux?** *[AME 28-11-2026]*  
+   A) /etc/log  
+   B) /var/log  
+   C) /usr/bin/log  
+   D) /opt/sys
+
+   answer: B — /var/log  
+   explanation: The /var/log directory contains many system and service log files; some distributions also use the systemd journal.
+
+15. **Which Linux command can identify filesystem and block-device information for a partition?** *[AME 28-11-2026]*  
+   A) blkid  
+   B) whoami  
+   C) hostname  
+   D) echo
+
+   answer: A — blkid  
+   explanation: blkid displays block-device attributes such as UUID and filesystem type.
+
+16. **What permissions does chmod 640 assign?** *[AME 28-11-2026]*  
+   A) Owner rwx, group r, others none  
+   B) Owner rw, group r, others none  
+   C) Owner r, group rw, others r  
+   D) Owner rwx, group rw, others rw
+
+   answer: B — Owner rw, group r, others none  
+   explanation: 6 = rw-, 4 = r--, and 0 = ---.
+
+## Virtual Memory & Paging (14)
 
 1. **Which of the following page replacement algorithms suffers from Belady’s anomaly?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 8 (ET: BIBM)]*  
    a) FIFO  
@@ -523,102 +717,16 @@
    answer: a — When the page is not in the memory  
    explanation: A page fault is the trap raised when the referenced page is not resident, so the OS must fetch it from disk.
 
-## Linux Commands & Administration (9)
+14. **Which memory allocation strategy selects the smallest free block that fits a request?** *[AME 28-11-2026]*  
+   A) First Fit  
+   B) Worst Fit  
+   C) Best Fit  
+   D) Next Fit
 
-1. **User passwords in Linux are stored as-** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 100 (ET: N/A)]*  
-   (a) Direct text data  
-   (b) Encrypted using some sort of hashing function  
-   (c) Encrypted using mono-alphabetic cipher  
-   (d) Encrypted using homophonic substitution cipher
+   answer: C — Best Fit  
+   explanation: Best Fit selects the smallest available block that is large enough for the request.
 
-   answer: b — Encrypted using some sort of hashing function  
-   explanation: Linux stores a salted one-way hash in /etc/shadow, so the original password cannot be recovered from it.
-
-2. **Which of the following Linux command has incorrect syntax?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*  
-   (a) cat sample.txt | grep -v a | sort - r  
-   (b) chown:group3 File 1  
-   (c) chmoda+rx viewer.sh  
-   (d) None of the above
-
-   answer: c — chmoda+rx viewer.sh  
-   explanation: The command name and its mode argument must be separated, so it should read chmod a+rx viewer.sh. 
-
-3. **What is the maximum size of a file allowed in Linux with the following data Block Size = 4KB, inode data pointer size = 4 byte?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*  
-   (a) 1 TB  
-   (b) Less than 4TB  
-   (c) 2TB+2GB+2MB+64KB  
-   (d) More than 4 TB
-
-   answer: d — More than 4 TB  
-   explanation: 4 KB blocks with 4-byte pointers give 1024 pointers per block, so 12 direct + single + double + triple indirect reaches about 4 TB plus 4 GB, 4 MB and 48 KB.
-
-4. **Which UNIX/Linux command is used to make all files and sub-directories in the directory "progs" executable by all users?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 107 (ET: N/A)]*  
-   (a) chmod -R a+x progs  
-   (b) chmod -R 222 progs  
-   (c) chmod -X a+x progs  
-   (d) chmod -X 222 progs
-
-   answer: a — chmod -R a+x progs  
-   explanation: -R applies the change recursively through the directory, and a+x adds execute permission for all users.
-
-5. **USER150, USER153 can do certain tasks and USER151, USER152 can also do certain tasks as depicted in the picture. For this reason, two ________ have been created.** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 179 (ET: N/A)]*
-   ```
-   CREATE                    SELECT                   INSERT
-   TABLE                   ON Orders                 ON Orders
-   |                         |                         |
-   +------------+------------+------------+------------+
-   |                         |
-   Account MGR              Inventory MGR
-   |                         |
-   +---------+---------+     +---------+---------+
-   |                   |     |                   |
-   USER150             USER151 USER152             USER153
-   ```
-   a) Roles  
-   b) Privileges  
-   c) Functions  
-   d) Stord Procedures
-
-   answer: a — Roles  
-   explanation: A role bundles a set of privileges and is granted to several users at once, which is exactly the grouping shown.
-
-6. **In UNIX, the login prompt can be changed by changing the content of the file-** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*  
-   A) gettydefs  
-   B) contrab  
-   C) inittab  
-   D) init
-
-   answer: A — gettydefs  
-   explanation: /etc/gettydefs holds the terminal line settings and the login prompt string that getty displays.
-
-7. **Which of the following UNIX commands allows scheduling a program to be executed at specifies time?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*  
-   A) nice  
-   B) cron  
-   C) date and time  
-   D) schedule
-
-   answer: B — cron  
-   explanation: The cron daemon runs jobs at the times listed in crontab.
-
-8. **What command is used to remove files UNIX?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 218 (ET: N/A)]*  
-   A) dm  
-   B) rm  
-   C) delete  
-   D) erase
-
-   answer: B — rm  
-   explanation: rm removes files, and rm -r removes directories with their contents.
-
-9. **You need to determine whether IP information has been assigned to your Windows NT. Which utility should you use?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
-   A) NBTSTAT  
-   B) NETSTAT  
-   C) IPCONFIG  
-   D) WINTPCFG
-
-   answer: C — IPCONFIG  
-   explanation: ipconfig displays the IP address, subnet mask and default gateway assigned to each interface.
-
-## Deadlock (7)
+## Deadlock (8)
 
 1. **A system has 6 identical resources and N processes competing for them. Each process can request at most 2 resources. Which one of the following values of N could lead to a deadlock?** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*  
    (a) 1  
@@ -686,6 +794,15 @@
 
    answer: c — System calls  
    explanation: A process asks the kernel for a resource and gives it back through system calls, the controlled interface into the OS.
+
+8. **Which condition is necessary for deadlock?** *[AME 28-11-2026]*  
+   A) Preemption  
+   B) Resource sharing  
+   C) Circular wait  
+   D) CPU utilization
+
+   answer: C — Circular wait  
+   explanation: Circular wait is one of the four necessary deadlock conditions, along with mutual exclusion, hold and wait, and no preemption.
 
 ## File Systems & Disk Management (4)
 

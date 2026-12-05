@@ -1,18 +1,18 @@
 <!-- TOC START -->
-**Table of Contents** — 8 subtopics · 71 questions
+**Table of Contents** — 8 subtopics · 78 questions
 
-- [Cyber Attacks & Threats (20)](#cyber-attacks--threats-20)
-  - [Cyber Attacks & Threats (16)](#cyber-attacks--threats-16)
+- [Cyber Attacks & Threats (21)](#cyber-attacks--threats-21)
+  - [Cyber Attacks & Threats (17)](#cyber-attacks--threats-17)
   - [Security Devices & Firewalls (4)](#security-devices--firewalls-4)
-- [Cryptography (17)](#cryptography-17)
-- [Security Protocols (10)](#security-protocols-10)
-- [Malware & Security Threats (7)](#malware--security-threats-7)
+- [Cryptography (18)](#cryptography-18)
+- [Security Protocols (12)](#security-protocols-12)
+- [Malware & Security Threats (8)](#malware--security-threats-8)
+- [Security Principles (CIA Triad) (7)](#security-principles-cia-triad-7)
+  - [Security Principles (CIA Triad) (6)](#security-principles-cia-triad-6)
+  - [Off-topic / Misplaced (1)](#off-topic--misplaced-1)
 - [Cyber Ethics & Cyber Law (6)](#cyber-ethics--cyber-law-6)
   - [Cyber Ethics & Cyber Law (4)](#cyber-ethics--cyber-law-4)
   - [Off-topic / Misplaced (2)](#off-topic--misplaced-2)
-- [Security Principles (CIA Triad) (5)](#security-principles-cia-triad-5)
-  - [Security Principles (CIA Triad) (4)](#security-principles-cia-triad-4)
-  - [Off-topic / Misplaced (1)](#off-topic--misplaced-1)
 - [Web Security Vulnerabilities (4)](#web-security-vulnerabilities-4)
 - [Email Security & Spam (2)](#email-security--spam-2)
 
@@ -20,9 +20,9 @@
 
 ---
 
-## Cyber Attacks & Threats (20)
+## Cyber Attacks & Threats (21)
 
-### Cyber Attacks & Threats (16)
+### Cyber Attacks & Threats (17)
 
 1. **An attacker sits between the sender and receiver and captures the information and retransmits to the receiver after some time without altering the information. This attack is called as ____** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 83 (ET: N/A)]*  
    a. Denial of service attack  
@@ -168,6 +168,15 @@
    answer: b — Encryption  
    explanation: Strong end-to-end encryption makes intercepted traffic unreadable and unmodifiable, so the interceptor gains nothing; certificate-based authentication should back it up.
 
+17. **Which mechanism protects against repeated password guessing?** *[AME 28-11-2026]*  
+   A) Disable logging  
+   B) Use shared accounts  
+   C) Account lockout policy  
+   D) Disable MFA
+
+   answer: C — Account lockout policy  
+   explanation: A lockout policy temporarily locks an account after a configured number of failed login attempts. It should be configured carefully to reduce denial-of-service risk.
+
 ### Security Devices & Firewalls (4)
 
 1. **In computers, why is Firewall used for?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 161 (ET: N/A)]*  
@@ -206,7 +215,7 @@
    answer: B — IPS  
    explanation: An Intrusion Prevention System inspects traffic and blocks attacks; routers, switches and hubs are connectivity devices.
 
-## Cryptography (17)
+## Cryptography (18)
 
 1. **Which algorithm is used in email security?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
    (a) AES  
@@ -361,7 +370,16 @@
    answer: B — Encoding  
    explanation: Encoding converts a message into a coded form using a defined scheme.
 
-## Security Protocols (10)
+18. **Which technique protects password hashes against rainbow-table attacks?** *[AME 28-11-2026]*  
+   A) Plain-text storage  
+   B) Reversible encryption  
+   C) Salted hashing  
+   D) Base64 encoding
+
+   answer: C — Salted hashing  
+   explanation: A unique random salt is added before hashing each password, making precomputed rainbow tables ineffective against those salted hashes.
+
+## Security Protocols (12)
 
 1. **Which of the items listed below is the least strong security protocol?** *[Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)]*  
    (a) SFTP  
@@ -450,7 +468,25 @@
     answer: ঘ — 2FA  
     explanation: 2FA (Two-Factor Authentication) হলো একটি শক্তিশালী অথেনটিকেশন প্রক্রিয়া যেখানে পাসওয়ার্ডের পাশাপাশি দ্বিতীয় একটি যাচাইকরণ ধাপ (যেমন OTP বা বায়োমেট্রিক) ব্যবহৃত হয়। AES ও RSA হলো এনক্রিপশন অ্যালগরিদম।
 
-## Malware & Security Threats (7)
+11. **Which VPN protocol uses UDP-based tunneling and modern cryptography with a relatively small codebase?** *[AME 28-11-2026]*  
+   A) PPTP  
+   B) WireGuard  
+   C) Telnet  
+   D) FTP
+
+   answer: B — WireGuard  
+   explanation: WireGuard is a modern VPN protocol designed to be simple, fast, and cryptographically strong.
+
+12. **Which protocol is commonly used for secure site-to-site VPN connectivity?** *[AME 28-11-2026]*  
+   A) DHCP  
+   B) HTTP  
+   C) IPsec  
+   D) ARP
+
+   answer: C — IPsec  
+   explanation: IPsec provides network-layer security and is widely used for site-to-site VPN tunnels.
+
+## Malware & Security Threats (8)
 
 1. **Software downloaded from internet and installed that is malicious is called-** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
    **Ans:** Malware
@@ -513,6 +549,84 @@
    answer: c — Program  
    explanation: A computer virus is a program that attaches itself to other files and copies itself when they run.
 
+8. **Which malware encrypts files and demands payment?** *[AME 28-11-2026]*  
+   A) Spyware  
+   B) Adware  
+   C) Ransomware  
+   D) Rootkit
+
+   answer: C — Ransomware  
+   explanation: Ransomware denies access to data, commonly by encryption, and demands a ransom.
+
+## Security Principles (CIA Triad) (7)
+
+### Security Principles (CIA Triad) (6)
+
+1. **Which of the following statements best describes how the principle would be broken if a computer was no longer accessible?** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*  
+   (a) Availability  
+   (b) Access control  
+   (c) Confidentiality  
+   (d) All of the above
+
+   answer: a — Availability  
+   explanation: Availability means authorised users can reach the system when needed, so an inaccessible computer breaks exactly that principle.
+
+2. **Cyber security Triad means-** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 151 (ET: DU)]*  
+   a) Confidentiality, Reliability and Availability  
+   b) Confidentiality, Reliability and Accessibility  
+   c) Confidentiality, Integrity and Availability  
+   d) Privacy, Integrity and Approachability
+
+   answer: c — Confidentiality, Integrity and Availability  
+   explanation: The CIA triad is the core security model: keep data secret, keep it unaltered, and keep it reachable.
+
+3. **ACL (Access Control List) এর দুটি প্রধান ধরন হল?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 187 (ET: N/A)]*  
+   A) Standard and Extended  
+   B) Standard and Specialized  
+   C) Extended and Specialized  
+   D) Standard and IEEE
+
+   answer: A — Standard and Extended  
+   explanation: A standard ACL filters only on the source address, while an extended ACL can also match destination, protocol and port.
+
+4. **Special set of characters that computer associates with specific user identification is classified as ____.** *[Probashi Kallyan Bank Programmer: 2019 compact it 210 (ET: AUST)]*  
+   A) password  
+   B) identity code  
+   C) inquiry code  
+   D) dump code
+
+   answer: A — password  
+   explanation: A password is the secret string a system links to a particular user ID to authenticate that user.
+
+5. **Which mechanism determines what an authenticated user is allowed to do?** *[AME 28-11-2026]*  
+   A) Authentication  
+   B) Authorization  
+   C) Accounting  
+   D) Auditing
+
+   answer: B — Authorization  
+   explanation: Authentication verifies identity; authorization determines permitted actions; accounting tracks usage and activity; auditing reviews records.
+
+6. **What does the CIA Triad stand for in cybersecurity?** *[AME 28-11-2026]*  
+   A) Control, Intelligence, Authentication  
+   B) Confidentiality, Integrity, Availability  
+   C) Cryptography, Inspection, Authorization  
+   D) Compliance, Identity, Auditing
+
+   answer: B — Confidentiality, Integrity, Availability  
+   explanation: These are the three core information-security objectives: prevent unauthorized disclosure, prevent improper modification, and ensure access when needed.
+
+### Off-topic / Misplaced (1)
+
+1. **Issuance of cash through terminal outside bank is an example of-** *[Probashi Kallyan Bank Programmer: 2019 compact it 213 (ET: AUST)]*  
+   A) terminals  
+   B) interfaces  
+   C) hardware devices  
+   D) telecommunication
+
+   answer: A — terminals  
+   explanation: An ATM is a remote terminal that connects to the bank's system to dispense cash away from the branch.
+
 ## Cyber Ethics & Cyber Law (6)
 
 ### Cyber Ethics & Cyber Law (4)
@@ -569,57 +683,6 @@
 
    answer: C — excessive anxiety due to online search  
    explanation: Cyberchondria is the health anxiety people develop after repeatedly searching symptoms online and reading the worst possible diagnoses.
-
-## Security Principles (CIA Triad) (5)
-
-### Security Principles (CIA Triad) (4)
-
-1. **Which of the following statements best describes how the principle would be broken if a computer was no longer accessible?** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*  
-   (a) Availability  
-   (b) Access control  
-   (c) Confidentiality  
-   (d) All of the above
-
-   answer: a — Availability  
-   explanation: Availability means authorised users can reach the system when needed, so an inaccessible computer breaks exactly that principle.
-
-2. **Cyber security Triad means-** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 151 (ET: DU)]*  
-   a) Confidentiality, Reliability and Availability  
-   b) Confidentiality, Reliability and Accessibility  
-   c) Confidentiality, Integrity and Availability  
-   d) Privacy, Integrity and Approachability
-
-   answer: c — Confidentiality, Integrity and Availability  
-   explanation: The CIA triad is the core security model: keep data secret, keep it unaltered, and keep it reachable.
-
-3. **ACL (Access Control List) এর দুটি প্রধান ধরন হল?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 187 (ET: N/A)]*  
-   A) Standard and Extended  
-   B) Standard and Specialized  
-   C) Extended and Specialized  
-   D) Standard and IEEE
-
-   answer: A — Standard and Extended  
-   explanation: A standard ACL filters only on the source address, while an extended ACL can also match destination, protocol and port.
-
-4. **Special set of characters that computer associates with specific user identification is classified as ____.** *[Probashi Kallyan Bank Programmer: 2019 compact it 210 (ET: AUST)]*  
-   A) password  
-   B) identity code  
-   C) inquiry code  
-   D) dump code
-
-   answer: A — password  
-   explanation: A password is the secret string a system links to a particular user ID to authenticate that user.
-
-### Off-topic / Misplaced (1)
-
-1. **Issuance of cash through terminal outside bank is an example of-** *[Probashi Kallyan Bank Programmer: 2019 compact it 213 (ET: AUST)]*  
-   A) terminals  
-   B) interfaces  
-   C) hardware devices  
-   D) telecommunication
-
-   answer: A — terminals  
-   explanation: An ATM is a remote terminal that connects to the bank's system to dispense cash away from the branch.
 
 ## Web Security Vulnerabilities (4)
 

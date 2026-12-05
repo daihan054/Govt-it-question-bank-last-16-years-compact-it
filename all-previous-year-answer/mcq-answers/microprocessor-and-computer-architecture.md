@@ -1,26 +1,26 @@
 <!-- TOC START -->
-**Table of Contents** — 5 subtopics · 85 questions
+**Table of Contents** — 5 subtopics · 90 questions
 
-- [CPU & Registers (35)](#cpu--registers-35)
-  - [CPU Architecture, ALU & Registers (22)](#cpu-architecture-alu--registers-22)
-  - [Bus Architecture & Interfaces (8)](#bus-architecture--interfaces-8)
+- [CPU & Registers (37)](#cpu--registers-37)
+  - [CPU Architecture, ALU & Registers (23)](#cpu-architecture-alu--registers-23)
+  - [Bus Architecture & Interfaces (9)](#bus-architecture--interfaces-9)
   - [Processor Generations & RISC vs CISC (5)](#processor-generations--risc-vs-cisc-5)
-- [Memory Hierarchy (28)](#memory-hierarchy-28)
-  - [Memory Hierarchy (26)](#memory-hierarchy-26)
+- [Memory Hierarchy (29)](#memory-hierarchy-29)
+  - [Memory Hierarchy (27)](#memory-hierarchy-27)
   - [Off-topic / Misplaced Questions (2)](#off-topic--misplaced-questions-2)
 - [Secondary Storage (HDD & Disk Organization) (13)](#secondary-storage-hdd--disk-organization-13)
   - [Secondary Storage (HDD & Disk Organization) (12)](#secondary-storage-hdd--disk-organization-12)
   - [Off-topic / Misplaced Questions (1)](#off-topic--misplaced-questions-1)
-- [RAID & Storage Architecture (5)](#raid--storage-architecture-5)
+- [RAID & Storage Architecture (7)](#raid--storage-architecture-7)
 - [Assembly Language & Machine Code (4)](#assembly-language--machine-code-4)
 
 <!-- TOC END -->
 
 ---
 
-## CPU & Registers (35)
+## CPU & Registers (37)
 
-### CPU Architecture, ALU & Registers (22)
+### CPU Architecture, ALU & Registers (23)
 
 1. **Which of the following is temporary storage used to hold data that is used for arithmetic and logical operations and storing its results?** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*  
    (a) ALU  
@@ -220,7 +220,16 @@
    answer: D — None of the above  
    explanation: The control unit fetches, decodes and directs — it does not store data, take keyboard input or do the arithmetic, which is the ALU's job.
 
-### Bus Architecture & Interfaces (8)
+23. **Which technology allows a processor to execute multiple threads simultaneously within one physical core?** *[AME 28-11-2026]*  
+   A) RAID  
+   B) Hyper-Threading  
+   C) Virtual memory  
+   D) Overclocking
+
+   answer: B — Hyper-Threading  
+   explanation: Intel Hyper-Threading allows one physical core to handle more than one software thread at a time.
+
+### Bus Architecture & Interfaces (9)
 
 1. **The address bus flow in——** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 128 (ET: N/A)]*  
    a) Unidirectional  
@@ -294,6 +303,15 @@
    answer: A — PCI bus  
    explanation: The graphics card that drives the monitor plugs into the PCI (or PCIe) expansion bus.
 
+9. **Which bus is primarily used to connect high-speed expansion devices such as GPUs?** *[AME 28-11-2026]*  
+   A) SATA  
+   B) USB  
+   C) PCIe  
+   D) IDE
+
+   answer: C — PCIe  
+   explanation: PCI Express is the high-speed serial expansion interface used by GPUs and many other expansion devices.
+
 ### Processor Generations & RISC vs CISC (5)
 
 1. **Which one is the 7$^{th}$ Generation intel processor?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 158 (ET: N/A)]*  
@@ -341,9 +359,9 @@
    answer: a — faster  
    explanation: RISC instructions are simple and mostly single-cycle, and its pipeline is easier to keep full, so it is faster at equal clock speed.
 
-## Memory Hierarchy (28)
+## Memory Hierarchy (29)
 
-### Memory Hierarchy (26)
+### Memory Hierarchy (27)
 
 1. **Considering computer memory speed, which one is correct order from highest to lowest?** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*  
    (a) RAM>Cache>Register SSD HDD  
@@ -579,6 +597,15 @@
    answer: D — RAM  
    explanation: RAM is the primary memory the processor works from directly.
 
+27. **Which memory type is commonly used in servers to detect and correct memory errors?** *[AME 28-11-2026]*  
+   A) SRAM  
+   B) SDRAM  
+   C) ECC RAM  
+   D) VRAM
+
+   answer: C — ECC RAM  
+   explanation: Error-Correcting Code memory detects and corrects certain memory errors, improving reliability.
+
 ### Off-topic / Misplaced Questions (2)
 
 1. **What is the typical speed of USB version 3.0?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 102 (ET: N/A)]*  
@@ -722,7 +749,7 @@
    answer: D — Semiconductor  
    explanation: Chips are fabricated on silicon wafers, a semiconductor material.
 
-## RAID & Storage Architecture (5)
+## RAID & Storage Architecture (7)
 
 1. **Which RAID level creates a mirror of all disks for storing data?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 126 (ET: N/A)]*  
    a) RAID Level 0  
@@ -768,6 +795,24 @@
 
    answer: [None/Missing]
    explanation: অসম্পূর্ণ প্রশ্ন (প্রয়োজনীয় চিত্র, কোড বা ডেটা দেওয়া নেই), তাই সঠিক উত্তর দেওয়া সম্ভব নয়।
+
+6. **Which RAID level provides fault tolerance through disk mirroring without parity?** *[AME 28-11-2026]*  
+   A) RAID 0  
+   B) RAID 1  
+   C) RAID 5  
+   D) RAID 10
+
+   answer: B — RAID 1  
+   explanation: RAID 1 writes duplicate data to mirrored disks. It provides redundancy without parity.
+
+7. **A server has four 2 TB disks configured in RAID 10. What is the approximate usable capacity?** *[AME 28-11-2026]*  
+   A) 8 TB  
+   B) 4 TB  
+   C) 6 TB  
+   D) 2 TB
+
+   answer: B — 4 TB  
+   explanation: RAID 10 mirrors data and stripes across mirrored pairs; with four equal disks, usable capacity is approximately half the raw capacity: 4 TB.
 
 ## Assembly Language & Machine Code (4)
 

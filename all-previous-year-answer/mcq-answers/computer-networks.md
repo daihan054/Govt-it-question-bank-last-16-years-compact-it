@@ -1,18 +1,18 @@
 <!-- TOC START -->
-**Table of Contents** — 13 subtopics · 322 questions
+**Table of Contents** — 13 subtopics · 341 questions
 
-- [Networking Fundamentals & Terminology (75)](#networking-fundamentals--terminology-75)
-  - [Core Networking Concepts & Protocols (56)](#core-networking-concepts--protocols-56)
-  - [Network Types & Topology (9)](#network-types--topology-9)
+- [Networking Fundamentals & Terminology (80)](#networking-fundamentals--terminology-80)
+  - [Core Networking Concepts & Protocols (61)](#core-networking-concepts--protocols-61)
   - [Off-topic / Misplaced Content (10)](#off-topic--misplaced-content-10)
-- [Application Layer Protocols (60)](#application-layer-protocols-60)
-- [Network Devices & Configuration (38)](#network-devices--configuration-38)
-- [Subnetting & IP Addressing (33)](#subnetting--ip-addressing-33)
+  - [Network Types & Topology (9)](#network-types--topology-9)
+- [Application Layer Protocols (68)](#application-layer-protocols-68)
+- [Network Devices & Configuration (39)](#network-devices--configuration-39)
+- [Subnetting & IP Addressing (35)](#subnetting--ip-addressing-35)
 - [Wireless & Mobile Communication (23)](#wireless--mobile-communication-23)
+- [OSI & TCP-IP Model (17)](#osi--tcp-ip-model-17)
 - [Data Transmission & Modes (16)](#data-transmission--modes-16)
-- [OSI & TCP-IP Model (16)](#osi--tcp-ip-model-16)
+- [Physical Layer & Transmission Media (16)](#physical-layer--transmission-media-16)
 - [Multiplexing & Data Rate (15)](#multiplexing--data-rate-15)
-- [Physical Layer & Transmission Media (14)](#physical-layer--transmission-media-14)
 - [IPv6 Addressing (13)](#ipv6-addressing-13)
 - [Routing Protocols (13)](#routing-protocols-13)
 - [Error Detection & Correction (3)](#error-detection--correction-3)
@@ -22,9 +22,9 @@
 
 ---
 
-## Networking Fundamentals & Terminology (75)
+## Networking Fundamentals & Terminology (80)
 
-### Core Networking Concepts & Protocols (56)
+### Core Networking Concepts & Protocols (61)
 
 1. **Set of rules is called _____** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*  
    a) domain  
@@ -545,88 +545,50 @@
    answer: c — Performance  
    explanation: Response time and transit time are the measures of how quickly the network carries data.
 
-### Network Types & Topology (9)
+57. **Which command is commonly used to test network connectivity between two hosts?** *[AME 28-11-2026]*  
+   A) format  
+   B) ping  
+   C) chkdsk  
+   D) netstat
 
-1. **What type of network provides access to the regional service providers and typically span distances greater than 100 miles?** *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*  
-   A) LAN  
-   B) MAN  
-   C) WAN  
-   D) WLAN
+   answer: B — ping  
+   explanation: Ping sends ICMP Echo requests and checks for replies.
 
-   answer: C — WAN  
-   explanation: A Wide Area Network links regional service providers and spans hundreds or thousands of miles.
+58. **Which Windows command displays the current IP configuration?** *[AME 28-11-2026]*  
+   A) net user  
+   B) ipconfig  
+   C) diskpart  
+   D) ping
 
-2. **Which one is an example of hybrid network?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 199 (ET: IBA)]*  
-   A. LAN  
-   B. RAN  
-   C. WAN  
-   D. TAN
+   answer: B — ipconfig  
+   explanation: ipconfig displays Windows network interface configuration; ipconfig /all shows detailed information.
 
-   answer: C — WAN  
-   explanation: A WAN is built by joining many LANs and MANs over different media and technologies, so it is hybrid in nature.
+59. **Which Windows command displays active network connections and listening ports?** *[AME 28-11-2026]*  
+   A) dir  
+   B) copy  
+   C) netstat  
+   D) cls
 
-3. **Which one of the following is a private network based on public network?** *[BPSC Assistant Maintenance Engineer 2019 compact it 193 (ET: N/A)]*  
-   (a) Local Area Network  
-   (b) Virtual Private Network  
-   (c) Storage Area Network  
-   (d) Enterprise Private Network
+   answer: C — netstat  
+   explanation: netstat displays network connections, listening ports, and related statistics.
 
-   answer: b — Virtual Private Network  
-   explanation: A VPN builds an encrypted tunnel across the public internet so it behaves like a private network.
+60. **Which protocol resolves an IPv4 address to a MAC address on a local network?** *[AME 28-11-2026]*  
+   A) DNS  
+   B) ARP  
+   C) DHCP  
+   D) Default gateway
 
-4. **Extranet allows-** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 239 (ET: N/A)]*  
-   A) insiders only  
-   B) authorized outsides only  
-   C) all outside  
-   D) both inside and authentic outsides
+   answer: B — ARP  
+   explanation: ARP discovers the Layer 2 MAC address associated with a local IPv4 address.
 
-   answer: D — both inside and authentic outsides  
-   explanation: An extranet extends the intranet to selected outside partners, so both employees and authorised outsiders get access.
+61. **Which protocol is used by the ping utility to test network reachability?** *[AME 28-11-2026]*  
+   A) FTP  
+   B) HTTP  
+   C) ICMP  
+   D) SMTP
 
-5. **Distributed Queue Dual Bus is a standard for------** *[Combined Bank Maintenance Engineer 2018 compact it 228 (ET: N/A)]*  
-   A) MAN  
-   B) LAN  
-   C) WAN  
-   D) Wireless LAN
-
-   answer: A — MAN  
-   explanation: DQDB (IEEE 802.6) is the standard for metropolitan area networks.
-
-6. **Distributed Queue Dual Bus is a standard for-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
-   A) MAN  
-   B) WAN  
-   C) Wireless LAN  
-   D) PAN
-
-   answer: A — MAN  
-   explanation: Distributed Queue Dual Bus is the IEEE 802.6 metropolitan area network standard.
-
-7. **A network that requires human intervention of route signals is called a-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
-   A) T-switched network  
-   B) Bus network  
-   C) Ring network  
-   D) Star network
-
-   answer: A — T-switched network  
-   explanation: In a T-switched network an operator has to connect the circuits manually to route the signal.
-
-8. **A communication network which is used by large organizations over regional, national or global area is called-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
-   A) LAN  
-   B) WAN  
-   C) MAN  
-   D) Intranet
-
-   answer: B — WAN  
-   explanation: A Wide Area Network connects an organisation's sites across regions, countries or the world.
-
-9. **Whole network will break if node is defect in which network topology?** *[Bangladesh Bank Assistant Programmer 2016 compact it 245 (ET: N/A)]*  
-   A) Star  
-   B) Bus  
-   C) Mesh  
-   D) Hybrid
-
-   answer: B — Bus  
-   explanation: All stations share one backbone cable in a bus topology, so a break or fault on that cable brings the whole network down.
+   answer: C — ICMP  
+   explanation: Ping uses ICMP Echo Request and Echo Reply messages.
 
 ### Off-topic / Misplaced Content (10)
 
@@ -726,7 +688,90 @@
    answer: i. Bangla Academy; ii. USA (New York); iii. 28 September; iv. 2020; v. Matir Moina (The Clay Bird); vi. ICAN; vii. September on Jessore Road; viii. 6; ix. Diamond; x. 2041  
    explanation: Payra was the first ultra-supercritical coal plant to supply the national grid, ICAN is the International Campaign to Abolish Nuclear Weapons, and Allen Ginsberg wrote his 1971 refugee poem about the Jessore Road exodus. 
 
-## Application Layer Protocols (60)
+### Network Types & Topology (9)
+
+1. **What type of network provides access to the regional service providers and typically span distances greater than 100 miles?** *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*  
+   A) LAN  
+   B) MAN  
+   C) WAN  
+   D) WLAN
+
+   answer: C — WAN  
+   explanation: A Wide Area Network links regional service providers and spans hundreds or thousands of miles.
+
+2. **Which one is an example of hybrid network?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 199 (ET: IBA)]*  
+   A. LAN  
+   B. RAN  
+   C. WAN  
+   D. TAN
+
+   answer: C — WAN  
+   explanation: A WAN is built by joining many LANs and MANs over different media and technologies, so it is hybrid in nature.
+
+3. **Which one of the following is a private network based on public network?** *[BPSC Assistant Maintenance Engineer 2019 compact it 193 (ET: N/A)]*  
+   (a) Local Area Network  
+   (b) Virtual Private Network  
+   (c) Storage Area Network  
+   (d) Enterprise Private Network
+
+   answer: b — Virtual Private Network  
+   explanation: A VPN builds an encrypted tunnel across the public internet so it behaves like a private network.
+
+4. **Extranet allows-** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 239 (ET: N/A)]*  
+   A) insiders only  
+   B) authorized outsides only  
+   C) all outside  
+   D) both inside and authentic outsides
+
+   answer: D — both inside and authentic outsides  
+   explanation: An extranet extends the intranet to selected outside partners, so both employees and authorised outsiders get access.
+
+5. **Distributed Queue Dual Bus is a standard for------** *[Combined Bank Maintenance Engineer 2018 compact it 228 (ET: N/A)]*  
+   A) MAN  
+   B) LAN  
+   C) WAN  
+   D) Wireless LAN
+
+   answer: A — MAN  
+   explanation: DQDB (IEEE 802.6) is the standard for metropolitan area networks.
+
+6. **Distributed Queue Dual Bus is a standard for-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
+   A) MAN  
+   B) WAN  
+   C) Wireless LAN  
+   D) PAN
+
+   answer: A — MAN  
+   explanation: Distributed Queue Dual Bus is the IEEE 802.6 metropolitan area network standard.
+
+7. **A network that requires human intervention of route signals is called a-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
+   A) T-switched network  
+   B) Bus network  
+   C) Ring network  
+   D) Star network
+
+   answer: A — T-switched network  
+   explanation: In a T-switched network an operator has to connect the circuits manually to route the signal.
+
+8. **A communication network which is used by large organizations over regional, national or global area is called-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
+   A) LAN  
+   B) WAN  
+   C) MAN  
+   D) Intranet
+
+   answer: B — WAN  
+   explanation: A Wide Area Network connects an organisation's sites across regions, countries or the world.
+
+9. **Whole network will break if node is defect in which network topology?** *[Bangladesh Bank Assistant Programmer 2016 compact it 245 (ET: N/A)]*  
+   A) Star  
+   B) Bus  
+   C) Mesh  
+   D) Hybrid
+
+   answer: B — Bus  
+   explanation: All stations share one backbone cable in a bus topology, so a break or fault on that cable brings the whole network down.
+
+## Application Layer Protocols (68)
 
 1. **Expansion of FTP is _____** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*  
    a) Fine Transfer Protocol  
@@ -1272,7 +1317,79 @@
     answer: খ — HTTP  
     explanation: ওয়েবসাইট ব্রাউজ করার জন্য প্রাথমিক প্রোটোকল হিসেবে `HTTP` (Hypertext Transfer Protocol) বা এর নিরাপদ সংস্করণ HTTPS ব্যবহৃত হয়। FTP ফাইল ট্রান্সফার এবং SMTP/POP3 ইমেইলের জন্য ব্যবহৃত হয়।
 
-## Network Devices & Configuration (38)
+61. **What is the default port number of HTTPS?** *[AME 28-11-2026]*  
+   A) 22  
+   B) 80  
+   C) 443  
+   D) 25
+
+   answer: C — 443  
+   explanation: HTTPS commonly uses TCP port 443.
+
+62. **Which protocol automatically assigns IP addresses to network devices?** *[AME 28-11-2026]*  
+   A) DNS  
+   B) DHCP  
+   C) SMTP  
+   D) FTP
+
+   answer: B — DHCP  
+   explanation: DHCP automatically provides IP configuration such as IP address, subnet mask, gateway, and DNS server.
+
+63. **Which protocol translates domain names into IP addresses?** *[AME 28-11-2026]*  
+   A) FTP  
+   B) DNS  
+   C) SNMP  
+   D) SSH
+
+   answer: B — DNS  
+   explanation: DNS resolves names such as example.com to IP addresses.
+
+64. **Which protocol is commonly used to securely access and manage a remote Linux server?** *[AME 28-11-2026]*  
+   A) Telnet  
+   B) FTP  
+   C) SSH  
+   D) HTTP
+
+   answer: C — SSH  
+   explanation: SSH provides encrypted remote command-line access; its default TCP port is 22.
+
+65. **Which protocol is used to retrieve email from a mail server?** *[AME 28-11-2026]*  
+   A) SMTP  
+   B) POP3  
+   C) ARP  
+   D) DHCP
+
+   answer: B — POP3  
+   explanation: POP3 retrieves email from a mail server. IMAP is another retrieval protocol; SMTP is used to send email.
+
+66. **Which port is used by DNS by default?** *[AME 28-11-2026]*  
+   A) 25  
+   B) 80  
+   C) 53  
+   D) 110
+
+   answer: C — 53  
+   explanation: DNS normally uses port 53 over UDP and TCP.
+
+67. **Which protocol is commonly used to synchronize network device clocks?** *[AME 28-11-2026]*  
+   A) SMTP  
+   B) LDAP  
+   C) NTP  
+   D) TFTP
+
+   answer: C — NTP  
+   explanation: Network Time Protocol synchronizes clocks across networked devices.
+
+68. **Which protocol provides directory access and is commonly used with centralized authentication services?** *[AME 28-11-2026]*  
+   A) DHCP  
+   B) DNS  
+   C) LDAP  
+   D) SMTP
+
+   answer: C — LDAP  
+   explanation: LDAP accesses and manages directory information. Active Directory commonly supports LDAP; authentication may also use Kerberos or other mechanisms.
+
+## Network Devices & Configuration (39)
 
 1. **Which command loads a new version of the Cisco IOS into a router** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 24 (ET: BIBM)]*  
    a) copy flash ftp  
@@ -1645,7 +1762,16 @@
    answer: a — arp  
    explanation: The ARP cache lists the destination MAC addresses learned for the IP addresses the host has contacted.
 
-## Subnetting & IP Addressing (33)
+39. **Which device regenerates network signals to extend a transmission distance?** *[AME 28-11-2026]*  
+   A) Router  
+   B) Firewall  
+   C) Repeater  
+   D) Gateway
+
+   answer: C — Repeater  
+   explanation: A repeater regenerates or retimes a signal so it can travel farther.
+
+## Subnetting & IP Addressing (35)
 
 1. **An IP address is given 192.168.3.0, need to 254 useable host. What is the CIDR value and subnet mask?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxii (ET: DU)]*  
    a) 255.255.255.0  
@@ -1955,6 +2081,24 @@
    answer: a — 255.255.240.0  
    explanation: /20 makes the third-octet block size 16, so both 192.168.7.1 and 192.168.8.1 sit in the 192.168.0.0 block.
 
+34. **How many usable host addresses are available in a conventional IPv4 /27 subnet?** *[AME 28-11-2026]*  
+   A) 14  
+   B) 30  
+   C) 32  
+   D) 62
+
+   answer: B — 30  
+   explanation: A /27 has 32 total addresses; subtract network and broadcast addresses: 32 − 2 = 30.
+
+35. **Which IPv4 address belongs to a private IP address range?** *[AME 28-11-2026]*  
+   A) 8.8.8.8  
+   B) 172.20.10.5  
+   C) 203.0.113.10  
+   D) 1.1.1.1
+
+   answer: B — 172.20.10.5  
+   explanation: The private IPv4 ranges are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16.
+
 ## Wireless & Mobile Communication (23)
 
 1. **Bluetooth is a type of radio wave information transmission system that is good for about-** *[Combined Bank Officer (IT) 04.10.2024 compact it 17 (ET: BIBM)]*  
@@ -2162,6 +2306,161 @@
    answer: d — Radio waves  
    explanation: Mobile phones exchange data with the base station over radio frequency electromagnetic waves.
 
+## OSI & TCP-IP Model (17)
+
+1. **Which of the following pairs is an example of transport layer protocols of the OSI model?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 43 (ET: N/A)]*  
+   (ক) IP, ICMP  
+   (খ) ARP, IP  
+   (গ) TCP, IP  
+   (ঘ) UDP, TCP
+
+   answer: ঘ — UDP, TCP  
+   explanation: TCP and UDP are the transport layer protocols; IP, ICMP and ARP work at the network layer and below.
+
+2. **TCP দিয়ে কোনটি বোঝানো হয়?** *[BCIC Assistant Programmer 2022 compact it 61 (ET: BUET)]*  
+   (ক) প্রোগ্রাম  
+   (খ) প্রোটোকল  
+   (গ) প্রোগ্রামিং  
+   (ঘ) ফ্লোচার্ট
+
+   answer: খ — প্রোটোকল  
+   explanation: TCP (Transmission Control Protocol) is a communication protocol, not a program or a language.
+
+3. **Major function of a transport layer in the OSI model is to perform** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 105 (ET: N/A)]*  
+   (a) Peer to peer message encryption  
+   (b) Node to node message delivery  
+   (c) Transparent transfer of data between end users  
+   (d) None of the above
+
+   answer: c — Transparent transfer of data between end users  
+   explanation: The transport layer gives end-to-end delivery between processes, hiding segmentation, error recovery and flow control from the application.
+
+4. **In the diagram shown below. L1 is an Ethernet LAN and L2 is a Token-Ring LAN. An IP packet originates from sender S and traverses to R, as shown. The link within each ISP, and across two ISPs, are all point to point optical links. The initial value of TTL is 32. The maximum possible value of TTL field when R receives the datagram is-** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 76 (ET: N/A)]*  
+   a. 25  
+   b. 24  
+   c. 26  
+   d. 28
+
+   answer: c — 26  
+   explanation: TTL drops by one at each router on the path; with the maximum possible routing the datagram passes 6 routers, leaving 32 - 6 = 26.
+
+5. **Assume that Source S and Destination D are connected through an intermediate router R. How many times a packet has to visit the network layer and data link layer during a transmission from S to D?** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 79 (ET: N/A)]*  
+   a. Network layer -4 times, Data link layer -4 times  
+   b. Network layer -4 times, Data link layer -6 times  
+   c. Network layer -2 times, Data link layer -4 times  
+   d. Network layer -3 times, Data link layer -4 times
+
+   answer: d — Network layer -3 times, Data link layer -4 times  
+   explanation: The packet reaches the network layer at S, R and D (3), but crosses a data link on each of the two hops, so the data link layer is used twice per hop at the ends and once each way at R — 4 in total.
+
+6. **Open System Interconnection (OSI) model has ________ layer.** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 160 (ET: N/A)]*  
+   A) 6  
+   B) 5  
+   C) 9  
+   D) 7
+
+   answer: D — 7  
+   explanation: OSI has seven layers: physical, data link, network, transport, session, presentation and application.
+
+7. **________ Provides a connection oriented reliable service for sending message.** *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*  
+   A) TCP  
+   B) IP  
+   C) UDP  
+   D) None of these
+
+   answer: A — TCP  
+   explanation: TCP sets up a connection with a handshake and guarantees ordered, error-checked delivery; UDP does neither.
+
+8. **Which layer of OSI determines the interface of the system with the user?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 218 (ET: N/A)]*  
+   A) Network  
+   B) Application  
+   C) Data-link  
+   D) Session
+
+   answer: B — Application  
+   explanation: The application layer is the topmost layer and is where user programs interact with the network.
+
+9. **Congestion Control কোন layer-এ করা হয়?** *[BPSC Assistant Network Engineer 2019 compact it 196 (ET: N/A)]*  
+   A) Physical  
+   B) Data link  
+   C) Network  
+   D) Transport
+
+   answer: C — Network  
+   explanation: Congestion control belongs to the network layer, which decides how much traffic the subnet can carry (TCP adds its own control at transport).
+
+10. **Which is not work of Data link layer?** *[Bangladesh Bank Assistant Programmer 2016 compact it 244 (ET: N/A)]*  
+   A) Error control  
+   B) Adding MAC address  
+   C) Cabling  
+   D) None
+
+   answer: C — Cabling  
+   explanation: Cabling is physical layer work; the data link layer does framing, MAC addressing and error control.
+
+11. **In TCP/IP model, which one is not a valid layer?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 258 (ET: N/A)]*  
+   A) Application Layer  
+   B) Internet Layer  
+   C) Transport Layer  
+   D) Protocol Layer
+
+   answer: D — Protocol Layer  
+   explanation: TCP/IP has Application, Transport, Internet and Network Access layers — there is no "Protocol Layer".
+
+12. **The end-to-end delivery of the entire message is the responsibility of the ________ layer.** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)]*  
+   a. Network  
+   b. Transport  
+   c. Session  
+   d. Presentation
+
+   answer: b — Transport  
+   explanation: The transport layer takes responsibility for delivering the complete message from the source process to the destination process.
+
+13. **Which of the following BEST explains the functions of OSI layer 4?** *[Pubali Bank Limited Officer (IT) 2012 compact it 265 (ET: N/A)]*  
+   a. Connecting hosts on the same segment  
+   b. Specifying signal timing and amplitude  
+   c. Reliable delivery of packets  
+   d. Routing packets across segments
+
+   answer: c — Reliable delivery of packets  
+   explanation: Layer 4 is transport, which handles segmentation, flow control, error recovery and reliable end-to-end delivery.
+
+14. **Which of the following transport protocols should be used to avoid retransmitting lost packets?** *[Pubali Bank Limited Officer (IT) 2012 compact it 266 (ET: N/A)]*  
+   a. UDP  
+   b. TCP  
+   c. ARP  
+   d. IGMP
+
+   answer: a — UDP  
+   explanation: UDP does not acknowledge or retransmit, so lost packets are simply dropped — which suits voice and video.
+
+15. **In Which layer basic packet filtering firewall works of OSI model?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*  
+   a. Layer 1  
+   b. Layer 3  
+   c. Layer 7  
+   d. Layer 4
+
+   answer: b — Layer 3  
+   explanation: A basic packet filter inspects the IP header — source and destination addresses — which is the network layer.
+
+16. **Which of the following OSI layers handles the routing of data across segments?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*  
+   a. Network  
+   b. Transport  
+   c. Session  
+   d. Data Link
+
+   answer: a — Network  
+   explanation: The network layer chooses paths and forwards packets between different network segments.
+
+17. **Which OSI layer is responsible for logical addressing and routing?** *[AME 28-11-2026]*  
+   A) Data Link layer  
+   B) Network layer  
+   C) Transport layer  
+   D) Session layer
+
+   answer: B — Network layer  
+   explanation: The Network layer (Layer 3\) handles logical addressing and packet routing; IP operates at this layer.
+
 ## Data Transmission & Modes (16)
 
 1. **Communication between a computer and a keyboard involves ______ transmission.** *[NPCBL Executive Trainee (Software) 2023 compact it 39 (ET: N/A)]*  
@@ -2308,151 +2607,150 @@
    answer: c — Transmitter, link and receiver  
    explanation: Every communication system needs something to send, a medium to carry the signal, and something to receive.
 
-## OSI & TCP-IP Model (16)
+## Physical Layer & Transmission Media (16)
 
-1. **Which of the following pairs is an example of transport layer protocols of the OSI model?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 43 (ET: N/A)]*  
-   (ক) IP, ICMP  
-   (খ) ARP, IP  
-   (গ) TCP, IP  
-   (ঘ) UDP, TCP
+1. **অপটিক্যাল ফাইবারে আলোর কোন ঘটনাটি ঘটে?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
+   ক. প্রতিসরণ  
+   খ. বিচ্ছুরণ  
+   গ. অপবর্তন  
+   ঘ. অভ্যন্তরীণ প্রতিসরণ
 
-   answer: ঘ — UDP, TCP  
-   explanation: TCP and UDP are the transport layer protocols; IP, ICMP and ARP work at the network layer and below.
+   answer: ঘ — অভ্যন্তরীণ প্রতিসরণ (পূর্ণ অভ্যন্তরীণ প্রতিফলন)  
+   explanation: Light stays inside the fibre core because it strikes the cladding beyond the critical angle and is totally internally reflected.
 
-2. **TCP দিয়ে কোনটি বোঝানো হয়?** *[BCIC Assistant Programmer 2022 compact it 61 (ET: BUET)]*  
-   (ক) প্রোগ্রাম  
-   (খ) প্রোটোকল  
-   (গ) প্রোগ্রামিং  
-   (ঘ) ফ্লোচার্ট
+2. **An optical fiber has a signal solid dielectric cylinder knowns as the core which is surrounded by a solid dielectric ______ is called?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
+   **Ans:** cladding
 
-   answer: খ — প্রোটোকল  
-   explanation: TCP (Transmission Control Protocol) is a communication protocol, not a program or a language.
+   answer: cladding  
+   explanation: The cladding is the lower-refractive-index layer around the core that keeps the light trapped inside by total internal reflection.
 
-3. **Major function of a transport layer in the OSI model is to perform** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 105 (ET: N/A)]*  
-   (a) Peer to peer message encryption  
-   (b) Node to node message delivery  
-   (c) Transparent transfer of data between end users  
-   (d) None of the above
+3. **অপটিক্যাল ফাইবার আলোর কোন নীতিতে কাজ করে?** *[BPSC Instructor 31.10.2022 compact it 68 (ET: N/A)]*  
+   (ক) প্রতিফলন  
+   (খ) প্রতিসরন  
+   (গ) অপবর্তন  
+   (ঘ) পূর্ণ অভ্যন্তরীণ প্রতিফলন  
+   **উত্তর: ঘ**
 
-   answer: c — Transparent transfer of data between end users  
-   explanation: The transport layer gives end-to-end delivery between processes, hiding segmentation, error recovery and flow control from the application.
+   answer: ঘ — পূর্ণ অভ্যন্তরীণ প্রতিফলন  
+   explanation: Optical fibre works on total internal reflection at the core-cladding boundary.
 
-4. **In the diagram shown below. L1 is an Ethernet LAN and L2 is a Token-Ring LAN. An IP packet originates from sender S and traverses to R, as shown. The link within each ISP, and across two ISPs, are all point to point optical links. The initial value of TTL is 32. The maximum possible value of TTL field when R receives the datagram is-** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 76 (ET: N/A)]*  
-   a. 25  
-   b. 24  
-   c. 26  
-   d. 28
+4. **Which of the following communication medium requires ‘line-of-sight’?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*  
+   (ক) Micro wave  
+   (খ) Fiber optic cable  
+   (গ) Twisted-pair cable  
+   (ঘ) Co-axial cable
 
-   answer: c — 26  
-   explanation: TTL drops by one at each router on the path; with the maximum possible routing the datagram passes 6 routers, leaving 32 - 6 = 26.
+   answer: ক — Micro wave  
+   explanation: Terrestrial microwave travels in a straight beam, so the transmitting and receiving antennas must see each other.
 
-5. **Assume that Source S and Destination D are connected through an intermediate router R. How many times a packet has to visit the network layer and data link layer during a transmission from S to D?** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 79 (ET: N/A)]*  
-   a. Network layer -4 times, Data link layer -4 times  
-   b. Network layer -4 times, Data link layer -6 times  
-   c. Network layer -2 times, Data link layer -4 times  
-   d. Network layer -3 times, Data link layer -4 times
+5. **Submarine ক্যাবল কয়টি?** *[BDCCL; Assistant Manager (Cloud) 14/10/2022 compact it 73 (ET: N/A)]*  
+   ক) ২  
+   খ) ৩  
+   গ) 8  
+   ঘ) ৬  
+   **Ans: ক**
 
-   answer: d — Network layer -3 times, Data link layer -4 times  
-   explanation: The packet reaches the network layer at S, R and D (3), but crosses a data link on each of the two hops, so the data link layer is used twice per hop at the ends and once each way at R — 4 in total.
+   answer: ক — ২  
+   explanation: At the time of the exam Bangladesh was connected by two submarine cables, SEA-ME-WE 4 and SEA-ME-WE 5.
 
-6. **Open System Interconnection (OSI) model has ________ layer.** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 160 (ET: N/A)]*  
-   A) 6  
-   B) 5  
-   C) 9  
-   D) 7
+6. **Which is the disadvantage of Optical Fiber?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 130 (ET: N/A)], [Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 177 (ET: N/A)]*  
+   a) Resistance to corrosive materials  
+   b) Greater immunity to tapping  
+   c) Unidirectional light propagation  
+   d) None of these
 
-   answer: D — 7  
-   explanation: OSI has seven layers: physical, data link, network, transport, session, presentation and application.
+   answer: c — Unidirectional light propagation  
+   explanation: Light travels one way in a fibre, so two-way communication needs two fibres or two wavelengths — that is a drawback, while corrosion resistance and tap immunity are advantages.
 
-7. **________ Provides a connection oriented reliable service for sending message.** *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*  
-   A) TCP  
-   B) IP  
-   C) UDP  
-   D) None of these
+7. **Which one of the following have higher bandwidth?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 177 (ET: N/A)]*  
+   a) Shielded Twisted Pair  
+   b) Unshielded Twisted Pair  
+   c) Coaxial Cables  
+   d) Fiber Optic Cables
 
-   answer: A — TCP  
-   explanation: TCP sets up a connection with a handshake and guarantees ordered, error-checked delivery; UDP does neither.
+   answer: d — Fiber Optic Cables  
+   explanation: Optical fibre carries light and offers far more bandwidth than any copper medium.
 
-8. **Which layer of OSI determines the interface of the system with the user?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 218 (ET: N/A)]*  
-   A) Network  
-   B) Application  
-   C) Data-link  
-   D) Session
+8. **Which type of cable is used to connect the COM port of a host to the COM port of a router or switch?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 234 (ET: N/A)]*  
+   A) Crossover  
+   B) Straight through  
+   C) Rolled  
+   D) Shield twisted pair
 
-   answer: B — Application  
-   explanation: The application layer is the topmost layer and is where user programs interact with the network.
+   answer: C — Rolled  
+   explanation: A rollover (console) cable connects a PC's COM/serial port to the console port of a router or switch.
 
-9. **Congestion Control কোন layer-এ করা হয়?** *[BPSC Assistant Network Engineer 2019 compact it 196 (ET: N/A)]*  
-   A) Physical  
-   B) Data link  
-   C) Network  
-   D) Transport
+9. **Which type of cable is used to connect the COM port of a host to the COM port of a router or switch?** *[Sonali Bank Limited Assistant Programmer 2016 compact it 252 (ET: N/A)]*  
+   A) Crossover  
+   B) Straight-through  
+   C) Rolled  
+   D) Shielded twisted pair
 
-   answer: C — Network  
-   explanation: Congestion control belongs to the network layer, which decides how much traffic the subnet can carry (TCP adds its own control at transport).
+   answer: C — Rolled  
+   explanation: The rollover cable reverses all the pins and is the standard console cable for router and switch management.
 
-10. **Which is not work of Data link layer?** *[Bangladesh Bank Assistant Programmer 2016 compact it 244 (ET: N/A)]*  
-   A) Error control  
-   B) Adding MAC address  
-   C) Cabling  
-   D) None
+10. **Fiber optical cable is used for-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
+   A) LAN in an office  
+   B) telephone lines  
+   C) data connectivity among the branches of offices  
+   D) None of the above
 
-   answer: C — Cabling  
-   explanation: Cabling is physical layer work; the data link layer does framing, MAC addressing and error control.
+   answer: C — data connectivity among the branches of offices  
+   explanation: Fibre's high bandwidth and long reach without repeaters make it the choice for linking sites over distance.
 
-11. **In TCP/IP model, which one is not a valid layer?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 258 (ET: N/A)]*  
-   A) Application Layer  
-   B) Internet Layer  
-   C) Transport Layer  
-   D) Protocol Layer
+11. **Which of the following wiring standards would most likely be used to connect a single network node to a switch?** *[Pubali Bank Limited Officer (IT) 2012 compact it 263 (ET: N/A)]*  
+   a. Loopback  
+   b. Straight  
+   c. Rollover  
+   d. Crossover
 
-   answer: D — Protocol Layer  
-   explanation: TCP/IP has Application, Transport, Internet and Network Access layers — there is no "Protocol Layer".
+   answer: b — Straight  
+   explanation: Connecting unlike devices — a PC to a switch — uses a straight-through cable; crossover is for like devices.
 
-12. **The end-to-end delivery of the entire message is the responsibility of the ________ layer.** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)]*  
-   a. Network  
-   b. Transport  
-   c. Session  
-   d. Presentation
+12. **Which of the following WAN technologies requires fiber optics?** *[Pubali Bank Limited Officer (IT) 2012 compact it 263 (ET: N/A)]*  
+   a. POTS  
+   b. SONET  
+   c. ADSL  
+   d. PSTN
 
-   answer: b — Transport  
-   explanation: The transport layer takes responsibility for delivering the complete message from the source process to the destination process.
+   answer: b — SONET  
+   explanation: SONET is an optical carrier standard and runs only over fibre; POTS, ADSL and PSTN use copper.
 
-13. **Which of the following BEST explains the functions of OSI layer 4?** *[Pubali Bank Limited Officer (IT) 2012 compact it 265 (ET: N/A)]*  
-   a. Connecting hosts on the same segment  
-   b. Specifying signal timing and amplitude  
-   c. Reliable delivery of packets  
-   d. Routing packets across segments
+13. **Which of the following WAN technology types does not use an Ethernet cable as a medium for communication and is used for long distances?** *[Pubali Bank Limited Officer (IT) 2012 compact it 265 (ET: N/A)]*  
+   a. DSL  
+   b. WiMAX  
+   c. E3/T3  
+   d. ATM
 
-   answer: c — Reliable delivery of packets  
-   explanation: Layer 4 is transport, which handles segmentation, flow control, error recovery and reliable end-to-end delivery.
+   answer: b — WiMAX  
+   explanation: WiMAX is a wireless broadband technology for long distances, so it uses radio rather than any cable.
 
-14. **Which of the following transport protocols should be used to avoid retransmitting lost packets?** *[Pubali Bank Limited Officer (IT) 2012 compact it 266 (ET: N/A)]*  
-   a. UDP  
-   b. TCP  
-   c. ARP  
-   d. IGMP
+14. **Which of the following is strictly used to convert analog to digital signals?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*  
+   a. NIC  
+   b. Modem  
+   c. Repeater  
+   d. Hub
 
-   answer: a — UDP  
-   explanation: UDP does not acknowledge or retransmit, so lost packets are simply dropped — which suits voice and video.
+   answer: b — Modem  
+   explanation: A modem is the only listed device that converts between analog and digital signals; NIC, repeater and hub do not.
 
-15. **In Which layer basic packet filtering firewall works of OSI model?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*  
-   a. Layer 1  
-   b. Layer 3  
-   c. Layer 7  
-   d. Layer 4
+15. **Which small-form-factor fiber connector is commonly used in SFP/SFP+ transceivers?** *[AME 28-11-2026]*  
+   A) ST  
+   B) SC  
+   C) LC  
+   D) BNC
 
-   answer: b — Layer 3  
-   explanation: A basic packet filter inspects the IP header — source and destination addresses — which is the network layer.
+   answer: C — LC  
+   explanation: LC (Lucent Connector) is a small-form-factor fiber connector commonly used with SFP/SFP+ optics.
 
-16. **Which of the following OSI layers handles the routing of data across segments?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*  
-   a. Network  
-   b. Transport  
-   c. Session  
-   d. Data Link
+16. **Which connector is commonly used for a wired Ethernet network connection?** *[AME 28-11-2026]*  
+   A) VGA  
+   B) HDMI  
+   C) RJ-45  
+   D) PS/2
 
-   answer: a — Network  
-   explanation: The network layer chooses paths and forwards packets between different network segments.
+   answer: C — RJ-45  
+   explanation: An 8P8C connector commonly called RJ-45 is used for Ethernet twisted-pair cabling.
 
 ## Multiplexing & Data Rate (15)
 
@@ -2590,133 +2888,6 @@
 
    answer: C — 9600 bps  
    explanation: A standard analog voice-band telephone channel supports up to about 9600 bps with conventional modulation.
-
-## Physical Layer & Transmission Media (14)
-
-1. **অপটিক্যাল ফাইবারে আলোর কোন ঘটনাটি ঘটে?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
-   ক. প্রতিসরণ  
-   খ. বিচ্ছুরণ  
-   গ. অপবর্তন  
-   ঘ. অভ্যন্তরীণ প্রতিসরণ
-
-   answer: ঘ — অভ্যন্তরীণ প্রতিসরণ (পূর্ণ অভ্যন্তরীণ প্রতিফলন)  
-   explanation: Light stays inside the fibre core because it strikes the cladding beyond the critical angle and is totally internally reflected.
-
-2. **An optical fiber has a signal solid dielectric cylinder knowns as the core which is surrounded by a solid dielectric ______ is called?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
-   **Ans:** cladding
-
-   answer: cladding  
-   explanation: The cladding is the lower-refractive-index layer around the core that keeps the light trapped inside by total internal reflection.
-
-3. **অপটিক্যাল ফাইবার আলোর কোন নীতিতে কাজ করে?** *[BPSC Instructor 31.10.2022 compact it 68 (ET: N/A)]*  
-   (ক) প্রতিফলন  
-   (খ) প্রতিসরন  
-   (গ) অপবর্তন  
-   (ঘ) পূর্ণ অভ্যন্তরীণ প্রতিফলন  
-   **উত্তর: ঘ**
-
-   answer: ঘ — পূর্ণ অভ্যন্তরীণ প্রতিফলন  
-   explanation: Optical fibre works on total internal reflection at the core-cladding boundary.
-
-4. **Which of the following communication medium requires ‘line-of-sight’?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*  
-   (ক) Micro wave  
-   (খ) Fiber optic cable  
-   (গ) Twisted-pair cable  
-   (ঘ) Co-axial cable
-
-   answer: ক — Micro wave  
-   explanation: Terrestrial microwave travels in a straight beam, so the transmitting and receiving antennas must see each other.
-
-5. **Submarine ক্যাবল কয়টি?** *[BDCCL; Assistant Manager (Cloud) 14/10/2022 compact it 73 (ET: N/A)]*  
-   ক) ২  
-   খ) ৩  
-   গ) 8  
-   ঘ) ৬  
-   **Ans: ক**
-
-   answer: ক — ২  
-   explanation: At the time of the exam Bangladesh was connected by two submarine cables, SEA-ME-WE 4 and SEA-ME-WE 5.
-
-6. **Which is the disadvantage of Optical Fiber?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 130 (ET: N/A)], [Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 177 (ET: N/A)]*  
-   a) Resistance to corrosive materials  
-   b) Greater immunity to tapping  
-   c) Unidirectional light propagation  
-   d) None of these
-
-   answer: c — Unidirectional light propagation  
-   explanation: Light travels one way in a fibre, so two-way communication needs two fibres or two wavelengths — that is a drawback, while corrosion resistance and tap immunity are advantages.
-
-7. **Which one of the following have higher bandwidth?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 177 (ET: N/A)]*  
-   a) Shielded Twisted Pair  
-   b) Unshielded Twisted Pair  
-   c) Coaxial Cables  
-   d) Fiber Optic Cables
-
-   answer: d — Fiber Optic Cables  
-   explanation: Optical fibre carries light and offers far more bandwidth than any copper medium.
-
-8. **Which type of cable is used to connect the COM port of a host to the COM port of a router or switch?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 234 (ET: N/A)]*  
-   A) Crossover  
-   B) Straight through  
-   C) Rolled  
-   D) Shield twisted pair
-
-   answer: C — Rolled  
-   explanation: A rollover (console) cable connects a PC's COM/serial port to the console port of a router or switch.
-
-9. **Which type of cable is used to connect the COM port of a host to the COM port of a router or switch?** *[Sonali Bank Limited Assistant Programmer 2016 compact it 252 (ET: N/A)]*  
-   A) Crossover  
-   B) Straight-through  
-   C) Rolled  
-   D) Shielded twisted pair
-
-   answer: C — Rolled  
-   explanation: The rollover cable reverses all the pins and is the standard console cable for router and switch management.
-
-10. **Fiber optical cable is used for-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
-   A) LAN in an office  
-   B) telephone lines  
-   C) data connectivity among the branches of offices  
-   D) None of the above
-
-   answer: C — data connectivity among the branches of offices  
-   explanation: Fibre's high bandwidth and long reach without repeaters make it the choice for linking sites over distance.
-
-11. **Which of the following wiring standards would most likely be used to connect a single network node to a switch?** *[Pubali Bank Limited Officer (IT) 2012 compact it 263 (ET: N/A)]*  
-   a. Loopback  
-   b. Straight  
-   c. Rollover  
-   d. Crossover
-
-   answer: b — Straight  
-   explanation: Connecting unlike devices — a PC to a switch — uses a straight-through cable; crossover is for like devices.
-
-12. **Which of the following WAN technologies requires fiber optics?** *[Pubali Bank Limited Officer (IT) 2012 compact it 263 (ET: N/A)]*  
-   a. POTS  
-   b. SONET  
-   c. ADSL  
-   d. PSTN
-
-   answer: b — SONET  
-   explanation: SONET is an optical carrier standard and runs only over fibre; POTS, ADSL and PSTN use copper.
-
-13. **Which of the following WAN technology types does not use an Ethernet cable as a medium for communication and is used for long distances?** *[Pubali Bank Limited Officer (IT) 2012 compact it 265 (ET: N/A)]*  
-   a. DSL  
-   b. WiMAX  
-   c. E3/T3  
-   d. ATM
-
-   answer: b — WiMAX  
-   explanation: WiMAX is a wireless broadband technology for long distances, so it uses radio rather than any cable.
-
-14. **Which of the following is strictly used to convert analog to digital signals?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*  
-   a. NIC  
-   b. Modem  
-   c. Repeater  
-   d. Hub
-
-   answer: b — Modem  
-   explanation: A modem is the only listed device that converts between analog and digital signals; NIC, repeater and hub do not.
 
 ## IPv6 Addressing (13)
 

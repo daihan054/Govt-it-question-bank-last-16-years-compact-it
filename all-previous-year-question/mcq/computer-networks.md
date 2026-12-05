@@ -1,18 +1,18 @@
 <!-- TOC START -->
-**Table of Contents** — 13 subtopics · 322 questions
+**Table of Contents** — 13 subtopics · 341 questions
 
-- [Networking Fundamentals & Terminology (75)](#networking-fundamentals--terminology-75)
-  - [Core Networking Concepts & Protocols (56)](#core-networking-concepts--protocols-56)
-  - [Network Types & Topology (9)](#network-types--topology-9)
+- [Networking Fundamentals & Terminology (80)](#networking-fundamentals--terminology-80)
+  - [Core Networking Concepts & Protocols (61)](#core-networking-concepts--protocols-61)
   - [Off-topic / Misplaced Content (10)](#off-topic--misplaced-content-10)
-- [Application Layer Protocols (60)](#application-layer-protocols-60)
-- [Network Devices & Configuration (38)](#network-devices--configuration-38)
-- [Subnetting & IP Addressing (33)](#subnetting--ip-addressing-33)
+  - [Network Types & Topology (9)](#network-types--topology-9)
+- [Application Layer Protocols (68)](#application-layer-protocols-68)
+- [Network Devices & Configuration (39)](#network-devices--configuration-39)
+- [Subnetting & IP Addressing (35)](#subnetting--ip-addressing-35)
 - [Wireless & Mobile Communication (23)](#wireless--mobile-communication-23)
+- [OSI & TCP-IP Model (17)](#osi--tcp-ip-model-17)
 - [Data Transmission & Modes (16)](#data-transmission--modes-16)
-- [OSI & TCP-IP Model (16)](#osi--tcp-ip-model-16)
+- [Physical Layer & Transmission Media (16)](#physical-layer--transmission-media-16)
 - [Multiplexing & Data Rate (15)](#multiplexing--data-rate-15)
-- [Physical Layer & Transmission Media (14)](#physical-layer--transmission-media-14)
 - [IPv6 Addressing (13)](#ipv6-addressing-13)
 - [Routing Protocols (13)](#routing-protocols-13)
 - [Error Detection & Correction (3)](#error-detection--correction-3)
@@ -22,9 +22,9 @@
 
 ---
 
-## Networking Fundamentals & Terminology (75)
+## Networking Fundamentals & Terminology (80)
 
-### Core Networking Concepts & Protocols (56)
+### Core Networking Concepts & Protocols (61)
 
 1. **Set of rules is called _____** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*  
    a) domain  
@@ -375,61 +375,35 @@
    (c) Performance  
    (d) Security
 
-### Network Types & Topology (9)
+57. **Which command is commonly used to test network connectivity between two hosts?** *[AME 28-11-2026]*  
+   A) format  
+   B) ping  
+   C) chkdsk  
+   D) netstat
 
-1. **What type of network provides access to the regional service providers and typically span distances greater than 100 miles?** *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*  
-   A) LAN  
-   B) MAN  
-   C) WAN  
-   D) WLAN
+58. **Which Windows command displays the current IP configuration?** *[AME 28-11-2026]*  
+   A) net user  
+   B) ipconfig  
+   C) diskpart  
+   D) ping
 
-2. **Which one is an example of hybrid network?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 199 (ET: IBA)]*  
-   A. LAN  
-   B. RAN  
-   C. WAN  
-   D. TAN
+59. **Which Windows command displays active network connections and listening ports?** *[AME 28-11-2026]*  
+   A) dir  
+   B) copy  
+   C) netstat  
+   D) cls
 
-3. **Which one of the following is a private network based on public network?** *[BPSC Assistant Maintenance Engineer 2019 compact it 193 (ET: N/A)]*  
-   (a) Local Area Network  
-   (b) Virtual Private Network  
-   (c) Storage Area Network  
-   (d) Enterprise Private Network
+60. **Which protocol resolves an IPv4 address to a MAC address on a local network?** *[AME 28-11-2026]*  
+   A) DNS  
+   B) ARP  
+   C) DHCP  
+   D) Default gateway
 
-4. **Extranet allows-** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 239 (ET: N/A)]*  
-   A) insiders only  
-   B) authorized outsides only  
-   C) all outside  
-   D) both inside and authentic outsides
-
-5. **Distributed Queue Dual Bus is a standard for------** *[Combined Bank Maintenance Engineer 2018 compact it 228 (ET: N/A)]*  
-   A) MAN  
-   B) LAN  
-   C) WAN  
-   D) Wireless LAN
-
-6. **Distributed Queue Dual Bus is a standard for-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
-   A) MAN  
-   B) WAN  
-   C) Wireless LAN  
-   D) PAN
-
-7. **A network that requires human intervention of route signals is called a-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
-   A) T-switched network  
-   B) Bus network  
-   C) Ring network  
-   D) Star network
-
-8. **A communication network which is used by large organizations over regional, national or global area is called-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
-   A) LAN  
-   B) WAN  
-   C) MAN  
-   D) Intranet
-
-9. **Whole network will break if node is defect in which network topology?** *[Bangladesh Bank Assistant Programmer 2016 compact it 245 (ET: N/A)]*  
-   A) Star  
-   B) Bus  
-   C) Mesh  
-   D) Hybrid
+61. **Which protocol is used by the ping utility to test network reachability?** *[AME 28-11-2026]*  
+   A) FTP  
+   B) HTTP  
+   C) ICMP  
+   D) SMTP
 
 ### Off-topic / Misplaced Content (10)
 
@@ -499,7 +473,63 @@
    ix. What is the hardest substance available on earth?  
    x. As per the declaration of the government, Bangladesh will turn into ‘Smart Bangladesh’ by which year?
 
-## Application Layer Protocols (60)
+### Network Types & Topology (9)
+
+1. **What type of network provides access to the regional service providers and typically span distances greater than 100 miles?** *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*  
+   A) LAN  
+   B) MAN  
+   C) WAN  
+   D) WLAN
+
+2. **Which one is an example of hybrid network?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 199 (ET: IBA)]*  
+   A. LAN  
+   B. RAN  
+   C. WAN  
+   D. TAN
+
+3. **Which one of the following is a private network based on public network?** *[BPSC Assistant Maintenance Engineer 2019 compact it 193 (ET: N/A)]*  
+   (a) Local Area Network  
+   (b) Virtual Private Network  
+   (c) Storage Area Network  
+   (d) Enterprise Private Network
+
+4. **Extranet allows-** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 239 (ET: N/A)]*  
+   A) insiders only  
+   B) authorized outsides only  
+   C) all outside  
+   D) both inside and authentic outsides
+
+5. **Distributed Queue Dual Bus is a standard for------** *[Combined Bank Maintenance Engineer 2018 compact it 228 (ET: N/A)]*  
+   A) MAN  
+   B) LAN  
+   C) WAN  
+   D) Wireless LAN
+
+6. **Distributed Queue Dual Bus is a standard for-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
+   A) MAN  
+   B) WAN  
+   C) Wireless LAN  
+   D) PAN
+
+7. **A network that requires human intervention of route signals is called a-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
+   A) T-switched network  
+   B) Bus network  
+   C) Ring network  
+   D) Star network
+
+8. **A communication network which is used by large organizations over regional, national or global area is called-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
+   A) LAN  
+   B) WAN  
+   C) MAN  
+   D) Intranet
+
+9. **Whole network will break if node is defect in which network topology?** *[Bangladesh Bank Assistant Programmer 2016 compact it 245 (ET: N/A)]*  
+   A) Star  
+   B) Bus  
+   C) Mesh  
+   D) Hybrid
+
+## Application Layer Protocols (68)
 
 1. **Expansion of FTP is _____** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*  
    a) Fine Transfer Protocol  
@@ -865,7 +895,55 @@
    গ) SMTP  
    ঘ) POP3
 
-## Network Devices & Configuration (38)
+61. **What is the default port number of HTTPS?** *[AME 28-11-2026]*  
+   A) 22  
+   B) 80  
+   C) 443  
+   D) 25
+
+62. **Which protocol automatically assigns IP addresses to network devices?** *[AME 28-11-2026]*  
+   A) DNS  
+   B) DHCP  
+   C) SMTP  
+   D) FTP
+
+63. **Which protocol translates domain names into IP addresses?** *[AME 28-11-2026]*  
+   A) FTP  
+   B) DNS  
+   C) SNMP  
+   D) SSH
+
+64. **Which protocol is commonly used to securely access and manage a remote Linux server?** *[AME 28-11-2026]*  
+   A) Telnet  
+   B) FTP  
+   C) SSH  
+   D) HTTP
+
+65. **Which protocol is used to retrieve email from a mail server?** *[AME 28-11-2026]*  
+   A) SMTP  
+   B) POP3  
+   C) ARP  
+   D) DHCP
+
+66. **Which port is used by DNS by default?** *[AME 28-11-2026]*  
+   A) 25  
+   B) 80  
+   C) 53  
+   D) 110
+
+67. **Which protocol is commonly used to synchronize network device clocks?** *[AME 28-11-2026]*  
+   A) SMTP  
+   B) LDAP  
+   C) NTP  
+   D) TFTP
+
+68. **Which protocol provides directory access and is commonly used with centralized authentication services?** *[AME 28-11-2026]*  
+   A) DHCP  
+   B) DNS  
+   C) LDAP  
+   D) SMTP
+
+## Network Devices & Configuration (39)
 
 1. **Which command loads a new version of the Cisco IOS into a router** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 24 (ET: BIBM)]*  
    a) copy flash ftp  
@@ -1120,7 +1198,13 @@
    c. dig  
    d. nbtstat
 
-## Subnetting & IP Addressing (33)
+39. **Which device regenerates network signals to extend a transmission distance?** *[AME 28-11-2026]*  
+   A) Router  
+   B) Firewall  
+   C) Repeater  
+   D) Gateway
+
+## Subnetting & IP Addressing (35)
 
 1. **An IP address is given 192.168.3.0, need to 254 useable host. What is the CIDR value and subnet mask?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxii (ET: DU)]*  
    a) 255.255.255.0  
@@ -1331,6 +1415,18 @@
    c. 255.255.255.0  
    d. 255.255.255.240
 
+34. **How many usable host addresses are available in a conventional IPv4 /27 subnet?** *[AME 28-11-2026]*  
+   A) 14  
+   B) 30  
+   C) 32  
+   D) 62
+
+35. **Which IPv4 address belongs to a private IP address range?** *[AME 28-11-2026]*  
+   A) 8.8.8.8  
+   B) 172.20.10.5  
+   C) 203.0.113.10  
+   D) 1.1.1.1
+
 ## Wireless & Mobile Communication (23)
 
 1. **Bluetooth is a type of radio wave information transmission system that is good for about-** *[Combined Bank Officer (IT) 04.10.2024 compact it 17 (ET: BIBM)]*  
@@ -1469,6 +1565,110 @@
    c. LED source  
    d. Radio waves
 
+## OSI & TCP-IP Model (17)
+
+1. **Which of the following pairs is an example of transport layer protocols of the OSI model?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 43 (ET: N/A)]*  
+   (ক) IP, ICMP  
+   (খ) ARP, IP  
+   (গ) TCP, IP  
+   (ঘ) UDP, TCP
+
+2. **TCP দিয়ে কোনটি বোঝানো হয়?** *[BCIC Assistant Programmer 2022 compact it 61 (ET: BUET)]*  
+   (ক) প্রোগ্রাম  
+   (খ) প্রোটোকল  
+   (গ) প্রোগ্রামিং  
+   (ঘ) ফ্লোচার্ট
+
+3. **Major function of a transport layer in the OSI model is to perform** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 105 (ET: N/A)]*  
+   (a) Peer to peer message encryption  
+   (b) Node to node message delivery  
+   (c) Transparent transfer of data between end users  
+   (d) None of the above
+
+4. **In the diagram shown below. L1 is an Ethernet LAN and L2 is a Token-Ring LAN. An IP packet originates from sender S and traverses to R, as shown. The link within each ISP, and across two ISPs, are all point to point optical links. The initial value of TTL is 32. The maximum possible value of TTL field when R receives the datagram is-** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 76 (ET: N/A)]*  
+   a. 25  
+   b. 24  
+   c. 26  
+   d. 28
+
+5. **Assume that Source S and Destination D are connected through an intermediate router R. How many times a packet has to visit the network layer and data link layer during a transmission from S to D?** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 79 (ET: N/A)]*  
+   a. Network layer -4 times, Data link layer -4 times  
+   b. Network layer -4 times, Data link layer -6 times  
+   c. Network layer -2 times, Data link layer -4 times  
+   d. Network layer -3 times, Data link layer -4 times
+
+6. **Open System Interconnection (OSI) model has ________ layer.** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 160 (ET: N/A)]*  
+   A) 6  
+   B) 5  
+   C) 9  
+   D) 7
+
+7. **________ Provides a connection oriented reliable service for sending message.** *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*  
+   A) TCP  
+   B) IP  
+   C) UDP  
+   D) None of these
+
+8. **Which layer of OSI determines the interface of the system with the user?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 218 (ET: N/A)]*  
+   A) Network  
+   B) Application  
+   C) Data-link  
+   D) Session
+
+9. **Congestion Control কোন layer-এ করা হয়?** *[BPSC Assistant Network Engineer 2019 compact it 196 (ET: N/A)]*  
+   A) Physical  
+   B) Data link  
+   C) Network  
+   D) Transport
+
+10. **Which is not work of Data link layer?** *[Bangladesh Bank Assistant Programmer 2016 compact it 244 (ET: N/A)]*  
+   A) Error control  
+   B) Adding MAC address  
+   C) Cabling  
+   D) None
+
+11. **In TCP/IP model, which one is not a valid layer?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 258 (ET: N/A)]*  
+   A) Application Layer  
+   B) Internet Layer  
+   C) Transport Layer  
+   D) Protocol Layer
+
+12. **The end-to-end delivery of the entire message is the responsibility of the ________ layer.** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)]*  
+   a. Network  
+   b. Transport  
+   c. Session  
+   d. Presentation
+
+13. **Which of the following BEST explains the functions of OSI layer 4?** *[Pubali Bank Limited Officer (IT) 2012 compact it 265 (ET: N/A)]*  
+   a. Connecting hosts on the same segment  
+   b. Specifying signal timing and amplitude  
+   c. Reliable delivery of packets  
+   d. Routing packets across segments
+
+14. **Which of the following transport protocols should be used to avoid retransmitting lost packets?** *[Pubali Bank Limited Officer (IT) 2012 compact it 266 (ET: N/A)]*  
+   a. UDP  
+   b. TCP  
+   c. ARP  
+   d. IGMP
+
+15. **In Which layer basic packet filtering firewall works of OSI model?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*  
+   a. Layer 1  
+   b. Layer 3  
+   c. Layer 7  
+   d. Layer 4
+
+16. **Which of the following OSI layers handles the routing of data across segments?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*  
+   a. Network  
+   b. Transport  
+   c. Session  
+   d. Data Link
+
+17. **Which OSI layer is responsible for logical addressing and routing?** *[AME 28-11-2026]*  
+   A) Data Link layer  
+   B) Network layer  
+   C) Transport layer  
+   D) Session layer
+
 ## Data Transmission & Modes (16)
 
 1. **Communication between a computer and a keyboard involves ______ transmission.** *[NPCBL Executive Trainee (Software) 2023 compact it 39 (ET: N/A)]*  
@@ -1567,103 +1767,102 @@
    c. Transmitter, link and receiver  
    d. Source, link and detector
 
-## OSI & TCP-IP Model (16)
+## Physical Layer & Transmission Media (16)
 
-1. **Which of the following pairs is an example of transport layer protocols of the OSI model?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 43 (ET: N/A)]*  
-   (ক) IP, ICMP  
-   (খ) ARP, IP  
-   (গ) TCP, IP  
-   (ঘ) UDP, TCP
+1. **অপটিক্যাল ফাইবারে আলোর কোন ঘটনাটি ঘটে?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
+   ক. প্রতিসরণ  
+   খ. বিচ্ছুরণ  
+   গ. অপবর্তন  
+   ঘ. অভ্যন্তরীণ প্রতিসরণ
 
-2. **TCP দিয়ে কোনটি বোঝানো হয়?** *[BCIC Assistant Programmer 2022 compact it 61 (ET: BUET)]*  
-   (ক) প্রোগ্রাম  
-   (খ) প্রোটোকল  
-   (গ) প্রোগ্রামিং  
-   (ঘ) ফ্লোচার্ট
+2. **An optical fiber has a signal solid dielectric cylinder knowns as the core which is surrounded by a solid dielectric ______ is called?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
+   **Ans:** cladding
 
-3. **Major function of a transport layer in the OSI model is to perform** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 105 (ET: N/A)]*  
-   (a) Peer to peer message encryption  
-   (b) Node to node message delivery  
-   (c) Transparent transfer of data between end users  
-   (d) None of the above
+3. **অপটিক্যাল ফাইবার আলোর কোন নীতিতে কাজ করে?** *[BPSC Instructor 31.10.2022 compact it 68 (ET: N/A)]*  
+   (ক) প্রতিফলন  
+   (খ) প্রতিসরন  
+   (গ) অপবর্তন  
+   (ঘ) পূর্ণ অভ্যন্তরীণ প্রতিফলন  
+   **উত্তর: ঘ**
 
-4. **In the diagram shown below. L1 is an Ethernet LAN and L2 is a Token-Ring LAN. An IP packet originates from sender S and traverses to R, as shown. The link within each ISP, and across two ISPs, are all point to point optical links. The initial value of TTL is 32. The maximum possible value of TTL field when R receives the datagram is-** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 76 (ET: N/A)]*  
-   a. 25  
-   b. 24  
-   c. 26  
-   d. 28
+4. **Which of the following communication medium requires ‘line-of-sight’?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*  
+   (ক) Micro wate  
+   (খ) Fiber optic cable  
+   (গ) Twisted-pair cable  
+   (ঘ) Co-axial cable
 
-5. **Assume that Source S and Destination D are connected through an intermediate router R. How many times a packet has to visit the network layer and data link layer during a transmission from S to D?** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 79 (ET: N/A)]*  
-   a. Network layer -4 times, Data link layer -4 times  
-   b. Network layer -4 times, Data link layer -6 times  
-   c. Network layer -2 times, Data link layer -4 times  
-   d. Network layer -3 times, Data link layer -4 times
+5. **Submarine ক্যাবল কয়টি?** *[BDCCL; Assistant Manager (Cloud) 14/10/2022 compact it 73 (ET: N/A)]*  
+   ক) ২  
+   খ) ৩  
+   গ) 8  
+   ঘ) ৬  
+   **Ans: ক**
 
-6. **Open System Interconnection (OSI) model has ________ layer.** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 160 (ET: N/A)]*  
-   A) 6  
-   B) 5  
-   C) 9  
-   D) 7
+6. **Which is the disadvantage of Optical Fiber?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 130 (ET: N/A)], [Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 177 (ET: N/A)]*  
+   a) Resistance to corrosive materials  
+   b) Greater immunity to tapping  
+   c) Unidirectional light propagation  
+   d) None of these
 
-7. **________ Provides a connection oriented reliable service for sending message.** *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*  
-   A) TCP  
-   B) IP  
-   C) UDP  
-   D) None of these
+7. **Which one of the following have higher bandwidth?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 177 (ET: N/A)]*  
+   a) Shielded Twisted Pair  
+   b) Unshielded Twisted Pair  
+   c) Coaxial Cables  
+   d) Fiber Optic Cables
 
-8. **Which layer of OSI determines the interface of the system with the user?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 218 (ET: N/A)]*  
-   A) Network  
-   B) Application  
-   C) Data-link  
-   D) Session
+8. **Which type of cable is used to connect the COM port of a host to the COM port of a router or switch?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 234 (ET: N/A)]*  
+   A) Crossover  
+   B) Straight through  
+   C) Rolled  
+   D) Shield twisted pair
 
-9. **Congestion Control কোন layer-এ করা হয়?** *[BPSC Assistant Network Engineer 2019 compact it 196 (ET: N/A)]*  
-   A) Physical  
-   B) Data link  
-   C) Network  
-   D) Transport
+9. **Which type of cable is used to connect the COM port of a host to the COM port of a router or switch?** *[Sonali Bank Limited Assistant Programmer 2016 compact it 252 (ET: N/A)]*  
+   A) Crossover  
+   B) Straight-through  
+   C) Rolled  
+   D) Shielded twisted pair
 
-10. **Which is not work of Data link layer?** *[Bangladesh Bank Assistant Programmer 2016 compact it 244 (ET: N/A)]*  
-   A) Error control  
-   B) Adding MAC address  
-   C) Cabling  
-   D) None
+10. **Fiber optical cable is used for-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
+   A) LAN in an office  
+   B) telephone lines  
+   C) data connectivity among the branches of offices  
+   D) None of the above
 
-11. **In TCP/IP model, which one is not a valid layer?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 258 (ET: N/A)]*  
-   A) Application Layer  
-   B) Internet Layer  
-   C) Transport Layer  
-   D) Protocol Layer
+11. **Which of the following wiring standards would most likely be used to connect a single network node to a switch?** *[Pubali Bank Limited Officer (IT) 2012 compact it 263 (ET: N/A)]*  
+   a. Loopback  
+   b. Straight  
+   c. Rollover  
+   d. Crossover
 
-12. **The end-to-end delivery of the entire message is the responsibility of the ________ layer.** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)]*  
-   a. Network  
-   b. Transport  
-   c. Session  
-   d. Presentation
+12. **Which of the following WAN technologies requires fiber optics?** *[Pubali Bank Limited Officer (IT) 2012 compact it 263 (ET: N/A)]*  
+   a. POTS  
+   b. SONET  
+   c. ADSL  
+   d. PSTN
 
-13. **Which of the following BEST explains the functions of OSI layer 4?** *[Pubali Bank Limited Officer (IT) 2012 compact it 265 (ET: N/A)]*  
-   a. Connecting hosts on the same segment  
-   b. Specifying signal timing and amplitude  
-   c. Reliable delivery of packets  
-   d. Routing packets across segments
+13. **Which of the following WAN technology types does not use an Ethernet cable as a medium for communication and is used for long distances?** *[Pubali Bank Limited Officer (IT) 2012 compact it 265 (ET: N/A)]*  
+   a. DSL  
+   b. WiMAX  
+   c. E3/T3  
+   d. ATM
 
-14. **Which of the following transport protocols should be used to avoid retransmitting lost packets?** *[Pubali Bank Limited Officer (IT) 2012 compact it 266 (ET: N/A)]*  
-   a. UDP  
-   b. TCP  
-   c. ARP  
-   d. IGMP
+14. **Which of the following is strictly used to convert analog to digital signals?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*  
+   a. NIC  
+   b. Modem  
+   c. Repeater  
+   d. Hub
 
-15. **In Which layer basic packet filtering firewall works of OSI model?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*  
-   a. Layer 1  
-   b. Layer 3  
-   c. Layer 7  
-   d. Layer 4
+15. **Which small-form-factor fiber connector is commonly used in SFP/SFP+ transceivers?** *[AME 28-11-2026]*  
+   A) ST  
+   B) SC  
+   C) LC  
+   D) BNC
 
-16. **Which of the following OSI layers handles the routing of data across segments?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*  
-   a. Network  
-   b. Transport  
-   c. Session  
-   d. Data Link
+16. **Which connector is commonly used for a wired Ethernet network connection?** *[AME 28-11-2026]*  
+   A) VGA  
+   B) HDMI  
+   C) RJ-45  
+   D) PS/2
 
 ## Multiplexing & Data Rate (15)
 
@@ -1756,91 +1955,6 @@
    B) 6900 kbps  
    C) 9600 bps  
    D) 9600 kbps
-
-## Physical Layer & Transmission Media (14)
-
-1. **অপটিক্যাল ফাইবারে আলোর কোন ঘটনাটি ঘটে?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
-   ক. প্রতিসরণ  
-   খ. বিচ্ছুরণ  
-   গ. অপবর্তন  
-   ঘ. অভ্যন্তরীণ প্রতিসরণ
-
-2. **An optical fiber has a signal solid dielectric cylinder knowns as the core which is surrounded by a solid dielectric ______ is called?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
-   **Ans:** cladding
-
-3. **অপটিক্যাল ফাইবার আলোর কোন নীতিতে কাজ করে?** *[BPSC Instructor 31.10.2022 compact it 68 (ET: N/A)]*  
-   (ক) প্রতিফলন  
-   (খ) প্রতিসরন  
-   (গ) অপবর্তন  
-   (ঘ) পূর্ণ অভ্যন্তরীণ প্রতিফলন  
-   **উত্তর: ঘ**
-
-4. **Which of the following communication medium requires ‘line-of-sight’?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*  
-   (ক) Micro wate  
-   (খ) Fiber optic cable  
-   (গ) Twisted-pair cable  
-   (ঘ) Co-axial cable
-
-5. **Submarine ক্যাবল কয়টি?** *[BDCCL; Assistant Manager (Cloud) 14/10/2022 compact it 73 (ET: N/A)]*  
-   ক) ২  
-   খ) ৩  
-   গ) 8  
-   ঘ) ৬  
-   **Ans: ক**
-
-6. **Which is the disadvantage of Optical Fiber?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 130 (ET: N/A)], [Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 177 (ET: N/A)]*  
-   a) Resistance to corrosive materials  
-   b) Greater immunity to tapping  
-   c) Unidirectional light propagation  
-   d) None of these
-
-7. **Which one of the following have higher bandwidth?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 177 (ET: N/A)]*  
-   a) Shielded Twisted Pair  
-   b) Unshielded Twisted Pair  
-   c) Coaxial Cables  
-   d) Fiber Optic Cables
-
-8. **Which type of cable is used to connect the COM port of a host to the COM port of a router or switch?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 234 (ET: N/A)]*  
-   A) Crossover  
-   B) Straight through  
-   C) Rolled  
-   D) Shield twisted pair
-
-9. **Which type of cable is used to connect the COM port of a host to the COM port of a router or switch?** *[Sonali Bank Limited Assistant Programmer 2016 compact it 252 (ET: N/A)]*  
-   A) Crossover  
-   B) Straight-through  
-   C) Rolled  
-   D) Shielded twisted pair
-
-10. **Fiber optical cable is used for-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
-   A) LAN in an office  
-   B) telephone lines  
-   C) data connectivity among the branches of offices  
-   D) None of the above
-
-11. **Which of the following wiring standards would most likely be used to connect a single network node to a switch?** *[Pubali Bank Limited Officer (IT) 2012 compact it 263 (ET: N/A)]*  
-   a. Loopback  
-   b. Straight  
-   c. Rollover  
-   d. Crossover
-
-12. **Which of the following WAN technologies requires fiber optics?** *[Pubali Bank Limited Officer (IT) 2012 compact it 263 (ET: N/A)]*  
-   a. POTS  
-   b. SONET  
-   c. ADSL  
-   d. PSTN
-
-13. **Which of the following WAN technology types does not use an Ethernet cable as a medium for communication and is used for long distances?** *[Pubali Bank Limited Officer (IT) 2012 compact it 265 (ET: N/A)]*  
-   a. DSL  
-   b. WiMAX  
-   c. E3/T3  
-   d. ATM
-
-14. **Which of the following is strictly used to convert analog to digital signals?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*  
-   a. NIC  
-   b. Modem  
-   c. Repeater  
-   d. Hub
 
 ## IPv6 Addressing (13)
 

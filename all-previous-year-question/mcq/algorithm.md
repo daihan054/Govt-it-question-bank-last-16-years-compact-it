@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 73 questions
+**Table of Contents** — 6 subtopics · 74 questions
 
 - [Sorting Algorithms (20)](#sorting-algorithms-20)
   - [Sorting Algorithms (19)](#sorting-algorithms-19)
   - [Off-topic / Misplaced (Data Compression) (1)](#off-topic--misplaced-data-compression-1)
 - [Searching Algorithms (20)](#searching-algorithms-20)
-- [Graph Algorithms (13)](#graph-algorithms-13)
+- [Graph Algorithms (14)](#graph-algorithms-14)
 - [Algorithm Design Paradigms (9)](#algorithm-design-paradigms-9)
   - [Algorithm Design Paradigms (5)](#algorithm-design-paradigms-5)
   - [Algorithm Fundamentals & Definition (4)](#algorithm-fundamentals--definition-4)
@@ -264,7 +264,7 @@
    গ) 1234321  
    ঘ) 1024
 
-## Graph Algorithms (13)
+## Graph Algorithms (14)
 
 1. **What is the maximum number of possible nonzero values in an adjacency matrix of a simple graph with n vertices?** *[NPCBL Executive Trainee (Software) 2023 compact it 38 (ET: N/A)]*  
    (a) n(n-1)/2  
@@ -354,6 +354,12 @@
    B) Number of vertices incident with the Vertex  
    C) Number of Vertices Adjacent to The Vertex  
    D) Number of edges incident to the vertex of the graph
+
+14. **Which algorithm explores a graph level by level?** *[AME 28-11-2026]*  
+   A) DFS  
+   B) BFS  
+   C) Greedy search  
+   D) Backtracking
 
 ## Algorithm Design Paradigms (9)
 
@@ -484,4 +490,3 @@
    খ) O(n^2)  
    গ) O(\log n)  
    ঘ) O(1)
-

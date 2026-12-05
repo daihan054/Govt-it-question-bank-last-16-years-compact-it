@@ -1,26 +1,26 @@
 <!-- TOC START -->
-**Table of Contents** — 5 subtopics · 85 questions
+**Table of Contents** — 5 subtopics · 90 questions
 
-- [CPU & Registers (35)](#cpu--registers-35)
-  - [CPU Architecture, ALU & Registers (22)](#cpu-architecture-alu--registers-22)
-  - [Bus Architecture & Interfaces (8)](#bus-architecture--interfaces-8)
+- [CPU & Registers (37)](#cpu--registers-37)
+  - [CPU Architecture, ALU & Registers (23)](#cpu-architecture-alu--registers-23)
+  - [Bus Architecture & Interfaces (9)](#bus-architecture--interfaces-9)
   - [Processor Generations & RISC vs CISC (5)](#processor-generations--risc-vs-cisc-5)
-- [Memory Hierarchy (28)](#memory-hierarchy-28)
-  - [Memory Hierarchy (26)](#memory-hierarchy-26)
+- [Memory Hierarchy (29)](#memory-hierarchy-29)
+  - [Memory Hierarchy (27)](#memory-hierarchy-27)
   - [Off-topic / Misplaced Questions (2)](#off-topic--misplaced-questions-2)
 - [Secondary Storage (HDD & Disk Organization) (13)](#secondary-storage-hdd--disk-organization-13)
   - [Secondary Storage (HDD & Disk Organization) (12)](#secondary-storage-hdd--disk-organization-12)
   - [Off-topic / Misplaced Questions (1)](#off-topic--misplaced-questions-1)
-- [RAID & Storage Architecture (5)](#raid--storage-architecture-5)
+- [RAID & Storage Architecture (7)](#raid--storage-architecture-7)
 - [Assembly Language & Machine Code (4)](#assembly-language--machine-code-4)
 
 <!-- TOC END -->
 
 ---
 
-## CPU & Registers (35)
+## CPU & Registers (37)
 
-### CPU Architecture, ALU & Registers (22)
+### CPU Architecture, ALU & Registers (23)
 
 1. **Which of the following is temporary storage used to hold data that is used for arithmetic and logical operations and storing its results?** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*  
    (a) ALU  
@@ -154,7 +154,13 @@
    C) Performs arithmetic/logic function  
    D) None of the above
 
-### Bus Architecture & Interfaces (8)
+23. **Which technology allows a processor to execute multiple threads simultaneously within one physical core?** *[AME 28-11-2026]*  
+   A) RAID  
+   B) Hyper-Threading  
+   C) Virtual memory  
+   D) Overclocking
+
+### Bus Architecture & Interfaces (9)
 
 1. **The address bus flow in——** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 128 (ET: N/A)]*  
    a) Unidirectional  
@@ -204,6 +210,12 @@
    C) Memory bus  
    D) SCSI bus
 
+9. **Which bus is primarily used to connect high-speed expansion devices such as GPUs?** *[AME 28-11-2026]*  
+   A) SATA  
+   B) USB  
+   C) PCIe  
+   D) IDE
+
 ### Processor Generations & RISC vs CISC (5)
 
 1. **Which one is the 7$^{th}$ Generation intel processor?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 158 (ET: N/A)]*  
@@ -236,9 +248,9 @@
    c. at same speed  
    d. none
 
-## Memory Hierarchy (28)
+## Memory Hierarchy (29)
 
-### Memory Hierarchy (26)
+### Memory Hierarchy (27)
 
 1. **Considering computer memory speed, which one is correct order from highest to lowest?** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*  
    (a) RAM>Cache>Register SSD HDD  
@@ -396,6 +408,12 @@
    C) Rom  
    D) RAM
 
+27. **Which memory type is commonly used in servers to detect and correct memory errors?** *[AME 28-11-2026]*  
+   A) SRAM  
+   B) SDRAM  
+   C) ECC RAM  
+   D) VRAM
+
 ### Off-topic / Misplaced Questions (2)
 
 1. **What is the typical speed of USB version 3.0?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 102 (ET: N/A)]*  
@@ -494,7 +512,7 @@
    C) Parity unit  
    D) Semiconductor
 
-## RAID & Storage Architecture (5)
+## RAID & Storage Architecture (7)
 
 1. **Which RAID level creates a mirror of all disks for storing data?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 126 (ET: N/A)]*  
    a) RAID Level 0  
@@ -525,6 +543,18 @@
    b) RAID 1+0  
    c) RAID 01  
    d) RAID 10
+
+6. **Which RAID level provides fault tolerance through disk mirroring without parity?** *[AME 28-11-2026]*  
+   A) RAID 0  
+   B) RAID 1  
+   C) RAID 5  
+   D) RAID 10
+
+7. **A server has four 2 TB disks configured in RAID 10. What is the approximate usable capacity?** *[AME 28-11-2026]*  
+   A) 8 TB  
+   B) 4 TB  
+   C) 6 TB  
+   D) 2 TB
 
 ## Assembly Language & Machine Code (4)
 

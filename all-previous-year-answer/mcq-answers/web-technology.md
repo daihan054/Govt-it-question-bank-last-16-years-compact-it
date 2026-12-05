@@ -1,12 +1,12 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 50 questions
+**Table of Contents** — 7 subtopics · 51 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
 | 1 | [HTML, XML & Web Fundamentals](#html-xml--web-fundamentals-16) | 16 |
 | 2 | [PHP & Server-Side](#php--server-side-9) | 9 |
 | 3 | [Scripting & JavaScript](#scripting--javascript-8) | 8 |
-| 4 | [Web Services & APIs](#web-services--apis-6) | 6 |
+| 4 | [Web Services & APIs](#web-services--apis-7) | 7 |
 | 5 | [Full Stack & Web Servers](#full-stack--web-servers-5) | 5 |
 | 6 | [HTTP & Status Codes](#http--status-codes-5) | 5 |
 | 7 | [CSS & Styling](#css--styling-1) | 1 |
@@ -329,7 +329,7 @@
    answer: c — <script>  
    explanation: JavaScript is placed inside a <script> element.
 
-## Web Services & APIs (6)
+## Web Services & APIs (7)
 
 1. **Between a client and a web server, which of the following used for inspecting the data that is sent from the client to the web server and blocking attacks such as SQL injection?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 100 (ET: N/A)]*  
    (a) Cluster configuration  
@@ -384,6 +384,15 @@
 
    answer: D — JSON (JavaScript Object Notation)  
    explanation: JSON is the modern lightweight data interchange format.
+
+7. **Which data format is commonly used in REST API communication?** *[AME 28-11-2026]*  
+   A) CSV  
+   B) XML  
+   C) JSON  
+   D) BSON
+
+   answer: C — JSON  
+   explanation: JSON is a widely used lightweight, human-readable data-interchange format for REST APIs.
 
 ## Full Stack & Web Servers (5)
 

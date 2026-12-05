@@ -1,13 +1,13 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 227 questions
+**Table of Contents** — 15 subtopics · 229 questions
 
-- [SQL Commands & Queries (52)](#sql-commands--queries-52)
-  - [SQL Commands & Query Writing (35)](#sql-commands--query-writing-35)
+- [SQL Commands & Queries (53)](#sql-commands--queries-53)
+  - [SQL Commands & Query Writing (36)](#sql-commands--query-writing-36)
   - [SQL Query Output Analysis & Tracing (9)](#sql-query-output-analysis--tracing-9)
   - [Off-topic / Misplaced (DBMS & Relational Concepts) (8)](#off-topic--misplaced-dbms--relational-concepts-8)
 - [Model Test: BB AD (ICT) Exam Two — Database Management (40)](#model-test-bb-ad-ict-exam-two--database-management-40)
-- [DBMS Concepts & Architecture (35)](#dbms-concepts--architecture-35)
-  - [DBMS Concepts, Architecture & Administration (26)](#dbms-concepts-architecture--administration-26)
+- [DBMS Concepts & Architecture (36)](#dbms-concepts--architecture-36)
+  - [DBMS Concepts, Architecture & Administration (27)](#dbms-concepts-architecture--administration-27)
   - [File Processing & Data Organization (6)](#file-processing--data-organization-6)
   - [Off-topic / Misplaced (3)](#off-topic--misplaced-3)
 - [Normalization (17)](#normalization-17)
@@ -35,9 +35,9 @@
 
 ---
 
-## SQL Commands & Queries (52)
+## SQL Commands & Queries (53)
 
-### SQL Commands & Query Writing (35)
+### SQL Commands & Query Writing (36)
 
 1. **Which clause is executed first in an SQL query?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
    (a) WHERE  
@@ -261,6 +261,12 @@
    b. SEPARATE  
    c. DISTINCT  
    d. INDEX
+
+36. **Which SQL command removes records from a table?** *[AME 28-11-2026]*  
+   A) ALTER  
+   B) DROP  
+   C) DELETE  
+   D) REMOVE
 
 ### SQL Query Output Analysis & Tracing (9)
 
@@ -652,9 +658,9 @@
    (c) NUMERIC  
    (d) VARCHAR
 
-## DBMS Concepts & Architecture (35)
+## DBMS Concepts & Architecture (36)
 
-### DBMS Concepts, Architecture & Administration (26)
+### DBMS Concepts, Architecture & Administration (27)
 
 1. **Data about data is called-** *[Combined Bank Officer (IT) 04.10.2024 compact it 16 (ET: BIBM)]*  
    (a) Data dictionary  
@@ -808,6 +814,12 @@
    খ) Python  
    গ) Java  
    ঘ) Linux
+
+27. **Which technique distributes database data across multiple nodes?** *[AME 28-11-2026]*  
+   A) Normalization  
+   B) Caching  
+   C) Sharding  
+   D) Indexing
 
 ### File Processing & Data Organization (6)
 

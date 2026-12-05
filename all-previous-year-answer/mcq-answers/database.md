@@ -1,13 +1,13 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 228 questions
+**Table of Contents** — 15 subtopics · 230 questions
 
-- [SQL Commands & Queries (52)](#sql-commands--queries-52)
-  - [SQL Commands & Query Writing (35)](#sql-commands--query-writing-35)
+- [SQL Commands & Queries (54)](#sql-commands--queries-54)
+  - [SQL Commands & Query Writing (37)](#sql-commands--query-writing-37)
   - [SQL Query Output Analysis & Tracing (9)](#sql-query-output-analysis--tracing-9)
   - [Off-topic / Misplaced (DBMS & Relational Concepts) (8)](#off-topic--misplaced-dbms--relational-concepts-8)
 - [Model Test: BB AD (ICT) Exam Two — Database Management (40)](#model-test-bb-ad-ict-exam-two--database-management-40)
-- [DBMS Concepts & Architecture (35)](#dbms-concepts--architecture-35)
-  - [DBMS Concepts, Architecture & Administration (26)](#dbms-concepts-architecture--administration-26)
+- [DBMS Concepts & Architecture (36)](#dbms-concepts--architecture-36)
+  - [DBMS Concepts, Architecture & Administration (27)](#dbms-concepts-architecture--administration-27)
   - [File Processing & Data Organization (6)](#file-processing--data-organization-6)
   - [Off-topic / Misplaced (3)](#off-topic--misplaced-3)
 - [Normalization (17)](#normalization-17)
@@ -35,9 +35,9 @@
 
 ---
 
-## SQL Commands & Queries (52)
+## SQL Commands & Queries (54)
 
-### SQL Commands & Query Writing (35)
+### SQL Commands & Query Writing (37)
 
 1. **Which clause is executed first in an SQL query?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
    (a) WHERE  
@@ -147,7 +147,7 @@
     answer: a — Only I  
     explanation: A shared lock allows reading but not writing, while an exclusive lock allows both reading and writing. So statement I is valid and statement II is invalid.
 
-12. **Which one is the correct SQL statement to find the second highest mark from STUDENT database contains the marks of all students?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)]*  
+13. **Which one is the correct SQL statement to find the second highest mark from STUDENT database contains the marks of all students?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)]*  
    a) Select MAX(marks) from *STUDENT* WHERE marks NOT IN (select MAX(marks) from *STUDENT*  
    b) Select MAX(marks) from *STUDENT* WHERE marks IN (select MAX(marks) from *STUDENT*  
    c) select MAX(marks) from *STUDENT*  
@@ -156,7 +156,7 @@
    answer: a — Select MAX(marks) from STUDENT WHERE marks NOT IN (select MAX(marks) from STUDENT)  
    explanation: Excluding the highest mark and then taking the maximum of what is left gives the second highest.
 
-13. **Which of the following is not a DDL command?** *[Sonali and Janata Bank Assistant Database Administrator 25.09.2021 compact it 111 (ET: N/A)]*  
+14. **Which of the following is not a DDL command?** *[Sonali and Janata Bank Assistant Database Administrator 25.09.2021 compact it 111 (ET: N/A)]*  
    a) Create  
    b) Drop  
    c) Alter  
@@ -165,7 +165,7 @@
    answer: d — Update  
    explanation: UPDATE modifies row data, so it is DML; CREATE, DROP and ALTER are DDL.
 
-14. **When three or more AND & OR conditions are combined, it is easier to use the SQL keyword(s):** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 113 (ET: N/A)]*  
+15. **When three or more AND & OR conditions are combined, it is easier to use the SQL keyword(s):** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 113 (ET: N/A)]*  
    a) LIKE only  
    b) IN only  
    c) NOT IN only  
@@ -174,7 +174,7 @@
    answer: d — Both IN and NOT IN  
    explanation: IN and NOT IN collapse a long chain of OR or AND comparisons into one readable list.
 
-15. **How to select all data from student table starting the name from letter 'r'?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 113 (ET: N/A)]*  
+16. **How to select all data from student table starting the name from letter 'r'?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 113 (ET: N/A)]*  
    a) SELECT * FROM student WHERE name LIKE 'r%';  
    b) SELECT * FROM student WHERE name LIKE '%r%';  
    c) SELECT * FROM student WHERE name LIKE '%r';  
@@ -183,7 +183,7 @@
    answer: a — SELECT * FROM student WHERE name LIKE 'r%';  
    explanation: The % wildcard after r matches any characters following it, so the pattern finds names starting with r.
 
-16. **Which of the following are the five built-in functions provided by SQL?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 115 (ET: N/A)]*  
+17. **Which of the following are the five built-in functions provided by SQL?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 115 (ET: N/A)]*  
    a) COUNT, SUM, AVG, MAX, MIN  
    b) SUM, AVG, MIN, MAX, MULT  
    c) SUM, AVG, MULT, DIV, MIN  
@@ -192,7 +192,7 @@
    answer: a — COUNT, SUM, AVG, MAX, MIN  
    explanation: These five are SQL's standard aggregate functions.
 
-17. **Which is not the steps of SQL Query processing?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 163 (ET: N/A)], [Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 168 (ET: N/A)]*  
+18. **Which is not the steps of SQL Query processing?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 163 (ET: N/A)], [Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 168 (ET: N/A)]*  
    a) Parsing  
    b) Translation  
    c) Optimization  
@@ -201,7 +201,7 @@
    answer: d — None  
    explanation: Parsing, translation and optimization are all genuine stages of query processing, followed by evaluation.
 
-18. **Which one is the Data Control Language (DCL) in SQL?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 165 (ET: N/A)]*  
+19. **Which one is the Data Control Language (DCL) in SQL?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 165 (ET: N/A)]*  
    a) Insert  
    b) Create  
    c) Drop  
@@ -210,7 +210,7 @@
    answer: d — Grant  
    explanation: GRANT and REVOKE control privileges, which is what Data Control Language means.
 
-19. **We can create a “View” of a relation using the “create view_name” command in SQL analyze the following information about view and find which option is correct-** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 165 (ET: N/A)]*  
+20. **We can create a “View” of a relation using the “create view_name” command in SQL analyze the following information about view and find which option is correct-** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 165 (ET: N/A)]*  
    a) View is not visible to user  
    b) It is not a virtual table  
    c) It is not a part of the logical model  
@@ -219,7 +219,7 @@
    answer: c — It is not a part of the logical model  
    explanation: A view is a virtual table defined on top of the logical schema; it is visible to users and many views are updatable.
 
-20. **Consider the following “staff” table** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 166 (ET: N/A)]*  
+21. **Consider the following “staff” table** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 166 (ET: N/A)]*  
    | staff_name | staff_dep | city |  
    |---|---|---|  
    | Riaz | CSE | Dhaka |  
@@ -233,7 +233,7 @@
    answer: a — select staff_name || '(' || staff_dep ||')' FROM staff where city= 'Dhaka'  
    explanation: || concatenates strings in SQL, and each literal needs its own || on both sides, with a single = for comparison.
 
-21. **What is the maximum length of the “varchar” in the database?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 167 (ET: N/A)]*  
+22. **What is the maximum length of the “varchar” in the database?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 167 (ET: N/A)]*  
    a) 35000  
    b) 100  
    c) 65535  
@@ -242,7 +242,7 @@
    answer: c — 65535  
    explanation: A MySQL row is limited to 65,535 bytes, which caps the length of a VARCHAR column.
 
-22. **What is wrong statements for SQL?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 168 (ET: N/A)]*  
+23. **What is wrong statements for SQL?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 168 (ET: N/A)]*  
    a) Non-procedural language  
    b) Input can be several tables  
    c) Output is always a single table  
@@ -251,7 +251,7 @@
    answer: d — Output can be multiple table  
    explanation: A SQL query may read many tables but always returns exactly one result table, so this statement is wrong.
 
-23. **What is the advantage of using ‘case’ while doing the update operation?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 150 (ET: DU)]*  
+24. **What is the advantage of using ‘case’ while doing the update operation?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 150 (ET: DU)]*  
    a) No proper sequence is required to maintain.  
    b) It is much easier to write code with ‘case’ keyword.  
    c) Update with ‘case’ provides significant time improvement.  
@@ -260,7 +260,7 @@
    answer: c — Update with 'case' provides significant time improvement  
    explanation: One UPDATE with a CASE expression replaces several separate UPDATE statements, so the table is scanned once instead of many times.
 
-24. **উল্লেখিত কোনটি Database aggregate এর function?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 187 (ET: N/A)], [BPSC Assistant Network Engineer 2019 compact it 197 (ET: N/A)]*  
+25. **উল্লেখিত কোনটি Database aggregate এর function?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 187 (ET: N/A)], [BPSC Assistant Network Engineer 2019 compact it 197 (ET: N/A)]*  
    A) where  
    B) sum  
    C) select  
@@ -269,7 +269,7 @@
    answer: B — sum  
    explanation: SUM aggregates many rows into one value; WHERE, SELECT and FROM are clauses, not functions.
 
-25. **নিচের কোনটি Database তুলনা করার কাজে ব্যবহার হয়?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 188 (ET: N/A)]*  
+26. **নিচের কোনটি Database তুলনা করার কাজে ব্যবহার হয়?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 188 (ET: N/A)]*  
    A) BETWEEN  
    B) ANY  
    C) IN  
@@ -278,7 +278,7 @@
    answer: B — ANY  
    explanation: ANY compares a value against every value a subquery returns and is true if the comparison holds for at least one of them. 
 
-26. **In SQL, the ________ command is used to recompile a view.** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 206 (ET: AUST)], [Probashi Kallyan Bank Assistant Programmer: 2019 compact it 216 (ET: AUST)]*  
+27. **In SQL, the ________ command is used to recompile a view.** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 206 (ET: AUST)], [Probashi Kallyan Bank Assistant Programmer: 2019 compact it 216 (ET: AUST)]*  
    A) COMPILE VIEW  
    B) DEFINE VIEW  
    C) ALTER VIEW  
@@ -287,7 +287,7 @@
    answer: C — ALTER VIEW  
    explanation: ALTER VIEW ... COMPILE recompiles an invalidated view definition.
 
-27. **Which one is database language?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 219 (ET: N/A)]*  
+28. **Which one is database language?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 219 (ET: N/A)]*  
    A) DDL  
    B) DML  
    C) Both A & B  
@@ -296,7 +296,7 @@
    answer: C — Both A & B  
    explanation: DDL defines the structure and DML manipulates the data — both are parts of the database language.
 
-28. **The SQL statement that requires or reads data from the table is-** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 234 (ET: N/A)]*  
+29. **The SQL statement that requires or reads data from the table is-** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 234 (ET: N/A)]*  
    A) Select  
    B) Read  
    C) Query  
@@ -305,7 +305,7 @@
    answer: A — Select  
    explanation: SELECT is the statement that reads rows out of a table.
 
-29. **Which of the following logical connectives is not included in SQL?** *[Combined Bank Senior Officer (IT) 2018 compact it 224 (ET: DU)]*  
+30. **Which of the following logical connectives is not included in SQL?** *[Combined Bank Senior Officer (IT) 2018 compact it 224 (ET: DU)]*  
    A) AND  
    B) OR  
    C) NOR  
@@ -314,7 +314,7 @@
    answer: C — NOR  
    explanation: SQL provides AND, OR and NOT; there is no NOR connective.
 
-30. **The result of a SQL SELECT statement is a ----** *[Combined Bank Maintenance Engineer 2018 compact it 225 (ET: N/A)]*  
+31. **The result of a SQL SELECT statement is a ----** *[Combined Bank Maintenance Engineer 2018 compact it 225 (ET: N/A)]*  
    A) Report  
    B) form  
    C) file  
@@ -323,7 +323,7 @@
    answer: D — table  
    explanation: A SELECT returns a result set arranged in rows and columns, which is itself a table.
 
-31. **To remove the duplicate rows from the result of an SQL Select statement, the---- qualifier specified include.** *[Combined Bank Maintenance Engineer 2018 compact it 226 (ET: N/A)]*  
+32. **To remove the duplicate rows from the result of an SQL Select statement, the---- qualifier specified include.** *[Combined Bank Maintenance Engineer 2018 compact it 226 (ET: N/A)]*  
    A) only  
    B) distinct  
    C) unique  
@@ -332,7 +332,7 @@
    answer: B — distinct  
    explanation: SELECT DISTINCT removes repeated rows from the result.
 
-32. **The ________ clause is used to list the attributes desired in the result of a query.** *[Combined 3 Bank Assistant Programmer 2018 compact it 230 (ET: N/A)]*  
+33. **The ________ clause is used to list the attributes desired in the result of a query.** *[Combined 3 Bank Assistant Programmer 2018 compact it 230 (ET: N/A)]*  
    A) Where  
    B) Select  
    C) From  
@@ -341,7 +341,7 @@
    answer: B — Select  
    explanation: The SELECT clause lists the columns or expressions that appear in the result.
 
-33. **In SQL, aggregate functions can be used in the select list or the ________ clause of a select statement or subquery. They cannot be used in a ________ clause.** *[Combined 3 Bank Assistant Programmer 2018 compact it 232 (ET: N/A)]*  
+34. **In SQL, aggregate functions can be used in the select list or the ________ clause of a select statement or subquery. They cannot be used in a ________ clause.** *[Combined 3 Bank Assistant Programmer 2018 compact it 232 (ET: N/A)]*  
    A) Where, having  
    B) Having, where  
    C) Group by, Having  
@@ -350,7 +350,7 @@
    answer: B — Having, where  
    explanation: Aggregates are computed after grouping, so they can appear in SELECT and HAVING but not in WHERE, which filters rows before grouping.
 
-34. **In SQL, the ________ command is used to recompile a view.** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
+35. **In SQL, the ________ command is used to recompile a view.** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*  
    A) COMPLTE VIEW  
    B) DEFINE VIEW  
    C) ALTER VIEW  
@@ -359,7 +359,7 @@
    answer: C — ALTER VIEW  
    explanation: ALTER VIEW is the command that recompiles an existing view.
 
-35. **You run a SELECT statement and multiple duplicate values are retrieved. What keyword can you use to retrieve only the non-duplicate data?** *[Bangladesh Bank Assistant Programmer 2011 compact it 273 (ET: N/A)]*  
+36. **You run a SELECT statement and multiple duplicate values are retrieved. What keyword can you use to retrieve only the non-duplicate data?** *[Bangladesh Bank Assistant Programmer 2011 compact it 273 (ET: N/A)]*  
    a. DUPLICATE  
    b. SEPARATE  
    c. DISTINCT  
@@ -367,6 +367,15 @@
 
    answer: c — DISTINCT  
    explanation: DISTINCT keeps only one copy of each repeated row in the result.
+
+37. **Which SQL command removes records from a table?** *[AME 28-11-2026]*  
+   A) ALTER  
+   B) DROP  
+   C) DELETE  
+   D) REMOVE
+
+   answer: C — DELETE  
+   explanation: DELETE removes selected rows; DROP removes a database object such as a table; ALTER changes its structure.
 
 ### SQL Query Output Analysis & Tracing (9)
 
@@ -929,9 +938,9 @@
    answer: a — RAW  
    explanation: RAW data type can store unstructured data.
 
-## DBMS Concepts & Architecture (35)
+## DBMS Concepts & Architecture (36)
 
-### DBMS Concepts, Architecture & Administration (26)
+### DBMS Concepts, Architecture & Administration (27)
 
 1. **Data about data is called-** *[Combined Bank Officer (IT) 04.10.2024 compact it 16 (ET: BIBM)]*  
    (a) Data dictionary  
@@ -1163,6 +1172,15 @@
 
     answer: ক — MySQL  
     explanation: `MySQL` হলো একটি জনপ্রিয় Relational Database Management System (RDBMS)। Python ও Java হলো প্রোগ্রামিং ভাষা এবং Linux হলো অপারেটিং সিস্টেম।
+
+27. **Which technique distributes database data across multiple nodes?** *[AME 28-11-2026]*  
+   A) Normalization  
+   B) Caching  
+   C) Sharding  
+   D) Indexing
+
+   answer: C — Sharding  
+   explanation: Sharding horizontally splits a dataset into smaller parts and distributes them across database servers.
 
 ### File Processing & Data Organization (6)
 

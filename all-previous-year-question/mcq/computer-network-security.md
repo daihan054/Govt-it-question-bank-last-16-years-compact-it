@@ -1,18 +1,18 @@
 <!-- TOC START -->
-**Table of Contents** — 8 subtopics · 71 questions
+**Table of Contents** — 8 subtopics · 78 questions
 
-- [Cyber Attacks & Threats (20)](#cyber-attacks--threats-20)
-  - [Cyber Attacks & Threats (16)](#cyber-attacks--threats-16)
+- [Cyber Attacks & Threats (21)](#cyber-attacks--threats-21)
+  - [Cyber Attacks & Threats (17)](#cyber-attacks--threats-17)
   - [Security Devices & Firewalls (4)](#security-devices--firewalls-4)
-- [Cryptography (17)](#cryptography-17)
-- [Security Protocols (10)](#security-protocols-10)
-- [Malware & Security Threats (7)](#malware--security-threats-7)
+- [Cryptography (18)](#cryptography-18)
+- [Security Protocols (12)](#security-protocols-12)
+- [Malware & Security Threats (8)](#malware--security-threats-8)
+- [Security Principles (CIA Triad) (7)](#security-principles-cia-triad-7)
+  - [Security Principles (CIA Triad) (6)](#security-principles-cia-triad-6)
+  - [Off-topic / Misplaced (1)](#off-topic--misplaced-1)
 - [Cyber Ethics & Cyber Law (6)](#cyber-ethics--cyber-law-6)
   - [Cyber Ethics & Cyber Law (4)](#cyber-ethics--cyber-law-4)
   - [Off-topic / Misplaced (2)](#off-topic--misplaced-2)
-- [Security Principles (CIA Triad) (5)](#security-principles-cia-triad-5)
-  - [Security Principles (CIA Triad) (4)](#security-principles-cia-triad-4)
-  - [Off-topic / Misplaced (1)](#off-topic--misplaced-1)
 - [Web Security Vulnerabilities (4)](#web-security-vulnerabilities-4)
 - [Email Security & Spam (2)](#email-security--spam-2)
 
@@ -20,9 +20,9 @@
 
 ---
 
-## Cyber Attacks & Threats (20)
+## Cyber Attacks & Threats (21)
 
-### Cyber Attacks & Threats (16)
+### Cyber Attacks & Threats (17)
 
 1. **An attacker sits between the sender and receiver and captures the information and retransmits to the receiver after some time without altering the information. This attack is called as ____** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 83 (ET: N/A)]*  
    a. Denial of service attack  
@@ -120,6 +120,12 @@
    c. Popup blocker  
    d. ACL
 
+17. **Which mechanism protects against repeated password guessing?** *[AME 28-11-2026]*  
+   A) Disable logging  
+   B) Use shared accounts  
+   C) Account lockout policy  
+   D) Disable MFA
+
 ### Security Devices & Firewalls (4)
 
 1. **In computers, why is Firewall used for?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 161 (ET: N/A)]*  
@@ -146,7 +152,7 @@
    C) Switch  
    D) Hub
 
-## Cryptography (17)
+## Cryptography (18)
 
 1. **Which algorithm is used in email security?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
    (a) AES  
@@ -250,7 +256,13 @@
    C) Decoding  
    D) None of them
 
-## Security Protocols (10)
+18. **Which technique protects password hashes against rainbow-table attacks?** *[AME 28-11-2026]*  
+   A) Plain-text storage  
+   B) Reversible encryption  
+   C) Salted hashing  
+   D) Base64 encoding
+
+## Security Protocols (12)
 
 1. **Which of the items listed below is the least strong security protocol?** *[Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)]*  
    (a) SFTP  
@@ -309,7 +321,19 @@
    গ) Blockchain  
    ঘ) 2FA
 
-## Malware & Security Threats (7)
+11. **Which VPN protocol uses UDP-based tunneling and modern cryptography with a relatively small codebase?** *[AME 28-11-2026]*  
+   A) PPTP  
+   B) WireGuard  
+   C) Telnet  
+   D) FTP
+
+12. **Which protocol is commonly used for secure site-to-site VPN connectivity?** *[AME 28-11-2026]*  
+   A) DHCP  
+   B) HTTP  
+   C) IPsec  
+   D) ARP
+
+## Malware & Security Threats (8)
 
 1. **Software downloaded from internet and installed that is malicious is called-** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
    **Ans:** Malware
@@ -351,6 +375,60 @@
    c. Program  
    d. Machine
 
+8. **Which malware encrypts files and demands payment?** *[AME 28-11-2026]*  
+   A) Spyware  
+   B) Adware  
+   C) Ransomware  
+   D) Rootkit
+
+## Security Principles (CIA Triad) (7)
+
+### Security Principles (CIA Triad) (6)
+
+1. **Which of the following statements best describes how the principle would be broken if a computer was no longer accessible?** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*  
+   (a) Availability  
+   (b) Access control  
+   (c) Confidentiality  
+   (d) All of the above
+
+2. **Cyber security Triad means-** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 151 (ET: DU)]*  
+   a) Confidentiality, Reliability and Availability  
+   b) Confidentiality, Reliability and Accessibility  
+   c) Confidentiality, Integrity and Availability  
+   d) Privacy, Integrity and Approachability
+
+3. **ACL (Access Control List) এর দুটি প্রধান ধরন হল?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 187 (ET: N/A)]*  
+   A) Standard and Extended  
+   B) Standard and Specialized  
+   C) Extended and Specialized  
+   D) Standard and IEEE
+
+4. **Special set of characters that computer associates with specific user identification is classified as ____.** *[Probashi Kallyan Bank Programmer: 2019 compact it 210 (ET: AUST)]*  
+   A) password  
+   B) identity code  
+   C) inquiry code  
+   D) dump code
+
+5. **Which mechanism determines what an authenticated user is allowed to do?** *[AME 28-11-2026]*  
+   A) Authentication  
+   B) Authorization  
+   C) Accounting  
+   D) Auditing
+
+6. **What does the CIA Triad stand for in cybersecurity?** *[AME 28-11-2026]*  
+   A) Control, Intelligence, Authentication  
+   B) Confidentiality, Integrity, Availability  
+   C) Cryptography, Inspection, Authorization  
+   D) Compliance, Identity, Auditing
+
+### Off-topic / Misplaced (1)
+
+1. **Issuance of cash through terminal outside bank is an example of-** *[Probashi Kallyan Bank Programmer: 2019 compact it 213 (ET: AUST)]*  
+   A) terminals  
+   B) interfaces  
+   C) hardware devices  
+   D) telecommunication
+
 ## Cyber Ethics & Cyber Law (6)
 
 ### Cyber Ethics & Cyber Law (4)
@@ -389,42 +467,6 @@
    B) watching for long hour  
    C) excessive anxiety due to online search  
    D) radiation
-
-## Security Principles (CIA Triad) (5)
-
-### Security Principles (CIA Triad) (4)
-
-1. **Which of the following statements best describes how the principle would be broken if a computer was no longer accessible?** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*  
-   (a) Availability  
-   (b) Access control  
-   (c) Confidentiality  
-   (d) All of the above
-
-2. **Cyber security Triad means-** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 151 (ET: DU)]*  
-   a) Confidentiality, Reliability and Availability  
-   b) Confidentiality, Reliability and Accessibility  
-   c) Confidentiality, Integrity and Availability  
-   d) Privacy, Integrity and Approachability
-
-3. **ACL (Access Control List) এর দুটি প্রধান ধরন হল?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 187 (ET: N/A)]*  
-   A) Standard and Extended  
-   B) Standard and Specialized  
-   C) Extended and Specialized  
-   D) Standard and IEEE
-
-4. **Special set of characters that computer associates with specific user identification is classified as ____.** *[Probashi Kallyan Bank Programmer: 2019 compact it 210 (ET: AUST)]*  
-   A) password  
-   B) identity code  
-   C) inquiry code  
-   D) dump code
-
-### Off-topic / Misplaced (1)
-
-1. **Issuance of cash through terminal outside bank is an example of-** *[Probashi Kallyan Bank Programmer: 2019 compact it 213 (ET: AUST)]*  
-   A) terminals  
-   B) interfaces  
-   C) hardware devices  
-   D) telecommunication
 
 ## Web Security Vulnerabilities (4)
 

@@ -1,33 +1,33 @@
 # MCQ Question Count (Last 16 Years)
 
 Category and subcategory wise question count from every mcq paper in the [`mcq/`](../) folder.
-Sorted by count, highest first. Total **3099** questions.
+Sorted by count, highest first. Total **3299** questions.
 
 ## IT questions
 
-Total: **1742** questions.
+Total: **1857** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
-| **Computer Networks** | **— all subcategories —** | **320** |
-| | Networking Fundamentals & Terminology | 75 |
-| | Application Layer Protocols | 58 |
-| | Network Devices & Configuration | 38 |
-| | Subnetting & IP Addressing | 33 |
+| **Computer Networks** | **— all subcategories —** | **341** |
+| | Networking Fundamentals & Terminology | 80 |
+| | Application Layer Protocols | 68 |
+| | Network Devices & Configuration | 39 |
+| | Subnetting & IP Addressing | 35 |
 | | Wireless & Mobile Communication | 23 |
+| | OSI & TCP-IP Model | 17 |
 | | Data Transmission & Modes | 16 |
-| | OSI & TCP-IP Model | 16 |
+| | Physical Layer & Transmission Media | 16 |
 | | Multiplexing & Data Rate | 15 |
-| | Physical Layer & Transmission Media | 14 |
 | | IPv6 Addressing | 13 |
 | | Routing Protocols | 13 |
 | | Error Detection & Correction | 3 |
 | | Switching Techniques | 3 |
-| **Database** | **— all subcategories —** | **225** |
-| | SQL Commands & Queries | 52 |
+| **Database** | **— all subcategories —** | **229** |
+| | SQL Commands & Queries | 53 |
 | | Model Test: BB AD (ICT) Exam Two — Database Management | 40 |
-| | DBMS Concepts & Architecture | 34 |
-| | Normalization | 16 |
+| | DBMS Concepts & Architecture | 36 |
+| | Normalization | 17 |
 | | Transaction Management & ACID | 14 |
 | | Keys in DBMS | 11 |
 | | Data Warehousing & Data Mining | 9 |
@@ -39,30 +39,30 @@ Total: **1742** questions.
 | | Database Connectivity (JDBC/ODBC) | 5 |
 | | Concurrency Control & Locking | 5 |
 | | SQL Joins | 2 |
-| **Computer Fundamentals** | **— all subcategories —** | **171** |
-| | Hardware Components & Peripherals | 69 |
+| **Computer Fundamentals** | **— all subcategories —** | **188** |
+| | Hardware Components & Peripherals | 82 |
 | | Software Types & Classification | 40 |
-| | Computer Fundamentals & Generations | 29 |
-| | ICT & Emerging Technology | 16 |
-| | Acronyms & Abbreviations | 13 |
-| | Keyboard Shortcuts | 4 |
-| **Electrical & Electronics** | **— all subcategories —** | **116** |
-| | Circuits & Components | 83 |
+| | Computer Fundamentals & Generations | 30 |
+| | ICT & Emerging Technology | 17 |
+| | Acronyms & Abbreviations | 14 |
+| | Keyboard Shortcuts | 5 |
+| **Electrical & Electronics** | **— all subcategories —** | **123** |
+| | Circuits & Components | 89 |
 | | Power Systems & Generation | 18 |
 | | Signals & Systems | 11 |
-| | Diodes & Rectifiers | 4 |
-| **C Programming** | **— all subcategories —** | **113** |
+| | Diodes & Rectifiers | 5 |
+| **C Programming** | **— all subcategories —** | **119** |
 | | Output Tracing | 36 |
-| | Control Statements & Loops | 16 |
+| | Control Statements & Loops | 17 |
+| | Data Types & Variables | 16 |
 | | Arrays & Functions | 15 |
-| | Data Types & Variables | 14 |
-| | Operators & Expressions | 11 |
-| | Programming Concepts | 8 |
+| | Operators & Expressions | 13 |
+| | Programming Concepts | 9 |
 | | Pointers & Memory Allocation | 5 |
 | | Recursion | 4 |
 | | Storage Classes & Scope | 3 |
 | | Flowcharts & Algorithms | 1 |
-| **Object Oriented Programming (OOP)** | **— all subcategories —** | **100** |
+| **Object-Oriented Programming (OOP)** | **— all subcategories —** | **100** |
 | | Java Programming | 48 |
 | | Polymorphism & Overloading | 16 |
 | | OOP Concepts & Principles | 11 |
@@ -70,65 +70,65 @@ Total: **1742** questions.
 | | Inheritance | 6 |
 | | Constructors & Destructors | 6 |
 | | Exception Handling | 6 |
-| **Data Structure** | **— all subcategories —** | **95** |
+| **Data Structure** | **— all subcategories —** | **97** |
 | | Data Structure Basics | 25 |
-| | Stack & Queue | 23 |
+| | Stack & Queue | 25 |
 | | Tree & Binary Search Tree | 20 |
 | | Data Structures & Algorithms | 12 |
 | | Linked List | 10 |
 | | Priority Queue & Heap | 3 |
 | | Hashing & Hash Tables | 2 |
-| **Microprocessor & Computer Architecture** | **— all subcategories —** | **85** |
-| | CPU & Registers | 35 |
-| | Memory Hierarchy | 28 |
+| **Microprocessor & Computer Architecture** | **— all subcategories —** | **90** |
+| | CPU & Registers | 37 |
+| | Memory Hierarchy | 29 |
 | | Secondary Storage (HDD & Disk Organization) | 13 |
-| | RAID & Storage Architecture | 5 |
+| | RAID & Storage Architecture | 7 |
 | | Assembly Language & Machine Code | 4 |
-| **Digital Logic Design (DLD)** | **— all subcategories —** | **79** |
-| | Number Systems & Binary Arithmetic | 45 |
+| **Operating System** | **— all subcategories —** | **88** |
+| | Process Management & Scheduling | 25 |
+| | OS Concepts & Multiprogramming | 20 |
+| | Linux Commands & Administration | 16 |
+| | Virtual Memory & Paging | 14 |
+| | Deadlock | 7 |
+| | File Systems & Disk Management | 4 |
+| | Process Synchronization | 2 |
+| **Digital Logic Design (DLD)** | **— all subcategories —** | **81** |
+| | Number Systems & Binary Arithmetic | 47 |
 | | Logic Gates & Universal Gates | 16 |
 | | Sequential Circuits (Flip-Flops) | 6 |
 | | Digital Logic & Number Systems | 6 |
 | | Boolean Algebra & Simplification | 4 |
 | | Combinational Circuits (MUX, Decoder) | 2 |
-| **Operating System** | **— all subcategories —** | **74** |
-| | Process Management & Scheduling | 24 |
-| | OS Concepts & Multiprogramming | 16 |
-| | Virtual Memory & Paging | 13 |
-| | Linux Commands & Administration | 9 |
-| | Deadlock | 6 |
-| | File Systems & Disk Management | 4 |
-| | Process Synchronization | 2 |
-| **Computer & Network Security** | **— all subcategories —** | **70** |
-| | Cyber Attacks & Threats | 20 |
-| | Cryptography | 17 |
-| | Security Protocols | 9 |
-| | Malware & Security Threats | 7 |
+| **Computer Network Security** | **— all subcategories —** | **78** |
+| | Cyber Attacks & Threats | 21 |
+| | Cryptography | 18 |
+| | Security Protocols | 12 |
+| | Malware & Security Threats | 8 |
+| | Security Principles (CIA Triad) | 7 |
 | | Cyber Ethics & Cyber Law | 6 |
-| | Security Principles (CIA Triad) | 5 |
 | | Web Security Vulnerabilities | 4 |
 | | Email Security & Spam | 2 |
-| **Algorithm** | **— all subcategories —** | **70** |
+| **Algorithm** | **— all subcategories —** | **74** |
 | | Sorting Algorithms | 20 |
-| | Searching Algorithms | 18 |
-| | Graph Algorithms | 13 |
+| | Searching Algorithms | 20 |
+| | Graph Algorithms | 14 |
 | | Algorithm Design Paradigms | 9 |
 | | Dynamic Programming & Greedy | 6 |
-| | Complexity & Analysis | 4 |
-| **Web Technology** | **— all subcategories —** | **49** |
-| | HTML, XML & Web Fundamentals | 15 |
+| | Complexity & Analysis | 5 |
+| **Web Technology** | **— all subcategories —** | **51** |
+| | HTML, XML & Web Fundamentals | 16 |
 | | PHP & Server-Side | 9 |
 | | Scripting & JavaScript | 8 |
-| | Web Services & APIs | 6 |
+| | Web Services & APIs | 7 |
 | | Full Stack & Web Servers | 5 |
 | | HTTP & Status Codes | 5 |
 | | CSS & Styling | 1 |
-| **Software Engineering** | **— all subcategories —** | **46** |
+| **Software Engineering** | **— all subcategories —** | **50** |
 | | Software Testing | 20 |
-| | SDLC Models | 14 |
-| | Software Design & Metrics | 8 |
+| | SDLC Models | 16 |
+| | Software Design & Metrics | 9 |
 | | Design Patterns | 3 |
-| | Software Requirements Engineering | 1 |
+| | Software Requirements Engineering | 2 |
 | **Mechanical Engineering** | **— all subcategories —** | **38** |
 | | Engineering Mechanics & Strength of Materials | 10 |
 | | Thermodynamics & Heat Transfer | 10 |
@@ -137,67 +137,67 @@ Total: **1742** questions.
 | | Industrial & Production Engineering | 3 |
 | | Engineering Drawing | 1 |
 | | Fluid Mechanics | 1 |
-| **Programming Languages** | **— all subcategories —** | **24** |
-| | Python | 10 |
+| **AI & Machine Learning** | **— all subcategories —** | **29** |
+| | Machine Learning & AI Concepts | 29 |
+| **Programming Languages** | **— all subcategories —** | **26** |
+| | Python | 12 |
 | | Mobile & Android Development | 7 |
 | | Visual Basic & .NET | 7 |
+| **Cloud Computing** | **— all subcategories —** | **25** |
+| | Cloud Computing Fundamentals | 17 |
+| | Cloud Service Models | 5 |
+| | Containers & Virtualization | 3 |
 | **MS Office** | **— all subcategories —** | **23** |
 | | MS Excel | 10 |
 | | MS Word | 5 |
 | | MS Office & Shortcuts | 4 |
 | | MS PowerPoint | 3 |
 | | MS Access | 1 |
-| **Cloud Computing** | **— all subcategories —** | **20** |
-| | Cloud Computing Fundamentals | 14 |
-| | Cloud Service Models | 4 |
-| | Containers & Virtualization | 2 |
-| **AI & Machine Learning** | **— all subcategories —** | **18** |
-| | Machine Learning & AI Concepts | 18 |
-| **Compiler & Theory of Computation** | **— all subcategories —** | **6** |
-| | Automata & Formal Languages | 6 |
+| **Compiler & Theory of Computation** | **— all subcategories —** | **7** |
+| | Automata & Formal Languages | 7 |
 
 ## General Questions
 
-Total: **1357** questions.
+Total: **1442** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
-| **General Knowledge** | **— all subcategories —** | **559** |
-| | Everyday Science | 194 |
-| | Bangladesh Affairs | 172 |
-| | International Affairs | 121 |
-| | Geography & Environment | 27 |
-| | Power Sector & Energy (Bangladesh) | 25 |
+| **General Knowledge** | **— all subcategories —** | **588** |
+| | Everyday Science | 195 |
+| | Bangladesh Affairs | 181 |
+| | International Affairs | 136 |
+| | Geography & Environment | 30 |
+| | Power Sector & Energy (Bangladesh) | 26 |
 | | Sports | 20 |
-| **Bangla** | **— all subcategories —** | **316** |
-| | বাংলা ব্যাকরণ | 170 |
-| | বাংলা সাহিত্য | 114 |
-| | বাগধারা ও প্রবাদ | 15 |
-| | এক কথায় প্রকাশ | 5 |
+| **Bangla** | **— all subcategories —** | **336** |
+| | বাংলা ব্যাকরণ | 176 |
+| | বাংলা সাহিত্য | 125 |
+| | বাগধারা ও প্রবাদ | 17 |
+| | এক কথায় প্রকাশ | 6 |
 | | কারক ও বিভক্তি | 4 |
 | | সন্ধি ও বিচ্ছেদ | 3 |
 | | সমাস | 2 |
 | | বানান ও শুদ্ধিকরণ | 2 |
 | | বাংলা ভাষা বিষয়ক তথ্য | 1 |
-| **English** | **— all subcategories —** | **290** |
-| | English Grammar | 170 |
-| | Vocabulary, Synonyms & Antonyms | 60 |
-| | Idioms & Phrases | 26 |
-| | English Literature | 17 |
+| **English** | **— all subcategories —** | **310** |
+| | English Grammar | 184 |
+| | Vocabulary, Synonyms & Antonyms | 64 |
+| | Idioms & Phrases | 27 |
+| | English Literature | 18 |
 | | Spelling | 17 |
-| **Math** | **— all subcategories —** | **192** |
-| | Algebra | 49 |
-| | Geometry | 27 |
-| | Percentage, Profit & Loss | 25 |
+| **Math** | **— all subcategories —** | **208** |
+| | Algebra | 53 |
+| | Geometry | 29 |
+| | Percentage, Profit & Loss | 28 |
 | | Arithmetic & Number Series | 16 |
 | | Analytical Reasoning | 13 |
 | | Time, Work & Distance | 11 |
-| | Time & Work | 9 |
-| | Set Theory | 8 |
+| | Time & Work | 10 |
+| | Set Theory | 10 |
+| | Ratio & Proportion | 7 |
 | | Average & Age Problems | 6 |
-| | Ratio & Proportion | 6 |
 | | Permutation & Combination | 6 |
-| | Speed, Time & Distance | 5 |
-| | Trigonometry | 4 |
+| | Speed, Time & Distance | 6 |
+| | Trigonometry | 5 |
 | | Probability & Statistics | 4 |
-| | Basic Arithmetic | 3 |
+| | Basic Arithmetic | 4 |

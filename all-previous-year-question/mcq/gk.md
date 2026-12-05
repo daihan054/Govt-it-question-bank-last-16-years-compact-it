@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 578 questions
+**Table of Contents** — 6 subtopics · 588 questions
 
 - [Everyday Science (195)](#everyday-science-195)
   - [Everyday Science (Physics, Chemistry, Biology & Astronomy) (82)](#everyday-science-physics-chemistry-biology--astronomy-82)
@@ -8,13 +8,13 @@
   - [Off-topic / Misplaced — General Knowledge & Current Affairs (12)](#off-topic--misplaced--general-knowledge--current-affairs-12)
   - [Off-topic / Misplaced — Mathematics & Aptitude (10)](#off-topic--misplaced--mathematics--aptitude-10)
   - [Off-topic / Misplaced — English Language & Grammar (7)](#off-topic--misplaced--english-language--grammar-7)
-- [Bangladesh Affairs (175)](#bangladesh-affairs-175)
-  - [Bangladesh Affairs (173)](#bangladesh-affairs-173)
+- [Bangladesh Affairs (181)](#bangladesh-affairs-181)
+  - [Bangladesh Affairs (179)](#bangladesh-affairs-179)
   - [Off-topic / Misplaced (2)](#off-topic--misplaced-2)
-- [International Affairs (133)](#international-affairs-133)
-  - [International Affairs (126)](#international-affairs-126)
+- [International Affairs (136)](#international-affairs-136)
+  - [International Affairs (129)](#international-affairs-129)
   - [Off-topic / Misplaced (7)](#off-topic--misplaced-7)
-- [Geography & Environment (29)](#geography--environment-29)
+- [Geography & Environment (30)](#geography--environment-30)
 - [Power Sector & Energy (Bangladesh) (26)](#power-sector--energy-bangladesh-26)
 - [Sports (20)](#sports-20)
 
@@ -1372,9 +1372,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (c) remember  
    (d) standing
 
-## Bangladesh Affairs (175)
+## Bangladesh Affairs (181)
 
-### Bangladesh Affairs (173)
+### Bangladesh Affairs (179)
 
 1. **বাংলাদেশের মোট উপজেলা কতটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) 492  
@@ -2359,6 +2359,42 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ) মেঘনা  
    ঘ) মহানন্দা
 
+174. **Where is the Ethnic Cultural Academy at Birisiri situated?** *[AME 28-11-2026]*  
+   A) Rangamati  
+   B) Netrokona (Durgapur/Birisiri)  
+   C) Mymensingh  
+   D) Khulna
+
+175. **From which two countries does Bangladesh import most of its soybean oil?** *[AME 28-11-2026]*  
+   A) Malaysia and Indonesia  
+   B) India and China  
+   C) Argentina and Brazil  
+   D) Germany and Vietnam
+
+176. **Which scientist led the work on sequencing the jute genome?** *[AME 28-11-2026]*  
+   A) Dr Abul Husain  
+   B) Professor Maqsudul Alam  
+   C) Dr Jamal Nazrul Islam  
+   D) Siddiqullah
+
+177. **Which of the following is a plainland Indigenous community in Bangladesh?** *[AME 28-11-2026]*  
+   A) Chakma  
+   B) Tripura  
+   C) Santal  
+   D) Marma
+
+178. **The Teesta River water-sharing dispute between India and Bangladesh primarily concerns what?** *[AME 28-11-2026]*  
+   A) Navigation rights for cargo ships  
+   B) Equitable allocation of dry-season water  
+   C) Flood-control embankment maintenance  
+   D) Hydropower generation projects
+
+179. **What principle did the Fifteenth Amendment (2011) to the Constitution of Bangladesh restore?** *[AME 28-11-2026]*  
+   A) Caretaker government system  
+   B) Secularism as a state principle  
+   C) Military rule in politics  
+   D) Parliamentary system
+
 ### Off-topic / Misplaced (2)
 
 1. **Which one is not correct?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
@@ -2373,9 +2409,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    C. রোবটি  
    D. জেনেটিক্স
 
-## International Affairs (133)
+## International Affairs (136)
 
-### International Affairs (126)
+### International Affairs (129)
 
 1. **Who won Nobel Peace prize in 2024?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) David Baker  
@@ -3170,6 +3206,24 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ) ১০ ডিসেম্বর ১৯৪৫  
    ঘ) ২০ জানুয়ারি ১৯৪৬
 
+127. **Which global currency is gaining traction in cross-border trade settlements as part of de-dollarization efforts?** *[AME 28-11-2026]*  
+   A) Russian Ruble  
+   B) Chinese Yuan (Renminbi)  
+   C) Japanese Yen  
+   D) Swiss Franc
+
+128. **Which organization formulated the European Green Deal?** *[AME 28-11-2026]*  
+   A) United Nations  
+   B) European Union / European Commission  
+   C) NATO  
+   D) World Bank
+
+129. **The Treaty of Westphalia (1648) is often considered foundational to modern international relations. Which principle is most associated with it?** *[AME 28-11-2026]*  
+   A) Collective security  
+   B) Balance of power  
+   C) Sovereignty of states  
+   D) Colonial expansion
+
 ### Off-topic / Misplaced (7)
 
 1. **গ) কোনো বিক্রেতাকে ৩.২৫ টাকা, ৪.৭৫ টাকা এবং ১১.৫০ টাকা একই ধরনের মুদ্রা দ্বারা পরিশোধ করতে গেলে সবচেয়ে বড় কত পয়সার মুদ্রার প্রয়োজন?** *[BARC Post: Programmer Exam Taker: BARC Time: 1 Hour; Date: 4 Oct, 2025 Full Marks: 40 [bitbox it book 162]]*  
@@ -3256,7 +3310,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (c) interface error  
    (d) coding error
 
-## Geography & Environment (29)
+## Geography & Environment (30)
 
 1. **Which connect the two Sea in Suez Canal?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) Arabian Sea and Mediterranean Sea  
@@ -3432,6 +3486,12 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    খ) ব্রাজিল  
    গ) পেরু  
    ঘ) কলম্বিয়া
+
+30. **Which is the deepest lake in the world?** *[AME 28-11-2026]*  
+   A) Lake Baikal  
+   B) Lake Tanganyika  
+   C) Lake Malawi  
+   D) Lake Huron
 
 ## Power Sector & Energy (Bangladesh) (26)
 

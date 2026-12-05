@@ -1,17 +1,17 @@
 <!-- TOC START -->
-**Table of Contents** — 3 subtopics · 20 questions
+**Table of Contents** — 3 subtopics · 25 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Cloud Computing Fundamentals](#cloud-computing-fundamentals-14) | 14 |
-| 2 | [Cloud Service Models](#cloud-service-models-4) | 4 |
-| 3 | [Containers & Virtualization](#containers--virtualization-2) | 2 |
+| 1 | [Cloud Computing Fundamentals](#cloud-computing-fundamentals-17) | 17 |
+| 2 | [Cloud Service Models](#cloud-service-models-5) | 5 |
+| 3 | [Containers & Virtualization](#containers--virtualization-3) | 3 |
 
 <!-- TOC END -->
 
 ---
 
-## Cloud Computing Fundamentals (14)
+## Cloud Computing Fundamentals (17)
 
 1. **What type of computing technology refers to services and applications that typically run on a distributed network through virtualized resources?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 23 (ET: BIBM)]*  
    (a) Distributed Computing  
@@ -97,7 +97,25 @@
    C) Virtualization  
    D) All of the above
 
-## Cloud Service Models (4)
+15. **Which concept refers to the ability to move applications between cloud environments with minimal modification?** *[AME 28-11-2026]*  
+   A) Scalability  
+   B) Availability  
+   C) Portability  
+   D) Observability
+
+16. **A bank wants to migrate an existing application with minimal code changes. Which migration strategy is most appropriate?** *[AME 28-11-2026]*  
+   A) Refactoring  
+   B) Rebuilding  
+   C) Rehosting  
+   D) Replacing
+
+17. **Which technology delivers content and applications through geographically distributed servers?** *[AME 28-11-2026]*  
+   A) DHCP  
+   B) VLAN  
+   C) CDN  
+   D) RAID
+
+## Cloud Service Models (5)
 
 1. **Which one of the following is related to the services provided by cloud?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 22 (ET: BIBM)]*  
    (a) Sourcing  
@@ -123,7 +141,13 @@
    C) cloudera  
    D) Openstack
 
-## Containers & Virtualization (2)
+5. **Which of the following is an example of Software as a Service (SaaS)?** *[AME 28-11-2026]*  
+   A) Amazon EC2  
+   B) Azure Virtual Machines  
+   C) Microsoft 365  
+   D) Physical server hosting
+
+## Containers & Virtualization (3)
 
 1. **What is Docker Hub and Docker?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxii (ET: DU)]*  
    (a) Docker is a container platform, and Docker Hub is a cloud repository for Docker images  
@@ -136,3 +160,9 @@
    B) Oracle DBMS  
    C) Windows XP  
    D) Linux
+
+3. **What is the primary purpose of Kubernetes?** *[AME 28-11-2026]*  
+   A) Database normalization  
+   B) Source code compilation  
+   C) Container orchestration  
+   D) Network encryption

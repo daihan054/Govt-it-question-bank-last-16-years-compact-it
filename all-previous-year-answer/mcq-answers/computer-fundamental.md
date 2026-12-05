@@ -1,22 +1,22 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 174 questions
+**Table of Contents** — 6 subtopics · 188 questions
 
-- [Hardware Components & Peripherals (71)](#hardware-components--peripherals-71)
-  - [Hardware Components & Peripherals (49)](#hardware-components--peripherals-49)
+- [Hardware Components & Peripherals (82)](#hardware-components--peripherals-82)
+  - [Hardware Components & Peripherals (60)](#hardware-components--peripherals-60)
   - [Off-topic / Misplaced Questions (22)](#off-topic--misplaced-questions-22)
 - [Software Types & Classification (40)](#software-types--classification-40)
-- [Computer Fundamentals & Generations (29)](#computer-fundamentals--generations-29)
-- [ICT & Emerging Technology (16)](#ict--emerging-technology-16)
-- [Acronyms & Abbreviations (13)](#acronyms--abbreviations-13)
+- [Computer Fundamentals & Generations (30)](#computer-fundamentals--generations-30)
+- [ICT & Emerging Technology (17)](#ict--emerging-technology-17)
+- [Acronyms & Abbreviations (14)](#acronyms--abbreviations-14)
 - [Keyboard Shortcuts (5)](#keyboard-shortcuts-5)
 
 <!-- TOC END -->
 
 ---
 
-## Hardware Components & Peripherals (71)
+## Hardware Components & Peripherals (82)
 
-### Hardware Components & Peripherals (49)
+### Hardware Components & Peripherals (60)
 
 1. **The Expansion cards are inserted into ______ in a computer.** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*  
    (a) Slots of CPU  
@@ -460,6 +460,105 @@
 
     answer: গ — Volatile  
     explanation: `RAM` হলো একটি `Volatile` (অস্থায়ী) মেমোরি, কারণ বিদ্যুৎ সংযোগ বিচ্ছিন্ন হলে এতে সংরক্ষিত সমস্ত ডেটা মুছে যায়।
+
+50. **Which component regulates the voltage supplied to computer components?** *[AME 28-11-2026]*  
+   A) RAM  
+   B) SMPS  
+   C) CMOS battery  
+   D) Heat sink
+
+   answer: B — SMPS  
+   explanation: An SMPS converts AC input into regulated DC outputs such as 3.3 V, 5 V, and 12 V.
+
+51. **Which component maintains the system clock and BIOS/UEFI settings when a computer is powered off?** *[AME 28-11-2026]*  
+   A) RAM  
+   B) CMOS battery  
+   C) CPU cache  
+   D) GPU
+
+   answer: B — CMOS battery  
+   explanation: The motherboard battery powers the real-time clock and helps retain firmware settings when the system is off.
+
+52. **A computer frequently restarts under heavy processing loads. Which hardware issue should be investigated first?** *[AME 28-11-2026]*  
+   A) Faulty mouse  
+   B) Overheating or insufficient power supply  
+   C) Incorrect screen resolution  
+   D) Corrupted browser cache
+
+   answer: B — Overheating or insufficient power supply  
+   explanation: Heavy load increases heat and power demand. Check CPU temperatures, cooling, and PSU capacity/health first.
+
+53. **Which motherboard component manages communication between the CPU, RAM, storage, and other hardware?** *[AME 28-11-2026]*  
+   A) Chipset  
+   B) CMOS battery  
+   C) Heat sink  
+   D) Power connector
+
+   answer: A — Chipset  
+   explanation: The chipset provides platform-level communication/control. In modern systems, some memory and high-speed I/O controllers are integrated into the CPU.
+
+54. **How many pins does a standard desktop DDR4 DIMM module have?** *[AME 28-11-2026]*  
+   A) 184 pins  
+   B) 240 pins  
+   C) 260 pins  
+   D) 288 pins
+
+   answer: D — 288 pins  
+   explanation: Desktop DDR4 DIMMs have 288 pins. (Laptop DDR4 SO-DIMMs have 260 pins.)
+
+55. **When testing an ATX power supply, what is the standard DC voltage on the yellow wire?** *[AME 28-11-2026]*  
+   A) +3.3 V  
+   B) +5 V  
+   C) +12 V  
+   D) −12 V
+
+   answer: C — +12 V  
+   explanation: Common ATX wire colors: yellow +12 V, red +5 V, orange +3.3 V, black ground.
+
+56. **A laser printer produces pages where toner smears when touched. Which component has likely failed?** *[AME 28-11-2026]*  
+   A) Drum unit  
+   B) Fuser assembly  
+   C) Pickup roller  
+   D) Toner cartridge wiper blade
+
+   answer: B — Fuser assembly  
+   explanation: The fuser uses heat and pressure to bond toner permanently to the paper.
+
+57. **What is the primary purpose of preventive maintenance?** *[AME 28-11-2026]*  
+   A) Increase user accounts  
+   B) Reduce hardware failures  
+   C) Increase storage usage  
+   D) Replace operating systems
+
+   answer: B — Reduce hardware failures  
+   explanation: Scheduled inspection, cleaning, updates, and replacement of worn components help reduce failures and downtime.
+
+58. **A computer powers on, but there is no display and POST fails. Which listed component is a likely cause?** *[AME 28-11-2026]*  
+   A) Printer  
+   B) Mouse  
+   C) RAM  
+   D) Speaker
+
+   answer: C — RAM  
+   explanation: Faulty or improperly seated RAM can prevent POST. Other causes can include motherboard, CPU, or power issues, so diagnosis is required.
+
+59. **What is the primary advantage of hot-swappable server drives?** *[AME 28-11-2026]*  
+   A) Increased CPU speed  
+   B) Drive replacement without shutting down  
+   C) Automatic encryption  
+   D) Reduced RAM usage
+
+   answer: B — Drive replacement without shutting down  
+   explanation: In a supported hot-swap/backplane configuration, a failed drive can be replaced while the server remains powered on.
+
+60. **What does SMART primarily monitor in storage devices?** *[AME 28-11-2026]*  
+   A) Network speed  
+   B) CPU utilization  
+   C) Storage health indicators  
+   D) RAM capacity
+
+   answer: C — Storage health indicators  
+   explanation: SMART monitors drive health attributes and can provide warnings of possible failure.
 
 ### Off-topic / Misplaced Questions (22)
 
@@ -1012,7 +1111,7 @@ int main ()\{
    answer: b — Firmware  
    explanation: Firmware is software stored permanently in ROM or flash inside a microprocessor-based device to drive its hardware.
 
-## Computer Fundamentals & Generations (29)
+## Computer Fundamentals & Generations (30)
 
 1. **একটি কম্পিউটারের আইকিউ কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
    ক. ০  
@@ -1275,7 +1374,16 @@ int main ()\{
    answer: a — Bit  
    explanation: A bit holds a single 0 or 1 and is the smallest unit of data; 4 bits make a nibble and 8 make a byte.
 
-## ICT & Emerging Technology (16)
+30. **What is the primary function of POST (Power-On Self-Test)?** *[AME 28-11-2026]*  
+   A) Load the operating system  
+   B) Check hardware components during startup  
+   C) Format the hard disk  
+   D) Update BIOS
+
+   answer: B — Check hardware components during startup  
+   explanation: BIOS/UEFI performs POST to check essential hardware during startup.
+
+## ICT & Emerging Technology (17)
 
 1. **What does a block in a Blockchain?** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*  
    (a) A blockchain is a centralized digital ledger consisting of records called blocks  
@@ -1415,7 +1523,16 @@ int main ()\{
    answer: A — Three-Dimensional  
    explanation: Virtual reality builds an immersive 3-D environment the user can look around and move through.
 
-## Acronyms & Abbreviations (13)
+17. **Which disaster recovery site is ready to operate with minimal delay?** *[AME 28-11-2026]*  
+   A) Cold site  
+   B) Empty site  
+   C) Hot site  
+   D) Storage-only site
+
+   answer: C — Hot site  
+   explanation: A hot site has operational infrastructure and current or near-current data, enabling rapid recovery.
+
+## Acronyms & Abbreviations (14)
 
 1. **CMP এর পূর্ণ অভিব্যক্তি হলো-** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*  
    (ক) Common Project Method  
@@ -1534,6 +1651,15 @@ int main ()\{
    answer: b — Dual Inline Package  
    explanation: A DIP chip has two parallel rows of pins that fit into a socket or through-holes on a board.
 
+14. **What does DPI stand for in scanner or printer resolution?** *[AME 28-11-2026]*  
+   A) Data Per Inch  
+   B) Dots Per Inch  
+   C) Digital Pixel Index  
+   D) Density Per Image
+
+   answer: B — Dots Per Inch  
+   explanation: DPI measures the number of dots represented or printed per inch.
+
 ## Keyboard Shortcuts (5)
 
 1. **Which of the following keyboard shortcuts is commonly used to close a tab in most web browsers?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 8 (ET: BIBM)]*  
@@ -1577,4 +1703,3 @@ int main ()\{
 
     answer: খ — Ctrl+Shift+N  
     explanation: Windows OS-এ নতুন ফোল্ডার তৈরি করার শর্টকাট কী হলো `Ctrl+Shift+N`। `Ctrl+N` দিয়ে সাধারণত নতুন উইন্ডো বা ডকুমেন্ট খোলা হয়।
-

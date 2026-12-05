@@ -1,15 +1,15 @@
 <!-- TOC START -->
-**Table of Contents** — 1 subtopics · 25 questions
+**Table of Contents** — 1 subtopics · 29 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Machine Learning & AI Concepts](#machine-learning--ai-concepts-25) | 25 |
+| 1 | [Machine Learning & AI Concepts](#machine-learning--ai-concepts-29) | 29 |
 
 <!-- TOC END -->
 
 ---
 
-## Machine Learning & AI Concepts (25)
+## Machine Learning & AI Concepts (29)
 
 1. **Which AI application involves teaching a computer to perform a task by example,rather than through explicit programming?** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*  
    (a) Unsupervised learning  
@@ -230,3 +230,38 @@
     answer: ঘ — Zero-R  
     explanation: `Zero-R` (Zero Rule) হলো একটি সহজতম baseline বা dummy classifier যা ইনপুট ফিচার উপেক্ষা করে কেবল সবচেয়ে ঘন ঘন আসা (majority) শ্রেণিটি predict করে।
 
+26. **Which metric is the harmonic mean of precision and recall?** *[AME 28-11-2026]*  
+   A) ROC  
+   B) AUC  
+   C) F1-score  
+   D) MSE
+
+   answer: C — F1-score  
+   explanation: F1 = 2 × (precision × recall) / (precision + recall).
+
+27. **Which model architecture is the foundation of modern large language models?** *[AME 28-11-2026]*  
+   A) Decision Tree  
+   B) CNN  
+   C) Transformer  
+   D) K-means
+
+   answer: C — Transformer  
+   explanation: Transformers use attention mechanisms to process relationships among tokens and are the basis of most modern LLMs.
+
+28. **Which decoding parameter generally controls the randomness of LLM output?** *[AME 28-11-2026]*  
+   A) Epoch  
+   B) Batch size  
+   C) Temperature  
+   D) Learning rate
+
+   answer: C — Temperature  
+   explanation: Higher temperature generally makes output more varied; lower temperature makes it more predictable.
+
+29. **What is a major security risk when using LLMs with external tools?** *[AME 28-11-2026]*  
+   A) Data normalization  
+   B) Model quantization  
+   C) Prompt injection  
+   D) Tokenization
+
+   answer: C — Prompt injection  
+   explanation: Malicious instructions in user input or retrieved content may manipulate a model into unintended behavior or tool use.
