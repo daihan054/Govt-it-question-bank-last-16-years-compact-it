@@ -4,6 +4,9 @@ Take mock exams in the browser; every attempt is saved as a JSON file in `tracke
 travels with the repo (commit + push the new result files).
 
 ## Run (PC)
+**Easiest:** double-click `start-exam.bat` (Windows) or `start-exam.command` (Mac). Do NOT double-click `index.html` — the browser blocks loading exams from a plain file.
+
+Or from a terminal:
 ```
 git pull
 cd mcq-exam
