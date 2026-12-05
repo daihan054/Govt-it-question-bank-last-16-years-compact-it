@@ -1,30 +1,30 @@
 <!-- TOC START -->
-**Table of Contents** — 5 subtopics · 314 questions
+**Table of Contents** — 5 subtopics · 334 questions
 
-- [English Grammar (187)](#english-grammar-187)
-  - [Prepositions (32)](#prepositions-32)
-  - [Sentence Correction, Transformation & Structure (26)](#sentence-correction-transformation--structure-26)
+- [English Grammar (197)](#english-grammar-197)
+  - [Prepositions (34)](#prepositions-34)
+  - [Sentence Correction, Transformation & Structure (29)](#sentence-correction-transformation--structure-29)
   - [Tenses, Verb Forms & Conditionals (29)](#tenses-verb-forms--conditionals-29)
+  - [Parts of Speech & Sentence Elements (23)](#parts-of-speech--sentence-elements-23)
   - [Idioms, Phrasal Verbs & Vocabulary Usage (22)](#idioms-phrasal-verbs--vocabulary-usage-22)
-  - [Parts of Speech & Sentence Elements (22)](#parts-of-speech--sentence-elements-22)
+  - [Number, Plural & Gender (14)](#number-plural--gender-14)
   - [Articles & Determiners (13)](#articles--determiners-13)
-  - [Number, Plural & Gender (13)](#number-plural--gender-13)
-  - [Active & Passive Voice (12)](#active--passive-voice-12)
-  - [Narration (Direct & Indirect Speech) (9)](#narration-direct--indirect-speech-9)
-  - [Word Formation (Noun, Verb & Adjective Derivatives) (6)](#word-formation-noun-verb--adjective-derivatives-6)
+  - [Active & Passive Voice (13)](#active--passive-voice-13)
+  - [Narration (Direct & Indirect Speech) (10)](#narration-direct--indirect-speech-10)
+  - [Word Formation (Noun, Verb & Adjective Derivatives) (7)](#word-formation-noun-verb--adjective-derivatives-7)
   - [Off-topic / Misplaced (3)](#off-topic--misplaced-3)
-- [Vocabulary, Synonyms & Antonyms (65)](#vocabulary-synonyms--antonyms-65)
-- [Idioms & Phrases (27)](#idioms--phrases-27)
-- [English Literature (18)](#english-literature-18)
-- [Spelling (17)](#spelling-17)
+- [Vocabulary, Synonyms & Antonyms (68)](#vocabulary-synonyms--antonyms-68)
+- [Idioms & Phrases (29)](#idioms--phrases-29)
+- [English Literature (21)](#english-literature-21)
+- [Spelling (19)](#spelling-19)
 
 <!-- TOC END -->
 
 ---
 
-## English Grammar (187)
+## English Grammar (197)
 
-### Prepositions (32)
+### Prepositions (34)
 
 1. **Fill in the blank: The scientist looked _____ the microscope.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
 
@@ -306,7 +306,25 @@
     answer: খ — of  
     explanation: স্বপ্ন দেখা বা আকাঙ্ক্ষা করা অর্থে `dream of` + gerund (`V-ing`) ব্যবহৃত হয় (Fatia dreams of running her own business)।
 
-### Sentence Correction, Transformation & Structure (26)
+33. **He turned ______ my proposal.** *[CAAB 2026]*  
+   ক) down  
+   খ) up  
+   গ) into  
+   ঘ) by
+
+   answer: ক — down  
+   explanation: “Turn down” অর্থ প্রত্যাখ্যান করা (reject)। “Turn up” অর্থ উপস্থিত হওয়া বা দেখা দেওয়া।
+
+34. **Choose the correct preposition: “He lives ______ honest means.”** *[CAAB 2026]*  
+   ক) on  
+   খ) within  
+   গ) for  
+   ঘ) by
+
+   answer: ঘ — by  
+   explanation: “Live by” অর্থ কোনো উপায় বা জীবিকার মাধ্যমে জীবনধারণ করা। তাই “He lives by honest means.” সঠিক।
+
+### Sentence Correction, Transformation & Structure (29)
 
 1. **Which underlined part of the following sentence is incorrect?** *[Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)]*  
    I will always remember you standing by me and offering me encouragement.  
@@ -541,6 +559,33 @@
 
     answer: ক — She prefers dancing to singing.  
     explanation: `prefer`-এর পর তুলনার ক্ষেত্রে `than` নয় বরং `to` বসে এবং দুটি কাজ তুলনা করলে উভয়ই gerund (`V-ing`) হয়: `She prefers dancing to singing.`।
+
+27. **Which sentence is incorrect?** *[CAAB 2026]*  
+   ক) I feel unwell.  
+   খ) I have a headache.  
+   গ) Open page 50.  
+   ঘ) I wish I could fly.
+
+   answer: গ — Open page 50.  
+   explanation: নির্দেশটি স্বাভাবিক ইংরেজিতে হবে “Open your book at page 50” অথবা “Turn to page 50.”
+
+28. **Translate in English: “শোঁ শোঁ করে বাতাস বইছে।”** *[CAAB 2026]*  
+   ক) The wind is blowing.  
+   খ) The wind is making sound.  
+   গ) It is windy.  
+   ঘ) The wind is howling.
+
+   answer: ঘ — The wind is howling.  
+   explanation: “Howling” শব্দটি বাতাসের শোঁ শোঁ/হু হু শব্দ করে প্রবাহিত হওয়া বোঝায়।
+
+29. **Which one is the correct transformation: “Move and die” (Simple)?** *[CAAB 2026]*  
+   ক) If you move, you will die.  
+   খ) By moving you will die.  
+   গ) Without moving you will die.  
+   ঘ) If you do not move, you will die.
+
+   answer: খ — By moving you will die.  
+   explanation: Imperative + and গঠনের simple transformation-এ “By + V-ing” ব্যবহার করা যায়। “If you move, you will die” complex sentence।
 
 ### Tenses, Verb Forms & Conditionals (29)
 
@@ -799,202 +844,7 @@
     answer: গ — had rolled  
     explanation: `as if` / `as though`-এর পূর্বের অংশ past tense (`looked`) হলে পরের অংশ past perfect tense (`had rolled`) হয়।
 
-### Idioms, Phrasal Verbs & Vocabulary Usage (22)
-
-1. **Rahima carry ______ his language.** *[NPCBL Assistant Engineer 07/01/2022 compact it 75 (ET: N/A)]*  
-   (a) Out  
-   (b) Down  
-   (c) On  
-   (d) Away  
-   **Ans: d**
-
-   answer: d — Away  
-   explanation: "Carried away" means to be swept along by emotion or excitement.
-
-2. **The tiger fell ______ prey. **Ans: Upon**** *[EGCB Assistant Engineer (ICT) 2022 compact it 72 (ET: BUET)]*
-
-   answer: Upon  
-   explanation: The idiom "fall upon" means to attack or pounce on something.
-
-3. **Do not sit on a ______ chair. **Ans: broken**** *[EGCB Assistant Engineer (ICT) 2022 compact it 72 (ET: BUET)]*
-
-   answer: broken  
-   explanation: The past participle "broken" is used as an adjective before the noun "chair".
-
-4. **The meeting has been ______ due to the demise of the Minister.** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 59 (ET: BUET)]*  
-   a) called for  
-   b) called off  
-   c) called out  
-   d) called on
-
-   answer: b — called off  
-   explanation: "Call off" means to cancel.
-
-5. **পাখি আকাশে ওড়ে- Correct translation of this sentence is :** *[BPSC Instructor 31.10.2022 compact it 68 (ET: N/A)]*  
-   (ক) Bird fly in the sky.  
-   (খ) The bird flies in the sky.  
-   (গ) A bird fly in the sky.  
-   (ঘ) A bird fly in sky  
-   **উত্তর: খ**
-
-   answer: খ — The bird flies in the sky  
-   explanation: "The bird" is the generic singular and the third person singular verb takes -s.
-
-6. **Fill in the blank: ‘Smita was so sound asleep that it was most difficult to ______ her.’** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 52 (ET: N/A)]*  
-   (ক) rise  
-   (খ) arise  
-   (গ) rouse  
-   (ঘ) raise
-
-   answer: গ — rouse  
-   explanation: "Rouse" means to wake someone from sleep; raise means to lift and rise means to get up oneself.
-
-7. **Put the right word in the following gap: Climate is ______ of environment.** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 49 (ET: N/A)]*  
-   (ক) state  
-   (খ) situation  
-   (গ) rank  
-   (ঘ) sire
-
-   answer: ক — state  
-   explanation: Climate is the prevailing state or condition of the environment over a long period.
-
-8. **'Put up with' means ______.** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 49 (ET: N/A)]*  
-   (ক) be excited  
-   (খ) complain  
-   (গ) hate  
-   (ঘ) tolerate
-
-   answer: ঘ — tolerate  
-   explanation: "Put up with" means to endure or tolerate something unpleasant.
-
-9. **Every man will fall a ______ to death.** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 50 (ET: N/A)]*  
-   (ক) prey  
-   (খ) pray  
-   (গ) victim  
-   (ঘ) virtual
-
-   answer: ক — prey  
-   explanation: The idiom is "fall a prey to" something.
-
-10. **First language means ______ language.** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 50 (ET: N/A)]*  
-   (ক) important  
-   (খ) main  
-   (গ) official  
-   (ঘ) natural
-
-   answer: ঘ — natural  
-   explanation: The first language is the mother tongue a person acquires naturally from birth.
-
-11. **The Showing ______** *[BDCCL; Assistant Manager (Cloud) 14/10/2022 compact it 73 (ET: N/A)]*  
-   (a) Off  
-   (b) Up  
-   (c) On  
-   (d) in  
-   **Ans: a**
-
-   answer: a — Off  
-   explanation: "Showing off" means displaying one's abilities or possessions to impress others.
-
-12. **BCIC is looking ______ engineers for recruitment.** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
-   (ক) at  
-   (খ) for  
-   (গ) on  
-   (ঘ) after
-
-   answer: খ — for  
-   explanation: "Look for" means to search for, which suits recruitment.
-
-13. **After see that he told, ______ for tat."** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
-   (ক) tot  
-   (খ) tut  
-   (গ) tit  
-   (ঘ) tet
-
-   answer: গ — tit  
-   explanation: The idiom is "tit for tat", meaning a blow returned for a blow.
-
-14. **Karim memorizing carry ______ the holy Quran?** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
-   (ক) on  
-   (খ) out  
-   (গ) off  
-   (ঘ) for
-
-   answer: ক — on  
-   explanation: "Carry on" means to continue an activity.
-
-15. **It works hard, we are ______ progress.** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
-   (ক) Taking  
-   (খ) Having  
-   (গ) Making  
-   (ঘ) Doing
-
-   answer: গ — Making  
-   explanation: The fixed collocation is "make progress".
-
-16. **While living in poverty, the poet had to ____ a great deal of suffering.** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 132 (ET: N/A)]*  
-   a) see through  
-   b) put up with  
-   c) pass by  
-   d) full back
-
-   answer: b — put up with  
-   explanation: "Put up with" means to endure, which fits enduring a great deal of suffering.
-
-17. **If a part of a speech or writing breaks the theme, it is called-** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 109 (ET: N/A)]*  
-   (a) pomposity  
-   (b) digression  
-   (c) exaggeration  
-   (d) anti-climax
-
-   answer: b — digression  
-   explanation: A digression is a passage that departs from the main subject.
-
-18. **The comparison of unlike things using the words like on as is known to be –** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 110 (ET: N/A)]*  
-   (a) metaphor  
-   (b) simile  
-   (c) alliteration  
-   (d) personification
-
-   answer: b — simile  
-   explanation: A simile compares two unlike things using "like" or "as"; a metaphor makes the comparison without them.
-
-19. **In English grammar, _______ deals with formation of sentences.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 110 (ET: N/A)]*  
-   (a) Morphology  
-   (b) Etymology  
-   (c) Syntax  
-   (d) Semantics
-
-   answer: c — Syntax  
-   explanation: Syntax is the branch of grammar dealing with how words combine into phrases and sentences.
-
-20. **Choose the correct translation of the sentence- “You should fight shy of an evil company”.** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 123 (ET: N/A)]*  
-   a. তোমার খারাপ সংস্থা থেকে দূরে থাকা উচিত  
-   b. তোমার খারাপ সংস্থার লোকদের সাথে মারামারি করা উচিত  
-   c. তোমার বাজে লোকদের সাথে মারামারি করা উচিত  
-   d. তোমার বাজে সঙ্গ এড়িয়ে চলা উচিত
-
-   answer: d — তোমার বাজে সঙ্গ এড়িয়ে চলা উচিত  
-   explanation: "Fight shy of" means to avoid, and "evil company" means bad companions, not a business firm.
-
-21. **Look ________ the word in the dictionary (preposition)** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 135 (ET: N/A)]*  
-   a) In  
-   b) up  
-   c) into  
-   d) at
-
-   answer: b — up  
-   explanation: "Look up" means to search for a word in a dictionary.
-
-22. **A misconception frequently held by novice writers is that sentence structure mirrors thought: the more convoluted the structure, the more ________ the ideas** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 169 (ET: N/A)]*  
-   (a) complicated  
-   (b) engaged  
-   (c) essential  
-   (d) fanciful
-
-   answer: a — complicated  
-   explanation: The sentence sets up a parallel — the more convoluted the structure, the more complicated the ideas are assumed to be.
-
-### Parts of Speech & Sentence Elements (22)
+### Parts of Speech & Sentence Elements (23)
 
 1. **A clause must have.** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 5 (ET: BUET)]*  
    ক. A subject  
@@ -1195,6 +1045,338 @@
     answer: ঘ — adverb  
     explanation: প্রচলিত PSC/BCS প্রশ্নে `rather` শব্দটি underlined থাকে; এখানে `rather` একটি `adverb` যা `disagreeable` (adjective)-কে modify করছে। (আর `disagreeable` হলো adjective)।
 
+23. **“Children have no respect for their elders nowadays.” Here “elders” is used as a/an–** *[CAAB 2026]*  
+   ক) verb  
+   খ) noun  
+   গ) pronoun  
+   ঘ) adjective
+
+   answer: খ — noun  
+   explanation: এখানে elders বলতে বয়োজ্যেষ্ঠ ব্যক্তিদের বোঝানো হয়েছে; এটি ব্যক্তিবাচক শ্রেণির নাম হিসেবে ব্যবহৃত, তাই noun।
+
+### Idioms, Phrasal Verbs & Vocabulary Usage (22)
+
+1. **Rahima carry ______ his language.** *[NPCBL Assistant Engineer 07/01/2022 compact it 75 (ET: N/A)]*  
+   (a) Out  
+   (b) Down  
+   (c) On  
+   (d) Away  
+   **Ans: d**
+
+   answer: d — Away  
+   explanation: "Carried away" means to be swept along by emotion or excitement.
+
+2. **The tiger fell ______ prey. **Ans: Upon**** *[EGCB Assistant Engineer (ICT) 2022 compact it 72 (ET: BUET)]*
+
+   answer: Upon  
+   explanation: The idiom "fall upon" means to attack or pounce on something.
+
+3. **Do not sit on a ______ chair. **Ans: broken**** *[EGCB Assistant Engineer (ICT) 2022 compact it 72 (ET: BUET)]*
+
+   answer: broken  
+   explanation: The past participle "broken" is used as an adjective before the noun "chair".
+
+4. **The meeting has been ______ due to the demise of the Minister.** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 59 (ET: BUET)]*  
+   a) called for  
+   b) called off  
+   c) called out  
+   d) called on
+
+   answer: b — called off  
+   explanation: "Call off" means to cancel.
+
+5. **পাখি আকাশে ওড়ে- Correct translation of this sentence is :** *[BPSC Instructor 31.10.2022 compact it 68 (ET: N/A)]*  
+   (ক) Bird fly in the sky.  
+   (খ) The bird flies in the sky.  
+   (গ) A bird fly in the sky.  
+   (ঘ) A bird fly in sky  
+   **উত্তর: খ**
+
+   answer: খ — The bird flies in the sky  
+   explanation: "The bird" is the generic singular and the third person singular verb takes -s.
+
+6. **Fill in the blank: ‘Smita was so sound asleep that it was most difficult to ______ her.’** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 52 (ET: N/A)]*  
+   (ক) rise  
+   (খ) arise  
+   (গ) rouse  
+   (ঘ) raise
+
+   answer: গ — rouse  
+   explanation: "Rouse" means to wake someone from sleep; raise means to lift and rise means to get up oneself.
+
+7. **Put the right word in the following gap: Climate is ______ of environment.** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 49 (ET: N/A)]*  
+   (ক) state  
+   (খ) situation  
+   (গ) rank  
+   (ঘ) sire
+
+   answer: ক — state  
+   explanation: Climate is the prevailing state or condition of the environment over a long period.
+
+8. **'Put up with' means ______.** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 49 (ET: N/A)]*  
+   (ক) be excited  
+   (খ) complain  
+   (গ) hate  
+   (ঘ) tolerate
+
+   answer: ঘ — tolerate  
+   explanation: "Put up with" means to endure or tolerate something unpleasant.
+
+9. **Every man will fall a ______ to death.** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 50 (ET: N/A)]*  
+   (ক) prey  
+   (খ) pray  
+   (গ) victim  
+   (ঘ) virtual
+
+   answer: ক — prey  
+   explanation: The idiom is "fall a prey to" something.
+
+10. **First language means ______ language.** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 50 (ET: N/A)]*  
+   (ক) important  
+   (খ) main  
+   (গ) official  
+   (ঘ) natural
+
+   answer: ঘ — natural  
+   explanation: The first language is the mother tongue a person acquires naturally from birth.
+
+11. **The Showing ______** *[BDCCL; Assistant Manager (Cloud) 14/10/2022 compact it 73 (ET: N/A)]*  
+   (a) Off  
+   (b) Up  
+   (c) On  
+   (d) in  
+   **Ans: a**
+
+   answer: a — Off  
+   explanation: "Showing off" means displaying one's abilities or possessions to impress others.
+
+12. **BCIC is looking ______ engineers for recruitment.** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
+   (ক) at  
+   (খ) for  
+   (গ) on  
+   (ঘ) after
+
+   answer: খ — for  
+   explanation: "Look for" means to search for, which suits recruitment.
+
+13. **After see that he told, ______ for tat."** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
+   (ক) tot  
+   (খ) tut  
+   (গ) tit  
+   (ঘ) tet
+
+   answer: গ — tit  
+   explanation: The idiom is "tit for tat", meaning a blow returned for a blow.
+
+14. **Karim memorizing carry ______ the holy Quran?** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
+   (ক) on  
+   (খ) out  
+   (গ) off  
+   (ঘ) for
+
+   answer: ক — on  
+   explanation: "Carry on" means to continue an activity.
+
+15. **It works hard, we are ______ progress.** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
+   (ক) Taking  
+   (খ) Having  
+   (গ) Making  
+   (ঘ) Doing
+
+   answer: গ — Making  
+   explanation: The fixed collocation is "make progress".
+
+16. **While living in poverty, the poet had to ____ a great deal of suffering.** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 132 (ET: N/A)]*  
+   a) see through  
+   b) put up with  
+   c) pass by  
+   d) full back
+
+   answer: b — put up with  
+   explanation: "Put up with" means to endure, which fits enduring a great deal of suffering.
+
+17. **If a part of a speech or writing breaks the theme, it is called-** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 109 (ET: N/A)]*  
+   (a) pomposity  
+   (b) digression  
+   (c) exaggeration  
+   (d) anti-climax
+
+   answer: b — digression  
+   explanation: A digression is a passage that departs from the main subject.
+
+18. **The comparison of unlike things using the words like on as is known to be –** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 110 (ET: N/A)]*  
+   (a) metaphor  
+   (b) simile  
+   (c) alliteration  
+   (d) personification
+
+   answer: b — simile  
+   explanation: A simile compares two unlike things using "like" or "as"; a metaphor makes the comparison without them.
+
+19. **In English grammar, _______ deals with formation of sentences.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 110 (ET: N/A)]*  
+   (a) Morphology  
+   (b) Etymology  
+   (c) Syntax  
+   (d) Semantics
+
+   answer: c — Syntax  
+   explanation: Syntax is the branch of grammar dealing with how words combine into phrases and sentences.
+
+20. **Choose the correct translation of the sentence- “You should fight shy of an evil company”.** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 123 (ET: N/A)]*  
+   a. তোমার খারাপ সংস্থা থেকে দূরে থাকা উচিত  
+   b. তোমার খারাপ সংস্থার লোকদের সাথে মারামারি করা উচিত  
+   c. তোমার বাজে লোকদের সাথে মারামারি করা উচিত  
+   d. তোমার বাজে সঙ্গ এড়িয়ে চলা উচিত
+
+   answer: d — তোমার বাজে সঙ্গ এড়িয়ে চলা উচিত  
+   explanation: "Fight shy of" means to avoid, and "evil company" means bad companions, not a business firm.
+
+21. **Look ________ the word in the dictionary (preposition)** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 135 (ET: N/A)]*  
+   a) In  
+   b) up  
+   c) into  
+   d) at
+
+   answer: b — up  
+   explanation: "Look up" means to search for a word in a dictionary.
+
+22. **A misconception frequently held by novice writers is that sentence structure mirrors thought: the more convoluted the structure, the more ________ the ideas** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 169 (ET: N/A)]*  
+   (a) complicated  
+   (b) engaged  
+   (c) essential  
+   (d) fanciful
+
+   answer: a — complicated  
+   explanation: The sentence sets up a parallel — the more convoluted the structure, the more complicated the ideas are assumed to be.
+
+### Number, Plural & Gender (14)
+
+1. **What is the plural number of 'Ovum'?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
+   ক. Ovams  
+   খ. Ovames  
+   গ. Ova  
+   ঘ. None
+
+   answer: গ — Ova  
+   explanation: Latin nouns ending in -um form the plural in -a, so ovum becomes ova.
+
+2. **Masculine gender of 'deer'.....** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 5 (ET: BUET)]*  
+   ক. Buck  
+   খ. Doe  
+   গ. Mate  
+   ঘ. Duck
+
+   answer: ক — Buck  
+   explanation: The male deer is a buck and the female is a doe.
+
+3. **Which of the following has no plural form?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 53 (ET: N/A)]*  
+   (ক) analysis  
+   (খ) crisis  
+   (গ) louse  
+   (ঘ) soap
+
+   answer: ঘ — soap  
+   explanation: Soap is an uncountable substance noun, so it has no ordinary plural; the others form analyses, crises and lice.
+
+4. **Identify the feminine gender.** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*  
+   (ক) peer  
+   (খ) parent  
+   (গ) spinster  
+   (ঘ) boar
+
+   answer: গ — spinster  
+   explanation: A spinster is an unmarried woman; peer and parent are common gender and a boar is male.
+
+5. **Which is not plural?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 50 (ET: N/A)]*  
+   (ক) Analysis  
+   (খ) Flora  
+   (গ) Seraphim  
+   (ঘ) Oxen
+
+   answer: ক — Analysis  
+   explanation: Analysis is singular (plural analyses); flora, seraphim and oxen are all plural forms.
+
+6. **Which one of the following words is masculine?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*  
+   a) Mare  
+   b) Lad  
+   c) pillow  
+   d) Pony
+
+   answer: b — Lad  
+   explanation: A lad is a boy, so it is masculine; mare is a female horse and pony and pillow are not gendered.
+
+7. **The plural form of index is?** *[PGCB Sub-Assistant Engineer (Computer) 2021 compact it 138 (ET: BUET)]*  
+   a) Indices  
+   b) Indexes  
+   c) Indexis  
+   d) Indicess
+
+   answer: a — Indices  
+   explanation: The Latin plural of index is indices, though "indexes" is accepted for books.
+
+8. **Which is plural –** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 135 (ET: N/A)]*  
+   a) Formula  
+   b) Memoranda  
+   c) Vertex  
+   d) Agendam
+
+   answer: b — Memoranda  
+   explanation: Memoranda is the plural of memorandum; formula and vertex are singular.
+
+9. **Which one is masculine word?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
+   ক. Marc  
+   খ. Lad  
+   গ. Pillow  
+   ঘ. Pony
+
+   answer: খ — Lad  
+   explanation: A lad is a young boy, so the word is masculine.
+
+10. **Which word remains same in plural form?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
+   ক. Aircraft  
+   খ. Intention  
+   গ. Mouse  
+   ঘ. Teach
+
+   answer: ক — Aircraft  
+   explanation: Aircraft has the same form in singular and plural; mouse becomes mice.
+
+11. **'Alumni' is the plural of:** *[BREB Assistant Enforcement Coordinator 2021 compact it 142 (ET: N/A)]*  
+   ক. Aluminus  
+   খ. Alumnous  
+   গ. Alumnus  
+   ঘ. Aluminise
+
+   answer: গ — Alumnus  
+   explanation: Alumnus is the masculine singular whose plural is alumni; alumna gives alumnae.
+
+12. **Which one of the following is singular number?** *[BPSC Senior Instructor (MEW) 2021 compact it 147 (ET: N/A)]*  
+   (a) Phenomenon  
+   (b) lice  
+   (c) mice  
+   (d) crises
+
+   answer: a — Phenomenon  
+   explanation: Phenomenon is singular (plural phenomena); lice, mice and crises are all plural.
+
+13. **What is the plural of the word 'index'?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
+   ক. indices
+   খ. Indexes
+   গ. Index
+   ঘ Indexs
+
+   answer: ক — indices  
+   explanation: The formal plural of 'index' is 'indices' (though 'indexes' is also sometimes used in publishing).
+
+14. **Identify the correct plural form.** *[CAAB 2026]*  
+   ক) Phenomenous  
+   খ) Phenomenones  
+   গ) Phenomenon  
+   ঘ) Phenomena
+
+   answer: ঘ — Phenomena  
+   explanation: Phenomenon একবচন; এর বহুবচন Phenomena। একইভাবে criterion-এর বহুবচন criteria।
+
 ### Articles & Determiners (13)
 
 1. **_____ sugar do you want in your tea?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
@@ -1315,126 +1497,7 @@
    answer: a — more/less  
    explanation: The idiom is "no more and no less", meaning exactly that number.
 
-### Number, Plural & Gender (13)
-
-1. **What is the plural number of 'Ovum'?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
-   ক. Ovams  
-   খ. Ovames  
-   গ. Ova  
-   ঘ. None
-
-   answer: গ — Ova  
-   explanation: Latin nouns ending in -um form the plural in -a, so ovum becomes ova.
-
-2. **Masculine gender of 'deer'.....** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 5 (ET: BUET)]*  
-   ক. Buck  
-   খ. Doe  
-   গ. Mate  
-   ঘ. Duck
-
-   answer: ক — Buck  
-   explanation: The male deer is a buck and the female is a doe.
-
-3. **Which of the following has no plural form?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 53 (ET: N/A)]*  
-   (ক) analysis  
-   (খ) crisis  
-   (গ) louse  
-   (ঘ) soap
-
-   answer: ঘ — soap  
-   explanation: Soap is an uncountable substance noun, so it has no ordinary plural; the others form analyses, crises and lice.
-
-4. **Identify the feminine gender.** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*  
-   (ক) peer  
-   (খ) parent  
-   (গ) spinster  
-   (ঘ) boar
-
-   answer: গ — spinster  
-   explanation: A spinster is an unmarried woman; peer and parent are common gender and a boar is male.
-
-5. **Which is not plural?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 50 (ET: N/A)]*  
-   (ক) Analysis  
-   (খ) Flora  
-   (গ) Seraphim  
-   (ঘ) Oxen
-
-   answer: ক — Analysis  
-   explanation: Analysis is singular (plural analyses); flora, seraphim and oxen are all plural forms.
-
-6. **Which one of the following words is masculine?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*  
-   a) Mare  
-   b) Lad  
-   c) pillow  
-   d) Pony
-
-   answer: b — Lad  
-   explanation: A lad is a boy, so it is masculine; mare is a female horse and pony and pillow are not gendered.
-
-7. **The plural form of index is?** *[PGCB Sub-Assistant Engineer (Computer) 2021 compact it 138 (ET: BUET)]*  
-   a) Indices  
-   b) Indexes  
-   c) Indexis  
-   d) Indicess
-
-   answer: a — Indices  
-   explanation: The Latin plural of index is indices, though "indexes" is accepted for books.
-
-8. **Which is plural –** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 135 (ET: N/A)]*  
-   a) Formula  
-   b) Memoranda  
-   c) Vertex  
-   d) Agendam
-
-   answer: b — Memoranda  
-   explanation: Memoranda is the plural of memorandum; formula and vertex are singular.
-
-9. **Which one is masculine word?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
-   ক. Marc  
-   খ. Lad  
-   গ. Pillow  
-   ঘ. Pony
-
-   answer: খ — Lad  
-   explanation: A lad is a young boy, so the word is masculine.
-
-10. **Which word remains same in plural form?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
-   ক. Aircraft  
-   খ. Intention  
-   গ. Mouse  
-   ঘ. Teach
-
-   answer: ক — Aircraft  
-   explanation: Aircraft has the same form in singular and plural; mouse becomes mice.
-
-11. **'Alumni' is the plural of:** *[BREB Assistant Enforcement Coordinator 2021 compact it 142 (ET: N/A)]*  
-   ক. Aluminus  
-   খ. Alumnous  
-   গ. Alumnus  
-   ঘ. Aluminise
-
-   answer: গ — Alumnus  
-   explanation: Alumnus is the masculine singular whose plural is alumni; alumna gives alumnae.
-
-12. **Which one of the following is singular number?** *[BPSC Senior Instructor (MEW) 2021 compact it 147 (ET: N/A)]*  
-   (a) Phenomenon  
-   (b) lice  
-   (c) mice  
-   (d) crises
-
-   answer: a — Phenomenon  
-   explanation: Phenomenon is singular (plural phenomena); lice, mice and crises are all plural.
-
-13. **What is the plural of the word 'index'?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
-   ক. indices
-   খ. Indexes
-   গ. Index
-   ঘ Indexs
-
-   answer: ক — indices  
-   explanation: The formal plural of 'index' is 'indices' (though 'indexes' is also sometimes used in publishing).
-
-### Active & Passive Voice (12)
+### Active & Passive Voice (13)
 
 1. **Who taught her such things?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 19 (ET: BIBM)]*  
    (a) Who was she taught such things by?  
@@ -1547,7 +1610,16 @@
    answer: খ — His pen has been stolen.  
    explanation: The active sentence uses the present perfect ('has stolen'), so the passive uses 'has been' + past participle ('has been stolen').
 
-### Narration (Direct & Indirect Speech) (9)
+13. **“We shall be taking tea” বাক্যটির passive form হবে–** *[CAAB 2026]*  
+   ক) Tea shall have been taken by us.  
+   খ) Tea should be taken by us.  
+   গ) Tea will be being taken by us.  
+   ঘ) Tea should be being taken by us.
+
+   answer: গ — Tea will be being taken by us.  
+   explanation: Future Continuous-এর passive গঠন: Object + will/shall + be + being + V3। তাই “Tea will be being taken by us.”
+
+### Narration (Direct & Indirect Speech) (10)
 
 1. **Pick appropriate word and complete the sentence: 'We asked him why he telephoned earlier.'** *[Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)]*  
    (a) did not  
@@ -1631,7 +1703,16 @@
    answer: c — I advised him not to go  
    explanation: "If I were you, I wouldn't ..." is a piece of advice, so it is reported with "advised".
 
-### Word Formation (Noun, Verb & Adjective Derivatives) (6)
+10. **Which is the correct indirect speech? The man said, “No, I refused to confer guilt.”** *[CAAB 2026]*  
+   ক) The man emphatically refused to confer guilt.  
+   খ) The man was stubborn enough to confer.  
+   গ) The man refused to confers his guilt.  
+   ঘ) The man told that he did not confers guilt.
+
+   answer: ক — The man emphatically refused to confer guilt. (প্রশ্নপত্রের প্রদত্ত উত্তর)  
+   explanation: Direct speech-এ “No” দিয়ে জোরালো অস্বীকৃতি বোঝানো হয়েছে; তাই emphatically refused ব্যবহার করা হয়েছে।
+
+### Word Formation (Noun, Verb & Adjective Derivatives) (7)
 
 1. **Which is the noun form of ‘Waste’?** *[BREB Assistant Programmer 2023 compact it 33 (ET: N/A)]*  
    (a) Waste  
@@ -1688,6 +1769,15 @@
     answer: খ — variful  
     explanation: `vary` শব্দের গ্রহণযোগ্য adjective রূপগুলো হলো `various`, `variable` ও `varied`। `variful` বলে কোনো বৈধ ইংরেজি শব্দ নেই।
 
+7. **Which of the following words has been formed with a prefix?** *[CAAB 2026]*  
+   ক) Amoral  
+   খ) Authentic  
+   গ) Amnesia  
+   ঘ) Aspersions
+
+   answer: ক — Amoral  
+   explanation: Amoral = a- (not/without) + moral। এখানে a- একটি prefix, যার অর্থ not বা without।
+
 ### Off-topic / Misplaced (3)
 
 1. **Complete the sentence: ________ is observed as the victory Day in Bangladesh.** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*  
@@ -1717,7 +1807,7 @@
    answer: b — Select  
    explanation: Every query that retrieves data must have a SELECT clause naming the columns wanted.
 
-## Vocabulary, Synonyms & Antonyms (65)
+## Vocabulary, Synonyms & Antonyms (68)
 
 1. **What is the antonym of 'famous '?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. Opeque  
@@ -2293,7 +2383,34 @@
     answer: গ — curator  
     explanation: জাদুঘর বা সংগ্রহশালার দায়িত্বে থাকা ব্যক্তিকে `curator` (তত্ত্বাবধায়ক) বলা হয়।
 
-## Idioms & Phrases (27)
+66. **The word “obligatory” means–** *[CAAB 2026]*  
+   ক) preference  
+   খ) mandatory  
+   গ) optional  
+   ঘ) choiceable
+
+   answer: খ — mandatory  
+   explanation: Obligatory অর্থ বাধ্যতামূলক; এর সমার্থক mandatory বা compulsory।
+
+67. **Bibliography means–** *[CAAB 2026]*  
+   ক) Collection of books  
+   খ) History of books  
+   গ) Worshipper of books  
+   ঘ) Book on biology
+
+   answer: খ — History of books (প্রশ্নপত্রের প্রদত্ত উত্তর)  
+   explanation: প্রশ্নপত্রে “History of books” উত্তর দেওয়া হয়েছে। প্রচলিত একাডেমিক ব্যবহারে bibliography বলতে কোনো বিষয়ের/কাজের সঙ্গে সম্পর্কিত বই ও অন্যান্য উৎসের তালিকা বা গ্রন্থপঞ্জি বোঝায়।
+
+68. **The antonym of the word “Imitate” is–** *[CAAB 2026]*  
+   ক) emulate  
+   খ) copy  
+   গ) simulate  
+   ঘ) alter
+
+   answer: ঘ — alter  
+   explanation: Emulate, copy ও simulate অনুকরণ/অনুসরণের অর্থ প্রকাশ করে। Alter অর্থ পরিবর্তন করা; এটি এখানে বিপরীতার্থক হিসেবে দেওয়া হয়েছে।
+
+## Idioms & Phrases (29)
 
 1. **'Cut and dry' means:** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. Humorous  
@@ -2529,7 +2646,25 @@
     answer: গ — in all circumstances  
     explanation: “Through thick and thin” বাগধারাটির অর্থ হলো সুখে-দুঃখে বা যেকোনো পরিস্থিতিতে (`in all circumstances`)।
 
-## English Literature (18)
+28. **The phrase “To embrace a habit” means–** *[CAAB 2026]*  
+   ক) to reject it  
+   খ) to eliminate it  
+   গ) to eagerly engage in it  
+   ঘ) be curious about it
+
+   answer: গ — to eagerly engage in it  
+   explanation: Embrace অর্থ গ্রহণ করা বা সাদরে গ্রহণ করা। তাই “to embrace a habit” অর্থ কোনো অভ্যাস সাগ্রহে গ্রহণ করা।
+
+29. **Which is the correct meaning of the idiom “Out and out”?** *[CAAB 2026]*  
+   ক) not at all  
+   খ) Whole heartedly  
+   গ) thoroughly  
+   ঘ) brave
+
+   answer: গ — thoroughly  
+   explanation: “Out and out” অর্থ সম্পূর্ণভাবে বা পুরোপুরি (completely/thoroughly)।
+
+## English Literature (21)
 
 1. **Who is the author of the drama 'You Never Can Tell'?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. William Shakespeare  
@@ -2691,7 +2826,34 @@
     answer: গ — John Keats  
     explanation: বিখ্যাত কবিতা “To Autumn” রচনা করেছেন রোমান্টিক যুগের কবি `John Keats`।
 
-## Spelling (17)
+19. **What is an epic?** *[CAAB 2026]*  
+   ক) A heroic depiction  
+   খ) A historical fiction  
+   গ) A long narrative poem  
+   ঘ) A collection of poems
+
+   answer: গ — A long narrative poem  
+   explanation: Epic হলো বীরত্বপূর্ণ ঘটনা বা কাহিনিনির্ভর দীর্ঘ আখ্যানকাব্য। উদাহরণ: Iliad, Paradise Lost, মেঘনাদবধ কাব্য।
+
+20. **“The Merchant of Venice” is written by–** *[CAAB 2026]*  
+   ক) Milton  
+   খ) John Webster  
+   গ) John Kyd  
+   ঘ) Shakespeare
+
+   answer: ঘ — Shakespeare  
+   explanation: The Merchant of Venice উইলিয়াম শেক্সপিয়রের একটি comedy। এর পরিচিত চরিত্র Shylock, Portia ও Antonio।
+
+21. **“Uneasy lies the head–”** *[CAAB 2026]*  
+   ক) when wears a crown  
+   খ) which wears a crown  
+   গ) that wears a crown  
+   ঘ) who wears a crown
+
+   answer: গ — that wears a crown  
+   explanation: শেক্সপিয়রের Henry IV, Part 2 থেকে পূর্ণ পঙ্‌ক্তি: “Uneasy lies the head that wears a crown.”
+
+## Spelling (19)
 
 1. **Choose the word that is correctly spelt:** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) ridiculous  
@@ -2847,3 +3009,21 @@
 
    answer: b — Inaugurate  
    explanation: The word is spelt i-n-a-u-g-u-r-a-t-e, with "au" after the single n.
+
+18. **Which of the following is correctly spelt?** *[CAAB 2026]*  
+   ক) maintinance  
+   খ) maintenance  
+   গ) maintainnence  
+   ঘ) maintaince
+
+   answer: খ — maintenance  
+   explanation: সঠিক বানান maintenance। শব্দটি maintain থেকে সম্পর্কিত হলেও বানানে “tenance” অংশটি মনে রাখতে হবে।
+
+19. **What is the correct spelling?** *[CAAB 2026]*  
+   ক) Masclaneous  
+   খ) Misscellaneous  
+   গ) Miscellaneous  
+   ঘ) Miscellanous
+
+   answer: গ — Miscellaneous  
+   explanation: সঠিক বানান Miscellaneous; অর্থ বিবিধ বা নানা ধরনের।

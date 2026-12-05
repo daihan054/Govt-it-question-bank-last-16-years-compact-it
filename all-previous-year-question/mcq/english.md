@@ -1,30 +1,30 @@
 <!-- TOC START -->
-**Table of Contents** — 5 subtopics · 310 questions
+**Table of Contents** — 5 subtopics · 330 questions
 
-- [English Grammar (184)](#english-grammar-184)
-  - [Prepositions (32)](#prepositions-32)
-  - [Sentence Correction, Transformation & Structure (26)](#sentence-correction-transformation--structure-26)
+- [English Grammar (194)](#english-grammar-194)
+  - [Prepositions (34)](#prepositions-34)
+  - [Sentence Correction, Transformation & Structure (29)](#sentence-correction-transformation--structure-29)
   - [Tenses, Verb Forms & Conditionals (29)](#tenses-verb-forms--conditionals-29)
   - [Idioms, Phrasal Verbs & Vocabulary Usage (22)](#idioms-phrasal-verbs--vocabulary-usage-22)
-  - [Parts of Speech & Sentence Elements (21)](#parts-of-speech--sentence-elements-21)
+  - [Parts of Speech & Sentence Elements (22)](#parts-of-speech--sentence-elements-22)
   - [Articles & Determiners (13)](#articles--determiners-13)
-  - [Number, Plural & Gender (12)](#number-plural--gender-12)
-  - [Active & Passive Voice (11)](#active--passive-voice-11)
-  - [Narration (Direct & Indirect Speech) (9)](#narration-direct--indirect-speech-9)
-  - [Word Formation (Noun, Verb & Adjective Derivatives) (6)](#word-formation-noun-verb--adjective-derivatives-6)
+  - [Number, Plural & Gender (13)](#number-plural--gender-13)
+  - [Active & Passive Voice (12)](#active--passive-voice-12)
+  - [Narration (Direct & Indirect Speech) (10)](#narration-direct--indirect-speech-10)
+  - [Word Formation (Noun, Verb & Adjective Derivatives) (7)](#word-formation-noun-verb--adjective-derivatives-7)
   - [Off-topic / Misplaced (3)](#off-topic--misplaced-3)
-- [Vocabulary, Synonyms & Antonyms (64)](#vocabulary-synonyms--antonyms-64)
-- [Idioms & Phrases (27)](#idioms--phrases-27)
-- [English Literature (18)](#english-literature-18)
-- [Spelling (17)](#spelling-17)
+- [Vocabulary, Synonyms & Antonyms (67)](#vocabulary-synonyms--antonyms-67)
+- [Idioms & Phrases (29)](#idioms--phrases-29)
+- [English Literature (21)](#english-literature-21)
+- [Spelling (19)](#spelling-19)
 
 <!-- TOC END -->
 
 ---
 
-## English Grammar (184)
+## English Grammar (194)
 
-### Prepositions (32)
+### Prepositions (34)
 
 1. **Fill in the blank: The scientist looked _____ the microscope.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
 
@@ -228,7 +228,19 @@
    গ) by  
    ঘ) in
 
-### Sentence Correction, Transformation & Structure (26)
+33. **He turned ______ my proposal.** *[CAAB 2026]*  
+   ক) down  
+   খ) up  
+   গ) into  
+   ঘ) by
+
+34. **Choose the correct preposition: “He lives ______ honest means.”** *[CAAB 2026]*  
+   ক) on  
+   খ) within  
+   গ) for  
+   ঘ) by
+
+### Sentence Correction, Transformation & Structure (29)
 
 1. **Which underlined part of the following sentence is incorrect?** *[Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)]*  
    I will always remember you standing by me and offering me encouragement.  
@@ -385,6 +397,24 @@
    খ) She prefers dancing than singing.  
    গ) She prefers dancing than singing.  
    ঘ) She prefer dance than singing.
+
+27. **Which sentence is incorrect?** *[CAAB 2026]*  
+   ক) I feel unwell.  
+   খ) I have a headache.  
+   গ) Open page 50.  
+   ঘ) I wish I could fly.
+
+28. **Translate in English: “শোঁ শোঁ করে বাতাস বইছে।”** *[CAAB 2026]*  
+   ক) The wind is blowing.  
+   খ) The wind is making sound.  
+   গ) It is windy.  
+   ঘ) The wind is howling.
+
+29. **Which one is the correct transformation: “Move and die” (Simple)?** *[CAAB 2026]*  
+   ক) If you move, you will die.  
+   খ) By moving you will die.  
+   গ) Without moving you will die.  
+   ঘ) If you do not move, you will die.
 
 ### Tenses, Verb Forms & Conditionals (29)
 
@@ -685,7 +715,7 @@
    (c) essential  
    (d) fanciful
 
-### Parts of Speech & Sentence Elements (21)
+### Parts of Speech & Sentence Elements (22)
 
 1. **A clause must have.** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 5 (ET: BUET)]*  
    ক. A subject  
@@ -814,6 +844,12 @@
    গ) adjective  
    ঘ) adverb
 
+22. **“Children have no respect for their elders nowadays.” Here “elders” is used as a/an–** *[CAAB 2026]*  
+   ক) verb  
+   খ) noun  
+   গ) pronoun  
+   ঘ) adjective
+
 ### Articles & Determiners (13)
 
 1. **_____ sugar do you want in your tea?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
@@ -895,7 +931,7 @@
    (c) more/much  
    (d) many/little
 
-### Number, Plural & Gender (12)
+### Number, Plural & Gender (13)
 
 1. **What is the plural number of 'Ovum'?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. Ovams  
@@ -969,7 +1005,13 @@
    (c) mice  
    (d) crises
 
-### Active & Passive Voice (11)
+13. **Identify the correct plural form.** *[CAAB 2026]*  
+   ক) Phenomenous  
+   খ) Phenomenones  
+   গ) Phenomenon  
+   ঘ) Phenomena
+
+### Active & Passive Voice (12)
 
 1. **Who taught her such things?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 19 (ET: BIBM)]*  
    (a) Who was she taught such things by?  
@@ -1040,7 +1082,13 @@
    (c) Winning the match is hoped by us.  
    (d) Match winning is our hope.
 
-### Narration (Direct & Indirect Speech) (9)
+12. **“We shall be taking tea” বাক্যটির passive form হবে–** *[CAAB 2026]*  
+   ক) Tea shall have been taken by us.  
+   খ) Tea should be taken by us.  
+   গ) Tea will be being taken by us.  
+   ঘ) Tea should be being taken by us.
+
+### Narration (Direct & Indirect Speech) (10)
 
 1. **Pick appropriate word and complete the sentence: 'We asked him why he telephoned earlier.'** *[Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)]*  
    (a) did not  
@@ -1097,7 +1145,13 @@
    (c) I advised him not to go  
    (d) I requested him not to go
 
-### Word Formation (Noun, Verb & Adjective Derivatives) (6)
+10. **Which is the correct indirect speech? The man said, “No, I refused to confer guilt.”** *[CAAB 2026]*  
+   ক) The man emphatically refused to confer guilt.  
+   খ) The man was stubborn enough to confer.  
+   গ) The man refused to confers his guilt.  
+   ঘ) The man told that he did not confers guilt.
+
+### Word Formation (Noun, Verb & Adjective Derivatives) (7)
 
 1. **Which is the noun form of ‘Waste’?** *[BREB Assistant Programmer 2023 compact it 33 (ET: N/A)]*  
    (a) Waste  
@@ -1136,6 +1190,12 @@
    গ) variable  
    ঘ) varied
 
+7. **Which of the following words has been formed with a prefix?** *[CAAB 2026]*  
+   ক) Amoral  
+   খ) Authentic  
+   গ) Amnesia  
+   ঘ) Aspersions
+
 ### Off-topic / Misplaced (3)
 
 1. **Complete the sentence: ________ is observed as the victory Day in Bangladesh.** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*  
@@ -1156,7 +1216,7 @@
    (c) Create  
    (d) Isolation
 
-## Vocabulary, Synonyms & Antonyms (64)
+## Vocabulary, Synonyms & Antonyms (67)
 
 1. **What is the antonym of 'famous '?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. Opeque  
@@ -1537,7 +1597,25 @@
    গ) curator  
    ঘ) janitor
 
-## Idioms & Phrases (27)
+65. **The word “obligatory” means–** *[CAAB 2026]*  
+   ক) preference  
+   খ) mandatory  
+   গ) optional  
+   ঘ) choiceable
+
+66. **Bibliography means–** *[CAAB 2026]*  
+   ক) Collection of books  
+   খ) History of books  
+   গ) Worshipper of books  
+   ঘ) Book on biology
+
+67. **The antonym of the word “Imitate” is–** *[CAAB 2026]*  
+   ক) emulate  
+   খ) copy  
+   গ) simulate  
+   ঘ) alter
+
+## Idioms & Phrases (29)
 
 1. **'Cut and dry' means:** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. Humorous  
@@ -1692,7 +1770,19 @@
    গ) in all circumstances  
    ঘ) abruptly
 
-## English Literature (18)
+28. **The phrase “To embrace a habit” means–** *[CAAB 2026]*  
+   ক) to reject it  
+   খ) to eliminate it  
+   গ) to eagerly engage in it  
+   ঘ) be curious about it
+
+29. **Which is the correct meaning of the idiom “Out and out”?** *[CAAB 2026]*  
+   ক) not at all  
+   খ) Whole heartedly  
+   গ) thoroughly  
+   ঘ) brave
+
+## English Literature (21)
 
 1. **Who is the author of the drama 'You Never Can Tell'?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. William Shakespeare  
@@ -1800,7 +1890,25 @@
    গ) John Keats  
    ঘ) Robert Frost
 
-## Spelling (17)
+19. **What is an epic?** *[CAAB 2026]*  
+   ক) A heroic depiction  
+   খ) A historical fiction  
+   গ) A long narrative poem  
+   ঘ) A collection of poems
+
+20. **“The Merchant of Venice” is written by–** *[CAAB 2026]*  
+   ক) Milton  
+   খ) John Webster  
+   গ) John Kyd  
+   ঘ) Shakespeare
+
+21. **“Uneasy lies the head–”** *[CAAB 2026]*  
+   ক) when wears a crown  
+   খ) which wears a crown  
+   গ) that wears a crown  
+   ঘ) who wears a crown
+
+## Spelling (19)
 
 1. **Choose the word that is correctly spelt:** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) ridiculous  
@@ -1905,3 +2013,15 @@
    (b) Inaugurate  
    (c) Inagorate  
    (d) Inagurate
+
+18. **Which of the following is correctly spelt?** *[CAAB 2026]*  
+   ক) maintinance  
+   খ) maintenance  
+   গ) maintainnence  
+   ঘ) maintaince
+
+19. **What is the correct spelling?** *[CAAB 2026]*  
+   ক) Masclaneous  
+   খ) Misscellaneous  
+   গ) Miscellaneous  
+   ঘ) Miscellanous

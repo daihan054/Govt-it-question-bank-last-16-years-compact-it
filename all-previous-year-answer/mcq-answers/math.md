@@ -1,39 +1,39 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 212 questions
+**Table of Contents** — 15 subtopics · 232 questions
 
-- [Algebra (55)](#algebra-55)
-  - [Core Algebra & Equations (49)](#core-algebra--equations-49)
+- [Algebra (60)](#algebra-60)
+  - [Core Algebra & Equations (54)](#core-algebra--equations-54)
   - [Off-topic / Misplaced (CS, OS & Security) (6)](#off-topic--misplaced-cs-os--security-6)
-- [Geometry (29)](#geometry-29)
-- [Percentage, Profit & Loss (28)](#percentage-profit--loss-28)
-  - [Percentage, Profit, Loss & Interest (25)](#percentage-profit-loss--interest-25)
+- [Geometry (32)](#geometry-32)
+- [Percentage, Profit & Loss (30)](#percentage-profit--loss-30)
+  - [Percentage, Profit, Loss & Interest (27)](#percentage-profit-loss--interest-27)
   - [Off-topic / Misplaced (GK, Web & Security) (3)](#off-topic--misplaced-gk-web--security-3)
-- [Arithmetic & Number Series (16)](#arithmetic--number-series-16)
+- [Arithmetic & Number Series (17)](#arithmetic--number-series-17)
 - [Analytical Reasoning (13)](#analytical-reasoning-13)
   - [Analytical Reasoning Puzzles (7)](#analytical-reasoning-puzzles-7)
   - [Off-topic / Misplaced (Computer Architecture & Testing) (6)](#off-topic--misplaced-computer-architecture--testing-6)
 - [Time, Work & Distance (11)](#time-work--distance-11)
-- [Time & Work (10)](#time--work-10)
+- [Time & Work (11)](#time--work-11)
+  - [Time & Work Rate Problems (6)](#time--work-rate-problems-6)
   - [Off-topic / Misplaced (Networking & GK) (5)](#off-topic--misplaced-networking--gk-5)
-  - [Time & Work Rate Problems (5)](#time--work-rate-problems-5)
 - [Set Theory (10)](#set-theory-10)
-- [Ratio & Proportion (7)](#ratio--proportion-7)
-- [Average & Age Problems (6)](#average--age-problems-6)
-- [Permutation & Combination (6)](#permutation--combination-6)
-- [Speed, Time & Distance (6)](#speed-time--distance-6)
-- [Basic Arithmetic (6)](#basic-arithmetic-6)
-  - [Basic Arithmetic Problems (5)](#basic-arithmetic-problems-5)
+- [Basic Arithmetic (9)](#basic-arithmetic-9)
+  - [Basic Arithmetic Problems (8)](#basic-arithmetic-problems-8)
   - [Off-topic / Misplaced (Bangla Vocabulary) (1)](#off-topic--misplaced-bangla-vocabulary-1)
-- [Trigonometry (5)](#trigonometry-5)
-- [Probability & Statistics (4)](#probability--statistics-4)
+- [Ratio & Proportion (8)](#ratio--proportion-8)
+- [Average & Age Problems (7)](#average--age-problems-7)
+- [Speed, Time & Distance (7)](#speed-time--distance-7)
+- [Permutation & Combination (6)](#permutation--combination-6)
+- [Trigonometry (6)](#trigonometry-6)
+- [Probability & Statistics (5)](#probability--statistics-5)
 
 <!-- TOC END -->
 
 ---
 
-## Algebra (55)
+## Algebra (60)
 
-### Core Algebra & Equations (49)
+### Core Algebra & Equations (54)
 
 1. **২০ মিটার দৈর্ঘ্যের একটি মেঝেতে কার্পেট বিছাতে ৭৫০০ টাকা খরচ হয়। যদি প্রস্থ ৪ মিটার কম হতো, তাহলে ৬০০০ টাকা খরচ হতো। মেঝেটির প্রস্থ কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
 
@@ -464,6 +464,51 @@
    answer: A — a²+b²+c² = 38  
    explanation: (a+b+c)² = a²+b²+c² + 2(ab+bc+ca). Thus 100 = required sum + 62, so the answer is 38. The original question text is badly corrupted.
 
+50. **x² + x + 1 = 0 হলে, x²¹ + 1/x²¹ এর মান কত?** *[CAAB 2026]*  
+   ক) ১  
+   খ) ২  
+   গ) ৪  
+   ঘ) ৮
+
+   answer: খ — ২  
+   explanation: x² + x + 1 = 0। উভয় পাশে (x−1) গুণ করলে x³−1=0, তাই x³=1। সুতরাং x²¹=(x³)⁷=1 এবং 1/x²¹=1। যোগফল = ১+১=২।
+
+51. **a + b = √3 এবং b = a − 2√3 হলে, a/b এর মান কত?** *[CAAB 2026]*  
+   ক) −৩  
+   খ) ৩  
+   গ) √3/2  
+   ঘ) −৩√3
+
+   answer: ক — −৩  
+   explanation: a+b=√3 এবং b=a−2√3। দ্বিতীয়টি প্রথমে বসালে 2a−2√3=√3, তাই 2a=3√3 এবং a=3√3/2। b=−√3/2। সুতরাং a/b = −৩।
+
+52. **16x² + px + 25 রাশিটি পূর্ণবর্গ হতে হলে p-এর ধনাত্মক মান কত?** *[CAAB 2026]*  
+   ক) ২০  
+   খ) ১০  
+   গ) ৪০  
+   ঘ) ১৫
+
+   answer: গ — ৪০  
+   explanation: 16x² + px + 25 = (4x+5)² = 16x²+40x+25। তাই p=৪০।
+
+53. **logₐ √2 = 1/6 হলে a-এর মান কত?** *[CAAB 2026]*  
+   ক) 3√2  
+   খ) ১  
+   গ) ৮  
+   ঘ) 4√3
+
+   answer: গ — ৮  
+   explanation: লগারিদমের সংজ্ঞা অনুযায়ী a^(1/6)=√2=2^(1/2)। উভয় পাশে ৬ ঘাত করলে a=2³=৮।
+
+54. **যদি x³ − 1 = 0 হয়, তবে x-এর মান কত?** *[CAAB 2026]*  
+   ক) ১  
+   খ) ০  
+   গ) ২  
+   ঘ) ৪
+
+   answer: ক — ১  
+   explanation: x³−1=0 হলে x³=1। বাস্তব সংখ্যার মধ্যে x=1।
+
 ### Off-topic / Misplaced (CS, OS & Security) (6)
 
 1. **Which search algorithm expands nodes level by level before moving deeper? [ কোন সার্চ অ্যালগরিদমটি নোডগুলোকে স্তর (level) অনুযায়ী প্রসারিত করে তারপর গভীরে যায়?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 217]]*  
@@ -520,7 +565,7 @@
    answer: d — Merge sort  
    explanation: Merge sort works well on linked lists because it needs only sequential access and relinking of nodes.
 
-## Geometry (29)
+## Geometry (32)
 
 1. **একটি ষড়ভুজের বাহুগুলোকে একই দিকে বর্ধিত করলে উৎপন্ন বহিঃস্থ কোণসমূহের সমষ্টি কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
    ক. ১২০°  
@@ -777,9 +822,36 @@
    answer: C — 36√3 cm²  
    explanation: For an equilateral triangle, r = a√3/6. Thus a = 12 cm and area = (√3/4) × 12² = 36√3 cm².
 
-## Percentage, Profit & Loss (28)
+30. **কোনো বৃত্তের ১২ মিটার দীর্ঘ একটি জ্যা কেন্দ্র থেকে ৮ মিটার দূরে অবস্থিত হলে বৃত্তটির ব্যাস কত?** *[CAAB 2026]*  
+   ক) ১০  
+   খ) ১২  
+   গ) ১৮  
+   ঘ) ২০
 
-### Percentage, Profit, Loss & Interest (25)
+   answer: ঘ — ২০ মিটার  
+   explanation: কেন্দ্র থেকে জ্যার উপর লম্ব জ্যাকে সমদ্বিখণ্ডিত করে; অর্ধজ্যা = ৬ মিটার। ব্যাসার্ধ r = √(6²+8²)=√100=১০ মিটার। ব্যাস = ২×১০=২০ মিটার।
+
+31. **একটি বর্গের এক বাহুর দৈর্ঘ্য ৫ ইঞ্চি হলে বর্গটির পরিসীমা কত?** *[CAAB 2026]*  
+   ক) ২০  
+   খ) ২৫  
+   গ) ২৪  
+   ঘ) ২৬
+
+   answer: ক — ২০ ইঞ্চি  
+   explanation: বর্গের পরিসীমা = ৪×বাহু = ৪×৫ = ২০ ইঞ্চি।
+
+32. **সমকোণী ত্রিভুজের একটি কোণ ৩০° হলে সমকোণ ব্যতীত অপর কোণটি কত?** *[CAAB 2026]*  
+   ক) ১২০°  
+   খ) ৬০°  
+   গ) ৯০°  
+   ঘ) ৪৫°
+
+   answer: খ — ৬০°  
+   explanation: ত্রিভুজের তিন কোণের সমষ্টি ১৮০°। অপর কোণ = ১৮০°−৯০°−৩০° = ৬০°।
+
+## Percentage, Profit & Loss (30)
+
+### Percentage, Profit, Loss & Interest (27)
 
 1. **৮০ লক্ষ জনসংখ্যার একটি দেশে প্রতি হাজারে ৩০ জন মানুষ জন্মগ্রহণ করে। ৩ বছর পর দেশটির মোট জনসংখ্যা কত হবে?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
 
@@ -1009,6 +1081,24 @@
    answer: C — 15 years  
    explanation: 8 = 2³, so three doubling periods are needed: 3 × 5 = 15 years.
 
+26. **কোন সংখ্যার ৬% বেড়ে ৩৭১ হয়?** *[CAAB 2026]*  
+   ক) ২৮০  
+   খ) ৩১৯  
+   গ) ৩৫০  
+   ঘ) ৩৬১
+
+   answer: গ — ৩৫০  
+   explanation: ধরি মূল সংখ্যা x। x×1.06=371, তাই x=371/1.06=350।
+
+27. **২০ টাকায় ১ ডজন কলা কিনে প্রতিটি ২ টাকা দরে বিক্রি করলে শতকরা কত লাভ হবে?** *[CAAB 2026]*  
+   ক) ২০%  
+   খ) ১২.৫%  
+   গ) ১৫%  
+   ঘ) ১০%
+
+   answer: ক — ২০%  
+   explanation: ক্রয়মূল্য ২০ টাকা। বিক্রয়মূল্য = ১২×২ = ২৪ টাকা। লাভ = ২৪−২০ = ৪ টাকা। লাভের হার = (৪/২০)×১০০ = ২০%।
+
 ### Off-topic / Misplaced (GK, Web & Security) (3)
 
 1. **কোন বোমায় মানুষ মরে, কিন্তু কোন স্থাপনার ক্ষতি হয় না?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
@@ -1030,7 +1120,7 @@
    answer: SQL ইনজেকশন হলো ইনপুট ফিল্ডে দূষিত SQL কোড ঢুকিয়ে কুয়েরির অর্থ বদলে দেওয়া  
    explanation: ব্যবহারকারীর ইনপুট সরাসরি কুয়েরিতে জোড়া লাগানো হলে ' OR '1'='1 জাতীয় ইনপুট শর্তকে সবসময় সত্য বানিয়ে দেয়, ফলে লগইন বাইপাস, গোপন তথ্য চুরি বা টেবিল মুছে ফেলা সম্ভব হয়; প্রতিকার হলো প্যারামিটারাইজড কুয়েরি ও ইনপুট ভ্যালিডেশন।
 
-## Arithmetic & Number Series (16)
+## Arithmetic & Number Series (17)
 
 1. **তিন ক্রমের ম্যাজিক বর্গে ম্যাজিক সংখ্যা কোনটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) ১২  
@@ -1173,6 +1263,15 @@
 
    answer: D — 16  
    explanation: a = 5, d = 3, শেষ পদ 50 হলে n = (50-5)/3 + 1 = 16।
+
+17. **K সংখ্যক ক্রমিক পূর্ণসংখ্যার যোগফল ৪১। সবচেয়ে ছোট সংখ্যাটি −৪০ হলে K-এর মান কত?** *[CAAB 2026]*  
+   ক) ৪০  
+   খ) ৪১  
+   গ) ৮১  
+   ঘ) ৮২
+
+   answer: ঘ — ৮২  
+   explanation: −৪০ থেকে ৪০ পর্যন্ত পূর্ণসংখ্যার যোগফল ০। এরপর ৪১ যোগ করলে যোগফল ৪১ হয়। −৪০ থেকে ৪১ পর্যন্ত মোট সংখ্যা = ৪১−(−৪০)+১ = ৮২।
 
 ## Analytical Reasoning (13)
 
@@ -1442,52 +1541,9 @@
    answer: c — 38 sec  
    explanation: The train must cover 220 + 260 = 480 m at 45 km/h (12.5 m/s), which takes 480/12.5 = 38.4 seconds.
 
-## Time & Work (10)
+## Time & Work (11)
 
-### Off-topic / Misplaced (Networking & GK) (5)
-
-1. **Which device operates at Layer 2 of OSI? [ কোন ডিভাইস OSI Layer 2-এ কাজ করে?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 218]]*  
-   (a) Switch  
-   (b) Hub  
-   (c) Router  
-   (d) Modem
-
-   answer: a — Switch  
-   explanation: A switch forwards frames using MAC addresses, which is the data link layer (layer 2).
-
-2. **Which operation does F1 key perform for all types of application? [ সব অ্যাপ্লিকেশনে F1 কী (key) দিয়ে কোন কাজ করা হয়? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 348]]*  
-   (A) Print screen  
-   (B) File open  
-   (C) Help  
-   (D) Save
-
-   answer: C — Help  
-   explanation: F1 is the standard Help key across Windows applications.
-
-3. **মুজিবনগর সরকারের অর্থমন্ত্রী কে ছিলেন?** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 448]]*  
-   ক) ফজলুর রহমান  
-   খ) ইউসুফ আলী  
-   গ) তাজউদ্দিন আহমেদ  
-   ঘ) মনসুর আলী
-
-   answer: ঘ — মনসুর আলী  
-   explanation: মুজিবনগর সরকারের অর্থ, বাণিজ্য ও শিল্পমন্ত্রী ছিলেন ক্যাপ্টেন এম মনসুর আলী।
-
-4. **DHCP কি এবং এর কাজ কি?** *[Petro bangla (Bangladesh Oil, Gas & Mineral Corporation) Post: Sub Assistant Enginner; Date: 07 June, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 475]]*
-
-   answer: DHCP হলো Dynamic Host Configuration Protocol, যা নেটওয়ার্কে যুক্ত হওয়া ডিভাইসকে স্বয়ংক্রিয়ভাবে আইপি ঠিকানা দেয়  
-   explanation: ক্লায়েন্ট DISCOVER ব্রডকাস্ট করলে সার্ভার OFFER পাঠায়, ক্লায়েন্ট REQUEST করে এবং সার্ভার ACK দিয়ে নির্দিষ্ট সময়ের জন্য আইপি, সাবনেট মাস্ক, গেটওয়ে ও DNS ঠিকানা লিজ দেয় — ফলে হাতে কনফিগার করার ঝামেলা ও ঠিকানা সংঘর্ষ দুই-ই এড়ানো যায়।
-
-5. **Bluetooth is a type of radio wave information transmission system that is good for about—[ ব্লুটুথ হলো রেডিও ওয়েভ ভিত্তিক তথ্য আদান-প্রদান ব্যবস্থা যা সাধারণত কত দূর পর্যন্ত কাজ করে? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 512]]*  
-   (a) 30 feet  
-   (b) 30 yards  
-   (c) 30 miles  
-   (d) 300 miles
-
-   answer: a — 30 feet  
-   explanation: Class 2 Bluetooth, used in phones and headsets, reaches about 10 metres — roughly 30 feet.
-
-### Time & Work Rate Problems (5)
+### Time & Work Rate Problems (6)
 
 1. **যদি ৬ জন পুরুষ ও ৮ জন ছেলে একটি কাজ ১০ দিনে শেষ করতে পারে, এবং ২৬ জন পুরুষ ও ৪৮ জন ছেলে সেই একই কাজ ২ দিনে শেষ করতে পারে, তবে ১৫ জন পুরুষ ও ২০ জন ছেলে ঐ কাজ কত দিনে শেষ করতে পারবে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*  
    ক. ৪ দিন  
@@ -1541,6 +1597,58 @@
 
    answer: D — 21 days  
    explanation: Their combined rate is 1/14. A does 2/3 of the work rate, so A's rate is 1/21; A alone takes 21 days. (The copied options appear corrupted.)
+
+6. **দুটি নল একটি চৌবাচ্চা যথাক্রমে ১০ ও ১৫ ঘণ্টায় পূর্ণ করে। নল দুটি একত্রে খোলা রাখলে কত সময়ে পূর্ণ হবে?** *[CAAB 2026]*  
+   ক) ৪ ঘণ্টায়  
+   খ) ৫ ঘণ্টায়  
+   গ) ৬ ঘণ্টায়  
+   ঘ) ৭ ঘণ্টায়
+
+   answer: গ — ৬ ঘণ্টায়  
+   explanation: প্রথম নলের ১ ঘণ্টার কাজ ১/১০ এবং দ্বিতীয়টির ১/১৫। একত্রে কাজ = ১/১০+১/১৫ = ৩/৩০+২/৩০ = ১/৬। তাই পূর্ণ করতে ৬ ঘণ্টা লাগবে।
+
+### Off-topic / Misplaced (Networking & GK) (5)
+
+1. **Which device operates at Layer 2 of OSI? [ কোন ডিভাইস OSI Layer 2-এ কাজ করে?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 218]]*  
+   (a) Switch  
+   (b) Hub  
+   (c) Router  
+   (d) Modem
+
+   answer: a — Switch  
+   explanation: A switch forwards frames using MAC addresses, which is the data link layer (layer 2).
+
+2. **Which operation does F1 key perform for all types of application? [ সব অ্যাপ্লিকেশনে F1 কী (key) দিয়ে কোন কাজ করা হয়? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 348]]*  
+   (A) Print screen  
+   (B) File open  
+   (C) Help  
+   (D) Save
+
+   answer: C — Help  
+   explanation: F1 is the standard Help key across Windows applications.
+
+3. **মুজিবনগর সরকারের অর্থমন্ত্রী কে ছিলেন?** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 448]]*  
+   ক) ফজলুর রহমান  
+   খ) ইউসুফ আলী  
+   গ) তাজউদ্দিন আহমেদ  
+   ঘ) মনসুর আলী
+
+   answer: ঘ — মনসুর আলী  
+   explanation: মুজিবনগর সরকারের অর্থ, বাণিজ্য ও শিল্পমন্ত্রী ছিলেন ক্যাপ্টেন এম মনসুর আলী।
+
+4. **DHCP কি এবং এর কাজ কি?** *[Petro bangla (Bangladesh Oil, Gas & Mineral Corporation) Post: Sub Assistant Enginner; Date: 07 June, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 475]]*
+
+   answer: DHCP হলো Dynamic Host Configuration Protocol, যা নেটওয়ার্কে যুক্ত হওয়া ডিভাইসকে স্বয়ংক্রিয়ভাবে আইপি ঠিকানা দেয়  
+   explanation: ক্লায়েন্ট DISCOVER ব্রডকাস্ট করলে সার্ভার OFFER পাঠায়, ক্লায়েন্ট REQUEST করে এবং সার্ভার ACK দিয়ে নির্দিষ্ট সময়ের জন্য আইপি, সাবনেট মাস্ক, গেটওয়ে ও DNS ঠিকানা লিজ দেয় — ফলে হাতে কনফিগার করার ঝামেলা ও ঠিকানা সংঘর্ষ দুই-ই এড়ানো যায়।
+
+5. **Bluetooth is a type of radio wave information transmission system that is good for about—[ ব্লুটুথ হলো রেডিও ওয়েভ ভিত্তিক তথ্য আদান-প্রদান ব্যবস্থা যা সাধারণত কত দূর পর্যন্ত কাজ করে? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 512]]*  
+   (a) 30 feet  
+   (b) 30 yards  
+   (c) 30 miles  
+   (d) 300 miles
+
+   answer: a — 30 feet  
+   explanation: Class 2 Bluetooth, used in phones and headsets, reaches about 10 metres — roughly 30 feet.
 
 ## Set Theory (10)
 
@@ -1634,7 +1742,94 @@
    answer: A — 16  
    explanation: At least one language = 60 − 8 = 52. Both = 38 + 30 − 52 = 16.
 
-## Ratio & Proportion (7)
+## Basic Arithmetic (9)
+
+### Basic Arithmetic Problems (8)
+
+1. **তিন বছর আগে স্বামী, স্ত্রী ও তাদের সন্তানের গড় বয়স ছিল ২৭ বছর এবং পাঁচ বছর আগে স্ত্রী ও সন্তানের গড় বয়স ছিল ২০ বছর। স্বামীর বর্তমান বয়স কত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*  
+   ক. ৩৫ বছর  
+   খ. ৪০ বছর  
+   গ. ৫০ বছর  
+   ঘ. কোনটিই নয়
+
+   answer: খ — ৪০ বছর  
+   explanation: তিন বছর আগে তিনজনের বয়সের যোগফল ৮১, এখন ৮১ + ৯ = ৯০; পাঁচ বছর আগে স্ত্রী ও সন্তানের যোগফল ৪০, এখন ৫০ — তাই স্বামীর বয়স ৯০ - ৫০ = ৪০ বছর।
+
+2. **M is older than N but younger than O. If m, n and o are the ages of M, N and O respectively, then which of the following is true? [ M বয়সে N থেকে বড়, O থেকে ছোট। M, N, O-এর বয়স m, n, o। কোনটি সঠিক? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 497]]*  
+   (a) m > n > o  
+   (b) o > m > n  
+   (c) n > m > o  
+   (d) o > n > m
+
+   answer: b — o > m > n  
+   explanation: M is older than N and younger than O, so O is oldest and N youngest.
+
+3. **৪.০০৬ কে ০.০৪ দিয়ে ভাগ করলে ফলাফল হবে-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. ১.০০৯
+   খ. ১০.০৯
+   গ. ১০০.৯
+   ঘ. কোনোটিই নয়
+
+   answer: ঘ — কোনোটিই নয়
+   explanation: ৪.০০৬ কে ০.০৪ দিয়ে ভাগ করলে পাওয়া যায় ১০০.১৫। তাই সঠিক উত্তর কোনোটিই নয়।
+
+4. **১ বর্গ ইঞ্চি সমান কত বর্গ সেন্টিমিটার?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. ১
+   খ. ৪.৪৬
+   গ ৬.৪৫
+   ঘ ৫.৪৫
+
+   answer: গ — ৬.৪৫
+   explanation: ১ ইঞ্চি = ২.৫৪ সে.মি.। ১ বর্গ ইঞ্চি = ২.৫৪ × ২.৫৪ = ৬.৪৫১৬ বর্গ সে.মি.।
+
+5. **Find the greatest number that divides 148, 246, and 623 leaving remainders 4, 6, and 11 respectively.** *[Assistant Maintenance Engineer 28-11-2026]*  
+   A) 6  
+   B) 38  
+   C) 18  
+   D) 12
+
+   answer: D — 12  
+   explanation: The divisor must divide 148−4=144, 246−6=240, and 623−11=612. Their GCD is 12.
+
+6. **এক মাইলে কত ফুট?** *[CAAB 2026]*  
+   ক) ১,৫৭০  
+   খ) ১,৬৮০  
+   গ) ১,৭৬০  
+   ঘ) ৫,২৮০
+
+   answer: ঘ — ৫,২৮০ ফুট  
+   explanation: ১ মাইল = ১,৭৬০ গজ এবং ১ গজ = ৩ ফুট। তাই ১ মাইল = ১,৭৬০×৩ = ৫,২৮০ ফুট।
+
+7. **0.1 × 0.1 × 0.1 = কত?** *[CAAB 2026]*  
+   ক) 0.1  
+   খ) 0.001  
+   গ) 0.0001  
+   ঘ) 1.0
+
+   answer: খ — 0.001  
+   explanation: 0.1×0.1=0.01 এবং 0.01×0.1=0.001। দশমিকের পরে মোট তিনটি ঘর থাকে।
+
+8. **৫, ৬ ও ৮-এর ল.সা.গু কত?** *[CAAB 2026]*  
+   ক) ৮০  
+   খ) ১০০  
+   গ) ১২০  
+   ঘ) ১৪০
+
+   answer: গ — ১২০  
+   explanation: ৫=৫, ৬=২×৩, ৮=2³। ল.সা.গু = 2³×৩×৫ = ১২০।
+
+### Off-topic / Misplaced (Bangla Vocabulary) (1)
+
+1. **যে স্বামীর স্ত্রী প্রবাসে থাকে তাকে কী বলে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 405]]*  
+   ক. প্রোষিতভর্তৃকা  
+   খ. প্রোষিতা  
+   গ. প্রবাসিনী  
+   ঘ. প্রোষিতপত্নীক
+
+   answer: ঘ — প্রোষিতপত্নীক  
+   explanation: যে স্বামীর স্ত্রী প্রবাসে থাকে তাকে প্রোষিতপত্নীক বলে; উল্টোটি (যে স্ত্রীর স্বামী প্রবাসে) হলো প্রোষিতভর্তৃকা।
+
+## Ratio & Proportion (8)
 
 1. **The ratio of milk and water in 64 liters of a mixture is 5:3. What amount of water is added to make the ratio 3:5?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*  
    a) 42\frac{2}{3}  
@@ -1699,7 +1894,16 @@
    answer: A — Tk 10,000  
    explanation: Let incomes be 5x and 4x, expenses 3y and 2y. Equations: 5x−3y=4000 and 4x−2y=4000. Solving gives x=2000, so A's income = 5x = Tk 10,000.
 
-## Average & Age Problems (6)
+8. **সুমনের বেতন রহিমের বেতনের ২১০%। লিটনের বেতন লিজার বেতনের ৭০%। লিজার বেতন রহিমের বেতনের দ্বিগুণ। সুমন ও লিটনের বেতনের অনুপাত কত?** *[CAAB 2026]*  
+   ক) ৩:২  
+   খ) ২:১  
+   গ) ৭:২  
+   ঘ) ৫:২
+
+   answer: ক — ৩:২  
+   explanation: রহিমের বেতন ১০০ ধরলে সুমনের বেতন ২১০। লিজার বেতন = ২ × ১০০ = ২০০। লিটনের বেতন = ২০০ × ০.৭ = ১৪০। অনুপাত = ২১০:১৪০ = ৩:২।
+
+## Average & Age Problems (7)
 
 1. **The father's age is 36 and the son's age is 16. How many years ago was the father's age three times the son's age?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) 6 years ago  
@@ -1756,64 +1960,16 @@
    answer: c — 10:3  
    explanation: Five years ago the ages were 5x and x; two years from now 5x+7 = 3(x+7) gives x = 7, so the present ages are 40 and 12, a ratio of 10:3.
 
-## Permutation & Combination (6)
+7. **বাবার বয়স কন্যার বয়সের চারগুণ। পাঁচ বছর পূর্বে বাবার বয়স কন্যার বয়সের সাতগুণ হলে কন্যার বর্তমান বয়স কত?** *[CAAB 2026]*  
+   ক) ১৮  
+   খ) ১৪  
+   গ) ১২  
+   ঘ) ১০
 
-1. **In how many ways can a group of 5 men and 2 women be made out of a total of 7 men and 3 women?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 19 (ET: BIBM)]*  
-   (a) 45  
-   (b) 90  
-   (c) 63  
-   (d) 126
+   answer: ঘ — ১০ বছর  
+   explanation: কন্যার বর্তমান বয়স x, বাবার 4x। পাঁচ বছর আগে: 4x−5=7(x−5)। তাই 4x−5=7x−35; 3x=30; x=10 বছর।
 
-   answer: c — 63  
-   explanation: C(7,5) × C(3,2) = 21 × 3 = 63 ways.
-
-2. **In a class there are 4 boys and 4 girls. Two students are selected at random, what is the probability that both will be girls?** *[Petrobangla; Assistant Engineer 16/12/2022 compact it 73 (ET: N/A)]*  
-   (a) \frac{1}{2}  
-   (b) \frac{3}{7}  
-   (c) \frac{3}{4}  
-   (d) \frac{3}{14}  
-   **Ans: d**
-
-   answer: d — 3/14  
-   explanation: C(4,2)/C(8,2) = 6/28 = 3/14.
-
-3. **১০ টি বইয়ের মধ্যে ৪টি বই কত প্রকারে বাছাই করা যায়, যাতে নির্দিষ্ট দুইটি বই সর্বদা বাদ থাকে?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 147 (ET: IBA)]*  
-   A. 210  
-   B. 70  
-   C. 45  
-   D. 360
-
-   answer: B — 70  
-   explanation: নির্দিষ্ট দুটি বই বাদ দিলে বাকি ৮টি থেকে ৪টি বাছাই — C(8,4) = 70 প্রকারে।
-
-4. **DIGITAL শব্দটি বর্ণগুলিকে কত প্রকারে সাজানো যায় যাতে স্বরবর্ণগুলি একত্রে থাকে?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*  
-   A. 320  
-   B. 430  
-   C. 210  
-   D. 360
-
-   answer: D — 360  
-   explanation: স্বরবর্ণ I, I, A একত্রে রাখলে ৫টি একক সাজে ৫! = ১২০ ভাবে, আর ব্লকের ভেতরে ৩!/২! = ৩ ভাবে, তাই মোট ১২০ × ৩ = ৩৬০।
-
-5. **How many bits string of length 4 bit possible such that they contain 2 ones and 2 zeros?** *[Combined 3 Bank Assistant Programmer 2018 compact it 229 (ET: N/A)]*  
-   A) 4  
-   B) 2  
-   C) 5  
-   D) 6
-
-   answer: D — 6  
-   explanation: Choosing which 2 of the 4 positions hold the ones gives C(4,2) = 6 strings.
-
-6. **A meeting is attended by several people, and everyone shakes hands with everyone else exactly once. If the total number of handshakes is 36, how many people attended the meeting?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
-   ক. 8  
-   খ. 9  
-   গ. 10  
-   ঘ. 12
-
-   answer: খ — 9  
-   explanation: When n people each shake hands once with every other person, the total number of handshakes is n(n - 1)/2; setting n(n - 1)/2 = 36 gives n(n - 1) = 72, which solves to n = 9 attendees.
-
-## Speed, Time & Distance (6)
+## Speed, Time & Distance (7)
 
 1. **সান্দ্রতা (Viscosity) কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*  
    ক. তরলের প্রবাহের মসৃণতা  
@@ -1873,67 +2029,73 @@
    answer: A — 200 m  
    explanation: Relative speed = 72−54 = 18 km/h = 5 m/s. Length = 5 × 40 = 200 m. The slower speed in the supplied text is OCR-corrupted; this answer assumes 54 km/h.
 
-## Basic Arithmetic (6)
+7. **ঘণ্টায় ৬০ কিলোমিটার বেগে ১০০ মিটার দীর্ঘ একটি ট্রেন ৩০০ মিটার দীর্ঘ একটি প্ল্যাটফর্ম অতিক্রম করতে কত সময় লাগবে?** *[CAAB 2026]*  
+   ক) ২৪ সেকেন্ড  
+   খ) ২৬ সেকেন্ড  
+   গ) ২৮ সেকেন্ড  
+   ঘ) ৩০ সেকেন্ড
 
-### Basic Arithmetic Problems (5)
+   answer: ক — ২৪ সেকেন্ড  
+   explanation: মোট দূরত্ব = ১০০+৩০০=৪০০ মিটার। ৬০ কিমি/ঘণ্টা = ৬০×৫/১৮ = ৫০/৩ মিটার/সেকেন্ড। সময় = ৪০০÷(৫০/৩)=২৪ সেকেন্ড।
 
-1. **তিন বছর আগে স্বামী, স্ত্রী ও তাদের সন্তানের গড় বয়স ছিল ২৭ বছর এবং পাঁচ বছর আগে স্ত্রী ও সন্তানের গড় বয়স ছিল ২০ বছর। স্বামীর বর্তমান বয়স কত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*  
-   ক. ৩৫ বছর  
-   খ. ৪০ বছর  
-   গ. ৫০ বছর  
-   ঘ. কোনটিই নয়
+## Permutation & Combination (6)
 
-   answer: খ — ৪০ বছর  
-   explanation: তিন বছর আগে তিনজনের বয়সের যোগফল ৮১, এখন ৮১ + ৯ = ৯০; পাঁচ বছর আগে স্ত্রী ও সন্তানের যোগফল ৪০, এখন ৫০ — তাই স্বামীর বয়স ৯০ - ৫০ = ৪০ বছর।
+1. **In how many ways can a group of 5 men and 2 women be made out of a total of 7 men and 3 women?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 19 (ET: BIBM)]*  
+   (a) 45  
+   (b) 90  
+   (c) 63  
+   (d) 126
 
-2. **M is older than N but younger than O. If m, n and o are the ages of M, N and O respectively, then which of the following is true? [ M বয়সে N থেকে বড়, O থেকে ছোট। M, N, O-এর বয়স m, n, o। কোনটি সঠিক? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 497]]*  
-   (a) m > n > o  
-   (b) o > m > n  
-   (c) n > m > o  
-   (d) o > n > m
+   answer: c — 63  
+   explanation: C(7,5) × C(3,2) = 21 × 3 = 63 ways.
 
-   answer: b — o > m > n  
-   explanation: M is older than N and younger than O, so O is oldest and N youngest.
+2. **In a class there are 4 boys and 4 girls. Two students are selected at random, what is the probability that both will be girls?** *[Petrobangla; Assistant Engineer 16/12/2022 compact it 73 (ET: N/A)]*  
+   (a) \frac{1}{2}  
+   (b) \frac{3}{7}  
+   (c) \frac{3}{4}  
+   (d) \frac{3}{14}  
+   **Ans: d**
 
-3. **৪.০০৬ কে ০.০৪ দিয়ে ভাগ করলে ফলাফল হবে-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. ১.০০৯
-   খ. ১০.০৯
-   গ. ১০০.৯
-   ঘ. কোনোটিই নয়
+   answer: d — 3/14  
+   explanation: C(4,2)/C(8,2) = 6/28 = 3/14.
 
-   answer: ঘ — কোনোটিই নয়
-   explanation: ৪.০০৬ কে ০.০৪ দিয়ে ভাগ করলে পাওয়া যায় ১০০.১৫। তাই সঠিক উত্তর কোনোটিই নয়।
+3. **১০ টি বইয়ের মধ্যে ৪টি বই কত প্রকারে বাছাই করা যায়, যাতে নির্দিষ্ট দুইটি বই সর্বদা বাদ থাকে?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 147 (ET: IBA)]*  
+   A. 210  
+   B. 70  
+   C. 45  
+   D. 360
 
-4. **১ বর্গ ইঞ্চি সমান কত বর্গ সেন্টিমিটার?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. ১
-   খ. ৪.৪৬
-   গ ৬.৪৫
-   ঘ ৫.৪৫
+   answer: B — 70  
+   explanation: নির্দিষ্ট দুটি বই বাদ দিলে বাকি ৮টি থেকে ৪টি বাছাই — C(8,4) = 70 প্রকারে।
 
-   answer: গ — ৬.৪৫
-   explanation: ১ ইঞ্চি = ২.৫৪ সে.মি.। ১ বর্গ ইঞ্চি = ২.৫৪ × ২.৫৪ = ৬.৪৫১৬ বর্গ সে.মি.।
+4. **DIGITAL শব্দটি বর্ণগুলিকে কত প্রকারে সাজানো যায় যাতে স্বরবর্ণগুলি একত্রে থাকে?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*  
+   A. 320  
+   B. 430  
+   C. 210  
+   D. 360
 
-5. **Find the greatest number that divides 148, 246, and 623 leaving remainders 4, 6, and 11 respectively.** *[Assistant Maintenance Engineer 28-11-2026]*  
-   A) 6  
-   B) 38  
-   C) 18  
-   D) 12
+   answer: D — 360  
+   explanation: স্বরবর্ণ I, I, A একত্রে রাখলে ৫টি একক সাজে ৫! = ১২০ ভাবে, আর ব্লকের ভেতরে ৩!/২! = ৩ ভাবে, তাই মোট ১২০ × ৩ = ৩৬০।
 
-   answer: D — 12  
-   explanation: The divisor must divide 148−4=144, 246−6=240, and 623−11=612. Their GCD is 12.
+5. **How many bits string of length 4 bit possible such that they contain 2 ones and 2 zeros?** *[Combined 3 Bank Assistant Programmer 2018 compact it 229 (ET: N/A)]*  
+   A) 4  
+   B) 2  
+   C) 5  
+   D) 6
 
-### Off-topic / Misplaced (Bangla Vocabulary) (1)
+   answer: D — 6  
+   explanation: Choosing which 2 of the 4 positions hold the ones gives C(4,2) = 6 strings.
 
-1. **যে স্বামীর স্ত্রী প্রবাসে থাকে তাকে কী বলে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 405]]*  
-   ক. প্রোষিতভর্তৃকা  
-   খ. প্রোষিতা  
-   গ. প্রবাসিনী  
-   ঘ. প্রোষিতপত্নীক
+6. **A meeting is attended by several people, and everyone shakes hands with everyone else exactly once. If the total number of handshakes is 36, how many people attended the meeting?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. 8  
+   খ. 9  
+   গ. 10  
+   ঘ. 12
 
-   answer: ঘ — প্রোষিতপত্নীক  
-   explanation: যে স্বামীর স্ত্রী প্রবাসে থাকে তাকে প্রোষিতপত্নীক বলে; উল্টোটি (যে স্ত্রীর স্বামী প্রবাসে) হলো প্রোষিতভর্তৃকা।
+   answer: খ — 9  
+   explanation: When n people each shake hands once with every other person, the total number of handshakes is n(n - 1)/2; setting n(n - 1)/2 = 36 gives n(n - 1) = 72, which solves to n = 9 attendees.
 
-## Trigonometry (5)
+## Trigonometry (6)
 
 1. **\sec A + \tan A = 5/2 হলে \sec A - \tan A = ?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
    ক. 1/2  
@@ -1977,7 +2139,16 @@
    answer: B — 10 m  
    explanation: Height = 20 × sin 30° = 20 × 0.5 = 10 m.
 
-## Probability & Statistics (4)
+6. **cosec θ + cot θ = a হলে cosec θ − cot θ-এর মান কত?** *[CAAB 2026]*  
+   ক) a²  
+   খ) −a  
+   গ) 1/a  
+   ঘ) −1/a
+
+   answer: গ — 1/a  
+   explanation: পরিচিত সূত্র cosec²θ−cot²θ=1। তাই (cosecθ+cotθ)(cosecθ−cotθ)=1। প্রথম বন্ধনী a হওয়ায় দ্বিতীয়টি = 1/a।
+
+## Probability & Statistics (5)
 
 1. **The mode and mean is given by 7 and 8 respectively. Then the median is:** *[BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)]*  
    (ক) 1/13  
@@ -2014,3 +2185,12 @@
 
    answer: a — 2/3  
    explanation: Odd numbers are {1,3,5} and numbers below 4 are {1,2,3}; their union {1,2,3,5} has 4 of the 6 faces, so 4/6 = 2/3.
+
+5. **তিনটি মুদ্রা একত্রে নিক্ষেপ করা হলো। কমপক্ষে একটি হেড হওয়ার সম্ভাবনা কত?** *[CAAB 2026]*  
+   ক) ৩/৮  
+   খ) ১/২  
+   গ) ২/৩  
+   ঘ) ৭/৮
+
+   answer: ঘ — ৭/৮  
+   explanation: মোট ফলাফল = 2³ = ৮। কোনো Head না আসার একটিমাত্র ফল TTT, তাই সম্ভাবনা ১/৮। কমপক্ষে একটি Head = ১−১/৮ = ৭/৮।

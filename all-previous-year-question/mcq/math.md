@@ -1,39 +1,39 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 208 questions
+**Table of Contents** — 15 subtopics · 228 questions
 
-- [Algebra (53)](#algebra-53)
-  - [Core Algebra & Equations (47)](#core-algebra--equations-47)
+- [Algebra (58)](#algebra-58)
+  - [Core Algebra & Equations (52)](#core-algebra--equations-52)
   - [Off-topic / Misplaced (CS, OS & Security) (6)](#off-topic--misplaced-cs-os--security-6)
-- [Geometry (29)](#geometry-29)
-- [Percentage, Profit & Loss (28)](#percentage-profit--loss-28)
-  - [Percentage, Profit, Loss & Interest (25)](#percentage-profit-loss--interest-25)
+- [Geometry (32)](#geometry-32)
+- [Percentage, Profit & Loss (30)](#percentage-profit--loss-30)
+  - [Percentage, Profit, Loss & Interest (27)](#percentage-profit-loss--interest-27)
   - [Off-topic / Misplaced (GK, Web & Security) (3)](#off-topic--misplaced-gk-web--security-3)
-- [Arithmetic & Number Series (16)](#arithmetic--number-series-16)
+- [Arithmetic & Number Series (17)](#arithmetic--number-series-17)
 - [Analytical Reasoning (13)](#analytical-reasoning-13)
   - [Analytical Reasoning Puzzles (7)](#analytical-reasoning-puzzles-7)
   - [Off-topic / Misplaced (Computer Architecture & Testing) (6)](#off-topic--misplaced-computer-architecture--testing-6)
 - [Time, Work & Distance (11)](#time-work--distance-11)
-- [Time & Work (10)](#time--work-10)
+- [Time & Work (11)](#time--work-11)
+  - [Time & Work Rate Problems (6)](#time--work-rate-problems-6)
   - [Off-topic / Misplaced (Networking & GK) (5)](#off-topic--misplaced-networking--gk-5)
-  - [Time & Work Rate Problems (5)](#time--work-rate-problems-5)
 - [Set Theory (10)](#set-theory-10)
-- [Ratio & Proportion (7)](#ratio--proportion-7)
-- [Average & Age Problems (6)](#average--age-problems-6)
-- [Permutation & Combination (6)](#permutation--combination-6)
-- [Speed, Time & Distance (6)](#speed-time--distance-6)
-- [Trigonometry (5)](#trigonometry-5)
-- [Probability & Statistics (4)](#probability--statistics-4)
-- [Basic Arithmetic (4)](#basic-arithmetic-4)
-  - [Basic Arithmetic Problems (3)](#basic-arithmetic-problems-3)
+- [Ratio & Proportion (8)](#ratio--proportion-8)
+- [Average & Age Problems (7)](#average--age-problems-7)
+- [Speed, Time & Distance (7)](#speed-time--distance-7)
+- [Basic Arithmetic (7)](#basic-arithmetic-7)
+  - [Basic Arithmetic Problems (6)](#basic-arithmetic-problems-6)
   - [Off-topic / Misplaced (Bangla Vocabulary) (1)](#off-topic--misplaced-bangla-vocabulary-1)
+- [Permutation & Combination (6)](#permutation--combination-6)
+- [Trigonometry (6)](#trigonometry-6)
+- [Probability & Statistics (5)](#probability--statistics-5)
 
 <!-- TOC END -->
 
 ---
 
-## Algebra (53)
+## Algebra (58)
 
-### Core Algebra & Equations (47)
+### Core Algebra & Equations (52)
 
 1. **২০ মিটার দৈর্ঘ্যের একটি মেঝেতে কার্পেট বিছাতে ৭৫০০ টাকা খরচ হয়। যদি প্রস্থ ৪ মিটার কম হতো, তাহলে ৬০০০ টাকা খরচ হতো। মেঝেটির প্রস্থ কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
 
@@ -329,6 +329,36 @@
    C) a+b+c = 31  
    D) abc = 10
 
+48. **x² + x + 1 = 0 হলে, x²¹ + 1/x²¹ এর মান কত?** *[CAAB 2026]*  
+   ক) ১  
+   খ) ২  
+   গ) ৪  
+   ঘ) ৮
+
+49. **a + b = √3 এবং b = a − 2√3 হলে, a/b এর মান কত?** *[CAAB 2026]*  
+   ক) −৩  
+   খ) ৩  
+   গ) √3/2  
+   ঘ) −৩√3
+
+50. **16x² + px + 25 রাশিটি পূর্ণবর্গ হতে হলে p-এর ধনাত্মক মান কত?** *[CAAB 2026]*  
+   ক) ২০  
+   খ) ১০  
+   গ) ৪০  
+   ঘ) ১৫
+
+51. **logₐ √2 = 1/6 হলে a-এর মান কত?** *[CAAB 2026]*  
+   ক) 3√2  
+   খ) ১  
+   গ) ৮  
+   ঘ) 4√3
+
+52. **যদি x³ − 1 = 0 হয়, তবে x-এর মান কত?** *[CAAB 2026]*  
+   ক) ১  
+   খ) ০  
+   গ) ২  
+   ঘ) ৪
+
 ### Off-topic / Misplaced (CS, OS & Security) (6)
 
 1. **Which search algorithm expands nodes level by level before moving deeper? [ কোন সার্চ অ্যালগরিদমটি নোডগুলোকে স্তর (level) অনুযায়ী প্রসারিত করে তারপর গভীরে যায়?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 217]]*  
@@ -367,7 +397,7 @@
    (c) Heap sort  
    (d) Merge sort
 
-## Geometry (29)
+## Geometry (32)
 
 1. **একটি ষড়ভুজের বাহুগুলোকে একই দিকে বর্ধিত করলে উৎপন্ন বহিঃস্থ কোণসমূহের সমষ্টি কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
    ক. ১২০°  
@@ -543,9 +573,27 @@
    C) 36√3 cm²  
    D) 48√3 cm²
 
-## Percentage, Profit & Loss (28)
+30. **কোনো বৃত্তের ১২ মিটার দীর্ঘ একটি জ্যা কেন্দ্র থেকে ৮ মিটার দূরে অবস্থিত হলে বৃত্তটির ব্যাস কত?** *[CAAB 2026]*  
+   ক) ১০  
+   খ) ১২  
+   গ) ১৮  
+   ঘ) ২০
 
-### Percentage, Profit, Loss & Interest (25)
+31. **একটি বর্গের এক বাহুর দৈর্ঘ্য ৫ ইঞ্চি হলে বর্গটির পরিসীমা কত?** *[CAAB 2026]*  
+   ক) ২০  
+   খ) ২৫  
+   গ) ২৪  
+   ঘ) ২৬
+
+32. **সমকোণী ত্রিভুজের একটি কোণ ৩০° হলে সমকোণ ব্যতীত অপর কোণটি কত?** *[CAAB 2026]*  
+   ক) ১২০°  
+   খ) ৬০°  
+   গ) ৯০°  
+   ঘ) ৪৫°
+
+## Percentage, Profit & Loss (30)
+
+### Percentage, Profit, Loss & Interest (27)
 
 1. **৮০ লক্ষ জনসংখ্যার একটি দেশে প্রতি হাজারে ৩০ জন মানুষ জন্মগ্রহণ করে। ৩ বছর পর দেশটির মোট জনসংখ্যা কত হবে?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
 
@@ -698,6 +746,18 @@
    C) 15 years  
    D) 40 years
 
+26. **কোন সংখ্যার ৬% বেড়ে ৩৭১ হয়?** *[CAAB 2026]*  
+   ক) ২৮০  
+   খ) ৩১৯  
+   গ) ৩৫০  
+   ঘ) ৩৬১
+
+27. **২০ টাকায় ১ ডজন কলা কিনে প্রতিটি ২ টাকা দরে বিক্রি করলে শতকরা কত লাভ হবে?** *[CAAB 2026]*  
+   ক) ২০%  
+   খ) ১২.৫%  
+   গ) ১৫%  
+   ঘ) ১০%
+
 ### Off-topic / Misplaced (GK, Web & Security) (3)
 
 1. **কোন বোমায় মানুষ মরে, কিন্তু কোন স্থাপনার ক্ষতি হয় না?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
@@ -710,7 +770,7 @@
 
 3. **SQL ইনজেকশন Attack কি এবং এটি কিভাবে ক্ষতি করে?** *[Petro bangla (Bangladesh Oil, Gas & Mineral Corporation) Post: Sub Assistant Enginner; Date: 07 June, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 476]]*
 
-## Arithmetic & Number Series (16)
+## Arithmetic & Number Series (17)
 
 1. **তিন ক্রমের ম্যাজিক বর্গে ম্যাজিক সংখ্যা কোনটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) ১২  
@@ -805,6 +865,12 @@
    B) 13  
    C) 15  
    D) 16
+
+17. **K সংখ্যক ক্রমিক পূর্ণসংখ্যার যোগফল ৪১। সবচেয়ে ছোট সংখ্যাটি −৪০ হলে K-এর মান কত?** *[CAAB 2026]*  
+   ক) ৪০  
+   খ) ৪১  
+   গ) ৮১  
+   ঘ) ৮২
 
 ## Analytical Reasoning (13)
 
@@ -990,37 +1056,9 @@
    c. 38 sec  
    d. 40 sec
 
-## Time & Work (10)
+## Time & Work (11)
 
-### Off-topic / Misplaced (Networking & GK) (5)
-
-1. **Which device operates at Layer 2 of OSI? [ কোন ডিভাইস OSI Layer 2-এ কাজ করে?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 218]]*  
-   (a) Switch  
-   (b) Hub  
-   (c) Router  
-   (d) Modem
-
-2. **Which operation does F1 key perform for all types of application? [ সব অ্যাপ্লিকেশনে F1 কী (key) দিয়ে কোন কাজ করা হয়? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 348]]*  
-   (A) Print screen  
-   (B) File open  
-   (C) Help  
-   (D) Save
-
-3. **মুজিবনগর সরকারের অর্থমন্ত্রী কে ছিলেন?** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 448]]*  
-   ক) ফজলুর রহমান  
-   খ) ইউসুফ আলী  
-   গ) তাজউদ্দিন আহমেদ  
-   ঘ) মনসুর আলী
-
-4. **DHCP কি এবং এর কাজ কি?** *[Petro bangla (Bangladesh Oil, Gas & Mineral Corporation) Post: Sub Assistant Enginner; Date: 07 June, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 475]]*
-
-5. **Bluetooth is a type of radio wave information transmission system that is good for about—[ ব্লুটুথ হলো রেডিও ওয়েভ ভিত্তিক তথ্য আদান-প্রদান ব্যবস্থা যা সাধারণত কত দূর পর্যন্ত কাজ করে? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 512]]*  
-   (a) 30 feet  
-   (b) 30 yards  
-   (c) 30 miles  
-   (d) 300 miles
-
-### Time & Work Rate Problems (5)
+### Time & Work Rate Problems (6)
 
 1. **যদি ৬ জন পুরুষ ও ৮ জন ছেলে একটি কাজ ১০ দিনে শেষ করতে পারে, এবং ২৬ জন পুরুষ ও ৪৮ জন ছেলে সেই একই কাজ ২ দিনে শেষ করতে পারে, তবে ১৫ জন পুরুষ ও ২০ জন ছেলে ঐ কাজ কত দিনে শেষ করতে পারবে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*  
    ক. ৪ দিন  
@@ -1057,6 +1095,40 @@
    B) 28 days  
    C) 42 days  
    D) 21 days
+
+6. **দুটি নল একটি চৌবাচ্চা যথাক্রমে ১০ ও ১৫ ঘণ্টায় পূর্ণ করে। নল দুটি একত্রে খোলা রাখলে কত সময়ে পূর্ণ হবে?** *[CAAB 2026]*  
+   ক) ৪ ঘণ্টায়  
+   খ) ৫ ঘণ্টায়  
+   গ) ৬ ঘণ্টায়  
+   ঘ) ৭ ঘণ্টায়
+
+### Off-topic / Misplaced (Networking & GK) (5)
+
+1. **Which device operates at Layer 2 of OSI? [ কোন ডিভাইস OSI Layer 2-এ কাজ করে?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 218]]*  
+   (a) Switch  
+   (b) Hub  
+   (c) Router  
+   (d) Modem
+
+2. **Which operation does F1 key perform for all types of application? [ সব অ্যাপ্লিকেশনে F1 কী (key) দিয়ে কোন কাজ করা হয়? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 348]]*  
+   (A) Print screen  
+   (B) File open  
+   (C) Help  
+   (D) Save
+
+3. **মুজিবনগর সরকারের অর্থমন্ত্রী কে ছিলেন?** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 448]]*  
+   ক) ফজলুর রহমান  
+   খ) ইউসুফ আলী  
+   গ) তাজউদ্দিন আহমেদ  
+   ঘ) মনসুর আলী
+
+4. **DHCP কি এবং এর কাজ কি?** *[Petro bangla (Bangladesh Oil, Gas & Mineral Corporation) Post: Sub Assistant Enginner; Date: 07 June, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 475]]*
+
+5. **Bluetooth is a type of radio wave information transmission system that is good for about—[ ব্লুটুথ হলো রেডিও ওয়েভ ভিত্তিক তথ্য আদান-প্রদান ব্যবস্থা যা সাধারণত কত দূর পর্যন্ত কাজ করে? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 512]]*  
+   (a) 30 feet  
+   (b) 30 yards  
+   (c) 30 miles  
+   (d) 300 miles
 
 ## Set Theory (10)
 
@@ -1120,7 +1192,7 @@
    C) 14  
    D) 22
 
-## Ratio & Proportion (7)
+## Ratio & Proportion (8)
 
 1. **The ratio of milk and water in 64 liters of a mixture is 5:3. What amount of water is added to make the ratio 3:5?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*  
    a) 42\frac{2}{3}  
@@ -1164,7 +1236,13 @@
    C) Tk 12,000  
    D) Tk 15,000
 
-## Average & Age Problems (6)
+8. **সুমনের বেতন রহিমের বেতনের ২১০%। লিটনের বেতন লিজার বেতনের ৭০%। লিজার বেতন রহিমের বেতনের দ্বিগুণ। সুমন ও লিটনের বেতনের অনুপাত কত?** *[CAAB 2026]*  
+   ক) ৩:২  
+   খ) ২:১  
+   গ) ৭:২  
+   ঘ) ৫:২
+
+## Average & Age Problems (7)
 
 1. **The father's age is 36 and the son's age is 16. How many years ago was the father's age three times the son's age?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) 6 years ago  
@@ -1202,6 +1280,106 @@
    b. 7:3  
    c. 10:3  
    d. 11:7
+
+7. **বাবার বয়স কন্যার বয়সের চারগুণ। পাঁচ বছর পূর্বে বাবার বয়স কন্যার বয়সের সাতগুণ হলে কন্যার বর্তমান বয়স কত?** *[CAAB 2026]*  
+   ক) ১৮  
+   খ) ১৪  
+   গ) ১২  
+   ঘ) ১০
+
+## Speed, Time & Distance (7)
+
+1. **সান্দ্রতা (Viscosity) কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*  
+   ক. তরলের প্রবাহের মসৃণতা  
+   খ. তরলের প্রবাহের আপেক্ষিক গতি  
+   গ. তরলের প্রবাহে বাধা দেওয়ার ধর্ম  
+   ঘ. সবকটি
+
+**একজন ব্যক্তি ১০ ঘণ্টায় একটি যাত্রা সম্পন্ন করেন। তিনি যাত্রার প্রথম অর্ধেক ২১ কি.মি./ঘণ্টা গতিতে এবং দ্বিতীয় অর্ধেক ২৪ কিমি./ঘণ্টা গতিতে অতিক্রম করেন। সম্পূর্ণ যাত্রার দৈর্ঘ্য কত কিমি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. ২২০ কি.মি.
+   খ. ২২৪ কি.মি.
+   গ. ২৩০ কি.মি.
+   ঘ. ২৩৪ কি.মি.
+
+2. **a) নিম্নোক্ত মেমোরিগুলোকে গতির দ্রুততার ভিত্তিতে ক্রমানুসারে সাজিয়ে লিখুন।** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 450]]*
+
+3. **Considering computer memory speed, which one is correct order from highest to lowest?[ কম্পিউটার মেমোরির গতির দিক থেকে (speed) সর্বোচ্চ থেকে সর্বনিম্ন কোন ক্রমটি সঠিক? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 499]]*  
+   (a) RAM > Cache > SSD > HDD  
+   (b) Cache > RAM > SSD > HDD  
+   (c) RAM > SSD > Cache > HDD  
+   (d) Cache > RAM > HDD > SSD
+
+4. **In a class definition with 10 methods, to make the class maximally cohesive number of connections required among the methods are—[ ১০টি মেথড বিশিষ্ট একটি ক্লাস সংজ্ঞায়, ক্লাসটিকে সর্বোচ্চ সংগতিপূর্ণ (Maximally Cohesive) করতে মেথডগুলোর মধ্যে কতটি সংযোগ প্রয়োজন? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 504]]*  
+   (a) 90  
+   (b) 100  
+   (c) 10  
+   (d) 45
+
+5. **Between 7 and 8 o'clock, at what time will the hour and minute hands lie on the same straight line but point in opposite directions?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
+   ক. 7 hours 5 minutes 27 seconds  
+   খ. 7 hours 10 minutes 55 seconds  
+   গ. 7 hours 16 minutes 22 seconds  
+   ঘ. 7 hours 21 minutes 49 seconds
+
+6. **Two trains travel in the same direction at 72 km/h and 54 km/h. The faster train passes a person sitting in the slower train in 40 seconds. Find the length of the faster train.** *[Assistant Maintenance Engineer 28-11-2026]*  
+   A) 200 m  
+   B) 150 m  
+   C) 180 m  
+   D) 250 m
+
+7. **ঘণ্টায় ৬০ কিলোমিটার বেগে ১০০ মিটার দীর্ঘ একটি ট্রেন ৩০০ মিটার দীর্ঘ একটি প্ল্যাটফর্ম অতিক্রম করতে কত সময় লাগবে?** *[CAAB 2026]*  
+   ক) ২৪ সেকেন্ড  
+   খ) ২৬ সেকেন্ড  
+   গ) ২৮ সেকেন্ড  
+   ঘ) ৩০ সেকেন্ড
+
+## Basic Arithmetic (7)
+
+### Basic Arithmetic Problems (6)
+
+1. **তিন বছর আগে স্বামী, স্ত্রী ও তাদের সন্তানের গড় বয়স ছিল ২৭ বছর এবং পাঁচ বছর আগে স্ত্রী ও সন্তানের গড় বয়স ছিল ২০ বছর। স্বামীর বর্তমান বয়স কত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*  
+   ক. ৩৫ বছর  
+   খ. ৪০ বছর  
+   গ. ৫০ বছর  
+   ঘ. কোনটিই নয়
+
+2. **M is older than N but younger than O. If m, n and o are the ages of M, N and O respectively, then which of the following is true? [ M বয়সে N থেকে বড়, O থেকে ছোট। M, N, O-এর বয়স m, n, o। কোনটি সঠিক? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 497]]*  
+   (a) m > n > o  
+   (b) o > m > n  
+   (c) n > m > o  
+   (d) o > n > m
+
+3. **Find the greatest number that divides 148, 246, and 623 leaving remainders 4, 6, and 11 respectively.** *[Assistant Maintenance Engineer 28-11-2026]*  
+   A) 6  
+   B) 38  
+   C) 18  
+   D) 12
+
+4. **এক মাইলে কত ফুট?** *[CAAB 2026]*  
+   ক) ১,৫৭০  
+   খ) ১,৬৮০  
+   গ) ১,৭৬০  
+   ঘ) ৫,২৮০
+
+5. **0.1 × 0.1 × 0.1 = কত?** *[CAAB 2026]*  
+   ক) 0.1  
+   খ) 0.001  
+   গ) 0.0001  
+   ঘ) 1.0
+
+6. **৫, ৬ ও ৮-এর ল.সা.গু কত?** *[CAAB 2026]*  
+   ক) ৮০  
+   খ) ১০০  
+   গ) ১২০  
+   ঘ) ১৪০
+
+### Off-topic / Misplaced (Bangla Vocabulary) (1)
+
+1. **যে স্বামীর স্ত্রী প্রবাসে থাকে তাকে কী বলে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 405]]*  
+   ক. প্রোষিতভর্তৃকা  
+   খ. প্রোষিতা  
+   গ. প্রবাসিনী  
+   ঘ. প্রোষিতপত্নীক
 
 ## Permutation & Combination (6)
 
@@ -1242,47 +1420,7 @@
    গ. 10  
    ঘ. 12
 
-## Speed, Time & Distance (6)
-
-1. **সান্দ্রতা (Viscosity) কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*  
-   ক. তরলের প্রবাহের মসৃণতা  
-   খ. তরলের প্রবাহের আপেক্ষিক গতি  
-   গ. তরলের প্রবাহে বাধা দেওয়ার ধর্ম  
-   ঘ. সবকটি
-
-**একজন ব্যক্তি ১০ ঘণ্টায় একটি যাত্রা সম্পন্ন করেন। তিনি যাত্রার প্রথম অর্ধেক ২১ কি.মি./ঘণ্টা গতিতে এবং দ্বিতীয় অর্ধেক ২৪ কিমি./ঘণ্টা গতিতে অতিক্রম করেন। সম্পূর্ণ যাত্রার দৈর্ঘ্য কত কিমি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. ২২০ কি.মি.
-   খ. ২২৪ কি.মি.
-   গ. ২৩০ কি.মি.
-   ঘ. ২৩৪ কি.মি.
-
-2. **a) নিম্নোক্ত মেমোরিগুলোকে গতির দ্রুততার ভিত্তিতে ক্রমানুসারে সাজিয়ে লিখুন।** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 450]]*
-
-3. **Considering computer memory speed, which one is correct order from highest to lowest?[ কম্পিউটার মেমোরির গতির দিক থেকে (speed) সর্বোচ্চ থেকে সর্বনিম্ন কোন ক্রমটি সঠিক? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 499]]*  
-   (a) RAM > Cache > SSD > HDD  
-   (b) Cache > RAM > SSD > HDD  
-   (c) RAM > SSD > Cache > HDD  
-   (d) Cache > RAM > HDD > SSD
-
-4. **In a class definition with 10 methods, to make the class maximally cohesive number of connections required among the methods are—[ ১০টি মেথড বিশিষ্ট একটি ক্লাস সংজ্ঞায়, ক্লাসটিকে সর্বোচ্চ সংগতিপূর্ণ (Maximally Cohesive) করতে মেথডগুলোর মধ্যে কতটি সংযোগ প্রয়োজন? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 504]]*  
-   (a) 90  
-   (b) 100  
-   (c) 10  
-   (d) 45
-
-5. **Between 7 and 8 o'clock, at what time will the hour and minute hands lie on the same straight line but point in opposite directions?** *[BPDB Assistant Engineer CSE 09-10-2026]*  
-   ক. 7 hours 5 minutes 27 seconds  
-   খ. 7 hours 10 minutes 55 seconds  
-   গ. 7 hours 16 minutes 22 seconds  
-   ঘ. 7 hours 21 minutes 49 seconds
-
-6. **Two trains travel in the same direction at 72 km/h and 54 km/h. The faster train passes a person sitting in the slower train in 40 seconds. Find the length of the faster train.** *[Assistant Maintenance Engineer 28-11-2026]*  
-   A) 200 m  
-   B) 150 m  
-   C) 180 m  
-   D) 250 m
-
-## Trigonometry (5)
+## Trigonometry (6)
 
 1. **\sec A + \tan A = 5/2 হলে \sec A - \tan A = ?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
    ক. 1/2  
@@ -1311,7 +1449,13 @@
    C) 15 m  
    D) 20 m
 
-## Probability & Statistics (4)
+6. **cosec θ + cot θ = a হলে cosec θ − cot θ-এর মান কত?** *[CAAB 2026]*  
+   ক) a²  
+   খ) −a  
+   গ) 1/a  
+   ঘ) −1/a
+
+## Probability & Statistics (5)
 
 1. **The mode and mean is given by 7 and 8 respectively. Then the median is:** *[BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)]*  
    (ক) 1/13  
@@ -1337,32 +1481,8 @@
    c. 5/6  
    d. 1/6
 
-## Basic Arithmetic (4)
-
-### Basic Arithmetic Problems (3)
-
-1. **তিন বছর আগে স্বামী, স্ত্রী ও তাদের সন্তানের গড় বয়স ছিল ২৭ বছর এবং পাঁচ বছর আগে স্ত্রী ও সন্তানের গড় বয়স ছিল ২০ বছর। স্বামীর বর্তমান বয়স কত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*  
-   ক. ৩৫ বছর  
-   খ. ৪০ বছর  
-   গ. ৫০ বছর  
-   ঘ. কোনটিই নয়
-
-2. **M is older than N but younger than O. If m, n and o are the ages of M, N and O respectively, then which of the following is true? [ M বয়সে N থেকে বড়, O থেকে ছোট। M, N, O-এর বয়স m, n, o। কোনটি সঠিক? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 497]]*  
-   (a) m > n > o  
-   (b) o > m > n  
-   (c) n > m > o  
-   (d) o > n > m
-
-3. **Find the greatest number that divides 148, 246, and 623 leaving remainders 4, 6, and 11 respectively.** *[Assistant Maintenance Engineer 28-11-2026]*  
-   A) 6  
-   B) 38  
-   C) 18  
-   D) 12
-
-### Off-topic / Misplaced (Bangla Vocabulary) (1)
-
-1. **যে স্বামীর স্ত্রী প্রবাসে থাকে তাকে কী বলে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 405]]*  
-   ক. প্রোষিতভর্তৃকা  
-   খ. প্রোষিতা  
-   গ. প্রবাসিনী  
-   ঘ. প্রোষিতপত্নীক
+5. **তিনটি মুদ্রা একত্রে নিক্ষেপ করা হলো। কমপক্ষে একটি হেড হওয়ার সম্ভাবনা কত?** *[CAAB 2026]*  
+   ক) ৩/৮  
+   খ) ১/২  
+   গ) ২/৩  
+   ঘ) ৭/৮

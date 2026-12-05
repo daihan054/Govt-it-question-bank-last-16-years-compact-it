@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 588 questions
+**Table of Contents** — 6 subtopics · 608 questions
 
 - [Everyday Science (195)](#everyday-science-195)
   - [Everyday Science (Physics, Chemistry, Biology & Astronomy) (82)](#everyday-science-physics-chemistry-biology--astronomy-82)
@@ -8,13 +8,13 @@
   - [Off-topic / Misplaced — General Knowledge & Current Affairs (12)](#off-topic--misplaced--general-knowledge--current-affairs-12)
   - [Off-topic / Misplaced — Mathematics & Aptitude (10)](#off-topic--misplaced--mathematics--aptitude-10)
   - [Off-topic / Misplaced — English Language & Grammar (7)](#off-topic--misplaced--english-language--grammar-7)
-- [Bangladesh Affairs (181)](#bangladesh-affairs-181)
-  - [Bangladesh Affairs (179)](#bangladesh-affairs-179)
+- [Bangladesh Affairs (191)](#bangladesh-affairs-191)
+  - [Bangladesh Affairs (189)](#bangladesh-affairs-189)
   - [Off-topic / Misplaced (2)](#off-topic--misplaced-2)
-- [International Affairs (136)](#international-affairs-136)
-  - [International Affairs (129)](#international-affairs-129)
+- [International Affairs (145)](#international-affairs-145)
+  - [International Affairs (138)](#international-affairs-138)
   - [Off-topic / Misplaced (7)](#off-topic--misplaced-7)
-- [Geography & Environment (30)](#geography--environment-30)
+- [Geography & Environment (31)](#geography--environment-31)
 - [Power Sector & Energy (Bangladesh) (26)](#power-sector--energy-bangladesh-26)
 - [Sports (20)](#sports-20)
 
@@ -1372,9 +1372,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (c) remember  
    (d) standing
 
-## Bangladesh Affairs (181)
+## Bangladesh Affairs (191)
 
-### Bangladesh Affairs (179)
+### Bangladesh Affairs (189)
 
 1. **বাংলাদেশের মোট উপজেলা কতটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) 492  
@@ -2395,6 +2395,66 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    C) Military rule in politics  
    D) Parliamentary system
 
+180. **বাংলাদেশ ও ভারতের মধ্যে সম্পাদিত গঙ্গার পানি বণ্টন চুক্তি কখন শেষ হবে?** *[CAAB 2026]*  
+   ক) ২০২৬  
+   খ) ২০২৮  
+   গ) ২০৩০  
+   ঘ) ২০৪০
+
+181. **বাংলা একাডেমি কত সালে প্রতিষ্ঠিত হয়?** *[CAAB 2026]*  
+   ক) ১৯৫৫  
+   খ) ১৯৫৬  
+   গ) ১৯৫৭  
+   ঘ) ১৯৫৮
+
+182. **অতুলপ্রসাদ সেন কী জন্য বিখ্যাত ছিলেন?** *[CAAB 2026]*  
+   ক) কবিতা  
+   খ) প্রবন্ধ  
+   গ) গান  
+   ঘ) নাটক
+
+183. **“আমার সন্তান যেন থাকে দুধে ভাতে”—এটি কার রচনা?** *[CAAB 2026]*  
+   ক) ভারতচন্দ্র রায় গুণাকর  
+   খ) ঈশ্বরচন্দ্র বিদ্যাসাগর  
+   গ) হরিপদ দাস  
+   ঘ) কালিদাস
+
+184. **মুক্তিযুদ্ধের সর্বোচ্চ সম্মাননা কোনটি?** *[CAAB 2026]*  
+   ক) বীর উত্তম  
+   খ) বীরশ্রেষ্ঠ  
+   গ) বীরপ্রতীক  
+   ঘ) বীরবিক্রম
+
+185. **বাংলা ভাষাকে কোন দেশ তাদের অন্যতম রাষ্ট্রভাষা হিসেবে স্বীকৃতি দিয়েছে?** *[CAAB 2026]*  
+   ক) মালি  
+   খ) লাইবেরিয়া  
+   গ) আইভরিকোস্ট  
+   ঘ) সিয়েরালিওন
+
+186. **বাংলাদেশের রণসংগীতের রচয়িতা কে?** *[CAAB 2026]*  
+   ক) জসীম উদ্দীন  
+   খ) রবীন্দ্রনাথ ঠাকুর  
+   গ) কাজী নজরুল ইসলাম  
+   ঘ) আহসান হাবীব
+
+187. **পদ্মা ব্যারেজ নির্মাণ করার পরিকল্পনা কোন জেলায়?** *[CAAB 2026]*  
+   ক) কুষ্টিয়া  
+   খ) রাজবাড়ী  
+   গ) ফরিদপুর  
+   ঘ) পাবনা
+
+188. **ঐতিহাসিক কাগমারী সম্মেলনে নেতৃত্ব দেন কে?** *[CAAB 2026]*  
+   ক) শেরে বাংলা এ কে ফজলুল হক  
+   খ) শহীদ সোহরাওয়ার্দী  
+   গ) শেখ মুজিবুর রহমান  
+   ঘ) মাওলানা ভাসানী
+
+189. **ঐতিহাসিক লাহোর প্রস্তাব গৃহীত হয় কোন সালে?** *[CAAB 2026]*  
+   ক) ১৯৪৭  
+   খ) ১৯৫২  
+   গ) ১৯৪০  
+   ঘ) ১৯৩৬
+
 ### Off-topic / Misplaced (2)
 
 1. **Which one is not correct?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
@@ -2409,9 +2469,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    C. রোবটি  
    D. জেনেটিক্স
 
-## International Affairs (136)
+## International Affairs (145)
 
-### International Affairs (129)
+### International Affairs (138)
 
 1. **Who won Nobel Peace prize in 2024?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) David Baker  
@@ -3224,6 +3284,60 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    C) Sovereignty of states  
    D) Colonial expansion
 
+130. **১৯৪৭ সালে প্যালেস্টাইনকে বিভাজনের পরিকল্পনা জাতিসংঘের কোন প্রস্তাবের মাধ্যমে গৃহীত হয়?** *[CAAB 2026]*  
+   ক) ১৮০ নং প্রস্তাব  
+   খ) ১৮১ নং প্রস্তাব  
+   গ) ১৬০ নং প্রস্তাব  
+   ঘ) ১৬১ নং প্রস্তাব
+
+131. **COP-28 সম্মেলনটি কী সম্পর্কিত?** *[CAAB 2026]*  
+   ক) শরণার্থীর অধিকার  
+   খ) জ্বালানি নিরাপত্তা  
+   গ) সমুদ্রসীমানা  
+   ঘ) জলবায়ু পরিবর্তন
+
+132. **ফেসবুকের সদর দপ্তর কোথায় অবস্থিত?** *[CAAB 2026]*  
+   ক) সিয়াটল  
+   খ) ক্যালিফোর্নিয়া  
+   গ) ওয়াশিংটন  
+   ঘ) নিউইয়র্ক
+
+133. **“আন্তর্জাতিক গণতন্ত্র দিবস” কোন তারিখে পালিত হয়?** *[CAAB 2026]*  
+   ক) ১৫ সেপ্টেম্বর  
+   খ) ১৫ অক্টোবর  
+   গ) ১৫ নভেম্বর  
+   ঘ) ১৫ ডিসেম্বর
+
+134. **সাফটা (SAFTA) চুক্তি কত সালে সম্পাদিত হয়?** *[CAAB 2026]*  
+   ক) ১৯৯৮  
+   খ) ২০০২  
+   গ) ২০০৪  
+   ঘ) ২০০৯
+
+135. **কোথায় ঐতিহাসিক ট্রয় নগর অবস্থিত?** *[CAAB 2026]*  
+   ক) ইতালি  
+   খ) গ্রিস  
+   গ) তুরস্ক  
+   ঘ) ফ্রান্স
+
+136. **WIPO-এর সদর দপ্তর কোথায় অবস্থিত?** *[CAAB 2026]*  
+   ক) রোম  
+   খ) জেনেভা  
+   গ) নিউইয়র্ক  
+   ঘ) প্যারিস
+
+137. **নিচের কোন মুসলিম দেশ NATO-এর সদস্য?** *[CAAB 2026]*  
+   ক) সৌদি আরব  
+   খ) মালয়েশিয়া  
+   গ) পাকিস্তান  
+   ঘ) তুরস্ক
+
+138. **কোন দেশ থেকে “আরব বসন্ত”-এর সূচনা হয়?** *[CAAB 2026]*  
+   ক) মিশর  
+   খ) তিউনিসিয়া  
+   গ) লিবিয়া  
+   ঘ) সিরিয়া
+
 ### Off-topic / Misplaced (7)
 
 1. **গ) কোনো বিক্রেতাকে ৩.২৫ টাকা, ৪.৭৫ টাকা এবং ১১.৫০ টাকা একই ধরনের মুদ্রা দ্বারা পরিশোধ করতে গেলে সবচেয়ে বড় কত পয়সার মুদ্রার প্রয়োজন?** *[BARC Post: Programmer Exam Taker: BARC Time: 1 Hour; Date: 4 Oct, 2025 Full Marks: 40 [bitbox it book 162]]*  
@@ -3310,7 +3424,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (c) interface error  
    (d) coding error
 
-## Geography & Environment (30)
+## Geography & Environment (31)
 
 1. **Which connect the two Sea in Suez Canal?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) Arabian Sea and Mediterranean Sea  
@@ -3492,6 +3606,12 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    B) Lake Tanganyika  
    C) Lake Malawi  
    D) Lake Huron
+
+31. **চট্টগ্রামের হালদা নদী কিসের জন্য বিখ্যাত?** *[CAAB 2026]*  
+   ক) নদীবন্দর  
+   খ) মৎস্য প্রজনন  
+   গ) ইলিশ মাছ  
+   ঘ) জলবিদ্যুৎ কেন্দ্র
 
 ## Power Sector & Energy (Bangladesh) (26)
 

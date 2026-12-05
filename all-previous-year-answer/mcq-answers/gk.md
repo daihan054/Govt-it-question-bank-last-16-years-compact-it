@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 597 questions
+**Table of Contents** — 6 subtopics · 617 questions
 
 - [Everyday Science (202)](#everyday-science-202)
   - [Everyday Science (Physics, Chemistry, Biology & Astronomy) (84)](#everyday-science-physics-chemistry-biology--astronomy-84)
@@ -8,13 +8,13 @@
   - [Off-topic / Misplaced — General Knowledge & Current Affairs (12)](#off-topic--misplaced--general-knowledge--current-affairs-12)
   - [Off-topic / Misplaced — Mathematics & Aptitude (10)](#off-topic--misplaced--mathematics--aptitude-10)
   - [Off-topic / Misplaced — English Language & Grammar (10)](#off-topic--misplaced--english-language--grammar-10)
-- [Bangladesh Affairs (181)](#bangladesh-affairs-181)
-  - [Bangladesh Affairs (179)](#bangladesh-affairs-179)
+- [Bangladesh Affairs (191)](#bangladesh-affairs-191)
+  - [Bangladesh Affairs (189)](#bangladesh-affairs-189)
   - [Off-topic / Misplaced (2)](#off-topic--misplaced-2)
-- [International Affairs (136)](#international-affairs-136)
-  - [International Affairs (129)](#international-affairs-129)
+- [International Affairs (145)](#international-affairs-145)
+  - [International Affairs (138)](#international-affairs-138)
   - [Off-topic / Misplaced (7)](#off-topic--misplaced-7)
-- [Geography & Environment (30)](#geography--environment-30)
+- [Geography & Environment (31)](#geography--environment-31)
 - [Power Sector & Energy (Bangladesh) (28)](#power-sector--energy-bangladesh-28)
 - [Sports (20)](#sports-20)
 
@@ -1943,9 +1943,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: গ — An
    explanation: A proper noun used descriptively acts as a common noun. Since "Omar" begins with a vowel sound, it takes "An".
 
-## Bangladesh Affairs (181)
+## Bangladesh Affairs (191)
 
-### Bangladesh Affairs (179)
+### Bangladesh Affairs (189)
 
 1. **বাংলাদেশের মোট উপজেলা কতটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) 492  
@@ -3504,6 +3504,96 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: B — Secularism as a state principle  
    explanation: The Fifteenth Amendment restored secularism among the fundamental principles of state policy.
 
+180. **বাংলাদেশ ও ভারতের মধ্যে সম্পাদিত গঙ্গার পানি বণ্টন চুক্তি কখন শেষ হবে?** *[CAAB 2026]*  
+   ক) ২০২৬  
+   খ) ২০২৮  
+   গ) ২০৩০  
+   ঘ) ২০৪০
+
+   answer: ক — ২০২৬  
+   explanation: ৩০ বছর মেয়াদি গঙ্গার পানি বণ্টন চুক্তি ১২ ডিসেম্বর ১৯৯৬ সালে স্বাক্ষরিত হয়; মেয়াদ ২০২৬ সালে শেষ হওয়ার কথা।
+
+181. **বাংলা একাডেমি কত সালে প্রতিষ্ঠিত হয়?** *[CAAB 2026]*  
+   ক) ১৯৫৫  
+   খ) ১৯৫৬  
+   গ) ১৯৫৭  
+   ঘ) ১৯৫৮
+
+   answer: ক — ১৯৫৫  
+   explanation: ৩ ডিসেম্বর ১৯৫৫ সালে ঢাকার বর্ধমান হাউসে বাংলা একাডেমি প্রতিষ্ঠিত হয়।
+
+182. **অতুলপ্রসাদ সেন কী জন্য বিখ্যাত ছিলেন?** *[CAAB 2026]*  
+   ক) কবিতা  
+   খ) প্রবন্ধ  
+   গ) গান  
+   ঘ) নাটক
+
+   answer: গ — গান  
+   explanation: অতুলপ্রসাদ সেন ছিলেন গীতিকার ও সুরকার। তাঁর উল্লেখযোগ্য গান “মোদের গরব, মোদের আশা”।
+
+183. **“আমার সন্তান যেন থাকে দুধে ভাতে”—এটি কার রচনা?** *[CAAB 2026]*  
+   ক) ভারতচন্দ্র রায় গুণাকর  
+   খ) ঈশ্বরচন্দ্র বিদ্যাসাগর  
+   গ) হরিপদ দাস  
+   ঘ) কালিদাস
+
+   answer: ক — ভারতচন্দ্র রায় গুণাকর  
+   explanation: ভারতচন্দ্র রায় গুণাকরের “অন্নদামঙ্গল” কাব্যে ঈশ্বরী পাটনীর উক্তি হিসেবে পঙ্‌ক্তিটি পাওয়া যায়।
+
+184. **মুক্তিযুদ্ধের সর্বোচ্চ সম্মাননা কোনটি?** *[CAAB 2026]*  
+   ক) বীর উত্তম  
+   খ) বীরশ্রেষ্ঠ  
+   গ) বীরপ্রতীক  
+   ঘ) বীরবিক্রম
+
+   answer: খ — বীরশ্রেষ্ঠ  
+   explanation: বাংলাদেশের বীরত্বসূচক খেতাবের মধ্যে সর্বোচ্চ হলো বীরশ্রেষ্ঠ। মোট ৭ জন বীরশ্রেষ্ঠ খেতাবপ্রাপ্ত।
+
+185. **বাংলা ভাষাকে কোন দেশ তাদের অন্যতম রাষ্ট্রভাষা হিসেবে স্বীকৃতি দিয়েছে?** *[CAAB 2026]*  
+   ক) মালি  
+   খ) লাইবেরিয়া  
+   গ) আইভরিকোস্ট  
+   ঘ) সিয়েরালিওন
+
+   answer: ঘ — সিয়েরালিওন  
+   explanation: প্রশ্নপত্রের ব্যাখ্যা অনুযায়ী, ২০০২ সালে সিয়েরালিওন বাংলাদেশি শান্তিরক্ষীদের অবদানের স্বীকৃতিস্বরূপ বাংলাকে সম্মানসূচক দাপ্তরিক ভাষার মর্যাদা দেয়।
+
+186. **বাংলাদেশের রণসংগীতের রচয়িতা কে?** *[CAAB 2026]*  
+   ক) জসীম উদ্দীন  
+   খ) রবীন্দ্রনাথ ঠাকুর  
+   গ) কাজী নজরুল ইসলাম  
+   ঘ) আহসান হাবীব
+
+   answer: গ — কাজী নজরুল ইসলাম  
+   explanation: বাংলাদেশের রণসংগীত “চল্ চল্ চল্” কাজী নজরুল ইসলামের রচনা।
+
+187. **পদ্মা ব্যারেজ নির্মাণ করার পরিকল্পনা কোন জেলায়?** *[CAAB 2026]*  
+   ক) কুষ্টিয়া  
+   খ) রাজবাড়ী  
+   গ) ফরিদপুর  
+   ঘ) পাবনা
+
+   answer: খ — রাজবাড়ী  
+   explanation: প্রশ্নপত্রের ব্যাখ্যা অনুযায়ী, প্রস্তাবিত গঙ্গা/পদ্মা ব্যারেজ রাজবাড়ী জেলার পাংশায় নির্মাণের পরিকল্পনা রয়েছে।
+
+188. **ঐতিহাসিক কাগমারী সম্মেলনে নেতৃত্ব দেন কে?** *[CAAB 2026]*  
+   ক) শেরে বাংলা এ কে ফজলুল হক  
+   খ) শহীদ সোহরাওয়ার্দী  
+   গ) শেখ মুজিবুর রহমান  
+   ঘ) মাওলানা ভাসানী
+
+   answer: ঘ — মাওলানা ভাসানী  
+   explanation: ১৯৫৭ সালে টাঙ্গাইলের কাগমারীতে মাওলানা আবদুল হামিদ খান ভাসানী সম্মেলন আহ্বান করেন।
+
+189. **ঐতিহাসিক লাহোর প্রস্তাব গৃহীত হয় কোন সালে?** *[CAAB 2026]*  
+   ক) ১৯৪৭  
+   খ) ১৯৫২  
+   গ) ১৯৪০  
+   ঘ) ১৯৩৬
+
+   answer: গ — ১৯৪০  
+   explanation: ২৩ মার্চ ১৯৪০ সালে শেরে বাংলা এ কে ফজলুল হক লাহোরে ঐতিহাসিক প্রস্তাব উত্থাপন করেন।
+
 ### Off-topic / Misplaced (2)
 
 1. **Which one is not correct?** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
@@ -3524,9 +3614,9 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: B — বায়োইনফরমেটিক্স  
    explanation: বায়োইনফরমেটিক্স কম্পিউটার ও পরিসংখ্যান ব্যবহার করে DNA সিকোয়েন্স বিশ্লেষণ ও ম্যাপিং করে।
 
-## International Affairs (136)
+## International Affairs (145)
 
-### International Affairs (129)
+### International Affairs (138)
 
 1. **Who won Nobel Peace prize in 2024?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) David Baker  
@@ -4762,6 +4852,87 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: C — Sovereignty of states  
    explanation: The settlement is commonly associated with the development of state sovereignty and the principle of non-interference.
 
+130. **১৯৪৭ সালে প্যালেস্টাইনকে বিভাজনের পরিকল্পনা জাতিসংঘের কোন প্রস্তাবের মাধ্যমে গৃহীত হয়?** *[CAAB 2026]*  
+   ক) ১৮০ নং প্রস্তাব  
+   খ) ১৮১ নং প্রস্তাব  
+   গ) ১৬০ নং প্রস্তাব  
+   ঘ) ১৬১ নং প্রস্তাব
+
+   answer: খ — ১৮১ নং প্রস্তাব  
+   explanation: ২৯ নভেম্বর ১৯৪৭ জাতিসংঘ সাধারণ পরিষদের ১৮১ নং প্রস্তাবে ফিলিস্তিনকে আরব ও ইহুদি রাষ্ট্রে বিভক্ত করার পরিকল্পনা গৃহীত হয়।
+
+131. **COP-28 সম্মেলনটি কী সম্পর্কিত?** *[CAAB 2026]*  
+   ক) শরণার্থীর অধিকার  
+   খ) জ্বালানি নিরাপত্তা  
+   গ) সমুদ্রসীমানা  
+   ঘ) জলবায়ু পরিবর্তন
+
+   answer: ঘ — জলবায়ু পরিবর্তন  
+   explanation: COP হলো Conference of the Parties; জাতিসংঘ জলবায়ু পরিবর্তন কাঠামো সনদের অধীনে জলবায়ু সম্মেলন। COP-28 ২০২৩ সালে দুবাইয়ে অনুষ্ঠিত হয়।
+
+132. **ফেসবুকের সদর দপ্তর কোথায় অবস্থিত?** *[CAAB 2026]*  
+   ক) সিয়াটল  
+   খ) ক্যালিফোর্নিয়া  
+   গ) ওয়াশিংটন  
+   ঘ) নিউইয়র্ক
+
+   answer: খ — ক্যালিফোর্নিয়া  
+   explanation: ফেসবুক/মেটার সদর দপ্তর যুক্তরাষ্ট্রের ক্যালিফোর্নিয়ার মেনলো পার্কে অবস্থিত।
+
+133. **“আন্তর্জাতিক গণতন্ত্র দিবস” কোন তারিখে পালিত হয়?** *[CAAB 2026]*  
+   ক) ১৫ সেপ্টেম্বর  
+   খ) ১৫ অক্টোবর  
+   গ) ১৫ নভেম্বর  
+   ঘ) ১৫ ডিসেম্বর
+
+   answer: ক — ১৫ সেপ্টেম্বর  
+   explanation: জাতিসংঘ ঘোষিত আন্তর্জাতিক গণতন্ত্র দিবস প্রতি বছর ১৫ সেপ্টেম্বর পালিত হয়; ২০০৮ সাল থেকে দিবসটি পালিত হচ্ছে।
+
+134. **সাফটা (SAFTA) চুক্তি কত সালে সম্পাদিত হয়?** *[CAAB 2026]*  
+   ক) ১৯৯৮  
+   খ) ২০০২  
+   গ) ২০০৪  
+   ঘ) ২০০৯
+
+   answer: গ — ২০০৪  
+   explanation: দক্ষিণ এশীয় মুক্ত বাণিজ্য চুক্তি (SAFTA) ২০০৪ সালে ইসলামাবাদে ১২তম সার্ক সম্মেলনে স্বাক্ষরিত হয়; কার্যকর হয় ২০০৬ সালে।
+
+135. **কোথায় ঐতিহাসিক ট্রয় নগর অবস্থিত?** *[CAAB 2026]*  
+   ক) ইতালি  
+   খ) গ্রিস  
+   গ) তুরস্ক  
+   ঘ) ফ্রান্স
+
+   answer: গ — তুরস্ক  
+   explanation: প্রাচীন ট্রয় নগরীর ধ্বংসাবশেষ তুরস্কের হিসারলিক এলাকায় অবস্থিত।
+
+136. **WIPO-এর সদর দপ্তর কোথায় অবস্থিত?** *[CAAB 2026]*  
+   ক) রোম  
+   খ) জেনেভা  
+   গ) নিউইয়র্ক  
+   ঘ) প্যারিস
+
+   answer: খ — জেনেভা  
+   explanation: বিশ্ব মেধাস্বত্ব সংস্থা (WIPO)-এর সদর দপ্তর সুইজারল্যান্ডের জেনেভায়।
+
+137. **নিচের কোন মুসলিম দেশ NATO-এর সদস্য?** *[CAAB 2026]*  
+   ক) সৌদি আরব  
+   খ) মালয়েশিয়া  
+   গ) পাকিস্তান  
+   ঘ) তুরস্ক
+
+   answer: ঘ — তুরস্ক  
+   explanation: তুরস্ক ১৯৫২ সাল থেকে NATO-এর সদস্য।
+
+138. **কোন দেশ থেকে “আরব বসন্ত”-এর সূচনা হয়?** *[CAAB 2026]*  
+   ক) মিশর  
+   খ) তিউনিসিয়া  
+   গ) লিবিয়া  
+   ঘ) সিরিয়া
+
+   answer: খ — তিউনিসিয়া  
+   explanation: ২০১০ সালের ডিসেম্বরে তিউনিসিয়ায় মোহাম্মদ বুয়াজিজির আত্মাহুতির ঘটনার পর বিক্ষোভ ছড়িয়ে পড়ে; এর ধারাবাহিকতাকে আরব বসন্ত বলা হয়।
+
 ### Off-topic / Misplaced (7)
 
 1. **গ) কোনো বিক্রেতাকে ৩.২৫ টাকা, ৪.৭৫ টাকা এবং ১১.৫০ টাকা একই ধরনের মুদ্রা দ্বারা পরিশোধ করতে গেলে সবচেয়ে বড় কত পয়সার মুদ্রার প্রয়োজন?** *[BARC Post: Programmer Exam Taker: BARC Time: 1 Hour; Date: 4 Oct, 2025 Full Marks: 40 [bitbox it book 162]]*  
@@ -4869,7 +5040,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: c — interface error  
    explanation: Integration testing combines modules to check that they pass data and call each other correctly across their interfaces.
 
-## Geography & Environment (30)
+## Geography & Environment (31)
 
 1. **Which connect the two Sea in Suez Canal?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) Arabian Sea and Mediterranean Sea  
@@ -5141,6 +5312,15 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
 
    answer: A — Lake Baikal  
    explanation: Lake Baikal in Russia is the world's deepest lake.
+
+31. **চট্টগ্রামের হালদা নদী কিসের জন্য বিখ্যাত?** *[CAAB 2026]*  
+   ক) নদীবন্দর  
+   খ) মৎস্য প্রজনন  
+   গ) ইলিশ মাছ  
+   ঘ) জলবিদ্যুৎ কেন্দ্র
+
+   answer: খ — মৎস্য প্রজনন  
+   explanation: হালদা নদী রুইজাতীয় মাছের প্রাকৃতিক প্রজননক্ষেত্র হিসেবে বিখ্যাত; এটি দেশের গুরুত্বপূর্ণ প্রাকৃতিক মৎস্য প্রজনন কেন্দ্র।
 
 ## Power Sector & Energy (Bangladesh) (28)
 
