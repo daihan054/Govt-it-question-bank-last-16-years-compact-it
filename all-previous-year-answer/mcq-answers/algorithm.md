@@ -514,7 +514,7 @@
     answer: D — Number of edges incident to the vertex of the graph  
     explanation: Graph-এ কোনো vertex-এর Degree হলো সেই vertex-এ যতটি edge যুক্ত (incident) আছে তার সংখ্যা। Undirected graph-এ self-loop (নিজের সাথে নিজের edge) থাকলে তা degree-এ 2 যোগ করে। Directed graph-এ in-degree (আসা edge) ও out-degree (যাওয়া edge) আলাদাভাবে গণনা করা হয়। Adjacent vertex মানে যে vertex-এর সাথে edge আছে — option C adjacent vertex সংখ্যা বলছে যা simple graph-এ degree-এর সমান হলেও সংজ্ঞাগতভাবে edge count-ই degree। Handshaking Lemma: সব vertices-এর degree-এর সমষ্টি = 2 × edge সংখ্যা।
 
-14. **Which algorithm explores a graph level by level?** *[AME 28-11-2026]*  
+14. **Which algorithm explores a graph level by level?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) DFS  
    B) BFS  
    C) Greedy search  

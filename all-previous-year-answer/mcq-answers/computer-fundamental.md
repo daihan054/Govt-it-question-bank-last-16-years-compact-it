@@ -461,7 +461,7 @@
     answer: গ — Volatile  
     explanation: `RAM` হলো একটি `Volatile` (অস্থায়ী) মেমোরি, কারণ বিদ্যুৎ সংযোগ বিচ্ছিন্ন হলে এতে সংরক্ষিত সমস্ত ডেটা মুছে যায়।
 
-50. **Which component regulates the voltage supplied to computer components?** *[AME 28-11-2026]*  
+50. **Which component regulates the voltage supplied to computer components?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) RAM  
    B) SMPS  
    C) CMOS battery  
@@ -470,7 +470,7 @@
    answer: B — SMPS  
    explanation: An SMPS converts AC input into regulated DC outputs such as 3.3 V, 5 V, and 12 V.
 
-51. **Which component maintains the system clock and BIOS/UEFI settings when a computer is powered off?** *[AME 28-11-2026]*  
+51. **Which component maintains the system clock and BIOS/UEFI settings when a computer is powered off?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) RAM  
    B) CMOS battery  
    C) CPU cache  
@@ -479,7 +479,7 @@
    answer: B — CMOS battery  
    explanation: The motherboard battery powers the real-time clock and helps retain firmware settings when the system is off.
 
-52. **A computer frequently restarts under heavy processing loads. Which hardware issue should be investigated first?** *[AME 28-11-2026]*  
+52. **A computer frequently restarts under heavy processing loads. Which hardware issue should be investigated first?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Faulty mouse  
    B) Overheating or insufficient power supply  
    C) Incorrect screen resolution  
@@ -488,7 +488,7 @@
    answer: B — Overheating or insufficient power supply  
    explanation: Heavy load increases heat and power demand. Check CPU temperatures, cooling, and PSU capacity/health first.
 
-53. **Which motherboard component manages communication between the CPU, RAM, storage, and other hardware?** *[AME 28-11-2026]*  
+53. **Which motherboard component manages communication between the CPU, RAM, storage, and other hardware?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Chipset  
    B) CMOS battery  
    C) Heat sink  
@@ -497,7 +497,7 @@
    answer: A — Chipset  
    explanation: The chipset provides platform-level communication/control. In modern systems, some memory and high-speed I/O controllers are integrated into the CPU.
 
-54. **How many pins does a standard desktop DDR4 DIMM module have?** *[AME 28-11-2026]*  
+54. **How many pins does a standard desktop DDR4 DIMM module have?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 184 pins  
    B) 240 pins  
    C) 260 pins  
@@ -506,7 +506,7 @@
    answer: D — 288 pins  
    explanation: Desktop DDR4 DIMMs have 288 pins. (Laptop DDR4 SO-DIMMs have 260 pins.)
 
-55. **When testing an ATX power supply, what is the standard DC voltage on the yellow wire?** *[AME 28-11-2026]*  
+55. **When testing an ATX power supply, what is the standard DC voltage on the yellow wire?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) +3.3 V  
    B) +5 V  
    C) +12 V  
@@ -515,7 +515,7 @@
    answer: C — +12 V  
    explanation: Common ATX wire colors: yellow +12 V, red +5 V, orange +3.3 V, black ground.
 
-56. **A laser printer produces pages where toner smears when touched. Which component has likely failed?** *[AME 28-11-2026]*  
+56. **A laser printer produces pages where toner smears when touched. Which component has likely failed?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Drum unit  
    B) Fuser assembly  
    C) Pickup roller  
@@ -524,7 +524,7 @@
    answer: B — Fuser assembly  
    explanation: The fuser uses heat and pressure to bond toner permanently to the paper.
 
-57. **What is the primary purpose of preventive maintenance?** *[AME 28-11-2026]*  
+57. **What is the primary purpose of preventive maintenance?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Increase user accounts  
    B) Reduce hardware failures  
    C) Increase storage usage  
@@ -533,7 +533,7 @@
    answer: B — Reduce hardware failures  
    explanation: Scheduled inspection, cleaning, updates, and replacement of worn components help reduce failures and downtime.
 
-58. **A computer powers on, but there is no display and POST fails. Which listed component is a likely cause?** *[AME 28-11-2026]*  
+58. **A computer powers on, but there is no display and POST fails. Which listed component is a likely cause?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Printer  
    B) Mouse  
    C) RAM  
@@ -542,7 +542,7 @@
    answer: C — RAM  
    explanation: Faulty or improperly seated RAM can prevent POST. Other causes can include motherboard, CPU, or power issues, so diagnosis is required.
 
-59. **What is the primary advantage of hot-swappable server drives?** *[AME 28-11-2026]*  
+59. **What is the primary advantage of hot-swappable server drives?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Increased CPU speed  
    B) Drive replacement without shutting down  
    C) Automatic encryption  
@@ -551,7 +551,7 @@
    answer: B — Drive replacement without shutting down  
    explanation: In a supported hot-swap/backplane configuration, a failed drive can be replaced while the server remains powered on.
 
-60. **What does SMART primarily monitor in storage devices?** *[AME 28-11-2026]*  
+60. **What does SMART primarily monitor in storage devices?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Network speed  
    B) CPU utilization  
    C) Storage health indicators  
@@ -1374,7 +1374,7 @@ int main ()\{
    answer: a — Bit  
    explanation: A bit holds a single 0 or 1 and is the smallest unit of data; 4 bits make a nibble and 8 make a byte.
 
-30. **What is the primary function of POST (Power-On Self-Test)?** *[AME 28-11-2026]*  
+30. **What is the primary function of POST (Power-On Self-Test)?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Load the operating system  
    B) Check hardware components during startup  
    C) Format the hard disk  
@@ -1523,7 +1523,7 @@ int main ()\{
    answer: A — Three-Dimensional  
    explanation: Virtual reality builds an immersive 3-D environment the user can look around and move through.
 
-17. **Which disaster recovery site is ready to operate with minimal delay?** *[AME 28-11-2026]*  
+17. **Which disaster recovery site is ready to operate with minimal delay?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Cold site  
    B) Empty site  
    C) Hot site  
@@ -1651,7 +1651,7 @@ int main ()\{
    answer: b — Dual Inline Package  
    explanation: A DIP chip has two parallel rows of pins that fit into a socket or through-holes on a board.
 
-14. **What does DPI stand for in scanner or printer resolution?** *[AME 28-11-2026]*  
+14. **What does DPI stand for in scanner or printer resolution?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Data Per Inch  
    B) Dots Per Inch  
    C) Digital Pixel Index  

@@ -307,7 +307,7 @@
    গ) 1010  
    ঘ) 1100
 
-47. **Convert binary 110101 to decimal.** *[AME 28-11-2026]*  
+47. **Convert binary 110101 to decimal.** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 43  
    B) 45  
    C) 47  

@@ -368,7 +368,7 @@
    answer: c — DISTINCT  
    explanation: DISTINCT keeps only one copy of each repeated row in the result.
 
-37. **Which SQL command removes records from a table?** *[AME 28-11-2026]*  
+37. **Which SQL command removes records from a table?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) ALTER  
    B) DROP  
    C) DELETE  
@@ -1173,7 +1173,7 @@
     answer: ক — MySQL  
     explanation: `MySQL` হলো একটি জনপ্রিয় Relational Database Management System (RDBMS)। Python ও Java হলো প্রোগ্রামিং ভাষা এবং Linux হলো অপারেটিং সিস্টেম।
 
-27. **Which technique distributes database data across multiple nodes?** *[AME 28-11-2026]*  
+27. **Which technique distributes database data across multiple nodes?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Normalization  
    B) Caching  
    C) Sharding  

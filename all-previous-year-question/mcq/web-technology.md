@@ -263,7 +263,7 @@
    C) HTML  
    D) JSON (JavaScript Object Notation)
 
-6. **Which data format is commonly used in REST API communication?** *[AME 28-11-2026]*  
+6. **Which data format is commonly used in REST API communication?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) CSV  
    B) XML  
    C) JSON  

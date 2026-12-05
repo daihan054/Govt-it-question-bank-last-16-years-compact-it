@@ -139,7 +139,7 @@
    answer: B — Security  
    explanation: Loss of direct control over where data is stored and who can reach it makes security the leading threat in cloud provisioning.
 
-15. **Which concept refers to the ability to move applications between cloud environments with minimal modification?** *[AME 28-11-2026]*  
+15. **Which concept refers to the ability to move applications between cloud environments with minimal modification?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Scalability  
    B) Availability  
    C) Portability  
@@ -148,7 +148,7 @@
    answer: C — Portability  
    explanation: Portability means moving applications, data, or workloads between cloud environments with little or no modification.
 
-16. **A bank wants to migrate an existing application with minimal code changes. Which migration strategy is most appropriate?** *[AME 28-11-2026]*  
+16. **A bank wants to migrate an existing application with minimal code changes. Which migration strategy is most appropriate?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Refactoring  
    B) Rebuilding  
    C) Rehosting  
@@ -157,7 +157,7 @@
    answer: C — Rehosting  
    explanation: Rehosting (lift and shift) moves an application to a new environment with minimal changes.
 
-17. **Which technology delivers content and applications through geographically distributed servers?** *[AME 28-11-2026]*  
+17. **Which technology delivers content and applications through geographically distributed servers?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) DHCP  
    B) VLAN  
    C) CDN  
@@ -204,7 +204,7 @@
    answer: A — Azure  
    explanation: Microsoft Azure is Microsoft's cloud platform; AWS is Amazon's, Cloudera is a Hadoop vendor and OpenStack is open-source cloud software.
 
-5. **Which of the following is an example of Software as a Service (SaaS)?** *[AME 28-11-2026]*  
+5. **Which of the following is an example of Software as a Service (SaaS)?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Amazon EC2  
    B) Azure Virtual Machines  
    C) Microsoft 365  
@@ -233,7 +233,7 @@
    answer: A — VMware  
    explanation: VMware is the best known virtualization software, letting one physical host run several virtual machines.
 
-3. **What is the primary purpose of Kubernetes?** *[AME 28-11-2026]*  
+3. **What is the primary purpose of Kubernetes?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Database normalization  
    B) Source code compilation  
    C) Container orchestration  

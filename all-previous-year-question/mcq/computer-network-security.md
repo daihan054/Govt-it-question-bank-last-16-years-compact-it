@@ -120,7 +120,7 @@
    c. Popup blocker  
    d. ACL
 
-17. **Which mechanism protects against repeated password guessing?** *[AME 28-11-2026]*  
+17. **Which mechanism protects against repeated password guessing?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Disable logging  
    B) Use shared accounts  
    C) Account lockout policy  
@@ -256,7 +256,7 @@
    C) Decoding  
    D) None of them
 
-18. **Which technique protects password hashes against rainbow-table attacks?** *[AME 28-11-2026]*  
+18. **Which technique protects password hashes against rainbow-table attacks?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Plain-text storage  
    B) Reversible encryption  
    C) Salted hashing  
@@ -321,13 +321,13 @@
    গ) Blockchain  
    ঘ) 2FA
 
-11. **Which VPN protocol uses UDP-based tunneling and modern cryptography with a relatively small codebase?** *[AME 28-11-2026]*  
+11. **Which VPN protocol uses UDP-based tunneling and modern cryptography with a relatively small codebase?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) PPTP  
    B) WireGuard  
    C) Telnet  
    D) FTP
 
-12. **Which protocol is commonly used for secure site-to-site VPN connectivity?** *[AME 28-11-2026]*  
+12. **Which protocol is commonly used for secure site-to-site VPN connectivity?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) DHCP  
    B) HTTP  
    C) IPsec  
@@ -375,7 +375,7 @@
    c. Program  
    d. Machine
 
-8. **Which malware encrypts files and demands payment?** *[AME 28-11-2026]*  
+8. **Which malware encrypts files and demands payment?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Spyware  
    B) Adware  
    C) Ransomware  
@@ -409,13 +409,13 @@
    C) inquiry code  
    D) dump code
 
-5. **Which mechanism determines what an authenticated user is allowed to do?** *[AME 28-11-2026]*  
+5. **Which mechanism determines what an authenticated user is allowed to do?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Authentication  
    B) Authorization  
    C) Accounting  
    D) Auditing
 
-6. **What does the CIA Triad stand for in cybersecurity?** *[AME 28-11-2026]*  
+6. **What does the CIA Triad stand for in cybersecurity?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Control, Intelligence, Authentication  
    B) Confidentiality, Integrity, Availability  
    C) Cryptography, Inspection, Authorization  

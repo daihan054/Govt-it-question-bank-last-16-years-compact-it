@@ -168,7 +168,7 @@
    answer: b — Encryption  
    explanation: Strong end-to-end encryption makes intercepted traffic unreadable and unmodifiable, so the interceptor gains nothing; certificate-based authentication should back it up.
 
-17. **Which mechanism protects against repeated password guessing?** *[AME 28-11-2026]*  
+17. **Which mechanism protects against repeated password guessing?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Disable logging  
    B) Use shared accounts  
    C) Account lockout policy  
@@ -370,7 +370,7 @@
    answer: B — Encoding  
    explanation: Encoding converts a message into a coded form using a defined scheme.
 
-18. **Which technique protects password hashes against rainbow-table attacks?** *[AME 28-11-2026]*  
+18. **Which technique protects password hashes against rainbow-table attacks?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Plain-text storage  
    B) Reversible encryption  
    C) Salted hashing  
@@ -468,7 +468,7 @@
     answer: ঘ — 2FA  
     explanation: 2FA (Two-Factor Authentication) হলো একটি শক্তিশালী অথেনটিকেশন প্রক্রিয়া যেখানে পাসওয়ার্ডের পাশাপাশি দ্বিতীয় একটি যাচাইকরণ ধাপ (যেমন OTP বা বায়োমেট্রিক) ব্যবহৃত হয়। AES ও RSA হলো এনক্রিপশন অ্যালগরিদম।
 
-11. **Which VPN protocol uses UDP-based tunneling and modern cryptography with a relatively small codebase?** *[AME 28-11-2026]*  
+11. **Which VPN protocol uses UDP-based tunneling and modern cryptography with a relatively small codebase?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) PPTP  
    B) WireGuard  
    C) Telnet  
@@ -477,7 +477,7 @@
    answer: B — WireGuard  
    explanation: WireGuard is a modern VPN protocol designed to be simple, fast, and cryptographically strong.
 
-12. **Which protocol is commonly used for secure site-to-site VPN connectivity?** *[AME 28-11-2026]*  
+12. **Which protocol is commonly used for secure site-to-site VPN connectivity?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) DHCP  
    B) HTTP  
    C) IPsec  
@@ -549,7 +549,7 @@
    answer: c — Program  
    explanation: A computer virus is a program that attaches itself to other files and copies itself when they run.
 
-8. **Which malware encrypts files and demands payment?** *[AME 28-11-2026]*  
+8. **Which malware encrypts files and demands payment?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Spyware  
    B) Adware  
    C) Ransomware  
@@ -598,7 +598,7 @@
    answer: A — password  
    explanation: A password is the secret string a system links to a particular user ID to authenticate that user.
 
-5. **Which mechanism determines what an authenticated user is allowed to do?** *[AME 28-11-2026]*  
+5. **Which mechanism determines what an authenticated user is allowed to do?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Authentication  
    B) Authorization  
    C) Accounting  
@@ -607,7 +607,7 @@
    answer: B — Authorization  
    explanation: Authentication verifies identity; authorization determines permitted actions; accounting tracks usage and activity; auditing reviews records.
 
-6. **What does the CIA Triad stand for in cybersecurity?** *[AME 28-11-2026]*  
+6. **What does the CIA Triad stand for in cybersecurity?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Control, Intelligence, Authentication  
    B) Confidentiality, Integrity, Availability  
    C) Cryptography, Inspection, Authorization  

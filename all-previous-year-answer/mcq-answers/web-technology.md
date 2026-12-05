@@ -385,7 +385,7 @@
    answer: D — JSON (JavaScript Object Notation)  
    explanation: JSON is the modern lightweight data interchange format.
 
-7. **Which data format is commonly used in REST API communication?** *[AME 28-11-2026]*  
+7. **Which data format is commonly used in REST API communication?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) CSV  
    B) XML  
    C) JSON  

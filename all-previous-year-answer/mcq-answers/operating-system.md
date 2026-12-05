@@ -249,7 +249,7 @@
    answer: A — Old  
    explanation: The states recorded in a PCB are new, ready, running, waiting and terminated — there is no "old" state.
 
-25. **Which technique helps prevent starvation in priority scheduling?** *[AME 28-11-2026]*  
+25. **Which technique helps prevent starvation in priority scheduling?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Thrashing  
    B) Spooling  
    C) Aging  
@@ -413,7 +413,7 @@
     answer: ঘ — Linux  
     explanation: `Linux` একটি জনপ্রিয় open-source অপারেটিং সিস্টেম। Windows 11 ও iOS হলো proprietary OS এবং Mozilla Firefox একটি ওয়েব ব্রাউজার।
 
-18. **Which Windows Server feature manages users and computers through centralized policies?** *[AME 28-11-2026]*  
+18. **Which Windows Server feature manages users and computers through centralized policies?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Group Policy  
    B) Disk Cleanup  
    C) Windows Defender  
@@ -422,7 +422,7 @@
    answer: A — Group Policy  
    explanation: Group Policy centrally applies configuration and security settings to users and computers, commonly in an Active Directory domain.
 
-19. **Which Windows command scans and repairs corrupted system files using cached copies?** *[AME 28-11-2026]*  
+19. **Which Windows command scans and repairs corrupted system files using cached copies?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) chkdsk /f  
    B) sfc /scannow  
    C) ipconfig /flushdns  
@@ -431,7 +431,7 @@
    answer: B — sfc /scannow  
    explanation: System File Checker scans protected Windows system files and repairs corrupted files where possible.
 
-20. **Which Windows startup mode loads the operating system with minimal drivers and services for troubleshooting?** *[AME 28-11-2026]*  
+20. **Which Windows startup mode loads the operating system with minimal drivers and services for troubleshooting?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Hibernate Mode  
    B) Safe Mode  
    C) Sleep Mode  
@@ -535,7 +535,7 @@
    answer: C — IPCONFIG  
    explanation: ipconfig displays the IP address, subnet mask and default gateway assigned to each interface.
 
-10. **Which Linux command displays running processes in real time?** *[AME 28-11-2026]*  
+10. **Which Linux command displays running processes in real time?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) mkdir  
    B) top  
    C) pwd  
@@ -544,7 +544,7 @@
    answer: B — top  
    explanation: top provides a live, updating view of processes and system resource usage.
 
-11. **Which Linux command modifies file permissions?** *[AME 28-11-2026]*  
+11. **Which Linux command modifies file permissions?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) chown  
    B) chmod  
    C) passwd  
@@ -553,7 +553,7 @@
    answer: B — chmod  
    explanation: chmod changes read, write, and execute permissions.
 
-12. **Which Linux command displays free and used disk space on mounted filesystems in human-readable format?** *[AME 28-11-2026]*  
+12. **Which Linux command displays free and used disk space on mounted filesystems in human-readable format?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) df -h  
    B) du -p  
    C) ls -l  
@@ -562,7 +562,7 @@
    answer: A — df -h  
    explanation: df -h displays filesystem disk usage using readable units such as MB and GB.
 
-13. **Which log file commonly stores authentication-related events on Debian-based Linux systems?** *[AME 28-11-2026]*  
+13. **Which log file commonly stores authentication-related events on Debian-based Linux systems?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) /etc/passwd  
    B) /var/log/auth.log  
    C) /etc/hostname  
@@ -571,7 +571,7 @@
    answer: B — /var/log/auth.log  
    explanation: Debian-based systems commonly record authentication and authorization events in /var/log/auth.log.
 
-14. **Where are system and kernel log files primarily stored in Linux?** *[AME 28-11-2026]*  
+14. **Where are system and kernel log files primarily stored in Linux?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) /etc/log  
    B) /var/log  
    C) /usr/bin/log  
@@ -580,7 +580,7 @@
    answer: B — /var/log  
    explanation: The /var/log directory contains many system and service log files; some distributions also use the systemd journal.
 
-15. **Which Linux command can identify filesystem and block-device information for a partition?** *[AME 28-11-2026]*  
+15. **Which Linux command can identify filesystem and block-device information for a partition?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) blkid  
    B) whoami  
    C) hostname  
@@ -589,7 +589,7 @@
    answer: A — blkid  
    explanation: blkid displays block-device attributes such as UUID and filesystem type.
 
-16. **What permissions does chmod 640 assign?** *[AME 28-11-2026]*  
+16. **What permissions does chmod 640 assign?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Owner rwx, group r, others none  
    B) Owner rw, group r, others none  
    C) Owner r, group rw, others r  
@@ -717,7 +717,7 @@
    answer: a — When the page is not in the memory  
    explanation: A page fault is the trap raised when the referenced page is not resident, so the OS must fetch it from disk.
 
-14. **Which memory allocation strategy selects the smallest free block that fits a request?** *[AME 28-11-2026]*  
+14. **Which memory allocation strategy selects the smallest free block that fits a request?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) First Fit  
    B) Worst Fit  
    C) Best Fit  
@@ -795,7 +795,7 @@
    answer: c — System calls  
    explanation: A process asks the kernel for a resource and gives it back through system calls, the controlled interface into the OS.
 
-8. **Which condition is necessary for deadlock?** *[AME 28-11-2026]*  
+8. **Which condition is necessary for deadlock?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Preemption  
    B) Resource sharing  
    C) Circular wait  

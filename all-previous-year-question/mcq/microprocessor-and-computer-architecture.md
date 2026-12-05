@@ -154,7 +154,7 @@
    C) Performs arithmetic/logic function  
    D) None of the above
 
-23. **Which technology allows a processor to execute multiple threads simultaneously within one physical core?** *[AME 28-11-2026]*  
+23. **Which technology allows a processor to execute multiple threads simultaneously within one physical core?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) RAID  
    B) Hyper-Threading  
    C) Virtual memory  
@@ -210,7 +210,7 @@
    C) Memory bus  
    D) SCSI bus
 
-9. **Which bus is primarily used to connect high-speed expansion devices such as GPUs?** *[AME 28-11-2026]*  
+9. **Which bus is primarily used to connect high-speed expansion devices such as GPUs?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) SATA  
    B) USB  
    C) PCIe  
@@ -408,7 +408,7 @@
    C) Rom  
    D) RAM
 
-27. **Which memory type is commonly used in servers to detect and correct memory errors?** *[AME 28-11-2026]*  
+27. **Which memory type is commonly used in servers to detect and correct memory errors?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) SRAM  
    B) SDRAM  
    C) ECC RAM  
@@ -544,13 +544,13 @@
    c) RAID 01  
    d) RAID 10
 
-6. **Which RAID level provides fault tolerance through disk mirroring without parity?** *[AME 28-11-2026]*  
+6. **Which RAID level provides fault tolerance through disk mirroring without parity?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) RAID 0  
    B) RAID 1  
    C) RAID 5  
    D) RAID 10
 
-7. **A server has four 2 TB disks configured in RAID 10. What is the approximate usable capacity?** *[AME 28-11-2026]*  
+7. **A server has four 2 TB disks configured in RAID 10. What is the approximate usable capacity?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 8 TB  
    B) 4 TB  
    C) 6 TB  

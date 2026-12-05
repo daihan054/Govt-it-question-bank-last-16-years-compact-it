@@ -327,7 +327,7 @@
    answer: C — Evolutionary-model  
    explanation: The evolutionary (prototyping) model builds a working prototype early and refines it with user feedback; waterfall has no prototype stage.
 
-15. **Which document records IT incidents and their resolutions?** *[AME 28-11-2026]*  
+15. **Which document records IT incidents and their resolutions?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Purchase requisition  
    B) User manual  
    C) Incident register  
@@ -336,7 +336,7 @@
    answer: C — Incident register  
    explanation: An incident register/log records reported incidents, actions taken, ownership, and resolution details.
 
-16. **Which maintenance activity is appropriate when a bank must comply with a new regulatory requirement?** *[AME 28-11-2026]*  
+16. **Which maintenance activity is appropriate when a bank must comply with a new regulatory requirement?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Corrective  
    B) Adaptive  
    C) Perfective  
@@ -419,7 +419,7 @@
    answer: B — data flow diagram  
    explanation: A DFD shows how data moves between processes, stores and external entities.
 
-9. **Which architecture allows application components to scale independently?** *[AME 28-11-2026]*  
+9. **Which architecture allows application components to scale independently?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Monolithic architecture  
    B) Two-tier architecture  
    C) Microservices architecture  

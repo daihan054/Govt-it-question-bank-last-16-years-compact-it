@@ -262,7 +262,7 @@
    c. DISTINCT  
    d. INDEX
 
-36. **Which SQL command removes records from a table?** *[AME 28-11-2026]*  
+36. **Which SQL command removes records from a table?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) ALTER  
    B) DROP  
    C) DELETE  
@@ -815,7 +815,7 @@
    গ) Java  
    ঘ) Linux
 
-27. **Which technique distributes database data across multiple nodes?** *[AME 28-11-2026]*  
+27. **Which technique distributes database data across multiple nodes?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Normalization  
    B) Caching  
    C) Sharding  

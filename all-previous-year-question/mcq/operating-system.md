@@ -145,7 +145,7 @@
    C) waiting  
    D) Running
 
-21. **Which technique helps prevent starvation in priority scheduling?** *[AME 28-11-2026]*  
+21. **Which technique helps prevent starvation in priority scheduling?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Thrashing  
    B) Spooling  
    C) Aging  
@@ -303,19 +303,19 @@
    গ) iOS  
    ঘ) Linux
 
-18. **Which Windows Server feature manages users and computers through centralized policies?** *[AME 28-11-2026]*  
+18. **Which Windows Server feature manages users and computers through centralized policies?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Group Policy  
    B) Disk Cleanup  
    C) Windows Defender  
    D) Task Scheduler
 
-19. **Which Windows command scans and repairs corrupted system files using cached copies?** *[AME 28-11-2026]*  
+19. **Which Windows command scans and repairs corrupted system files using cached copies?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) chkdsk /f  
    B) sfc /scannow  
    C) ipconfig /flushdns  
    D) diskpart
 
-20. **Which Windows startup mode loads the operating system with minimal drivers and services for troubleshooting?** *[AME 28-11-2026]*  
+20. **Which Windows startup mode loads the operating system with minimal drivers and services for troubleshooting?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Hibernate Mode  
    B) Safe Mode  
    C) Sleep Mode  
@@ -367,43 +367,43 @@
    C) delete  
    D) erase
 
-8. **Which Linux command displays running processes in real time?** *[AME 28-11-2026]*  
+8. **Which Linux command displays running processes in real time?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) mkdir  
    B) top  
    C) pwd  
    D) chmod
 
-9. **Which Linux command modifies file permissions?** *[AME 28-11-2026]*  
+9. **Which Linux command modifies file permissions?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) chown  
    B) chmod  
    C) passwd  
    D) grep
 
-10. **Which Linux command displays free and used disk space on mounted filesystems in human-readable format?** *[AME 28-11-2026]*  
+10. **Which Linux command displays free and used disk space on mounted filesystems in human-readable format?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) df -h  
    B) du -p  
    C) ls -l  
    D) free -m
 
-11. **Which log file commonly stores authentication-related events on Debian-based Linux systems?** *[AME 28-11-2026]*  
+11. **Which log file commonly stores authentication-related events on Debian-based Linux systems?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) /etc/passwd  
    B) /var/log/auth.log  
    C) /etc/hostname  
    D) /boot/grub/grub.cfg
 
-12. **Where are system and kernel log files primarily stored in Linux?** *[AME 28-11-2026]*  
+12. **Where are system and kernel log files primarily stored in Linux?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) /etc/log  
    B) /var/log  
    C) /usr/bin/log  
    D) /opt/sys
 
-13. **Which Linux command can identify filesystem and block-device information for a partition?** *[AME 28-11-2026]*  
+13. **Which Linux command can identify filesystem and block-device information for a partition?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) blkid  
    B) whoami  
    C) hostname  
    D) echo
 
-14. **What permissions does chmod 640 assign?** *[AME 28-11-2026]*  
+14. **What permissions does chmod 640 assign?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Owner rwx, group r, others none  
    B) Owner rw, group r, others none  
    C) Owner r, group rw, others r  
@@ -517,7 +517,7 @@
    c. When the process inters into the blocked state  
    d. When the process is in the ready state
 
-14. **Which memory allocation strategy selects the smallest free block that fits a request?** *[AME 28-11-2026]*  
+14. **Which memory allocation strategy selects the smallest free block that fits a request?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) First Fit  
    B) Worst Fit  
    C) Best Fit  
@@ -570,7 +570,7 @@
    (c) System calls  
    (d) Special program
 
-7. **Which condition is necessary for deadlock?** *[AME 28-11-2026]*  
+7. **Which condition is necessary for deadlock?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Preemption  
    B) Resource sharing  
    C) Circular wait  

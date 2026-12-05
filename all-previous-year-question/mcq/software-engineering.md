@@ -225,13 +225,13 @@
    C) Evolutionary-model  
    D) All of the above
 
-15. **Which document records IT incidents and their resolutions?** *[AME 28-11-2026]*  
+15. **Which document records IT incidents and their resolutions?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Purchase requisition  
    B) User manual  
    C) Incident register  
    D) Attendance sheet
 
-16. **Which maintenance activity is appropriate when a bank must comply with a new regulatory requirement?** *[AME 28-11-2026]*  
+16. **Which maintenance activity is appropriate when a bank must comply with a new regulatory requirement?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Corrective  
    B) Adaptive  
    C) Perfective  
@@ -287,7 +287,7 @@
    C) disk flat database  
    D) disk file database
 
-9. **Which architecture allows application components to scale independently?** *[AME 28-11-2026]*  
+9. **Which architecture allows application components to scale independently?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Monolithic architecture  
    B) Two-tier architecture  
    C) Microservices architecture  

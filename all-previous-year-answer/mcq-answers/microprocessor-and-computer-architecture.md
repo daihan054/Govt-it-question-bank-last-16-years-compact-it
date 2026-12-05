@@ -220,7 +220,7 @@
    answer: D — None of the above  
    explanation: The control unit fetches, decodes and directs — it does not store data, take keyboard input or do the arithmetic, which is the ALU's job.
 
-23. **Which technology allows a processor to execute multiple threads simultaneously within one physical core?** *[AME 28-11-2026]*  
+23. **Which technology allows a processor to execute multiple threads simultaneously within one physical core?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) RAID  
    B) Hyper-Threading  
    C) Virtual memory  
@@ -303,7 +303,7 @@
    answer: A — PCI bus  
    explanation: The graphics card that drives the monitor plugs into the PCI (or PCIe) expansion bus.
 
-9. **Which bus is primarily used to connect high-speed expansion devices such as GPUs?** *[AME 28-11-2026]*  
+9. **Which bus is primarily used to connect high-speed expansion devices such as GPUs?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) SATA  
    B) USB  
    C) PCIe  
@@ -597,7 +597,7 @@
    answer: D — RAM  
    explanation: RAM is the primary memory the processor works from directly.
 
-27. **Which memory type is commonly used in servers to detect and correct memory errors?** *[AME 28-11-2026]*  
+27. **Which memory type is commonly used in servers to detect and correct memory errors?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) SRAM  
    B) SDRAM  
    C) ECC RAM  
@@ -796,7 +796,7 @@
    answer: [None/Missing]
    explanation: অসম্পূর্ণ প্রশ্ন (প্রয়োজনীয় চিত্র, কোড বা ডেটা দেওয়া নেই), তাই সঠিক উত্তর দেওয়া সম্ভব নয়।
 
-6. **Which RAID level provides fault tolerance through disk mirroring without parity?** *[AME 28-11-2026]*  
+6. **Which RAID level provides fault tolerance through disk mirroring without parity?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) RAID 0  
    B) RAID 1  
    C) RAID 5  
@@ -805,7 +805,7 @@
    answer: B — RAID 1  
    explanation: RAID 1 writes duplicate data to mirrored disks. It provides redundancy without parity.
 
-7. **A server has four 2 TB disks configured in RAID 10. What is the approximate usable capacity?** *[AME 28-11-2026]*  
+7. **A server has four 2 TB disks configured in RAID 10. What is the approximate usable capacity?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 8 TB  
    B) 4 TB  
    C) 6 TB  

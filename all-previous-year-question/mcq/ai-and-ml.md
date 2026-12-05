@@ -155,25 +155,25 @@
    গ) SVM  
    ঘ) Zero-R
 
-26. **Which metric is the harmonic mean of precision and recall?** *[AME 28-11-2026]*  
+26. **Which metric is the harmonic mean of precision and recall?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) ROC  
    B) AUC  
    C) F1-score  
    D) MSE
 
-27. **Which model architecture is the foundation of modern large language models?** *[AME 28-11-2026]*  
+27. **Which model architecture is the foundation of modern large language models?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Decision Tree  
    B) CNN  
    C) Transformer  
    D) K-means
 
-28. **Which decoding parameter generally controls the randomness of LLM output?** *[AME 28-11-2026]*  
+28. **Which decoding parameter generally controls the randomness of LLM output?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Epoch  
    B) Batch size  
    C) Temperature  
    D) Learning rate
 
-29. **What is a major security risk when using LLMs with external tools?** *[AME 28-11-2026]*  
+29. **What is a major security risk when using LLMs with external tools?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Data normalization  
    B) Model quantization  
    C) Prompt injection  

@@ -428,7 +428,7 @@
    answer: খ — 8  
    explanation: Let D be the number of ducks and G be the number of goats; the total number of heads is D + G and the total number of legs is 2D + 4G. Setting 2D + 4G = 2(D + G) + 16 simplifies directly to 2D + 4G = 2D + 2G + 16, which yields 2G = 16, giving G = 8 goats.
 
-46. **The average of p, q, and r is 10. If p − q = 2 and pq = 48, what is r?** *[AME 28-11-2026]*  
+46. **The average of p, q, and r is 10. If p − q = 2 and pq = 48, what is r?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 14  
    B) 16  
    C) 11  
@@ -437,7 +437,7 @@
    answer: B — 16  
    explanation: p + q + r = 30. The positive values satisfying p − q = 2 and pq = 48 are p = 8, q = 6. Therefore r = 30 − 14 = 16.
 
-47. **If x − y = 5 and xy = 24, what is x + y?** *[AME 28-11-2026]*  
+47. **If x − y = 5 and xy = 24, what is x + y?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 7  
    B) ±11  
    C) 12  
@@ -446,7 +446,7 @@
    answer: B — ±11  
    explanation: (x + y)² = (x − y)² + 4xy = 25 + 96 = 121, so x + y = ±11. The question needs a positivity condition for a unique answer.
 
-48. **If the roots of x² − px + q = 0 differ by 1, which relation is true?** *[AME 28-11-2026]*  
+48. **If the roots of x² − px + q = 0 differ by 1, which relation is true?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) p² = 4q + 1  
    B) p² = 4q − 1  
    C) q² = 4p + 1  
@@ -455,7 +455,7 @@
    answer: A — p² = 4q + 1  
    explanation: The square of the difference of roots is (sum)² − 4(product) = p² − 4q. Set it equal to 1.
 
-49. **If a+b+c=10 and ab+bc+ca=31, find a²+b²+c².** *[AME 28-11-2026]*  
+49. **If a+b+c=10 and ab+bc+ca=31, find a²+b²+c².** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) a²+b²+c² = 38  
    B) a²+b²+c² = 31  
    C) a+b+c = 31  
@@ -759,7 +759,7 @@
    answer: d — 26 ft  
    explanation: The square's side is 6 and its area 36, so the rectangle is 9 by 4 and its perimeter 26 ft.
 
-28. **Each interior angle of a regular polygon is 135°. How many diagonals does it have?** *[AME 28-11-2026]*  
+28. **Each interior angle of a regular polygon is 135°. How many diagonals does it have?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 44  
    B) 54  
    C) 20  
@@ -768,7 +768,7 @@
    answer: C — 20  
    explanation: Interior angle = 135° gives n = 8 sides. Diagonals = n(n − 3)/2 = 8 × 5/2 = 20.
 
-29. **The inradius of an equilateral triangle is 2√3 cm. Find its area.** *[AME 28-11-2026]*  
+29. **The inradius of an equilateral triangle is 2√3 cm. Find its area.** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 12√3 cm²  
    B) 24√3 cm²  
    C) 36√3 cm²  
@@ -982,7 +982,7 @@
    answer: ক — ৪  
    explanation: সরল সুদে ৯৬ = ২০০ × ০.১২ × সময়, তাই সময় = ৪ বছর।
 
-23. **A population of 20,000 grows by 10% in year 1, decreases by 10% in year 2, and grows by 10% in year 3. What is the final population?** *[AME 28-11-2026]*  
+23. **A population of 20,000 grows by 10% in year 1, decreases by 10% in year 2, and grows by 10% in year 3. What is the final population?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 21,780  
    B) 22,000  
    C) 21,800  
@@ -991,7 +991,7 @@
    answer: A — 21,780  
    explanation: 20,000 × 1.10 × 0.90 × 1.10 = 21,780.
 
-24. **Two items are each sold for Tk 990. One is sold at a 10% gain and the other at a 10% loss. What is the overall result?** *[AME 28-11-2026]*  
+24. **Two items are each sold for Tk 990. One is sold at a 10% gain and the other at a 10% loss. What is the overall result?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) No gain or loss  
    B) Gain of Tk 20  
    C) Loss of Tk 20  
@@ -1000,7 +1000,7 @@
    answer: C — Loss of Tk 20  
    explanation: Cost prices are 990/1.1 = 900 and 990/0.9 = 1,100. Total cost = 2,000; total selling price = 1,980; loss = Tk 20.
 
-25. **A sum at compound interest doubles in 5 years. In how many years will it become 8 times?** *[AME 28-11-2026]*  
+25. **A sum at compound interest doubles in 5 years. In how many years will it become 8 times?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 10 years  
    B) 20 years  
    C) 15 years  
@@ -1533,7 +1533,7 @@
    answer: a — Tk. 18,000  
    explanation: Interest = P × 6% × 120/360 = 0.02P, so 0.02P = 360 and P = 18,000 taka.
 
-5. **A is twice as efficient as B. Together they finish a job in 14 days. How long would A alone take?** *[AME 28-11-2026]*  
+5. **A is twice as efficient as B. Together they finish a job in 14 days. How long would A alone take?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 18 days  
    B) 28 days  
    C) 42 days  
@@ -1625,7 +1625,7 @@
     answer: ক — |A ∪ B| = |A| + |B| - |A ∩ B|  
     explanation: দুটি পরস্পর ছেদী সেট $A$ ও $B$-এর ক্ষেত্রে inclusion-exclusion নীতি হলো: $|A \cup B| = |A| + |B| - |A \cap B|$।
 
-10. **Of 60 employees, 38 speak English, 30 speak Arabic, and 8 speak neither. How many speak both?** *[AME 28-11-2026]*  
+10. **Of 60 employees, 38 speak English, 30 speak Arabic, and 8 speak neither. How many speak both?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 16  
    B) 8  
    C) 14  
@@ -1690,7 +1690,7 @@
    answer: a — 78  
    explanation: The number of students is 224 - (1 + 1 + 30) = 192. The fraction of male students is 13/(13+19) = 13/32. So male students = 192 * (13/32) = 78.
 
-7. **The incomes of A and B are in the ratio 5:4 and their expenses are in the ratio 3:2. Each saves Tk 4,000. What is A's income?** *[AME 28-11-2026]*  
+7. **The incomes of A and B are in the ratio 5:4 and their expenses are in the ratio 3:2. Each saves Tk 4,000. What is A's income?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Tk 10,000  
    B) Tk 8,000  
    C) Tk 12,000  
@@ -1864,7 +1864,7 @@
    answer: ক — 7 hours 5 minutes 27 seconds  
    explanation: At 7 o'clock, the hour hand is at 210 degrees; for the two hands to be directly opposite (180 degrees apart), the minute hand must gain 210 - 180 = 30 degrees. With relative angular speed 5.5 degrees/min (11/2 deg/min), time = 30 / (11/2) = 60/11 = 5 5/11 minutes = 5 minutes 27.27 seconds past 7.
 
-6. **Two trains travel in the same direction at 72 km/h and 54 km/h. The faster train passes a person sitting in the slower train in 40 seconds. Find the length of the faster train.** *[AME 28-11-2026]*  
+6. **Two trains travel in the same direction at 72 km/h and 54 km/h. The faster train passes a person sitting in the slower train in 40 seconds. Find the length of the faster train.** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 200 m  
    B) 150 m  
    C) 180 m  
@@ -1913,7 +1913,7 @@
    answer: গ — ৬.৪৫
    explanation: ১ ইঞ্চি = ২.৫৪ সে.মি.। ১ বর্গ ইঞ্চি = ২.৫৪ × ২.৫৪ = ৬.৪৫১৬ বর্গ সে.মি.।
 
-5. **Find the greatest number that divides 148, 246, and 623 leaving remainders 4, 6, and 11 respectively.** *[AME 28-11-2026]*  
+5. **Find the greatest number that divides 148, 246, and 623 leaving remainders 4, 6, and 11 respectively.** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 6  
    B) 38  
    C) 18  
@@ -1968,7 +1968,7 @@
    answer: C — π/2  
    explanation: sinA + cosA = sinB + cosB সমীকরণটি A ≠ B হলে A + B = π/2 হলেই সিদ্ধ হয়, কারণ তখন sinB = cosA ও cosB = sinA।
 
-5. **A 20 m ladder leans against a wall and makes a 30° angle with the ground. How high up the wall does it reach?** *[AME 28-11-2026]*  
+5. **A 20 m ladder leans against a wall and makes a 30° angle with the ground. How high up the wall does it reach?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 10√3 m  
    B) 10 m  
    C) 15 m  

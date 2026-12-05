@@ -447,7 +447,7 @@
     answer: গ — 1010  
     explanation: দশমিক (Decimal) $10$-এর বাইনারি রূপ হলো $1010_2$ ($1\times 2^3 + 0\times 2^2 + 1\times 2^1 + 0\times 2^0 = 8 + 2 = 10$)।
 
-47. **Convert binary 110101 to decimal.** *[AME 28-11-2026]*  
+47. **Convert binary 110101 to decimal.** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 43  
    B) 45  
    C) 47  

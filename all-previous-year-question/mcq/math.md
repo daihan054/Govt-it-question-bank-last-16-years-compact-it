@@ -305,25 +305,25 @@
    গ. 12  
    ঘ. 16
 
-44. **The average of p, q, and r is 10. If p − q = 2 and pq = 48, what is r?** *[AME 28-11-2026]*  
+44. **The average of p, q, and r is 10. If p − q = 2 and pq = 48, what is r?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 14  
    B) 16  
    C) 11  
    D) 18
 
-45. **If x − y = 5 and xy = 24, what is x + y?** *[AME 28-11-2026]*  
+45. **If x − y = 5 and xy = 24, what is x + y?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 7  
    B) ±11  
    C) 12  
    D) 18
 
-46. **If the roots of x² − px + q = 0 differ by 1, which relation is true?** *[AME 28-11-2026]*  
+46. **If the roots of x² − px + q = 0 differ by 1, which relation is true?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) p² = 4q + 1  
    B) p² = 4q − 1  
    C) q² = 4p + 1  
    D) p² = 4q
 
-47. **If a+b+c=10 and ab+bc+ca=31, find a²+b²+c².** *[AME 28-11-2026]*  
+47. **If a+b+c=10 and ab+bc+ca=31, find a²+b²+c².** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) a²+b²+c² = 38  
    B) a²+b²+c² = 31  
    C) a+b+c = 31  
@@ -531,13 +531,13 @@
    (c) 24 ft  
    (d) 26 ft
 
-28. **Each interior angle of a regular polygon is 135°. How many diagonals does it have?** *[AME 28-11-2026]*  
+28. **Each interior angle of a regular polygon is 135°. How many diagonals does it have?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 44  
    B) 54  
    C) 20  
    D) 66
 
-29. **The inradius of an equilateral triangle is 2√3 cm. Find its area.** *[AME 28-11-2026]*  
+29. **The inradius of an equilateral triangle is 2√3 cm. Find its area.** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 12√3 cm²  
    B) 24√3 cm²  
    C) 36√3 cm²  
@@ -680,19 +680,19 @@
    গ) ৬  
    ঘ) ৭
 
-23. **A population of 20,000 grows by 10% in year 1, decreases by 10% in year 2, and grows by 10% in year 3. What is the final population?** *[AME 28-11-2026]*  
+23. **A population of 20,000 grows by 10% in year 1, decreases by 10% in year 2, and grows by 10% in year 3. What is the final population?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 21,780  
    B) 22,000  
    C) 21,800  
    D) 22,220
 
-24. **Two items are each sold for Tk 990. One is sold at a 10% gain and the other at a 10% loss. What is the overall result?** *[AME 28-11-2026]*  
+24. **Two items are each sold for Tk 990. One is sold at a 10% gain and the other at a 10% loss. What is the overall result?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) No gain or loss  
    B) Gain of Tk 20  
    C) Loss of Tk 20  
    D) Loss of Tk 10
 
-25. **A sum at compound interest doubles in 5 years. In how many years will it become 8 times?** *[AME 28-11-2026]*  
+25. **A sum at compound interest doubles in 5 years. In how many years will it become 8 times?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 10 years  
    B) 20 years  
    C) 15 years  
@@ -1052,7 +1052,7 @@
    (c) Tk. 15,000  
    (d) None of these
 
-5. **A is twice as efficient as B. Together they finish a job in 14 days. How long would A alone take?** *[AME 28-11-2026]*  
+5. **A is twice as efficient as B. Together they finish a job in 14 days. How long would A alone take?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 18 days  
    B) 28 days  
    C) 42 days  
@@ -1114,7 +1114,7 @@
    গ) |A ∩ B| = |A| + |B|  
    ঘ) |A ∩ B| = |A| - |B| + |A ∪ B|
 
-10. **Of 60 employees, 38 speak English, 30 speak Arabic, and 8 speak neither. How many speak both?** *[AME 28-11-2026]*  
+10. **Of 60 employees, 38 speak English, 30 speak Arabic, and 8 speak neither. How many speak both?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 16  
    B) 8  
    C) 14  
@@ -1158,7 +1158,7 @@
    c. 91  
    d. 114
 
-7. **The incomes of A and B are in the ratio 5:4 and their expenses are in the ratio 3:2. Each saves Tk 4,000. What is A's income?** *[AME 28-11-2026]*  
+7. **The incomes of A and B are in the ratio 5:4 and their expenses are in the ratio 3:2. Each saves Tk 4,000. What is A's income?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Tk 10,000  
    B) Tk 8,000  
    C) Tk 12,000  
@@ -1276,7 +1276,7 @@
    গ. 7 hours 16 minutes 22 seconds  
    ঘ. 7 hours 21 minutes 49 seconds
 
-6. **Two trains travel in the same direction at 72 km/h and 54 km/h. The faster train passes a person sitting in the slower train in 40 seconds. Find the length of the faster train.** *[AME 28-11-2026]*  
+6. **Two trains travel in the same direction at 72 km/h and 54 km/h. The faster train passes a person sitting in the slower train in 40 seconds. Find the length of the faster train.** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 200 m  
    B) 150 m  
    C) 180 m  
@@ -1305,7 +1305,7 @@
    C. \pi/2  
    D. \pi/4
 
-5. **A 20 m ladder leans against a wall and makes a 30° angle with the ground. How high up the wall does it reach?** *[AME 28-11-2026]*  
+5. **A 20 m ladder leans against a wall and makes a 30° angle with the ground. How high up the wall does it reach?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 10√3 m  
    B) 10 m  
    C) 15 m  
@@ -1353,7 +1353,7 @@
    (c) n > m > o  
    (d) o > n > m
 
-3. **Find the greatest number that divides 148, 246, and 623 leaving remainders 4, 6, and 11 respectively.** *[AME 28-11-2026]*  
+3. **Find the greatest number that divides 148, 246, and 623 leaving remainders 4, 6, and 11 respectively.** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 6  
    B) 38  
    C) 18  

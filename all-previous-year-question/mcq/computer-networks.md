@@ -375,31 +375,31 @@
    (c) Performance  
    (d) Security
 
-57. **Which command is commonly used to test network connectivity between two hosts?** *[AME 28-11-2026]*  
+57. **Which command is commonly used to test network connectivity between two hosts?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) format  
    B) ping  
    C) chkdsk  
    D) netstat
 
-58. **Which Windows command displays the current IP configuration?** *[AME 28-11-2026]*  
+58. **Which Windows command displays the current IP configuration?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) net user  
    B) ipconfig  
    C) diskpart  
    D) ping
 
-59. **Which Windows command displays active network connections and listening ports?** *[AME 28-11-2026]*  
+59. **Which Windows command displays active network connections and listening ports?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) dir  
    B) copy  
    C) netstat  
    D) cls
 
-60. **Which protocol resolves an IPv4 address to a MAC address on a local network?** *[AME 28-11-2026]*  
+60. **Which protocol resolves an IPv4 address to a MAC address on a local network?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) DNS  
    B) ARP  
    C) DHCP  
    D) Default gateway
 
-61. **Which protocol is used by the ping utility to test network reachability?** *[AME 28-11-2026]*  
+61. **Which protocol is used by the ping utility to test network reachability?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) FTP  
    B) HTTP  
    C) ICMP  
@@ -895,49 +895,49 @@
    গ) SMTP  
    ঘ) POP3
 
-61. **What is the default port number of HTTPS?** *[AME 28-11-2026]*  
+61. **What is the default port number of HTTPS?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 22  
    B) 80  
    C) 443  
    D) 25
 
-62. **Which protocol automatically assigns IP addresses to network devices?** *[AME 28-11-2026]*  
+62. **Which protocol automatically assigns IP addresses to network devices?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) DNS  
    B) DHCP  
    C) SMTP  
    D) FTP
 
-63. **Which protocol translates domain names into IP addresses?** *[AME 28-11-2026]*  
+63. **Which protocol translates domain names into IP addresses?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) FTP  
    B) DNS  
    C) SNMP  
    D) SSH
 
-64. **Which protocol is commonly used to securely access and manage a remote Linux server?** *[AME 28-11-2026]*  
+64. **Which protocol is commonly used to securely access and manage a remote Linux server?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Telnet  
    B) FTP  
    C) SSH  
    D) HTTP
 
-65. **Which protocol is used to retrieve email from a mail server?** *[AME 28-11-2026]*  
+65. **Which protocol is used to retrieve email from a mail server?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) SMTP  
    B) POP3  
    C) ARP  
    D) DHCP
 
-66. **Which port is used by DNS by default?** *[AME 28-11-2026]*  
+66. **Which port is used by DNS by default?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 25  
    B) 80  
    C) 53  
    D) 110
 
-67. **Which protocol is commonly used to synchronize network device clocks?** *[AME 28-11-2026]*  
+67. **Which protocol is commonly used to synchronize network device clocks?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) SMTP  
    B) LDAP  
    C) NTP  
    D) TFTP
 
-68. **Which protocol provides directory access and is commonly used with centralized authentication services?** *[AME 28-11-2026]*  
+68. **Which protocol provides directory access and is commonly used with centralized authentication services?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) DHCP  
    B) DNS  
    C) LDAP  
@@ -1198,7 +1198,7 @@
    c. dig  
    d. nbtstat
 
-39. **Which device regenerates network signals to extend a transmission distance?** *[AME 28-11-2026]*  
+39. **Which device regenerates network signals to extend a transmission distance?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Router  
    B) Firewall  
    C) Repeater  
@@ -1415,13 +1415,13 @@
    c. 255.255.255.0  
    d. 255.255.255.240
 
-34. **How many usable host addresses are available in a conventional IPv4 /27 subnet?** *[AME 28-11-2026]*  
+34. **How many usable host addresses are available in a conventional IPv4 /27 subnet?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 14  
    B) 30  
    C) 32  
    D) 62
 
-35. **Which IPv4 address belongs to a private IP address range?** *[AME 28-11-2026]*  
+35. **Which IPv4 address belongs to a private IP address range?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 8.8.8.8  
    B) 172.20.10.5  
    C) 203.0.113.10  
@@ -1663,7 +1663,7 @@
    c. Session  
    d. Data Link
 
-17. **Which OSI layer is responsible for logical addressing and routing?** *[AME 28-11-2026]*  
+17. **Which OSI layer is responsible for logical addressing and routing?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Data Link layer  
    B) Network layer  
    C) Transport layer  
@@ -1852,13 +1852,13 @@
    c. Repeater  
    d. Hub
 
-15. **Which small-form-factor fiber connector is commonly used in SFP/SFP+ transceivers?** *[AME 28-11-2026]*  
+15. **Which small-form-factor fiber connector is commonly used in SFP/SFP+ transceivers?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) ST  
    B) SC  
    C) LC  
    D) BNC
 
-16. **Which connector is commonly used for a wired Ethernet network connection?** *[AME 28-11-2026]*  
+16. **Which connector is commonly used for a wired Ethernet network connection?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) VGA  
    B) HDMI  
    C) RJ-45  

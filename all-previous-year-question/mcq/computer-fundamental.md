@@ -311,67 +311,67 @@
    গ) Volatile  
    ঘ) Optical
 
-50. **Which component regulates the voltage supplied to computer components?** *[AME 28-11-2026]*  
+50. **Which component regulates the voltage supplied to computer components?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) RAM  
    B) SMPS  
    C) CMOS battery  
    D) Heat sink
 
-51. **Which component maintains the system clock and BIOS/UEFI settings when a computer is powered off?** *[AME 28-11-2026]*  
+51. **Which component maintains the system clock and BIOS/UEFI settings when a computer is powered off?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) RAM  
    B) CMOS battery  
    C) CPU cache  
    D) GPU
 
-52. **A computer frequently restarts under heavy processing loads. Which hardware issue should be investigated first?** *[AME 28-11-2026]*  
+52. **A computer frequently restarts under heavy processing loads. Which hardware issue should be investigated first?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Faulty mouse  
    B) Overheating or insufficient power supply  
    C) Incorrect screen resolution  
    D) Corrupted browser cache
 
-53. **Which motherboard component manages communication between the CPU, RAM, storage, and other hardware?** *[AME 28-11-2026]*  
+53. **Which motherboard component manages communication between the CPU, RAM, storage, and other hardware?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Chipset  
    B) CMOS battery  
    C) Heat sink  
    D) Power connector
 
-54. **How many pins does a standard desktop DDR4 DIMM module have?** *[AME 28-11-2026]*  
+54. **How many pins does a standard desktop DDR4 DIMM module have?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) 184 pins  
    B) 240 pins  
    C) 260 pins  
    D) 288 pins
 
-55. **When testing an ATX power supply, what is the standard DC voltage on the yellow wire?** *[AME 28-11-2026]*  
+55. **When testing an ATX power supply, what is the standard DC voltage on the yellow wire?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) +3.3 V  
    B) +5 V  
    C) +12 V  
    D) −12 V
 
-56. **A laser printer produces pages where toner smears when touched. Which component has likely failed?** *[AME 28-11-2026]*  
+56. **A laser printer produces pages where toner smears when touched. Which component has likely failed?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Drum unit  
    B) Fuser assembly  
    C) Pickup roller  
    D) Toner cartridge wiper blade
 
-57. **What is the primary purpose of preventive maintenance?** *[AME 28-11-2026]*  
+57. **What is the primary purpose of preventive maintenance?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Increase user accounts  
    B) Reduce hardware failures  
    C) Increase storage usage  
    D) Replace operating systems
 
-58. **A computer powers on, but there is no display and POST fails. Which listed component is a likely cause?** *[AME 28-11-2026]*  
+58. **A computer powers on, but there is no display and POST fails. Which listed component is a likely cause?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Printer  
    B) Mouse  
    C) RAM  
    D) Speaker
 
-59. **What is the primary advantage of hot-swappable server drives?** *[AME 28-11-2026]*  
+59. **What is the primary advantage of hot-swappable server drives?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Increased CPU speed  
    B) Drive replacement without shutting down  
    C) Automatic encryption  
    D) Reduced RAM usage
 
-60. **What does SMART primarily monitor in storage devices?** *[AME 28-11-2026]*  
+60. **What does SMART primarily monitor in storage devices?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Network speed  
    B) CPU utilization  
    C) Storage health indicators  
@@ -918,7 +918,7 @@ int main ()\{
    c. Nibble  
    d. Word
 
-30. **What is the primary function of POST (Power-On Self-Test)?** *[AME 28-11-2026]*  
+30. **What is the primary function of POST (Power-On Self-Test)?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Load the operating system  
    B) Check hardware components during startup  
    C) Format the hard disk  
@@ -1016,7 +1016,7 @@ int main ()\{
    C) One Dimensional  
    D) Multi-Dimensional
 
-17. **Which disaster recovery site is ready to operate with minimal delay?** *[AME 28-11-2026]*  
+17. **Which disaster recovery site is ready to operate with minimal delay?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Cold site  
    B) Empty site  
    C) Hot site  
@@ -1102,7 +1102,7 @@ int main ()\{
    c. Durable Iclonic Plastic  
    d. Dual Independent
 
-14. **What does DPI stand for in scanner or printer resolution?** *[AME 28-11-2026]*  
+14. **What does DPI stand for in scanner or printer resolution?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Data Per Inch  
    B) Dots Per Inch  
    C) Digital Pixel Index  

@@ -3450,7 +3450,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
     answer: ক — পদ্মা  
     explanation: বাংলাদেশের নদীগুলোর মধ্যে `পদ্মা` নদী সবচেয়ে বেশি সংখ্যক (প্রায় ১২টি) জেলার ওপর দিয়ে প্রবাহিত হয়েছে।
 
-174. **Where is the Ethnic Cultural Academy at Birisiri situated?** *[AME 28-11-2026]*  
+174. **Where is the Ethnic Cultural Academy at Birisiri situated?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Rangamati  
    B) Netrokona (Durgapur/Birisiri)  
    C) Mymensingh  
@@ -3459,7 +3459,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: B — Netrokona (Durgapur/Birisiri)  
    explanation: Birisiri is in Durgapur Upazila of Netrokona District, Bangladesh.
 
-175. **From which two countries does Bangladesh import most of its soybean oil?** *[AME 28-11-2026]*  
+175. **From which two countries does Bangladesh import most of its soybean oil?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Malaysia and Indonesia  
    B) India and China  
    C) Argentina and Brazil  
@@ -3468,7 +3468,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: C — Argentina and Brazil  
    explanation: Trade shares vary by year and by whether the question means crude soybean oil or soybeans. The copied options/text are corrupted; check the relevant year's Bangladesh import statistics before treating this as a fixed fact.
 
-176. **Which scientist led the work on sequencing the jute genome?** *[AME 28-11-2026]*  
+176. **Which scientist led the work on sequencing the jute genome?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Dr Abul Husain  
    B) Professor Maqsudul Alam  
    C) Dr Jamal Nazrul Islam  
@@ -3477,7 +3477,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: B — Professor Maqsudul Alam  
    explanation: Bangladeshi scientist Professor Maqsudul Alam led the research team that decoded the jute genome.
 
-177. **Which of the following is a plainland Indigenous community in Bangladesh?** *[AME 28-11-2026]*  
+177. **Which of the following is a plainland Indigenous community in Bangladesh?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Chakma  
    B) Tripura  
    C) Santal  
@@ -3486,7 +3486,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: C — Santal  
    explanation: Santals are among the Indigenous communities living in the plains of Bangladesh; Chakma and Tripura are commonly associated with the Chittagong Hill Tracts.
 
-178. **The Teesta River water-sharing dispute between India and Bangladesh primarily concerns what?** *[AME 28-11-2026]*  
+178. **The Teesta River water-sharing dispute between India and Bangladesh primarily concerns what?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Navigation rights for cargo ships  
    B) Equitable allocation of dry-season water  
    C) Flood-control embankment maintenance  
@@ -3495,7 +3495,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: B — Equitable allocation of dry-season water  
    explanation: The central issue is equitable sharing of Teesta water, especially during the dry season. The original options are corrupted.
 
-179. **What principle did the Fifteenth Amendment (2011) to the Constitution of Bangladesh restore?** *[AME 28-11-2026]*  
+179. **What principle did the Fifteenth Amendment (2011) to the Constitution of Bangladesh restore?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Caretaker government system  
    B) Secularism as a state principle  
    C) Military rule in politics  
@@ -4735,7 +4735,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
     answer: খ — ২৪ অক্টোবর ১৯৪৫  
     explanation: জাতিসংঘ সনদ (UN Charter) আনুষ্ঠানিকভাবে কার্যকর হয় `২৪ অক্টোবর ১৯৪৫` তারিখে (এজন্য ২৪ অক্টোবর জাতিসংঘ দিবস পালিত হয়)।
 
-127. **Which global currency is gaining traction in cross-border trade settlements as part of de-dollarization efforts?** *[AME 28-11-2026]*  
+127. **Which global currency is gaining traction in cross-border trade settlements as part of de-dollarization efforts?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Russian Ruble  
    B) Chinese Yuan (Renminbi)  
    C) Japanese Yen  
@@ -4744,7 +4744,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: B — Chinese Yuan (Renminbi)  
    explanation: The Chinese yuan has increasingly been used in some cross-border trade settlements as countries explore alternatives to the US dollar.
 
-128. **Which organization formulated the European Green Deal?** *[AME 28-11-2026]*  
+128. **Which organization formulated the European Green Deal?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) United Nations  
    B) European Union / European Commission  
    C) NATO  
@@ -4753,7 +4753,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: B — European Union / European Commission  
    explanation: The European Commission presented the European Green Deal as the EU's strategy for climate neutrality.
 
-129. **The Treaty of Westphalia (1648) is often considered foundational to modern international relations. Which principle is most associated with it?** *[AME 28-11-2026]*  
+129. **The Treaty of Westphalia (1648) is often considered foundational to modern international relations. Which principle is most associated with it?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Collective security  
    B) Balance of power  
    C) Sovereignty of states  
@@ -5133,7 +5133,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
     answer: খ — ব্রাজিল  
     explanation: আয়তন ও জনসংখ্যা উভয় দিক থেকেই দক্ষিণ আমেরিকার বৃহত্তম দেশ হলো `ব্রাজিল`।
 
-30. **Which is the deepest lake in the world?** *[AME 28-11-2026]*  
+30. **Which is the deepest lake in the world?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Lake Baikal  
    B) Lake Tanganyika  
    C) Lake Malawi  

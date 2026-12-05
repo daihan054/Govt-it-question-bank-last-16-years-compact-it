@@ -355,7 +355,7 @@
    C) Number of Vertices Adjacent to The Vertex  
    D) Number of edges incident to the vertex of the graph
 
-14. **Which algorithm explores a graph level by level?** *[AME 28-11-2026]*  
+14. **Which algorithm explores a graph level by level?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) DFS  
    B) BFS  
    C) Greedy search  

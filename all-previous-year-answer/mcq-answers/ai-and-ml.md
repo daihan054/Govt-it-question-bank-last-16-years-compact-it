@@ -230,7 +230,7 @@
     answer: ঘ — Zero-R  
     explanation: `Zero-R` (Zero Rule) হলো একটি সহজতম baseline বা dummy classifier যা ইনপুট ফিচার উপেক্ষা করে কেবল সবচেয়ে ঘন ঘন আসা (majority) শ্রেণিটি predict করে।
 
-26. **Which metric is the harmonic mean of precision and recall?** *[AME 28-11-2026]*  
+26. **Which metric is the harmonic mean of precision and recall?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) ROC  
    B) AUC  
    C) F1-score  
@@ -239,7 +239,7 @@
    answer: C — F1-score  
    explanation: F1 = 2 × (precision × recall) / (precision + recall).
 
-27. **Which model architecture is the foundation of modern large language models?** *[AME 28-11-2026]*  
+27. **Which model architecture is the foundation of modern large language models?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Decision Tree  
    B) CNN  
    C) Transformer  
@@ -248,7 +248,7 @@
    answer: C — Transformer  
    explanation: Transformers use attention mechanisms to process relationships among tokens and are the basis of most modern LLMs.
 
-28. **Which decoding parameter generally controls the randomness of LLM output?** *[AME 28-11-2026]*  
+28. **Which decoding parameter generally controls the randomness of LLM output?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Epoch  
    B) Batch size  
    C) Temperature  
@@ -257,7 +257,7 @@
    answer: C — Temperature  
    explanation: Higher temperature generally makes output more varied; lower temperature makes it more predictable.
 
-29. **What is a major security risk when using LLMs with external tools?** *[AME 28-11-2026]*  
+29. **What is a major security risk when using LLMs with external tools?** *[Assistant Maintenance Engineer 28-11-2026]*  
    A) Data normalization  
    B) Model quantization  
    C) Prompt injection  
