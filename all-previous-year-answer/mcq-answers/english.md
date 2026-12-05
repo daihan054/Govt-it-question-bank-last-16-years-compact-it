@@ -306,7 +306,7 @@
     answer: খ — of  
     explanation: স্বপ্ন দেখা বা আকাঙ্ক্ষা করা অর্থে `dream of` + gerund (`V-ing`) ব্যবহৃত হয় (Fatia dreams of running her own business)।
 
-33. **He turned ______ my proposal.** *[CAAB 2026]*  
+33. **He turned ______ my proposal.** *[CAAB Assistant Programmer 03-12-26]*  
    ক) down  
    খ) up  
    গ) into  
@@ -315,7 +315,7 @@
    answer: ক — down  
    explanation: “Turn down” অর্থ প্রত্যাখ্যান করা (reject)। “Turn up” অর্থ উপস্থিত হওয়া বা দেখা দেওয়া।
 
-34. **Choose the correct preposition: “He lives ______ honest means.”** *[CAAB 2026]*  
+34. **Choose the correct preposition: “He lives ______ honest means.”** *[CAAB Assistant Programmer 03-12-26]*  
    ক) on  
    খ) within  
    গ) for  
@@ -560,7 +560,7 @@
     answer: ক — She prefers dancing to singing.  
     explanation: `prefer`-এর পর তুলনার ক্ষেত্রে `than` নয় বরং `to` বসে এবং দুটি কাজ তুলনা করলে উভয়ই gerund (`V-ing`) হয়: `She prefers dancing to singing.`।
 
-27. **Which sentence is incorrect?** *[CAAB 2026]*  
+27. **Which sentence is incorrect?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) I feel unwell.  
    খ) I have a headache.  
    গ) Open page 50.  
@@ -569,7 +569,7 @@
    answer: গ — Open page 50.  
    explanation: নির্দেশটি স্বাভাবিক ইংরেজিতে হবে “Open your book at page 50” অথবা “Turn to page 50.”
 
-28. **Translate in English: “শোঁ শোঁ করে বাতাস বইছে।”** *[CAAB 2026]*  
+28. **Translate in English: “শোঁ শোঁ করে বাতাস বইছে।”** *[CAAB Assistant Programmer 03-12-26]*  
    ক) The wind is blowing.  
    খ) The wind is making sound.  
    গ) It is windy.  
@@ -578,7 +578,7 @@
    answer: ঘ — The wind is howling.  
    explanation: “Howling” শব্দটি বাতাসের শোঁ শোঁ/হু হু শব্দ করে প্রবাহিত হওয়া বোঝায়।
 
-29. **Which one is the correct transformation: “Move and die” (Simple)?** *[CAAB 2026]*  
+29. **Which one is the correct transformation: “Move and die” (Simple)?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) If you move, you will die.  
    খ) By moving you will die.  
    গ) Without moving you will die.  
@@ -1045,7 +1045,7 @@
     answer: ঘ — adverb  
     explanation: প্রচলিত PSC/BCS প্রশ্নে `rather` শব্দটি underlined থাকে; এখানে `rather` একটি `adverb` যা `disagreeable` (adjective)-কে modify করছে। (আর `disagreeable` হলো adjective)।
 
-23. **“Children have no respect for their elders nowadays.” Here “elders” is used as a/an–** *[CAAB 2026]*  
+23. **“Children have no respect for their elders nowadays.” Here “elders” is used as a/an–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) verb  
    খ) noun  
    গ) pronoun  
@@ -1368,7 +1368,7 @@
    answer: ক — indices  
    explanation: The formal plural of 'index' is 'indices' (though 'indexes' is also sometimes used in publishing).
 
-14. **Identify the correct plural form.** *[CAAB 2026]*  
+14. **Identify the correct plural form.** *[CAAB Assistant Programmer 03-12-26]*  
    ক) Phenomenous  
    খ) Phenomenones  
    গ) Phenomenon  
@@ -1610,7 +1610,7 @@
    answer: খ — His pen has been stolen.  
    explanation: The active sentence uses the present perfect ('has stolen'), so the passive uses 'has been' + past participle ('has been stolen').
 
-13. **“We shall be taking tea” বাক্যটির passive form হবে–** *[CAAB 2026]*  
+13. **“We shall be taking tea” বাক্যটির passive form হবে–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) Tea shall have been taken by us.  
    খ) Tea should be taken by us.  
    গ) Tea will be being taken by us.  
@@ -1703,7 +1703,7 @@
    answer: c — I advised him not to go  
    explanation: "If I were you, I wouldn't ..." is a piece of advice, so it is reported with "advised".
 
-10. **Which is the correct indirect speech? The man said, “No, I refused to confer guilt.”** *[CAAB 2026]*  
+10. **Which is the correct indirect speech? The man said, “No, I refused to confer guilt.”** *[CAAB Assistant Programmer 03-12-26]*  
    ক) The man emphatically refused to confer guilt.  
    খ) The man was stubborn enough to confer.  
    গ) The man refused to confers his guilt.  
@@ -1769,7 +1769,7 @@
     answer: খ — variful  
     explanation: `vary` শব্দের গ্রহণযোগ্য adjective রূপগুলো হলো `various`, `variable` ও `varied`। `variful` বলে কোনো বৈধ ইংরেজি শব্দ নেই।
 
-7. **Which of the following words has been formed with a prefix?** *[CAAB 2026]*  
+7. **Which of the following words has been formed with a prefix?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) Amoral  
    খ) Authentic  
    গ) Amnesia  
@@ -2383,7 +2383,7 @@
     answer: গ — curator  
     explanation: জাদুঘর বা সংগ্রহশালার দায়িত্বে থাকা ব্যক্তিকে `curator` (তত্ত্বাবধায়ক) বলা হয়।
 
-66. **The word “obligatory” means–** *[CAAB 2026]*  
+66. **The word “obligatory” means–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) preference  
    খ) mandatory  
    গ) optional  
@@ -2392,7 +2392,7 @@
    answer: খ — mandatory  
    explanation: Obligatory অর্থ বাধ্যতামূলক; এর সমার্থক mandatory বা compulsory।
 
-67. **Bibliography means–** *[CAAB 2026]*  
+67. **Bibliography means–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) Collection of books  
    খ) History of books  
    গ) Worshipper of books  
@@ -2401,7 +2401,7 @@
    answer: খ — History of books (প্রশ্নপত্রের প্রদত্ত উত্তর)  
    explanation: প্রশ্নপত্রে “History of books” উত্তর দেওয়া হয়েছে। প্রচলিত একাডেমিক ব্যবহারে bibliography বলতে কোনো বিষয়ের/কাজের সঙ্গে সম্পর্কিত বই ও অন্যান্য উৎসের তালিকা বা গ্রন্থপঞ্জি বোঝায়।
 
-68. **The antonym of the word “Imitate” is–** *[CAAB 2026]*  
+68. **The antonym of the word “Imitate” is–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) emulate  
    খ) copy  
    গ) simulate  
@@ -2646,7 +2646,7 @@
     answer: গ — in all circumstances  
     explanation: “Through thick and thin” বাগধারাটির অর্থ হলো সুখে-দুঃখে বা যেকোনো পরিস্থিতিতে (`in all circumstances`)।
 
-28. **The phrase “To embrace a habit” means–** *[CAAB 2026]*  
+28. **The phrase “To embrace a habit” means–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) to reject it  
    খ) to eliminate it  
    গ) to eagerly engage in it  
@@ -2655,7 +2655,7 @@
    answer: গ — to eagerly engage in it  
    explanation: Embrace অর্থ গ্রহণ করা বা সাদরে গ্রহণ করা। তাই “to embrace a habit” অর্থ কোনো অভ্যাস সাগ্রহে গ্রহণ করা।
 
-29. **Which is the correct meaning of the idiom “Out and out”?** *[CAAB 2026]*  
+29. **Which is the correct meaning of the idiom “Out and out”?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) not at all  
    খ) Whole heartedly  
    গ) thoroughly  
@@ -2826,7 +2826,7 @@
     answer: গ — John Keats  
     explanation: বিখ্যাত কবিতা “To Autumn” রচনা করেছেন রোমান্টিক যুগের কবি `John Keats`।
 
-19. **What is an epic?** *[CAAB 2026]*  
+19. **What is an epic?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) A heroic depiction  
    খ) A historical fiction  
    গ) A long narrative poem  
@@ -2835,7 +2835,7 @@
    answer: গ — A long narrative poem  
    explanation: Epic হলো বীরত্বপূর্ণ ঘটনা বা কাহিনিনির্ভর দীর্ঘ আখ্যানকাব্য। উদাহরণ: Iliad, Paradise Lost, মেঘনাদবধ কাব্য।
 
-20. **“The Merchant of Venice” is written by–** *[CAAB 2026]*  
+20. **“The Merchant of Venice” is written by–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) Milton  
    খ) John Webster  
    গ) John Kyd  
@@ -2844,7 +2844,7 @@
    answer: ঘ — Shakespeare  
    explanation: The Merchant of Venice উইলিয়াম শেক্সপিয়রের একটি comedy। এর পরিচিত চরিত্র Shylock, Portia ও Antonio।
 
-21. **“Uneasy lies the head–”** *[CAAB 2026]*  
+21. **“Uneasy lies the head–”** *[CAAB Assistant Programmer 03-12-26]*  
    ক) when wears a crown  
    খ) which wears a crown  
    গ) that wears a crown  
@@ -3010,7 +3010,7 @@
    answer: b — Inaugurate  
    explanation: The word is spelt i-n-a-u-g-u-r-a-t-e, with "au" after the single n.
 
-18. **Which of the following is correctly spelt?** *[CAAB 2026]*  
+18. **Which of the following is correctly spelt?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) maintinance  
    খ) maintenance  
    গ) maintainnence  
@@ -3019,7 +3019,7 @@
    answer: খ — maintenance  
    explanation: সঠিক বানান maintenance। শব্দটি maintain থেকে সম্পর্কিত হলেও বানানে “tenance” অংশটি মনে রাখতে হবে।
 
-19. **What is the correct spelling?** *[CAAB 2026]*  
+19. **What is the correct spelling?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) Masclaneous  
    খ) Misscellaneous  
    গ) Miscellaneous  

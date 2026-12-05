@@ -228,13 +228,13 @@
    গ) by  
    ঘ) in
 
-33. **He turned ______ my proposal.** *[CAAB 2026]*  
+33. **He turned ______ my proposal.** *[CAAB Assistant Programmer 03-12-26]*  
    ক) down  
    খ) up  
    গ) into  
    ঘ) by
 
-34. **Choose the correct preposition: “He lives ______ honest means.”** *[CAAB 2026]*  
+34. **Choose the correct preposition: “He lives ______ honest means.”** *[CAAB Assistant Programmer 03-12-26]*  
    ক) on  
    খ) within  
    গ) for  
@@ -398,19 +398,19 @@
    গ) She prefers dancing than singing.  
    ঘ) She prefer dance than singing.
 
-27. **Which sentence is incorrect?** *[CAAB 2026]*  
+27. **Which sentence is incorrect?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) I feel unwell.  
    খ) I have a headache.  
    গ) Open page 50.  
    ঘ) I wish I could fly.
 
-28. **Translate in English: “শোঁ শোঁ করে বাতাস বইছে।”** *[CAAB 2026]*  
+28. **Translate in English: “শোঁ শোঁ করে বাতাস বইছে।”** *[CAAB Assistant Programmer 03-12-26]*  
    ক) The wind is blowing.  
    খ) The wind is making sound.  
    গ) It is windy.  
    ঘ) The wind is howling.
 
-29. **Which one is the correct transformation: “Move and die” (Simple)?** *[CAAB 2026]*  
+29. **Which one is the correct transformation: “Move and die” (Simple)?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) If you move, you will die.  
    খ) By moving you will die.  
    গ) Without moving you will die.  
@@ -844,7 +844,7 @@
    গ) adjective  
    ঘ) adverb
 
-22. **“Children have no respect for their elders nowadays.” Here “elders” is used as a/an–** *[CAAB 2026]*  
+22. **“Children have no respect for their elders nowadays.” Here “elders” is used as a/an–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) verb  
    খ) noun  
    গ) pronoun  
@@ -1005,7 +1005,7 @@
    (c) mice  
    (d) crises
 
-13. **Identify the correct plural form.** *[CAAB 2026]*  
+13. **Identify the correct plural form.** *[CAAB Assistant Programmer 03-12-26]*  
    ক) Phenomenous  
    খ) Phenomenones  
    গ) Phenomenon  
@@ -1082,7 +1082,7 @@
    (c) Winning the match is hoped by us.  
    (d) Match winning is our hope.
 
-12. **“We shall be taking tea” বাক্যটির passive form হবে–** *[CAAB 2026]*  
+12. **“We shall be taking tea” বাক্যটির passive form হবে–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) Tea shall have been taken by us.  
    খ) Tea should be taken by us.  
    গ) Tea will be being taken by us.  
@@ -1145,7 +1145,7 @@
    (c) I advised him not to go  
    (d) I requested him not to go
 
-10. **Which is the correct indirect speech? The man said, “No, I refused to confer guilt.”** *[CAAB 2026]*  
+10. **Which is the correct indirect speech? The man said, “No, I refused to confer guilt.”** *[CAAB Assistant Programmer 03-12-26]*  
    ক) The man emphatically refused to confer guilt.  
    খ) The man was stubborn enough to confer.  
    গ) The man refused to confers his guilt.  
@@ -1190,7 +1190,7 @@
    গ) variable  
    ঘ) varied
 
-7. **Which of the following words has been formed with a prefix?** *[CAAB 2026]*  
+7. **Which of the following words has been formed with a prefix?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) Amoral  
    খ) Authentic  
    গ) Amnesia  
@@ -1597,19 +1597,19 @@
    গ) curator  
    ঘ) janitor
 
-65. **The word “obligatory” means–** *[CAAB 2026]*  
+65. **The word “obligatory” means–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) preference  
    খ) mandatory  
    গ) optional  
    ঘ) choiceable
 
-66. **Bibliography means–** *[CAAB 2026]*  
+66. **Bibliography means–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) Collection of books  
    খ) History of books  
    গ) Worshipper of books  
    ঘ) Book on biology
 
-67. **The antonym of the word “Imitate” is–** *[CAAB 2026]*  
+67. **The antonym of the word “Imitate” is–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) emulate  
    খ) copy  
    গ) simulate  
@@ -1770,13 +1770,13 @@
    গ) in all circumstances  
    ঘ) abruptly
 
-28. **The phrase “To embrace a habit” means–** *[CAAB 2026]*  
+28. **The phrase “To embrace a habit” means–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) to reject it  
    খ) to eliminate it  
    গ) to eagerly engage in it  
    ঘ) be curious about it
 
-29. **Which is the correct meaning of the idiom “Out and out”?** *[CAAB 2026]*  
+29. **Which is the correct meaning of the idiom “Out and out”?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) not at all  
    খ) Whole heartedly  
    গ) thoroughly  
@@ -1890,19 +1890,19 @@
    গ) John Keats  
    ঘ) Robert Frost
 
-19. **What is an epic?** *[CAAB 2026]*  
+19. **What is an epic?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) A heroic depiction  
    খ) A historical fiction  
    গ) A long narrative poem  
    ঘ) A collection of poems
 
-20. **“The Merchant of Venice” is written by–** *[CAAB 2026]*  
+20. **“The Merchant of Venice” is written by–** *[CAAB Assistant Programmer 03-12-26]*  
    ক) Milton  
    খ) John Webster  
    গ) John Kyd  
    ঘ) Shakespeare
 
-21. **“Uneasy lies the head–”** *[CAAB 2026]*  
+21. **“Uneasy lies the head–”** *[CAAB Assistant Programmer 03-12-26]*  
    ক) when wears a crown  
    খ) which wears a crown  
    গ) that wears a crown  
@@ -2014,13 +2014,13 @@
    (c) Inagorate  
    (d) Inagurate
 
-18. **Which of the following is correctly spelt?** *[CAAB 2026]*  
+18. **Which of the following is correctly spelt?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) maintinance  
    খ) maintenance  
    গ) maintainnence  
    ঘ) maintaince
 
-19. **What is the correct spelling?** *[CAAB 2026]*  
+19. **What is the correct spelling?** *[CAAB Assistant Programmer 03-12-26]*  
    ক) Masclaneous  
    খ) Misscellaneous  
    গ) Miscellaneous  
