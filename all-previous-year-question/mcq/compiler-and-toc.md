@@ -1,9 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 1 subtopics · 7 questions
+**Table of Contents** — 2 subtopics · 8 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
 | 1 | [Automata & Formal Languages](#automata--formal-languages-7) | 7 |
+| 2 | [Compiler Design](#compiler-design-1) | 1 |
 
 <!-- TOC END -->
 
@@ -53,3 +54,10 @@
    গ) SQL  
    ঘ) C++
 
+## Compiler Design (1)
+
+1. **Abstract syntax tree is an input to which phase of compiler?** *[nipu bhai mcq 127]*  
+   (a) Lexical Analysis  
+   (b) Syntax Analysis  
+   (c) Semantic Analysis  
+   (d) Intermediate code generation

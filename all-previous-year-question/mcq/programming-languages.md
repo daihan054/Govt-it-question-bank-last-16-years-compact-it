@@ -1,9 +1,9 @@
 <!-- TOC START -->
-**Table of Contents** — 3 subtopics · 26 questions
+**Table of Contents** — 3 subtopics · 27 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Python](#python-12) | 12 |
+| 1 | [Python](#python-13) | 13 |
 | 2 | [Mobile & Android Development](#mobile--android-development-7) | 7 |
 | 3 | [Visual Basic & .NET](#visual-basic--net-7) | 7 |
 
@@ -11,7 +11,7 @@
 
 ---
 
-## Python (12)
+## Python (13)
 
 1. **To start Python from the command prompt, use the command _____** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 7 (ET: BIBM)]*  
    a) execute python  
@@ -87,6 +87,12 @@
    খ) range  
    গ) excuse  
    ঘ) control
+
+13. **Which keyword is used to define a function in Python?** *[Com. Bank(Ofc. IT)-2026 nipu bhai mcq 52], [Com. Bank(Ofc. IT)-2026 nipu bhai mcq 73]*  
+   (a) function  
+   (b) define  
+   (c) def  
+   (d) func
 
 ## Mobile & Android Development (7)
 

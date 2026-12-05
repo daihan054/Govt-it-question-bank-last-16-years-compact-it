@@ -1,15 +1,15 @@
 # MCQ Question Count (Last 16 Years)
 
 Category and subcategory wise question count from every mcq paper in the [`mcq/`](../) folder.
-Sorted by count, highest first. Total **3459** questions.
+Sorted by count, highest first. Total **4061** questions.
 
 ## IT questions
 
-Total: **1937** questions.
+Total: **2539** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
-| **Computer Networks** | **— all subcategories —** | **341** |
+| **Computer Networks** | **— all subcategories —** | **342** |
 | | Networking Fundamentals & Terminology | 80 |
 | | Application Layer Protocols | 68 |
 | | Network Devices & Configuration | 39 |
@@ -19,12 +19,42 @@ Total: **1937** questions.
 | | Data Transmission & Modes | 16 |
 | | Physical Layer & Transmission Media | 16 |
 | | Multiplexing & Data Rate | 15 |
+| | Routing Protocols | 14 |
 | | IPv6 Addressing | 13 |
-| | Routing Protocols | 13 |
 | | Error Detection & Correction | 3 |
 | | Switching Techniques | 3 |
-| **Database** | **— all subcategories —** | **229** |
-| | SQL Commands & Queries | 53 |
+| **C Programming** | **— all subcategories —** | **316** |
+| | Output Tracing | 76 |
+| | Arrays & Functions | 46 |
+| | Programming Concepts | 41 |
+| | Data Types & Variables | 40 |
+| | Control Statements & Loops | 36 |
+| | Operators & Expressions | 31 |
+| | Pointers & Memory Allocation | 29 |
+| | Storage Classes & Scope | 9 |
+| | Recursion | 7 |
+| | Flowcharts & Algorithms | 1 |
+| **Data Structure** | **— all subcategories —** | **300** |
+| | Tree & Binary Search Tree | 79 |
+| | Stack & Queue | 78 |
+| | Data Structure Basics | 47 |
+| | Linked List | 32 |
+| | Hashing & Hash Tables | 23 |
+| | Graphs & Graph Theory | 17 |
+| | Data Structures & Algorithms | 12 |
+| | Priority Queue & Heap | 12 |
+| **Algorithm** | **— all subcategories —** | **239** |
+| | Sorting Algorithms | 58 |
+| | Graph Algorithms | 50 |
+| | Algorithm Design Paradigms | 34 |
+| | Complexity & Analysis | 31 |
+| | Searching Algorithms | 29 |
+| | Dynamic Programming & Greedy | 26 |
+| | NP-Completeness & Computability | 4 |
+| | String Matching & Computational Geometry | 4 |
+| | Parallel Algorithms & Speedup | 3 |
+| **Database** | **— all subcategories —** | **230** |
+| | SQL Commands & Queries | 54 |
 | | Model Test: BB AD (ICT) Exam Two — Database Management | 40 |
 | | DBMS Concepts & Architecture | 36 |
 | | Normalization | 17 |
@@ -56,38 +86,19 @@ Total: **1937** questions.
 | | Interrupts & I/O | 9 |
 | | RAID & Storage Architecture | 7 |
 | | Assembly Language & Machine Code | 4 |
+| **Object-Oriented Programming (OOP)** | **— all subcategories —** | **133** |
+| | Java Programming | 50 |
+| | OOP Concepts & Principles | 23 |
+| | Polymorphism & Overloading | 18 |
+| | Constructors & Destructors | 12 |
+| | Exception Handling | 12 |
+| | Encapsulation & Access Modifiers | 10 |
+| | Inheritance | 8 |
 | **Electrical & Electronics** | **— all subcategories —** | **123** |
 | | Circuits & Components | 89 |
 | | Power Systems & Generation | 18 |
 | | Signals & Systems | 11 |
 | | Diodes & Rectifiers | 5 |
-| **C Programming** | **— all subcategories —** | **119** |
-| | Output Tracing | 36 |
-| | Control Statements & Loops | 17 |
-| | Data Types & Variables | 16 |
-| | Arrays & Functions | 15 |
-| | Operators & Expressions | 13 |
-| | Programming Concepts | 9 |
-| | Pointers & Memory Allocation | 5 |
-| | Recursion | 4 |
-| | Storage Classes & Scope | 3 |
-| | Flowcharts & Algorithms | 1 |
-| **Object-Oriented Programming (OOP)** | **— all subcategories —** | **100** |
-| | Java Programming | 48 |
-| | Polymorphism & Overloading | 16 |
-| | OOP Concepts & Principles | 11 |
-| | Encapsulation & Access Modifiers | 7 |
-| | Inheritance | 6 |
-| | Constructors & Destructors | 6 |
-| | Exception Handling | 6 |
-| **Data Structure** | **— all subcategories —** | **97** |
-| | Data Structure Basics | 25 |
-| | Stack & Queue | 25 |
-| | Tree & Binary Search Tree | 20 |
-| | Data Structures & Algorithms | 12 |
-| | Linked List | 10 |
-| | Priority Queue & Heap | 3 |
-| | Hashing & Hash Tables | 2 |
 | **Operating System** | **— all subcategories —** | **88** |
 | | Process Management & Scheduling | 25 |
 | | OS Concepts & Multiprogramming | 20 |
@@ -112,13 +123,6 @@ Total: **1937** questions.
 | | Cyber Ethics & Cyber Law | 6 |
 | | Web Security Vulnerabilities | 4 |
 | | Email Security & Spam | 2 |
-| **Algorithm** | **— all subcategories —** | **74** |
-| | Sorting Algorithms | 20 |
-| | Searching Algorithms | 20 |
-| | Graph Algorithms | 14 |
-| | Algorithm Design Paradigms | 9 |
-| | Dynamic Programming & Greedy | 6 |
-| | Complexity & Analysis | 5 |
 | **Web Technology** | **— all subcategories —** | **51** |
 | | HTML, XML & Web Fundamentals | 16 |
 | | PHP & Server-Side | 9 |
@@ -143,8 +147,8 @@ Total: **1937** questions.
 | | Fluid Mechanics | 1 |
 | **AI & Machine Learning** | **— all subcategories —** | **29** |
 | | Machine Learning & AI Concepts | 29 |
-| **Programming Languages** | **— all subcategories —** | **26** |
-| | Python | 12 |
+| **Programming Languages** | **— all subcategories —** | **27** |
+| | Python | 13 |
 | | Mobile & Android Development | 7 |
 | | Visual Basic & .NET | 7 |
 | **Cloud Computing** | **— all subcategories —** | **25** |
@@ -157,8 +161,9 @@ Total: **1937** questions.
 | | MS Office & Shortcuts | 4 |
 | | MS PowerPoint | 3 |
 | | MS Access | 1 |
-| **Compiler & Theory of Computation** | **— all subcategories —** | **7** |
+| **Compiler & Theory of Computation** | **— all subcategories —** | **8** |
 | | Automata & Formal Languages | 7 |
+| | Compiler Design | 1 |
 
 ## General Questions
 

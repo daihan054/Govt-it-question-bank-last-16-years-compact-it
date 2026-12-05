@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 229 questions
+**Table of Contents** — 15 subtopics · 230 questions
 
-- [SQL Commands & Queries (53)](#sql-commands--queries-53)
-  - [SQL Commands & Query Writing (36)](#sql-commands--query-writing-36)
+- [SQL Commands & Queries (54)](#sql-commands--queries-54)
+  - [SQL Commands & Query Writing (37)](#sql-commands--query-writing-37)
   - [SQL Query Output Analysis & Tracing (9)](#sql-query-output-analysis--tracing-9)
   - [Off-topic / Misplaced (DBMS & Relational Concepts) (8)](#off-topic--misplaced-dbms--relational-concepts-8)
 - [Model Test: BB AD (ICT) Exam Two — Database Management (40)](#model-test-bb-ad-ict-exam-two--database-management-40)
@@ -35,9 +35,9 @@
 
 ---
 
-## SQL Commands & Queries (53)
+## SQL Commands & Queries (54)
 
-### SQL Commands & Query Writing (36)
+### SQL Commands & Query Writing (37)
 
 1. **Which clause is executed first in an SQL query?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
    (a) WHERE  
@@ -267,6 +267,12 @@
    B) DROP  
    C) DELETE  
    D) REMOVE
+
+37. **নিচের কোনটি Database তুলনা করার কাজে ব্যবহার হয়?** *[BPSC-AP-2020 nipu bhai mcq 124]*  
+   (a) BETWEEN  
+   (b) ANY  
+   (c) IN  
+   (d) COMPARE
 
 ### SQL Query Output Analysis & Tracing (9)
 

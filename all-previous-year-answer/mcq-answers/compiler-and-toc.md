@@ -1,9 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 1 subtopics · 7 questions
+**Table of Contents** — 2 subtopics · 8 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
 | 1 | [Automata & Formal Languages](#automata--formal-languages-7) | 7 |
+| 2 | [Compiler Design](#compiler-design-1) | 1 |
 
 <!-- TOC END -->
 
@@ -74,3 +75,12 @@
     answer: গ — SQL  
     explanation: স্ট্যান্ডার্ড `SQL` একটি declarative query language এবং এটি Turing-complete নয় (non-Turing machine type), যেখানে Python, Java ও C++ হলো Turing-complete সাধারণ প্রোগ্রামিং ভাষা।
 
+## Compiler Design (1)
+
+1. **Abstract syntax tree is an input to which phase of compiler?** *[nipu bhai mcq 127]*  
+   (a) Lexical Analysis  
+   (b) Syntax Analysis  
+   (c) Semantic Analysis  
+   (d) Intermediate code generation
+
+   answer: c — Semantic Analysis

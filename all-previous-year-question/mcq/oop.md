@@ -1,22 +1,22 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 100 questions
+**Table of Contents** — 7 subtopics · 133 questions
 
-- [Java Programming (48)](#java-programming-48)
-- [Polymorphism & Overloading (16)](#polymorphism--overloading-16)
+- [Java Programming (50)](#java-programming-50)
+- [OOP Concepts & Principles (23)](#oop-concepts--principles-23)
+- [Polymorphism & Overloading (18)](#polymorphism--overloading-18)
   - [Polymorphism & Overloading (13)](#polymorphism--overloading-13)
   - [Destructors (2)](#destructors-2)
   - [Abstract Classes (1)](#abstract-classes-1)
-- [OOP Concepts & Principles (11)](#oop-concepts--principles-11)
-- [Encapsulation & Access Modifiers (7)](#encapsulation--access-modifiers-7)
-- [Inheritance (6)](#inheritance-6)
-- [Constructors & Destructors (6)](#constructors--destructors-6)
-- [Exception Handling (6)](#exception-handling-6)
+- [Constructors & Destructors (12)](#constructors--destructors-12)
+- [Exception Handling (12)](#exception-handling-12)
+- [Encapsulation & Access Modifiers (10)](#encapsulation--access-modifiers-10)
+- [Inheritance (8)](#inheritance-8)
 
 <!-- TOC END -->
 
 ---
 
-## Java Programming (48)
+## Java Programming (50)
 
 1. **Which of the following statements about abstract classes and interfaces in Java is correct?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 7 (ET: BIBM)]*  
    a) An abstract class can implement multiple interfaces.  
@@ -358,7 +358,186 @@
    c. public void start()  
    d. void run(int priority)
 
-## Polymorphism & Overloading (16)
+49. **In java, _______ takes care of managing memory for objects dynamically.** *[nipu bhai mcq 76]*  
+   (a) Free collector  
+   (b) Dust collector  
+   (c) Memory manager  
+   (d) Garbage collector
+
+50. **Which keyword among the following can be used to declare an array of objects in java?** *[nipu bhai mcq 86]*  
+   (a) new  
+   (b) create  
+   (c) allocate  
+   (d) arr
+
+## OOP Concepts & Principles (23)
+
+1. **Which of the following is not property of the Object Oriented Programming Concept?** *[NPCBL Executive Trainee (Software) 2023 compact it 38 (ET: N/A)]*  
+   a) Encapsulation  
+   b) Inheritance  
+   c) Exception  
+   d) Abstraction
+
+2. **Which of the following modifiers cannot be applied to a method in C++?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*  
+   (ক) Protected  
+   (খ) Private  
+   (গ) Public  
+   (ঘ) Abstract
+
+3. **Which is not the feature of JAVA OOP?** *[Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 180 (ET: N/A)]*  
+   a) Multiple Inheritance  
+   b) Multi-level inheritance  
+   c) Compile time Polymorphism  
+   d) Runtime Polymorphism
+
+4. **Object Oriented programming এর বৈশিষ্ট্য কোনটি?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 186 (ET: N/A)], [BPSC Assistant Network Engineer 2019 compact it 198 (ET: N/A)]*  
+   A) Polymorphism  
+   B) Friend function  
+   C) Structure  
+   D) Loop
+
+5. **Encapsulation এর মাধ্যমে object oriented programming এর কোন বৈশিষ্ট্যটি নিশ্চিত হয়?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 189 (ET: N/A)]*  
+   A) Inheritance  
+   B) Abstraction  
+   C) Polymorphism  
+   D) Overloading
+
+6. **Which of the following provides a programmer with the facility of using object of a class inside other classes?** *[Probashi Kallyan Bank Programmer: 2019 compact it 209 (ET: AUST)]*  
+   A) Inheritance  
+   B) Abstraction  
+   C) Encapsulation  
+   D) Composition
+
+7. **Which one is pure object-oriented language?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 219 (ET: N/A)]*  
+   A) C++  
+   B) C+  
+   C) Java  
+   D) None
+
+8. **Which is not feature of object-oriented programming?** *[Combined Bank Maintenance Engineer 2018 compact it 225 (ET: N/A)]*  
+   A) inheritance  
+   B) recursion  
+   C) encapsulation  
+   D) abstraction
+
+9. **Which is not a feature of object-oriented programming?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
+   A) Inheritance  
+   B) Encapsulation  
+   C) Recursion  
+   B) Abstraction
+
+10. **Which one of the following is the core property of Object-Oriented Programming?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 259 (ET: N/A)]*  
+   A) Encapsulation, inheritance  
+   B) Encapsulation, Object  
+   C) polymorphism, overloading  
+   D) Encapsulation, polymorphism and inheritance
+
+11. **In object Oriented Programming, a property can be accessed from ________** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 260 (ET: N/A)]*  
+   A) Anywhere the project  
+   B) Only from its own class  
+   C) Parent class  
+   D) Child class
+
+12. **When is the memory allocated for an object gets free?** *[nipu bhai mcq 76]*  
+   (a) At termination of program  
+   (b) When object goes out of scope  
+   (c) When main function ends  
+   (d) When system restarts
+
+13. **What is the syntax for using abstract method?** *[nipu bhai mcq 76]*  
+   (a) \<access-modifier>abstract\<return-type>method_name (parameter)  
+   (b) abs\<return-type>method name (parameter)  
+   (c) \<access-modifier>abstract return-type method name (parameter)  
+   (d) \<access-modifier>abstract \<returning> method name (parameter)
+
+14. **Which of the following is not a feature of OOP?** *[nipu bhai mcq 83]*  
+   (a) Inheritance  
+   (b) Encapsulation  
+   (c) Polymorphism  
+   (d) Compilation
+
+15. **Which of the following best describes abstraction?** *[nipu bhai mcq 84]*  
+   (a) Showing only essential details while hiding implementation  
+   (b) Wrapping data and functions into a single unit  
+   (c) Deriving a new class from an existing class  
+   (d) Having multiple forms of the same function
+
+16. **The static member functions can only use _______** *[nipu bhai mcq 85]*  
+   (a) Static data members  
+   (b) Private data members  
+   (c) Protected data members  
+   (d) Constant data members
+
+17. **Which type of data can a local class access from the function in which it is defined?** *[nipu bhai mcq 85]*  
+   (a) Static and extern  
+   (b) Abstract and static  
+   (c) Void and extern  
+   (d) Const and static
+
+18. **All the member functions of local classes are _______ by default.** *[nipu bhai mcq 85]*  
+   (a) Static  
+   (b) Inline  
+   (c) Abstract  
+   (d) Virtual
+
+19. **Pass by address passes the address of object _______ and pass by reference passes the address of the object _______** *[nipu bhai mcq 85]*  
+   (a) Explicitly, explicitly  
+   (b) Implicitly, implicitly  
+   (c) Explicitly, Implicitly  
+   (d) Implicitly, explicitly
+
+20. **Which of the following function can be used for dynamic memory allocation of objects?** *[nipu bhai mcq 85]*  
+   (a) malloc()  
+   (b) calloc()  
+   (c) create()  
+   (d) malloc() and calloc()
+
+21. **How much memory will be allocated for an object of class given below?** *[nipu bhai mcq 85]*  
+   ```cpp
+   class Test
+   {
+       int mark1;
+       int mark2;
+       float avg;
+       char name[10];
+   };
+   ```
+
+   (a) 22 Bytes  
+   (b) 24 Bytes  
+   (c) 20 Bytes  
+   (d) 18 Bytes
+
+22. **Which of the following are essential features of an object-oriented programming languages?** *[nipu bhai mcq 86]*  
+   1. Abstraction and encapsulation
+   2. Strictly-typedness
+   3. Type-safe property coupled with sub-type rule
+   4. Polymorphism in the presence of inheritance
+
+   (a) 1 and 2 only  
+   (b) 1 and 4 only  
+   (c) 1, 2 and 4 only  
+   (d) 1, 3 and 4 only
+
+23. **If a class have all the abstract methods the class will be known as _______** *[nipu bhai mcq 86]*  
+   (a) Abstract class  
+   (b) Anonymous class  
+   (c) Base class  
+   (d) Derived class
+
+## Polymorphism & Overloading (18)
+
+1. **Use of pointers or reference to an abstract class gives rise to which among the following feature?** *[nipu bhai mcq 76]*  
+   (a) Static Polymorphism  
+   (b) Runtime polymorphism  
+   (c) Compile time Polymorphism  
+   (d) Polymorphism within methods
+
+2. **Which OOP concept allows creating multiple functions with the same name but different parameters?** *[nipu bhai mcq 83]*  
+   (a) Inheritance  
+   (b) Polymorphism  
+   (c) Encapsulation  
+   (d) Abstraction
 
 ### Polymorphism & Overloading (13)
 
@@ -459,147 +638,7 @@
    C) 2  
    D) 13
 
-## OOP Concepts & Principles (11)
-
-1. **Which of the following is not property of the Object Oriented Programming Concept?** *[NPCBL Executive Trainee (Software) 2023 compact it 38 (ET: N/A)]*  
-   a) Encapsulation  
-   b) Inheritance  
-   c) Exception  
-   d) Abstraction
-
-2. **Which of the following modifiers cannot be applied to a method in C++?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*  
-   (ক) Protected  
-   (খ) Private  
-   (গ) Public  
-   (ঘ) Abstract
-
-3. **Which is not the feature of JAVA OOP?** *[Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 180 (ET: N/A)]*  
-   a) Multiple Inheritance  
-   b) Multi-level inheritance  
-   c) Compile time Polymorphism  
-   d) Runtime Polymorphism
-
-4. **Object Oriented programming এর বৈশিষ্ট্য কোনটি?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 186 (ET: N/A)], [BPSC Assistant Network Engineer 2019 compact it 198 (ET: N/A)]*  
-   A) Polymorphism  
-   B) Friend function  
-   C) Structure  
-   D) Loop
-
-5. **Encapsulation এর মাধ্যমে object oriented programming এর কোন বৈশিষ্ট্যটি নিশ্চিত হয়?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 189 (ET: N/A)]*  
-   A) Inheritance  
-   B) Abstraction  
-   C) Polymorphism  
-   D) Overloading
-
-6. **Which of the following provides a programmer with the facility of using object of a class inside other classes?** *[Probashi Kallyan Bank Programmer: 2019 compact it 209 (ET: AUST)]*  
-   A) Inheritance  
-   B) Abstraction  
-   C) Encapsulation  
-   D) Composition
-
-7. **Which one is pure object-oriented language?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 219 (ET: N/A)]*  
-   A) C++  
-   B) C+  
-   C) Java  
-   D) None
-
-8. **Which is not feature of object-oriented programming?** *[Combined Bank Maintenance Engineer 2018 compact it 225 (ET: N/A)]*  
-   A) inheritance  
-   B) recursion  
-   C) encapsulation  
-   D) abstraction
-
-9. **Which is not a feature of object-oriented programming?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
-   A) Inheritance  
-   B) Encapsulation  
-   C) Recursion  
-   B) Abstraction
-
-10. **Which one of the following is the core property of Object-Oriented Programming?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 259 (ET: N/A)]*  
-   A) Encapsulation, inheritance  
-   B) Encapsulation, Object  
-   C) polymorphism, overloading  
-   D) Encapsulation, polymorphism and inheritance
-
-11. **In object Oriented Programming, a property can be accessed from ________** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 260 (ET: N/A)]*  
-   A) Anywhere the project  
-   B) Only from its own class  
-   C) Parent class  
-   D) Child class
-
-## Encapsulation & Access Modifiers (7)
-
-1. **Which of the following does NOT achieve encapsulation?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
-   (a) Using private access specifier  
-   (b) Using classes in object-oriented programming  
-   (c) Using getter and setter methods  
-   (d) Using global variables
-
-2. **Which variable violates the principle of ecvapsulation?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
-   **Ans:** Gobal variable
-
-3. **Which of the following is a technique for hiding the internal implementation details of an object?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 115 (ET: N/A)]*  
-   a) Encapsulation  
-   b) Polymorphism  
-   c) Inheritance  
-   d) All of the above
-
-4. **What is the characteristic of OOP programming that allows binding data and methods to work as a unit?** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 81 (ET: N/A)]*  
-   a. Inheritance  
-   b. Encapsulation  
-   c. Polymorphism  
-   d. Projection
-
-5. **Encapsulation এর মাধ্যমে object oriented programming এর কোন বৈশিষ্ট্যটি নিশ্চিত হয়?** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
-
-6. **In C++, the idea to hiding the details of how something is implemented is known as** *[Probashi Kallyan Bank Assistant Programmer: 2019 compact it 215 (ET: AUST)]*  
-   A) inheritance  
-   B) encapsulation  
-   C) recursion  
-   D) polymorphism
-
-7. **In C++, the idea to hiding the details of how something is implemented is known as-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
-   A) inheritance  
-   B) polymorphism  
-   C) recursion  
-   D) encapsulation
-
-## Inheritance (6)
-
-1. **When a class serves as base class for many derived classes, the situation is called-** *[NPCBL Executive Trainee (Software) 2023 compact it 39 (ET: N/A)]*  
-   a) Polymorphism  
-   b) hierarchical inheritance  
-   c) Hybrid inheritance  
-   d) Multipath inheritance
-
-2. **Which language is not support OOP four Inheritance feature?** *[BREB Assistant Programmer 2023 compact it 33 (ET: N/A)]*  
-   (a) Smaltalk  
-   (b) Java  
-   (c) C  
-   (d) C++
-
-3. **Which type of members can't accessed in derived classes of a base class?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
-   **Ans:** Private members
-
-4. **What is default level of inheritance has to be specified in C++?** *[BPSC Assistant Maintenance Engineer 2019 compact it 193 (ET: N/A)]*  
-   (a) Public  
-   (b) Private  
-   (c) Protected  
-   (d) Compile time error
-
-5. **A derived class inherits attributes from a-** *[Combined Bank Senior Officer (IT) 2018 compact it 220 (ET: DU)]*  
-   A) Super Class  
-   B) Sub Class  
-   C) Inner Class  
-   D) Upper Class
-
-6. **How to access the overridden method of base class from the derived class?** *[Combined Bank Senior Officer (IT) 2018 compact it 222 (ET: DU)]*  
-   A) Using arrow operator  
-   B) Using dot operator  
-   C) Using scope resolution operator  
-   D) Can't be accessed once overridden
-
-## Constructors & Destructors (6)
+## Constructors & Destructors (12)
 
 1. **Which of the following is true regarding a constructor in Object Oriented Programming?** *[NPCBL Executive Trainee (Software) 2023 compact it 40 (ET: N/A)]*  
    a) May consist of a return type  
@@ -637,7 +676,59 @@
    C) No, return type can't differentiate two functions  
    D) No, constructors don't have any return type
 
-## Exception Handling (6)
+7. **If in multiple inheritance, class C inherits class B, and Class B inherits class A. In which sequence are their destructors called if an object of class C was declared?** *[nipu bhai mcq 84]*  
+   (a) \~C() then \~B() then \~A()  
+   (b) \~B() then \~C() then \~A()  
+   (c) \~A() then \~B() then \~C()  
+   (d) \~C() then \~A() then \~B()
+
+8. **Which among the following function can be used to call default constructor implicitly in java?** *[nipu bhai mcq 84]*  
+   (a) this()  
+   (b) that()  
+   (c) super()  
+   (d) sub()
+
+9. **Which constructor will be called from the object created in the code below?** *[nipu bhai mcq 84]*  
+   ```cpp
+   class A
+   {
+       int i;
+       A()
+       {
+           i=0; cout<<i;
+       }
+   ```
+
+   (a) Default constructor  
+   (b) Parameterized constructor  
+   (c) Compile time error  
+   (d) Run time error
+
+10. **Choose the correct sequence of destructors being called for the following code.** *[nipu bhai mcq 85]*  
+   ```cpp
+   class A{ };
+   class B{ };
+   class C: public A, public B{ };
+   ```
+
+   (a) \~A(), \~B(), \~C()  
+   (b) \~B(), \~C(), \~A()  
+   (c) \~A(), \~C(), \~B()  
+   (d) \~C(), \~B(), \~A()
+
+11. **When is the destructor of a global object called?** *[nipu bhai mcq 85]*  
+   (a) Just before end of program  
+   (b) Just after end of program  
+   (c) With the end of program  
+   (d) Anytime when object is not needed
+
+12. **If a class has all the private members, which specifier will be used for its implicit constructor?** *[nipu bhai mcq 85]*  
+   (a) Private  
+   (b) Public  
+   (c) Protected  
+   (d) Default
+
+## Exception Handling (12)
 
 1. **The statements that allows you to define a block of code to be tested for exceptions while it is being executed.** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
    **Ans:** Try-cache
@@ -671,3 +762,141 @@
    B) To encourage exception prone program  
    C) To avoid syntax errors  
    D) To save memory
+
+7. **The catching of base class exception _______ in java.** *[nipu bhai mcq 84]*  
+   (a) After derived class is not allowed by compiler  
+   (b) Before derived class is not allowed by compiler  
+   (c) Before derived class is allowed  
+   (d) After derived class can't be done
+
+8. **To catch more than one exception in one catch block, how are the exceptions separated in the syntax?** *[nipu bhai mcq 84]*  
+   (a) Vertical bar  
+   (b) Hyphen  
+   (c) Plus  
+   (d) Modulus
+
+9. **Which among the following handles the undefined class in program?** *[nipu bhai mcq 84]*  
+   (a) ClassNotFound  
+   (b) NoClassException  
+   (c) ClassFoundException  
+   (d) ClassNotFoundException
+
+10. **What is an exception?** *[nipu bhai mcq 84]*  
+   (a) Problem arising during compile time  
+   (b) Problem arising during runtime  
+   (c) Problem in syntax  
+   (d) Problem in IDE
+
+11. **What are two exception classes in hierarchy of java exceptions class?** *[nipu bhai mcq 84]*  
+   (a) Runtime exceptions only  
+   (b) Compile time exceptions only  
+   (c) Runtime exceptions and other exceptions  
+   (d) Other exceptions
+
+12. **Which are the two blocks that are used to check error and handle the error?** *[nipu bhai mcq 84]*  
+   (a) Try and catch  
+   (b) Trying and catching  
+   (c) Do and while  
+   (d) TryDo and Check
+
+## Encapsulation & Access Modifiers (10)
+
+1. **Which of the following does NOT achieve encapsulation?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
+   (a) Using private access specifier  
+   (b) Using classes in object-oriented programming  
+   (c) Using getter and setter methods  
+   (d) Using global variables
+
+2. **Which variable violates the principle of ecvapsulation?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
+   **Ans:** Gobal variable
+
+3. **Which of the following is a technique for hiding the internal implementation details of an object?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 115 (ET: N/A)]*  
+   a) Encapsulation  
+   b) Polymorphism  
+   c) Inheritance  
+   d) All of the above
+
+4. **What is the characteristic of OOP programming that allows binding data and methods to work as a unit?** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 81 (ET: N/A)]*  
+   a. Inheritance  
+   b. Encapsulation  
+   c. Polymorphism  
+   d. Projection
+
+5. **Encapsulation এর মাধ্যমে object oriented programming এর কোন বৈশিষ্ট্যটি নিশ্চিত হয়?** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
+
+6. **In C++, the idea to hiding the details of how something is implemented is known as** *[Probashi Kallyan Bank Assistant Programmer: 2019 compact it 215 (ET: AUST)]*  
+   A) inheritance  
+   B) encapsulation  
+   C) recursion  
+   D) polymorphism
+
+7. **In C++, the idea to hiding the details of how something is implemented is known as-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
+   A) inheritance  
+   B) polymorphism  
+   C) recursion  
+   D) encapsulation
+
+8. **Encapsulation object oriented programming এর বৈশিষ্ট্য রক্ষা করে?** *[BPSC-AP-2020 nipu bhai mcq 123]*  
+   (a) Inheritance  
+   (b) Abstraction  
+   (c) Polymorphism  
+   (d) Overloading
+
+9. **Data hiding in OOP is achieved using:** *[nipu bhai mcq 83]*  
+   (a) Inheritance  
+   (b) Encapsulation  
+   (c) Polymorphism  
+   (d) Abstraction
+
+10. **How many private member functions are allowed in a class?** *[nipu bhai mcq 86]*  
+   (a) Only 1  
+   (b) Only 7  
+   (c) Only 255  
+   (d) As many as required
+
+## Inheritance (8)
+
+1. **When a class serves as base class for many derived classes, the situation is called-** *[NPCBL Executive Trainee (Software) 2023 compact it 39 (ET: N/A)]*  
+   a) Polymorphism  
+   b) hierarchical inheritance  
+   c) Hybrid inheritance  
+   d) Multipath inheritance
+
+2. **Which language is not support OOP four Inheritance feature?** *[BREB Assistant Programmer 2023 compact it 33 (ET: N/A)]*  
+   (a) Smaltalk  
+   (b) Java  
+   (c) C  
+   (d) C++
+
+3. **Which type of members can't accessed in derived classes of a base class?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
+   **Ans:** Private members
+
+4. **What is default level of inheritance has to be specified in C++?** *[BPSC Assistant Maintenance Engineer 2019 compact it 193 (ET: N/A)]*  
+   (a) Public  
+   (b) Private  
+   (c) Protected  
+   (d) Compile time error
+
+5. **A derived class inherits attributes from a-** *[Combined Bank Senior Officer (IT) 2018 compact it 220 (ET: DU)]*  
+   A) Super Class  
+   B) Sub Class  
+   C) Inner Class  
+   D) Upper Class
+
+6. **How to access the overridden method of base class from the derived class?** *[Combined Bank Senior Officer (IT) 2018 compact it 222 (ET: DU)]*  
+   A) Using arrow operator  
+   B) Using dot operator  
+   C) Using scope resolution operator  
+   D) Can't be accessed once overridden
+
+7. **In OOP, the mechanism of deriving a new class from an existing one is called:** *[nipu bhai mcq 84]*  
+   (a) Polymorphism  
+   (b) Abstraction  
+   (c) Inheritance  
+   (d) Encapsulation
+
+8. **Which among the following can restrict class members to get inherited?** *[nipu bhai mcq 85]*  
+   (a) Private  
+   (b) Protected  
+   (c) Public  
+   (d) All three

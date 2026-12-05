@@ -1,21 +1,21 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 100 questions
+**Table of Contents** — 7 subtopics · 133 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Java Programming](#java-programming-48) | 48 |
-| 2 | [Polymorphism & Overloading](#polymorphism--overloading-16) | 16 |
-| 3 | [OOP Concepts & Principles](#oop-concepts--principles-11) | 11 |
-| 4 | [Encapsulation & Access Modifiers](#encapsulation--access-modifiers-7) | 7 |
-| 5 | [Inheritance](#inheritance-6) | 6 |
-| 6 | [Constructors & Destructors](#constructors--destructors-6) | 6 |
-| 7 | [Exception Handling](#exception-handling-6) | 6 |
+| 1 | [Java Programming](#java-programming-50) | 50 |
+| 2 | [OOP Concepts & Principles](#oop-concepts--principles-23) | 23 |
+| 3 | [Polymorphism & Overloading](#polymorphism--overloading-18) | 18 |
+| 4 | [Constructors & Destructors](#constructors--destructors-12) | 12 |
+| 5 | [Exception Handling](#exception-handling-12) | 12 |
+| 6 | [Encapsulation & Access Modifiers](#encapsulation--access-modifiers-10) | 10 |
+| 7 | [Inheritance](#inheritance-8) | 8 |
 
 <!-- TOC END -->
 
 ---
 
-## Java Programming (48)
+## Java Programming (50)
 
 1. **Which of the following statements about abstract classes and interfaces in Java is correct?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 7 (ET: BIBM)]*  
    a) An abstract class can implement multiple interfaces.  
@@ -501,7 +501,207 @@
    answer: b — public void run()  
    explanation: Runnable declares run() as public, and an implementing class may not reduce that visibility.
 
-## Polymorphism & Overloading (16)
+49. **In java, _______ takes care of managing memory for objects dynamically.** *[nipu bhai mcq 76]*  
+   (a) Free collector  
+   (b) Dust collector  
+   (c) Memory manager  
+   (d) Garbage collector
+
+50. **Which keyword among the following can be used to declare an array of objects in java?** *[nipu bhai mcq 86]*  
+   (a) new  
+   (b) create  
+   (c) allocate  
+   (d) arr
+
+## OOP Concepts & Principles (23)
+
+1. **Which of the following is not property of the Object Oriented Programming Concept?** *[NPCBL Executive Trainee (Software) 2023 compact it 38 (ET: N/A)]*  
+   a) Encapsulation  
+   b) Inheritance  
+   c) Exception  
+   d) Abstraction
+
+   answer: c — Exception  
+   explanation: The four OOP pillars are encapsulation, inheritance, polymorphism and abstraction; exception handling is a separate language feature.
+
+2. **Which of the following modifiers cannot be applied to a method in C++?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*  
+   (ক) Protected  
+   (খ) Private  
+   (গ) Public  
+   (ঘ) Abstract
+
+   answer: ঘ — Abstract  
+   explanation: C++ has no abstract keyword — a class is made abstract by declaring a pure virtual function (= 0).
+
+3. **Which is not the feature of JAVA OOP?** *[Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 180 (ET: N/A)]*  
+   a) Multiple Inheritance  
+   b) Multi-level inheritance  
+   c) Compile time Polymorphism  
+   d) Runtime Polymorphism
+
+   answer: a — Multiple Inheritance  
+   explanation: Java does not allow a class to extend more than one class; the same effect is obtained by implementing several interfaces.
+
+4. **Object Oriented programming এর বৈশিষ্ট্য কোনটি?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 186 (ET: N/A)], [BPSC Assistant Network Engineer 2019 compact it 198 (ET: N/A)]*  
+   A) Polymorphism  
+   B) Friend function  
+   C) Structure  
+   D) Loop
+
+   answer: A — Polymorphism  
+   explanation: Polymorphism is one of the four OOP pillars; friend functions, structures and loops are not OOP-defining features.
+
+5. **Encapsulation এর মাধ্যমে object oriented programming এর কোন বৈশিষ্ট্যটি নিশ্চিত হয়?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 189 (ET: N/A)]*  
+   A) Inheritance  
+   B) Abstraction  
+   C) Polymorphism  
+   D) Overloading
+
+   answer: B — Abstraction  
+   explanation: Encapsulation hides the internal data behind methods, so the user sees only what the object does, not how — which is abstraction.
+
+6. **Which of the following provides a programmer with the facility of using object of a class inside other classes?** *[Probashi Kallyan Bank Programmer: 2019 compact it 209 (ET: AUST)]*  
+   A) Inheritance  
+   B) Abstraction  
+   C) Encapsulation  
+   D) Composition
+
+   answer: D — Composition  
+   explanation: Composition means one class holds objects of another class as its members, a "has-a" relationship.
+
+7. **Which one is pure object-oriented language?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 219 (ET: N/A)]*  
+   A) C++  
+   B) C+  
+   C) Java  
+   D) None
+
+   answer: C — Java  
+   explanation: The exam key treats Java as pure object oriented because all code lives inside classes; strictly it is not, since it still has primitive types.
+
+8. **Which is not feature of object-oriented programming?** *[Combined Bank Maintenance Engineer 2018 compact it 225 (ET: N/A)]*  
+   A) inheritance  
+   B) recursion  
+   C) encapsulation  
+   D) abstraction
+
+   answer: B — recursion  
+   explanation: Recursion is a general programming technique, not an OOP principle.
+
+9. **Which is not a feature of object-oriented programming?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
+   A) Inheritance  
+   B) Encapsulation  
+   C) Recursion  
+   D) Abstraction
+
+   answer: C — Recursion  
+   explanation: Inheritance, encapsulation and abstraction are OOP features; recursion is not.
+
+10. **Which one of the following is the core property of Object-Oriented Programming?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 259 (ET: N/A)]*  
+   A) Encapsulation, inheritance  
+   B) Encapsulation, Object  
+   C) polymorphism, overloading  
+   D) Encapsulation, polymorphism and inheritance
+
+   answer: D — Encapsulation, polymorphism and inheritance  
+   explanation: These, together with abstraction, are the core properties of object-oriented programming.
+
+11. **In object Oriented Programming, a property can be accessed from ________** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 260 (ET: N/A)]*  
+   A) Anywhere the project  
+   B) Only from its own class  
+   C) Parent class  
+   D) Child class
+
+   answer: B — Only from its own class  
+   explanation: Properties are normally declared private, so only the class's own methods can reach them directly; getters and setters expose them safely. 
+
+12. **When is the memory allocated for an object gets free?** *[nipu bhai mcq 76]*  
+   (a) At termination of program  
+   (b) When object goes out of scope  
+   (c) When main function ends  
+   (d) When system restarts
+
+13. **What is the syntax for using abstract method?** *[nipu bhai mcq 76]*  
+   (a) \<access-modifier>abstract\<return-type>method_name (parameter)  
+   (b) abs\<return-type>method name (parameter)  
+   (c) \<access-modifier>abstract return-type method name (parameter)  
+   (d) \<access-modifier>abstract \<returning> method name (parameter)
+
+14. **Which of the following is not a feature of OOP?** *[nipu bhai mcq 83]*  
+   (a) Inheritance  
+   (b) Encapsulation  
+   (c) Polymorphism  
+   (d) Compilation
+
+15. **Which of the following best describes abstraction?** *[nipu bhai mcq 84]*  
+   (a) Showing only essential details while hiding implementation  
+   (b) Wrapping data and functions into a single unit  
+   (c) Deriving a new class from an existing class  
+   (d) Having multiple forms of the same function
+
+16. **The static member functions can only use _______** *[nipu bhai mcq 85]*  
+   (a) Static data members  
+   (b) Private data members  
+   (c) Protected data members  
+   (d) Constant data members
+
+17. **Which type of data can a local class access from the function in which it is defined?** *[nipu bhai mcq 85]*  
+   (a) Static and extern  
+   (b) Abstract and static  
+   (c) Void and extern  
+   (d) Const and static
+
+18. **All the member functions of local classes are _______ by default.** *[nipu bhai mcq 85]*  
+   (a) Static  
+   (b) Inline  
+   (c) Abstract  
+   (d) Virtual
+
+19. **Pass by address passes the address of object _______ and pass by reference passes the address of the object _______** *[nipu bhai mcq 85]*  
+   (a) Explicitly, explicitly  
+   (b) Implicitly, implicitly  
+   (c) Explicitly, Implicitly  
+   (d) Implicitly, explicitly
+
+20. **Which of the following function can be used for dynamic memory allocation of objects?** *[nipu bhai mcq 85]*  
+   (a) malloc()  
+   (b) calloc()  
+   (c) create()  
+   (d) malloc() and calloc()
+
+21. **How much memory will be allocated for an object of class given below?** *[nipu bhai mcq 85]*  
+   ```cpp
+   class Test
+   {
+       int mark1;
+       int mark2;
+       float avg;
+       char name[10];
+   };
+   ```
+
+   (a) 22 Bytes  
+   (b) 24 Bytes  
+   (c) 20 Bytes  
+   (d) 18 Bytes
+
+22. **Which of the following are essential features of an object-oriented programming languages?** *[nipu bhai mcq 86]*  
+   1. Abstraction and encapsulation
+   2. Strictly-typedness
+   3. Type-safe property coupled with sub-type rule
+   4. Polymorphism in the presence of inheritance
+
+   (a) 1 and 2 only  
+   (b) 1 and 4 only  
+   (c) 1, 2 and 4 only  
+   (d) 1, 3 and 4 only
+
+23. **If a class have all the abstract methods the class will be known as _______** *[nipu bhai mcq 86]*  
+   (a) Abstract class  
+   (b) Anonymous class  
+   (c) Base class  
+   (d) Derived class
+
+## Polymorphism & Overloading (18)
 
 1. **Which of the following operators should be preferred to overload as a global function rather than a member method?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxii (ET: DU)]*  
    (a) Postfix ++  
@@ -644,108 +844,216 @@
    answer: c — Two or more functions with same name but different number of parameter or type  
    explanation: The compiler picks the right version by matching the argument list.
 
-## OOP Concepts & Principles (11)
+17. **Use of pointers or reference to an abstract class gives rise to which among the following feature?** *[nipu bhai mcq 76]*  
+   (a) Static Polymorphism  
+   (b) Runtime polymorphism  
+   (c) Compile time Polymorphism  
+   (d) Polymorphism within methods
 
-1. **Which of the following is not property of the Object Oriented Programming Concept?** *[NPCBL Executive Trainee (Software) 2023 compact it 38 (ET: N/A)]*  
-   a) Encapsulation  
-   b) Inheritance  
-   c) Exception  
-   d) Abstraction
+18. **Which OOP concept allows creating multiple functions with the same name but different parameters?** *[nipu bhai mcq 83]*  
+   (a) Inheritance  
+   (b) Polymorphism  
+   (c) Encapsulation  
+   (d) Abstraction
 
-   answer: c — Exception  
-   explanation: The four OOP pillars are encapsulation, inheritance, polymorphism and abstraction; exception handling is a separate language feature.
+## Constructors & Destructors (12)
 
-2. **Which of the following modifiers cannot be applied to a method in C++?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*  
-   (ক) Protected  
-   (খ) Private  
-   (গ) Public  
-   (ঘ) Abstract
+1. **Which of the following is true regarding a constructor in Object Oriented Programming?** *[NPCBL Executive Trainee (Software) 2023 compact it 40 (ET: N/A)]*  
+   a) May consist of a return type  
+   b) Does not consist of any return type  
+   c) has some return type  
+   d) None of the above
 
-   answer: ঘ — Abstract  
-   explanation: C++ has no abstract keyword — a class is made abstract by declaring a pure virtual function (= 0).
+   answer: b — Does not consist of any return type  
+   explanation: A constructor has no return type at all, not even void, because its job is to initialise the object.
 
-3. **Which is not the feature of JAVA OOP?** *[Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 180 (ET: N/A)]*  
-   a) Multiple Inheritance  
-   b) Multi-level inheritance  
-   c) Compile time Polymorphism  
-   d) Runtime Polymorphism
+2. **A constructor is a special type of-** *[BPSC Assistant Maintenance Engineer 2019 compact it 192 (ET: N/A)]*  
+   (a) Class  
+   (b) Field  
+   (c) Method  
+   (d) Property
 
-   answer: a — Multiple Inheritance  
-   explanation: Java does not allow a class to extend more than one class; the same effect is obtained by implementing several interfaces.
+   answer: c — Method  
+   explanation: A constructor is a special method that shares the class name and runs automatically when an object is created.
 
-4. **Object Oriented programming এর বৈশিষ্ট্য কোনটি?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 186 (ET: N/A)], [BPSC Assistant Network Engineer 2019 compact it 198 (ET: N/A)]*  
-   A) Polymorphism  
-   B) Friend function  
-   C) Structure  
-   D) Loop
+3. **Which part of a class is invoked when an object is initialized in java?** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 239 (ET: N/A)]*  
+   A) constructor  
+   B) fields  
+   C) methods  
+   D) class
 
-   answer: A — Polymorphism  
-   explanation: Polymorphism is one of the four OOP pillars; friend functions, structures and loops are not OOP-defining features.
+   answer: A — constructor  
+   explanation: new allocates the object and then calls the constructor to initialise its fields.
 
-5. **Encapsulation এর মাধ্যমে object oriented programming এর কোন বৈশিষ্ট্যটি নিশ্চিত হয়?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 189 (ET: N/A)]*  
-   A) Inheritance  
-   B) Abstraction  
-   C) Polymorphism  
-   D) Overloading
+4. **Which operator is used to declare the destructor in C++?** *[Combined Bank Senior Officer (IT) 2018 compact it 220 (ET: DU)]*  
+   A) #  
+   B) ~  
+   C) @  
+   D) $
 
-   answer: B — Abstraction  
-   explanation: Encapsulation hides the internal data behind methods, so the user sees only what the object does, not how — which is abstraction.
+   answer: B — ~  
+   explanation: A destructor is written as ~ClassName().
 
-6. **Which of the following provides a programmer with the facility of using object of a class inside other classes?** *[Probashi Kallyan Bank Programmer: 2019 compact it 209 (ET: AUST)]*  
-   A) Inheritance  
-   B) Abstraction  
-   C) Encapsulation  
-   D) Composition
+5. **Object being passed to a copy constructor-** *[Combined Bank Senior Officer (IT) 2018 compact it 221 (ET: DU)]*  
+   A) Must be passed by reference  
+   B) Must not be mentioned in parameter list  
+   C) Must be passed with integer type  
+   D) Must be passed by value
 
-   answer: D — Composition  
-   explanation: Composition means one class holds objects of another class as its members, a "has-a" relationship.
+   answer: A — Must be passed by reference  
+   explanation: Passing by value would itself call the copy constructor, causing infinite recursion, so the parameter must be a (const) reference.
 
-7. **Which one is pure object-oriented language?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 219 (ET: N/A)]*  
-   A) C++  
-   B) C+  
-   C) Java  
-   D) None
+6. **Does constructor overloading include different return types for constructors to be overloaded?** *[Combined Bank Senior Officer (IT) 2018 compact it 221 (ET: DU)]*  
+   A) Yes, if return types are different, signature becomes different  
+   B) Yes, because return types can differentiate two functions  
+   C) No, return type can't differentiate two functions  
+   D) No, constructors don't have any return type
 
-   answer: C — Java  
-   explanation: The exam key treats Java as pure object oriented because all code lives inside classes; strictly it is not, since it still has primitive types.
+   answer: D — No, constructors don't have any return type  
+   explanation: Constructors are overloaded by differing parameter lists only, since they have no return type to differ in.
 
-8. **Which is not feature of object-oriented programming?** *[Combined Bank Maintenance Engineer 2018 compact it 225 (ET: N/A)]*  
-   A) inheritance  
-   B) recursion  
-   C) encapsulation  
-   D) abstraction
+7. **If in multiple inheritance, class C inherits class B, and Class B inherits class A. In which sequence are their destructors called if an object of class C was declared?** *[nipu bhai mcq 84]*  
+   (a) \~C() then \~B() then \~A()  
+   (b) \~B() then \~C() then \~A()  
+   (c) \~A() then \~B() then \~C()  
+   (d) \~C() then \~A() then \~B()
 
-   answer: B — recursion  
-   explanation: Recursion is a general programming technique, not an OOP principle.
+8. **Which among the following function can be used to call default constructor implicitly in java?** *[nipu bhai mcq 84]*  
+   (a) this()  
+   (b) that()  
+   (c) super()  
+   (d) sub()
 
-9. **Which is not a feature of object-oriented programming?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*  
-   A) Inheritance  
-   B) Encapsulation  
-   C) Recursion  
-   D) Abstraction
+9. **Which constructor will be called from the object created in the code below?** *[nipu bhai mcq 84]*  
+   ```cpp
+   class A
+   {
+       int i;
+       A()
+       {
+           i=0; cout<<i;
+       }
+   ```
 
-   answer: C — Recursion  
-   explanation: Inheritance, encapsulation and abstraction are OOP features; recursion is not.
+   (a) Default constructor  
+   (b) Parameterized constructor  
+   (c) Compile time error  
+   (d) Run time error
 
-10. **Which one of the following is the core property of Object-Oriented Programming?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 259 (ET: N/A)]*  
-   A) Encapsulation, inheritance  
-   B) Encapsulation, Object  
-   C) polymorphism, overloading  
-   D) Encapsulation, polymorphism and inheritance
+10. **Choose the correct sequence of destructors being called for the following code.** *[nipu bhai mcq 85]*  
+   ```cpp
+   class A{ };
+   class B{ };
+   class C: public A, public B{ };
+   ```
 
-   answer: D — Encapsulation, polymorphism and inheritance  
-   explanation: These, together with abstraction, are the core properties of object-oriented programming.
+   (a) \~A(), \~B(), \~C()  
+   (b) \~B(), \~C(), \~A()  
+   (c) \~A(), \~C(), \~B()  
+   (d) \~C(), \~B(), \~A()
 
-11. **In object Oriented Programming, a property can be accessed from ________** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 260 (ET: N/A)]*  
-   A) Anywhere the project  
-   B) Only from its own class  
-   C) Parent class  
-   D) Child class
+11. **When is the destructor of a global object called?** *[nipu bhai mcq 85]*  
+   (a) Just before end of program  
+   (b) Just after end of program  
+   (c) With the end of program  
+   (d) Anytime when object is not needed
 
-   answer: B — Only from its own class  
-   explanation: Properties are normally declared private, so only the class's own methods can reach them directly; getters and setters expose them safely. 
+12. **If a class has all the private members, which specifier will be used for its implicit constructor?** *[nipu bhai mcq 85]*  
+   (a) Private  
+   (b) Public  
+   (c) Protected  
+   (d) Default
 
-## Encapsulation & Access Modifiers (7)
+## Exception Handling (12)
+
+1. **The statements that allows you to define a block of code to be tested for exceptions while it is being executed.** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
+   **Ans:** Try-catch
+
+   answer: try-catch  
+   explanation: The try block holds the code being watched and the catch block receives any exception it throws.
+
+2. **The ________ block used to execute a given set of the statement whether the exception is thrown or not.** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 171 (ET: N/A)]*  
+   a) try  
+   b) tryif  
+   c) finally  
+   d) thrown
+
+   answer: c — finally  
+   explanation: The finally block always runs, whether or not an exception occurred, so it is used for cleanup such as closing files.
+
+3. **Java uses a keyword ________ to preface a block of code that is likely to cause an error condition and ‘throw’ an exception.** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 171 (ET: N/A)]*  
+   a) throw  
+   b) catch  
+   c) finally  
+   d) try
+
+   answer: d — try  
+   explanation: Code that might fail is wrapped in try, and the matching catch handles the exception thrown from it.
+
+4. **Which of the following method(s) not included in InputStream class?** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 171 (ET: N/A)]*  
+   a) available()  
+   b) reset()  
+   c) flush()  
+   d) close()
+
+   answer: c — flush()  
+   explanation: flush() belongs to OutputStream since it pushes buffered data out; available(), reset() and close() are InputStream methods.
+
+5. **Which alternative can replace the throw statement in C++?** *[Combined Bank Senior Officer (IT) 2018 compact it 220 (ET: DU)]*  
+   A) for  
+   B) break  
+   C) return  
+   D) exit
+
+   answer: C — return  
+   explanation: Instead of throwing, a function can return an error status to the caller and let it decide what to do.
+
+6. **Why do you need to handle exceptions?** *[Combined Bank Senior Officer (IT) 2018 compact it 221 (ET: DU)]*  
+   A) To prevent abnormal termination of program  
+   B) To encourage exception prone program  
+   C) To avoid syntax errors  
+   D) To save memory
+
+   answer: A — To prevent abnormal termination of program  
+   explanation: Catching an exception lets the program recover or fail gracefully rather than crashing.
+
+7. **The catching of base class exception _______ in java.** *[nipu bhai mcq 84]*  
+   (a) After derived class is not allowed by compiler  
+   (b) Before derived class is not allowed by compiler  
+   (c) Before derived class is allowed  
+   (d) After derived class can't be done
+
+8. **To catch more than one exception in one catch block, how are the exceptions separated in the syntax?** *[nipu bhai mcq 84]*  
+   (a) Vertical bar  
+   (b) Hyphen  
+   (c) Plus  
+   (d) Modulus
+
+9. **Which among the following handles the undefined class in program?** *[nipu bhai mcq 84]*  
+   (a) ClassNotFound  
+   (b) NoClassException  
+   (c) ClassFoundException  
+   (d) ClassNotFoundException
+
+10. **What is an exception?** *[nipu bhai mcq 84]*  
+   (a) Problem arising during compile time  
+   (b) Problem arising during runtime  
+   (c) Problem in syntax  
+   (d) Problem in IDE
+
+11. **What are two exception classes in hierarchy of java exceptions class?** *[nipu bhai mcq 84]*  
+   (a) Runtime exceptions only  
+   (b) Compile time exceptions only  
+   (c) Runtime exceptions and other exceptions  
+   (d) Other exceptions
+
+12. **Which are the two blocks that are used to check error and handle the error?** *[nipu bhai mcq 84]*  
+   (a) Try and catch  
+   (b) Trying and catching  
+   (c) Do and while  
+   (d) TryDo and Check
+
+## Encapsulation & Access Modifiers (10)
 
 1. **Which of the following does NOT achieve encapsulation?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*  
    (a) Using private access specifier  
@@ -803,7 +1111,27 @@
    answer: D — encapsulation  
    explanation: Wrapping data and its methods together and hiding the internals is encapsulation.
 
-## Inheritance (6)
+8. **Encapsulation object oriented programming এর বৈশিষ্ট্য রক্ষা করে?** *[BPSC-AP-2020 nipu bhai mcq 123]*  
+   (a) Inheritance  
+   (b) Abstraction  
+   (c) Polymorphism  
+   (d) Overloading
+
+   answer: b — Abstraction
+
+9. **Data hiding in OOP is achieved using:** *[nipu bhai mcq 83]*  
+   (a) Inheritance  
+   (b) Encapsulation  
+   (c) Polymorphism  
+   (d) Abstraction
+
+10. **How many private member functions are allowed in a class?** *[nipu bhai mcq 86]*  
+   (a) Only 1  
+   (b) Only 7  
+   (c) Only 255  
+   (d) As many as required
+
+## Inheritance (8)
 
 1. **When a class serves as base class for many derived classes, the situation is called-** *[NPCBL Executive Trainee (Software) 2023 compact it 39 (ET: N/A)]*  
    a) Polymorphism  
@@ -856,111 +1184,14 @@
    answer: C — Using scope resolution operator  
    explanation: Base::method() names the version in the base class explicitly, bypassing the override.
 
-## Constructors & Destructors (6)
+7. **In OOP, the mechanism of deriving a new class from an existing one is called:** *[nipu bhai mcq 84]*  
+   (a) Polymorphism  
+   (b) Abstraction  
+   (c) Inheritance  
+   (d) Encapsulation
 
-1. **Which of the following is true regarding a constructor in Object Oriented Programming?** *[NPCBL Executive Trainee (Software) 2023 compact it 40 (ET: N/A)]*  
-   a) May consist of a return type  
-   b) Does not consist of any return type  
-   c) has some return type  
-   d) None of the above
-
-   answer: b — Does not consist of any return type  
-   explanation: A constructor has no return type at all, not even void, because its job is to initialise the object.
-
-2. **A constructor is a special type of-** *[BPSC Assistant Maintenance Engineer 2019 compact it 192 (ET: N/A)]*  
-   (a) Class  
-   (b) Field  
-   (c) Method  
-   (d) Property
-
-   answer: c — Method  
-   explanation: A constructor is a special method that shares the class name and runs automatically when an object is created.
-
-3. **Which part of a class is invoked when an object is initialized in java?** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 239 (ET: N/A)]*  
-   A) constructor  
-   B) fields  
-   C) methods  
-   D) class
-
-   answer: A — constructor  
-   explanation: new allocates the object and then calls the constructor to initialise its fields.
-
-4. **Which operator is used to declare the destructor in C++?** *[Combined Bank Senior Officer (IT) 2018 compact it 220 (ET: DU)]*  
-   A) #  
-   B) ~  
-   C) @  
-   D) $
-
-   answer: B — ~  
-   explanation: A destructor is written as ~ClassName().
-
-5. **Object being passed to a copy constructor-** *[Combined Bank Senior Officer (IT) 2018 compact it 221 (ET: DU)]*  
-   A) Must be passed by reference  
-   B) Must not be mentioned in parameter list  
-   C) Must be passed with integer type  
-   D) Must be passed by value
-
-   answer: A — Must be passed by reference  
-   explanation: Passing by value would itself call the copy constructor, causing infinite recursion, so the parameter must be a (const) reference.
-
-6. **Does constructor overloading include different return types for constructors to be overloaded?** *[Combined Bank Senior Officer (IT) 2018 compact it 221 (ET: DU)]*  
-   A) Yes, if return types are different, signature becomes different  
-   B) Yes, because return types can differentiate two functions  
-   C) No, return type can't differentiate two functions  
-   D) No, constructors don't have any return type
-
-   answer: D — No, constructors don't have any return type  
-   explanation: Constructors are overloaded by differing parameter lists only, since they have no return type to differ in.
-
-## Exception Handling (6)
-
-1. **The statements that allows you to define a block of code to be tested for exceptions while it is being executed.** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
-   **Ans:** Try-catch
-
-   answer: try-catch  
-   explanation: The try block holds the code being watched and the catch block receives any exception it throws.
-
-2. **The ________ block used to execute a given set of the statement whether the exception is thrown or not.** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 171 (ET: N/A)]*  
-   a) try  
-   b) tryif  
-   c) finally  
-   d) thrown
-
-   answer: c — finally  
-   explanation: The finally block always runs, whether or not an exception occurred, so it is used for cleanup such as closing files.
-
-3. **Java uses a keyword ________ to preface a block of code that is likely to cause an error condition and ‘throw’ an exception.** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 171 (ET: N/A)]*  
-   a) throw  
-   b) catch  
-   c) finally  
-   d) try
-
-   answer: d — try  
-   explanation: Code that might fail is wrapped in try, and the matching catch handles the exception thrown from it.
-
-4. **Which of the following method(s) not included in InputStream class?** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 171 (ET: N/A)]*  
-   a) available()  
-   b) reset()  
-   c) flush()  
-   d) close()
-
-   answer: c — flush()  
-   explanation: flush() belongs to OutputStream since it pushes buffered data out; available(), reset() and close() are InputStream methods.
-
-5. **Which alternative can replace the throw statement in C++?** *[Combined Bank Senior Officer (IT) 2018 compact it 220 (ET: DU)]*  
-   A) for  
-   B) break  
-   C) return  
-   D) exit
-
-   answer: C — return  
-   explanation: Instead of throwing, a function can return an error status to the caller and let it decide what to do.
-
-6. **Why do you need to handle exceptions?** *[Combined Bank Senior Officer (IT) 2018 compact it 221 (ET: DU)]*  
-   A) To prevent abnormal termination of program  
-   B) To encourage exception prone program  
-   C) To avoid syntax errors  
-   D) To save memory
-
-   answer: A — To prevent abnormal termination of program  
-   explanation: Catching an exception lets the program recover or fail gracefully rather than crashing.
+8. **Which among the following can restrict class members to get inherited?** *[nipu bhai mcq 85]*  
+   (a) Private  
+   (b) Protected  
+   (c) Public  
+   (d) All three
