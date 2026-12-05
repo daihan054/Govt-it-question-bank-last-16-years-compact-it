@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCQ Exam Tracker</title>
+<script src="common.js"></script>
+<script>document.write('<style>'+BASE_CSS+'</style>')</script>
+<style>
+main{max-width:1000px;margin:0 auto;padding:16px 12px 40px}h1{font-size:1.4rem;margin:8px 0 14px}h2{font-size:1.05rem;margin:0 0 10px}
+.sec{margin-top:14px}table{border-collapse:collapse;width:100%}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:.92rem;vertical-align:top}
+.exams{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{text-align:center}.stat b{display:block;font-size:1.5rem}
+.bar{height:9px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%}
+.scroll{overflow-x:auto}svg text{fill:var(--mut);font-size:11px}
+</style></head><body><main>
+<h1>📝 MCQ Exam Tracker</h1>
+<div id="msg"></div>
+<div class="card sec"><h2>Exams</h2><div class="exams" id="exams"></div></div>
+<div id="stats"></div>
+<script>
+const $ = id => document.getElementById(id);
+let exams = [], results = [], examFull = {};
+async function load() {
+  try {
+    exams = await getJSON('exams/index.json');
+    results = await getJSON('/api/results');
+  } catch (e) {
+    $('msg').innerHTML = `<div class="card" style="border-color:var(--warn)"><b>Server not running.</b> Run <code>python serve.py</code> inside the <code>mcq-exam</code> folder and open <code>http://localhost:8000</code>.
+      <br><span class="muted">Offline: load saved result files here to see the dashboard</span> <input type="file" multiple accept=".json" id="pick"></div>`;
+    $('pick').onchange = async ev => { results = []; for (const f of ev.target.files) { try { const d = JSON.parse(await f.text()); d.file = f.name; results.push(d); } catch (_) {} } draw(); };
+  }
+  for (const e of exams) { try { examFull[e.id] = await getJSON('exams/' + e.id + '.json'); } catch (_) {} }
+  draw();
+}
+function draw() {
+  results.sort((a, b) => a.submitted_at < b.submitted_at ? -1 : 1);
+  $('exams').innerHTML = exams.length ? exams.map(e => {
+    const rs = results.filter(r => r.exam_id === e.id), last = rs[rs.length - 1], best = rs.length ? Math.max(...rs.map(r => r.score)) : null;
+    return `<div class="card"><b>${esc(e.title)}</b><div class="muted" style="font-size:.85rem">${esc(e.post)}</div>
+      <div style="margin:8px 0" class="muted">${e.total} Qs · ${e.duration_min} min · ${e.marks.wrong} negative</div>
+      <div>${rs.length ? `Attempts: <b>${rs.length}</b> · Last: <b>${last.score}</b>/${last.max_score} · Best: <b>${best}</b>` : '<span class="muted">Not attempted yet</span>'}</div>
+      <p style="margin-bottom:0"><a class="btn pri" href="exam.html?exam=${encodeURIComponent(e.id)}">${rs.length ? 'Retake' : 'Start'}</a></p></div>`;
+  }).join('') : '<span class="muted">No exams found in exams/</span>';
+  if (!results.length) { $('stats').innerHTML = '<div class="card sec muted">No attempts yet — take an exam and your progress will appear here.</div>'; return; }
+  const n = results.length, avg = r2(results.reduce((s, r) => s + r.score / r.max_score * 100, 0) / n);
+  const best = Math.max(...results.map(r => r.score / r.max_score * 100)), last = results[n - 1];
+  let html = `<div class="card sec"><h2>Overview</h2><div class="grid4">
+    <div class="stat"><b>${n}</b><span class="muted">Attempts</span></div>
+    <div class="stat"><b>${avg}%</b><span class="muted">Average score</span></div>
+    <div class="stat"><b>${r2(best)}%</b><span class="muted">Best score</span></div>
+    <div class="stat"><b>${r2(last.score / last.max_score * 100)}%</b><span class="muted">Latest score</span></div></div>
+    <div class="scroll" style="margin-top:10px">${trend()}</div></div>`;
+  // topic accuracy across all attempts
+  const T = {};
+  results.forEach(r => Object.entries(r.topics || {}).forEach(([t, v]) => { T[t] = T[t] || {c: 0, w: 0, s: 0}; T[t].c += v.correct; T[t].w += v.wrong; T[t].s += v.skipped; }));
+  const trows = Object.entries(T).map(([t, v]) => ({t, n: v.c + v.w + v.s, acc: Math.round(v.c / (v.c + v.w + v.s) * 100), w: v.w, s: v.s}))
+    .sort((a, b) => a.acc - b.acc).map(x => `<tr><td>${esc(x.t)}</td><td>${x.n}</td><td style="width:45%"><div class="bar"><i style="width:${x.acc}%;background:${x.acc < 50 ? 'var(--bad)' : x.acc < 75 ? 'var(--warn)' : 'var(--ok)'}"></i></div></td><td>${x.acc}%</td><td class="muted">${x.w} wrong · ${x.s} skipped</td></tr>`).join('');
+  html += `<div class="card sec"><h2>Topic-wise accuracy (all attempts, weakest first)</h2><div class="scroll"><table><tr><th>Topic</th><th>Qs</th><th></th><th>Acc.</th><th></th></tr>${trows}</table></div></div>`;
+  // repeatedly wrong questions
+  const W = {};
+  results.forEach(r => (r.answers || []).forEach(a => { if (a.status === 'wrong') { W[a.id] = W[a.id] || {n: 0, exam: r.exam_id}; W[a.id].n++; } }));
+  const wl = Object.entries(W).sort((a, b) => b[1].n - a[1].n).slice(0, 15).map(([id, v]) => {
+    const q = (examFull[v.exam] ? examFull[v.exam].questions : []).find(x => x.id === id); if (!q) return '';
+    return `<tr><td>${v.n}×</td><td>${esc(q.text.split('\n')[0].slice(0, 120))}</td><td class="muted">${esc(q.topic)}</td><td>${inline(q.options[q.answer])}</td></tr>`; }).join('');
+  if (wl) html += `<div class="card sec"><h2>Questions you got wrong (most often first)</h2><div class="scroll"><table><tr><th></th><th>Question</th><th>Topic</th><th>Correct answer</th></tr>${wl}</table></div></div>`;
+  // attempts
+  const arows = results.slice().reverse().map(r => `<tr><td>${esc(new Date(r.submitted_at).toLocaleString())}</td><td>${esc(r.exam_title)}</td><td><b>${r.score}</b> / ${r.max_score}</td>
+    <td>${r.correct}/${r.wrong}/${r.skipped}</td><td>${fmtTime(r.time_used_sec)}</td><td>${r.file ? `<a href="exam.html?review=${encodeURIComponent(r.file)}">Review</a>` : ''}</td></tr>`).join('');
+  html += `<div class="card sec"><h2>All attempts</h2><div class="scroll"><table><tr><th>When</th><th>Exam</th><th>Score</th><th>✔/✘/–</th><th>Time</th><th></th></tr>${arows}</table></div></div>`;
+  $('stats').innerHTML = html;
+}
+function trend() {
+  const W = Math.max(360, results.length * 70), H = 150, p = 28;
+  const pts = results.map((r, i) => [p + (results.length === 1 ? (W - 2 * p) / 2 : i * (W - 2 * p) / (results.length - 1)), H - p - Math.max(0, r.score / r.max_score * 100) / 100 * (H - 2 * p), r]);
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    ${[0, 50, 100].map(v => { const y = H - p - v / 100 * (H - 2 * p); return `<line x1="${p}" x2="${W - 8}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="2" y="${y + 4}">${v}%</text>`; }).join('')}
+    <polyline fill="none" stroke="var(--pri)" stroke-width="2" points="${pts.map(q => q[0] + ',' + q[1]).join(' ')}"/>
+    ${pts.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="var(--pri)"><title>${esc(q[2].exam_title)}: ${q[2].score}/${q[2].max_score}</title></circle><text x="${q[0] - 10}" y="${H - 8}">#${results.indexOf(q[2]) + 1}</text>`).join('')}</svg>`;
+}
+load();
+</script></main></body></html>
