@@ -1,20 +1,20 @@
 <!-- TOC START -->
-**Table of Contents** — 9 subtopics · 170 questions
+**Table of Contents** — 9 subtopics · 205 questions
 
-- [CPU & Registers (54)](#cpu--registers-54)
-  - [CPU Architecture, ALU & Registers (34)](#cpu-architecture-alu--registers-34)
-  - [Bus Architecture & Interfaces (13)](#bus-architecture--interfaces-13)
+- [CPU & Registers (59)](#cpu--registers-59)
+  - [CPU Architecture, ALU & Registers (38)](#cpu-architecture-alu--registers-38)
+  - [Bus Architecture & Interfaces (14)](#bus-architecture--interfaces-14)
   - [Processor Generations & RISC vs CISC (7)](#processor-generations--risc-vs-cisc-7)
-- [Memory Hierarchy (37)](#memory-hierarchy-37)
-  - [Memory Hierarchy (34)](#memory-hierarchy-34)
+- [Memory Hierarchy (58)](#memory-hierarchy-58)
+  - [Memory Hierarchy (55)](#memory-hierarchy-55)
   - [Off-topic / Misplaced Questions (3)](#off-topic--misplaced-questions-3)
-- [Addressing Modes & Instruction Formats (18)](#addressing-modes--instruction-formats-18)
-- [Pipelining & Hazards (16)](#pipelining--hazards-16)
-- [Secondary Storage (HDD & Disk Organization) (13)](#secondary-storage-hdd--disk-organization-13)
-  - [Secondary Storage (HDD & Disk Organization) (12)](#secondary-storage-hdd--disk-organization-12)
+- [Addressing Modes & Instruction Formats (19)](#addressing-modes--instruction-formats-19)
+- [Secondary Storage (HDD & Disk Organization) (17)](#secondary-storage-hdd--disk-organization-17)
+  - [Secondary Storage (HDD & Disk Organization) (16)](#secondary-storage-hdd--disk-organization-16)
   - [Off-topic / Misplaced Questions (1)](#off-topic--misplaced-questions-1)
-- [Control Unit & Microprogramming (12)](#control-unit--microprogramming-12)
-- [Interrupts & I/O (9)](#interrupts--io-9)
+- [Pipelining & Hazards (16)](#pipelining--hazards-16)
+- [Control Unit & Microprogramming (13)](#control-unit--microprogramming-13)
+- [Interrupts & I/O (12)](#interrupts--io-12)
 - [RAID & Storage Architecture (7)](#raid--storage-architecture-7)
 - [Assembly Language & Machine Code (4)](#assembly-language--machine-code-4)
 
@@ -22,9 +22,9 @@
 
 ---
 
-## CPU & Registers (54)
+## CPU & Registers (59)
 
-### CPU Architecture, ALU & Registers (34)
+### CPU Architecture, ALU & Registers (38)
 
 1. **Which of the following is temporary storage used to hold data that is used for arithmetic and logical operations and storing its results?** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*  
    (a) ALU  
@@ -234,7 +234,31 @@
    (c) CPU  
    (d) I/O device
 
-### Bus Architecture & Interfaces (13)
+35. **Which of the following serves as a bridge between hardware and software?** *[nipu bhai mcq 236]*  
+   (a) Computer organization  
+   (b) Computer architecture  
+   (c) Computer Network  
+   (d) None
+
+36. **In a Von Neumann architecture, where are the data and instructions stored?** *[nipu bhai mcq 237]*  
+   (a) CPU  
+   (b) Cache  
+   (c) Main memory  
+   (d) Registers
+
+37. **Which of the following is the correct order of the CPU components that process data?** *[nipu bhai mcq 243]*  
+   (a) CU → ALU → Register  
+   (b) ALU → CU → Register  
+   (c) Register → CU → ALU  
+   (d) Register → ALU → CU
+
+38. **Which register in a CPU holds the result of an arithmetic or logical operation?** *[nipu bhai mcq 246]*  
+   (a) Memory Address Register (MAR)  
+   (b) Accumulator (AC)  
+   (c) Program Counter (PC)  
+   (d) Instruction Register (IR)
+
+### Bus Architecture & Interfaces (14)
 
 1. **The address bus flow in——** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 128 (ET: N/A)]*  
    a) Unidirectional  
@@ -314,6 +338,12 @@
    (c) High impedance  
    (d) (a) and (c) both
 
+14. **The read/write line** *[nipu bhai mcq 244]*  
+   (a) Belongs to the data bus  
+   (b) Belongs to the control bus  
+   (c) Belongs to the address bus  
+   (d) CPU bus
+
 ### Processor Generations & RISC vs CISC (7)
 
 1. **Which one is the 7$^{th}$ Generation intel processor?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 158 (ET: N/A)]*  
@@ -358,9 +388,9 @@
    (c) SIMD  
    (d) SISD
 
-## Memory Hierarchy (37)
+## Memory Hierarchy (58)
 
-### Memory Hierarchy (34)
+### Memory Hierarchy (55)
 
 1. **Considering computer memory speed, which one is correct order from highest to lowest?** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*  
    (a) RAM>Cache>Register SSD HDD  
@@ -482,7 +512,7 @@
    c. DRAM  
    d. Cache
 
-21. **Which of the following terms is the most closely related to main memory?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 240 (ET: N/A)]*  
+21. **Which of the following terms is the most closely related to main memory?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 240 (ET: N/A)], [BB(IT)2016 nipu bhai mcq 237]*  
    A) Non-volatile  
    B) Permanent  
    C) Control unit  
@@ -524,7 +554,7 @@
    C) ECC RAM  
    D) VRAM
 
-28. **Which type of memory is commonly used to store firmware such as the BIOS?** *[Ofc IT-2026 nipu bhai mcq 264]*  
+28. **Which type of memory is commonly used to store firmware such as the BIOS?** *[Ofc IT-2026 nipu bhai mcq 264], [Ofc IT-26 nipu bhai mcq 243]*  
    (a) RAM  
    (b) Cache  
    (c) ROM  
@@ -566,6 +596,132 @@
    (c) It can be rewritten at high speed and used as CPU cache.  
    (d) Its entire content is erased by ultraviolet light.
 
+35. **Non-volatility is an important advantage of** *[nipu bhai mcq 224]*  
+   (a) CCD's  
+   (b) RAM  
+   (c) PROM  
+   (d) EPROM
+
+36. **Which of the following memory medium is not used as main memory system?** *[nipu bhai mcq 224]*  
+   (a) Magnetic core  
+   (b) Semiconductor  
+   (c) Magnetic tape  
+   (d) Both (a) and (c)
+
+37. **EE-ROM is** *[nipu bhai mcq 224]*  
+   (a) Electrically erasable  
+   (b) Easily erasable  
+   (c) Non-erasable  
+   (d) Effective erasable
+
+38. **EPROM consist of** *[nipu bhai mcq 224]*  
+   (a) Bipolar transistors  
+   (b) MOSFETs  
+   (c) UJTS  
+   (d) Diodes
+
+39. **Which of the following memories has the shortest access time?** *[nipu bhai mcq 224]*  
+   (a) Cache memory  
+   (b) Magnetic bubble  
+   (c) Magnetic core memory  
+   (d) RAM
+
+40. **Semiconductor memory is** *[nipu bhai mcq 225]*  
+   (a) Somewhat slower than magnetic core memory  
+   (b) A volatile memory  
+   (c) Somewhat larger than the magnetic core memory  
+   (d) None of these
+
+41. **Which one can be used for read?** *[BREB(AJE)-2019 nipu bhai mcq 237]*  
+   (a) RAM  
+   (b) ROM  
+   (c) Both a & b  
+   (d) none
+
+42. **Which storage device generally provides the fastest data access?** *[Ofc IT-2026 nipu bhai mcq 243]*  
+   (a) DVD  
+   (b) HDD  
+   (c) SSD  
+   (d) USB Flash Drive
+
+43. **What is the primary purpose of a cache memory?** *[nipu bhai mcq 243]*  
+   (a) Store large amounts of data  
+   (b) Store frequently accessed data to speed up processing  
+   (c) Store programs  
+   (d) Store permanent data
+
+44. **Cache memory** *[nipu bhai mcq 244]*  
+   (a) Has greater capacity than RAM  
+   (b) Is faster to access than CPU registers  
+   (c) is permanent storage  
+   (d) Faster to access than RAM
+
+45. **Which of the following lists memory types from highest to lowest access speed?** *[nipu bhai mcq 244]*  
+   (a) Secondary storage, main memory, cache, registers  
+   (b) Registers, cache, secondary storage, main memory  
+   (c) Registers, cache, main memory, secondary storage  
+   (d) Cache, registers, main memory, secondary storage
+
+46. **Which of the following statements is false about dynamic RAM?** *[nipu bhai mcq 244]*  
+   (a) Power consumption of dynamic RAMS is more than that of static RAMS.  
+   (b) Gate density of dynamic RAMs is higher than that of static RAMS.  
+   (c) Dynamic RAMs require a memory refresh cycle after each memory read cycle.  
+   (d) Main memory of a general purpose computer system is usually built using dynamic RAMs.
+
+47. **More than one words are put in one cache block to** *[nipu bhai mcq 244]*  
+   (a) exploit the temporal locality of reference in a program  
+   (b) exploit the spatial locality of reference in program  
+   (c) reduce the miss penalty  
+   (d) None of the above
+
+48. **Which of the following is not a form of main memory?** *[nipu bhai mcq 245]*  
+   (a) Instruction cache  
+   (b) Instruction register  
+   (c) Instruction opcode  
+   (d) Translation look-aside buffer
+
+49. **A 32-bit address bus allows access to a memory of capacity** *[nipu bhai mcq 245]*  
+   (a) 64 MB  
+   (b) 16 MB  
+   (c) 1 GB  
+   (d) 4 GB
+
+50. **Cache memory enhances** *[nipu bhai mcq 245]*  
+   (a) Memory capacity  
+   (b) Memory access time  
+   (c) Effective memory access time  
+   (d) Secondary storage access time
+
+51. **Which of the following statements is false with regard to fully associative and direct mapped cache organizations?** *[nipu bhai mcq 245]*  
+   (a) Direct mapped caches do not need a cache block replacement policy, whereas fully associative caches do.  
+   (b) In a fully associative cache, the full address is stored alongside the data block.  
+   (c) A direct mapped cache is organized according to an 'index', and the 'tag' part of the memory address is stored alongside the data block.  
+   (d) Direct mapped caches may produce more misses if programs refer to memory words that occupy a single tag value.
+
+52. **The minimum time delay between the initiations of two independent memory operations is called** *[nipu bhai mcq 246]*  
+   (a) Access time  
+   (b) Cycle time  
+   (c) Transfer rate  
+   (d) Latency time
+
+53. **A computer system has 4 K-word cache organized in a block-set-associative manner, with 4 blocks per set, 64 words per block. Memory is word addressable. The number of bits in the SET and WORD fields of the main memory address format is** *[nipu bhai mcq 246]*  
+   (a) 15, 4  
+   (b) 6, 4  
+   (c) 7, 6  
+   (d) 4, 6
+
+54. **According to temporal locality, processes are likely to reference pages that ——** *[nipu bhai mcq 246]*  
+   (a) Have been referenced recently  
+   (b) Are located at address near recently referenced pages in memory  
+   (c) Have been preloaded into memory  
+   (d) None of these
+
+55. **In caching system, the memory reference made in any short time interval tend to use only a small fraction of the total memory is called ——** *[nipu bhai mcq 246]*  
+   (a) Checker boarding  
+   (b) Locality principle  
+   (c) Memory interleaving  
+   (d) None of these
+
 ### Off-topic / Misplaced Questions (3)
 
 1. **What is the typical speed of USB version 3.0?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 102 (ET: N/A)]*  
@@ -574,7 +730,7 @@
    (c) 6Gbps  
    (d) Both a and b
 
-2. **How many core/threads does the Intel Core i7-9700K processor have?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 107 (ET: N/A)]*  
+2. **How many core/threads does the Intel Core i7-9700K processor have?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 107 (ET: N/A)], [nipu bhai mcq 236]*  
    (a) 6/12  
    (b) 4/8  
    (c) 8/8  
@@ -586,7 +742,7 @@
    (c) General Utility Interface  
    (d) Graphical Unit Interconnection
 
-## Addressing Modes & Instruction Formats (18)
+## Addressing Modes & Instruction Formats (19)
 
 1. **Which of the following instructions required 1-address space?** *[nipu bhai mcq 251]*  
    (a) 2050  
@@ -742,6 +898,120 @@
    (c) Indirect  
    (d) Sequential
 
+19. **Consider an (n + k) bit instruction with a k-bit opcode and single n-bit address. Then this instruction allow —— operations and —— addressable memory cells.** *[nipu bhai mcq 247]*  
+   (a) 2$^k$ . 2$^{n+k}$  
+   (b) 2$^{n+k}$, 2$^{n+k}$  
+   (c) 2$^k$.2$^n$  
+   (d) 2$^{n+k}$, 2$^{n+1}$
+
+## Secondary Storage (HDD & Disk Organization) (17)
+
+### Secondary Storage (HDD & Disk Organization) (16)
+
+1. **A hard disk is divided into tracks which are further subdivided into ______** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*  
+   (a) Vectors  
+   (b) Clusters  
+   (c) Sectors  
+   (d) None of the above
+
+2. **Consider a magnetic disk packed with 32 surfaces. Each surface is divided into 128 tracks while 256 sectors per track. If the size of a sector is 1024 bytes, then what is the total capacity of the disk?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*  
+   a) 2³⁰ bytes  
+   b) 2³³ bytes  
+   c) 2²⁷ bytes  
+   d) 2²⁰ bytes
+
+3. **DVD এর চেয়ে বেশী Data store করা যায় কোনটিতে?** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*  
+   (a) CD Rom  
+   (b) Floppy  
+   (c) Blue Ray disk  
+   (d) Red Ray disk
+
+4. **Which of the following is major part of time taken when accessing data on the disk?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*  
+   A) Settle time  
+   B) Rotational delay  
+   C) Waiting time  
+   D) Seek time
+
+5. **Place where large amount of data is stored outside central processing unit is called** *[Probashi Kallyan Bank Assistant Programmer: 2019 compact it 215 (ET: AUST)]*  
+   A) Peripherals  
+   B) Control unit  
+   C) AI unit  
+   D) Backing store
+
+6. **Which are not performance characteristics of hard disk?** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 239 (ET: N/A)]*  
+   A) data transfer time  
+   B) response time  
+   C) power consumption  
+   D) shelf life
+
+7. **Before a disk can be used to store data, it must be-** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*  
+   A) Formatted  
+   B) Reformatted  
+   C) Addressed  
+   D) None
+
+8. **Which technology is used in Compact disks?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*  
+   A) Mechanical  
+   B) Electrical  
+   C) Electromagnetic  
+   D) Laser
+
+9. **Which of the following is a storage device?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*  
+   A) Tape  
+   B) Hard Disk  
+   C) Floppy Disk  
+   D) All of them
+
+10. **What does the disk drive of computer do?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 242 (ET: N/A)]*  
+   A) Rotate the Disk  
+   B) Read the disk  
+   C) Load a program form the disk into the memory  
+   D) Both B and C
+
+11. **Which of the items below are considered removable storage media?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 242 (ET: N/A)]*  
+   A) Removable hard disk cartridges  
+   B) (Magneto-optical) disk  
+   C) Flexible disks cartridges  
+   D) All of them
+
+12. **A hard disk is divided into tracks which are further subdivided into ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*  
+   a. Clusters  
+   b. Sectors  
+   c. Vectors  
+   d. Heads
+
+13. **In magnetic disks, data is organized on the platter in a concentric sets of rings called** *[nipu bhai mcq 224]*  
+   (a) Sector  
+   (b) Track  
+   (c) Head  
+   (d) Block
+
+14. **Which of the following is not a magnetic memory?** *[nipu bhai mcq 225]*  
+   (a) Core  
+   (b) Disk  
+   (c) Flip-flop  
+   (d) Tape
+
+15. **SSDs are more durable than HDDs in extreme and harsh environments because** *[SO(IT)- 21 nipu bhai mcq 243]*  
+   (a) They don't have actuator arms  
+   (b) They use fast Electronic Memory  
+   (c) They do not use 0/1 as a data storage unit which is prone to crash  
+   (d) All of the above statements are true
+
+16. **Which interface is primarily used to connect an internal HDD or SSD to the motherboard?** *[Ofc IT-2026 nipu bhai mcq 244]*  
+   (a) USB  
+   (b) HDMI  
+   (c) SATA  
+   (d) VGA
+
+### Off-topic / Misplaced Questions (1)
+
+1. **Which of the following is used for manufacturing chips?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*  
+   A) Control bus  
+   B) Control unit  
+   C) Parity unit  
+   D) Semiconductor
+
 ## Pipelining & Hazards (16)
 
 1. **Pipelining improves CPU performance due to** *[nipu bhai mcq 260]*  
@@ -840,91 +1110,7 @@
    (c) branch prediction  
    (d) data forwarding
 
-## Secondary Storage (HDD & Disk Organization) (13)
-
-### Secondary Storage (HDD & Disk Organization) (12)
-
-1. **A hard disk is divided into tracks which are further subdivided into ______** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*  
-   (a) Vectors  
-   (b) Clusters  
-   (c) Sectors  
-   (d) None of the above
-
-2. **Consider a magnetic disk packed with 32 surfaces. Each surface is divided into 128 tracks while 256 sectors per track. If the size of a sector is 1024 bytes, then what is the total capacity of the disk?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*  
-   a) 2³⁰ bytes  
-   b) 2³³ bytes  
-   c) 2²⁷ bytes  
-   d) 2²⁰ bytes
-
-3. **DVD এর চেয়ে বেশী Data store করা যায় কোনটিতে?** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*  
-   (a) CD Rom  
-   (b) Floppy  
-   (c) Blue Ray disk  
-   (d) Red Ray disk
-
-4. **Which of the following is major part of time taken when accessing data on the disk?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*  
-   A) Settle time  
-   B) Rotational delay  
-   C) Waiting time  
-   D) Seek time
-
-5. **Place where large amount of data is stored outside central processing unit is called** *[Probashi Kallyan Bank Assistant Programmer: 2019 compact it 215 (ET: AUST)]*  
-   A) Peripherals  
-   B) Control unit  
-   C) AI unit  
-   D) Backing store
-
-6. **Which are not performance characteristics of hard disk?** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 239 (ET: N/A)]*  
-   A) data transfer time  
-   B) response time  
-   C) power consumption  
-   D) shelf life
-
-7. **Before a disk can be used to store data, it must be-** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*  
-   A) Formatted  
-   B) Reformatted  
-   C) Addressed  
-   D) None
-
-8. **Which technology is used in Compact disks?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*  
-   A) Mechanical  
-   B) Electrical  
-   C) Electromagnetic  
-   D) Laser
-
-9. **Which of the following is a storage device?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*  
-   A) Tape  
-   B) Hard Disk  
-   C) Floppy Disk  
-   D) All of them
-
-10. **What does the disk drive of computer do?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 242 (ET: N/A)]*  
-   A) Rotate the Disk  
-   B) Read the disk  
-   C) Load a program form the disk into the memory  
-   D) Both B and C
-
-11. **Which of the items below are considered removable storage media?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 242 (ET: N/A)]*  
-   A) Removable hard disk cartridges  
-   B) (Magneto-optical) disk  
-   C) Flexible disks cartridges  
-   D) All of them
-
-12. **A hard disk is divided into tracks which are further subdivided into ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*  
-   a. Clusters  
-   b. Sectors  
-   c. Vectors  
-   d. Heads
-
-### Off-topic / Misplaced Questions (1)
-
-1. **Which of the following is used for manufacturing chips?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*  
-   A) Control bus  
-   B) Control unit  
-   C) Parity unit  
-   D) Semiconductor
-
-## Control Unit & Microprogramming (12)
+## Control Unit & Microprogramming (13)
 
 1. **Programming that actually controls the path of the data within the computer is called** *[nipu bhai mcq 256]*  
    (a) micro programming  
@@ -1009,7 +1195,13 @@
    (c) Microprogrammed CPU  
    (d) Microprogrammed counter
 
-## Interrupts & I/O (9)
+13. **The program controllers for digital computers work** *[nipu bhai mcq 225]*  
+   (a) Synchronously  
+   (b) Asynchronously  
+   (c) At random  
+   (d) Progressively
+
+## Interrupts & I/O (12)
 
 1. **In case of vectored interrupt, interrupt vector means** *[nipu bhai mcq 252]*  
    (a) The branch information from the source which interrupts the system  
@@ -1083,6 +1275,24 @@
    (b) 96%  
    (c) 4%  
    (d) 2%
+
+10. **What is signified by the term Direct Memory Access (DMA) ?** *[nipu bhai mcq 245]*  
+   (a) A less efficient I/O mechanism than interrupts for single byte transfer operations.  
+   (b) A class of multiprocessor computers.  
+   (c) A mechanism used by the I/O system to bypass the memory management functions of an operating system.  
+   (d) A more efficient I/O mechanism than 'programmed I/O' for single byte transfer operations.
+
+11. **Which one is required while establishing the communication link between CPU and peripherals?** *[nipu bhai mcq 245]*  
+   (a) Synchronization mechanism  
+   (b) Conversion of signal values  
+   (c) Operating modes  
+   (d) All of these
+
+12. **Which one is not a type of I/O channel?** *[nipu bhai mcq 246]*  
+   (a) Multiplexer  
+   (b) Selector  
+   (c) Block-multiplexer  
+   (d) None of these
 
 ## RAID & Storage Architecture (7)
 

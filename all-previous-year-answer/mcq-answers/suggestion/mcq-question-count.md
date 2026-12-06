@@ -1,11 +1,11 @@
 # MCQ Question Count (Last 16 Years)
 
 Category and subcategory wise question count from every mcq paper in the [`mcq/`](../) folder.
-Sorted by count, highest first. Total **4064** questions.
+Sorted by count, highest first. Total **4301** questions.
 
 ## IT questions
 
-Total: **2542** questions.
+Total: **2779** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
@@ -43,6 +43,17 @@ Total: **2542** questions.
 | | Graphs & Graph Theory | 17 |
 | | Data Structures & Algorithms | 12 |
 | | Priority Queue & Heap | 12 |
+| **Digital Logic Design (DLD)** | **— all subcategories —** | **279** |
+| | Number Systems & Binary Arithmetic | 89 |
+| | Boolean Algebra & Simplification | 43 |
+| | Logic Gates & Universal Gates | 38 |
+| | Sequential Circuits (Flip-Flops) | 34 |
+| | Counters & Shift Registers | 18 |
+| | Binary Codes (BCD, Gray, Excess-3) | 13 |
+| | Digital Logic & Number Systems | 12 |
+| | Logic Families & Digital ICs | 12 |
+| | Combinational Circuits (MUX, Decoder) | 11 |
+| | Adders & Arithmetic Circuits | 9 |
 | **Algorithm** | **— all subcategories —** | **239** |
 | | Sorting Algorithms | 58 |
 | | Graph Algorithms | 50 |
@@ -69,23 +80,23 @@ Total: **2542** questions.
 | | Database Connectivity (JDBC/ODBC) | 5 |
 | | Concurrency Control & Locking | 5 |
 | | SQL Joins | 2 |
-| **Computer Fundamentals** | **— all subcategories —** | **188** |
-| | Hardware Components & Peripherals | 82 |
+| **Microprocessor & Computer Architecture** | **— all subcategories —** | **205** |
+| | CPU & Registers | 59 |
+| | Memory Hierarchy | 58 |
+| | Addressing Modes & Instruction Formats | 19 |
+| | Secondary Storage (HDD & Disk Organization) | 17 |
+| | Pipelining & Hazards | 16 |
+| | Control Unit & Microprogramming | 13 |
+| | Interrupts & I/O | 12 |
+| | RAID & Storage Architecture | 7 |
+| | Assembly Language & Machine Code | 4 |
+| **Computer Fundamentals** | **— all subcategories —** | **192** |
+| | Hardware Components & Peripherals | 83 |
 | | Software Types & Classification | 40 |
-| | Computer Fundamentals & Generations | 30 |
+| | Computer Fundamentals & Generations | 33 |
 | | ICT & Emerging Technology | 17 |
 | | Acronyms & Abbreviations | 14 |
 | | Keyboard Shortcuts | 5 |
-| **Microprocessor & Computer Architecture** | **— all subcategories —** | **170** |
-| | CPU & Registers | 54 |
-| | Memory Hierarchy | 37 |
-| | Addressing Modes & Instruction Formats | 18 |
-| | Pipelining & Hazards | 16 |
-| | Secondary Storage (HDD & Disk Organization) | 13 |
-| | Control Unit & Microprogramming | 12 |
-| | Interrupts & I/O | 9 |
-| | RAID & Storage Architecture | 7 |
-| | Assembly Language & Machine Code | 4 |
 | **Object-Oriented Programming (OOP)** | **— all subcategories —** | **133** |
 | | Java Programming | 50 |
 | | OOP Concepts & Principles | 23 |
@@ -107,13 +118,6 @@ Total: **2542** questions.
 | | Deadlock | 7 |
 | | File Systems & Disk Management | 4 |
 | | Process Synchronization | 2 |
-| **Digital Logic Design (DLD)** | **— all subcategories —** | **81** |
-| | Number Systems & Binary Arithmetic | 47 |
-| | Logic Gates & Universal Gates | 16 |
-| | Sequential Circuits (Flip-Flops) | 6 |
-| | Digital Logic & Number Systems | 6 |
-| | Boolean Algebra & Simplification | 4 |
-| | Combinational Circuits (MUX, Decoder) | 2 |
 | **Computer Network Security** | **— all subcategories —** | **78** |
 | | Cyber Attacks & Threats | 21 |
 | | Cryptography | 18 |

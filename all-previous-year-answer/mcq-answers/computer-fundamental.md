@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 188 questions
+**Table of Contents** — 6 subtopics · 192 questions
 
-- [Hardware Components & Peripherals (82)](#hardware-components--peripherals-82)
-  - [Hardware Components & Peripherals (60)](#hardware-components--peripherals-60)
+- [Hardware Components & Peripherals (83)](#hardware-components--peripherals-83)
+  - [Hardware Components & Peripherals (61)](#hardware-components--peripherals-61)
   - [Off-topic / Misplaced Questions (22)](#off-topic--misplaced-questions-22)
 - [Software Types & Classification (40)](#software-types--classification-40)
-- [Computer Fundamentals & Generations (30)](#computer-fundamentals--generations-30)
+- [Computer Fundamentals & Generations (33)](#computer-fundamentals--generations-33)
 - [ICT & Emerging Technology (17)](#ict--emerging-technology-17)
 - [Acronyms & Abbreviations (14)](#acronyms--abbreviations-14)
 - [Keyboard Shortcuts (5)](#keyboard-shortcuts-5)
@@ -14,9 +14,9 @@
 
 ---
 
-## Hardware Components & Peripherals (82)
+## Hardware Components & Peripherals (83)
 
-### Hardware Components & Peripherals (60)
+### Hardware Components & Peripherals (61)
 
 1. **The Expansion cards are inserted into ______ in a computer.** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*  
    (a) Slots of CPU  
@@ -559,6 +559,14 @@
 
    answer: C — Storage health indicators  
    explanation: SMART monitors drive health attributes and can provide warnings of possible failure.
+
+61. **Which of the following devices is NOT a computer peripheral?** *[Ofc IT-2026 nipu bhai mcq 245]*  
+   (a) Keyboard  
+   (b) Mouse  
+   (c) CPU  
+   (d) Printer
+
+   answer: c — CPU
 
 ### Off-topic / Misplaced Questions (22)
 
@@ -1111,7 +1119,7 @@ int main ()\{
    answer: b — Firmware  
    explanation: Firmware is software stored permanently in ROM or flash inside a microprocessor-based device to drive its hardware.
 
-## Computer Fundamentals & Generations (30)
+## Computer Fundamentals & Generations (33)
 
 1. **একটি কম্পিউটারের আইকিউ কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
    ক. ০  
@@ -1382,6 +1390,30 @@ int main ()\{
 
    answer: B — Check hardware components during startup  
    explanation: BIOS/UEFI performs POST to check essential hardware during startup.
+
+31. **Which of the following computers is least powerful?** *[nipu bhai mcq 195]*  
+   (a) Minicomputer  
+   (b) Micro computer  
+   (c) Main frame computer  
+   (d) Super computer
+
+   answer: b — Micro computer
+
+32. **A device that works in conjunction with a computer but not as part of it is called** *[nipu bhai mcq 195]*  
+   (a) Microprocessor  
+   (b) Peripheral device  
+   (c) Hardware  
+   (d) Memory
+
+   answer: b — Peripheral device
+
+33. **Digital computers are more widely used as compared to analog computers because they are** *[nipu bhai mcq 195]*  
+   (a) Easier to maintain  
+   (b) Less expensive  
+   (c) Always more accurate and faster  
+   (d) Useful over wider ranges of problem types
+
+   answer: d — Useful over wider ranges of problem types
 
 ## ICT & Emerging Technology (17)
 
