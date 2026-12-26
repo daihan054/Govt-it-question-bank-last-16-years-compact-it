@@ -23,7 +23,8 @@ import { WMarkdown } from './WMarkdown';
 const SIZE = 20;
 
 /* A topic's written questions as one list, 20 a page, like the MCQ practice page. Under each question a collapsed
-   block holds the attempt (draft), the model answer and the self-grade; grading or skipping opens the next one. */
+   block holds the attempt (draft), the model answer and the self-grade; grading opens the next one, and the answer
+   can be hidden again with the button under it. */
 export function WrittenList({ title, list }: { title: string; list: WrittenQuestion[] | undefined }) {
   const [page, setPage] = useState(0);
   const [open, setOpen] = useState<Set<string>>(() => new Set());
@@ -66,6 +67,14 @@ export function WrittenList({ title, list }: { title: string; list: WrittenQuest
     setAnswers(a => ({ ...a, [q.id]: text }));
     setBusy(s => { const next = new Set(s); next.delete(q.id); return next; });
   };
+  const scrollTo = (id: string) => setTimeout(() => {
+    const el = cards.current[id] as unknown as HTMLElement | null;
+    if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 30);
+  const hide = (q: WrittenQuestion) => {
+    setAnswers(a => { const rest = { ...a }; delete rest[q.id]; return rest; });
+    scrollTo(q.id);
+  };
   /* close this question's block and open the next one's, on the next page when this was the last */
   const next = (k: number) => {
     const at = page * SIZE + k;
@@ -73,10 +82,7 @@ export function WrittenList({ title, list }: { title: string; list: WrittenQuest
     if (k + 1 < part.length) {
       const id = part[k + 1].id;
       setOne(id, true);
-      setTimeout(() => {
-        const el = cards.current[id] as unknown as HTMLElement | null;
-        if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 30);
+      scrollTo(id);
     } else if (page + 1 < pages) goPage(page + 1, true);
   };
   const grade = (q: WrittenQuestion, k: number, g: Grade) => {
@@ -114,14 +120,13 @@ export function WrittenList({ title, list }: { title: string; list: WrittenQuest
                 <TextArea rows={5} testID={`draft${k}`} defaultValue={(drafts || {})[q.id] || ''}
                   placeholder="আপনার উত্তর বা মূল পয়েন্ট (না লিখলেও চলবে)"
                   onChangeText={t => progressStore.getState().saveDraft(q.id, t)} />
-                <Row className="mt-[19px]">
-                  {text === undefined && (
+                {text === undefined && (
+                  <Row className="mt-[19px]">
                     <Button variant="primary" onPress={() => reveal(q)} disabled={busy.has(q.id)} testID={`show${k}`}>
                       {busy.has(q.id) ? 'আসছে…' : 'উত্তর দেখুন'}
                     </Button>
-                  )}
-                  <Button onPress={() => next(k)} testID={`skip${k}`}>এটা বাদ, পরেরটা →</Button>
-                </Row>
+                  </Row>
+                )}
                 {text !== undefined && (
                   <View className="lm-reveal" testID={`model${k}`}>
                     <Expl>
@@ -138,6 +143,9 @@ export function WrittenList({ title, list }: { title: string; list: WrittenQuest
                         ))}
                       </Row>
                     </Card>
+                    <Row className="mt-2.5">
+                      <Button onPress={() => hide(q)} testID={`hide${k}`}>▲ উত্তর লুকান</Button>
+                    </Row>
                   </View>
                 )}
               </Details>
