@@ -21,7 +21,7 @@ site (build_site.py); only the split is different, so each screen loads just wha
   info-panel.md              the info panel text
 Image paths stay /repo/... as bank.py writes them; the images themselves are served by the old site.
 """
-import json, re, shutil, struct, sys
+import json, re, shutil, struct, subprocess, sys
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -46,6 +46,8 @@ REPO_REF = re.compile(r"/repo/([^\"'()\s]+)")
 JOB_NOISE = re.compile(r"\s+(?:habib collection\b.*|debug it|bscs\s*\d+)\s*$", re.I)
 NOT_EXAM = re.compile(r"practice set|current affairs", re.I)
 EXAM_SPLIT = re.compile(r"(?<=\d{4}),\s+(?=[A-Za-z])")
+TAG_ANY = re.compile(r"\*\[(.+)\]\*")
+COMMIT_MARK = "\x01commit "
 KEY_WORDS = {"limited": "", "ltd": "", "plc": "", "and": "", "banks": "bank", "tech": "technical"}
 KEY_ORGS = [(re.compile(r"\binvestment corporation (?:of )?bangladesh\b"), "icb")]
 
@@ -191,7 +193,33 @@ def _untidy(name):
             + (0 if re.search(r"\([^)]*\)", name) or not re.search(r"\b[A-Z]{2,4}\b \d", name) else 1))
 
 
-def build_jobs(questions, written):
+def exams_added():
+    """job_key -> unix time of the first commit that added a question tagged with that exam, read from the bank's git
+    history of the numbered bank folders ({} when there is no history, e.g. a shallow checkout or a copy without .git)."""
+    try:
+        log = subprocess.run(
+            ["git", "log", "--reverse", "--no-renames", "--unified=0", "-p", "--format=" + COMMIT_MARK + "%ct", "--",
+             ":(glob)[0-9]*/**/*.md"],
+            cwd=HERE.parent, capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout
+        shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=HERE.parent,
+                                 capture_output=True, text=True, check=True).stdout.strip() == "true"
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    if shallow:
+        return {}
+    added, when = {}, None
+    for line in log.split("\n"):
+        if line.startswith(COMMIT_MARK):
+            when = int(line[len(COMMIT_MARK):])
+        elif when is not None and line.startswith("+") and not line.startswith("+++"):
+            for tag in TAG_ANY.findall(line):
+                for raw in bank.exam_names(tag):
+                    for name in exam_names(raw):
+                        added.setdefault(job_key(name), when)
+    return added
+
+
+def build_jobs(questions, written, added=None):
     """jobs.json: one row per exam, rows in first-seen order (MCQ bank order, then written order). Tags whose job_key
     match share a row, named by its tidiest spelling (then the most used one); the other spellings are kept in 'aka'
     so an old /job/<name> link still opens the row."""
@@ -211,7 +239,8 @@ def build_jobs(questions, written):
         names = row.pop("names")
         name = min(names, key=lambda n: (_untidy(n), -used[n], names.index(n)))
         aka = [n for n in names if n != name]
-        out.append({"name": name, **row, **({"aka": aka} if aka else {})})
+        when = (added or {}).get(job_key(name))
+        out.append({"name": name, **row, **({"aka": aka} if aka else {}), **({"added": when} if when else {})})
     return out
 
 
@@ -289,7 +318,7 @@ def main():
                       "written": [[w["id"], at[w["topic"]]] for w in written]})
     dump("search.json", {"mcq": [[q["id"], q["topic"], q["source"], q["q"] + " " + " ".join(q["options"])] for q in questions],
                          "written": [[w["id"], w["topic"], w["q"]] for w in written]})
-    dump("jobs.json", build_jobs(questions, written))
+    dump("jobs.json", build_jobs(questions, written, exams_added()))
     pool = {}
     for q in questions:
         if q["answer"] is not None and len(q["options"]) > 1:

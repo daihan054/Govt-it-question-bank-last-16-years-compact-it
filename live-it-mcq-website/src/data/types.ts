@@ -154,6 +154,7 @@ export interface Job {
   ids: string[]; /* MCQ ids, bank order */
   w: string[];   /* written ids, written order */
   aka?: string[]; /* the other spellings merged into this row, so an old /job/<name> link still finds it */
+  added?: number; /* unix seconds of the first commit that added a question of this exam (absent without git history) */
 }
 
 /* images.json: decoded repo-relative path -> [width, height] */

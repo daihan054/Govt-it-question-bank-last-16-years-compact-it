@@ -41,7 +41,7 @@ Linux, or from any terminal: `python3 serve.py`. It works offline.
 ## MCQ
 - Daily IT test and General test (the same paper all day), full model tests, custom exam, saved exams
 - Timer, negative marking, auto-submit; a refresh does not lose answers
-- Topic / subtopic practice, job solution by exam name, search, favourites
+- Topic / subtopic practice, job solution by exam name (sorted by exam date, or "সাম্প্রতিক যোগ": the exams most recently added to the bank first), search, favourites
 - Wrong and skipped questions come back after 1 day, then 3, 7 and 21 days
 - **Quiz Master** — build a quiz from chosen subjects/subtopics with a live question count, by type
   (all / unseen / wrong+skipped / favourites) and your own negative marking
