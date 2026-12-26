@@ -28,7 +28,7 @@ CSP = {
     "font-src": ["'self'"],
     "media-src": ["'self'", "{video}"],
     "connect-src": ["'self'", "https://identitytoolkit.googleapis.com", "https://securetoken.googleapis.com",
-                    "https://firestore.googleapis.com"],
+                    "https://firestore.googleapis.com", "https://www.googleapis.com"],
     "frame-src": ["https://{auth_domain}", "https://www.youtube.com", "https://drive.google.com"],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
