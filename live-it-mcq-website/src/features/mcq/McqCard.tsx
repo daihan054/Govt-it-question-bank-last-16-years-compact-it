@@ -7,7 +7,6 @@ import { qStat } from '@/lib/history';
 import { progressStore, useProgress } from '@/state/store';
 import { useExplain } from './explain';
 import { sizesFor } from './imageSizes';
-import { cardText, hasTts, speakOne } from './tts';
 
 export type CardQuestion = {
   id: string;
@@ -47,9 +46,9 @@ export function McqAnswer({ q, stat }: { q: CardQuestion; stat: Stat }) {
 }
 
 /* app.js card(q, n, extra) */
-export const McqCard = memo(function McqCard({ q, n, selected, chosen, reveal, onSelect, locked, audio, after, sizes, children, testID }: {
+export const McqCard = memo(function McqCard({ q, n, selected, chosen, reveal, onSelect, locked, after, sizes, children, testID }: {
   q: CardQuestion; n: number; selected?: number | null; chosen?: number | null; reveal?: boolean;
-  onSelect?: (i: number) => void; locked?: boolean; audio?: boolean; after?: ReactNode; sizes?: ImageSizes;
+  onSelect?: (i: number) => void; locked?: boolean; after?: ReactNode; sizes?: ImageSizes;
   children?: ReactNode; testID?: string;
 }) {
   const starred = useProgress(s => s.bookmarks.includes(q.id));
@@ -57,7 +56,6 @@ export const McqCard = memo(function McqCard({ q, n, selected, chosen, reveal, o
   return (
     <QuestionCard n={n} question={q.q} options={q.options} topicLabel={q.topic ? tn(q.topic) : undefined} conflict={!!q.conflict}
       starred={starred} onToggleStar={() => toggle(q.id)}
-      onSay={audio && hasTts() ? () => speakOne(cardText(q)) : undefined}
       selected={selected} reveal={reveal} answer={q.answer} chosen={chosen} onSelect={onSelect} locked={locked}
       imageSizes={sizesFor(sizes, q.q, ...q.options)} after={after} testID={testID}>
       {children}

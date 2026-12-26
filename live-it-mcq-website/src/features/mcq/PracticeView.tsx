@@ -17,7 +17,6 @@ import { ExplainProvider } from './explain';
 import { McqAnswer, McqCard, statNow, type Stat } from './McqCard';
 import { startExam } from './startExam';
 import { coverOf, useCovered } from './ticks';
-import { cardText, hasTts, playAll, stopSpeak } from './tts';
 import { H1, P } from './Blocks';
 
 const SIZE = 20;
@@ -44,9 +43,7 @@ function PracticeBody({ title, list, scope, top }: { title: string; list: Questi
   const scrollRef = useRef<ScrollViewInstance>(null);
   const [page, setPage] = useState(0);
   const [shown, setShown] = useState<Record<string, Shown>>({});
-  const [playing, setPlaying] = useState(false);
 
-  useEffect(() => () => stopSpeak(), []);
   useEffect(() => { setPage(0); setShown({}); }, [list]);
 
   const scoped = useMemo(() => (scope ? scopeResults(results, scope) : []), [results, scope]);
@@ -68,8 +65,6 @@ function PracticeBody({ title, list, scope, top }: { title: string; list: Questi
   const part = list.slice(page * SIZE, (page + 1) * SIZE);
 
   const goPage = (p: number) => {
-    stopSpeak();
-    setPlaying(false);
     setPage(p);
     setShown({});
     scrollRef.current?.scrollTo({ y: 0, animated: false });
@@ -95,8 +90,6 @@ function PracticeBody({ title, list, scope, top }: { title: string; list: Questi
 
   const reveal = (q: Question) => setShown(s => ({ ...s, [q.id]: { stat: statNow(q.id) } }));
 
-  const onPlayAll = () => setPlaying(playAll(part.map(cardText), () => setPlaying(false)));
-
   return (
     <Page scrollRef={scrollRef}>
       <H1>{title}</H1>
@@ -106,7 +99,6 @@ function PracticeBody({ title, list, scope, top }: { title: string; list: Questi
         {list.some(gradable) && (
           <Button variant="primary" testID="asExam" onPress={() => startExam(practiceAsExam(title, list, scope), router)}>এগুলো দিয়ে পরীক্ষা দিন</Button>
         )}
-        {hasTts() && <Button testID="playAll" onPress={onPlayAll}>{playing ? '⏹ থামান' : '🔊 সব শুনুন'}</Button>}
       </Row>
       {scope && (
         <ScopeHistory count={scoped.length} onLeft={onLeft} onDelete={onDelete}
@@ -116,7 +108,7 @@ function PracticeBody({ title, list, scope, top }: { title: string; list: Questi
         const s = shown[q.id];
         const can = gradable(q);
         return (
-          <McqCard key={q.id} q={q} n={page * SIZE + k + 1} audio sizes={sizes} testID={`q${k}`}
+          <McqCard key={q.id} q={q} n={page * SIZE + k + 1} sizes={sizes} testID={`q${k}`}
             reveal={!!s && can} chosen={s?.chosen} locked={!!s} onSelect={can ? i => pick(q, i) : undefined}
             after={s ? <McqAnswer q={q} stat={s.stat} /> : undefined}>
             {!can && !s && <Button testID="showAns" onPress={() => reveal(q)}>উত্তর দেখুন</Button>}

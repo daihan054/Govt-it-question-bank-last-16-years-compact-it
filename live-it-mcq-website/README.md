@@ -46,7 +46,7 @@ Linux, or from any terminal: `python3 serve.py`. It works offline.
 - Wrong and skipped questions come back after 1 day, then 3, 7 and 21 days
 - **Quiz Master** — build a quiz from chosen subjects/subtopics with a live question count, by type
   (all / unseen / wrong+skipped / favourites) and your own negative marking
-- In-exam question navigator + All/Answered/Unanswered filter; **audio read-aloud** (browser voice)
+- In-exam question navigator + All/Answered/Unanswered filter
 - **ব্যাখ্যা** opens in a focused pop-up (tap an image to zoom); each reviewed question shows your own history
 - **Compass** — a readiness % and a topic heat map (green = strong, red = weak), from your own answers
 - **Awards** — daily streak and badges; **তথ্য প্যানেল** — current-affairs notes you keep in `info-panel.md`

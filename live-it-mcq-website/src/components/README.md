@@ -37,11 +37,10 @@ Every repeated piece of markup in the old `app.js` / `app.css` has one component
 | `Pill` (`Pill.tsx`) | `tone?: 'default' \| 'warn' \| 'ok'`, `className?`, `testID?` | `.pill`, `.pill.warn`, `.pill.ok` |
 | `Chip` | `count?`, `written?`, `onPress?`, `className?` | `.chip`, `.chip.w`, `.chip small` |
 | `Star` (`Star.tsx`) | `on?`, `onPress?`, `title?` | `.star`, `.star.on` |
-| `SayButton` | `onPress?`, `title?` | `.say` |
 | `Table`, `Tr`, `Td` (`Table.tsx`) | `Table`: `className?`; `Tr`: `today?`; `Td`: `head?` (th), `del?` (right, 1 %), `muted?`, `bold?`, `flex?` (native only), `className?` | `table.t`, `tr.today`, `td.del`; a real `<table>` on web |
 | `ProgressBar` (`ProgressBar.tsx`) | `value` (0..1), `className?`, `fill?` (bar colour class, `bg-blue`) | `.meter` + `<i style="width">`; animates to the value |
 | `StatTiles` (`StatTiles.tsx`) | `items: { value, label }[]`, `className?` | `.tiles` |
-| `QuestionCard` (`QuestionCard.tsx`) | `n`, `question`, `options`, `topicLabel?`, `conflict?`, `starred?` + `onToggleStar?`, `onSay?`, `selected?` (exam mode), `reveal?` + `answer?` + `chosen?` (practice / result view), `onSelect?(i)`, `locked?`, `imageSizes?`, `after?` (fades in when it appears), `children?` | `card()`: `.q`, `.qhead`, options, `.after` |
+| `QuestionCard` (`QuestionCard.tsx`) | `n`, `question`, `options`, `topicLabel?`, `conflict?`, `starred?` + `onToggleStar?`, `selected?` (exam mode), `reveal?` + `answer?` + `chosen?` (practice / result view), `onSelect?(i)`, `locked?`, `imageSizes?`, `after?` (fades in when it appears), `children?` | `card()`: `.q`, `.qhead`, options, `.after` |
 | `OptionButton` | `letter`, `text`, `state?: 'sel' \| 'right' \| 'wrong'`, `onPress?`, `disabled?`, `imageSizes?` | `.opt`, `.opt.sel`, `.opt.right`, `.opt.wrong`, `.dot` |
 | `optionState(i, {selected, answer, chosen, reveal})` | | the class logic in `card()` |
 | `AnswerBlock` | `letter?`, `text?` (option markdown), `answerText?` (when there is no option), `onExplain?`, `explainBusy?`, `children?` (pills) | `answerBlock()`: `.expl` and its explanation button |

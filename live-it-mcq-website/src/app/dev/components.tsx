@@ -153,7 +153,7 @@ export default function ComponentGallery() {
 
       <Section title="QuestionCard">
         <QuestionCard testID="cmp-q" n={1} question={Q.q} options={Q.options} topicLabel="Data Structure"
-          starred={star} onToggleStar={() => setStar(!star)} onSay={() => {}}
+          starred={star} onToggleStar={() => setStar(!star)}
           selected={sel} onSelect={i => setSel(sel === i ? null : i)} />
         <QuestionCard n={2} question={Q.q} options={Q.options} topicLabel="Data Structure" conflict
           reveal={practice !== null} answer={Q.answer} chosen={practice} locked={practice !== null}

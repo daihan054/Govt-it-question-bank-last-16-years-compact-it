@@ -128,7 +128,7 @@ All take the question lists and progress as parameters; nothing reads global sta
 - `stats.ts`: `topicMastery`, `heatCls`, `compassStats`, `activityDays`, `streakDays`, `answeredCount`, `bestScore`, `awards`, `profileStats`, `homeCounts`
 - `course.ts`: `courseLessons`, `cstat`, `courseDone`, `coursePct`, `courseSections`, `resumeLesson`, `classPct`, `watchChange`, `ENDED_CHANGE`, `youtubeStart`, `videoResumeAt`, save timings. The lesson list (`LESSONS`) and `YT_IDS` are data and are passed in.
 
-Not ported here: the routine planner (`routine`, `lessonUnits`, `generalItems`), `LESSONS` / `YT_IDS`, TTS, Markdown rendering, explanation and answer loading.
+Not ported here: the routine planner (`routine`, `lessonUnits`, `generalItems`), `LESSONS` / `YT_IDS`, Markdown rendering, explanation and answer loading.
 
 ## Quirks kept on purpose
 

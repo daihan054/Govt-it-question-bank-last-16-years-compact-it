@@ -6,7 +6,7 @@ import { Markdown } from './Markdown';
 import type { ImageSizes } from './markdownRender';
 import { Pill } from './Pill';
 import { Row } from './Row';
-import { SayButton, Star } from './Star';
+import { Star } from './Star';
 import { Txt } from './Txt';
 
 export const LETTERS = ['ক', 'খ', 'গ', 'ঘ', 'ঙ'];
@@ -82,7 +82,6 @@ export type QuestionCardProps = {
   conflict?: boolean;
   starred?: boolean;
   onToggleStar?: () => void;
-  onSay?: () => void;
   selected?: number | null;
   reveal?: boolean;
   answer?: number | null;
@@ -96,7 +95,7 @@ export type QuestionCardProps = {
 };
 
 export function QuestionCard({
-  n, question, options, topicLabel, conflict, starred, onToggleStar, onSay,
+  n, question, options, topicLabel, conflict, starred, onToggleStar,
   selected, reveal, answer, chosen, onSelect, locked, imageSizes, after, children, testID = 'q',
 }: QuestionCardProps) {
   const animateAfter = useAppeared(question, !!after);
@@ -109,7 +108,6 @@ export function QuestionCard({
           {conflict ? <Pill tone="warn">⚠ দুই জায়গায় দুই রকম উত্তর, যাচাই করুন</Pill> : null}
         </Row>
         <Row>
-          {onSay && <SayButton onPress={onSay} />}
           {onToggleStar && <Star on={starred} onPress={onToggleStar} />}
         </Row>
       </View>

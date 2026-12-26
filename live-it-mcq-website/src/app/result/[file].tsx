@@ -18,7 +18,6 @@ import { useIdMaps, useQuestionsByIds } from '@/features/mcq/data';
 import { RetryCard } from '@/features/mcq/RetryCard';
 import { ExplainProvider } from '@/features/mcq/explain';
 import { McqAnswer, McqCard, statNow, type CardQuestion } from '@/features/mcq/McqCard';
-import { cardText, hasTts, playAll, stopSpeak } from '@/features/mcq/tts';
 import { useProgressive } from '@/features/mcq/useProgressive';
 import { H1, P } from '@/features/mcq/Blocks';
 
@@ -43,8 +42,6 @@ function ResultView({ res }: { res: Result }) {
   const now = useQuestionsByIds(ids, maps?.mcq ?? null);
   const byId = useMemo(() => new Map((now ?? []).map(q => [q.id, q])), [now]);
   const [filter, setFilter] = useState<F>(res.wrong ? 'wrong' : 'all');
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => () => stopSpeak(), []);
 
   const pct = resultPct(res);
   const list = res.answers.filter(a => filter === 'all' || a.status === filter).map(a => {
@@ -88,14 +85,9 @@ function ResultView({ res }: { res: Result }) {
         {FILTERS.map(([f, label]) => (
           <Button key={f} testID={`rf-${f}`} variant={filter === f ? 'primary' : 'default'} onPress={() => setFilter(f)}>{label}</Button>
         ))}
-        {hasTts() && (
-          <Button testID="playAll" onPress={() => setPlaying(playAll(list.map(x => cardText(x.q)), () => setPlaying(false)))}>
-            {playing ? '⏹ থামান' : '🔊 সব শুনুন'}
-          </Button>
-        )}
       </Row>
       {list.length ? list.slice(0, limit).map(({ a, q }, i) => (
-        <McqCard key={a.id + '-' + a.n} q={q} n={a.n} sizes={sizes} reveal chosen={a.chosen} locked audio testID={`q${i}`}
+        <McqCard key={a.id + '-' + a.n} q={q} n={a.n} sizes={sizes} reveal chosen={a.chosen} locked testID={`q${i}`}
           after={<McqAnswer q={q} stat={statNow(q.id)} />} />
       )) : <P>কিছু নেই।</P>}
     </Page>
