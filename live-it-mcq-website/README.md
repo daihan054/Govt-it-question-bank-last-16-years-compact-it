@@ -4,7 +4,8 @@ A Live MCQ style study site built from this repo's Markdown. It runs online on G
 (**https://daihan054.github.io/Govt-it-BD-question-bank-encyclopedia/**) and on your own PC.
 
 The site is an Expo (React Native for web) app: `src/`, `app.json`, `package.json`. The first version, a single
-`app.js`, is kept in `legacy/` for one release; `website-plan.md` describes the move.
+`app.js`, is kept in `legacy/` for one release. `ARCHITECTURE.md` explains how the whole site works: start there
+before changing or debugging it.
 
 ## Run on your PC
 The local app keeps your progress in `tracker/` instead of the browser. It needs Python 3, and Node 22 or newer
