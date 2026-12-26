@@ -153,7 +153,8 @@ It deletes the output folder and writes:
 2. Runs `build_next_data.py` into `W/public/data`.
 3. Deletes the target and runs `npx expo export -p web --output-dir <site>`; Expo copies `public/` so the data ends up in `<site>/data/`.
 4. `copy_images()`: copies every image the data references (inside the repo, extension in `serve.IMAGES`, file exists) to `<site>/repo/<path>`.
-5. Copies `index.html` to `404.html` (GitHub Pages has no rewrites, so the 404 page loads the app for every deep link) and writes `.nojekyll`.
+5. `add_csp()`: puts the Content-Security-Policy into `index.html` as `<meta http-equiv="Content-Security-Policy">` right after `<meta charset>` (GitHub Pages cannot send headers). The policy is the `CSP` constant at the top of the script; `{auth_domain}` is filled from `src/state/sync/firebaseConfig.ts` and `{video}` from the origin of `VIDEO_BASE` in `src/features/course/lessons.ts`.
+6. Copies `index.html` to `404.html` (GitHub Pages has no rewrites, so the 404 page loads the app for every deep link; it gets the CSP too) and writes `.nojekyll`.
 
 ### 4.6 `scripts/check_next_data.py [data] [--strict] [--no-site]`
 
@@ -381,6 +382,7 @@ Entry JS at most 400 KB gzip (enforced). First screen under 2 s on throttled mob
   Many unit tests compare the port with the legacy functions (`src/lib/legacyApp.testutil.ts` runs code cut out of `legacy/app.js`).
 - **Design tokens.** Colours (light / dark) are `bg #f4f6fb/#11141c`, `card #fff/#1a1f2b`, `ink #1c2434/#e6e9f2`, `mut #6b7488/#9aa3b8`, `line #dde2ee/#2e3547`, `blue #2336b8/#6f83ff`, `soft #eef1ff/#232a45`, `ok #14804a/#4cd08a`, plus `okbg`, `no`, `nobg`, `warn`. Content width is 980 px, radii are 8, 12 and 99.
 - **UI text is Bengali and hard-coded** in the components; sync and alert texts are in `src/state/messages.ts`.
+- **Security headers.** The site sends a Content-Security-Policy through a `<meta>` tag (section 4.5): scripts only from the site, `apis.google.com` (Firebase sign-in) and `www.youtube.com` (IFrame API); iframes only from the Firebase `authDomain`, `www.youtube.com` and `drive.google.com`; network calls only to the site and the Firebase Auth/Firestore APIs; images from the site, `data:` and `*.googleusercontent.com` (profile photos); `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`. Inline `<script>` and `eval` are blocked; inline styles are allowed because react-native-web and expo-font inject `<style>`. When you add a new external source (a script, an iframe, an image or video host, an API), add its origin to the matching directive of `CSP` in `scripts/build_next.py`, or the browser blocks it (the console shows "Refused to ... because it violates the following Content Security Policy directive"). A meta CSP cannot set `frame-ancestors`, so clickjacking is handled in `src/app/_layout.tsx`: when the app finds itself inside a frame (`window.top !== window.self`) it tries to move the top window to its own URL and renders nothing, so a framing page never shows a usable copy of the site.
 
 ## 11. Where to look when something breaks
 
@@ -399,6 +401,8 @@ Entry JS at most 400 KB gzip (enforced). First screen under 2 s on throttled mob
 | CI fails on perf | a heavy import moved into the entry or `__common` chunk; make it lazy |
 | CI fails on routes | a route in `tests/routes.json` points at data that changed (for example a result file or job name), or a `testID` was renamed |
 | Unit test fails with ERR_MODULE_NOT_FOUND | an `@/` import in a file reached from a test |
+| A script, video, image or sign-in is blocked (console: "violates the following Content Security Policy directive") | the `CSP` constant in `scripts/build_next.py` (section 10, Security headers) |
+| The site shows a blank page inside an iframe | intended: the frame guard in `src/app/_layout.tsx` |
 | Local `serve.py` shows old questions | rebuild `dist/` (`python3 scripts/build_next.py dist`) and restart it |
 
 ## 12. Changing things safely

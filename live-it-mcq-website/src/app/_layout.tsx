@@ -19,6 +19,14 @@ import { useSync } from '@/state/useSync';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
+function breakOutOfFrame(): boolean {
+  if (Platform.OS !== 'web' || typeof window === 'undefined' || window.top === window.self) return false;
+  try { (window.top as Window).location.href = window.location.href; } catch { return true; }
+  return true;
+}
+
+const FRAMED = breakOutOfFrame();
+
 const DARK_KEY = 'livemcq-dark';
 const FONTS = [{
   fontFamily: 'NotoSansBengali_400Regular',
@@ -82,7 +90,7 @@ export default function RootLayout() {
     if (fontsLoaded) SplashScreen.hideAsync().catch(() => {});
   }, [fontsLoaded]);
 
-  if (!fontsLoaded) return null;
+  if (FRAMED || !fontsLoaded) return null;
 
   return (
     <GestureRoot style={{ flex: 1 }}>
