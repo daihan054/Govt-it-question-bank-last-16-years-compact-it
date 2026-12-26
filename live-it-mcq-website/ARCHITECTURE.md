@@ -176,10 +176,10 @@ Loads fonts and the splash screen, creates the `QueryClient` (`staleTime: Infini
 | `/` | `index.tsx` | today's task, running exams, tile bands (Exam, Study Section, progress, Written, notes) |
 | `/subjects` | `subjects.tsx` | MCQ topic tiles with a ✓ when complete or an orange % badge when started |
 | `/topic/[topic]` | `topic/[topic]/index.tsx` | "সব প্রশ্ন" tile and subtopic tiles with ticks and badges |
-| `/topic/[topic]/[...sub]` | `topic/[topic]/[...sub].tsx` → `PracticeView` | practice list, 20 a page; `all` = every question of the topic |
+| `/topic/[topic]/[...sub]` | `topic/[topic]/[...sub].tsx` → `PracticeView` | practice list, 20 a page; `all` = every question of the topic; the coverage card offers an exam of the wrong and untouched questions |
 | `/custom`, `/quiz`, `/preset/[key]`, `/saved/[id]` | own files | build an exam and start it |
 | `/exam` | `exam/index.tsx` | the running MCQ exam (from `livemcq-running`); back to `/` if none |
-| `/result/[file]` | `result/[file].tsx` | score, coverage card ("বাকি N টি দিয়ে পরীক্ষা দিন"), topic table, answers |
+| `/result/[file]` | `result/[file].tsx` | score, coverage card ("ভুল ও বাকি N টি দিয়ে পরীক্ষা দিন"), topic table, answers |
 | `/results` | `results.tsx` | exam history with deletes |
 | `/wrong[/kind]`, `/favorites[/kind]`, `/search` | own files | wrong answers, favourites, search |
 | `/jobs` (`?sort=added`) | `jobs.tsx` | job solutions list (`ListPage`) with search and the sort buttons |
@@ -313,7 +313,7 @@ Nothing here reads global state or imports React Native, so it is unit-tested di
 
 | File | What |
 |---|---|
-| `exam.ts` | seeded random (`rng`, `shuffle`); exam presets and pickers (`PRESETS`, `presetExam`, `customExam`, `practiceAsExam`, Quiz Master); running exam (`startExamState`, `toggleAnswer`, `finishExam`); result file names; scopes (`subKey`, `scopeTitle`, `scopeOf`); subtopic coverage (`answeredByTopic`, `coverage`, `subDone`, `topicDone`, `coverNote`, `LEFT_TAG`); `examDateKey`, `examList` |
+| `exam.ts` | seeded random (`rng`, `shuffle`); exam presets and pickers (`PRESETS`, `presetExam`, `customExam`, `practiceAsExam`, Quiz Master); running exam (`startExamState`, `toggleAnswer`, `finishExam`); result file names; scopes (`subKey`, `scopeTitle`, `scopeOf`); subtopic coverage (`answeredByTopic`, `coverage`, `subDone`, `topicDone`, `coverNote`, `leftNote`, `leftButton`, `LEFT_TAG`); `examDateKey`, `examList` |
 | `written.ts` | grades (`GRADES`), spaced repetition (`WGAPS` 1/3/7/21 days, `writtenProgress`, due/weak/repeat/new), written papers (`WPRESETS`, `pickWritten`), marking |
 | `history.ts` | MCQ spaced repetition and weak topics |
 | `course.ts` | `cstat`, `classPct` (capped at 99 until done), `watchChange` (done at 90 %), `resumeLesson`, `coursePct` |
@@ -323,7 +323,10 @@ Nothing here reads global state or imports React Native, so it is unit-tested di
 | `legacyHash.ts` | old `#/...` links → paths |
 | `assets.ts` | `APP_BASE`, `dataUrl`, `repoUrl`, `rewriteRepoLinks` (imports expo-constants, so it is not used from tests) |
 
-A subtopic gets its ✓ only when every gradable question of it has been answered in that subject's exams (`coverage()` against `pool.json`). It gets the orange "● N%" badge while it is started but not complete.
+Coverage counts each question by its latest answer in that subject's exams (results in `submitted_at` order; a skip keeps the answer before it; exams of the subtopic and of the whole subject both count). Last answered correctly = done; last answered wrong = wrong; never answered (or only skipped) = untouched. `coverage()` (against `pool.json`) gives `done`, `wrong`, `untouched` and `left` (wrong + untouched, in bank order).
+- The subtopic page (`ScopeHistory`) and the result page (`RetryCard`) say how many are untouched and wrong ("গত পরীক্ষায় 20 টি প্রশ্ন ধরা হয়নি, 5 টি ভুল হয়েছে — এগুলো দিয়ে পরীক্ষা দিন আর সবুজ ✓ পান", `leftNote`) and start an exam of exactly those (`leftButton`: "ভুল ও বাকি 25 টি দিয়ে পরীক্ষা দিন"). This repeats until nothing is left.
+- A subtopic gets its ✓ only when every gradable question of it was last answered correctly, so a later wrong answer takes the ✓ away again. A subject gets its ✓ when all its subtopics have one. The orange "● N%" badge is done / total while it is started but not complete.
+- This differs from the old app, which counted a question once it was answered at all.
 
 ## 9. Build, test, deploy
 
@@ -369,7 +372,7 @@ Entry JS at most 400 KB gzip (enforced). First screen under 2 s on throttled mob
 - **Saved data compatibility.** These all decide how saved progress is read, so they must keep working exactly as they do:
   - result file names, `scope {topic, sub}` and the custom-exam title fallback;
   - scoring and negative marking;
-  - ticks and coverage;
+  - ticks and coverage (read from the saved results; the rule is in section 8);
   - the merge rules and tombstones;
   - the course watch-position saving;
   - the localStorage layout;

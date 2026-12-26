@@ -5,15 +5,15 @@ import { CoverBox, CoverMeter } from '@/components/Card';
 import { Row } from '@/components/Row';
 import { Txt } from '@/components/Txt';
 import type { Question } from '@/data/types';
-import { ALL_QUESTIONS, leftTitle, scopeOf, shuffle } from '@/lib/exam';
+import { ALL_QUESTIONS, leftButton, leftNote, leftTitle, scopeOf, shuffle } from '@/lib/exam';
 import { gradable } from '@/lib/settings';
 import type { Result } from '@/state/types';
 import { useIdMaps, useQuestionsByIds } from './data';
 import { startExam } from './startExam';
 import { coverOf, useCovered } from './ticks';
 
-/* app.js retryCard(res): after a subject exam, the questions of its scope not yet answered in that subject's exams;
-   after any other exam, the questions this exam left unanswered */
+/* app.js retryCard(res): after a subject exam, the questions of its scope last answered wrong or never answered in that
+   subject's exams; after any other exam, the questions this exam left unanswered */
 export function RetryCard({ res, byId }: { res: Result; byId: Map<string, Question> }) {
   const router = useRouter();
   const maps = useIdMaps();
@@ -34,16 +34,16 @@ export function RetryCard({ res, byId }: { res: Result; byId: Map<string, Questi
     if (!left) {
       return (
         <CoverBox full testID="retrycard">
-          <Txt b tone="text-ok">✓ {name}-এর সব {cover.total} টি প্রশ্ন পরীক্ষায় দেওয়া হয়েছে — subtopic-এ সবুজ ✓ উঠেছে</Txt>
+          <Txt b tone="text-ok">✓ {name}-এর সব {cover.total} টি প্রশ্নের সঠিক উত্তর দিয়েছেন — subtopic-এ সবুজ ✓ উঠেছে</Txt>
         </CoverBox>
       );
     }
     return (
       <CoverBox full={false} testID="retrycard">
-        <CoverMeter label={`${name}: পরীক্ষায় উত্তর দিয়েছেন ${cover.done}/${cover.total} টি প্রশ্নে`} cover={{ total: cover.total, done: cover.done, left }} />
+        <CoverMeter label={`${name}: পরীক্ষায় সঠিক উত্তর দিয়েছেন ${cover.done}/${cover.total} টি প্রশ্নে`} cover={{ total: cover.total, done: cover.done, left }} />
         <Row between>
-          <Txt>বাকি {left} টি প্রশ্নে উত্তর দিলে সবুজ ✓ উঠবে</Txt>
-          <Button variant="primary" testID="retry" disabled={!leftQs} onPress={() => leftQs && go(leftQs)}>{`বাকি ${left} টি দিয়ে পরীক্ষা দিন`}</Button>
+          <Txt testID="leftNote">{leftNote(cover)}</Txt>
+          <Button variant="primary" testID="retry" disabled={!leftQs} onPress={() => leftQs && go(leftQs)}>{leftButton(cover)}</Button>
         </Row>
       </CoverBox>
     );

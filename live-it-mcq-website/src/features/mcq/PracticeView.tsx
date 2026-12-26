@@ -102,7 +102,7 @@ function PracticeBody({ title, list, scope, top }: { title: string; list: Questi
       </Row>
       {scope && (
         <ScopeHistory count={scoped.length} onLeft={onLeft} onDelete={onDelete}
-          cover={cover && { total: cover.total, done: cover.done, left: cover.left.length }} />
+          cover={cover && { total: cover.total, done: cover.done, left: cover.left.length, wrong: cover.wrong }} />
       )}
       {part.length ? part.map((q, k) => {
         const s = shown[q.id];

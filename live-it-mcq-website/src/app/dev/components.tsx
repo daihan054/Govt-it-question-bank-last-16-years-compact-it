@@ -104,7 +104,7 @@ export default function ComponentGallery() {
           <Button variant="primary" href="/" testID="cmp-btn-primary">আজ (দিন ৩): Class 4 · Database</Button>
         </Row>
       </Card>
-      <ScopeHistory count={3} cover={{ total: 93, done: 47, left: 46 }} onLeft={() => {}} onDelete={() => {}} />
+      <ScopeHistory count={3} cover={{ total: 93, done: 47, left: 46, wrong: 6 }} onLeft={() => {}} onDelete={() => {}} />
       <ScopeHistory count={2} cover={{ total: 93, done: 93, left: 0 }} onDelete={() => {}} />
 
       <Section title="Button">

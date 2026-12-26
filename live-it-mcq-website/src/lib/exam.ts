@@ -227,17 +227,22 @@ export const examSubs = (topic: string, visible: QuestionLike[]): string[] => [
   ...new Set(visible.filter(q => q.topic === topic && gradable(q) && !q.conflict).map(q => q.sub)),
 ];
 
-type AnsweredResult = ScopedResult & { answers?: { id: string; chosen?: number | null }[] };
+type AnsweredResult = ScopedResult & {
+  submitted_at?: string;
+  answers?: { id: string; chosen?: number | null; correct_idx?: number | null; status?: string }[];
+};
 
-/* app.js answeredByTopic(): topic -> ids answered (not skipped) in that subject's exams */
-export function answeredByTopic(results: AnsweredResult[]): Map<string, Set<string>> {
-  const m = new Map<string, Set<string>>();
-  results.forEach(r => {
+/* topic -> question id -> its latest answer (true = correct) in that subject's exams, oldest exam first; a skip keeps the
+   answer before it */
+export function answeredByTopic(results: AnsweredResult[]): Map<string, Map<string, boolean>> {
+  const m = new Map<string, Map<string, boolean>>();
+  [...results].sort((a, b) => (a.submitted_at || '').localeCompare(b.submitted_at || '')).forEach(r => {
     const x = scopeOf(r);
     if (!x) return;
-    if (!m.has(x.topic)) m.set(x.topic, new Set());
+    if (!m.has(x.topic)) m.set(x.topic, new Map());
     (r.answers || []).forEach(a => {
-      if (a.chosen !== null && a.chosen !== undefined) m.get(x.topic)!.add(a.id);
+      if (a.chosen === null || a.chosen === undefined) return;
+      m.get(x.topic)!.set(a.id, a.status ? a.status === 'correct' : a.chosen === a.correct_idx);
     });
   });
   return m;
@@ -259,27 +264,40 @@ export interface Coverage {
   total: number;
   done: number;
   left: string[];
+  wrong: number;
+  untouched: number;
 }
 
-/* app.js coverage(): how many of a subtopic's (sub '' = the whole subject's) gradable questions were answered */
-export function coverage(topic: string, sub: string, seen: Map<string, Set<string>>, pool: Map<string, string[]>): Coverage {
-  const got = seen.get(topic) || new Set<string>();
+/* a subtopic's (sub '' = the whole subject's) gradable questions: done = last answered correctly in an exam, left = the
+   rest in bank order: last answered wrong (wrong) or never answered (untouched) */
+export function coverage(topic: string, sub: string, seen: Map<string, Map<string, boolean>>, pool: Map<string, string[]>): Coverage {
+  const got = seen.get(topic) || new Map<string, boolean>();
   const all = sub ? pool.get(subKey(topic, sub)) || [] : [...pool].filter(([k]) => k.startsWith(topic + SEP)).flatMap(([, v]) => v);
-  const left = all.filter(id => !got.has(id));
-  return { total: all.length, done: all.length - left.length, left };
+  const left = all.filter(id => got.get(id) !== true);
+  const wrong = left.filter(id => got.has(id)).length;
+  return { total: all.length, done: all.length - left.length, left, wrong, untouched: left.length - wrong };
 }
 
-export const subDone = (topic: string, sub: string, seen: Map<string, Set<string>>, pool: Map<string, string[]>): boolean => {
+export const subDone = (topic: string, sub: string, seen: Map<string, Map<string, boolean>>, pool: Map<string, string[]>): boolean => {
   const c = coverage(topic, sub, seen, pool);
   return c.total > 0 && !c.left.length;
 };
 
-export const topicDone = (topic: string, visible: QuestionLike[], seen: Map<string, Set<string>>, pool: Map<string, string[]>): boolean => {
+export const topicDone = (topic: string, visible: QuestionLike[], seen: Map<string, Map<string, boolean>>, pool: Map<string, string[]>): boolean => {
   const subs = examSubs(topic, visible);
   return subs.length > 0 && subs.every(s => subDone(topic, s, seen, pool));
 };
 
-export const coverNote = (c: Coverage | null): string => (c && c.done && c.left.length ? ` · পরীক্ষায় ${c.done}/${c.total}` : '');
+export const coverNote = (c: Coverage | null): string => (c && c.done && c.left.length ? ` · পরীক্ষায় সঠিক ${c.done}/${c.total}` : '');
+
+/* the retake message and button for the wrong and untouched questions of a scope */
+export function leftNote(c: { wrong: number; untouched: number }): string {
+  const parts = [c.untouched ? `${c.untouched} টি প্রশ্ন ধরা হয়নি` : '', c.wrong ? `${c.wrong} টি ভুল হয়েছে` : ''].filter(Boolean);
+  return `গত পরীক্ষায় ${parts.join(', ')} — এগুলো দিয়ে পরীক্ষা দিন আর সবুজ ✓ পান`;
+}
+
+export const leftButton = (c: { wrong: number; untouched: number }): string =>
+  `${c.wrong && c.untouched ? 'ভুল ও বাকি' : c.wrong ? 'ভুল' : 'বাকি'} ${c.wrong + c.untouched} টি দিয়ে পরীক্ষা দিন`;
 
 export const LEFT_TAG = ' (বাকি প্রশ্ন)';
 export const leftTitle = (title: string): string => title.replace(LEFT_TAG, '') + LEFT_TAG;

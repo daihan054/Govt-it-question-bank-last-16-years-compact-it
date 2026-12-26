@@ -88,7 +88,7 @@ The per-topic and per-document hooks stay idle while their argument is `undefine
 - `mcqTopicCounts(index, src)`: app.js `topics()`, `{key: topic, n}` most first
 - `mcqSubCounts(topic, src)`: the subtopic tiles of a topic, most first
 - `examSubs(topic, src)`: subtopics with exam-pool questions (for ticks and `topicDone`)
-- `visiblePool(pool, src)`: `pool.json` (`usePool()`) as app.js `poolBySub()` ids, `topic + SEP + sub` -> visible gradable ids; a subtopic's tick needs every one of them answered in a subject exam (`coverage()` in `src/lib/exam.ts`)
+- `visiblePool(pool, src)`: `pool.json` (`usePool()`) as app.js `poolBySub()` ids, `topic + SEP + sub` -> visible gradable ids; a subtopic's tick needs every one of them last answered correctly in a subject exam (`coverage()` in `src/lib/exam.ts`)
 - `mcqCount(topic, src)`, `gradableCount(topic, src)`, `visibleMcqCount(index, src)`
 - `writtenTopicCounts(index)`: app.js `wTopics()`; `writtenSubCounts(topic)`
 - `findMcqTopic(index, topic)`, `findWrittenTopic(index, topic)`

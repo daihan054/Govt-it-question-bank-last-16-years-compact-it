@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { View, type ViewProps } from 'react-native';
+import { leftButton, leftNote } from '@/lib/exam';
 import { Button } from './Button';
 import { ProgressBar } from './ProgressBar';
 import { Row } from './Row';
@@ -14,9 +15,10 @@ export interface CoverCount {
   total: number;
   done: number;
   left: number;
+  wrong?: number;
 }
 
-/* app.css .scopehist: green once every question of the scope was answered in an exam, a plain card (.part) until then */
+/* app.css .scopehist: green once every question of the scope was last answered correctly in an exam, a plain card (.part) until then */
 export function CoverBox({ full, children, testID = 'scopehist' }: { full: boolean; children: ReactNode; testID?: string }) {
   return (
     <View className={cn('mb-2.5 gap-2 rounded-xl border px-3.5 py-2.5', full ? 'border-ok bg-okbg' : 'border-line bg-card')}
@@ -40,23 +42,24 @@ export function CoverMeter({ label, cover }: { label: ReactNode; cover: CoverCou
   );
 }
 
-/* app.js scopeHistory(sc): how many of this list's questions were answered in its exams, an exam of the rest, and its
-   exam history. cover is null while pool.json loads. */
+/* app.js scopeHistory(sc): how many of this list's questions were last answered correctly in its exams, an exam of the
+   wrong and untouched rest, and its exam history. cover is null while pool.json loads. */
 export function ScopeHistory({ cover, count, onLeft, onDelete, label = 'এখানকার exam history মুছুন' }: {
   cover: CoverCount | null; count: number; onLeft?: () => void; onDelete: () => void; label?: string;
 }) {
-  if (!count && !cover?.done) return null;
+  if (!count && !cover?.done && !cover?.wrong) return null;
   const full = !cover || !cover.left, tone = full ? 'text-ok' : 'text-ink';
+  const split = { wrong: cover?.wrong ?? 0, untouched: cover ? cover.left - (cover.wrong ?? 0) : 0 };
   return (
     <CoverBox full={full}>
       {cover && (
         <CoverMeter cover={cover}
-          label={cover.left ? `পরীক্ষায় উত্তর দিয়েছেন ${cover.done}/${cover.total} টি প্রশ্নে` : `✓ সব ${cover.total} টি প্রশ্ন পরীক্ষায় দেওয়া হয়েছে`} />
+          label={cover.left ? `পরীক্ষায় সঠিক উত্তর দিয়েছেন ${cover.done}/${cover.total} টি প্রশ্নে` : `✓ সব ${cover.total} টি প্রশ্নের সঠিক উত্তর দিয়েছেন`} />
       )}
       {cover && cover.left > 0 && (
         <Row between>
-          <Txt>বাকি {cover.left} টি প্রশ্নে উত্তর দিলে এখানে সবুজ ✓ উঠবে</Txt>
-          <Button variant="primary" testID="leftExam" onPress={onLeft}>{`বাকি ${cover.left} টি দিয়ে পরীক্ষা দিন`}</Button>
+          <Txt testID="leftNote">{leftNote(split)}</Txt>
+          <Button variant="primary" testID="leftExam" onPress={onLeft}>{leftButton(split)}</Button>
         </Row>
       )}
       {count > 0 && (

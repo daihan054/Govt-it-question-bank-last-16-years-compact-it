@@ -39,8 +39,8 @@ export type TileProps = {
 };
 
 export function Tile({
-  title, note, href, onPress, done, doneLabel = 'সব প্রশ্ন পরীক্ষায় দেওয়া হয়েছে', progress = null,
-  progressLabel = 'পরীক্ষা চলছে: কিছু প্রশ্ন বাকি', children, testID = 'tile',
+  title, note, href, onPress, done, doneLabel = 'সব প্রশ্নের সঠিক উত্তর দেওয়া হয়েছে', progress = null,
+  progressLabel = 'পরীক্ষা চলছে: কিছু প্রশ্ন ভুল বা বাকি', children, testID = 'tile',
 }: TileProps) {
   const mountedDone = useRef(done).current;
   const partial = !done && progress !== null;

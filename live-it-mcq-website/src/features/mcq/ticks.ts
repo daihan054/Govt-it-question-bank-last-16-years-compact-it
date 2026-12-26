@@ -6,9 +6,9 @@ import { answeredByTopic, coverage, scopeOf, subDone, subKey, type Coverage } fr
 import { useProgress } from '@/state/store';
 import { useSource } from './data';
 
-/* what app.js's answeredByTopic() and poolBySub() give the tick screens; pool is null until pool.json loads */
+/* each question's latest exam answer and the gradable pool, for the tick screens; pool is null until pool.json loads */
 export interface Covered {
-  seen: Map<string, Set<string>>;
+  seen: Map<string, Map<string, boolean>>;
   pool: Map<string, string[]> | null;
   examined: Set<string>; /* subKey(topic, sub) of every subject exam, and its topic */
 }
@@ -33,8 +33,8 @@ export function useCovered(): Covered {
 export const coverOf = (cov: Covered, topic: string, sub: string): Coverage | null =>
   cov.pool ? coverage(topic, sub, cov.seen, cov.pool) : null;
 
-/* the share of a subtopic's (sub '' = the subject's) questions answered in exams, once it has had an exam and
-   while questions are left; null otherwise (no exam yet, or done: the tile shows the tick then) */
+/* the share of a subtopic's (sub '' = the subject's) questions last answered correctly in exams, once it has had an
+   exam and while wrong or untouched questions are left; null otherwise (no exam yet, or done: the tile shows the tick) */
 export function progressOf(cov: Covered, topic: string, sub: string): number | null {
   const c = coverOf(cov, topic, sub);
   if (!c || !c.total || !c.left.length) return null;
@@ -45,7 +45,7 @@ export function progressOf(cov: Covered, topic: string, sub: string): number | n
 export const subTick = (cov: Covered, topic: string, sub: string): boolean =>
   !!cov.pool && subDone(topic, sub, cov.seen, cov.pool);
 
-/* app.js topicDone(topic): every subtopic that can be examined has all its questions answered in exams */
+/* every subtopic that can be examined has all its questions last answered correctly in exams */
 export function topicDone(topic: McqTopic | undefined, src: QuestionSource, cov: Covered): boolean {
   if (!topic || !cov.pool) return false;
   const subs = examSubs(topic, src);

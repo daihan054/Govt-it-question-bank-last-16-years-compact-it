@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import type { Result, RunningExam } from '../state/types';
 import { ymd } from './dates';
 import {
-  answeredByTopic, coverage, coverNote, customExam, examinedSubs, examList, leftTitle, poolBySub, subDone, examSubs, finishExam, IT_QUOTA, pick, practiceAsExam, PRESETS, presetExam, quizBase, quizExam, quizTree,
+  answeredByTopic, coverage, coverNote, customExam, examinedSubs, examList, leftButton, leftNote, leftTitle, poolBySub, subDone, examSubs, finishExam, IT_QUOTA, pick, practiceAsExam, PRESETS, presetExam, quizBase, quizExam, quizTree,
   resultFileName, resultPct, resultTopics, rng, scale, scopeOf, scopeResults, scopeTitle, secondsLeft, shuffle, startExamState, subKey, toggleAnswer, topicCounts, topicDone,
 } from './exam';
 import { progress } from './history';
@@ -19,7 +19,7 @@ const BANK = testBank();
 const BY_ID = new Map(BANK.map(q => [q.id, q]));
 const LEGACY = ['ymd', 'addDays', 'GAPS', 'progress', 'settings', 'gradable', 'isVisible', 'visibleBank', 'examPool', 'rng', 'shuffle', 'scale', 'IT_QUOTA', 'PRESETS',
   'pick', 'presetExam', 'GENERAL', 'NAMES', 'tn', 'TITLE_SEP', 'SEP', 'scopeOf', 'scopeResults', 'examinedSubs', 'examSubs',
-  'answeredByTopic', 'poolBySub', 'coverage', 'subDone', 'topicDone', 'coverNote', 'LEFT_TAG', 'leftTitle', 'examList', 'topics'];
+  'poolBySub', 'LEFT_TAG', 'leftTitle', 'examList', 'topics'];
 const old = (STATE: object, env: object = {}) => legacy(LEGACY, { STATE, BANK, BY_ID, ...env });
 
 test('rng and shuffle give the same sequence as app.js', () => {
@@ -128,40 +128,90 @@ test('scopes, legacy title match, ticks and topicDone match app.js', () => {
   assert.ok(examinedSubs(results).has(subKey('database', subsOf('database')[0])));
 });
 
-test('coverage, ticks and the remaining-questions exam match app.js', () => {
+test('coverage: wrong plus untouched questions stay until every one is last answered correctly', () => {
   const gradableIn = (t: string, s?: string) =>
     BANK.filter(q => q.topic === t && (s === undefined || q.sub === s) && q.answer !== null && q.options.length > 1);
   const subsOf = (t: string) => [...new Set(gradableIn(t).filter(q => !q.conflict).map(q => q.sub))];
-  const answered = (qs: { id: string }[], chosen: number | null = 0) => qs.map(q => ({ id: q.id, chosen }));
-  const db = subsOf('database');
-  const half = gradableIn('database', db[0]);
-  const results = [
-    { exam_id: 'custom', exam_title: 'x', scope: { topic: 'database', sub: db[0] }, answers: answered(half.slice(0, Math.ceil(half.length / 2))) },
-    { exam_id: 'custom', exam_title: 'x', scope: { topic: 'database', sub: db[1] }, answers: answered(gradableIn('database', db[1])) },
-    { exam_id: 'custom', exam_title: 'x', scope: { topic: 'database', sub: db[2] }, answers: answered(gradableIn('database', db[2]), null) },
-    { exam_id: 'daily', exam_title: 'x', answers: answered(gradableIn('oop')) },
-    ...subsOf('oop').map(s => ({ exam_id: 'custom', exam_title: scopeTitle('oop', s), answers: answered(gradableIn('oop', s)) })),
-  ];
-  const STATE = { settings: {}, results, practice: [] };
-  const L = old(STATE);
   const vis = visibleBank(BANK, withDefaults({}));
-  const seen = answeredByTopic(results), pool = poolBySub(vis);
-  assert.deepEqual([...seen].map(([k, v]) => [k, [...v]]), [...L.answeredByTopic()].map(([k, v]: [string, Set<string>]) => [k, [...v]]));
+  const pool = poolBySub(vis);
+  const L = old({ settings: {}, results: [], practice: [] });
   assert.deepEqual([...pool], [...L.poolBySub()].map(([k, v]: [string, { id: string }[]]) => [k, v.map(q => q.id)]));
-  const ids = (c: { total: number; done: number; left: { id: string }[] }) => ({ ...c, left: c.left.map(q => q.id) });
-  for (const t of ['database', 'oop', 'computer-networks', 'nothing']) {
-    for (const s of ['', ...subsOf(t)]) {
-      assert.deepEqual(coverage(t, s, seen, pool), ids(L.coverage(t, s)));
-      assert.equal(coverNote(coverage(t, s, seen, pool)), L.coverNote(L.coverage(t, s)));
-      if (s) assert.equal(subDone(t, s, seen, pool), L.subDone(t, s, L.answeredByTopic(), L.poolBySub()));
-    }
-    assert.equal(topicDone(t, vis, seen, pool), L.topicDone(t));
-  }
-  assert.equal(subDone('database', db[0], seen, pool), half.length === 1);
-  assert.equal(subDone('database', db[1], seen, pool), true);
-  assert.equal(subDone('database', db[2], seen, pool), false);
-  assert.equal(topicDone('oop', vis, seen, pool), true);
-  assert.equal(coverage('computer-networks', '', seen, pool).done, 0);
+  let clock = 0;
+  const exam = (sc: { topic: string; sub: string } | null, list: { id: string }[], how: (i: number) => 'correct' | 'wrong' | 'skipped') => ({
+    exam_id: sc ? 'custom' : 'daily', exam_title: 'x', ...(sc ? { scope: sc } : {}),
+    submitted_at: new Date(Date.UTC(2026, 0, 1, 0, 0, clock++)).toISOString(),
+    answers: list.map((q, i) => {
+      const st = how(i);
+      return { id: q.id, chosen: st === 'skipped' ? null : st === 'correct' ? 1 : 0, correct_idx: 1, status: st };
+    }),
+  });
+
+  const [t, s] = ['database', 'Test subtopic'];
+  const sc = { topic: t, sub: s };
+  const all = Array.from({ length: 40 }, (_, i) => ({ id: 'q' + i }));
+  const pool40 = new Map([...pool, [subKey(t, s), all.map(q => q.id)]]);
+
+  const first = [exam(sc, all, i => (i >= 20 ? 'skipped' : i < 5 ? 'wrong' : 'correct'))];
+  let c = coverage(t, s, answeredByTopic(first), pool40);
+  assert.equal(c.total, all.length);
+  assert.equal(c.wrong, 5);
+  assert.equal(c.untouched, all.length - 20);
+  assert.equal(c.done, 15);
+  assert.equal(c.left.length, c.wrong + c.untouched);
+  assert.deepEqual(c.left, all.map(q => q.id).filter((_, i) => i < 5 || i >= 20));
+  assert.equal(coverNote(c), ' · পরীক্ষায় সঠিক 15/40');
+  assert.equal(subDone(t, s, answeredByTopic(first), pool40), false);
+  assert.equal(c.left.length, 25);
+  assert.equal(leftNote(c), 'গত পরীক্ষায় 20 টি প্রশ্ন ধরা হয়নি, 5 টি ভুল হয়েছে — এগুলো দিয়ে পরীক্ষা দিন আর সবুজ ✓ পান');
+  assert.equal(leftButton(c), 'ভুল ও বাকি 25 টি দিয়ে পরীক্ষা দিন');
+
+  const leftQs = c.left.map(id => ({ id }));
+  const second = [...first, exam(sc, leftQs, i => (i < 2 ? 'wrong' : i < 4 ? 'skipped' : 'correct'))];
+  c = coverage(t, s, answeredByTopic(second), pool40);
+  assert.deepEqual(c.left, leftQs.slice(0, 4).map(q => q.id));
+  assert.equal(c.wrong, 4);
+  assert.equal(c.untouched, 0);
+  assert.equal(leftNote(c), 'গত পরীক্ষায় 4 টি ভুল হয়েছে — এগুলো দিয়ে পরীক্ষা দিন আর সবুজ ✓ পান');
+  assert.equal(leftButton(c), 'ভুল 4 টি দিয়ে পরীক্ষা দিন');
+  assert.equal(coverNote(c), ` · পরীক্ষায় সঠিক ${c.done}/${c.total}`);
+
+  const third = [...second, exam(sc, c.left.map(id => ({ id })), () => 'correct')];
+  c = coverage(t, s, answeredByTopic(third), pool40);
+  assert.deepEqual(c, { total: all.length, done: all.length, left: [], wrong: 0, untouched: 0 });
+  assert.equal(subDone(t, s, answeredByTopic(third), pool40), true);
+  assert.equal(coverNote(c), '');
+
+  const fourth = [...third, exam(sc, all.slice(7, 8), () => 'wrong')];
+  c = coverage(t, s, answeredByTopic(fourth), pool40);
+  assert.deepEqual(c.left, [all[7].id]);
+  assert.equal(c.wrong, 1);
+  assert.equal(subDone(t, s, answeredByTopic(fourth), pool40), false);
+
+  const skippedLater = [...third, exam(sc, all.slice(7, 8), () => 'skipped')];
+  assert.equal(subDone(t, s, answeredByTopic(skippedLater), pool40), true);
+  assert.equal(subDone(t, s, answeredByTopic([...fourth].reverse()), pool40), false);
+  assert.equal(subDone(t, s, answeredByTopic([...fourth, exam(null, all.slice(7, 8), () => 'correct')]), pool40), false);
+  assert.equal(subDone(t, s, answeredByTopic([...fourth, exam({ topic: t, sub: '' }, all.slice(7, 8), () => 'correct')]), pool40), true);
+
+  const onlySkips = [exam(sc, all, () => 'skipped')];
+  c = coverage(t, s, answeredByTopic(onlySkips), pool40);
+  assert.equal(c.untouched, all.length);
+  assert.equal(c.wrong, 0);
+  assert.equal(c.done, 0);
+  assert.equal(leftButton(c), `বাকি ${all.length} টি দিয়ে পরীক্ষা দিন`);
+
+  const legacyResult = { exam_id: 'custom', exam_title: scopeTitle(t, s), answers: all.map(q => ({ id: q.id, chosen: 2, correct_idx: 2 })) };
+  assert.equal(subDone(t, s, answeredByTopic([legacyResult]), pool40), true);
+
+  const oop = subsOf('oop');
+  const oopDone = oop.map(x => exam({ topic: 'oop', sub: x }, gradableIn('oop', x), () => 'correct'));
+  assert.equal(topicDone('oop', vis, answeredByTopic(oopDone), pool), true);
+  const oopOneWrong = [...oopDone, exam({ topic: 'oop', sub: oop[0] }, gradableIn('oop', oop[0]).slice(0, 1), () => 'wrong')];
+  assert.equal(topicDone('oop', vis, answeredByTopic(oopOneWrong), pool), false);
+  assert.equal(coverage('oop', '', answeredByTopic(oopOneWrong), pool).wrong, 1);
+  assert.equal(coverage('computer-networks', '', answeredByTopic(oopDone), pool).done, 0);
+  assert.equal(coverage('computer-networks', '', answeredByTopic(oopDone), pool).untouched, coverage('computer-networks', '', new Map(), pool).total);
+
   for (const title of ['Database — x', 'Database — x (বাকি প্রশ্ন)']) assert.equal(leftTitle(title), L.leftTitle(title));
 });
 
