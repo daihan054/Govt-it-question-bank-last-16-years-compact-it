@@ -4,11 +4,21 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Row } from '@/components/Row';
 import { Heading, Muted } from '@/components/Txt';
+import { cleanProgress, importDeletes } from '@/state/clean';
 import { MSG } from '@/state/messages';
 import { downloadProgress, progressStore, useProgress } from '@/state/store';
 
 export async function importProgressFile(file: Blob): Promise<void> {
-  const outcome = await progressStore.getState().importProgress(await file.text());
+  const text = await file.text();
+  let incoming = null;
+  try {
+    incoming = cleanProgress(JSON.parse(text));
+  } catch (e) {
+    incoming = null;
+  }
+  const n = importDeletes(progressStore.getState(), incoming);
+  if (n && !window.confirm(MSG.importDeletes(n))) return;
+  const outcome = await progressStore.getState().importProgress(text);
   if (outcome === 'ok') window.alert(MSG.importOk);
   else if (outcome === 'bad-file') window.alert(MSG.importBadFile);
 }

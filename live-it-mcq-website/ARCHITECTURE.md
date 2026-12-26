@@ -350,7 +350,7 @@ Unit tests import with relative paths only: the Node runner does not resolve the
 ### 9.2 Deploy (`repo/.github/workflows/exam-site.yml`)
 
 On every push to `main` (and by hand):
-1. checkout with `fetch-depth: 0`
+1. checkout with `fetch-depth: 0` and `persist-credentials: false` (actions are pinned to commit SHAs; only the deploy job may write Pages)
 2. Python 3.12 and Node 24, then `npm ci` and `npm test`
 3. `build_next.py _site`, then `check_next_data.py ... --no-site`
 4. serve `_site` with `tests/server.mjs`, then run smoke core, compat, perf and smoke routes
@@ -406,3 +406,24 @@ Entry JS at most 400 KB gzip (enforced). First screen under 2 s on throttled mob
 4. Run the acceptance suites against that build (9.1), and check the changed screen in a browser.
 5. Update the docs that describe what you changed (this file, the folder READMEs).
 6. Push to `main`; the workflow tests and deploys.
+
+## 13. Security
+
+The site is static and public, and so is this repository. Anyone can read the code and the Firebase web config (`apiKey`, project id): that config is an identifier, not a secret. The real protection is in Firebase, in the browser code that reads untrusted input, and in the deploy workflow.
+
+| Threat | Protection | Where |
+|---|---|---|
+| Reading or overwriting another user's progress | Firestore rules: only the signed-in Google user `uid` can read, list, write or delete `users/<uid>` and its four lists; anything else is denied | `W/firestore.rules` (must be pasted into the Firebase console and published; the file in the repo does nothing by itself) |
+| Filling the database with junk or huge documents | the rules accept only `{json: string, at: server time}`, document ids up to 200 characters and only the lists `results`, `writtenResults`, `practice`, `written` | `W/firestore.rules` |
+| A crafted progress file or a tampered cloud document breaking the app | `cleanProgress()` keeps only well-formed entries (result file names `^[A-Za-z0-9_.-]{1,200}\.json$`, no `__proto__` / `constructor` / `prototype` keys) and import refuses files over 20 MB; before an import that would delete results, the user is asked | `src/state/clean.ts`, `importProgress` in `src/state/progressStore.ts`, `src/state/sync/connect.ts`, `src/features/account/ProgressBackup.tsx` |
+| Script injection through question text | Markdown is rendered with `marked` + KaTeX inside a `'use dom'` view; maths placeholders carry a per-render random nonce and are removed from inside HTML tags, so a question cannot forge one into an attribute | `src/components/markdownRender.ts`, `src/features/content/markdown.test.ts` |
+| Open redirect through an old `#/...` link | a hash that starts with `//` or `\`, or holds a control character (also after URL decoding), goes to home | `src/lib/legacyHash.ts` and its test |
+| A compromised GitHub Action or token | the build job has only `contents: read`; `pages: write` and `id-token: write` belong to the deploy job; checkout does not keep the token (`persist-credentials: false`); every action is pinned to a commit SHA | `repo/.github/workflows/exam-site.yml` |
+
+Rules for changes:
+- Never put a secret (service key, password, API key with billing) in this repository or in the built site. Everything in `public/` and the JS bundle is public.
+- When the shape of a cloud document changes (`src/state/sync/cloudDocs.ts`), change `firestore.rules` in the same commit and publish it in the console, or saves will be refused.
+- Progress from an imported file or from Firestore goes through `cleanProgress()` before it reaches the store (`localStorage` is read as it is: only this site's own code can write it, and it must stay byte-compatible).
+- HTML built from Markdown is injected only in `src/components/MarkdownView.tsx` (the `'use dom'` view); do not inject HTML anywhere else.
+
+Settings outside the repository (Firebase / Google Cloud console): App Check with reCAPTCHA for Firestore and Auth, the browser API key restricted to the site's HTTP referrers and to the Identity Toolkit, Token Service and Firestore APIs, Google as the only sign-in provider, a minimal list of authorized domains, and a budget alert.

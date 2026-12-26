@@ -18,3 +18,10 @@ test('old hash links become real paths', () => {
   assert.equal(pathFromLegacyHash(''), null);
   assert.equal(pathFromLegacyHash('#section'), null);
 });
+
+test('an old hash link never leaves the site', () => {
+  for (const h of ['#//evil.example/login', '#/\\evil.example', '#/%2F%2Fevil.example', '#/%5Cevil.example', '#//', '#/topic\u0000x', '#///evil.example']) {
+    assert.equal(pathFromLegacyHash(h), '/', h);
+  }
+  assert.equal(pathFromLegacyHash('#/http://evil.example'), '/http://evil.example');
+});

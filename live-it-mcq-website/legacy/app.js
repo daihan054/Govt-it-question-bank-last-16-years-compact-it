@@ -472,8 +472,8 @@ function resultScreen(file) {
     `<tr><td>${esc(tn(t))}</td><td>${v.ok}/${v.n}</td><td><div class="meter"><i style="width:${v.ok / v.n * 100}%"></i></div></td></tr>`).join('');
   app.innerHTML = `<div class="card"><h1>${esc(res.exam_title)}</h1>
       <p class="mut">${new Date(res.submitted_at).toLocaleString()}${res.auto_submitted ? ' · সময় শেষে auto submit' : ''}</p>
-      <div class="tiles"><div><b>${res.score}/${res.max_score}</b>নম্বর</div><div><b>${res.correct}</b>সঠিক</div><div><b>${res.wrong}</b>ভুল</div>
-        <div><b>${res.skipped}</b>বাদ</div><div><b>${fmtTime(res.time_used_sec)}</b>সময়</div></div>
+      <div class="tiles"><div><b>${esc(res.score)}/${esc(res.max_score)}</b>নম্বর</div><div><b>${esc(res.correct)}</b>সঠিক</div><div><b>${esc(res.wrong)}</b>ভুল</div>
+        <div><b>${esc(res.skipped)}</b>বাদ</div><div><b>${fmtTime(res.time_used_sec)}</b>সময়</div></div>
       <p><b>${pct >= cut ? '✅ Target পূরণ হয়েছে' : '❌ Target থেকে পিছিয়ে'}</b> — আপনি ${pct}%, target ${cut}%</p></div>
     ${retryCard(res)}
     <div class="card"><h2>Topic অনুযায়ী (দুর্বলটা আগে)</h2><table class="t">${rows}</table></div>
@@ -1171,11 +1171,11 @@ function results() {
   const weak = [...by].map(([t, v]) => [t, Math.round((1 - v.wrong / v.seen) * 100), v.seen]).sort((a, b) => a[1] - b[1]);
   app.innerHTML = `<h1>Exam History — রেজাল্ট ও অগ্রগতি</h1>
     <div class="card"><h2>MCQ পরীক্ষা</h2><table class="t" id="mcqHist">${list.map(r => `<tr><td><a href="#/result/${encodeURIComponent(r.file)}">${esc(r.exam_title)}</a></td>
-      <td>${ymd(new Date(r.submitted_at))}</td><td><b>${r.score}</b>/${r.max_score}</td>
+      <td>${ymd(new Date(r.submitted_at))}</td><td><b>${esc(r.score)}</b>/${esc(r.max_score)}</td>
       <td class="del"><button class="danger" data-del="${esc(r.file)}" title="এই পরীক্ষাটা মুছুন">মুছুন</button></td></tr>`).join('') || '<tr><td class="mut">এখনো কোনো পরীক্ষা দেননি।</td></tr>'}</table></div>
     <div class="card"><h2>Written পরীক্ষা</h2><table class="t">${(STATE.writtenResults || []).slice().sort((x, y) => x.submitted_at < y.submitted_at ? 1 : -1)
       .map(r => `<tr><td><a href="#/wresult/${encodeURIComponent(r.file)}">${esc(r.exam_title)}</a></td><td>${ymd(new Date(r.submitted_at))}</td>
-        <td><b>${r.score}</b>/${r.max_score}</td>
+        <td><b>${esc(r.score)}</b>/${esc(r.max_score)}</td>
         <td class="del"><button class="danger" data-wdel="${esc(r.file)}" title="এই পরীক্ষাটা মুছুন">মুছুন</button></td></tr>`).join('') || '<tr><td class="mut">এখনো কোনো written পরীক্ষা দেননি।</td></tr>'}</table></div>
     <div class="card"><h2>MCQ topic অনুযায়ী সঠিকের হার (দুর্বলটা আগে)</h2><table class="t">${weak.map(([t, p, n]) =>
       `<tr><td><a href="#/topic/${t}">${esc(tn(t))}</a></td><td>${p}%</td><td class="mut">${n} বার</td><td><div class="meter"><i style="width:${p}%"></i></div></td></tr>`).join('') || '<tr><td class="mut">তথ্য নেই।</td></tr>'}</table></div>`;
@@ -1510,7 +1510,7 @@ function writtenResult(file) {
   res.answers.forEach(a => { const t = topics[a.topic] || (topics[a.topic] = { got: 0, max: 0 }); t.got += a.got; t.max += a.marks; });
   app.innerHTML = `<div class="card"><h1>${esc(res.exam_title)}</h1>
       <p class="mut">${new Date(res.submitted_at).toLocaleString()}</p>
-      <div class="tiles"><div><b>${res.score}/${res.max_score}</b>নম্বর</div><div><b>${pct}%</b>হার</div>
+      <div class="tiles"><div><b>${esc(res.score)}/${esc(res.max_score)}</b>নম্বর</div><div><b>${pct}%</b>হার</div>
         <div><b>${res.answers.filter(a => a.grade === 'ok').length}</b>ভালো</div>
         <div><b>${res.answers.filter(a => a.grade === 'part').length}</b>আংশিক</div>
         <div><b>${res.answers.filter(a => a.grade === 'no').length}</b>পারিনি</div>

@@ -35,11 +35,13 @@ function parser(repoBase: string, sizes?: ImageSizes): Marked {
 
 export function renderMarkdown(text: string, repoBase: string, sizes?: ImageSizes): string {
   const math: string[] = [];
+  const nonce = 'M' + Math.random().toString(36).slice(2, 10) + 'x';
   const safe = String(text).replace(MATH, (_m, code: string | undefined, block: string | undefined, one: string | undefined) => {
     if (code) return code;
     math.push(katex.renderToString((block || one)!, { throwOnError: false, displayMode: !!block }));
-    return `@@M${math.length - 1}@@`;
+    return `@@${nonce}${math.length - 1}@@`;
   });
   const html = parser(repoBase, sizes).parse(safe, { async: false }) as string;
-  return html.replace(/@@M(\d+)@@/g, (_m, i: string) => math[+i]);
+  const slot = new RegExp(`@@${nonce}(\\d+)@@`, 'g');
+  return html.replace(/<[^>]*>/g, tag => tag.replace(slot, '')).replace(slot, (_m, i: string) => math[+i]);
 }

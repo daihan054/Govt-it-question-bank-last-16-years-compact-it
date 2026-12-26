@@ -1,10 +1,35 @@
 rules_version = '2';
-// Paste into Firebase console → Firestore Database → Rules.
-// Each signed-in user can read and write only their own progress, under users/<their uid>/.
+// Paste into Firebase console → Firestore Database → Rules, then Publish.
+// Each signed-in Google user can read and write only their own progress, and only in the shape the app writes
+// (src/state/sync/cloudDocs.ts): users/<uid> plus the four lists below, each document exactly {json: string, at: server time}.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{userId}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+    function isOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    function validDoc() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['json', 'at'])
+        && d.keys().hasAll(['json', 'at'])
+        && d.json is string
+        && d.at == request.time;
+    }
+
+    function isList(list) {
+      return list in ['results', 'writtenResults', 'practice', 'written'];
+    }
+
+    match /users/{uid} {
+      allow get, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validDoc();
+
+      match /{list}/{id} {
+        allow get, list, delete: if isOwner(uid) && isList(list);
+        allow create, update: if isOwner(uid) && isList(list) && id.size() <= 200 && validDoc();
+      }
     }
   }
 }

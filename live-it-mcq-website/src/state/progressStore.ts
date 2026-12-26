@@ -1,6 +1,7 @@
 import { createStore, type StoreApi } from 'zustand/vanilla';
 import { ymd } from '../lib/dates';
 import { resultFileName, writtenFileName } from '../lib/exam';
+import { cleanProgress, MAX_IMPORT_CHARS } from './clean';
 import { mergeProgress, removeResults, type ProgressLike } from './merge';
 import {
   KEEP,
@@ -228,12 +229,13 @@ export function createProgressStore(opts: ProgressStoreOptions = {}): ProgressSt
       },
 
       async importProgress(text) {
-        let data: ProgressLike;
+        let data: ProgressLike | null;
         try {
-          data = JSON.parse(text);
+          data = text.length > MAX_IMPORT_CHARS ? null : cleanProgress(JSON.parse(text));
         } catch (e) {
           return 'bad-file';
         }
+        if (!data) return 'bad-file';
         set(mergeProgress(progressOnly(get()), data));
         data = data || {};
         try {

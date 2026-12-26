@@ -1,3 +1,4 @@
+import { cleanProgress } from '../clean';
 import { progressOnly, type Mode, type ProgressStoreApi } from '../progressStore';
 import type { SyncProvider, SyncStatus } from './types';
 
@@ -34,7 +35,7 @@ export async function connectSync(d: ConnectDeps): Promise<SyncProvider> {
     }
     d.setStatus({ account: { ...account, syncing: true } });
     try {
-      d.store.getState().mergeIn(await cloud.load());
+      d.store.getState().mergeIn(cleanProgress(await cloud.load()));
       await cloud.flush(progressOnly(d.store.getState()));
       d.setStatus({ account: { ...account, syncing: false, ok: true } });
     } catch (e) {
