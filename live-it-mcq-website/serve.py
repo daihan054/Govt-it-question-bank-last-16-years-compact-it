@@ -29,7 +29,7 @@ import json, re, sys, threading, webbrowser
 from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 import bank
 import notes
@@ -125,6 +125,9 @@ class Handler(SimpleHTTPRequestHandler):
     def local(self):
         """Refuse requests that reach this PC under another site's name."""
         host = self.headers.get("Host", "").rsplit(":", 1)[0]
+        origin = self.headers.get("Origin")
+        if origin is not None and urlsplit(origin).hostname not in ("localhost", "127.0.0.1"):
+            return False
         return host in ("localhost", "127.0.0.1")
 
     def send_bytes(self, body, kind):
