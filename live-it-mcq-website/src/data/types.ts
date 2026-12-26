@@ -148,11 +148,12 @@ export interface SearchIndex {
   written: [id: string, topic: string, q: string][];
 }
 
-/* jobs.json: MCQ rows first (bank order of first appearance), then exams that only have written questions */
+/* jobs.json: one row per exam in first-seen order; tags that spell the same exam differently share a row (see scripts/build_next_data.py job_key) */
 export interface Job {
   name: string;
   ids: string[]; /* MCQ ids, bank order */
   w: string[];   /* written ids, written order */
+  aka?: string[]; /* the other spellings merged into this row, so an old /job/<name> link still finds it */
 }
 
 /* images.json: decoded repo-relative path -> [width, height] */

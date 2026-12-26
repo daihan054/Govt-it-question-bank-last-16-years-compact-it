@@ -17,12 +17,13 @@ export default function JobScreen() {
   const { name: raw, part } = useLocalSearchParams<{ name: string[]; part?: string }>();
   const name = joinParam(raw);
   const all = useJobList();
-  const job = useMemo(() => (all ? all.find(j => j.name === name) ?? { name, ids: [], w: [] } : null), [all, name]);
+  const job = useMemo(() => (all ? all.find(j => j.name === name || !!j.aka?.includes(name)) ?? { name, ids: [], w: [] } : null), [all, name]);
   const shown: Part = !job || !job.w.length ? 'mcq'
     : part === 'practice' ? 'practice'
     : part === 'written' || !job.ids.length ? 'written' : 'mcq';
-  if (shown === 'mcq') return <JobMcq name={name} job={job} />;
-  return <JobWritten key={shown} name={name} job={job!} practice={shown === 'practice'} />;
+  const title = job ? job.name : name;
+  if (shown === 'mcq') return <JobMcq name={title} job={job} />;
+  return <JobWritten key={shown} name={title} job={job!} practice={shown === 'practice'} />;
 }
 
 function Parts({ job, on }: { job: JobRow; on: Part }) {

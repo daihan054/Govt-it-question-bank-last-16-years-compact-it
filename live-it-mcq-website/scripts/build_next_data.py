@@ -43,7 +43,11 @@ NAMES = {
     "software-engineering": "Software Engineering", "web-technology": "Web Technology",
 }
 REPO_REF = re.compile(r"/repo/([^\"'()\s]+)")
-JOB_NOISE = re.compile(r"\s+(?:habib collection\b.*|debug it)\s*$", re.I)
+JOB_NOISE = re.compile(r"\s+(?:habib collection\b.*|debug it|bscs\s*\d+)\s*$", re.I)
+NOT_EXAM = re.compile(r"practice set|current affairs", re.I)
+EXAM_SPLIT = re.compile(r"(?<=\d{4}),\s+(?=[A-Za-z])")
+KEY_WORDS = {"limited": "", "ltd": "", "plc": "", "and": "", "banks": "bank", "tech": "technical"}
+KEY_ORGS = [(re.compile(r"\binvestment corporation (?:of )?bangladesh\b"), "icb")]
 
 
 def dump(rel, obj):
@@ -154,34 +158,61 @@ def repo_image(ref):
 # ---------------------------------------------------------------- jobs ----
 
 def job_name(name):
-    """A written exam name without the source note some tags carry ('... habib collection 13', '... debug it', '[See ...]* *[')."""
+    """An exam name without the source note some tags carry ('... habib collection 13', '... debug it', '... bscs 02',
+    '[See ...]* *[')."""
     return JOB_NOISE.sub("", name.rsplit("[", 1)[-1]).strip(" ,;-")
 
 
+def exam_names(raw):
+    """The exams one tag names: a tag can list two ('ICB Assistant Programmer 2017, HBFC & KB Assistant Programmer 2018'),
+    and a tag that is not an exam (a practice set, a current-affairs prediction) names none."""
+    return [n for n in (x.strip(" ,;-") for x in EXAM_SPLIT.split(job_name(raw))) if n and not NOT_EXAM.search(n)]
+
+
+def _drop_initials(m):
+    words = re.findall(r"[A-Za-z]+", m.group(1))
+    short = m.group(2)
+    return m.group(1) if "".join(w[0] for w in words[-len(short):]).upper() == short.upper() else m.group(0)
+
+
 def job_key(name):
-    """Names that differ only in case, spaces, punctuation or date separators are one exam."""
-    return re.sub(r"[\W_]+", "", name.casefold())
+    """Names that differ only in case, spaces, punctuation, date separators, 'Ltd.'/'Limited'/'PLC', '&'/'and',
+    'Bank'/'Banks', 'Tech.'/'Technical', an initials note like 'Assistant Programmer (AP)' or 'ICB' spelled out are
+    one exam."""
+    s = re.sub(r"((?:[A-Za-z]+[\s-]+)+)\(\s*([A-Za-z]{2,6})\s*\)", _drop_initials, name).casefold()
+    for pat, short in KEY_ORGS:
+        s = pat.sub(short, s)
+    return "".join(KEY_WORDS.get(w, w) for w in re.findall(r"[^\W_]+", s))
+
+
+def _untidy(name):
+    """How many slips a spelling has: ';' or ':', '-' after ')' or before the year, and dates written with '-' or '/'."""
+    return (len(re.findall(r"[;:]|\)-|\s-\s*\d{4}\b", name)) + len(re.findall(r"\b\d{1,2}[-/]\d{1,2}[-/]\d{2,4}\b", name))
+            + (0 if re.search(r"\([^)]*\)", name) or not re.search(r"\b[A-Z]{2,4}\b \d", name) else 1))
 
 
 def build_jobs(questions, written):
-    """jobs.json: one row per exam, MCQ rows first in bank order (exactly the MCQ names), then exams that only have
-    written questions. A written question joins the row of its exam name, or of an MCQ name with the same job_key."""
-    rows, by_key = {}, {}
-    for q in questions:
-        for name in q["exams"]:
-            rows.setdefault(name, {"name": name, "ids": [], "w": []})["ids"].append(q["id"])
-            by_key.setdefault(job_key(name), name)
-    for w in written:
-        for raw in w["exams"]:
-            name = job_name(raw)
-            if not name:
-                continue
-            if name not in rows:
-                name = by_key.setdefault(job_key(name), name)
-            row = rows.setdefault(name, {"name": name, "ids": [], "w": []})
-            if w["id"] not in row["w"]:
-                row["w"].append(w["id"])
-    return list(rows.values())
+    """jobs.json: one row per exam, rows in first-seen order (MCQ bank order, then written order). Tags whose job_key
+    match share a row, named by its tidiest spelling (then the most used one); the other spellings are kept in 'aka'
+    so an old /job/<name> link still opens the row."""
+    rows, used = {}, {}
+    for kind, items in (("ids", questions), ("w", written)):
+        for it in items:
+            for raw in it["exams"]:
+                for name in exam_names(raw):
+                    row = rows.setdefault(job_key(name), {"ids": [], "w": [], "names": []})
+                    if name not in row["names"]:
+                        row["names"].append(name)
+                    used[name] = used.get(name, 0) + 1
+                    if it["id"] not in row[kind]:
+                        row[kind].append(it["id"])
+    out = []
+    for row in rows.values():
+        names = row.pop("names")
+        name = min(names, key=lambda n: (_untidy(n), -used[n], names.index(n)))
+        aka = [n for n in names if n != name]
+        out.append({"name": name, **row, **({"aka": aka} if aka else {})})
+    return out
 
 
 # ---------------------------------------------------------------- counts ----

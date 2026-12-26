@@ -44,7 +44,7 @@ def load(data, rel):
 
 
 def check(data):
-    from build_next_data import NAMES, GENERAL, SOURCES, REPO_REF, repo_image, job_key, job_name
+    from build_next_data import NAMES, GENERAL, SOURCES, REPO_REF, repo_image, job_key, exam_names, NOT_EXAM
     questions, written = bank.load(), bank.load_written()
     index, ids = load(data, "index.json"), load(data, "ids.json")
     if index is None or ids is None:
@@ -132,28 +132,23 @@ def check(data):
     search = load(data, "search.json") or {"mcq": [], "written": []}
     same("search.json mcq", search["mcq"], [[q["id"], q["topic"], q["source"], q["q"] + " " + " ".join(q["options"])] for q in questions])
     same("search.json written", search["written"], [[w["id"], w["topic"], w["q"]] for w in written])
-    jobs = {}
-    for q in questions:
-        for name in q["exams"]:
-            jobs.setdefault(name, []).append(q["id"])
     got_jobs = load(data, "jobs.json") or []
-    same("jobs.json MCQ rows", [{"name": r["name"], "ids": r["ids"]} for r in got_jobs if r["ids"]],
-         [{"name": n, "ids": v} for n, v in jobs.items()])
+    want = {}
+    for kind, items in (("ids", questions), ("w", written)):
+        for it in items:
+            for raw in it["exams"]:
+                for name in exam_names(raw):
+                    got = want.setdefault(job_key(name), {"ids": [], "w": [], "names": set()})
+                    got["names"].add(name)
+                    if it["id"] not in got[kind]:
+                        got[kind].append(it["id"])
+    same("jobs.json rows", {job_key(r["name"]): {"ids": r["ids"], "w": r["w"], "names": {r["name"], *r.get("aka", [])}} for r in got_jobs}, want)
     same("jobs.json names are unique", len({r["name"] for r in got_jobs}), len(got_jobs))
+    same("jobs.json rows are distinct exams", len({job_key(r["name"]) for r in got_jobs}), len(got_jobs))
     if any(not r["ids"] and not r["w"] for r in got_jobs):
         fail("jobs.json has a row with no questions")
-    row_of = {job_key(n): n for n in reversed([r["name"] for r in got_jobs if r["ids"]])}
-    want_w = {}
-    for w in written:
-        for raw in w["exams"]:
-            name = job_name(raw)
-            if name:
-                name = name if name in jobs else row_of.setdefault(job_key(name), name)
-                want_w.setdefault(name, [])
-                if w["id"] not in want_w[name]:
-                    want_w[name].append(w["id"])
-    same("jobs.json written rows", {r["name"]: r["w"] for r in got_jobs if r["w"]}, want_w)
-    same("jobs.json written-only rows", [r["name"] for r in got_jobs if not r["ids"]], [n for n in want_w if n not in jobs])
+    if any(NOT_EXAM.search(r["name"]) for r in got_jobs):
+        fail("jobs.json has a row that is not an exam")
     pool = {}
     for q in questions:
         if q["answer"] is not None and len(q["options"]) > 1:

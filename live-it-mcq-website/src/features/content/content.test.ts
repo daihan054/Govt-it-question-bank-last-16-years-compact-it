@@ -36,14 +36,17 @@ test('info panel sections match app.js parseInfo()', () => {
   for (const t of [sample, '', '  ', 'intro only', '# Head\nintro\n## One\nbody\n## Two \nmore\n']) assert.equal(html(t), L.parseInfo(t));
 });
 
-test('recent exams match app.js examList()', { skip: !built && 'run scripts/build_next_data.py first' }, () => {
+test('recent exams: the newest exam rows with their visible MCQ counts', { skip: !built && 'run scripts/build_next_data.py first' }, () => {
   const index = read<DataIndex>('index.json'), ids = read<IdIndex>('ids.json'), jobs = read<Job[]>('jobs.json');
   const bank: Question[] = index.mcq.topics.flatMap(t => read<Question[]>(`mcq/${t.topic}.json`));
   for (const src of ['both', 'previous', 'practice'] as const) {
-    const visible = bank.filter(q => src === 'both' || q.source === src);
-    const L = legacy<{ examList(): [string, Question[]][] }>(['examList'], { visibleBank: () => visible });
-    const old = L.examList().slice(0, 12).map(([n, qs]) => [n, qs.length]);
-    assert.deepEqual(recentExams(jobs, ids, src), old, src);
+    const visible = new Set(bank.filter(q => src === 'both' || q.source === src).map(q => q.id));
+    const want = jobs.map(j => [j.name, j.ids.filter(id => visible.has(id)).length] as [string, number]).filter(([, n]) => n > 0)
+      .sort((a, b) => (examDateKey(a[0]) < examDateKey(b[0]) ? 1 : examDateKey(a[0]) > examDateKey(b[0]) ? -1 : a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    const got = recentExams(jobs, ids, src);
+    assert.equal(got.length, Math.min(12, want.length), src);
+    assert.deepEqual(got.map(([, n]) => n), got.map(([name]) => want.find(([w]) => w === name)![1]), src);
+    assert.deepEqual(got.map(([name]) => examDateKey(name)), want.slice(0, 12).map(([name]) => examDateKey(name)), src);
   }
   assert.ok(examDateKey('X 04-12-26') > examDateKey('Y 2025'));
 });
